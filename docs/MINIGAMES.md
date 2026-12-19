@@ -1,0 +1,81 @@
+# Minigames & feedback (design, Dec 2026)
+Detail for DESIGN §4.9. Read only this file when building a minigame. All minigames run on ONE shared
+engine (`src/minigames/`) and each one is **data** (`src/data/minigames.js`): a few steps, each step picks a
+"mechanic" below and gives its numbers. New minigame = a data entry, not new code, unless it needs a new mechanic.
+
+## Research notes (what works in cosy games)
+- **Cooking Mama style:** a recipe is a chain of tiny steps (each under ~10 s), each a different touch gesture
+  (chop by tracing lines, stir in circles without spilling, flip at the right moment, heat control, plating).
+  Each step is rated, the dish gets a medal.
+- **Cosy rules we copy:** keep steps short and varied; teach with one short line + a ghost demo; forgive
+  mistakes (progress is kept after a miss, retry is free, you can skip a step without penalty); a failed step
+  never stops Lara being fed. Bad explanations, not difficulty, are what make timing games feel unfair.
+- **Juice (feedback) rules:** every tap gets a response; success feedback is bigger than the action; layer
+  small effects, sound and a haptic buzz together at the same instant; vary pitch/colour with combo so it never
+  feels repetitive; don't overdo screen shake; keep the screen readable.
+- **Tamagotchi-style structure:** care minigames pay coins/food; training minigames unlock as skill grows;
+  difficulty tiers keep them fresh.
+
+## Rating (same everywhere, one place in code)
+Perfect / Great / Good / Almost. Score = average of steps → **1–3 stars** (3 = mostly Perfect/Great).
+Windows are **forgiving**: Good is wide, Perfect is generous at low levels and tightens with skill level.
+"Almost" is gentle and encouraging ("Try again, you've got this"), never harsh. There is **no game over**.
+A combo counter (x2, x3…) raises sparkle size and sound pitch. Stars and ratings decide *bonuses* (coins,
+happiness, rarer rewards), not whether basic care works.
+
+## Mechanics (building blocks)
+| Mechanic | Feels like | Used for |
+|---|---|---|
+| **Tap on the ring** | a shrinking ring closes on a target; tap when it lines up | flip, crack egg, sit/paw cue, cup moves |
+| **Rhythm lanes** | notes fall into 2–3 lanes to a gentle beat | chop to the beat, jump hurdles, tug on the beat |
+| **Trace / swipe** | drag along a dotted line or swipe a direction | chop lines, brush along the fur, agility swipes, till rows |
+| **Circle stir** | circle around a bowl at a steady speed; too fast = spill | stir, mix, knead |
+| **Hold & release** | hold to fill a gauge, release inside the zone | pour, water plants, swim strokes, throw power |
+| **Rub to reveal** | scrub an area until bubbles/sparkles cover it | bath, towel dry, petting favourite spot |
+| **Keep in the zone** | slide a control so a moving needle stays in the green | heat control, tracking a scent trail, wait/stay |
+| **Remember & repeat** | a short sequence of icons/poses, then repeat it | performance, plating a dish, recipe order |
+| **Drag & drop** | drag items to targets | serving food, plating, tidying, packing a picnic |
+| **Hot & cold** | tap around; hearts/sparkles get stronger when close | sniff-out hidden dig spots, find her favourite petting spot |
+| **Dig rhythm** | tap in time while avoiding rocks | digging |
+
+## The minigames (v1 list; each is 20–60 s, much shorter per step)
+**Care (house)**
+- **Bath:** rub to reveal (foam on every spot) → hold & release sprayer to rinse → rub to towel dry →
+  tap "shake!" at the right moment (splash fx). 3-star = no missed spots.
+- **Brushing:** trace along fur direction, tap tangles as they sparkle, combo for glossy fur.
+- **Potty:** simple and quick: lead her to the spot, praise at the right moment (tap on ring). Keeps it cute, not a chore.
+- **Petting:** hot & cold to find the favourite spot; hearts grow near it.
+- **Fetch:** flick the ball (hold & release for power, swipe angle); she runs; tap when she leaps to "catch in the air"
+  (Agility helps). **Tug:** pull on the beat, release when she lets go.
+- **Feeding:** drag food to bowl or table; bowls are filler (50%).
+
+**Cooking (kitchen, stove).** A recipe = 3–5 of these steps in order; harder recipes = more steps, tighter windows:
+chop (rhythm lanes or trace) · crack egg (ring) · stir (circle) · pour/measure (hold & release) · knead (alternate taps)
+· heat control (zone) · flip (ring with heat gauge, per `docs/reference/minigame_cooking_style.jpg`) · plate (drag or remember).
+Result: 1–3 stars → bonus (happiness, coins, rare recipe unlock). Always fully feeds her.
+
+**Training (park, per skill; see DESIGN §5)**
+Sit/Wait/Paw: ring cue; Wait = keep in the zone while distractions pass · Come: hold & release to time her run
+back · Jump: rhythm lanes of hurdles · Agility: 3-lane swipe course · Track: keep a needle in the zone along a
+scent trail, avoid false trails · Dig: dig rhythm · Swim: hold & release strokes against a current ·
+Performance: remember & repeat poses.
+
+**Cups:** 3 rounds mixing the skill's minigames with a judge and crowd, harder than training, 1–3 rosettes.
+
+**Garden (later):** till rows (trace) · water (hold & release) · plant (dig rhythm) · harvest (tap + hold).
+**Exploring (later):** sniff-out (hot & cold) · dig spot (dig rhythm).
+
+## Feedback kit (art needed, made by ChatGPT; code draws text with the game font where possible)
+- **Rating bubbles:** Perfect! Great! Good! Almost! in pastel bubbles (each its own colour: gold/pink, rose, lilac, soft blue)
+  that pop up with a bounce, float and fade. Blank bubbles too so code can write other words ("Combo x3", "Yum!").
+- **Combo badge** (x2 x3 x4 … ), **star burst**, **sparkle trail** that follows a swipe, **tap ripple** at the touch point.
+- **Result banner** for 1/2/3 stars with rosettes, and "Recipe complete" / "Cup won" ribbons.
+- **UI pieces:** closing ring + target, rhythm lane + note, heat gauge, power gauge, progress ring, "Ready? Go!" bubbles,
+  skip/retry buttons, step icons (chop, stir, pour, flip, plate).
+- Existing fx to reuse where they fit: confetti, coin_reward, magic_twinkle, gentle_retry, happy_bounce, landing_poof.
+- Sound and haptics later (APK step): rising pitch with combo, soft buzz on Perfect.
+
+## Code layout (for the Code session)
+`src/minigames/engine.js` (runs steps, rating, stars, no fail), `mechanics/*.js` (one file per mechanic above),
+`feedback.js` (bubbles, combo, sparkles), `src/data/minigames.js` (all minigame step lists + numbers),
+`src/data/recipes.js` (cooking). Tune windows/rewards in `src/data/economy.js`. Keep every file small.

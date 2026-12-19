@@ -11,6 +11,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Process the art inbox (`assets/incoming/`): den sheet, care/toy items, kitchen props, fx/icons, pixel bedroom, park — assets/incoming/README.md
 
 ## Next (roadmap step 2: care loop, house)
+- [ ] [ ] Minigame engine + feedback kit (rating bubbles, combo, stars, no fail) + first mechanics; build before bath/brush/cooking — docs/MINIGAMES.md
 - [ ] [ ] Room shell + slots system: rooms.js slots, furniture.js, swap sprites, tap handlers (basket, fridge, stove, table) — DESIGN §10.1
 - [ ] [ ] Slots with 3 variants + unlock sources (shop / friendship / quest / explore); rug swap flattened to floor perspective — DESIGN §4.8, §10.1
 - [ ] [ ] Bowls fill 50% only + cooldown; kitchen prompt when she needs more — DESIGN §4.8
@@ -36,7 +37,6 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Zones data (`zones.js`): Park → Meadow → Woods → Deep woods → Lake, skill-gated obstacles, dig spots, villager homes + teleport map, friend-quest item spawns — DESIGN §5.3, §6.2
 - [ ] Lounge: cosy room + egg incubator + companion swap — DESIGN §4.8, §8
 - [ ] Combat (later): encounter swirl, elements triangle + light/dark, Gojo teaches Moon Energy — DESIGN §8
-- [ ] Skills + training minigames — DESIGN §5
 - [ ] Park + first visitor (Gojo chain), dialogue panel — DESIGN §6, §7
 - [ ] Garden + cooking (+ cooking minigames) — DESIGN §9
 - [ ] Town: shops, decorating, jobs, competitions — DESIGN §6.1, §10

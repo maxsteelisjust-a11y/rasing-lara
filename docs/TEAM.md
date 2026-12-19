@@ -37,8 +37,8 @@ Playable: Lara lives in her bedroom.
 Not built yet: feeding, water, bath, brushing, potty, egg hatch, ages, skills, other rooms, park,
 visitors, garden, town, trails, sound. Roadmap: `DESIGN.md` §15.
 
-Where to play it: Claude artifact (owner opens it in the Claude app). Planned: a GitHub Action that
-builds one self-contained `RaisingLara.html` into the latest Release (`DESIGN.md` §14).
+Where to play it: download `RaisingLara.html` from the repo's `play-build` Release (built by a GitHub
+Action, `DESIGN.md` §14; works offline). The Claude artifact is only refreshed on request.
 
 ## 3. Decisions the owner already made (don't re-ask)
 - Build order: house first, then park (the owner's pixel park in `assets/incoming/`), garden, town, trails.

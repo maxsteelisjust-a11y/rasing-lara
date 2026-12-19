@@ -54,6 +54,7 @@ assets/<group>/       webp images: lara, rooms, items, furniture, accessories, v
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
 docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art
+docs/MINIGAMES.md     minigame engine, mechanics, rating, feedback kit (read before building any minigame)
 docs/TEAM.md          how helpers work together; docs/BOARD.md tasks, docs/LOG.md diary, docs/IDEAS.md ideas
 ART_GUIDE.md          look, palette, character-vs-world rule, how new art is made and processed
 ```

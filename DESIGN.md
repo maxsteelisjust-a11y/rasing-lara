@@ -159,6 +159,11 @@ Each room has ONE clear purpose, so the house has a daily rhythm:
   cosy shows, and the **egg incubator** shelf where eggs hatch and companions are swapped (§8).
   Training is NOT here: it is outside in the park (§5).
 
+### 4.9 Minigames & feedback (Dec 2026)
+All care, cooking, training, cup and garden minigames share one engine and a shared rating
+(Perfect / Great / Good / Almost → 1–3 stars, forgiving, no game over). Full design, mechanics list,
+feedback kit and code layout: **docs/MINIGAMES.md**.
+
 ## 5. Skills & training
 Skills are **useful in the world**: they open paths, beat obstacles and win cups. Training happens
 **outside, in the park's training area** (owner decision), like the original game, never in the house.

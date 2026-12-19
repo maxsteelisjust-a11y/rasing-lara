@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Claude · Repo review + minigame design
+Did: reviewed repo after Astra's work (build Action, bedroom shell, 21 decor sprites: all fine). Moved 3 unused 1.2k source atlases (~8 MB) from assets/items to docs/reference/art_sources, so the phone build gets smaller; manifest regenerated (271 images, none missing). Fixed stale TEAM.md "where to play", removed a duplicate BOARD line, added empty-bowl + feedback-kit art to the wishlist. New docs/MINIGAMES.md (researched mechanics, shared engine, rating, feedback kit) + DESIGN §4.9 + BOARD task.
+Tested: manifest check, no code changed.
+For Astra: when you make art from the wishlist, the feedback kit prompts are in the owner's "art batch 3" doc.
+Art needed: feedback kit, empty bowls (see wishlist)
+
 ## 2026-12-19 · Claude · Skills, cups, zones, combat plan
 Did: DESIGN rewritten: §5 skills (commands + Jump/Agility/Track/Dig/Swim/Performance, trained OUTSIDE in the park, tier gates via cups), §5.3 obstacle gates, §6.2 zone chain + dig spots + villager homes with teleport + friend quests + encounters, §8 combat (water/fire/grass triangle, light/dark, Gojo teaches Moon Energy, lounge incubator), §13 economy numbers (tunable), camera zoom (§4.0), lounge = cosy + incubator (owner yes). Board + wishlist updated.
 Open: Moon Energy vs summoned companion; original game's route logic must be read before building park/town travel.
