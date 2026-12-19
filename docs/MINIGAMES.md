@@ -83,7 +83,12 @@ For implementation use `assets/incoming/minigame_feedback/` (five replacement la
 - Existing fx to reuse where they fit: confetti, coin_reward, magic_twinkle, gentle_retry, happy_bounce, landing_poof.
 - Sound and haptics later (APK step): rising pitch with combo, soft buzz on Perfect.
 
-## Code layout (for the Code session)
-`src/minigames/engine.js` (runs steps, rating, stars, no fail), `mechanics/*.js` (one file per mechanic above),
-`feedback.js` (bubbles, combo, sparkles), `src/data/minigames.js` (all minigame step lists + numbers),
-`src/data/recipes.js` (cooking). Tune windows/rewards in `src/data/economy.js`. Keep every file small.
+## Code layout (built in Session B, Dec 2026)
+`src/minigames/engine.js` = the Minigame scene laid over the room (tip card + ghost hand, Ready? Go!, steps, Skip /
+Retry, results; `startMinigame(idOrDef, { level, rewards, onDone })`), `rating.js` (the one place that rates),
+`feedback.js` (praise bubbles, hero bubbles, combo badge, ripple, sparkle trail, star burst, results banner),
+`stage.js` (code-made foam/drop/mud/dot/spoon pictures, ghost hand), `mechanics/*.js` (one file per mechanic: ring,
+stir, rub, hold, trace so far; register new ones in `mechanics/index.js`). Data: `src/data/minigames.js` (RATING +
+every minigame's steps; the fields each mechanic reads are listed at its top), `src/data/praise.js`, recipes in
+`src/data/recipes.js`, coin/happiness rewards in `src/data/economy.js`. Settings → Test helpers → Practice tries
+every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there than on the phone.

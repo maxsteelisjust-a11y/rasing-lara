@@ -111,3 +111,5 @@ form.talk input{flex:1;min-width:0;border:2px solid var(--pink);border-radius:16
 form.talk .go{border:0;border-radius:16px;padding:0 18px;font-weight:700;background:var(--rose);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:7px}.chips .chip{border:0;border-radius:14px;padding:9px 12px;font-size:13px;background:#fde3ee;color:inherit;box-shadow:var(--shadow)}
 #talk[hidden]{display:none}
+/* While a minigame runs the HUD, bar and talk button step aside. */
+body.minigame #hud,body.minigame #bar,body.minigame #talk{opacity:0;pointer-events:none;transition:opacity .25s}

@@ -7,6 +7,7 @@ import { scenes } from './core/scenes.js';
 import { needs } from './systems/needs.js';
 import { BootScene } from './scenes/Boot.js';
 import { RoomScene } from './scenes/Room.js';
+import { MinigameScene, initMinigames, startMinigame } from './minigames/engine.js';
 import { initHud } from './ui/hud.js';
 import { initBar } from './ui/bar.js';
 import { initNotes } from './ui/notes.js';
@@ -39,7 +40,7 @@ const game = new Phaser.Game({
   height: screenHeight(),
   transparent: true,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [BootScene, RoomScene],
+  scene: [BootScene, RoomScene, MinigameScene],
   callbacks: {
     postBoot: (g) => {
       // One simulation tick for the whole game, whichever scene is showing.
@@ -48,6 +49,7 @@ const game = new Phaser.Game({
   },
 });
 scenes.init(game);
+initMinigames(game);
 let resizeTimer;
 const refit = () => {
   clearTimeout(resizeTimer);
@@ -62,4 +64,4 @@ const offReady = bus.on('room:ready', (room) => {
   if (away.awayMin > 3) setTimeout(() => room.brain.greet(), 1200);
 });
 
-window.__lara = { state, clock, needs, scenes, saveGame, game }; // handy for debugging in the console
+window.__lara = { state, clock, needs, scenes, saveGame, game, startMinigame }; // handy for debugging in the console

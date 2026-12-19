@@ -9,7 +9,8 @@ import { SPEEDS, FAST_FORWARD } from '../data/sky.js';
 import { ZOOMS } from '../data/camera.js';
 import { SIZE } from '../data/lara.js';
 import { ACCESSORIES } from '../data/accessories.js';
-import { openSheet } from './sheet.js';
+import { openSheet, closeSheet } from './sheet.js';
+import { startMinigame } from '../minigames/engine.js';
 import { toast } from './toast.js';
 import { fullscreen } from './fullscreen.js';
 
@@ -40,6 +41,7 @@ export function openSettings() {
         <h3>Test helpers</h3>
         <div class="row-btn"><span>Fill all of Lara's needs</span><button id="fill">💗 Fill</button></div>
         <div class="row-btn"><span>Unlock every accessory</span><button id="unlock">🎀 Unlock</button></div>
+        <div class="row-btn"><span>Try every minigame move</span><button id="practice">🎯 Practice</button></div>
         <h3>Start over</h3>
         <div class="row-btn"><span>Erase the save and begin again</span><button id="reset" class="danger">Start over</button></div>
         <p class="ver">Save version ${SAVE_VERSION}</p>`;
@@ -75,6 +77,7 @@ export function openSettings() {
       body.querySelector('#unlock').addEventListener('click', () => {
         state.bag.accessories = Object.keys(ACCESSORIES); saveGame(); toast('Every accessory unlocked 🎀');
       });
+      body.querySelector('#practice').addEventListener('click', () => { closeSheet(); startMinigame('practice'); });
       const reset = body.querySelector('#reset');
       reset.addEventListener('click', () => {
         if (reset.dataset.armed) return resetGame();
