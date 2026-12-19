@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Astra · Complete bedroom decor and toy art
+Did: Generated five coordinated painted Light Lara sprite sheets from the art guide, bedroom shell, pose and painted prop references: three dens, three carpets, three filled food bowls, three filled water bowls, three toy baskets, six individual toys (ball, rope, bunny, duck, star, plush bear). Cropped into 21 named transparent PNGs in `assets/incoming/bedroom_decor/`; all original artworks use the blush/cream/lilac palette, soft outlines, roses, moons, bows and paws. Updated inbox, wishlist and board. Live art, manifest and gameplay unchanged.
+Tested: visually inspected a contact sheet of every cropped object against a pink background, checked dimensions and RGBA channels, and verified all 21 uploaded Git blob hashes against local PNGs. These are source sprites; no in-game placement test yet.
+Open: bowl sprites show filled states, so empty/partial states may need additional art or overlays. Cage is a newly generated candidate, not an exact reproduction of original den3; check size and placement during integration.
+For Claude: all 21 objects are separate and do not need sheet slicing; convert/resize, file under assets groups, regenerate the manifest, and wire bedroom slots with the day/night shells once ready. Follow inbox handoff and DESIGN §10.1; carpets should be flattened to floor perspective and all props scaled relative to Lara. No active art replaced.
+Art needed: kitchen mat x3, wall art x3, kitchen/food/cooking/bathroom and remaining wishlist art; no additional bedroom decor variants needed unless integration reveals issues.
+
 ## 2026-12-19 · Astra · Bedroom shell artwork
 Did: Claimed bedroom shell artwork subtask after owner asked to follow Claude's art prompts. Used ART_GUIDE and DESIGN §10.1, the owner's furnished bedroom, Lara pose sheet and painted prop reference; generated matching empty painted bedroom backgrounds (night first, then day lighting edit). Uploaded `assets/incoming/bedroom_shell_night.png` and `bedroom_shell_day.png` (1254×1254), updated inbox & wishlist. Kept door, window, lanterns, built-in shelf/flowers, pink floor and fixed moon/rose decoration; removed loose bed/den, rug, bowls, basket and toys. Live art, manifest and gameplay unchanged.
 Tested: visually inspected both generated images and verified matching dimensions, PNG format and Git blob checksums. They are close composition matches, not guaranteed pixel-identical; check crossfade placement when integrating. No gameplay changes, so no new game test needed.

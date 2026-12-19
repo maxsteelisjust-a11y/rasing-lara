@@ -3,7 +3,6 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Generate complete bedroom decor and toy sprite set (3 den/bed, 3 carpet, 3 food bowls, 3 water bowls, 3 baskets, 6 toys) — ART_WISHLIST
 - [ ] [ ] Tap-to-move + hold-to-follow; remove drag-to-look from `src/scenes/Room.js` + `roomCamera.js` — DESIGN §4.0
 - [ ] [ ] Lara ~20% smaller + depth scaling check; Lara size slider in Settings (test, then lock) — DESIGN §3.6
 - [ ] [ ] Lara sits in the room: plum outline, room light tint, contact shadow, rim light — ART_GUIDE "Characters vs. world"
@@ -38,6 +37,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Astra] Generated 21 separate bedroom decor and toy sprites (art inbox; Dec 2026)
 - [x] [Astra] Generated matching bedroom shell day/night PNGs (staged in art inbox; Dec 2026)
 - [x] [Astra] Play-build GitHub Action: tested single-file HTML and automated latest Release (Dec 2026)
 - [x] [Claude] `tools/make_manifest.py` regenerates `assets/manifest.js` (Dec 2026; the manifest said "generated" but no script existed)
