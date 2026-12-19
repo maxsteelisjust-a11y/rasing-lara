@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Astra · Cuter bedroom beds
+Did: staged both additional cute bed concept sheets in `assets/incoming/bedroom_refresh/`: rosebud, cloud/moon and bunny; strawberry shortcake, lavender seashell and teddy bear. Six new alternatives, three per sheet; the earlier angled beds, five-pad plush shelf and blink candidates remain in the inbox.
+Tested: visually reviewed the latest concept sheet and checked both Git blob hashes against local source PNGs. Art-only upload; no runtime changes or phone test.
+Open: trim and clean transparent fringes; these beds need selection, slicing, WebP conversion, placement and sleep pose/anchor checks.
+For Claude: latest set is the strawberry/seashell/teddy trio. Preserve the alternatives, select the final three rather than packaging all nine by default, and see the bedroom refresh README.
+Art needed: none for this batch.
+
 ## 2026-12-19 · Astra · Bedroom angle, plush display and blink art
 Did: generated 5 transparent source PNGs containing 3 revised three-quarter beds, 1 empty five-pad plush display shelf, 8 closed-eye canonical pose candidates and 2 closed-eye toy-play pose candidates. Uploaded to `assets/incoming/bedroom_refresh/` with layout and integration notes. Owner requested production and upload only, no Git verification this time.
 Tested: visually reviewed the generated sheets; skipped repository verification and runtime tests at owner's request. Source images are not integrated yet.

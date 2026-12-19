@@ -3,7 +3,6 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Cute bed concept refresh: alternate three-quarter designs for Claude to choose/process — art inbox
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 
 ## Next (roadmap step 2: care loop, house)
@@ -39,6 +38,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Astra] Cute bed concept refresh: two new three-design sheets (six alternatives) staged for Claude in the bedroom art inbox (Dec 2026)
 - [x] [Claude] Owner feedback pass (Dec 2026): basket bottom-left, smaller angled bed, softer lid blink, talk box with nap phrases, plush corner (5 plushies, quest-unlock data), hold-to-aim fetch with dotted arch + impatience lines
 - [x] [Astra] Generated Session B art: matching square kitchen shells, six furniture sprites/states, twelve care items, six lamp sprites/states, three bedroom wall art variants and two toy-play poses (art inbox; Dec 2026)
 - [x] [Claude] Session A (Dec 2026): camera (70% view, edge follow, Zoom setting), tap-to-walk / hold-to-follow / tap-to-pet, Lara 20% smaller + size slider + soft outline, room tint, contact shadow, rim light

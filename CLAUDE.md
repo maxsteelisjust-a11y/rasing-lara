@@ -80,5 +80,6 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
 - Astra (Dec 2026): all Session B requested source art staged: square kitchen day/night, table/stool and fridge/stove states, 12 care items, 3 lamps with on/off states, 3 bedroom pictures, two candidate toy poses. See inbox README; not yet integrated.
 - Session A2 (Dec 2026, Claude): owner feedback: basket bottom-left, smaller angled bed, lid blink, 💬 talk box (nap
   phrases), plush corner (5 plushies), hold-to-aim fetch with dotted arch + impatience lines. Save is now v4.
+- Astra (Dec 2026): three angled bed concepts, plush display, blink candidates and six additional cute bed designs staged in `assets/incoming/bedroom_refresh/`; Claude to select and process.
 - Next: Session B = care loop, kitchen, minigame engine (DESIGN.md §15 step 2, docs/MINIGAMES.md).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.
