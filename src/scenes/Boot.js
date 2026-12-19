@@ -28,7 +28,8 @@ export class BootScene extends Phaser.Scene {
   create() {
     this.makeTextures();
     prepareLaraLook(this);
-    scenes.go(state.place);
+    // Leave on the first frame: a scene can't stop itself inside create() (Phaser marks it running after).
+    this.events.once('update', () => scenes.go(state.place));
   }
 
   makeTextures() {
