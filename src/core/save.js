@@ -28,6 +28,13 @@ const MIGRATIONS = {
     d.version = 3;
     return d;
   },
+  // v4: plushies (all owned while testing).
+  3: (d) => {
+    d.bag = d.bag || {};
+    d.bag.toys = [...new Set([...(d.bag.toys || []), ...Object.keys(TOYS)])];
+    d.version = 4;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

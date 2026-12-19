@@ -4,7 +4,7 @@ import { STARTER_ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 export function freshState() {
   return {

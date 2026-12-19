@@ -1,6 +1,8 @@
 // Toy play in a room: Lara fetches her favourite toy from the basket on her own and plays with it, and
-// Daddy's games from the toy sheet: fetch (the toy flies, she runs after it and brings it back; tap the
-// toy to throw again) and tug (swipe to pull). A toy left lying around hops back into the basket.
+// Daddy's games from the toy sheet: fetch (she waits with the toy; Daddy HOLDS the floor to aim a dotted arch
+// and lets go to throw; she runs after it and brings it back; tap the toy to go again) and tug (swipe to pull).
+// Plushies live on their pads in the plush corner (plushShelf.js), other toys in the basket; a toy left
+// lying around hops back home.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
@@ -11,6 +13,7 @@ import { STEER } from '../data/behaviours.js';
 import { POSES, SIZE } from '../data/lara.js';
 import { FLOOR_DEPTH } from '../scenes/roomProps.js';
 import { toast } from '../ui/toast.js';
+import { drawArc, arcHeight, arcPoint } from './aimArc.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
@@ -35,16 +38,22 @@ export class ToyPlay {
 
   get lara() { return this.room.lara; }
   get brain() { return this.room.brain; }
-  basketTop() {
+  /** Where a toy lives: its plush pad, or the basket. */
+  source(id) {
+    if (!id || !TOYS[id]) return null;
+    if (TOYS[id].plush) return this.room.plush.spotOf(id);
     const b = this.room.props.spot('toy_basket');
-    return b ? { x: b.x, y: b.y - b.h * 0.55, floor: b.y } : { x: this.lara.x, y: this.lara.y - 60, floor: this.lara.y };
+    return b && { x: b.x, y: b.y, w: b.w, h: b.h, topY: b.y - b.h * 0.55 };
+  }
+  sourceTop(id) {
+    const s = this.source(id);
+    return s ? { x: s.x, y: s.topY, floor: s.y } : { x: this.lara.x, y: this.lara.y - 60, floor: this.lara.y };
   }
   toyHeight(y) { return TOYS[this.id].size * POSES.idle.h * SIZE.base * this.room.scaleAt(y); }
 
   /** The brain asks before picking "play with her favourite toy" on her own. */
   canSolo() {
-    return !this.mode && !this.sprite && !!this.room.props.spot('toy_basket') && !!favouriteToy()
-      && state.lara.needs.energy >= PLAY.energyMin;
+    return !this.mode && !this.sprite && !!this.source(favouriteToy()) && state.lara.needs.energy >= PLAY.energyMin;
   }
 
   /** Daddy picked a toy and a game in the toy sheet. */
@@ -62,10 +71,14 @@ export class ToyPlay {
     ensure(this.room, [TOYS[id].img]).then(() => { if (this.room.sys.isActive()) fn(); });
   }
 
-  begin(mode, id) {
-    this.clearToy();
+  begin(mode, id, keepToy = false) {
+    if (!keepToy) this.clearToy();
+    if (this.outId && this.outId !== id) this.putBackPlush();
     this.mode = mode;
     this.id = id;
+    if (TOYS[id].plush) { this.outId = id; this.room.plush.hide(id); }
+    this.aim = null;
+    this.clearArc();
     this.token = { mode };
     this.tugging = null;
     return this.token;
@@ -73,13 +86,16 @@ export class ToyPlay {
 
   live(tok) { return tok === this.token && this.room.sys.isActive(); }
 
+  /** A plush that was out playing goes back on its pad. */
+  putBackPlush() { if (this.outId) this.room.plush.show(this.outId); this.outId = null; }
+
   // ---- on her own: favourite toy from the basket -----------------------------------------
   solo() {
     const id = favouriteToy();
     this.withToy(id, () => {
       if (!this.canSolo()) return;
       const tok = this.begin('solo', id);
-      const b = this.room.props.spot('toy_basket');
+      const b = this.source(id);
       const side = b.x < 360 ? 1 : -1;
       const stand = this.room.clampToFloor({ x: b.x + side * b.w * 0.6, y: b.y + 14 });
       this.brain.setPlan([
@@ -97,7 +113,8 @@ export class ToyPlay {
   /** The toy pops out of the basket into her mouth. */
   pullOut(tok) {
     if (!this.live(tok)) return;
-    const from = this.basketTop();
+    const from = this.sourceTop(this.id);
+    if (TOYS[this.id].plush) this.room.plush.hide(this.id);
     this.room.fx('magic_twinkle', from, 0.8);
     const s = this.room.add.image(from.x, from.y, TOYS[this.id].img).setDepth(FLOOR_DEPTH + from.floor + 1);
     s.setScale(this.toyHeight(from.floor) / Math.max(s.width, s.height));
@@ -140,27 +157,83 @@ export class ToyPlay {
     this.brain.setPlan([
       { walk: home, run: Math.abs(this.lara.x - home.x) + Math.abs(this.lara.y - home.y) > 260 },
       { pose: 'bow', ms: 600, say: Math.random() < 0.5 ? SPEECH.fetch : null, call: () => this.lara.face(1) },
-      { pose: 'look', ms: 1e9, call: () => this.throwToy(tok, { x: home.x, y: home.y + 70 }) },
+      { pose: 'look', ms: 1e9, call: () => this.awaitThrow(tok) },
     ], tok);
   }
 
-  /** Throw the toy in an arc to a spot further back, then she races after it. */
-  throwToy(tok, from) {
+  /** She sits holding the toy and waits; Daddy holds the floor to aim and lets go to throw. */
+  awaitThrow(tok) {
+    if (!this.live(tok)) return;
+    this.lara.carry(TOYS[this.id].img, TOYS[this.id].size);
+    const now = this.room.time.now;
+    this.aim = { held: false, at: null, since: now, nag: now + PLAY.aim.waitMs };
+    toast('Hold the floor to aim, let go to throw 🎾', 2800);
+  }
+
+  /** RoomInput asks: is she waiting for a throw right now? */
+  aiming() { return !!this.aim && this.mode === 'fetch' && this.live(this.token); }
+
+  aimDown(p) {
+    this.aim.held = true;
+    this.aim.nag = this.room.time.now + PLAY.aim.holdMs;
+    this.aimMove(p);
+  }
+
+  aimMove(p) {
+    if (!this.aiming()) return;
+    const f = this.room.room.floor;
+    const at = this.room.clampToFloor({ x: p.x, y: Phaser.Math.Clamp(p.y, f.top, f.bottom) });
+    for (let i = 0; i < 6 && this.room.props.blocks(at); i++) at.y += 22;   // not inside the bed
+    this.aim.at = this.room.clampToFloor(at);
+    this.lara.face(at.x - this.lara.x);
+    this.arc ||= this.room.add.graphics().setDepth(2600);
+    drawArc(this.arc, this.lara.headPoint(), this.aim.at);
+  }
+
+  /** Let go = throw to where the arch lands. */
+  aimRelease() {
+    const aim = this.aim, tok = this.token;
+    if (!this.aiming() || !aim.at) return;
+    this.aim = null;
+    this.clearArc();
+    this.lara.carry(null);
+    this.throwToy(tok, this.lara.headPoint(), aim.at);
+  }
+
+  clearArc() { this.arc?.destroy(); this.arc = null; }
+
+  /** Nag while she waits (or while Daddy holds the aim too long), and put the toy down if he never throws. */
+  aimUpdate() {
+    const a = this.aim, now = this.room.time.now;
+    if (!a) return;
+    if (now > a.nag) {
+      this.lara.say(pick(a.held ? SPEECH.holding : SPEECH.waiting), 2400);
+      this.lara.squish();
+      a.nag = now + (a.held ? PLAY.aim.holdMs : PLAY.aim.waitMs);
+    }
+    if (a.held && this.arc) drawArc(this.arc, this.lara.headPoint(), a.at, Math.sin(now / 160));
+    if (!a.held && now - a.since > PLAY.aim.giveUpMs) {
+      this.aim = null;
+      this.lara.say(pick(SPEECH.giveUp), 2400);
+      this.drop();
+      this.mode = null;
+      this.token = null;
+      this.brain.setPlan([{ pose: 'idle', ms: STEER.resumeMs }]);
+      this.returnAt = now + PLAY.returnMs * 0.4;
+    }
+  }
+
+  /** Throw the toy in an arch to `to`, then she races after it. */
+  throwToy(tok, from, to) {
     if (!this.live(tok)) return;
     this.clearToy();
-    const f = this.room.room.floor;
-    let to;
-    for (let i = 0; i < 10; i++) {
-      to = { x: Phaser.Math.Between(f.left + 20, f.right - 20), y: Phaser.Math.Between(f.top, f.top + (f.bottom - f.top) * 0.55) };
-      if (!this.room.props.blocks(to) && Math.abs(to.x - this.lara.x) > 90) break;
-    }
     const s = this.room.add.image(from.x, from.y, TOYS[this.id].img).setDepth(2500);
-    const t = { v: 0 };
-    this.room.tweens.add({ targets: t, v: 1, duration: 850, ease: 'Sine.easeInOut',
+    const t = { v: 0 }, h = arcHeight(from, to);
+    this.room.tweens.add({ targets: t, v: 1, duration: Phaser.Math.Clamp(520 + Math.hypot(to.x - from.x, to.y - from.y) * 1.1, 700, 1300), ease: 'Sine.easeInOut',
       onUpdate: () => {
-        const y = from.y + (to.y - from.y) * t.v;
-        s.setPosition(from.x + (to.x - from.x) * t.v, y - Math.sin(Math.PI * t.v) * 170);
-        s.setScale(this.toyHeight(y) / Math.max(s.width, s.height)).setAngle(t.v * 540);
+        const p = arcPoint(from, to, t.v, h);
+        s.setPosition(p.x, p.y);
+        s.setScale(this.toyHeight(from.y + (to.y - from.y) * t.v) / Math.max(s.width, s.height)).setAngle(t.v * 540);
       },
       onComplete: () => {
         s.destroy();
@@ -248,14 +321,19 @@ export class ToyPlay {
     this.sprite = s;
   }
 
-  /** Tapping a toy on the floor throws it again (any fetch toy), or tidies it away. */
+  /** Tapping a toy on the floor: she fetches it and waits for the next throw (any fetch toy), or tidies it away. */
   tapToy() {
     if (this.mode || !this.sprite) return;
     if (this.brain.sleeping) return;
     if (TOYS[this.id].play.includes('fetch')) {
-      const from = { x: this.sprite.x, y: this.sprite.y - 10 };
-      const tok = this.begin('fetch', this.id);
-      this.brain.setPlan([{ pose: 'bow', ms: 500, call: () => this.lara.face(from.x - this.lara.x) }, { pose: 'look', ms: 1e9, call: () => this.throwToy(tok, from) }], tok);
+      const at = { x: this.sprite.x, y: this.sprite.y };
+      const side = at.x > this.lara.x ? -1 : 1;
+      const tok = this.begin('fetch', this.id, true);
+      this.brain.setPlan([
+        { walk: this.room.clampToFloor({ x: at.x + side * 26, y: at.y + 2 }), run: true },
+        { pose: 'idle', ms: 250, call: () => this.pickUp(tok) },
+        { pose: 'look', ms: 1e9, call: () => this.awaitThrow(tok) },
+      ], tok);
     } else this.goHome();
   }
 
@@ -266,10 +344,10 @@ export class ToyPlay {
     const s = this.sprite;
     if (!s) return;
     this.sprite = null;
-    const to = this.basketTop();
+    const id = this.id, to = this.sourceTop(id);
     s.disableInteractive().setDepth(2500);
     this.room.tweens.add({ targets: s, x: to.x, y: to.y, scale: s.scale * 0.8, angle: s.angle + 200, duration: 600, ease: 'Sine.easeInOut',
-      onComplete: () => { this.room.fx('magic_twinkle', to, 0.7); s.destroy(); } });
+      onComplete: () => { this.room.fx('magic_twinkle', to, 0.7); s.destroy(); if (this.outId === id && !this.mode) this.putBackPlush(); } });
   }
 
   update() {
@@ -279,8 +357,11 @@ export class ToyPlay {
       this.mode = null;
       this.token = null;
       this.tugging = null;
+      this.aim = null;
+      this.clearArc();
       this.returnAt = this.room.time.now + PLAY.returnMs;
     }
+    this.aimUpdate();
     if (this.tugging && this.room.time.now - this.tugging.last > 8000) this.endTug(this.token, this.tugging.pulls / PLAY.tug.pulls);
     if (!this.mode && this.sprite && this.room.time.now > this.returnAt) this.goHome();
     if (this.sprite) this.sprite.setTint(this.room.props.tintColor);

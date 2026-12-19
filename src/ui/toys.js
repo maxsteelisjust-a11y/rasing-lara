@@ -20,12 +20,12 @@ export function openToys() {
   if (!owned.length) { toast('The toy basket is empty 🧺'); return; }
   const fav = favouriteToy();
   openSheet({
-    id: 'toys', title: '🧸 Toy basket', compact: true,
+    id: 'toys', title: '🧸 Toys & plushies', compact: true,
     build(body, close) {
-      body.innerHTML = `<p class="hint">Pick a game. ⭐ = Lara's favourite</p><div class="grid toys">${owned.map((id) => {
+      body.innerHTML = `<p class="hint">Pick a game. ⭐ = Lara's favourite · 🎀 = plushie</p><div class="grid toys">${owned.map((id) => {
         const t = TOYS[id];
         return `<div class="item toy${id === fav ? ' on' : ''}"><img src="${url(t.img)}" alt="">
-          <small>${id === fav ? '⭐ ' : ''}${t.name}</small><i class="love">${hearts(id)}</i>
+          <small>${id === fav ? '⭐ ' : ''}${t.plush ? '🎀 ' : ''}${t.name}</small><i class="love">${hearts(id)}</i>
           <span class="plays">${t.play.map((g) => `<button data-id="${id}" data-game="${g}">${GAMES[g]}</button>`).join('')}</span></div>`;
       }).join('')}</div>`;
       body.querySelector('.grid').addEventListener('click', (e) => {

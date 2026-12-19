@@ -35,3 +35,8 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [ ] Skill icons (Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance) in the items-sheet style
 - [ ] Visitor portraits (one pastel portrait per visitor, neutral/happy/annoyed) — visitors step
 - [ ] Town shop fronts (market, bakery, atelier, clinic, arena) — town step
+
+## Added after owner feedback (Dec 2026)
+- [ ] Bed in a 3/4 angled view (rose cage, cream canopy, moon nest), slightly smaller than now; the game turns the front picture in code for now (`yaw`).
+- [ ] Plush corner: a small shelf or row of pads for 5 plushies (now a reused cushion picture). Phase: house polish.
+- [ ] Optional: closed-eye versions of her other open-eyed poses (look, tilt, paw) so they can blink too.

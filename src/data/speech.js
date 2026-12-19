@@ -19,6 +19,9 @@ export const SPEECH = {
   newDay:    ['A brand new day!'],
   toy:       ['My favourite!', 'Look what I found!', 'Play with me?', '*squeak squeak*'],
   fetch:     ['Throw it, Daddy!', 'Got it!', 'Again! Again!'],
+  waiting:   ['Throw it, Daddy! Throw it!', '*wiggles* Ready when you are!', 'Daddy? The ball? Pleeease?', 'I\'m waiting… *tail wag*'],
+  holding:   ['Daddy, you\'re holding it too long!', 'Throw it already~ I can\'t wait!', 'Pleeease let go, Daddy!', '*bouncing* Now? Now?! NOW?!'],
+  giveUp:    ['Aww… maybe later?', 'Okay… I\'ll wait for next time.'],
   tug:       ['Grrr~ mine!', 'Pull harder, Daddy!', 'Hehe, I win!'],
   come:      ['Coming, Daddy!', 'Wait for me!', 'Here I come!', 'Where are we going?'],
 };

@@ -1,6 +1,7 @@
 // Toys in the toy basket: picture, which games each is good for, and how play changes Lara.
 // size  = share of Lara's height when she carries it or it lies on the floor.
 // play  = games offered in the toy sheet ('fetch' = Daddy throws, she brings it back; 'tug' = swipe to pull).
+// plush = lives on a plush pad instead of in the basket; spot = which pad; quest = the quest reward that unlocks it.
 // love  = how fond she is of it at the start; her favourite is the toy she loves most, and it changes
 //         slowly as she plays (PLAY.*.love is added each game). squeak = squeaks when she pounces on it.
 export const TOYS = {
@@ -10,6 +11,14 @@ export const TOYS = {
   duck:  { name: 'Squeaky duck', img: 'items/toy_duck',  size: 0.24, play: ['fetch'],        love: 3, squeak: true },
   star:  { name: 'Star pillow',  img: 'items/toy_star',  size: 0.26, play: ['fetch', 'tug'], love: 2 },
   bear:  { name: 'Teddy',        img: 'items/toy_bear',  size: 0.28, play: ['tug'],          love: 2 },
+
+  // Plushies sit on their pads in the plush corner (rooms.js plushSpots[spot]) and are quest rewards:
+  // `quest` = the quest that gives it (everything starts owned while we test, see state.js).
+  plush_gojo:    { name: 'Gojo plush',    img: 'visitors/gojoPlush',    size: 0.3,  play: ['fetch', 'tug'], love: 5, plush: true, spot: 0, quest: 'gojo_friend' },
+  plush_duo:     { name: 'Pomni & Jax',   img: 'visitors/duoPlush',     size: 0.3,  play: ['fetch', 'tug'], love: 4, plush: true, spot: 1, quest: 'duo_friend' },
+  plush_mahito:  { name: 'Mahito plush',  img: 'visitors/mahitoPlush',  size: 0.3,  play: ['fetch', 'tug'], love: 3, plush: true, spot: 2, quest: 'mahito_friend' },
+  plush_pierrot: { name: 'Pierrot plush', img: 'visitors/pierrotPlush', size: 0.32, play: ['fetch', 'tug'], love: 3, plush: true, spot: 3, quest: 'pierrot_friend' },
+  plush_vox:     { name: 'Vox plush',     img: 'visitors/voxPlush',     size: 0.3,  play: ['fetch', 'tug'], love: 2, plush: true, spot: 4, quest: 'vox_friend' },
 };
 
 // Needs gained per game and how much fonder she gets of the toy. pulls = swipes to win a tug.
@@ -20,4 +29,8 @@ export const PLAY = {
   tug:   { gain: { fun: 14, affection: 5 }, love: 3, pulls: 8 },
   energyMin: 15,
   returnMs: 9000,
+  // Fetch aiming: she waits holding the toy; Daddy holds the floor to aim and lets go to throw.
+  // waitMs = how long before she nags while waiting, holdMs = how long a held aim before she nags,
+  // giveUpMs = how long she waits before putting the toy down.
+  aim: { waitMs: 8000, holdMs: 3500, giveUpMs: 30000 },
 };

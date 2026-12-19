@@ -1,6 +1,7 @@
 // Room touch: tap the floor = Lara walks there, hold the floor = she follows Daddy's finger, tap Lara =
 // happy hop, stroke Lara = petting, tap a prop with an action (e.g. the toy basket) = that action.
-// During a tug game every swipe anywhere is a pull (toyPlay.js).
+// During a tug game every swipe anywhere is a pull; while she waits to fetch, holding the floor aims the
+// throw (dotted arch) and letting go throws (toyPlay.js).
 // There is no drag-to-look: the camera always follows Lara (roomCamera.js).
 import { STEER } from '../data/behaviours.js';
 import { toast } from '../ui/toast.js';
@@ -33,6 +34,7 @@ export class RoomInput {
     this.last = { x: p.x, y: p.y };
     const { lara, play } = this.room;
     if (play.capturing()) { this.mode = 'tug'; this.tugDir = 0; return; }
+    if (play.aiming()) { this.mode = 'aim'; play.aimDown(this.world(p)); return; }
     if (over.includes(lara.img)) { this.mode = 'lara'; return; }
     this.prop = over.find((o) => o.getData?.('tap')) || null;
     this.mode = this.prop ? 'prop' : 'floor';
@@ -44,6 +46,7 @@ export class RoomInput {
     this.travelled += Math.hypot(dx, dy);
     this.last = { x: p.x, y: p.y };
     if (this.mode === 'tug') this.tugMove(dx, dy);
+    else if (this.mode === 'aim') this.room.play.aimMove(this.world(p));
     else if (this.mode === 'lara') {
       if (this.travelled > STROKE_STEP) { this.travelled = 0; this.room.brain.onStroke(p.worldX, p.worldY); }
     } else if (this.mode !== 'follow' && this.travelled > TAP_TRAVEL) this.startFollow();
@@ -53,7 +56,8 @@ export class RoomInput {
     const mode = this.mode, quick = this.room.time.now - this.downAt < TAP_MS && this.travelled < TAP_TRAVEL;
     this.mode = null;
     const { brain } = this.room;
-    if (mode === 'follow') brain.endFollow();
+    if (mode === 'aim') this.room.play.aimRelease();
+    else if (mode === 'follow') brain.endFollow();
     else if (mode === 'lara' && quick) brain.onTap();
     else if (mode === 'prop' && quick) this.room.tapProp(this.prop);
     else if (mode === 'floor' && quick) {
