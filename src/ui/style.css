@@ -93,3 +93,7 @@ body.fast .sky .track{box-shadow:0 0 0 2px var(--rose)}
 .row-btn button{flex:none;border:0;background:#fde3ee;border-radius:14px;padding:7px 12px;font-weight:700}
 .row-btn button.danger{background:#ffd9df;color:#a3304d}
 .ver{font-size:11px;opacity:.5;text-align:center}
+.sheet h3 .hint{font:400 11px "Trebuchet MS",system-ui,sans-serif;opacity:.65;margin-left:4px}
+.row-range{display:flex;align-items:center;gap:12px;padding:4px 0}
+.row-range input{flex:1;accent-color:var(--rose);height:28px}
+.row-range b{flex:none;min-width:96px;text-align:right;font-size:13px}

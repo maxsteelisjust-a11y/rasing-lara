@@ -40,3 +40,21 @@ export const BLINKS = { idle: 'blink' };
 
 // How tall her shadow is drawn under each pose (share of the image width). Default 0.62.
 export const SHADOW = { sleep: 0.8, settle: 0.8, belly: 0.75, walk: 0.7, run: 0.7, lap: 0.6 };
+
+// Size: she is drawn at `base` × the pose heights above (0.8 = 20% smaller than the first build).
+// Settings has a test slider from min to max; once the owner picks a value, write it into `base`.
+export const SIZE = { base: 0.8, min: 0.6, max: 1.1, step: 0.05 };
+
+// How Lara sits in the room (ART_GUIDE "Characters vs. world"). Made once at start-up from her pictures.
+// outline  = her dark sticker outline is softened towards `color` by `mix` (0 none .. 1 all of it);
+//            only pixels within `band` image pixels of her edge and darker than `dark` (0..255) count.
+// roomTint = share of the room's day/night light laid over her (1 = exactly like the furniture).
+// rim      = warm light along her edges that face the light (top-left): colour, width in image pixels,
+//            how strong by day and at night (lanterns), and where the light comes from [x, y].
+// shadow   = soft contact shadow under her feet: colour, strength, and how much darker right under her.
+export const LOOK = {
+  outline: { color: 0x9a5c8c, mix: 0.62, band: 7, dark: 125 },
+  roomTint: 0.55,
+  rim: { color: 0xffe6c4, width: 6, day: 0.32, night: 0.55, from: [-0.55, -0.85] },
+  shadow: { color: 0x5a2448, alpha: 0.42, core: 0.55 },
+};

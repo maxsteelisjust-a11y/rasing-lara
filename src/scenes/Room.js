@@ -5,12 +5,16 @@ import { clock } from '../core/clock.js';
 import { bus } from '../core/bus.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
+import { LOOK } from '../data/lara.js';
 import { Lara } from '../actors/Lara.js';
 import { Brain } from '../actors/brain.js';
 import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
 
 const FX_FRAMES = 16;
+const ch = (c, s) => (c >> s) & 255;
+const mix = (a, b, t) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) => ch(a, s) + (ch(b, s) - ch(a, s)) * t));
+const multiply = (a, b) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) => (ch(a, s) * ch(b, s)) / 255));
 
 export class RoomScene extends Phaser.Scene {
   constructor() { super('Room'); }
@@ -42,6 +46,7 @@ export class RoomScene extends Phaser.Scene {
     this.lara = new Lara(this, start.x ?? r.home.x, start.y ?? r.home.y);
     this.lara.face(state.lara.facing);
     this.lara.setWear(state.lara.wear);
+    this.lara.setLaraSize(state.settings.laraSize);
     this.brain = new Brain(this, this.lara, this);
     this.touch = new RoomInput(this);
 
@@ -52,6 +57,7 @@ export class RoomScene extends Phaser.Scene {
       bus.on('lara:showoff', () => this.brain.showOff()),
       bus.on('view:cover', (el) => this.cam.setCover(el)),
       bus.on('view:zoom', () => this.cam.fit()),
+      bus.on('lara:size', () => this.lara.setLaraSize(state.settings.laraSize)),
     ];
     const refit = () => this.cam.fit();
     this.scale.on('resize', refit);
@@ -148,8 +154,10 @@ export class RoomScene extends Phaser.Scene {
     for (const g of this.glows) g.setAlpha(Math.max(0, night - 0.15) * (g.getData('soft') ? 0.45 : 0.85));
     if (this.petals) this.petals.frequency = night > 0.6 ? -1 : 900;
     if (this.flies) this.flies.frequency = night > 0.5 ? 350 : -1;
-    const lt = Math.round(255 - night * 25);
-    this.lara.setTintAll(night > 0.05 ? Phaser.Display.Color.GetColor(lt - 6, lt - 14, 255) : 0xffffff);
+    // Lara gets part of the room's light (LOOK.roomTint) times the room's own colour, plus a warm rim.
+    const lit = mix(0xffffff, tint, LOOK.roomTint);
+    const rim = LOOK.rim.day + (LOOK.rim.night - LOOK.rim.day) * night;
+    this.lara.setLight(multiply(lit, this.room.light ?? 0xffffff), rim);
   }
 
   update(_t, dt) {

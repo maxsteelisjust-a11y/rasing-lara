@@ -1,4 +1,5 @@
-// Settings sheet: time speed, fast-forward for testing, zoom, full screen, save status, test helpers and start over.
+// Settings sheet: time speed, fast-forward for testing, zoom, Lara size slider, full screen, save status,
+// test helpers and start over.
 import { state, SAVE_VERSION } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { clock } from '../core/clock.js';
@@ -6,6 +7,7 @@ import { saveGame, resetGame } from '../core/save.js';
 import { needs } from '../systems/needs.js';
 import { SPEEDS, FAST_FORWARD } from '../data/sky.js';
 import { ZOOMS } from '../data/camera.js';
+import { SIZE } from '../data/lara.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
@@ -27,6 +29,8 @@ export function openSettings() {
         <label class="row-toggle"><span>⏩ Fast-forward ×${FAST_FORWARD} <small>for testing day & night</small></span><input type="checkbox" id="ff"></label>
         <h3>Zoom</h3>
         <div class="seg" id="zooms">${ZOOMS.map((z) => `<button data-v="${z.id}"><b>${z.label}</b><small>${z.note}</small></button>`).join('')}</div>
+        <h3>Lara size <small class="hint">testing: tell Claude the number you like</small></h3>
+        <div class="row-range"><input type="range" id="size" min="${SIZE.min}" max="${SIZE.max}" step="${SIZE.step}"><b id="sizeVal"></b></div>
         <h3>Screen</h3>
         <div class="row-btn"><span>Full screen now</span><button id="fsNow">⛶ Full screen</button></div>
         <label class="row-toggle"><span>Go full screen on first tap <small>when the game opens</small></span><input type="checkbox" id="fsAuto"></label>
@@ -44,6 +48,9 @@ export function openSettings() {
         for (const b of body.querySelectorAll('#zooms button')) b.classList.toggle('on', b.dataset.v === state.settings.zoom);
         body.querySelector('#ff').checked = clock.fast;
         body.querySelector('#fsAuto').checked = state.settings.fullscreen;
+        const size = state.settings.laraSize ?? SIZE.base;
+        body.querySelector('#size').value = size;
+        body.querySelector('#sizeVal').textContent = `${Math.round(size * 100)}%${size === SIZE.base ? ' · default' : ''}`;
         body.querySelector('#saved').textContent = `Last saved ${ago(state.lastSaved)}`;
       };
       body.querySelector('#speeds').addEventListener('click', (e) => {
@@ -54,6 +61,12 @@ export function openSettings() {
         const b = e.target.closest('button'); if (!b) return;
         state.settings.zoom = b.dataset.v; bus.emit('view:zoom'); saveGame(); mark();
       });
+      body.querySelector('#size').addEventListener('input', (e) => {
+        const v = +e.target.value;
+        state.settings.laraSize = Math.abs(v - SIZE.base) < 0.001 ? null : v;
+        bus.emit('lara:size'); mark();
+      });
+      body.querySelector('#size').addEventListener('change', () => saveGame());
       body.querySelector('#ff').addEventListener('change', (e) => { clock.fast = e.target.checked; toast(clock.fast ? 'Fast-forward on ⏩' : 'Normal time'); });
       body.querySelector('#fsNow').addEventListener('click', () => fullscreen.enter());
       body.querySelector('#fsAuto').addEventListener('change', (e) => { state.settings.fullscreen = e.target.checked; saveGame(); });

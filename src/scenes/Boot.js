@@ -1,9 +1,11 @@
-// Boot scene: pretty loading screen, loads Lara's poses + worn accessories, makes small textures, then opens the room.
+// Boot scene: pretty loading screen, loads Lara's poses + worn accessories, makes small textures and her
+// room look (laraLook.js), then opens the room.
 import { queue } from '../core/assets.js';
 import { scenes } from '../core/scenes.js';
 import { state } from '../core/state.js';
 import { POSES } from '../data/lara.js';
 import { ACCESSORIES } from '../data/accessories.js';
+import { prepareLaraLook } from '../actors/laraLook.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -25,6 +27,7 @@ export class BootScene extends Phaser.Scene {
 
   create() {
     this.makeTextures();
+    prepareLaraLook(this);
     scenes.go(state.place);
   }
 

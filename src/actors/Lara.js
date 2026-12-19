@@ -1,31 +1,36 @@
-// Lara's rig: draws any pose with breathing, blinking, facing, hops, shadow, speech bubbles and
-// accessories pinned to each pose's anchor points (data/lara.js + data/accessories.js).
-import { POSES, BLINKS, SHADOW } from '../data/lara.js';
+// Lara's rig: draws any pose with breathing, blinking, facing, hops, size, soft contact shadow, warm rim
+// light, room light tint, speech bubbles and accessories pinned to each pose's anchors (data/lara.js +
+// data/accessories.js). The softened outline and rim pictures are made at start-up (laraLook.js).
+import { POSES, BLINKS, SHADOW, SIZE, LOOK } from '../data/lara.js';
 import { ACCESSORIES, SLOTS } from '../data/accessories.js';
 import { ensure } from '../core/assets.js';
+import { rimKey, makeShadow, softenAccessory } from './laraLook.js';
 
 const SLOT_ORDER = Object.keys(SLOTS).sort((a, b) => SLOTS[a].layer - SLOTS[b].layer);
-const SHADOW_W = 100;
+const SHADOW_W = 128;
 
 export class Lara extends Phaser.GameObjects.Container {
   constructor(scene, x, y) {
     super(scene, x, y);
     scene.add.existing(this);
     // Nesting: this (feet, depth scale) → breath (breathing) → hopper (hops/squash) → flip (facing).
-    this.shadow = scene.add.ellipse(0, -3, SHADOW_W, 18, 0x6b2f55, 0.22);
+    makeShadow(scene);
+    this.shadow = scene.add.image(0, -2, 'contact-shadow').setTint(LOOK.shadow.color).setAlpha(LOOK.shadow.alpha);
     this.breath = scene.add.container();
     this.hopper = scene.add.container();
     this.flip = scene.add.container();
     this.img = scene.add.image(0, 0, POSES.idle.img).setInteractive();
+    this.rim = scene.add.image(0, 0, '__DEFAULT').setBlendMode(Phaser.BlendModes.ADD).setVisible(false);
     this.parts = {};
     for (const slot of SLOT_ORDER) this.parts[slot] = scene.add.image(0, 0, '__DEFAULT').setVisible(false);
-    this.flip.add([this.img, ...SLOT_ORDER.map((s) => this.parts[s])]);
+    this.flip.add([this.img, this.rim, ...SLOT_ORDER.map((s) => this.parts[s])]);
     this.hopper.add(this.flip);
     this.breath.add(this.hopper);
     this.add([this.shadow, this.breath]);
     this.wear = {};
     this.facing = 1;
     this.tintColor = 0xffffff;
+    this.sizeMul = SIZE.base;
     this.setPose('idle');
     this.scheduleBlink();
   }
@@ -45,26 +50,42 @@ export class Lara extends Phaser.GameObjects.Container {
     this.shown = name;
     this.img.setTexture(p.img).setOrigin(0.5, p.foot ?? 1);
     this.img.input.hitArea.setTo(0, 0, this.img.width, this.img.height);
-    const s = p.h / this.img.height;
+    this.dh = p.h * this.sizeMul;
+    const s = this.dh / this.img.height;
     this.img.setScale(s);
     this.dw = this.img.width * s;
-    this.dh = p.h;
     this.flip.scaleX = p.faces === 'right' ? this.facing : 1;
     this.shadow.setScale((this.dw * (SHADOW[name] ?? 0.62)) / SHADOW_W);
+    this.updateRim();
     this.layout();
   }
 
   face(dir) {
     this.facing = dir < 0 ? -1 : 1;
-    if (POSES[this.shown].faces === 'right') this.flip.scaleX = this.facing;
+    if (POSES[this.shown].faces === 'right') { this.flip.scaleX = this.facing; this.updateRim(); }
+  }
+
+  /** Rim light picture for this pose; mirrored poses use the one lit from the other side. */
+  updateRim() {
+    const p = POSES[this.shown];
+    const key = rimKey(p.img, p.faces === 'right' && this.facing < 0 ? 'R' : 'L');
+    if (!this.scene.textures.exists(key)) { this.rim.setVisible(false); return; }
+    this.rim.setTexture(key).setOrigin(0.5, p.foot ?? 1).setScale(this.img.scaleX).setVisible(true);
+  }
+
+  /** Test slider in Settings: her size as a share of the pose table heights. */
+  setLaraSize(v) {
+    this.sizeMul = v || SIZE.base;
+    this.show(this.shown);
   }
 
   /** Put on a whole outfit {slot: accessoryId}. Loads any picture not loaded yet. */
   setWear(wear) {
     this.wear = { ...wear };
     const missing = Object.values(this.wear).filter(Boolean).map((id) => ACCESSORIES[id]?.img).filter(Boolean);
-    ensure(this.scene, missing).then(() => this.active && this.layout());
-    this.layout();
+    const ready = () => { if (!this.active) return; for (const k of missing) softenAccessory(this.scene, k); this.layout(); };
+    ensure(this.scene, missing).then(ready);
+    ready();
   }
 
   /** Pin each worn accessory to the current pose's anchor. */
@@ -93,7 +114,9 @@ export class Lara extends Phaser.GameObjects.Container {
     }
   }
 
-  setTintAll(color) {
+  /** The room's light on her: a tint over her and her accessories, and how bright her rim light is. */
+  setLight(color, rim) {
+    this.rim.setAlpha(rim);
     if (color === this.tintColor) return;
     this.tintColor = color;
     this.img.setTint(color);

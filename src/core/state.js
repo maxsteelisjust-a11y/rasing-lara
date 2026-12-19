@@ -18,7 +18,8 @@ export function freshState() {
     daddy: { coins: 25, level: 1, xp: 0 },
     bag: { accessories: [...STARTER_ACCESSORIES] },
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight
-    settings: { speed: 10, fullscreen: true, zoom: 'normal' }, // speed = game min per real min; fullscreen on first tap; zoom = data/camera.js
+    settings: { speed: 10, fullscreen: true, zoom: 'normal', laraSize: null }, // speed = game min per real min; fullscreen on
+    // first tap; zoom = data/camera.js; laraSize = test slider (null = SIZE.base in data/lara.js)
     place: 'bedroom',
     unlocked: { rooms: ['bedroom'] },
     notes: [],                          // bell notifications, newest first
