@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] Recolour all minigame feedback/UI sheets to owner's preferred lavender theme; flag superseded art for Claude — ART_WISHLIST
 - [ ] [Claude] Camera: less zoomed in (~70% of room width), dead-zone follow, Zoom setting Close/Normal/Wide — DESIGN §4.0
 - [ ] [Claude] Tap-to-move + hold-to-follow; remove drag-to-look from `src/scenes/Room.js` + `roomCamera.js` — DESIGN §4.0
 - [ ] [Claude] Lara ~20% smaller + depth scaling check; Lara size slider in Settings (test, then lock) — DESIGN §3.6
