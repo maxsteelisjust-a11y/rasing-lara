@@ -22,3 +22,5 @@ Reference only (in docs/reference/, not game art):
   "PERFECT!" timing, star counter). Adapt to our pastel look.
 - `visitor_speech_bubbles.jpg`: visitor dialogue look + voice (portrait + pastel bubble, framed panel).
   Use the style for visitor speech; Pomni (anxious, sweet) and Jax (smug prankster) lines show the tone.
+
+(See docs/ART_WISHLIST.md for art still needed.)

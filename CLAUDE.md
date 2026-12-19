@@ -21,6 +21,12 @@ Full design lives in DESIGN.md — read only the section you need.
 10. **Commit straight to `main`** with a clear message (solo project, no pull requests needed).
     Owner works from a phone: never ask them to run commands; do it yourself.
 11. Owner is a beginner: explain results in plain words, short, no jargon.
+12. **Art requests:** the owner makes new art with ChatGPT using a separate art kit (not in this repo).
+    Whenever work needs art that doesn't exist (a new room, props, poses, icons, a visitor, a day/night
+    version, fixes to size or colour), say so clearly at the END of your reply under **"Art needed"**:
+    what, how many, size relative to Lara, and which phase of the roadmap needs it. Also keep a running
+    list in `docs/ART_WISHLIST.md` (add new items, tick off processed ones). Don't block on missing art:
+    use a simple placeholder and keep going.
 
 ## Tech
 - Phaser 3 (vendored in `lib/phaser.min.js`), plain ES modules, **no build step**.
