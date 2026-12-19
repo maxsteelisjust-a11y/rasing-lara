@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Astra · Decorated floral crate
+Did: recreated the owner's photographed pink puppy crate in the soft pastel bed style, with rose-gold grille, matching open door, cushion, blanket, flowers, fairy lights, bow, small bunny and attached supplies. Staged the preferred source in the bedroom art inbox.
+Tested: visually reviewed artwork, checked alpha and Git blob hash against the PNG. No game code changed or phone test performed.
+Open: cleanup tinted regions between open door wires and edge halo; fit actual Lara pose and separate foreground/back layers as needed.
+For Claude: use crate body height around 2× Lara, not whole-door width for scale; see bedroom refresh README.
+Art needed: none.
+
 ## 2026-12-19 · Astra · Cuter bedroom beds
 Did: staged both additional cute bed concept sheets in `assets/incoming/bedroom_refresh/`: rosebud, cloud/moon and bunny; strawberry shortcake, lavender seashell and teddy bear. Six new alternatives, three per sheet; the earlier angled beds, five-pad plush shelf and blink candidates remain in the inbox.
 Tested: visually reviewed the latest concept sheet and checked both Git blob hashes against local source PNGs. Art-only upload; no runtime changes or phone test.
