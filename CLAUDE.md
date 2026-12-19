@@ -42,15 +42,17 @@ Full design lives in DESIGN.md — read only the section you need.
 index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
 src/core/             state, save, clock (day/night), event bus, asset loader, scene manager
-src/systems/          needs, (later: aging, skills, garden, quests, shop, battle…)
-src/actors/           Lara.js = Lara's rig (poses, accessories on anchors), brain.js = her behaviour
-src/scenes/           Boot (loading), Room (every home room, from data/rooms.js) + roomCamera;
+src/systems/          needs, decor (furniture picked per slot), (later: aging, skills, garden, quests, shop…)
+src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
+                      outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
+src/scenes/           Boot (loading), Room (every home room, from data/rooms.js) + roomCamera, roomInput
+                      (touch), roomProps (furniture in slots), roomBackdrop (shell, lanterns, particles);
                       special places (Park, Town, Trail…) get their own scene later
-src/ui/               HUD, bottom bar, sheets (dress-up, settings, bell), full screen (DOM + style.css)
-src/data/             all content tables (poses, accessories, needs, rooms, sky, speech, behaviours)
+src/ui/               HUD, bottom bar (Home first), sheets (dress-up, decorate, toys, settings, bell), full screen
+src/data/             all content tables (poses, accessories, needs, rooms, furniture, toys, camera, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
-assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, ui
+assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, particles, ui
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
 docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art
@@ -58,8 +60,10 @@ docs/MINIGAMES.md     minigame engine, mechanics, rating, feedback kit (read bef
 docs/TEAM.md          how helpers work together; docs/BOARD.md tasks, docs/LOG.md diary, docs/IDEAS.md ideas
 ART_GUIDE.md          look, palette, character-vs-world rule, how new art is made and processed
 ```
-Room art comes in pairs: `<room>_day` / `<room>_night`. fx sheets are 8 frames of 96×96.
-Full-screen layout: the canvas is as tall as the screen; rooms zoom to fill it and the camera follows Lara.
+Rooms = an empty shell pair (`<room>_shell_day` / `_night`) + furniture slots filled from data; props are sized
+as a share of Lara's height, never baked into the room. fx sheets are 8 frames of 96×96.
+Full-screen layout: the canvas is as tall as the screen; the camera shows ~70% of the room (Zoom setting)
+and only glides when Lara nears a screen edge.
 Accessories: only pastel pieces that match Light Lara (dark collars collar0–11 stay out of the game).
 
 ## Status
@@ -68,6 +72,10 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   accessories pinned per pose), behaviour brain (wanders, naps, sleeps in her den at night, talks when a
   need is low), needs with moods/conditions, save v2 (migrations, backup, autosave, offline catch-up),
   smooth clock with phases, HUD v2 + bell + dress-up + settings, full-screen layout with camera follow.
-- Astra (Dec 2026): offline phone build/release automation complete; matching bedroom day/night shell art, 27 separate bedroom decor/toy/bowl sprites, six kitchen decorations and five minigame feedback atlases (44 pieces) recoloured to owner's approved pearly lavender theme plus exact Good girl! hero, staged in inbox (not yet integrated); superseded pink atlas art archived outside runtime.
-- Next: Roadmap step 2 (care loop) in DESIGN.md §15.
+- Astra (Dec 2026): offline phone build/release automation complete; matching bedroom day/night shell art, 27 separate bedroom decor/toy/bowl sprites, six kitchen decorations and five minigame feedback atlases (44 pieces) recoloured to owner's approved pearly lavender theme plus exact Good girl! hero, all processed into the game by Claude; superseded pink atlas art archived outside runtime.
+- Session A (Dec 2026, Claude): camera (70% view, edge follow, Zoom setting), tap to walk / hold to be followed /
+  tap to pet, Lara 20% smaller + size slider + soft outline, room tint, shadow, rim light; art inbox processed
+  (429 images); rooms are shell + slots (bed, carpet, bowls, toy basket, 3 styles each, Decorate screen, all
+  unlocked for testing); toy basket (favourite toy, fetch, tug); Home button.
+- Next: Session B = care loop, kitchen, minigame engine (DESIGN.md §15 step 2, docs/MINIGAMES.md).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

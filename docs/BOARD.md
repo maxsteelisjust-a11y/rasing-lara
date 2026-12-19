@@ -3,23 +3,16 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Camera: less zoomed in (~70% of room width), dead-zone follow, Zoom setting Close/Normal/Wide — DESIGN §4.0
-- [ ] [Claude] Tap-to-move + hold-to-follow; remove drag-to-look from `src/scenes/Room.js` + `roomCamera.js` — DESIGN §4.0
-- [ ] [Claude] Lara ~20% smaller + depth scaling check; Lara size slider in Settings (test, then lock) — DESIGN §3.6
-- [ ] [Claude] Lara sits in the room: plum outline, room light tint, contact shadow, rim light — ART_GUIDE "Characters vs. world"
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
-- [ ] [Claude] Process the art inbox (`assets/incoming/`): den sheet, care/toy items, kitchen props, fx/icons, pixel bedroom, park — assets/incoming/README.md
 
 ## Next (roadmap step 2: care loop, house)
 - [ ] [ ] Minigame engine + feedback kit (praise bubbles from src/data/praise.js, combo, stars, no fail) + first mechanics; build before bath/brush/cooking — docs/MINIGAMES.md
-- [ ] [Claude] Room shell + slots system: rooms.js slots, furniture.js, swap sprites, tap handlers (basket, fridge, stove, table) — DESIGN §10.1
-- [ ] [Claude] Slots with 3 variants + unlock sources (shop / friendship / quest / explore); rug swap flattened to floor perspective — DESIGN §4.8, §10.1
+- [ ] [ ] Kitchen on the shell + slots (table, fridge, stove; tap handlers) — DESIGN §10.1 (needs square kitchen shell art)
+- [ ] [ ] Unlocks for decor: shop / friendship / quest / explore (data is in `furniture.js` `unlock`; everything owned for testing now) — DESIGN §4.8
+- [ ] [ ] More bedroom slots: wall art, lamp (art exists for wall art) — DESIGN §10.1
 - [ ] [ ] Bowls fill 50% only + cooldown; kitchen prompt when she needs more — DESIGN §4.8
-- [ ] [Claude] Home button (any room/park → bedroom) + hold-to-walk room edge slide — DESIGN §4.8
 - [ ] [ ] Fridge Market menu, food menu on stove/table with buy-missing, cooking minigame (full restore, star quality) — DESIGN §4.8, §9
-- [ ] [Claude] Toy basket: Lara pulls out a favourite toy; tap opens toy sheet → fetch/tug — DESIGN §10.1, §4.6
-- [ ] [Claude] Bedroom remake on the shell (needs shell + props art, see ART_WISHLIST); kitchen with table, fridge, stove — DESIGN §10.1
-- [ ] [ ] Room exits + smooth slide between rooms (bedroom ↔ living ↔ kitchen ↔ bathroom) — DESIGN §4.0, §6
+- [ ] [ ] Room exits + hold-to-walk edge slide between rooms (bedroom ↔ living ↔ kitchen ↔ bathroom) — DESIGN §4.0, §4.8, §6
 - [ ] [ ] Feeding + water bowl — DESIGN §4.1
 - [ ] [ ] Bath scene (scrub, rinse, towel, shake) — DESIGN §4.2
 - [ ] [ ] Brushing — DESIGN §4.3
@@ -44,6 +37,11 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Claude] Session A (Dec 2026): camera (70% view, edge follow, Zoom setting), tap-to-walk / hold-to-follow / tap-to-pet, Lara 20% smaller + size slider + soft outline, room tint, contact shadow, rim light
+- [x] [Claude] Art inbox processed: bedroom shell pair, 27 bedroom pieces, kitchen decor + props, fx, need icons, lavender feedback kit (429 images in manifest) (Dec 2026)
+- [x] [Claude] Room shell + slots system, 3 styles per slot, Decorate screen, carpets flattened to the floor, bedroom rebuilt on the shell (Dec 2026)
+- [x] [Claude] Toy basket: favourite toy on her own; toy sheet with fetch and tug (Dec 2026)
+- [x] [Claude] Home button on the bottom bar (Dec 2026)
 - [x] [Astra] Recoloured all 44 feedback/UI pieces in owner's preferred lavender theme; included exact approved Good girl! hero and archived the five superseded sheets (Dec 2026)
 - [x] [Astra] Generated art batch 3: 44 minigame feedback/UI pieces, six empty bowls and six kitchen decorations (art inbox; Dec 2026)
 - [x] [Astra] Generated 21 separate bedroom decor and toy sprites (art inbox; Dec 2026)
