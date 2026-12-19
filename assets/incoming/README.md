@@ -7,6 +7,8 @@ Never use the DARK versions on any sheet (Light Lara only).
 
 | File | What it is | Suggested use |
 |---|---|---|
+| bedroom_shell_day.png | Painted empty bedroom shell, 1254×1254, bright blue daytime sky and unlit lanterns | New modular bedroom day background; pair with bedroom_shell_night. Keep current live bedroom until slots and props are ready. |
+| bedroom_shell_night.png | Same painted empty bedroom shell, 1254×1254, indigo sky and glowing lanterns | Matching night room background; convert both to the same room-size WebP and check alignment during crossfade. |
 | kitchen_painted_night.png | Painted pink/gold kitchen, night, 4:3 | Replace/upgrade kitchen room (needs a day version or day tint; crop/extend to the room format) |
 | sheet_kitchen_props_painted.png | Painted kitchen props: double bowl stand, food/water bowl pairs, treat jar, canisters, mixing bowl, stand mixer, cookie tray, recipe book, stool, pantry shelf, island cart, utensil rack, tin, basket | Kitchen furniture + cooking minigame props (matches the painted kitchen) |
 | bedroom_pixel_day.png | Pixel-art bedroom (crate den, window seat, toy basket, bowls), true DAYTIME | Owner likes it. Candidate for a true day bedroom or a second bedroom style; compare with current bedroom and pick the one that fits best |

@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Astra · Bedroom shell artwork
+Did: Claimed bedroom shell artwork subtask after owner asked to follow Claude's art prompts. Used ART_GUIDE and DESIGN §10.1, the owner's furnished bedroom, Lara pose sheet and painted prop reference; generated matching empty painted bedroom backgrounds (night first, then day lighting edit). Uploaded `assets/incoming/bedroom_shell_night.png` and `bedroom_shell_day.png` (1254×1254), updated inbox & wishlist. Kept door, window, lanterns, built-in shelf/flowers, pink floor and fixed moon/rose decoration; removed loose bed/den, rug, bowls, basket and toys. Live art, manifest and gameplay unchanged.
+Tested: visually inspected both generated images and verified matching dimensions, PNG format and Git blob checksums. They are close composition matches, not guaranteed pixel-identical; check crossfade placement when integrating. No gameplay changes, so no new game test needed.
+For Claude: room-shell pair is in the inbox. Convert/resize together, generate manifest normally, and use with furniture slots once their sprites are ready. Do not replace active bedroom now or Lara will lose the baked-in furniture. Original seven inbox images still await processing.
+Art needed: bedroom den/bed (3 variants, thin room-colored outlines, sized about 2.5× Lara), rug x3, food bowl x3, water bowl x3, toy basket x3, toys sheet and remaining wishlist assets for the care loop.
+
 ## 2026-12-19 · Astra · Offline phone play build
 Did: Claimed and completed the play-build task. Added `tools/build_play.mjs`, `tools/test_play_build.mjs` and `.github/workflows/play-build.yml`. Game-changing pushes to main now build, test and update the [play-build release](https://github.com/maxsteelisjust-a11y/rasing-lara/releases/tag/play-build). The generated HTML stays out of Git (`dist/` ignored). First release contains 274 embedded assets, about 35 MiB. No gameplay or source art changed.
 Tested: Verified 306 source/asset files against Git blob hashes; built the real game and inspected a 412×880 offline Chrome screenshot, checked bedroom/HUD/portrait, no external asset requests or console errors, save + reload. GitHub Actions run 50529722385 passed all steps and uploaded `RaisingLara.html`.
