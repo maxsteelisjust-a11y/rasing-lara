@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Claude · Skills, cups, zones, combat plan
+Did: DESIGN rewritten: §5 skills (commands + Jump/Agility/Track/Dig/Swim/Performance, trained OUTSIDE in the park, tier gates via cups), §5.3 obstacle gates, §6.2 zone chain + dig spots + villager homes with teleport + friend quests + encounters, §8 combat (water/fire/grass triangle, light/dark, Gojo teaches Moon Energy, lounge incubator), §13 economy numbers (tunable), camera zoom (§4.0), lounge = cosy + incubator (owner yes). Board + wishlist updated.
+Open: Moon Energy vs summoned companion; original game's route logic must be read before building park/town travel.
+Art needed: park/zone/combat art listed under Later in ART_WISHLIST; house art still comes first
+
 ## 2026-12-19 · Astra · Complete bedroom decor and toy art
 Did: Generated five coordinated painted Light Lara sprite sheets from the art guide, bedroom shell, pose and painted prop references: three dens, three carpets, three filled food bowls, three filled water bowls, three toy baskets, six individual toys (ball, rope, bunny, duck, star, plush bear). Cropped into 21 named transparent PNGs in `assets/incoming/bedroom_decor/`; all original artworks use the blush/cream/lilac palette, soft outlines, roses, moons, bows and paws. Updated inbox, wishlist and board. Live art, manifest and gameplay unchanged.
 Tested: visually inspected a contact sheet of every cropped object against a pink background, checked dimensions and RGBA channels, and verified all 21 uploaded Git blob hashes against local PNGs. These are source sprites; no in-game placement test yet.

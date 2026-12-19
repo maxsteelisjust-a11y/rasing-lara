@@ -18,6 +18,14 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [ ] Day/night pair for the living room and bathroom in the painted style, if the owner wants them to match the kitchen — consistency
 - [ ] Park pixel scene DAY version (night exists in assets/incoming) — park step
 
-## Later
+## Later (park, zones, combat: don't make these before the house art is done)
+- [ ] Park scene DAY (night exists) with a clear PATH leaving toward town (one side) and toward the meadow (other), scenery that continues across the edges
+- [ ] Park training area props (hurdle, tunnel, cones, mat) + dog-show stage with crowd, judge table, scoreboard, rosettes (1st/2nd/3rd), trophies, cup banners
+- [ ] Zone backgrounds in order: Meadow (dense flowers), Woods, Deep woods, Lake, Hills. Each with an entrance and exit path, day and night if possible
+- [ ] Obstacle props: fallen log, dense flower thicket, stream with stepping stones, swinging branch, rolling rock, loose-soil patch, gate, cliff step
+- [ ] Dig-spot sparkle fx, treasure items, seed packets, eggs (6 colours), a nest/incubator for the lounge
+- [ ] Companion creatures: 5 starters (one per element water/fire/grass/light/dark), cute baby stage, matching the pastel style
+- [ ] Villager homes (Gojo's academy first), each with a path to it
+- [ ] Skill icons (Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance) in the items-sheet style
 - [ ] Visitor portraits (one pastel portrait per visitor, neutral/happy/annoyed) — visitors step
 - [ ] Town shop fronts (market, bakery, atelier, clinic, arena) — town step

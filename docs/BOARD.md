@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [ ] Camera: less zoomed in (~70% of room width), dead-zone follow, Zoom setting Close/Normal/Wide — DESIGN §4.0
 - [ ] [ ] Tap-to-move + hold-to-follow; remove drag-to-look from `src/scenes/Room.js` + `roomCamera.js` — DESIGN §4.0
 - [ ] [ ] Lara ~20% smaller + depth scaling check; Lara size slider in Settings (test, then lock) — DESIGN §3.6
 - [ ] [ ] Lara sits in the room: plum outline, room light tint, contact shadow, rim light — ART_GUIDE "Characters vs. world"
@@ -29,6 +30,12 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Content: foods table, more speech lines, daily wish — DESIGN §3.4, §4.1
 
 ## Later (roadmap steps 3–8)
+- [ ] Skills data + park training area: Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance minigames — DESIGN §5.1
+- [ ] Cups: staged dog-show on the park stage, tier gates on skill levels, prizes — DESIGN §5.2
+- [ ] `src/data/economy.js` with the tuning numbers + diminishing returns — DESIGN §13
+- [ ] Zones data (`zones.js`): Park → Meadow → Woods → Deep woods → Lake, skill-gated obstacles, dig spots, villager homes + teleport map, friend-quest item spawns — DESIGN §5.3, §6.2
+- [ ] Lounge: cosy room + egg incubator + companion swap — DESIGN §4.8, §8
+- [ ] Combat (later): encounter swirl, elements triangle + light/dark, Gojo teaches Moon Energy — DESIGN §8
 - [ ] Skills + training minigames — DESIGN §5
 - [ ] Park + first visitor (Gojo chain), dialogue panel — DESIGN §6, §7
 - [ ] Garden + cooking (+ cooking minigames) — DESIGN §9

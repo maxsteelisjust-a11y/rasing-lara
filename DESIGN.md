@@ -95,6 +95,9 @@ sound, Lara reaction pose, number pop.
   to the park (once unlocked). Exits are defined per room in `data/rooms.js` (edge or door zone → target).
 - **Autonomy stays on:** when Daddy isn't steering, her brain keeps choosing behaviours (wander, nap,
   eat, sniff, go to den). A Daddy command overrides it; autonomy resumes after a few idle seconds.
+- **Camera zoom (owner: too zoomed in on Lara):** rooms show about 70% of the room width (not a tight crop),
+  with a dead-zone so the camera only moves when she nears the screen edge. Outside places show wider still.
+  A Zoom setting (Close / Normal / Wide) lets the owner tune it; default Normal.
 - **Accessories must sit right on every pose.** In-game **Fitting room** (Settings): pick a pose + item,
   drag/pinch/rotate it into place, Save (stored in the save) and Copy (numbers to paste into
   `data/lara.js`). Poses where an item can't look right hide that slot rather than float.
@@ -152,35 +155,51 @@ Each room has ONE clear purpose, so the house has a daily rhythm:
 - **Unlocking variants:** every decor slot starts with 3 variants. More come from the shop (coins), friendship
   levels with visitors, quests, and exploring (finds on trails). Data: each furniture entry has `unlock:
   {shop: price} | {friend: name, level} | {quest: id} | {explore: place}` in `src/data/furniture.js`.
-- **Lounge (proposed, owner to confirm):** the *bonding + training* room. A sofa for cuddles (raises Bond and
-  happiness while she snuggles you), a TV for cosy "shows" (mood boost, hints about visitors), and a
-  **training corner** where skills are practised with simple lessons (links to §5). Gives the lounge its own
-  reason to visit without duplicating the kitchen or bedroom.
+- **Lounge (owner: a cosy place):** the comfort room. Sofa for cuddles (raises Bond and happiness), TV for
+  cosy shows, and the **egg incubator** shelf where eggs hatch and companions are swapped (§8).
+  Training is NOT here: it is outside in the park (§5).
 
 ## 5. Skills & training
-Each skill has levels 1–10. Training = a short rhythm/timing/gesture minigame that gets harder per level.
-Skills are **useful in the world**, not just numbers.
+Skills are **useful in the world**: they open paths, beat obstacles and win cups. Training happens
+**outside, in the park's training area** (owner decision), like the original game, never in the house.
 
-| Skill | Minigame | World use |
+**Skill levels 1–10, in three tiers (1–3, 4–6, 7–10).** Training raises XP inside a tier; to go past a
+tier's top level Lara must **win that skill's Cup** (§5.2). So cups gate skill growth, skills gate zones.
+
+### 5.1 The skills (starter list, easy to extend in `src/data/skills.js`)
+| Skill | How you train it (short minigame, harder per level) | Used in the world |
 |---|---|---|
-| Sit / Stay / Paw (Obedience) | timing taps on cue | visitor quests, competitions |
-| Agility | swipe to jump hurdles/tunnels | trail shortcuts, catch fetch mid-air |
-| Scent | follow the smell trail by sniff-puffs | find hidden items, trail paths |
-| Dig | rapid tap/rub in rhythm | garden planting, buried treasure |
-| Swim | hold-and-release strokes | lake area, water trails |
-| Performance | memory sequence of poses | Vox's "Lara Live" show, contests |
+| **Sit / Wait / Paw** (Manners) | tap on cue; Wait = hold still while distractions pass | stay on a pressure plate, wait while Daddy opens a gate, visitor quests |
+| **Come** (Recall) | call her back from a growing distance, timing tap as she runs | call her across gaps, lure her out of danger, recall in a cup |
+| **Jump** | swipe over logs/hurdles, rhythm | logs, ditches, low fences, shortcuts |
+| **Agility** | swipe left/right/duck through a mini course | dodge swinging branches, rolling rocks, wild critters |
+| **Track** (Scent) | follow a scent trail with sniff-puffs, avoid false trails | find the way through dense flowers/fog, reveal hidden dig spots |
+| **Dig** | rub/tap in rhythm without hitting the rock | dig spots, buried treasure, eggs, planting, ways under fences |
+| **Swim** | hold-and-release strokes against a current | rivers, the lake, water routes |
+| **Performance** | repeat a growing pose/trick sequence | cups, Vox's "Lara Live", town shows |
+Later skills can be added the same way (Moon Energy from Gojo, §8).
 
-Skill gates: e.g. Woodland trail needs Scent 2; Lake needs Swim 1; Cliff path needs Agility 5.
+### 5.2 Cups (dog-show tournaments in the park)
+Each skill has a ladder of cups: Puppy Cup → Garden Cup → Moon Cup → Star Cup (names editable). A cup is a
+staged show on a park stage (crowd, judge, scoreboard): 3 rounds of the skill's minigame, harder than
+training. Results: 1–3 rosettes → coins, decorations and accessories (prizes in `src/data/cups.js`). **Win a
+cup to lift the skill's level cap to the next tier.** Replays give smaller prizes. Each cup is harder than
+the last, same layout as the cups in the owner's original game.
 
----
+### 5.3 Skill gates in exploring (examples, edit in `src/data/zones.js`)
+- Log across the path → **Jump 2** · swinging branch / rolling rock → **Agility 3** · dense flowers →
+  **Track 2** · stream → **Swim 1** · gate that needs Daddy to pass first → **Wait 2** · lure Lara off a ledge
+  → **Come 3** · loose soil patch → **Dig 2** · high cliff path → **Agility 5 + Jump 5**.
+- Each obstacle states its skill + level; if she's too low the game says what she needs ("Lara needs Jump 2").
+- Sit/Stay obstacles are short, fun puzzles, never one-tap formalities.
 
 ## 6. World & progression
 **Unlock order (tutorial flows into progression):**
 1. **Bedroom** — hatch egg, pet, feed. 2. **Kitchen, bathroom** — wash, potty, cook later.
-3. **Living room** — toys, TV, decorating intro. 4. **Garden** — dig with Lara, plant.
-5. **Park** (meadow → fountain → woodland edge) — **first visitor**, fetch, competitions.
+3. **Lounge** — cosy room, **egg incubator**, companions (§4.8, §8). 4. **Garden** — dig with Lara, plant.
+5. **Park** (home door → park; training area, cup stage, **first visitor**, fetch).
 6. **Town** — Market, Furniture, Bakery, Atelier (clothes), Toys, Clinic, Arena, Job board.
-7. **Trails** — woodland → grove → lake → further regions, each gated by skills.
+7. **Trails** — from the park path: meadows → woods → deep woods → lake → hills…, each gated by skills (§5.3).
 
 **Build order (owner decision):** finish the **house** first (care loop, kitchen + cooking, bathroom,
 den, decorating basics), then the **park** (owner's chosen pixel park in assets/incoming), first visitor
@@ -195,9 +214,27 @@ woodland/grove/lake, town artisan/market/royal streets, lane.
 - **Jobs**: short shifts (bakery decorating, flower shop arranging, café serving) = coins + XP.
 - **Arena / competitions**: Obedience, Agility, Scent, Performance → medals & trophies for the display cabinet.
 
+### 6.1b Moving between places (owner: same logic as the original game)
+House ↔ Park ↔ Town, the way the original does it: front door → park; park exit → town; the same way back.
+The **Home button** always returns to the bedroom from anywhere. Place art must flow: a visible path leaves
+each scene toward the next (scenery continues across the edge). *Code session: read the original game's route
+logic once and copy it; do not invent a different one.*
+
 ### 6.2 Trails & exploring
-Side-scrolling or node map of scenes. Forage items (berry, feather, moonstone, rose), find eggs,
-encounter wild critters → battle with companions (§8). Energy/hunger drain here forces trips home.
+Zones in a chain, each its own scene and each opened by a skill gate (§5.3): **Park → Meadow → Woods → Deep
+woods → Lake → Hills** (extendable in `src/data/zones.js`). Inside a zone: forage items, **dig spots**
+(sparkle cracks, Animal-Crossing style: treasure, seeds, rare **eggs**), obstacles, hidden paths, villagers.
+- **Tracking** reveals hidden dig spots and paths; **Digging** opens them. Higher skill = rarer loot.
+- **Villager homes:** some zones hold a first meeting; others lead to a visitor's home. Once a home is
+  discovered, the player can **teleport to it** from the map to hang out. No walking the path again.
+- **Friendship quests:** as friendship grows, a friend may need help and quest items appear in zones (a lost
+  ribbon in the meadow, a rare flower in the woods). Spawns are data: `{zone, item, needs: friend+level}`.
+- **Energy and hunger drain** outside, so trips end with going home; Lara never faints, she gets sleepy and
+  wants to turn back.
+- **Encounters:** moving through wild areas has a small chance to trigger a battle (§8). Her **Track** skill
+  lowers the chance and lets her sniff out danger early.
+- **Camera:** places outside are shown **wider** than the house (see §4.0 camera note), so running doesn't
+  mean constant scrolling.
 
 ---
 
@@ -220,11 +257,21 @@ Each visitor has line pools in data (greeting, idle, gift liked/disliked, quest,
 
 ---
 
-## 8. Companions & battling
-- **Eggs** found on trails or quest rewards; hatch by keeping them warm (rub gesture — reuses egg tech).
-- Small cute creatures with a type (Bloom / Moon / Star / Water…), simple rock-paper-scissors.
-- **Battles**: turn-based, 3 moves each, Lara cheers (her bond boosts companions). Short and gentle — no gore.
-- Companions follow Lara around the house and appear in the journal.
+## 8. Companions & battling (design now, build later: keep it simple)
+- **Eggs** come from dig spots, trails, quests and cups. They hatch in the **Lounge incubator** (warm them with
+  a rub gesture; time + care). The lounge shows the egg shelf and lets the player swap which companion
+  travels with Lara.
+- **Elements:** 🌊 Water beats 🔥 Fire, 🔥 Fire beats 🌿 Grass, 🌿 Grass beats 🌊 Water (rock-paper-scissors).
+  ☀️ Light and 🌙 Dark are super-effective against each other and neutral to the other three.
+- **Battle:** short, turn-based, gentle (no gore). Lara + one companion vs a wild critter; each has 3 moves.
+  Lara's bond with her companion boosts it. Winning gives coins, small XP, sometimes an egg or seed.
+- **Encounter feel:** exploring can trigger a Pokémon-style swirl transition and a line like
+  "Oh no, Lara sniffed out danger!" → battle → swirl back. Escaping is always possible (Come / Agility help).
+- **Combat teacher (story):** after friendship with **Gojo**, he teaches Lara to channel **Moon Energy** (a
+  cute, cursed-energy-flavoured attack skill) at his academy / in the deep woods. A later option: she can
+  *summon* a spirit companion (Megumi-style shadow-plush) as an extra move. Both are open ideas; decide when
+  we reach combat.
+- Companions follow Lara in the house and appear in the journal.
 
 ---
 
@@ -291,10 +338,18 @@ painted into the shell, so anything can be changed, moved or made interactive.
 ---
 
 ## 13. Rewards & economy
-- **Coins** from jobs, competitions, quests, selling crops. **Hearts** (premium-feel currency, earned only) for rare items.
-- XP → Daddy level unlocks shop tiers & places.
-- Daily: login gift calendar, Lara's wish, visitor gift.
-- Collections: sticker album, trophies cabinet, plush shelf.
+- **Coins** from training (tiny), cups, jobs, quests, selling crops. **Hearts** (earned only) for rare items.
+- XP → Daddy level unlocks shop tiers & places. Skill XP raises skill levels (capped by cups, §5).
+- Daily: login gift, Lara's wish, visitor gift. Collections: sticker album, trophies, plush shelf.
+- **Tuning rule (keep gains slow):** all numbers live in `src/data/economy.js` so they can be tuned after
+  playtests. Starting values:
+  - Training session (~1–2 min): skill XP 10, coins 5, costs 10 energy. Level n needs 30×n XP, so level 1→2
+    is about 3 sessions and level 9→10 about 27. Energy limits her to roughly 8 sessions a day.
+  - **Diminishing returns:** after 3 sessions of the same skill in a day XP halves, she gets bored.
+  - Cups: coins 100 / 200 / 350 / 500 by cup, plus a decoration or accessory for 3 rosettes.
+  - Prices: snack 10, meal ingredients 20–60, decor 80–600, accessory 150–800. A first decor item
+    should take about 2 days of normal play. Jobs 30 coins per shift with a cooldown.
+  - Never reward more than about 1/3 of the next purchase per day, so there is always something to save for.
 
 ---
 
@@ -340,5 +395,7 @@ painted into the shell, so anything can be changed, moved or made interactive.
 
 ## 17. Open questions
 - Exact list of companions & types.
+- Combat details: Moon Energy vs summoned spirit companion; how many battle moves.
+- Exact order of zone art and which visitor lives in which zone.
 - Does Daddy appear on screen (hand only like `hand62`, or a character)?
 - Additional visitors to add later.
