@@ -1,10 +1,11 @@
-// Settings sheet: time speed, fast-forward for testing, full screen, save status, test helpers and start over.
+// Settings sheet: time speed, fast-forward for testing, zoom, full screen, save status, test helpers and start over.
 import { state, SAVE_VERSION } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { clock } from '../core/clock.js';
 import { saveGame, resetGame } from '../core/save.js';
 import { needs } from '../systems/needs.js';
 import { SPEEDS, FAST_FORWARD } from '../data/sky.js';
+import { ZOOMS } from '../data/camera.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
@@ -24,6 +25,8 @@ export function openSettings() {
         <h3>Time speed</h3>
         <div class="seg" id="speeds">${SPEEDS.map((s) => `<button data-v="${s.value}"><b>${s.label}</b><small>${s.note}</small></button>`).join('')}</div>
         <label class="row-toggle"><span>⏩ Fast-forward ×${FAST_FORWARD} <small>for testing day & night</small></span><input type="checkbox" id="ff"></label>
+        <h3>Zoom</h3>
+        <div class="seg" id="zooms">${ZOOMS.map((z) => `<button data-v="${z.id}"><b>${z.label}</b><small>${z.note}</small></button>`).join('')}</div>
         <h3>Screen</h3>
         <div class="row-btn"><span>Full screen now</span><button id="fsNow">⛶ Full screen</button></div>
         <label class="row-toggle"><span>Go full screen on first tap <small>when the game opens</small></span><input type="checkbox" id="fsAuto"></label>
@@ -38,6 +41,7 @@ export function openSettings() {
         <p class="ver">Save version ${SAVE_VERSION}</p>`;
       const mark = () => {
         for (const b of body.querySelectorAll('#speeds button')) b.classList.toggle('on', +b.dataset.v === state.settings.speed);
+        for (const b of body.querySelectorAll('#zooms button')) b.classList.toggle('on', b.dataset.v === state.settings.zoom);
         body.querySelector('#ff').checked = clock.fast;
         body.querySelector('#fsAuto').checked = state.settings.fullscreen;
         body.querySelector('#saved').textContent = `Last saved ${ago(state.lastSaved)}`;
@@ -45,6 +49,10 @@ export function openSettings() {
       body.querySelector('#speeds').addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;
         state.settings.speed = +b.dataset.v; saveGame(); mark();
+      });
+      body.querySelector('#zooms').addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        state.settings.zoom = b.dataset.v; bus.emit('view:zoom'); saveGame(); mark();
       });
       body.querySelector('#ff').addEventListener('change', (e) => { clock.fast = e.target.checked; toast(clock.fast ? 'Fast-forward on ⏩' : 'Normal time'); });
       body.querySelector('#fsNow').addEventListener('click', () => fullscreen.enter());

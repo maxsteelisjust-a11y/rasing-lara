@@ -50,6 +50,7 @@ export class RoomScene extends Phaser.Scene {
       bus.on('lara:hold', (on) => this.brain.hold(on)),
       bus.on('lara:showoff', () => this.brain.showOff()),
       bus.on('view:cover', (el) => this.cam.setCover(el)),
+      bus.on('view:zoom', () => this.cam.fit()),
     ];
     const refit = () => this.cam.fit();
     this.scale.on('resize', refit);
@@ -123,26 +124,15 @@ export class RoomScene extends Phaser.Scene {
 
   // ---- touch: stroke = petting, quick tap = happy hop -----------------------------------
   setupTouch() {
-    let down = null, travelled = 0, last = null, panning = false;
+    let down = null, travelled = 0, last = null;
     this.lara.img.on('pointerdown', (p) => { down = this.time.now; travelled = 0; last = { x: p.x, y: p.y }; });
-    this.input.on('pointerdown', (p, over) => {
-      if (over.includes(this.lara.img)) return;
-      panning = true; last = { x: p.x, y: p.y };
-    });
     this.input.on('pointermove', (p) => {
-      if (!p.isDown || !last) return;
-      if (panning) { // drag the room to look around; it drifts back to Lara after a moment
-        this.cam.look(p.x - last.x);
-        last = { x: p.x, y: p.y };
-        return;
-      }
-      if (down === null) return;
+      if (!p.isDown || !last || down === null) return;
       travelled += Phaser.Math.Distance.Between(last.x, last.y, p.x, p.y);
       last = { x: p.x, y: p.y };
       if (travelled > 70) { travelled = 0; this.brain.onStroke(p.worldX, p.worldY); }
     });
     this.input.on('pointerup', () => {
-      panning = false;
       if (down === null) return;
       const quick = this.time.now - down < 240 && travelled < 30;
       down = null;
