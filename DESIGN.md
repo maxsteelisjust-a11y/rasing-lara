@@ -1,0 +1,256 @@
+# Raising Lara — Design Document
+*Living document. Sections are numbered so a chat can say "do §5.2" and only read that part.*
+
+---
+
+## 1. Vision
+A cosy, pretty, touch-first pet simulator. Daddy raises Lara from an egg into a grown, skilled
+companion, decorates their home, grows a garden, befriends famous visitors and explores trails
+beyond the park. It should feel like a polished mobile app: every tap answers with motion,
+sparkle and sound.
+
+**Pillars**
+1. **Touch feels alive.** Nothing happens through a plain button if a gesture can do it.
+2. **Care matters.** Lara's needs pull you home; good care shapes who she becomes.
+3. **Always something to unlock.** New skill → new place → new visitor → new item.
+4. **Pretty and soft.** Pastel pink/lilac pixel art, lanterns, petals, moons, bows.
+5. **Easy to grow.** All content in data tables (see CLAUDE.md).
+
+**Audience:** female-leaning cosy-game players. **Not published.** Android APK at the end.
+
+---
+
+## 2. Core loop
+```
+ Wake up ─► Care (feed, wash, potty, brush) ─► Train skills ─► Go out (park/town/trail)
+    ▲                                                                   │
+    │      Decorate, dress up, cook, garden  ◄── coins, items, seeds ◄──┘
+    └──── Sleep (day ends, Lara grows a little) ◄── needs run low, come home
+```
+- **Minute loop:** a gesture interaction (scrub, feed, fetch) with instant juicy feedback.
+- **Session loop (5–15 min):** fill needs → do 1–2 activities → earn coins/XP → spend.
+- **Day loop:** visitors rotate, garden grows, daily wish from Lara, daily reward.
+- **Long loop:** age stages, skill mastery, visitor friendship stories, house & town upgrades,
+  companion collection.
+
+---
+
+## 3. Lara
+
+### 3.1 Needs (0–100, drain in real time, slower while app closed, never kill her)
+| Need | Drains from | Refilled by | Low effect |
+|---|---|---|---|
+| Hunger | time, play, training | feeding, cooking | sad, slower training |
+| Thirst | time, play | water bowl | sluggish |
+| Energy | play, training, exploring | sleep, naps, certain food | refuses activities, "Exhausted" |
+| Hygiene | time, garden/digging, trails | bath, brush | dirt sprites, sickness risk |
+| Bladder | eating/drinking | potty (toilet / garden) | accident → hygiene + mood hit |
+| Fun | time | play, toys, visitors | bored, wanders |
+| Affection | time | petting, praise, carry | sulks |
+
+**Mood** = weighted average → drives idle poses, speech bubbles and XP multiplier.
+
+### 3.2 Conditions
+- **Sick** (low hygiene or hunger for long): sneezes, lower stats; cure = medicine from Town clinic or herbal tea from garden.
+- **Exhausted:** energy 0 → refuses activities, naps where she stands.
+- **Dirty:** visible mud/leaf overlays that wash off where you scrub.
+- **Overjoyed:** all needs high → sparkle aura, bonus XP.
+
+### 3.3 Ages
+Egg → Puppy → Young → Grown (+ late "Awakened" winged form as an ultimate unlock — art exists).
+Growth is driven by days cared-for, not raw time. **Care quality shapes traits** (Tamagotchi style):
+e.g. lots of training → *Athletic*, lots of petting → *Cuddly*, garden time → *Nature-lover*.
+Traits change idle animations, dialogue and small bonuses. A **Growth Book** shows all forms/traits.
+
+### 3.4 Personality touches
+- Daily **wish** ("I want to dig!", "Can we see Gojo?") → bonus reward when granted.
+- Reacts differently to touch zones: head pat, ear scratch, chin, belly rub (rolls over), tail (startled).
+- Remembers favourite food/toy; follows Daddy's finger when bored.
+
+### 3.5 Look & dress-up
+- Accessory slots: **neck** (collars ×24 exist), **head** (ribbon, tiara, halo, clip), **back** (wings, cape), **fur style** (fur front/side pieces).
+- Accessories attach to anchor points per pose (data table), so every pose stays dressed.
+- Dye/colour variants later.
+
+---
+
+## 4. Interactions (the heart of the game)
+Every interaction: **gesture → continuous feedback → finish flourish → reward pop.**
+Feedback toolkit: squash & stretch, particles (fx sheets), screen-soft shake, haptics (APK),
+sound, Lara reaction pose, number pop.
+
+### 4.1 Feeding
+Bowl slides in; drag food item from a tray to the bowl or straight to her mouth. She leans in,
+chomps (crumbs fx), tail wags faster as hunger fills. Favourite foods = hearts; disliked = funny face.
+Water: tap bowl to fill (pour animation), she laps (splash fx).
+
+### 4.2 Bath (mini-scene in bathroom)
+1. Drag Lara into tub. 2. **Scrub** with soap: foam builds where your finger moves (paint mask), dirt
+clears. 3. **Rinse** with shower head: drag to wash foam away. 4. **Towel** rub. 5. She **shakes**
+(rinse_shake fx) and sparkles. Score = coverage %, bonus for full coverage.
+
+### 4.3 Brushing
+Brush follows finger along her fur; strokes in the right direction give glints and tangles pop off.
+
+### 4.4 Potty
+Toilet in bathroom/garden. When bladder high she does a little dance; carry her there in time.
+
+### 4.5 Sleep
+Tap the lamp → room dims, crossfade to night tint, dream bubbles show what she dreams about
+(hints at today's memory). Holding a finger on her = cuddle bonus.
+
+### 4.6 Play & fetch
+Flick the ball; physics arc; she chases, catches mid-air if her *Agility* skill is high, returns it.
+Toys: ball, rope (tug of war: hold and pull), bunny, duck (squeak).
+
+### 4.7 Petting
+Hold and stroke — affection fills along stroke length; zone-specific reactions (see 3.4).
+
+---
+
+## 5. Skills & training
+Each skill has levels 1–10. Training = a short rhythm/timing/gesture minigame that gets harder per level.
+Skills are **useful in the world**, not just numbers.
+
+| Skill | Minigame | World use |
+|---|---|---|
+| Sit / Stay / Paw (Obedience) | timing taps on cue | visitor quests, competitions |
+| Agility | swipe to jump hurdles/tunnels | trail shortcuts, catch fetch mid-air |
+| Scent | follow the smell trail by sniff-puffs | find hidden items, trail paths |
+| Dig | rapid tap/rub in rhythm | garden planting, buried treasure |
+| Swim | hold-and-release strokes | lake area, water trails |
+| Performance | memory sequence of poses | Vox's "Lara Live" show, contests |
+
+Skill gates: e.g. Woodland trail needs Scent 2; Lake needs Swim 1; Cliff path needs Agility 5.
+
+---
+
+## 6. World & progression
+**Unlock order (tutorial flows into progression):**
+1. **Bedroom** — hatch egg, pet, feed. 2. **Kitchen, bathroom** — wash, potty, cook later.
+3. **Living room** — toys, TV, decorating intro. 4. **Garden** — dig with Lara, plant.
+5. **Park** (meadow → fountain → woodland edge) — **first visitor**, fetch, competitions.
+6. **Town** — Market, Furniture, Bakery, Atelier (clothes), Toys, Clinic, Arena, Job board.
+7. **Trails** — woodland → grove → lake → further regions, each gated by skills.
+
+**Locations art available:** bedroom, living, kitchen, bathroom, 2 gardens, park meadow/fountain/
+woodland/grove/lake, town artisan/market/royal streets, lane.
+
+### 6.1 Town
+- **Shops** sell food, furniture, accessories, toys, seeds, medicine. Stock rotates daily.
+- **Jobs**: short shifts (bakery decorating, flower shop arranging, café serving) = coins + XP.
+- **Arena / competitions**: Obedience, Agility, Scent, Performance → medals & trophies for the display cabinet.
+
+### 6.2 Trails & exploring
+Side-scrolling or node map of scenes. Forage items (berry, feather, moonstone, rose), find eggs,
+encounter wild critters → battle with companions (§8). Energy/hunger drain here forces trips home.
+
+---
+
+## 7. Visitors (famous characters, stay true to personality)
+Each visitor: friendship 0–10 hearts, gift likes/dislikes, a quest chain, heart scenes at 2/4/6/8/10,
+signature mini-activity and a plush reward.
+
+| Visitor | Personality | Role / activity |
+|---|---|---|
+| **Gojo** | cocky, playful, protective, overwhelmingly strong | training mentor/rival; throws orbs for fetch, infinity-sparkle |
+| **Mahito** | curious, mischievous trickster, unsettling grin | prank quests (hides items, swaps decor), puzzles |
+| **Vox** | vain TV showman, glitchy when annoyed | "Lara Live" performance show, sells premium items |
+| **Pomni & Jax** | Pomni anxious & sweet, Jax smug prankster | circus minigames, chaos events |
+| **Pierrot** | theatrical gentle clown | juggling, gifts, storytelling |
+
+Visitors appear by day/location/progress. First visitor arrives when the Park unlocks.
+Later: more visitors added by data only.
+
+---
+
+## 8. Companions & battling
+- **Eggs** found on trails or quest rewards; hatch by keeping them warm (rub gesture — reuses egg tech).
+- Small cute creatures with a type (Bloom / Moon / Star / Water…), simple rock-paper-scissors.
+- **Battles**: turn-based, 3 moves each, Lara cheers (her bond boosts companions). Short and gentle — no gore.
+- Companions follow Lara around the house and appear in the journal.
+
+---
+
+## 9. Garden & cooking
+- **Garden loop:** till soil (swipe hoe) → Lara digs hole (Dig skill) → plant seed → water (tilt can,
+  droplets) → grows over real hours with stages → harvest (pluck gesture).
+- Crops: berries, carrots, pumpkins, mint, roses, moonflowers…
+- **Cooking** in kitchen: combine 2–3 ingredients by dragging into the bowl/mixer → recipe book fills.
+  Cooked meals refill more and give buffs (energy, fun, skill XP).
+
+---
+
+## 10. Home decorating
+Decorate mode (like My Tamagotchi Forever): pick a room slot (wall, floor, bed, sofa, lamp, bowl…),
+swipe through owned/buyable variants, live preview, buy & place. Later: free placement of small décor.
+
+---
+
+## 11. Day / night & weather
+- Game clock: 1 real minute = 10 game minutes by default (setting).
+- Smooth phases: dawn → day → dusk → night with crossfade between `_day` / `_night` art plus a
+  colour overlay. Lanterns glow at night, fireflies & stars, petals by day.
+- Weather (later): rain on windows (fx exists), snow, cherry blossom season. Seasonal events
+  (Winter Festival, Valentine's, Spring Bloom).
+
+---
+
+## 12. UI & Journal
+- **HUD:** compact need rings around a Lara portrait, coins, day/time, notification bell.
+- **Bottom bar:** Care · Play · Train · Map · Bag · Journal.
+- **Journal (scrapbook style):** Lara's profile & traits, Skills, Friends (visitors), Collection
+  (items, recipes, companions), Memories (auto-snapshots of special moments), Quests, Growth Book.
+- Style: rounded cards, soft shadows, serif headings, pink/lilac/cream palette, gentle bounce on open.
+
+---
+
+## 13. Rewards & economy
+- **Coins** from jobs, competitions, quests, selling crops. **Hearts** (premium-feel currency, earned only) for rare items.
+- XP → Daddy level unlocks shop tiers & places.
+- Daily: login gift calendar, Lara's wish, visitor gift.
+- Collections: sticker album, trophies cabinet, plush shelf.
+
+---
+
+## 14. Tech architecture (see CLAUDE.md for rules)
+- Phaser 3 scenes for places; HTML/CSS overlay for UI.
+- Event bus decouples systems (`needs:changed`, `clock:phase`, `lara:react`).
+- Assets loaded **per scene** from the manifest (fast start, low memory).
+- Data tables: `items, foods, accessories, furniture, visitors, quests, skills, rooms, recipes, crops, companions`.
+- Save versioning + migrations; autosave every 10 s and on hide.
+- APK: Capacitor, haptics plugin, local notifications ("Lara is hungry!").
+
+---
+
+## 15. Roadmap
+| Step | Scope | Done when |
+|---|---|---|
+| **1 Foundation** | state, save, clock + day/night, scene manager, asset loader, Lara rig (idle/blink/breathe, poses), accessories anchoring, HUD v2, bedroom | Lara lives in the bedroom, needs drain, time passes smoothly, save works |
+| **2 Care loop** | feeding, water, bath scene, brush, potty, sleep, petting zones, sickness, egg hatch, ages | all care feels juicy and needs matter |
+| **3 Skills** | training framework + 3 skills, level scaling | skills level up and gate something |
+| **4 Park & first visitor** | map, park scenes, fetch, visitor system + Gojo chain | first visitor story playable |
+| **5 Garden & cooking** | crops, tools, recipes | food grown → cooked → fed |
+| **6 Town** | shops, decorating mode, jobs, competitions | economy loop works |
+| **7 Trails** | exploring, forage, eggs, companions, battles | first trail region complete |
+| **8 Polish & APK** | sound, haptics, notifications, Capacitor build | APK installs on Samsung |
+
+---
+
+## 16. Idea backlog (from popular cosy/pet games)
+- Tamagotchi-style **care-shaped evolution** + Growth Book. ✔ planned
+- Stardew-style **heart events** & gift preferences. ✔ planned
+- Animal Crossing **daily rotating visitors** & seasonal events.
+- Sims-style **wishes**.
+- Nintendogs **trick teaching** by gesture shapes (draw a circle = spin).
+- Neopets/Pokémon **egg hatching** & companion dex.
+- **Photo mode** with frames & stickers → saves to phone (APK).
+- **Lara's diary** written in her voice at day's end.
+- **Dream sequences**: tiny dream minigame while sleeping.
+- **Weather & seasons** with outfits that suit them.
+- **Achievements** wall with badge art (exists).
+
+## 17. Open questions
+- Exact list of companions & types.
+- Does Daddy appear on screen (hand only like `hand62`, or a character)?
+- Additional visitors to add later.

@@ -1,0 +1,31 @@
+/* Look of the HTML overlay: pastel pink/lilac, soft cards, gentle motion. */
+:root{--cream:#fff7fb;--pink:#f7c6dc;--rose:#d9789f;--plum:#7a3b66;--lilac:#c9b3f0;--shadow:0 4px 14px #b0507a33}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:linear-gradient(#fbe4ef,#ead9f5);font:15px/1.2 "Trebuchet MS",system-ui,sans-serif;color:var(--plum);overscroll-behavior:none;user-select:none}
+#app{height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#hud{padding:10px 12px 6px}
+.top{display:flex;align-items:center;gap:10px}
+.portrait{width:52px;height:52px;border-radius:50%;background:var(--cream);border:3px solid var(--pink);box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center}
+.portrait img{width:120%;margin-top:14px}
+.who{flex:1;display:flex;flex-direction:column}
+.who b{font:700 21px Georgia,serif}
+#clock{font-size:12px;opacity:.8;cursor:pointer;padding:2px 0}
+#clock.fast{color:var(--rose);font-weight:700}
+.coins{background:var(--cream);border:2px solid var(--pink);border-radius:20px;padding:6px 12px;font-weight:700;box-shadow:var(--shadow)}
+.needs{display:flex;justify-content:space-between;margin-top:8px;gap:4px}
+.need{position:relative;width:42px;height:42px;display:grid;place-items:center;background:var(--cream);border-radius:50%;box-shadow:var(--shadow)}
+.need svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.need circle{fill:none;stroke-width:3.5}.need .track{stroke:#f3dbe7}.need .fill{stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.need span{font-size:17px}
+.need.low{animation:wobble 1.2s infinite}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+#stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#game{width:100%;height:100%}
+#game canvas{border-radius:22px;box-shadow:0 8px 30px #9a3e6a40}
+#toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;background:#fff7fbee;border:2px solid var(--pink);padding:9px 16px;border-radius:18px;font-weight:700;box-shadow:var(--shadow);transition:.3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#bar{display:flex;gap:6px;padding:8px 10px 12px}
+#bar button{flex:1;border:0;background:var(--cream);border-radius:16px;padding:7px 0 5px;box-shadow:var(--shadow);color:var(--plum);display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
+#bar button span{font-size:22px}#bar button small{font-size:11px;font-weight:700}
+#bar button.pop{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}

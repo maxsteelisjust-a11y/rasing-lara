@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Entry page: loads Phaser, the UI overlay and src/main.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f7dcea">
+<title>Raising Lara</title>
+<meta name="claude:search" content="A cosy pastel pet simulator game where you raise Lara, a pink fluffy puppy, in a decorated bedroom. Pet and tap her for reactions, watch her needs, and see the room shift smoothly between day and night. Similar to Tamagotchi and virtual pet games.">
+<link rel="icon" href="assets/lara/happy.webp">
+<link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud"></header>
+  <div id="stage"><div id="game"></div><div id="toast"></div></div>
+  <nav id="bar"></nav>
+</div>
+<script src="lib/phaser.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
