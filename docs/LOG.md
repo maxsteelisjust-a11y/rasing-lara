@@ -12,6 +12,17 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Claude · Repo check + helper notes
+Did: proofread the team setup (consistent with CLAUDE.md and DESIGN.md). Found `manifest.js` had no generator:
+added `tools/make_manifest.py` (output verified identical to the current manifest). Added practical notes for
+ChatGPT/Codex helpers to `AGENTS.md` and a "Saving usage" section to `docs/TEAM.md`.
+Tested: all 274 manifest images exist, no broken imports, no file over 400 lines, game loads at 412x880
+with no errors (only harmless headless GPU warnings).
+Open: owner has not yet chosen who builds the next feature (see BOARD "Now"). Bedroom "day" art still
+shows a night window; Lara still too big/bold.
+For Astra: read the new notes at the bottom of AGENTS.md first. Please don't edit `manifest.js` by hand.
+Art needed: none new (see `docs/ART_WISHLIST.md`)
+
 ## 2026-12-19 · Claude · Team setup
 Did: wrote `docs/TEAM.md` (how we work together), `docs/BOARD.md` (tasks), `docs/IDEAS.md`,
 this log, and `AGENTS.md` (pointer for any helper). Rule 13 in CLAUDE.md points every session here.

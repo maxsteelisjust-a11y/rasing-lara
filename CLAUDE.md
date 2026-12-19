@@ -49,6 +49,7 @@ src/scenes/           Boot (loading), Room (every home room, from data/rooms.js)
 src/ui/               HUD, bottom bar, sheets (dress-up, settings, bell), full screen (DOM + style.css)
 src/data/             all content tables (poses, accessories, needs, rooms, sky, speech, behaviours)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
+tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, ui
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)

@@ -31,5 +31,6 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Claude] `tools/make_manifest.py` regenerates `assets/manifest.js` (Dec 2026; the manifest said "generated" but no script existed)
 - [x] [Claude] Step 1 Foundation: rig, needs, save v2, clock, HUD v2, full screen (Dec 2026)
 - [x] [Claude] Design notes: controls, build order, art guide, art inbox (Dec 2026)

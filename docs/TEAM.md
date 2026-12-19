@@ -99,3 +99,13 @@ visitor dialogue), the play-build Action, or reviewing and testing the other's l
 - No console errors. Save still loads (bump the save version + add a migration if the save changed).
 - Board ticked, log entry written, "Art needed" listed if any.
 - Explain results to the owner in plain, short words.
+
+---
+
+## 5. Saving usage (each helper has its own limit)
+- Claude and ChatGPT/Codex are paid separately; neither drains the other. Don't waste your own.
+- Read the **newest 3 entries** of `docs/LOG.md` only, not the whole file. When the log passes ~15
+  entries, roll the oldest into a short "Earlier work" summary at the bottom (add, don't lose facts).
+- Read `DESIGN.md` by section number, never the whole file.
+- One feature per session. Stop when it is done and logged; start a fresh session for the next one.
+- Generated or large files (`assets/manifest.js`, `lib/phaser.min.js`, images) are never read in full.
