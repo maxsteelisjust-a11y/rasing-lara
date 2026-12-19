@@ -81,6 +81,18 @@ Every interaction: **gesture → continuous feedback → finish flourish → rew
 Feedback toolkit: squash & stretch, particles (fx sheets), screen-soft shake, haptics (APK),
 sound, Lara reaction pose, number pop.
 
+### 4.0 Controls, movement & autonomy (owner decision, Dec 2026)
+- **Tap to move:** tap the floor → Lara walks there. **Hold to move:** she follows Daddy's finger while held.
+  Tap/stroke ON Lara = pet/interact (unchanged). No drag-to-look camera; the camera follows Lara.
+- **Rooms flow like the original game:** walking her to a room's edge or door slides smoothly into the
+  next room (bedroom ↔ living ↔ kitchen ↔ bathroom, living → garden). The **front door** leads outside
+  to the park (once unlocked). Exits are defined per room in `data/rooms.js` (edge or door zone → target).
+- **Autonomy stays on:** when Daddy isn't steering, her brain keeps choosing behaviours (wander, nap,
+  eat, sniff, go to den). A Daddy command overrides it; autonomy resumes after a few idle seconds.
+- **Accessories must sit right on every pose.** In-game **Fitting room** (Settings): pick a pose + item,
+  drag/pinch/rotate it into place, Save (stored in the save) and Copy (numbers to paste into
+  `data/lara.js`). Poses where an item can't look right hide that slot rather than float.
+
 ### 4.1 Feeding
 Bowl slides in; drag food item from a tray to the bowl or straight to her mouth. She leans in,
 chomps (crumbs fx), tail wags faster as hunger fills. Favourite foods = hearts; disliked = funny face.
@@ -225,6 +237,9 @@ swipe through owned/buyable variants, live preview, buy & place. Later: free pla
 - Data tables: `items, foods, accessories, furniture, visitors, quests, skills, rooms, recipes, crops, companions`.
 - Save versioning + migrations; autosave every 10 s and on hide.
 - APK: Capacitor, haptics plugin, local notifications ("Lara is hungry!").
+- **Play builds (owner plays from phone files):** a GitHub Action builds `RaisingLara.html`, one
+  self-contained file (code + images inlined, generated, never hand-edited) and attaches it to the
+  repo's **latest Release**. Download on phone → open from Files. Later the same Release carries the APK.
 
 ---
 
