@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Astra · Art batch 3: feedback kit and bowl states
+Did: generated 56 original Light Lara art pieces in seven sheets using ART_GUIDE, the owner's earlier art kit, MINIGAMES.md and matching game refs. Five source atlases (44 minigame feedback/UI pieces) are in `assets/incoming/minigame_feedback/`; six individually cropped empty food/water bowl sprites in `assets/incoming/bedroom_decor/` and six kitchen mats/wall art sprites in `assets/incoming/kitchen_decor/`. Palette follows the room/UI refs, with cream/sage/butter kitchen accents. Updated board, wishlist and art inbox with the full atlas layout and caveats. Used the repo feedback spec because the separate owner's art batch 3 document was not found in the accessible files.
+Tested: visually inspected all seven sheets and individual cropped bowl/kitchen sprites on a pink background, checked RGBA channels, exact bowl crop sizes against filled versions, counted content and verified all 17 Git blob hashes. No gameplay or manifest changes.
+Open: these are source art, not yet installed in the playable build. Bowl exterior/alignment is close rather than pixel-identical. Some UI interiors are tinted, not fully hollow; use decorative skins with live game-drawn progress/score/hit windows. UI sheets need careful individual slicing (not a blind equal grid), conversion and phone-size review. 
+For Claude: the exact atlas layouts and cropping notes are in the inbox README. All requested feedback art exists; use dynamic praise text on twelve blank shapes and optional hero art. Empty bowls are matching-size partners for the filled ones, use common anchors. Kitchen decoration sprites are already separate. Cooking-step icons are NOT substitutes for standalone cooking props.
+Art needed: remaining house assets (kitchen shell and interactive props, food ingredients/plates/snacks, cooking props/fx, bath and lounge) and later park/zone art per wishlist.
+
 ## 2026-12-19 · Claude · Repo review + minigame design
 Did: reviewed repo after Astra's work (build Action, bedroom shell, 21 decor sprites: all fine). Moved 3 unused 1.2k source atlases (~8 MB) from assets/items to docs/reference/art_sources, so the phone build gets smaller; manifest regenerated (271 images, none missing). Fixed stale TEAM.md "where to play", removed a duplicate BOARD line, added empty-bowl + feedback-kit art to the wishlist. New docs/MINIGAMES.md (researched mechanics, shared engine, rating, feedback kit) + DESIGN §4.9 + BOARD task.
 Tested: manifest check, no code changed.

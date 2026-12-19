@@ -9,7 +9,9 @@ Never use the DARK versions on any sheet (Light Lara only).
 |---|---|---|
 | bedroom_shell_day.png | Painted empty bedroom shell, 1254×1254, bright blue daytime sky and unlit lanterns | New modular bedroom day background; pair with bedroom_shell_night. Keep current live bedroom until slots and props are ready. |
 | bedroom_shell_night.png | Same painted empty bedroom shell, 1254×1254, indigo sky and glowing lanterns | Matching night room background; convert both to the same room-size WebP and check alignment during crossfade. |
-| `bedroom_decor/` | 21 separate transparent painted PNG sprites: three dens, carpets, filled food bowls, filled water bowls and toy baskets, plus six toys | New bedroom's customisable slots, basket and fetch/tug. See notes below; already sliced, not yet converted or wired into the live game. |
+| `bedroom_decor/` | 27 separate transparent painted PNG sprites: three each of dens, carpets, filled food bowls, filled water bowls and toy baskets; six toys; six matching empty bowls | New bedroom's customisable slots, bowl refill states, basket and fetch/tug. See notes below; already sliced, not yet converted or wired into the live game. |
+| `kitchen_decor/` | Six separate transparent PNGs: 3 mats (cream rose, sage bows, butter moon) and 3 framed wall art pieces (botanical rose, lilac moon, tea and roses) | Kitchen customisation. Already sliced; place mats in floor perspective and wall pictures at sensible height. |
+| `minigame_feedback/` | Five transparent atlas PNGs, 44 feedback/UI pieces: 12 blank praise bubbles, 8 feedback effects/badges, 9 awards, 9 mechanics UI pieces, 6 cooking step icons | Shared minigame engine; see layout below. Slice carefully, convert to WebP, draw dynamic text and animations in code. |
 | kitchen_painted_night.png | Painted pink/gold kitchen, night, 4:3 | Replace/upgrade kitchen room (needs a day version or day tint; crop/extend to the room format) |
 | sheet_kitchen_props_painted.png | Painted kitchen props: double bowl stand, food/water bowl pairs, treat jar, canisters, mixing bowl, stand mixer, cookie tray, recipe book, stool, pantry shelf, island cart, utensil rack, tin, basket | Kitchen furniture + cooking minigame props (matches the painted kitchen) |
 | bedroom_pixel_day.png | Pixel-art bedroom (crate den, window seat, toy basket, bowls), true DAYTIME | Owner likes it. Candidate for a true day bedroom or a second bedroom style; compare with current bedroom and pick the one that fits best |
@@ -20,7 +22,21 @@ Never use the DARK versions on any sheet (Light Lara only).
 
 ### Bedroom decor handoff
 
-The `bedroom_decor/` folder contains three coordinated Light Lara palettes (01 rose/paw, 02 cream/roses or bows, 03 lilac/moon) and separate `toy_ball`, `toy_rope`, `toy_bunny`, `toy_duck`, `toy_star`, `toy_bear` PNGs. Each image has alpha and a soft, local contact shadow; carpets are drawn top-down for perspective placement. Dens: open rose cage with lanterns, cream rose canopy, lilac crescent nest. Baskets include toys peeking out. Bowl sprites depict the filled state; empty/partial state art or overlays may be required by the care mechanic. Use anchors and scales from DESIGN §10.1 (bed ≈2.5× Lara, bowl ≈¼× Lara, basket ≈1× Lara). Convert and place under the appropriate asset group, generate manifest, and test at phone size with the new shell. Check the cage variant against the original before replacing `den3`. Do not stretch all objects to a uniform size or bake them back into the room.
+The `bedroom_decor/` folder contains three coordinated Light Lara palettes (01 rose/paw, 02 cream/roses or bows, 03 lilac/moon) and separate `toy_ball`, `toy_rope`, `toy_bunny`, `toy_duck`, `toy_star`, `toy_bear` PNGs. Each image has alpha and a soft, local contact shadow; carpets are drawn top-down for perspective placement. Dens: open rose cage with lanterns, cream rose canopy, lilac crescent nest. Baskets include toys peeking out. Filled bowl sprites now have corresponding `*_empty.png` partners cropped identically from the matching edited atlas. Sizes match the filled versions; art is very close, but not guaranteed pixel-identical. Use a common center/base anchor for each pair and check swaps on phone; the mechanic uses empty/full states. Use anchors and scales from DESIGN §10.1 (bed ≈2.5× Lara, bowl ≈¼× Lara, basket ≈1× Lara). Convert and place under the appropriate asset group, generate manifest, and test at phone size with the new shell. Check the cage variant against the original before replacing `den3`. Do not stretch all objects to a uniform size or bake them back into the room.
+
+### Minigame feedback handoff (art batch 3)
+
+Five RGBA sheets in `minigame_feedback/`. Layouts below are in reading order, left to right, top to bottom. Slice by the actual object bounds, not blindly by equal cells: some decorations extend across nominal grid lines. Preserve isolated sparkles/soft alpha, and remove any remaining low-alpha haze if necessary during normal processing. Keep blank bubbles for runtime text from `src/data/praise.js`. Lettered hero versions are optional alternatives.
+
+| Atlas | Layout | Contents, in row order |
+|---|---|---|
+| sheet_praise_bubbles.png (1448×1086) | 4 rows × 3 | Perfect gold-pink, Great rose, Good lilac, Almost blue; pill, cloud, rounded rectangle in each row. Approximate row separations y=277,540,805; inspect tight edges between adjacent objects. |
+| sheet_feedback_fx.png (1774×887) | 2 × 4 | Good girl!, Perfect!, blank combo badge, star burst / sparkle trail, tap ripple, Ready?, Go! |
+| sheet_result_awards.png (2172×724) | 3 × 3 | 1/2/3 star banners / gold, lilac-silver, peach-bronze rosettes / Recipe complete, Cup won, blank ribbon. Rows are unequal in height; approximate gaps y=233 and 514. |
+| sheet_mechanics_ui.png (1254×1254) | 3 × 3 | Closing ring, target ring, rhythm lane / note token, heat gauge, power gauge / progress arc, skip button, retry button. Heat gauge extends left of nominal middle cell; use actual bounds. |
+| sheet_cooking_steps.png (1536×1024) | 2 × 3 | Chop, stir, pour / flip, plate, crack egg. Step prompt icons, not the standalone cookable props. |
+
+Use the timing/heat/power/ring art as decorative skins; draw the live fill, needle, exact hit windows and progress in code. Check ring interiors and track opacity against the background; the closing ring has a tinted center rather than a guaranteed fully transparent hole. No hard-coded scoring or rating text except pre-lettered hero/ribbons. Test at 412×880. See `docs/MINIGAMES.md` for the mechanics and rating policy.
 
 Reference only (in docs/reference/, not game art):
 - `lara_poses_01-12.png`, `lara_poses_13-24.png`: source pose sheets. Use for anchor tuning and to check
