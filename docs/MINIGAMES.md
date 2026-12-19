@@ -65,14 +65,15 @@ Performance: remember & repeat poses.
 **Garden (later):** till rows (trace) · water (hold & release) · plant (dig rhythm) · harvest (tap + hold).
 **Exploring (later):** sniff-out (hot & cold) · dig spot (dig rhythm).
 
-## Feedback kit (art needed, made by ChatGPT; code draws text with the game font where possible)
+## Feedback kit (owner-approved lavender artwork staged; code draws text with the game font where possible)
+For implementation use `assets/incoming/minigame_feedback/` (five replacement lavender atlases and the exact `good_girl_hero.png` preferred popup); the old pink atlases are archived and superseded. See inbox README for layout.
 - **Praise bubbles (owner: say "Good girl!" and other affirmations, not just "Perfect"):** each rating tier has a
   pool of Daddy's praise lines, one picked at random so it never gets repetitive. Lines live in `src/data/praise.js`:
   - Perfect: Good girl! · Best girl! · Clever girl! · Perfect! · Amazing, Lara! · So good!
   - Great: Great job! · Such a smart pup! · Well done! · Look at you!
   - Good: Nice one! · That's my girl! · Good try! · Getting there!
   - Almost: So close! · Almost! · Try again, you've got this! · You can do it!
-  Bubbles come in 4 colour tiers (gold-pink, rose, lilac, soft blue) in 2-3 shapes. The game writes the words on
+  Bubbles come in 4 subtly distinct pastel lavender tiers (pale pearl-lavender, rose-orchid, lilac, cool periwinkle) in 3 shapes. The game writes the words on
   BLANK bubbles with the game font, so any new line is just data. A few hero bubbles ("Good girl!", "Perfect!") are
   also made as fully lettered art for extra charm. Shown with a bounce, float and fade; Lara reacts (happy hop, tail wag).
 - **Combo badge** (x2 x3 x4 … ), **star burst**, **sparkle trail** that follows a swipe, **tap ripple** at the touch point.

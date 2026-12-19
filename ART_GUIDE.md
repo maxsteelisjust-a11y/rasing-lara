@@ -11,6 +11,11 @@ generating art with an image AI, and by Claude when processing art (assets/incom
   same warm lanterns at night. Outside should feel like the same storybook, not another game.
 - No dark/gothic versions (Light Lara only). No bat wings; use angel wings, hearts, bows instead.
 
+### Feedback and notification UI (owner-approved lavender theme)
+- The owner's preferred popup is `assets/incoming/minigame_feedback/good_girl_hero.png`: pearly pale lavender, soft orchid/lilac satin bows, cream lace, pale pink roses, restrained champagne-gold moons and stars, legible violet lettering. Match that reference for all praise, result, notification and minigame UI art.
+- Keep functional distinctions (rating hue, filled stars, medal ranks, heat-gauge zones) and natural ingredient colours. The room-specific palettes and existing furniture stay as approved; this is a feedback/UI art direction, not a global recolour of rooms or Lara.
+- New lavender source atlases supersede the archived earlier pink feedback kit. Only process the new kit for the playable app.
+
 ## Palette (base colours)
 | Role | Hex |
 |---|---|

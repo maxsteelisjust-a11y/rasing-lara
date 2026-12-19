@@ -68,6 +68,6 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   accessories pinned per pose), behaviour brain (wanders, naps, sleeps in her den at night, talks when a
   need is low), needs with moods/conditions, save v2 (migrations, backup, autosave, offline catch-up),
   smooth clock with phases, HUD v2 + bell + dress-up + settings, full-screen layout with camera follow.
-- Astra (Dec 2026): offline phone build/release automation complete; matching bedroom day/night shell art, 27 separate bedroom decor/toy/bowl sprites, six kitchen decorations and five minigame feedback atlases (44 pieces) generated and staged in inbox (not yet integrated).
+- Astra (Dec 2026): offline phone build/release automation complete; matching bedroom day/night shell art, 27 separate bedroom decor/toy/bowl sprites, six kitchen decorations and five minigame feedback atlases (44 pieces) recoloured to owner's approved pearly lavender theme plus exact Good girl! hero, staged in inbox (not yet integrated); superseded pink atlas art archived outside runtime.
 - Next: Roadmap step 2 (care loop) in DESIGN.md §15.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.
