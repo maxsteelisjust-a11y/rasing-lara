@@ -8,7 +8,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Lara sits in the room: plum outline, room light tint, contact shadow, rim light — ART_GUIDE "Characters vs. world"
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 - [ ] [ ] Process the art inbox (`assets/incoming/`): den sheet, care/toy items, kitchen props, fx/icons, pixel bedroom, park — assets/incoming/README.md
-- [ ] [ ] Play-build GitHub Action: one self-contained `RaisingLara.html` in the latest Release — DESIGN §14
+- [ ] [Astra] Play-build GitHub Action: one self-contained `RaisingLara.html` in the latest Release — DESIGN §14
 
 ## Next (roadmap step 2: care loop, house)
 - [ ] [ ] Room shell + slots system: rooms.js slots, furniture.js, swap sprites, tap handlers (basket, fridge, stove, table) — DESIGN §10.1
