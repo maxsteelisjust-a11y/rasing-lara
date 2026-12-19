@@ -3,22 +3,22 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [ ] Camera: less zoomed in (~70% of room width), dead-zone follow, Zoom setting Close/Normal/Wide — DESIGN §4.0
-- [ ] [ ] Tap-to-move + hold-to-follow; remove drag-to-look from `src/scenes/Room.js` + `roomCamera.js` — DESIGN §4.0
-- [ ] [ ] Lara ~20% smaller + depth scaling check; Lara size slider in Settings (test, then lock) — DESIGN §3.6
-- [ ] [ ] Lara sits in the room: plum outline, room light tint, contact shadow, rim light — ART_GUIDE "Characters vs. world"
+- [ ] [Claude] Camera: less zoomed in (~70% of room width), dead-zone follow, Zoom setting Close/Normal/Wide — DESIGN §4.0
+- [ ] [Claude] Tap-to-move + hold-to-follow; remove drag-to-look from `src/scenes/Room.js` + `roomCamera.js` — DESIGN §4.0
+- [ ] [Claude] Lara ~20% smaller + depth scaling check; Lara size slider in Settings (test, then lock) — DESIGN §3.6
+- [ ] [Claude] Lara sits in the room: plum outline, room light tint, contact shadow, rim light — ART_GUIDE "Characters vs. world"
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
-- [ ] [ ] Process the art inbox (`assets/incoming/`): den sheet, care/toy items, kitchen props, fx/icons, pixel bedroom, park — assets/incoming/README.md
+- [ ] [Claude] Process the art inbox (`assets/incoming/`): den sheet, care/toy items, kitchen props, fx/icons, pixel bedroom, park — assets/incoming/README.md
 
 ## Next (roadmap step 2: care loop, house)
 - [ ] [ ] Minigame engine + feedback kit (praise bubbles from src/data/praise.js, combo, stars, no fail) + first mechanics; build before bath/brush/cooking — docs/MINIGAMES.md
-- [ ] [ ] Room shell + slots system: rooms.js slots, furniture.js, swap sprites, tap handlers (basket, fridge, stove, table) — DESIGN §10.1
-- [ ] [ ] Slots with 3 variants + unlock sources (shop / friendship / quest / explore); rug swap flattened to floor perspective — DESIGN §4.8, §10.1
+- [ ] [Claude] Room shell + slots system: rooms.js slots, furniture.js, swap sprites, tap handlers (basket, fridge, stove, table) — DESIGN §10.1
+- [ ] [Claude] Slots with 3 variants + unlock sources (shop / friendship / quest / explore); rug swap flattened to floor perspective — DESIGN §4.8, §10.1
 - [ ] [ ] Bowls fill 50% only + cooldown; kitchen prompt when she needs more — DESIGN §4.8
-- [ ] [ ] Home button (any room/park → bedroom) + hold-to-walk room edge slide — DESIGN §4.8
+- [ ] [Claude] Home button (any room/park → bedroom) + hold-to-walk room edge slide — DESIGN §4.8
 - [ ] [ ] Fridge Market menu, food menu on stove/table with buy-missing, cooking minigame (full restore, star quality) — DESIGN §4.8, §9
-- [ ] [ ] Toy basket: Lara pulls out a favourite toy; tap opens toy sheet → fetch/tug — DESIGN §10.1, §4.6
-- [ ] [ ] Bedroom remake on the shell (needs shell + props art, see ART_WISHLIST); kitchen with table, fridge, stove — DESIGN §10.1
+- [ ] [Claude] Toy basket: Lara pulls out a favourite toy; tap opens toy sheet → fetch/tug — DESIGN §10.1, §4.6
+- [ ] [Claude] Bedroom remake on the shell (needs shell + props art, see ART_WISHLIST); kitchen with table, fridge, stove — DESIGN §10.1
 - [ ] [ ] Room exits + smooth slide between rooms (bedroom ↔ living ↔ kitchen ↔ bathroom) — DESIGN §4.0, §6
 - [ ] [ ] Feeding + water bowl — DESIGN §4.1
 - [ ] [ ] Bath scene (scrub, rinse, towel, shake) — DESIGN §4.2
