@@ -29,7 +29,7 @@ class Preview extends Phaser.Scene {
       const L = new Lara(this, x, y);
       L.setPose(name); L.setWear(wear);
       L.breathTween.remove(); L.breath.setScale(1);
-      L.pose = 'none'; // stop blinking swaps
+      L.pose = "none"; // keep blink lids from firing
       this.add.text(x - CELL / 2 + 10, y - CELL + 36, name, { fontSize: '18px', color: '#fff' });
       if (q.get('dots') === '0') return;
       const p = POSES[name];

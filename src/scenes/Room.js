@@ -5,6 +5,7 @@
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
 import { bus } from '../core/bus.js';
+import { hear } from '../actors/listen.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
 import { LOOK } from '../data/lara.js';
@@ -57,6 +58,7 @@ export class RoomScene extends Phaser.Scene {
       bus.on('view:focus', (slot) => this.cam.setFocus(slot && this.props.items[slot]?.slot)),
       bus.on('lara:size', () => this.lara.setLaraSize(state.settings.laraSize)),
       bus.on('home:here', () => this.comeHome()),
+      bus.on('daddy:say', (text) => hear(this, text)),
     ];
     const refit = () => this.cam.fit();
     this.scale.on('resize', refit);

@@ -17,8 +17,8 @@ export const ROOMS = {
     light: 0xfff0f5,
     slots: {
       carpet:     { x: 372, y: 560, w: 440, tilt: 0.36, taper: 0.84, default: 'carpet_rose' },
-      bed:        { x: 556, y: 432, default: 'den_rose', tap: 'bed' },
-      toy_basket: { x: 150, y: 488, default: 'basket_rose', tap: 'toys' },
+      bed:        { x: 560, y: 436, default: 'den_rose', tap: 'bed' },
+      toy_basket: { x: 150, y: 640, default: 'basket_rose', tap: 'toys' },
       food_bowl:  { x: 505, y: 642, default: 'food_bowl_rose', tap: 'bowl' },
       water_bowl: { x: 592, y: 630, default: 'water_bowl_rose', tap: 'bowl' },
     },

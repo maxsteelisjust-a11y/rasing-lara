@@ -1,9 +1,10 @@
-// Lara's rig: draws any pose with breathing, blinking, facing, hops, size, soft contact shadow, warm rim
+// Lara's rig: draws any pose with breathing, blinking (laraBlink.js), facing, hops, size, soft contact shadow, warm rim
 // light, room light tint, a carried toy, speech bubbles and accessories pinned to each pose's anchors (data/lara.js +
 // data/accessories.js). The softened outline and rim pictures are made at start-up (laraLook.js).
-import { POSES, BLINKS, SHADOW, SIZE, LOOK } from '../data/lara.js';
+import { POSES, SHADOW, SIZE, LOOK } from '../data/lara.js';
 import { ACCESSORIES, SLOTS } from '../data/accessories.js';
 import { ensure } from '../core/assets.js';
+import { Blinker } from './laraBlink.js';
 import { rimKey, makeShadow, softenAccessory } from './laraLook.js';
 
 const SLOT_ORDER = Object.keys(SLOTS).sort((a, b) => SLOTS[a].layer - SLOTS[b].layer);
@@ -33,7 +34,7 @@ export class Lara extends Phaser.GameObjects.Container {
     this.tintColor = 0xffffff;
     this.sizeMul = SIZE.base;
     this.setPose('idle');
-    this.scheduleBlink();
+    this.blinker = new Blinker(this);
   }
 
   /** Switch pose (the logical one the brain cares about). */
@@ -45,7 +46,7 @@ export class Lara extends Phaser.GameObjects.Container {
     return this;
   }
 
-  /** Draw a pose without changing the logical pose (used for blinks). */
+  /** Draw a pose without changing the logical pose. */
   show(name) {
     const p = POSES[name];
     this.shown = name;
@@ -58,6 +59,7 @@ export class Lara extends Phaser.GameObjects.Container {
     this.flip.scaleX = p.faces === 'right' ? this.facing : 1;
     this.shadow.setScale((this.dw * (SHADOW[name] ?? 0.62)) / SHADOW_W);
     this.updateRim();
+    this.blinker?.place();
     this.layout();
   }
 
@@ -155,18 +157,6 @@ export class Lara extends Phaser.GameObjects.Container {
     this.breath.setScale(1);
     this.breathTween = this.scene.tweens.add({
       targets: this.breath, scaleY: 1.028, scaleX: 0.992, duration: ms, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
-    });
-  }
-
-  scheduleBlink() {
-    this.scene.time.delayedCall(Phaser.Math.Between(2200, 5500), () => {
-      if (!this.active) return;
-      const alt = BLINKS[this.pose];
-      if (alt && this.shown === this.pose) {
-        this.show(alt);
-        this.scene.time.delayedCall(140, () => { if (this.active && this.shown === alt) this.show(this.pose); });
-      }
-      this.scheduleBlink();
     });
   }
 

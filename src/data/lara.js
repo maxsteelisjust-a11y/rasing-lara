@@ -10,7 +10,6 @@
 // Tune anchors with tools/rig.html (shows every pose wearing a collar, ribbon and charm).
 export const POSES = {
   idle:      { img: 'lara/idle',      h: 270, faces: 'front', neck: [0.52, 0.575, 0.40, 0],   head: [0.50, 0.15, 0.56, 0], mouth: [0.50, 0.43] },
-  blink:     { img: 'lara/blink',     h: 330, faces: 'front', neck: [0.50, 0.565, 0.32, 0],   head: [0.50, 0.16, 0.50, 0] },
   happy:     { img: 'lara/happy',     h: 262, faces: 'front', neck: [0.55, 0.55, 0.38, 0],    head: [0.52, 0.16, 0.56, 0], mouth: [0.52, 0.45] },
   celebrate: { img: 'lara/celebrate', h: 300, faces: 'front', neck: [0.56, 0.48, 0.40, -12],  head: [0.46, 0.11, 0.58, -10] },
   pet:       { img: 'lara/pet',       h: 312, faces: 'front', neck: [0.56, 0.565, 0.38, 0],   head: [0.60, 0.18, 0.50, 6] },
@@ -36,8 +35,9 @@ export const POSES = {
   carry:     { img: 'lara/carry',     h: 260, faces: 'right', neck: [0.52, 0.50, 0.26, 0, 0.75],    head: [0.56, 0.14, 0.34, 8] },
 };
 
-// The quick eye-blink swap used while she sits.
-export const BLINKS = { idle: 'blink' };
+// Where her open eyes are (0..1 of the picture) and how wide a blink lid is (share of the picture width).
+// Poses without a row do not blink. See actors/laraBlink.js.
+export const EYES = { idle: { at: [[0.463, 0.425], [0.70, 0.425]], w: 0.15 } };
 
 // How tall her shadow is drawn under each pose (share of the image width). Default 0.62.
 export const SHADOW = { sleep: 0.8, settle: 0.8, belly: 0.75, walk: 0.7, run: 0.7, lap: 0.6 };

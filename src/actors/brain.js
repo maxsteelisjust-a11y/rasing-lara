@@ -161,11 +161,13 @@ export class Brain {
     return clock.isBedtime() && gameNow() - this.wokenAt > SLEEP.wokenAwake;
   }
 
-  goToBed() {
+  /** Off to the den. `say` = lines she says on the way (Daddy asked her to nap), else her own tired lines. */
+  goToBed(say = null) {
     this.nap = !clock.isBedtime();
+    this.napEnds = this.nap && say ? gameNow() + SLEEP.minNap : 0;   // asked to nap: sleeps at least this long
     const den = this.room.denPoint();
     this.setPlan([
-      { say: this.nap ? SPEECH.low.energy : SPEECH.bedtime, pose: 'yawn', ms: 1600 },
+      { say: say || (this.nap ? SPEECH.low.energy : SPEECH.bedtime), pose: 'yawn', ms: 1600 },
       den && { walk: den },
       { pose: 'settle', ms: 1300 },
       { call: () => this.sleepNow() },
@@ -191,7 +193,7 @@ export class Brain {
       this.room.fx(Math.random() < 0.2 ? 'dream_bubbles' : 'sleep_zs', this.lara, 0.8);
     }
     const goal = this.nap ? SLEEP.napUntil : SLEEP.morningMin;
-    if (!clock.isBedtime() && state.lara.needs.energy >= goal) this.wake(false);
+    if (!clock.isBedtime() && state.lara.needs.energy >= goal && gameNow() >= (this.napEnds || 0)) this.wake(false);
   }
 
   wake(byDaddy) {
