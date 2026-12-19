@@ -11,6 +11,10 @@ Older idea list from the start of the project: DESIGN.md §16 (backlog).
 
 ## Waiting for the owner
 
+### Day/night in-game notification motion · proposed by Astra · 2026-12-19
+What: owner asked whether daytime vs night-time notifications could be animated without bloating the game. Use the same lavender popup WebP and existing sparkle FX both times. Day: cheerful short bounce and warm sparkles; night: slower gentle float/fade, cool lilac moonlight tint and a few soft twinkles. Read existing game clock phase, animate scale/position/opacity/tint in code (Phaser tweens or CSS transform/opacity), never make separate large sprite frames/GIFs/videos. Keep text readable, respect reduced motion, avoid persistent particles, cap concurrent effects, dispose tweens after fade; verify both phases on the 412×880 phone build. Why it's fun: notifications feel alive and match Lara's room mood. Cost: small; almost no extra art or download size.
+Owner: pending confirmation
+
 
 ### Lara's diary page · proposed by Claude · 2026-12-19
 What: at the end of each game day, a short diary entry in Lara's voice ("Daddy gave me a new collar!")
