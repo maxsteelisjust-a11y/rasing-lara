@@ -6,6 +6,9 @@
 //   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
 //   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed'). Carpets: w = width in
 //   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share.
+// The Home button on the bottom bar brings Daddy back here from anywhere.
+export const HOME_ROOM = 'bedroom';
+
 export const ROOMS = {
   bedroom: {
     name: 'Bedroom',

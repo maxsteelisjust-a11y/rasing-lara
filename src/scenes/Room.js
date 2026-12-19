@@ -110,11 +110,13 @@ export class RoomScene extends Phaser.Scene {
   /** A prop with a tap action was tapped (roomProps sets the handler). */
   tapProp(obj) { obj.getData('tap')?.(); }
 
-  /** Home button while already home: the camera glides back and Lara trots over to Daddy. */
+  /** Home button while already home: the camera glides to the home spot while Lara trots over to Daddy. */
   comeHome() {
-    this.cam.setFocus(null);
-    this.cam.recenter();
-    if (!this.brain.sleeping) this.brain.command(this.homePoint());
+    if (this.brain.sleeping) { this.cam.setFocus(null); return; }
+    const home = this.homePoint();
+    this.brain.command(home);
+    this.homing = home;
+    this.cam.setFocus(home);
   }
 
   /** Play an fx sheet at a point, or above Lara's head when given the rig. */
@@ -145,6 +147,9 @@ export class RoomScene extends Phaser.Scene {
     this.touch.update();
     this.brain.update(dt);
     this.play.update();
+    // Homing: the camera shows the home spot until she gets there (or Daddy sends her elsewhere).
+    const g = this.brain.goal;
+    if (this.homing && !(g && g.x === this.homing.x && g.y === this.homing.y)) { this.homing = null; this.cam.setFocus(null); }
     const L = this.lara;
     L.setDepthScale(this.scaleAt(L.y));
     // In front of everything at her spot; curled up in the bed she lies on top of its cushion.

@@ -44,7 +44,7 @@ export class RoomCamera {
 
   clampX(x) { const h = this.half(); return h >= ROOM / 2 ? ROOM / 2 : Phaser.Math.Clamp(x, h, ROOM - h); }
 
-  /** Glide back so Lara is in the middle (Home button, arriving in a room). */
+  /** Glide back so Lara is in the middle (after showing a spot). */
   recenter() { this.goalX = this.clampX(this.target.x); }
 
   setCover(el) { this.cover = el; }
