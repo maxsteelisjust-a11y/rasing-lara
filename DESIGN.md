@@ -103,6 +103,7 @@ sound, Lara reaction pose, number pop.
 Bowl slides in; drag food item from a tray to the bowl or straight to her mouth. She leans in,
 chomps (crumbs fx), tail wags faster as hunger fills. Favourite foods = hearts; disliked = funny face.
 Water: tap bowl to fill (pour animation), she laps (splash fx).
+*Bowls only restore up to 50%; full meals come from the kitchen, see §4.8.*
 
 ### 4.2 Bath (mini-scene in bathroom)
 1. Drag Lara into tub. 2. **Scrub** with soap: foam builds where your finger moves (paint mask), dirt
@@ -127,6 +128,34 @@ Toys: ball, rope (tug of war: hold and pull), bunny, duck (squeak).
 Hold and stroke — affection fills along stroke length; zone-specific reactions (see 3.4).
 
 ---
+
+### 4.8 House rooms, purposes & flow (owner decisions, Dec 2026)
+Each room has ONE clear purpose, so the house has a daily rhythm:
+- **Bedroom (hub):** sleep (den), snack bowls, play (toy basket → fetch/tug), and the way out to the park.
+- **Kitchen:** real meals + cooking. **Bathroom:** bath, potty, brushing. **Lounge:** see below.
+- **Bowls are fillers.** Food bowl and water bowl each restore only up to **50%** of hunger / thirst. When she
+  needs more, a prompt sends the player to the kitchen. Bowls refill free after a cooldown. They come in
+  styles (decoration slot, §10.1).
+- **Kitchen meals restore to 100%.** Cooking always restores fully; the minigame decides the *quality* (stars
+  → bonus happiness / coins / mood boost, rare recipe unlocks), not whether she is fed.
+- **Fridge (tap):** opens the **Market menu**: buy ingredients and ready snacks with coins. Fridge also shows
+  what is in stock. **Stove or table (tap):** opens the **food menu**; pick a recipe. If ingredients are missing
+  the menu says so and offers to buy them right there (goes to the Market menu), then continues.
+- **Cooking minigame (stove):** short, 3-4 steps per recipe, a little challenge, not baby-easy: e.g. chop to the
+  beat, stir in a circle without spilling, flip at the right moment (see cooking reference in docs/reference),
+  heat control so nothing burns. Harder recipes = more steps and tighter timing. Score = 1-3 stars; a burnt dish
+  still feeds her but with no bonus. Table: Lara eats the finished meal there.
+- **Home button:** a Home button on the bottom bar returns the player to the bedroom from anywhere (any room, the
+  park, later the town). Always one tap.
+- **Moving through the house:** hold toward a room edge to keep walking and the next room slides in smoothly
+  (as in the original game); the camera follows Lara. No loading flashes.
+- **Unlocking variants:** every decor slot starts with 3 variants. More come from the shop (coins), friendship
+  levels with visitors, quests, and exploring (finds on trails). Data: each furniture entry has `unlock:
+  {shop: price} | {friend: name, level} | {quest: id} | {explore: place}` in `src/data/furniture.js`.
+- **Lounge (proposed, owner to confirm):** the *bonding + training* room. A sofa for cuddles (raises Bond and
+  happiness while she snuggles you), a TV for cosy "shows" (mood boost, hints about visitors), and a
+  **training corner** where skills are practised with simple lessons (links to §5). Gives the lounge its own
+  reason to visit without duplicating the kitchen or bedroom.
 
 ## 5. Skills & training
 Each skill has levels 1–10. Training = a short rhythm/timing/gesture minigame that gets harder per level.
@@ -220,8 +249,8 @@ Every room = one **empty room shell** (walls, floor, window, lanterns; day + nig
 filled from data. Each slot holds one sprite the player can swap in Decorate mode. Nothing important is
 painted into the shell, so anything can be changed, moved or made interactive.
 - **Outline rule:** furniture uses the room's own thin soft outline (see ART_GUIDE); only Lara/visitors get the thick plum one.
-- **Rug scaling:** the carpet slot has a size (small / medium / large, or a pinch/slider in Decorate mode). It is a flat floor
-  sprite, scaled and flattened with the floor's perspective, so one rug picture fits any size. Rug position can move too.
+- **Rugs are swapped, not resized:** pick one of the carpet designs in Decorate mode. Each design is drawn at the right
+  size for the room and flattened by the game to match the floor's perspective.
 - **Blending rule:** every prop is painted in the same style, light and soft outline as its room, with a
   baked-in soft contact shadow, so it never looks "stuck on" or highlighted. The code adds the room's
   light tint and a shadow as a safety net (same as Lara, §3.6). No glow/halo, no brighter-than-room props.
@@ -230,7 +259,7 @@ painted into the shell, so anything can be changed, moved or made interactive.
   living = cream/lilac, kitchen = warm cream + sage + butter yellow, bathroom = soft aqua-lilac. Never wash
   the house out to one colour.
 - **Bedroom slots:** bed (den/cage-bed, must blend), carpet/rug, food bowl, water bowl, toy basket, wall art,
-  lamp. Variants unlock in shops. Bowls and carpet are free to swap; toy basket and bed are interactive.
+  lamp. Each slot starts with 3 variants to swap between (see §4.8 for how more unlock).
 - **Toy basket (interactive):** holds the toys the player owns. Lara sometimes walks over and pulls out her
   current favourite toy on her own and plays with it. Tapping the basket opens the **toy sheet**: pick a toy
   → play **fetch** / tug (§4.6). Her favourite toy changes slowly with play.

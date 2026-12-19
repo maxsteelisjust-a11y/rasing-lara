@@ -12,7 +12,10 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Next (roadmap step 2: care loop, house)
 - [ ] [ ] Room shell + slots system: rooms.js slots, furniture.js, swap sprites, tap handlers (basket, fridge, stove, table) — DESIGN §10.1
-- [ ] [ ] Rug slot with size steps (S/M/L) or pinch scale in Decorate mode, flattened with floor perspective — DESIGN §10.1
+- [ ] [ ] Slots with 3 variants + unlock sources (shop / friendship / quest / explore); rug swap flattened to floor perspective — DESIGN §4.8, §10.1
+- [ ] [ ] Bowls fill 50% only + cooldown; kitchen prompt when she needs more — DESIGN §4.8
+- [ ] [ ] Home button (any room/park → bedroom) + hold-to-walk room edge slide — DESIGN §4.8
+- [ ] [ ] Fridge Market menu, food menu on stove/table with buy-missing, cooking minigame (full restore, star quality) — DESIGN §4.8, §9
 - [ ] [ ] Toy basket: Lara pulls out a favourite toy; tap opens toy sheet → fetch/tug — DESIGN §10.1, §4.6
 - [ ] [ ] Bedroom remake on the shell (needs shell + props art, see ART_WISHLIST); kitchen with table, fridge, stove — DESIGN §10.1
 - [ ] [ ] Room exits + smooth slide between rooms (bedroom ↔ living ↔ kitchen ↔ bathroom) — DESIGN §4.0, §6

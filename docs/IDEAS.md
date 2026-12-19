@@ -10,6 +10,11 @@ Owner: (YES / NO / later)
 Older idea list from the start of the project: DESIGN.md §16 (backlog).
 
 ## Waiting for the owner
+### Lounge = bonding + training room · proposed by Claude · 2026-12-19
+What: sofa cuddles (Bond), TV shows (mood), training corner (skill lessons). Written into DESIGN §4.8 as proposed.
+Why it's fun: gives the lounge a daily reason to visit.  Cost: medium.
+Owner: (waiting)
+
 
 ### Lara's diary page · proposed by Claude · 2026-12-19
 What: at the end of each game day, a short diary entry in Lara's voice ("Daddy gave me a new collar!")

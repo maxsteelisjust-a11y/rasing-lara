@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Claude · House flow + rooms' purposes
+Did: DESIGN §4.8 written: room purposes, bowls 50%, kitchen full restore, fridge Market, stove/table food menu, cooking minigame, Home button, hold-to-walk, 3 variants per slot + unlock sources. Lounge proposed (IDEAS). Board + wishlist updated.
+Open: owner to confirm the lounge idea.
+Art needed: variants x3, food icons, cooking props; see ART_WISHLIST
+
 ## 2026-12-19 · Claude · Outline rule + rug scaling
 Did: ART_GUIDE now says furniture (even interactive) uses the room's thin soft outline; only Lara/visitors get the thick plum one. Rug slot scales (DESIGN §10.1). Den redo added to ART_WISHLIST, rug task to BOARD.
 Art needed: den redo with thin outline; see ART_WISHLIST
