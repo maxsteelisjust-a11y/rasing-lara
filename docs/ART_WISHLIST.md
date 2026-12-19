@@ -6,10 +6,10 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [x] Bowl EMPTY versions (food + water, 3 styles each) to pair with Astra's filled ones, since bowls only restore 50% and show empty/full. PROCESSED: `furniture/*_bowl_*_empty`, loaded with each bowl; shown once the care loop fills/empties bowls.
 - [x] Bedroom decor variants, 3 per slot (each a separate transparent sprite, room's thin outline): food bowl x3, water bowl x3, carpet x3, toy basket x3, den/bed x3 — IN GAME (Dec 2026): bedroom slots, swappable in Decorate.
 - [x] Kitchen mat x3 and wall art x3 (separate transparent sprites) — PROCESSED: `furniture/kitchen_mat_*`, `furniture/wall_art_*`; used when the kitchen is built.
-- [ ] RE-UPLOAD the care items sheet (brushes, shampoo, towels, collars…): the file called `sheet_items_care_toys.png` actually held fx sparkles, so the real sheet never arrived (bowls, beds and toys are covered by the separate sprites) — care loop
-- [ ] Bedroom lamp x3 (floor or bedside lamp, warm glow, about 1x Lara tall) for a lamp slot; the lamp turns the light off at bedtime — sleep (DESIGN §4.5)
-- [ ] Bedroom wall art x3 that suits the bedroom (moons, roses, Lara's paw), about 0.6x Lara — the three we have are kitchen themed (rose, moon, tea) — decor
-- [ ] Optional Lara poses: carrying a toy (trotting, head up, mouth open) and tug (leaning back, front paws planted, mouth open). Now the toy is pinned at her mouth on normal poses, which works but looks stiff — toy play
+- [x] RE-UPLOAD the care items sheet — generated fresh Light Lara-only replacement `assets/incoming/sheet_care_items_light.png` (3 grooming tools, 3 shampoos, 3 towels, 3 collars; 12 distinct objects). Verified sheet contents and filename; awaiting processing/integration.
+- [x] Bedroom lamp x3 with matching lit/unlit states (6 sprites): rose petal, cream lace, lilac crescent. `assets/incoming/sheet_bedroom_lamps_states.png`, awaiting processing; about 1x Lara tall at placement — sleep (DESIGN §4.5).
+- [x] Bedroom wall art x3 (moon, roses, paw), approx 0.6x Lara at placement — generated in `assets/incoming/sheet_bedroom_wall_art.png`; awaiting processing. Keep existing kitchen-specific art for kitchen.
+- [x] Optional Lara poses: trot/carry and braced tug (open mouths to dynamically attach any toy). Generated as candidate sprites in `assets/incoming/sheet_lara_toy_poses.png`; verify rig/anchors, scale and pose against canonical Lara before use.
 - [ ] Food art for the Market/food menu: ingredient icons (about 12: flour, egg, milk, berries, carrot, fish, meat, cheese, honey, apple, fish, bone treat), finished meal plates (about 6), snack icons (about 6). Cute, pastel, same icon style as assets/items
 - [ ] Cooking minigame props: pan, pot, chopping board and knife, mixing bowl, spatula, steam/sizzle fx sheet (8 frames 96x96)
 - [ ] Lounge shell day + night (cosy sofa room) + sofa, TV, training-corner props, if owner says yes to the lounge idea
@@ -17,9 +17,9 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [x] BEDROOM SHELL: the current bedroom (owner loves it) day + night, but EMPTY of the movable things (bed/den, carpet, bowls, toy basket, loose toys) so they can be separate sprites. Keep walls, window, lanterns, floor, mood — room remake / customisation — IN GAME as `rooms/bedroom_shell_day/night` (Dec 2026).
 - [x] Bedroom props, each its own transparent sprite, matching painted style and soft contact shadows: cage-bed/den x3, carpet x3 (rose paw, cream with bows, lilac moon), food bowl x3, water bowl x3, toy basket x3 (open, toys peeking out) — customisation. IN GAME (Dec 2026). Scale bed to about 2.5x Lara, bowl about 1/4 Lara, basket about 1x Lara.
 - [x] Toys (six separate sprites): ball, rope, bunny, duck, star, plush bear — fetch / basket. IN GAME as `items/toy_*` (toy basket, fetch, tug; Dec 2026).
-- [ ] KITCHEN SHELL day + night (empty, no table/fridge/stove), SQUARE like the bedroom shell (the painted kitchen we have is wide 1366×1024 and night only): same theme as the house but its own accent (warm cream + sage + butter yellow), not washed out — Session B kitchen
-- [ ] Kitchen props, separate sprites, matching: table (with a chair/stool Lara's size), fridge (closed + open variant), stove/cooker (off + lit), bowl set (three floor mats now generated above) — table/fridge/stove interactive
-- [ ] True DAY version of the painted kitchen (same image, daytime light) — care loop / kitchen
+- [x] KITCHEN SHELL day + night: matching empty square 1254×1254 room pair, cream + sage + butter yellow accent. Generated in `assets/incoming/kitchen_shell_day.png` and `kitchen_shell_night.png`; awaiting conversion, placement and crossfade test — Session B kitchen.
+- [x] Kitchen interactive furniture: table and stool separately, fridge closed/open, stove off/lit (6 matching sprites) — generated in `assets/incoming/sheet_kitchen_furniture_states.png`; await processing/integration. Existing kitchen bowl sets and floor mats were processed in Session A.
+- [x] True DAY kitchen — provided by new matching square shell pair above; no separate wide kitchen remake needed.
 - [ ] Bathroom props: tub with foam states, shower head, soap, towel in the painted style — bath scene
 - [ ] Day/night pair for the living room and bathroom in the painted style, if the owner wants them to match the kitchen — consistency
 - [ ] Park pixel scene DAY version (night exists: `rooms/park_pixel_night`) — park step

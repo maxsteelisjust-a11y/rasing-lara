@@ -3,14 +3,13 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Generate Session B art: square kitchen day/night, kitchen furniture states, care items, bedroom lamps/wall art and optional toy poses — ART_WISHLIST
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 
 ## Next (roadmap step 2: care loop, house)
 - [ ] [ ] Minigame engine + feedback kit (praise bubbles from src/data/praise.js, combo, stars, no fail) + first mechanics; build before bath/brush/cooking — docs/MINIGAMES.md
 - [ ] [ ] Kitchen on the shell + slots (table, fridge, stove; tap handlers) — DESIGN §10.1 (needs square kitchen shell art)
 - [ ] [ ] Unlocks for decor: shop / friendship / quest / explore (data is in `furniture.js` `unlock`; everything owned for testing now) — DESIGN §4.8
-- [ ] [ ] More bedroom slots: wall art, lamp (art exists for wall art) — DESIGN §10.1
+- [ ] [ ] More bedroom slots: wall art, lamp (new bedroom-specific art and on/off lamps in inbox) — DESIGN §10.1
 - [ ] [ ] Bowls fill 50% only + cooldown; kitchen prompt when she needs more — DESIGN §4.8
 - [ ] [ ] Fridge Market menu, food menu on stove/table with buy-missing, cooking minigame (full restore, star quality) — DESIGN §4.8, §9
 - [ ] [ ] Room exits + hold-to-walk edge slide between rooms (bedroom ↔ living ↔ kitchen ↔ bathroom) — DESIGN §4.0, §4.8, §6
@@ -38,6 +37,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Astra] Generated Session B art: matching square kitchen shells, six furniture sprites/states, twelve care items, six lamp sprites/states, three bedroom wall art variants and two toy-play poses (art inbox; Dec 2026)
 - [x] [Claude] Session A (Dec 2026): camera (70% view, edge follow, Zoom setting), tap-to-walk / hold-to-follow / tap-to-pet, Lara 20% smaller + size slider + soft outline, room tint, contact shadow, rim light
 - [x] [Claude] Art inbox processed: bedroom shell pair, 27 bedroom pieces, kitchen decor + props, fx, need icons, lavender feedback kit (429 images in manifest) (Dec 2026)
 - [x] [Claude] Room shell + slots system, 3 styles per slot, Decorate screen, carpets flattened to the floor, bedroom rebuilt on the shell (Dec 2026)
