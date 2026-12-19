@@ -74,6 +74,12 @@ Traits change idle animations, dialogue and small bonuses. A **Growth Book** sho
 - Accessories attach to anchor points per pose (data table), so every pose stays dressed.
 - Dye/colour variants later.
 
+### 3.6 Lara in her world (owner notes, Dec 2026)
+- She looked **too bold** next to objects and **possibly too big**. Fix: follow ART_GUIDE.md
+  "Characters vs. world" (plum outline on Lara + props, room light tint, contact shadow, soft rim light).
+- Size: make her smaller (start ~20% smaller, roughly den-opening height) and scale with depth
+  (smaller further back). Add a **Lara size** slider in Settings for testing, then lock the chosen value.
+
 ---
 
 ## 4. Interactions (the heart of the game)
@@ -147,6 +153,11 @@ Skill gates: e.g. Woodland trail needs Scent 2; Lake needs Swim 1; Cliff path ne
 6. **Town** — Market, Furniture, Bakery, Atelier (clothes), Toys, Clinic, Arena, Job board.
 7. **Trails** — woodland → grove → lake → further regions, each gated by skills.
 
+**Build order (owner decision):** finish the **house** first (care loop, kitchen + cooking, bathroom,
+den, decorating basics), then the **park** (owner's chosen pixel park in assets/incoming), first visitor
+and training, then **garden**, then **town**, then **trails**. Home stays the heart: everything outside
+earns things that come back home. Outside places may be pixel style but must follow ART_GUIDE.md.
+
 **Locations art available:** bedroom, living, kitchen, bathroom, 2 gardens, park meadow/fountain/
 woodland/grove/lake, town artisan/market/royal streets, lane.
 
@@ -175,6 +186,8 @@ signature mini-activity and a plush reward.
 
 Visitors appear by day/location/progress. First visitor arrives when the Park unlocks.
 Later: more visitors added by data only.
+**Dialogue look:** portrait + pastel speech bubble in a framed panel (docs/reference/visitor_speech_bubbles.jpg).
+Each visitor has line pools in data (greeting, idle, gift liked/disliked, quest, heart scene) in their voice.
 
 ---
 
@@ -192,6 +205,9 @@ Later: more visitors added by data only.
 - Crops: berries, carrots, pumpkins, mint, roses, moonflowers…
 - **Cooking** in kitchen: combine 2–3 ingredients by dragging into the bowl/mixer → recipe book fills.
   Cooked meals refill more and give buffs (energy, fun, skill XP).
+- **Cooking minigames** (optional per recipe, reference docs/reference/minigame_cooking_style.jpg):
+  timing gauges like the pancake flip (heat bar → tap at PERFECT), whisking by circling, decorating
+  cookies by tracing. 1–3 stars → better buffs. Use the painted kitchen props sheet.
 
 ---
 

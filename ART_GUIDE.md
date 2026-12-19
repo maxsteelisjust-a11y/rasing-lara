@@ -1,0 +1,53 @@
+# Raising Lara — Art guide
+
+Keeps every new image looking like it belongs in Lara's world. Used by the owner when
+generating art with an image AI, and by Claude when processing art (assets/incoming/).
+
+## The look
+- **Cosy, soft, pastel, girly-magical.** Pinks, lilac, cream, warm gold. Roses, crescent moons,
+  stars, bows, paw prints, lace, lanterns.
+- **Home (bedroom, kitchen, bathroom, living, garden):** soft painted look, warm lantern light, gold trim.
+- **Outside (park, town, trails):** may be crisper pixel art, but SAME palette, same moons/roses/bows,
+  same warm lanterns at night. Outside should feel like the same storybook, not another game.
+- No dark/gothic versions (Light Lara only). No bat wings; use angel wings, hearts, bows instead.
+
+## Palette (base colours)
+| Role | Hex |
+|---|---|
+| Blush pink | #F7C6DC |
+| Rose | #D9789F |
+| Lilac | #C9B3F0 |
+| Cream | #FFF7FB |
+| Warm gold | #E8C27A |
+| Plum (outlines, text) | #7A3B66 |
+| Night indigo | #3A2C6E |
+| Leaf green (plants only) | #8DBF7A |
+
+## Characters vs. world (why Lara looked "bold")
+Lara is drawn like a sticker: thick dark outline, bright colours. Rooms are softer, with no outline.
+The rule from now on:
+- **Lara and everything she can touch** (bowls, toys, den, tools, visitors) share one "character layer"
+  look: thin soft **plum** outline (not black), same saturation as Lara.
+- **Backgrounds** stay soft. In game, Lara and props get the room's light tint, a soft contact shadow,
+  and a slight warm rim light, so she sits in the room instead of floating on top.
+
+## Making new art with an image AI (owner's recipe)
+1. **Always attach references:** the Lara pose sheet + one room + one prop sheet from this project.
+2. **Paste this style block** at the start of every prompt:
+   > Cute cozy pastel game asset in the exact style of the attached references. Soft pink, lilac,
+   > cream and warm gold palette, crescent moons, roses, bows, paw prints. Thin soft plum outline,
+   > gentle shading, light from the top-left. Three-quarter front view matching the room perspective.
+   > No dark or gothic version.
+3. **Props/items:** "a sheet of N separate items in a grid with lots of space between them, on a plain
+   flat white background, no shadows on the background, no text". One kind of thing per sheet.
+4. **Rooms/places:** "square 1:1, empty floor area in the lower middle for the character to walk,
+   eye-level three-quarter view". Ask for a **day** and a **night** version of the same image
+   ("same image, now at night with lanterns lit").
+5. **Size check:** ask for items "sized relative to the puppy in the reference".
+6. Upload results to `assets/incoming/` (GitHub › Add file › Upload files) or attach them in the
+   planning chat. Then tell a Code session: "process the art inbox".
+
+## Processing rules (Claude)
+Slice → remove background → trim → resize to scale with Lara → apply the plum outline +
+colour-match to the palette if needed → webp → name `group/thing_variant` → manifest.js →
+delete the source from incoming/. Report anything that couldn't be made to fit.

@@ -42,6 +42,9 @@ src/data/             all content tables (poses, accessories, needs, rooms, sky,
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, ui
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
+assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
+docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art
+ART_GUIDE.md          look, palette, character-vs-world rule, how new art is made and processed
 ```
 Room art comes in pairs: `<room>_day` / `<room>_night`. fx sheets are 8 frames of 96×96.
 Full-screen layout: the canvas is as tall as the screen; rooms zoom to fill it and the camera follows Lara.
