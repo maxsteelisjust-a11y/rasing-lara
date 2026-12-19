@@ -1,24 +1,32 @@
-// Rooms: art pair, furniture, lantern glows, where Lara can walk, her den spot and ambient particles.
-// All positions are in the 720×720 room. floor = walkable box. depth = perspective: at y=top she is
-// drawn at topScale, at y=bottom at full size. den = where she curls up to sleep.
-// On tall phones the camera zooms in and follows Lara, so the room can be wider than the screen.
+// Rooms: an empty shell (day + night art) plus furniture slots filled from data/furniture.js.
+// All positions are in the 720×720 room. light = the room's own colour laid over Lara (props get the
+// day/night light only, like the walls). floor = walkable box. depth = perspective: at y=top she is
+// drawn at topScale, at y=bottom at full size. home = where she trots back to (front middle).
+// slots: key = slot type (or give `type` for a second slot of the same kind). x, y = middle of the
+//   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
+//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed'). Carpets: w = width in
+//   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share.
 export const ROOMS = {
   bedroom: {
     name: 'Bedroom',
-    day: 'rooms/bedroom_day',
-    night: 'rooms/bedroom_night',
-    furniture: [
-      { id: 'den', img: 'furniture/den3', x: 606, y: 388, w: 238 },
-    ],
+    day: 'rooms/bedroom_shell_day',
+    night: 'rooms/bedroom_shell_night',
+    light: 0xfff0f5,
+    slots: {
+      carpet:     { x: 372, y: 560, w: 440, tilt: 0.36, taper: 0.84, default: 'carpet_rose' },
+      bed:        { x: 556, y: 432, default: 'den_rose', tap: 'bed' },
+      toy_basket: { x: 150, y: 488, default: 'basket_rose', tap: 'toys' },
+      food_bowl:  { x: 505, y: 642, default: 'food_bowl_rose', tap: 'bowl' },
+      water_bowl: { x: 592, y: 630, default: 'water_bowl_rose', tap: 'bowl' },
+    },
     lanterns: [
-      { x: 34, y: 168, r: 70 }, { x: 180, y: 160, r: 60 },
-      { x: 662, y: 70, r: 55, soft: true }, { x: 108, y: 60, r: 45, soft: true },
-      { x: 522, y: 250, r: 34 }, { x: 690, y: 250, r: 34 },
+      { x: 32, y: 150, r: 72 }, { x: 178, y: 152, r: 64 },
+      { x: 664, y: 64, r: 58, soft: true }, { x: 612, y: 96, r: 30, soft: true },
+      { x: 702, y: 118, r: 30, soft: true }, { x: 266, y: 42, r: 42, soft: true },
     ],
-    floor: { left: 190, right: 600, top: 520, bottom: 660 },
-    depth: { top: 390, topScale: 0.55, bottom: 640, bottomScale: 1 },
-    home: { x: 390, y: 625 },
-    den: { x: 604, y: 398 },
+    floor: { left: 95, right: 645, top: 385, bottom: 680 },
+    depth: { top: 340, topScale: 0.55, bottom: 700, bottomScale: 1 },
+    home: { x: 360, y: 640 },
     ambient: { day: 'petals', night: 'fireflies' },
   },
 };

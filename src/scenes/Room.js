@@ -1,5 +1,6 @@
-// Room scene (any home room from data/rooms.js): day/night art, furniture, lantern glow, ambient
-// particles, perspective, edge fill for tall screens, and Lara (rig + brain) steered by touch (roomInput.js).
+// Room scene (any home room from data/rooms.js): the empty shell (roomBackdrop.js), furniture in its slots
+// (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
+// Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
 import { bus } from '../core/bus.js';
@@ -10,6 +11,8 @@ import { Lara } from '../actors/Lara.js';
 import { Brain } from '../actors/brain.js';
 import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
+import { RoomBackdrop } from './roomBackdrop.js';
+import { RoomProps, propImages, FLOOR_DEPTH } from './roomProps.js';
 
 const FX_FRAMES = 16;
 const ch = (c, s) => (c >> s) & 255;
@@ -22,28 +25,17 @@ export class RoomScene extends Phaser.Scene {
   init({ place }) { this.place = place; this.room = ROOMS[place]; }
 
   preload() {
-    const r = this.room;
-    queue(this, [r.day, r.night, ...r.furniture.map((f) => f.img)]);
+    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), 'fx/magic_twinkle']);
   }
 
   create() {
     const r = this.room;
-    this.makeEdges();
-    this.dayBg = this.add.image(360, 360, r.day).setDisplaySize(720, 720);
-    this.nightBg = this.add.image(360, 360, r.night).setDisplaySize(720, 720);
-    this.furniture = r.furniture.map((f) => {
-      const img = this.add.image(f.x, f.y, f.img).setOrigin(0.5, 1);
-      img.setScale(f.w / img.width).setDepth(f.y);
-      return img;
-    });
-    // The room gets the day/night tint; Lara is drawn above it with her own softer tint so she stays the star.
-    this.tint = this.add.rectangle(360, 360, 720, 720 + 1800, 0xffffff).setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(1000);
-    this.glows = r.lanterns.map((l) => this.add.image(l.x, l.y, 'glow-big')
-      .setScale((l.r * 2) / 128).setBlendMode(Phaser.BlendModes.ADD).setDepth(2001).setData('soft', l.soft));
-    this.makeAmbient();
+    this.backdrop = new RoomBackdrop(this, r);
+    this.props = new RoomProps(this);
 
     const start = state.place === this.place ? state.lara : r.home;
-    this.lara = new Lara(this, start.x ?? r.home.x, start.y ?? r.home.y);
+    const at = this.clampToFloor({ x: start.x ?? r.home.x, y: start.y ?? r.home.y });
+    this.lara = new Lara(this, at.x, at.y);
     this.lara.face(state.lara.facing);
     this.lara.setWear(state.lara.wear);
     this.lara.setLaraSize(state.settings.laraSize);
@@ -57,77 +49,39 @@ export class RoomScene extends Phaser.Scene {
       bus.on('lara:showoff', () => this.brain.showOff()),
       bus.on('view:cover', (el) => this.cam.setCover(el)),
       bus.on('view:zoom', () => this.cam.fit()),
+      bus.on('view:focus', (slot) => this.cam.setFocus(slot && this.props.items[slot]?.slot)),
       bus.on('lara:size', () => this.lara.setLaraSize(state.settings.laraSize)),
+      bus.on('home:here', () => this.comeHome()),
     ];
     const refit = () => this.cam.fit();
     this.scale.on('resize', refit);
-    this.events.once('shutdown', () => this.scale.off('resize', refit));
-    this.events.once('shutdown', () => offs.forEach((off) => off()));
+    this.events.once('shutdown', () => { this.scale.off('resize', refit); offs.forEach((off) => off()); });
     this.cam = new RoomCamera(this, this.lara);
     this.applySky();
     this.cameras.main.fadeIn(350, 251, 228, 239);
     bus.emit('room:ready', this);
   }
 
-  /** Wall and floor colours continue past the art so a tall screen never shows empty edges. */
-  makeEdges() {
-    const key = this.room.day;
-    const avg = (y) => {
-      let r = 0, g = 0, b = 0;
-      for (let x = 30; x < 720; x += 60) { const c = this.textures.getPixel(x, y, key); r += c.red; g += c.green; b += c.blue; }
-      return Phaser.Display.Color.GetColor(r / 12, g / 12, b / 12);
-    };
-    const top = avg(3), floor = avg(712);
-    const shade = (c, f) => Phaser.Display.Color.ValueToColor(c).darken(f).color;
-    const g = this.add.graphics().setDepth(-1);
-    g.fillGradientStyle(shade(top, 25), shade(top, 25), top, top, 1).fillRect(0, -900, 720, 902);
-    g.fillGradientStyle(floor, floor, shade(floor, 18), shade(floor, 18), 1).fillRect(0, 718, 720, 900);
-    // Soft seams over the art's top and bottom edges.
-    this.add.graphics().setDepth(1)
-      .fillGradientStyle(top, top, top, top, 1, 1, 0, 0).fillRect(0, 0, 720, 36)
-      .fillGradientStyle(floor, floor, floor, floor, 0, 0, 1, 1).fillRect(0, 676, 720, 44);
-  }
-
-  /** Ambient life from the room data: drifting petals by day, fireflies by night. */
-  makeAmbient() {
-    const amb = this.room.ambient || {};
-    this.petals = amb.day === 'petals' && this.add.particles(0, 0, 'petal', {
-      x: { min: -20, max: 740 }, y: -20, lifespan: 9000, speedY: { min: 25, max: 55 }, speedX: { min: -20, max: 25 },
-      rotate: { start: 0, end: 360 }, scale: { min: 0.5, max: 1 }, alpha: { start: 0.9, end: 0.3 }, frequency: 900,
-    }).setDepth(2002);
-    this.flies = amb.night === 'fireflies' && this.add.particles(0, 0, 'glow', {
-      x: { min: 40, max: 680 }, y: { min: 120, max: 640 }, lifespan: 4000, speed: { min: 4, max: 18 },
-      scale: { start: 0.2, end: 0.6, ease: 'Sine.easeInOut', yoyo: true }, alpha: { start: 0, end: 1, yoyo: true },
-      frequency: 350, blendMode: 'ADD',
-    }).setDepth(2002);
-  }
-
-  // ---- helpers the brain uses -----------------------------------------------------------
+  // ---- helpers the brain and input use ---------------------------------------------------
   scaleAt(y) {
     const d = this.room.depth;
     const t = Phaser.Math.Clamp((y - d.top) / (d.bottom - d.top), 0, 1);
     return d.topScale + (d.bottomScale - d.topScale) * t;
   }
 
+  /** A random free spot on the floor (not inside the bed or basket). */
   randomPoint() {
     const f = this.room.floor;
-    return { x: Phaser.Math.Between(f.left, f.right), y: Phaser.Math.Between(f.top, f.bottom) };
+    let p;
+    for (let i = 0; i < 10; i++) {
+      p = { x: Phaser.Math.Between(f.left, f.right), y: Phaser.Math.Between(f.top, f.bottom) };
+      if (!this.props.blocks(p)) break;
+    }
+    return p;
   }
 
   homePoint() { return { ...this.room.home }; }
-  denPoint() { return this.room.den ? { ...this.room.den } : null; }
-
-  /** Play an fx sheet at a point, or above Lara's head when given the rig. */
-  fx(name, at, scale = 1) {
-    const key = `fx/${name}`;
-    ensure(this, [key]).then(() => {
-      if (!this.anims.exists(name)) this.anims.create({ key: name, frames: this.anims.generateFrameNumbers(key), frameRate: FX_FRAMES, hideOnComplete: true });
-      const p = at === this.lara ? this.lara.headPoint() : at;
-      const s = this.add.sprite(p.x, p.y, key).setScale(scale * (at === this.lara ? this.lara.scaleX * 1.3 : 1)).setDepth(3000);
-      s.play(name);
-      s.once('animationcomplete', () => s.destroy());
-    });
-  }
+  denPoint() { return this.props.denPoint(); }
 
   /** Nearest walkable point (taps on the wall send her to the floor below). */
   clampToFloor({ x, y }) {
@@ -138,22 +92,39 @@ export class RoomScene extends Phaser.Scene {
   /** Soft ring on the floor where Daddy tapped. */
   tapMark({ x, y }) {
     const s = this.scaleAt(y);
-    const g = this.add.graphics({ x, y }).setDepth(1499);
+    const g = this.add.graphics({ x, y }).setDepth(6);
     g.lineStyle(4, 0xffffff, 0.9).strokeEllipse(0, 0, 72, 26).lineStyle(3, 0xd9789f, 0.8).strokeEllipse(0, 0, 52, 18);
     g.setScale(0.5 * s);
     this.tweens.add({ targets: g, scale: 1.25 * s, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => g.destroy() });
   }
 
-  /** A prop with a tap action was tapped (filled in by the room's furniture). */
+  /** A prop with a tap action was tapped (roomProps sets the handler). */
   tapProp(obj) { obj.getData('tap')?.(); }
+
+  /** Home button while already home: the camera glides back and Lara trots over to Daddy. */
+  comeHome() {
+    this.cam.setFocus(null);
+    this.cam.recenter();
+    if (!this.brain.sleeping) this.brain.command(this.homePoint());
+  }
+
+  /** Play an fx sheet at a point, or above Lara's head when given the rig. */
+  fx(name, at, scale = 1) {
+    const key = `fx/${name}`;
+    ensure(this, [key]).then(() => {
+      if (!this.sys.isActive()) return;
+      if (!this.anims.exists(name)) this.anims.create({ key: name, frames: this.anims.generateFrameNumbers(key), frameRate: FX_FRAMES, hideOnComplete: true });
+      const p = at === this.lara ? this.lara.headPoint() : at;
+      const s = this.add.sprite(p.x, p.y, key).setScale(scale * (at === this.lara ? this.lara.scaleX * 1.3 : 1)).setDepth(3000);
+      s.play(name);
+      s.once('animationcomplete', () => s.destroy());
+    });
+  }
 
   applySky() {
     const { night, tint } = clock.sky();
-    this.nightBg.setAlpha(night);
-    this.tint.setFillStyle(tint, 1);
-    for (const g of this.glows) g.setAlpha(Math.max(0, night - 0.15) * (g.getData('soft') ? 0.45 : 0.85));
-    if (this.petals) this.petals.frequency = night > 0.6 ? -1 : 900;
-    if (this.flies) this.flies.frequency = night > 0.5 ? 350 : -1;
+    this.backdrop.applySky(night, tint);
+    this.props.tint(tint);
     // Lara gets part of the room's light (LOOK.roomTint) times the room's own colour, plus a warm rim.
     const lit = mix(0xffffff, tint, LOOK.roomTint);
     const rim = LOOK.rim.day + (LOOK.rim.night - LOOK.rim.day) * night;
@@ -164,8 +135,12 @@ export class RoomScene extends Phaser.Scene {
     this.applySky();
     this.touch.update();
     this.brain.update(dt);
-    this.lara.setDepthScale(this.scaleAt(this.lara.y));
-    this.lara.setDepth(1500 + this.lara.y);
+    const L = this.lara;
+    L.setDepthScale(this.scaleAt(L.y));
+    // In front of everything at her spot; curled up in the bed she lies on top of its cushion.
+    const den = this.denPoint();
+    const inDen = den && Math.abs(L.x - den.x) < 40 && Math.abs(L.y - den.y) < 30;
+    L.setDepth(inDen ? den.depth : FLOOR_DEPTH + L.y + 0.5);
     this.cam.update(dt);
   }
 }

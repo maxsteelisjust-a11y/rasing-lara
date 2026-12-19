@@ -13,6 +13,7 @@ export class RoomCamera {
     this.scene = scene;
     this.target = target;
     this.cover = null;     // a sheet element covering the bottom of the screen
+    this.focus = null;     // a spot to show instead of Lara (e.g. the slot being decorated)
     this.shift = 0;        // extra downward look so Lara stays above that sheet
     this.fit();
     this.x = this.clampX(target.x);
@@ -48,11 +49,15 @@ export class RoomCamera {
 
   setCover(el) { this.cover = el; }
 
+  /** Show a spot {x, y} instead of following Lara (null = back to Lara). */
+  setFocus(p) { this.focus = p || null; if (!p) this.recenter(); }
+
   update(dt) {
     // Dead zone: only follow once Lara walks into the band near either screen edge.
     const h = this.half(), reach = h * (1 - 2 * FOLLOW.edge);
     const lx = this.target.x;
-    if (lx > this.goalX + reach) this.goalX = lx - reach;
+    if (this.focus) this.goalX = this.focus.x;
+    else if (lx > this.goalX + reach) this.goalX = lx - reach;
     else if (lx < this.goalX - reach) this.goalX = lx + reach;
     this.goalX = this.clampX(this.goalX);
     this.x += (this.goalX - this.x) * Math.min(1, dt / FOLLOW.glideMs);
@@ -60,7 +65,7 @@ export class RoomCamera {
     if (this.cover?.isConnected) {
       const H = this.scene.scale.height, k = this.k();
       const sheetTop = (this.cover.getBoundingClientRect().top - this.scene.game.canvas.getBoundingClientRect().top) * k;
-      const feet = (this.target.y - this.cy) * this.zoom + H / 2;
+      const feet = ((this.focus || this.target).y - this.cy) * this.zoom + H / 2;
       want = Math.max(0, (feet - (sheetTop - 24 * k)) / this.zoom);
     }
     this.shift += (want - this.shift) * Math.min(1, dt / 250);

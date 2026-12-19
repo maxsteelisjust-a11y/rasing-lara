@@ -4,6 +4,7 @@ import { clock } from './clock.js';
 import { bus } from './bus.js';
 import { needs } from '../systems/needs.js';
 import { ACCESSORIES } from '../data/accessories.js';
+import { FURNITURE } from '../data/furniture.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
@@ -20,6 +21,12 @@ const MIGRATIONS = {
     d.version = 2;
     return d;
   },
+  // v3: the bedroom was rebuilt on the empty shell with furniture slots, so her old spot may be off the floor.
+  2: (d) => {
+    if (d.lara) { d.lara.x = 360; d.lara.y = 640; }
+    d.version = 3;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -30,7 +37,9 @@ function merge(base, data) {
   const out = { ...base };
   for (const k of Object.keys(base)) {
     if (!(k in data)) continue;
-    out[k] = isObj(base[k]) && isObj(data[k]) ? merge(base[k], data[k]) : data[k];
+    // An empty object in the fresh state is a free-form map (e.g. home decor picks): keep it as saved.
+    const map = isObj(base[k]) && !Object.keys(base[k]).length;
+    out[k] = isObj(base[k]) && isObj(data[k]) && !map ? merge(base[k], data[k]) : data[k];
   }
   return out;
 }
@@ -40,6 +49,9 @@ function sanitize() {
   for (const k of Object.keys(n)) if (!Number.isFinite(n[k])) n[k] = 60;
   for (const [slot, id] of Object.entries(state.lara.wear)) if (id && !ACCESSORIES[id]) state.lara.wear[slot] = null;
   state.bag.accessories = state.bag.accessories.filter((id) => ACCESSORIES[id]);
+  state.bag.furniture = state.bag.furniture.filter((id) => FURNITURE[id]);
+  if (!isObj(state.home)) state.home = {};
+  for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];
   if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
 }
 

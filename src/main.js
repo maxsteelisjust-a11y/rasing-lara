@@ -11,12 +11,14 @@ import { initHud } from './ui/hud.js';
 import { initBar } from './ui/bar.js';
 import { initNotes } from './ui/notes.js';
 import { initFullscreen } from './ui/fullscreen.js';
+import { initPropTaps } from './ui/propTaps.js';
 
 const away = loadGame();
 initHud();
 initBar();
 initNotes(away);
 initFullscreen();
+initPropTaps();
 startAutosave();
 
 // The canvas has the same shape as the screen (720 wide, as tall as needed) so the room fills it.

@@ -78,6 +78,8 @@ body.fast .sky .track{box-shadow:0 0 0 2px var(--rose)}
 .item.locked img{filter:grayscale(.8);opacity:.45}
 .item.locked small{opacity:.7}
 .item .nothing{font-size:30px;line-height:50px;opacity:.5}
+.grid.decor{grid-template-columns:repeat(3,1fr)}
+.grid.decor .item img{height:74px}
 .notes{list-style:none;margin:0;padding:0}
 .notes li{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px dashed #f3cfe0}
 .notes li span{font-size:20px}.notes p{margin:0;font-size:14px}.notes small{display:block;opacity:.6;font-size:11px;margin-top:2px}

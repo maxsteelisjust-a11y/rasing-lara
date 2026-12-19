@@ -1,0 +1,52 @@
+// Decorate sheet: a tab per furniture slot of the room Daddy is in; tap a style to swap it live in the
+// room (the camera shows that slot). Locked styles say how they unlock (data/furniture.js).
+import { state } from '../core/state.js';
+import { bus } from '../core/bus.js';
+import { url } from '../core/assets.js';
+import { ROOMS } from '../data/rooms.js';
+import { FURNITURE, SLOT_TYPES, unlockText } from '../data/furniture.js';
+import { decor } from '../systems/decor.js';
+import { openSheet } from './sheet.js';
+import { toast } from './toast.js';
+
+let tab = null;
+
+export function openDecorate() {
+  const roomId = state.place, room = ROOMS[roomId];
+  const slots = Object.keys(room?.slots || {});
+  if (!slots.length) { toast('Nothing to decorate here yet ✨'); return; }
+  if (!slots.includes(tab)) tab = slots[0];
+  openSheet({
+    id: 'decorate', title: `🛋️ Decorate · ${room.name}`, compact: true,
+    build(body) {
+      body.innerHTML = `<nav class="tabs">${slots.map((s) => {
+        const t = SLOT_TYPES[decor.type(roomId, s)] || { label: s, icon: '✨' };
+        return `<button data-tab="${s}">${t.icon} ${t.label}</button>`;
+      }).join('')}</nav><div class="grid decor"></div>`;
+      body.querySelector('.tabs').addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        tab = b.dataset.tab; render(body, roomId);
+      });
+      body.querySelector('.grid').addEventListener('click', (e) => {
+        const c = e.target.closest('.item'); if (!c) return;
+        const id = c.dataset.id;
+        if (!decor.owns(id)) { toast(`${FURNITURE[id].name} · ${unlockText(FURNITURE[id].unlock)} 🔒`, 2400); return; }
+        if (decor.chosen(roomId, tab) !== id) decor.choose(roomId, tab, id);
+        render(body, roomId);
+      });
+      render(body, roomId);
+    },
+    onClose: () => bus.emit('view:focus', null),
+  });
+}
+
+function render(body, roomId) {
+  for (const b of body.querySelectorAll('.tabs button')) b.classList.toggle('on', b.dataset.tab === tab);
+  bus.emit('view:focus', tab);
+  const on = decor.chosen(roomId, tab);
+  body.querySelector('.grid').innerHTML = decor.options(roomId, tab).map((id) => {
+    const f = FURNITURE[id], has = decor.owns(id);
+    return `<button class="item${on === id ? ' on' : ''}${has ? '' : ' locked'}" data-id="${id}">
+      <img src="${url(f.img)}" alt="" loading="lazy"><small>${has ? f.name : `🔒 ${unlockText(f.unlock)}`}</small></button>`;
+  }).join('');
+}

@@ -1,8 +1,9 @@
 // The single game state object. Everything that is saved lives here (bump SAVE_VERSION on changes).
 import { NEEDS } from '../data/needs.js';
 import { STARTER_ACCESSORIES } from '../data/accessories.js';
+import { FURNITURE } from '../data/furniture.js';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export function freshState() {
   return {
@@ -12,11 +13,13 @@ export function freshState() {
       age: 'puppy',                 // egg | puppy | young | grown | awakened
       needs: Object.fromEntries(Object.entries(NEEDS).map(([k, n]) => [k, n.start])),
       activity: 'awake',            // awake | sleeping
-      x: 330, y: 620, facing: 1,    // where she was in the room
+      x: 360, y: 640, facing: 1,    // where she was in the room
       wear: { fur: null, neck: 'collar12', charm: null, head: null },
     },
     daddy: { coins: 25, level: 1, xp: 0 },
-    bag: { accessories: [...STARTER_ACCESSORIES] },
+    // furniture: every piece starts owned while we test decorating (later: only unlock.start ones).
+    bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE) },
+    home: {},                           // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight
     settings: { speed: 10, fullscreen: true, zoom: 'normal', laraSize: null }, // speed = game min per real min; fullscreen on
     // first tap; zoom = data/camera.js; laraSize = test slider (null = SIZE.base in data/lara.js)

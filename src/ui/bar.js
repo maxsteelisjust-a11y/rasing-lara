@@ -1,11 +1,12 @@
-// Bottom action bar: Care · Play · Train · Map · Bag · Journal. Opens panels or says when they arrive.
+// Bottom action bar: Care · Play · Decor · Map · Dress · Journal. Opens panels or says when they arrive.
 import { openWardrobe } from './wardrobe.js';
+import { openDecorate } from './decorate.js';
 import { toast } from './toast.js';
 
 const BAR = [
   { id: 'care',    icon: '🧺', label: 'Care',    soon: 'Feeding, bath & potty arrive in the Care update' },
   { id: 'play',    icon: '🎾', label: 'Play',    soon: 'Toys & fetch arrive soon' },
-  { id: 'train',   icon: '🏅', label: 'Train',   soon: 'Training arrives in the Skills update' },
+  { id: 'decor',   icon: '🛋️', label: 'Decor',   open: openDecorate },
   { id: 'map',     icon: '🗺️', label: 'Map',     soon: 'The park opens in a later update' },
   { id: 'bag',     icon: '🎀', label: 'Dress',   open: openWardrobe },
   { id: 'journal', icon: '📖', label: 'Journal', soon: 'Lara\'s journal is being written' },
