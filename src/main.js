@@ -15,6 +15,7 @@ import { initFullscreen } from './ui/fullscreen.js';
 import { initPropTaps } from './ui/propTaps.js';
 import { initToys } from './ui/toys.js';
 import { initTalk } from './ui/talk.js';
+import { initMap } from './ui/map.js';
 
 const away = loadGame();
 initHud();
@@ -24,6 +25,7 @@ initFullscreen();
 initPropTaps();
 initToys();
 initTalk();
+initMap();
 startAutosave();
 
 // The canvas has the same shape as the screen (720 wide, as tall as needed) so the room fills it.
@@ -40,7 +42,7 @@ const game = new Phaser.Game({
   height: screenHeight(),
   transparent: true,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [BootScene, RoomScene, MinigameScene],
+  scene: [BootScene, new RoomScene('Room'), new RoomScene('RoomB'), MinigameScene],
   callbacks: {
     postBoot: (g) => {
       // One simulation tick for the whole game, whichever scene is showing.

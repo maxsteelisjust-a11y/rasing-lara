@@ -1,13 +1,16 @@
 // Room scene (any home room from data/rooms.js): the empty shell (roomBackdrop.js), furniture in its slots
 // (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
-// Toy games (her own and Daddy's) run in actors/toyPlay.js.
+// Toy games (her own and Daddy's) run in actors/toyPlay.js. Ways out to the next room: roomExits.js. The class runs as
+// two scenes ('Room', 'RoomB') so the next room can slide in while this one slides away (core/scenes.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
 import { bus } from '../core/bus.js';
 import { hear } from '../actors/listen.js';
 import { PlushShelf } from './plushShelf.js';
 import { RoomLamp } from './roomLamp.js';
+import { RoomExits } from './roomExits.js';
+import { STEER } from '../data/behaviours.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
 import { LOOK } from '../data/lara.js';
@@ -26,9 +29,16 @@ const mix = (a, b, t) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) => 
 const multiply = (a, b) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) => (ch(a, s) * ch(b, s)) / 255));
 
 export class RoomScene extends Phaser.Scene {
-  constructor() { super('Room'); }
+  constructor(key = 'Room') { super(key); }
 
-  init({ place }) { this.place = place; this.room = ROOMS[place]; }
+  init({ place, enter = null, slide = null }) {
+    this.place = place;
+    this.room = ROOMS[place];
+    this.enter = enter;     // { side, from, y }: she walks in from that side
+    this.slide = slide;     // { side, ms, from }: slide in next to the room she came from
+    this.leaving = false;
+    this.homing = null;
+  }
 
   preload() {
     const toys = state.bag.toys.map((id) => TOYS[id]?.img).filter(Boolean);
@@ -41,9 +51,11 @@ export class RoomScene extends Phaser.Scene {
     this.props = new RoomProps(this);
     this.plush = new PlushShelf(this);
     this.lamp = new RoomLamp(this);
+    this.exits = new RoomExits(this);
 
-    const start = state.place === this.place ? state.lara : r.home;
-    const at = this.clampToFloor({ x: start.x ?? r.home.x, y: start.y ?? r.home.y });
+    const start = state.place === this.place && !this.enter ? state.lara : r.home;
+    const way = this.enter && this.exits.entry({ ...this.enter, y: state.lara.y });
+    const at = way ? way.start : this.clampToFloor({ x: start.x ?? r.home.x, y: start.y ?? r.home.y });
     this.lara = new Lara(this, at.x, at.y);
     this.lara.face(state.lara.facing);
     this.lara.setWear(state.lara.wear);
@@ -51,6 +63,8 @@ export class RoomScene extends Phaser.Scene {
     this.brain = new Brain(this, this.lara, this);
     this.touch = new RoomInput(this);
     this.play = new ToyPlay(this);
+    if (way) this.brain.setPlan([{ walk: way.to }, { pose: 'idle', ms: STEER.resumeMs }]);
+    if (way?.door) { this.lara.setAlpha(0); this.tweens.add({ targets: this.lara, alpha: 1, duration: 350 }); }
 
     const offs = [
       bus.on('wear:changed', () => this.lara.setWear(state.lara.wear)),
@@ -69,8 +83,28 @@ export class RoomScene extends Phaser.Scene {
     this.events.once('shutdown', () => { this.scale.off('resize', refit); offs.forEach((off) => off()); });
     this.cam = new RoomCamera(this, this.lara);
     this.applySky();
-    this.cameras.main.fadeIn(350, 251, 228, 239);
+    if (this.slide) this.slideIn(); else this.cameras.main.fadeIn(350, 251, 228, 239);
+    this.exits.prefetch(ensure, propImages);
     bus.emit('room:ready', this);
+  }
+
+  /** Walked in through a side: this room slides in while the last one slides out the other way. */
+  slideIn() {
+    const { side, ms, from } = this.slide, W = this.scale.width, cam = this.cameras.main;
+    cam.x = side * W;
+    this.tweens.add({ targets: cam, x: 0, duration: ms, ease: 'Sine.easeInOut' });
+    this.tweens.add({ targets: from.cameras.main, x: -side * W, duration: ms, ease: 'Sine.easeInOut', onComplete: () => from.scene.stop() });
+  }
+
+  /** Walking out through a side: stop thinking, keep trotting out of the room while it slides away. */
+  leave(side, ms) {
+    this.leaving = true;
+    this.input.enabled = false;
+    this.brain.stopWalk();
+    this.lara.face(side);
+    this.lara.setPose('walk');
+    this.lara.trot(true);
+    this.tweens.add({ targets: this.lara, x: this.lara.x + side * 170, duration: ms });
   }
 
   // ---- helpers the brain and input use ---------------------------------------------------
@@ -151,8 +185,10 @@ export class RoomScene extends Phaser.Scene {
   }
 
   update(_t, dt) {
+    if (this.leaving) return;
     this.applySky();
     this.touch.update();
+    this.exits.update();
     this.brain.update(dt);
     this.play.update();
     // Homing: the camera shows the home spot until she gets there (or Daddy sends her elsewhere).

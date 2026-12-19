@@ -3,6 +3,7 @@
 // for every hit, Skip and Retry buttons, then the results banner with 1–3 stars. There is no game over.
 // startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }) }).
 import { bus } from '../core/bus.js';
+import { scenes } from '../core/scenes.js';
 import { queue, ensure } from '../core/assets.js';
 import { MINIGAMES } from '../data/minigames.js';
 import { POSES } from '../data/lara.js';
@@ -50,7 +51,7 @@ export class MinigameScene extends Phaser.Scene {
     const W = this.scale.width, H = this.scale.height;
     document.body.classList.add('minigame');
     bus.emit('minigame:open', this.def);
-    this.room = this.scene.get('Room');
+    this.room = scenes.room();
     if (this.room?.input) this.room.input.enabled = false;
     makeMinigameTextures(this);
 

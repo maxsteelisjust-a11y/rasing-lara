@@ -1,23 +1,37 @@
-// Scene manager: moves between places with a soft fade and remembers where Daddy is.
+// Scene manager: moves between places and remembers where Daddy is. Home rooms share the Room scene class, run
+// as two scenes ('Room' / 'RoomB') so walking through a door can slide the next room in while the last one slides
+// out (no flash). Jumps (Home button, Map) use a soft fade instead.
 import { state } from './state.js';
 import { bus } from './bus.js';
 import { ROOMS } from '../data/rooms.js';
 
 let game = null;
+export const ROOM_KEYS = ['Room', 'RoomB'];
+const SLIDE_MS = 700;
 
 export const scenes = {
   init(g) { game = g; },
 
-  current() { return game?.scene.getScenes(true)[0] || null; },
+  current() { return game?.scene.getScenes(true).find((s) => s.scene.key !== 'Minigame') || null; },
 
-  /** Go to a place. Rooms from data/rooms.js share the Room scene; special places use their own scene key. */
-  go(place) {
-    const key = ROOMS[place] ? 'Room' : place;
-    const from = this.current();
+  /** The home room scene Daddy is in (not one sliding away). */
+  room() { return game?.scene.getScenes(true).find((s) => ROOM_KEYS.includes(s.scene.key) && !s.leaving) || null; },
+
+  /** Go to a place. side = -1 / 1 when walking out through the left / right side (the next room slides in). */
+  go(place, side = 0) {
+    const from = this.room() || this.current();
+    if (from && from.place === place) return;
+    const key = ROOMS[place] ? (from?.scene.key === 'Room' ? 'RoomB' : 'Room') : place;
     state.place = place;
     bus.emit('place:changed', place);
     if (!from || from.scene.key === 'Boot') { game.scene.start(key, { place }); from?.scene.stop(); return; }
+    if (side && ROOMS[place] && ROOM_KEYS.includes(from.scene.key)) {
+      from.leave(side, SLIDE_MS);
+      game.scene.start(key, { place, enter: { side: -side, from: from.place }, slide: { side, ms: SLIDE_MS, from } });
+      return;
+    }
+    from.leaving = true;
     from.cameras.main.fadeOut(260, 251, 228, 239);
-    from.cameras.main.once('camerafadeoutcomplete', () => from.scene.start(key, { place }));
+    from.cameras.main.once('camerafadeoutcomplete', () => { game.scene.start(key, { place }); from.scene.stop(); });
   },
 };

@@ -113,3 +113,8 @@ form.talk .go{border:0;border-radius:16px;padding:0 18px;font-weight:700;backgro
 #talk[hidden]{display:none}
 /* While a minigame runs the HUD, bar and talk button step aside. */
 body.minigame #hud,body.minigame #bar,body.minigame #talk{opacity:0;pointer-events:none;transition:opacity .25s}
+/* Map sheet room cards. */
+.grid.rooms{grid-template-columns:repeat(3,1fr)}
+.item.room{padding:10px 4px;font:inherit;color:inherit}
+.item.room .big{font-size:30px}.item.room i{font-style:normal;font-size:11px;opacity:.75}
+.item.room.soon{opacity:.6}

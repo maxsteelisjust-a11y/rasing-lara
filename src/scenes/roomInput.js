@@ -1,5 +1,6 @@
 // Room touch: tap the floor = Lara walks there, hold the floor = she follows Daddy's finger, tap Lara =
-// happy hop, stroke Lara = petting, tap a prop with an action (e.g. the toy basket) = that action.
+// happy hop, stroke Lara = petting, tap a prop with an action (e.g. the toy basket) = that action. Pointing past
+// the floor's left or right edge tells the exits (roomExits.js) Daddy wants to walk into the next room.
 // During a tug game every swipe anywhere is a pull; while she waits to fetch, holding the floor aims the
 // throw (dotted arch) and letting go throws (toyPlay.js).
 // There is no drag-to-look: the camera always follows Lara (roomCamera.js).
@@ -61,6 +62,7 @@ export class RoomInput {
     else if (mode === 'lara' && quick) brain.onTap();
     else if (mode === 'prop' && quick) this.room.tapProp(this.prop);
     else if (mode === 'floor' && quick) {
+      this.room.exits.aim(this.world(p));
       const at = this.room.clampToFloor(this.world(p));
       if (brain.command(at)) this.room.tapMark(at);
       else this.hush();
@@ -90,6 +92,10 @@ export class RoomInput {
   update() {
     if (!this.mode || !this.pointer?.isDown) return;
     if ((this.mode === 'floor' || this.mode === 'prop') && this.room.time.now - this.downAt > STEER.holdMs) this.startFollow();
-    if (this.mode === 'follow') this.room.brain.followTo(this.room.clampToFloor(this.world(this.pointer)));
+    if (this.mode === 'follow') {
+      const raw = this.world(this.pointer);
+      this.room.exits.aim(raw);
+      this.room.brain.followTo(this.room.clampToFloor(raw));
+    }
   }
 }
