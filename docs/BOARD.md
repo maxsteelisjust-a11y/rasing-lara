@@ -1,0 +1,35 @@
+# Task board
+Claim a task by putting your name in brackets, push that change, then start. Tick `[x]` when done.
+Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
+
+## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [ ] Tap-to-move + hold-to-follow; remove drag-to-look from `src/scenes/Room.js` + `roomCamera.js` — DESIGN §4.0
+- [ ] [ ] Lara ~20% smaller + depth scaling check; Lara size slider in Settings (test, then lock) — DESIGN §3.6
+- [ ] [ ] Lara sits in the room: plum outline, room light tint, contact shadow, rim light — ART_GUIDE "Characters vs. world"
+- [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
+- [ ] [ ] Process the art inbox (`assets/incoming/`): den sheet, care/toy items, kitchen props, fx/icons, pixel bedroom, park — assets/incoming/README.md
+- [ ] [ ] Play-build GitHub Action: one self-contained `RaisingLara.html` in the latest Release — DESIGN §14
+
+## Next (roadmap step 2: care loop, house)
+- [ ] [ ] Room exits + smooth slide between rooms (bedroom ↔ living ↔ kitchen ↔ bathroom) — DESIGN §4.0, §6
+- [ ] [ ] Feeding + water bowl — DESIGN §4.1
+- [ ] [ ] Bath scene (scrub, rinse, towel, shake) — DESIGN §4.2
+- [ ] [ ] Brushing — DESIGN §4.3
+- [ ] [ ] Potty — DESIGN §4.4
+- [ ] [ ] Sleep via lamp + dream bubbles, cuddle bonus — DESIGN §4.5
+- [ ] [ ] Petting zones (head, ears, chin, belly, tail) — DESIGN §3.4, §4.7
+- [ ] [ ] Sickness + conditions with effects — DESIGN §3.2
+- [ ] [ ] Egg hatch + ages (puppy → young → grown) — DESIGN §3.3
+- [ ] [ ] Content: foods table, more speech lines, daily wish — DESIGN §3.4, §4.1
+
+## Later (roadmap steps 3–8)
+- [ ] Skills + training minigames — DESIGN §5
+- [ ] Park + first visitor (Gojo chain), dialogue panel — DESIGN §6, §7
+- [ ] Garden + cooking (+ cooking minigames) — DESIGN §9
+- [ ] Town: shops, decorating, jobs, competitions — DESIGN §6.1, §10
+- [ ] Trails, companions, battles — DESIGN §6.2, §8
+- [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
+
+## Done
+- [x] [Claude] Step 1 Foundation: rig, needs, save v2, clock, HUD v2, full screen (Dec 2026)
+- [x] [Claude] Design notes: controls, build order, art guide, art inbox (Dec 2026)

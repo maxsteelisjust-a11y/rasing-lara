@@ -27,6 +27,9 @@ Full design lives in DESIGN.md — read only the section you need.
     what, how many, size relative to Lara, and which phase of the roadmap needs it. Also keep a running
     list in `docs/ART_WISHLIST.md` (add new items, tick off processed ones). Don't block on missing art:
     use a simple placeholder and keep going.
+13. **Teamwork (Claude + Astra):** read `docs/TEAM.md` once, then each session: pull, read the newest
+    `docs/LOG.md` entries, claim your task on `docs/BOARD.md` before building, add a LOG entry at the end.
+    New ideas go to `docs/IDEAS.md` until the owner says yes.
 
 ## Tech
 - Phaser 3 (vendored in `lib/phaser.min.js`), plain ES modules, **no build step**.
@@ -50,6 +53,7 @@ assets/<group>/       webp images: lara, rooms, items, furniture, accessories, v
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
 docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art
+docs/TEAM.md          how helpers work together; docs/BOARD.md tasks, docs/LOG.md diary, docs/IDEAS.md ideas
 ART_GUIDE.md          look, palette, character-vs-world rule, how new art is made and processed
 ```
 Room art comes in pairs: `<room>_day` / `<room>_night`. fx sheets are 8 frames of 96×96.

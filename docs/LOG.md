@@ -1,0 +1,46 @@
+# Work log
+One entry per work session, **newest on top**. Add, never rewrite old entries.
+Template:
+```
+## YYYY-MM-DD · Name · short title
+Did: what changed (files/features), in plain words.
+Tested: how (phone-size screenshot, save reload…).
+Open: anything unfinished or unsure.
+For Astra: / For Claude: notes to the other helper.
+Art needed: (or "none")
+```
+
+---
+
+## 2026-12-19 · Claude · Team setup
+Did: wrote `docs/TEAM.md` (how we work together), `docs/BOARD.md` (tasks), `docs/IDEAS.md`,
+this log, and `AGENTS.md` (pointer for any helper). Rule 13 in CLAUDE.md points every session here.
+For Astra: welcome! Start with TEAM.md. The "Now" list on the board is the owner's latest wishes on top
+of step 1. Claim one before you start so we don't both edit the same files. Good first picks that
+don't clash with code work: the art inbox, the play-build Action, or content tables.
+Art needed: none
+
+## 2026-12-19 · Claude · Owner design notes + art inbox
+Did: recorded owner decisions in DESIGN.md: tap/hold-to-move (no drag-to-look), room-edge
+transitions, autonomy stays on, fitting room, build order (house → park → garden → town → trails),
+Lara too bold/too big fix, cooking minigames, visitor dialogue look, one-file play builds.
+Added ART_GUIDE.md, the art inbox `assets/incoming/` (7 images, not processed yet),
+`docs/reference/` and `docs/ART_WISHLIST.md`. Rule 12: "Art needed" at the end of replies.
+Open: none of these decisions are built yet (see BOARD "Now").
+
+## 2026-12-19 · Claude · Roadmap step 1: Foundation
+Did: Lara rig with 25 poses + accessories pinned per pose (`src/actors/Lara.js`, anchors in
+`src/data/lara.js`); behaviour brain (`src/actors/brain.js`, behaviours in `src/data/behaviours.js`);
+needs with moods/conditions (`src/systems/needs.js`, `src/data/needs.js`); save v2 with migration
+from v1, backup, autosave, offline catch-up (`src/core/save.js`); clock phases + bedtime
+(`src/core/clock.js`, `src/data/sky.js`); scene manager, Boot + data-driven Room scene with den,
+lantern glow, edge fill; HUD v2, bell, dress-up, settings, full screen (`src/ui/`).
+Dark collars (collar0–11) left out of the game; charms hang from the collar when one is worn.
+Dev tool `tools/rig.html` shows every pose wearing accessories, to tune anchors.
+Tested: headless Chrome at 412×880; save reload, 3 h away, v1 save, broken save, full fast-forward day.
+Open: drag-to-look exists but the owner later chose tap-to-move instead (to replace).
+Lara size/outline not yet adjusted. Bedroom "day" art actually shows a night window.
+
+## 2026-12-19 · Claude · Session 1: rebuild
+Did: removed dark assets; split the old 60 MB file into 270+ named images + `assets/manifest.js`;
+wrote DESIGN.md and WORKFLOW.md; Phaser skeleton with bedroom and needs HUD.
