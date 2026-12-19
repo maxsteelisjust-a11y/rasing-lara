@@ -1,42 +1,115 @@
-// Saving/loading to localStorage with versioned migrations and offline catch-up.
+// Saving/loading to localStorage: versioned migrations, backup copy, autosave and offline catch-up.
 import { state, freshState, replaceState, SAVE_VERSION } from './state.js';
+import { clock } from './clock.js';
+import { bus } from './bus.js';
 import { needs } from '../systems/needs.js';
+import { ACCESSORIES } from '../data/accessories.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
+const AUTOSAVE_MS = 10000;
+const MAX_AWAY = 24 * 60; // catch-up never simulates more than one game day
 
-// Add one function per version bump: MIGRATIONS[1] turns a v1 save into v2, etc.
-const MIGRATIONS = {};
+// One function per version bump: MIGRATIONS[1] turns a v1 save into v2, etc.
+const MIGRATIONS = {
+  1: (d) => {
+    const old = d.lara?.accessories || {};
+    d.settings = { speed: d.clock?.speed || 10 };
+    if (d.clock) delete d.clock.speed;
+    if (d.lara) { delete d.lara.accessories; d.lara.wear = { fur: null, neck: old.neck || 'collar12', charm: null, head: old.head || null }; }
+    d.version = 2;
+    return d;
+  },
+};
 
-function storage() { try { return window.localStorage; } catch { return null; } }
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
-export function loadGame() {
-  const ls = storage();
-  let raw = ls && ls.getItem(KEY);
-  let data = null;
-  try { data = raw ? JSON.parse(raw) : null; } catch { data = null; }
-  if (!data) { try { data = JSON.parse(ls?.getItem(BACKUP) || 'null'); } catch { data = null; } }
-  if (!data) return;
-  while (data.version < SAVE_VERSION && MIGRATIONS[data.version]) data = MIGRATIONS[data.version](data);
-  const base = freshState();
-  replaceState({ ...base, ...data, lara: { ...base.lara, ...data.lara, needs: { ...base.lara.needs, ...data.lara?.needs } } });
-
-  // Catch up while the app was closed: time passes, needs drain at a gentler rate.
-  const awayMin = Math.min((Date.now() - (data.lastSaved || Date.now())) / 60000, 60 * 24);
-  if (awayMin > 1) needs.tick(awayMin * state.clock.speed * 0.3, { quiet: true });
+/** Fill a loaded save with any fields a newer version added; keeps the saved values. */
+function merge(base, data) {
+  if (!isObj(data)) return base;
+  const out = { ...base };
+  for (const k of Object.keys(base)) {
+    if (!(k in data)) continue;
+    out[k] = isObj(base[k]) && isObj(data[k]) ? merge(base[k], data[k]) : data[k];
+  }
+  return out;
 }
 
+function sanitize() {
+  const n = state.lara.needs;
+  for (const k of Object.keys(n)) if (!Number.isFinite(n[k])) n[k] = 60;
+  for (const [slot, id] of Object.entries(state.lara.wear)) if (id && !ACCESSORIES[id]) state.lara.wear[slot] = null;
+  state.bag.accessories = state.bag.accessories.filter((id) => ACCESSORIES[id]);
+  if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
+}
+
+function storage() { try { return window.localStorage; } catch { return null; } }
+function read(key) {
+  try { const d = JSON.parse(storage()?.getItem(key) || 'null'); return isObj(d) && isObj(d.lara) ? d : null; }
+  catch { return null; }
+}
+
+/** Load the save (or keep a fresh game). Returns what happened while Daddy was away. */
+export function loadGame() {
+  let d = read(KEY) || read(BACKUP);
+  if (!d) return { fresh: true, awayMin: 0 };
+  d.version ||= 1;
+  while (d.version < SAVE_VERSION && MIGRATIONS[d.version]) d = MIGRATIONS[d.version](d);
+  replaceState(merge(freshState(), d));
+  state.version = SAVE_VERSION;
+  sanitize();
+  needs.checkLow(true); // remember needs that were already low, so the bell doesn't repeat itself
+  return catchUp((Date.now() - (d.lastSaved || Date.now())) / 60000);
+}
+
+/** Time passes while the game is closed: the clock moves on, needs drain gently, she sleeps at night. */
+export function catchUp(realMinutes) {
+  if (!(realMinutes > 1)) return { awayMin: 0 };
+  let left = Math.min(realMinutes * state.settings.speed, MAX_AWAY);
+  const startDay = state.clock.day;
+  while (left > 0) {
+    const step = Math.min(15, left);
+    needs.tick(step, { activity: clock.isBedtime() ? 'awaySleep' : 'away', quiet: true });
+    clock.add(step, { quiet: true });
+    left -= step;
+  }
+  state.lara.activity = clock.isBedtime() ? 'sleeping' : 'awake';
+  return { awayMin: realMinutes, newDays: state.clock.day - startDay };
+}
+
+let resetting = false;
 export function saveGame() {
   const ls = storage();
-  if (!ls) return;
+  if (!ls || resetting) return false;
   state.lastSaved = Date.now();
-  const prev = ls.getItem(KEY);
-  if (prev) ls.setItem(BACKUP, prev);
-  ls.setItem(KEY, JSON.stringify(state));
+  try {
+    const prev = ls.getItem(KEY);
+    if (prev) ls.setItem(BACKUP, prev);
+    ls.setItem(KEY, JSON.stringify(state));
+    bus.emit('save:done', state.lastSaved);
+    return true;
+  } catch (e) {
+    console.warn('Save failed', e);
+    return false;
+  }
+}
+
+export function resetGame() {
+  resetting = true;
+  const ls = storage();
+  ls?.removeItem(KEY); ls?.removeItem(BACKUP);
+  location.reload();
 }
 
 export function startAutosave() {
-  setInterval(saveGame, 10000);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
+  setInterval(saveGame, AUTOSAVE_MS);
+  bus.on('save:now', saveGame);
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { hiddenAt = Date.now(); saveGame(); return; }
+    // The game freezes while the tab is hidden, so catch up on the missed time.
+    const away = catchUp((Date.now() - hiddenAt) / 60000);
+    if (away.awayMin) { bus.emit('needs:changed', state.lara.needs); bus.emit('game:resumed', away); }
+  });
   window.addEventListener('pagehide', saveGame);
 }

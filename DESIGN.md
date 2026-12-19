@@ -68,7 +68,9 @@ Traits change idle animations, dialogue and small bonuses. A **Growth Book** sho
 - Remembers favourite food/toy; follows Daddy's finger when bored.
 
 ### 3.5 Look & dress-up
-- Accessory slots: **neck** (collars ×24 exist), **head** (ribbon, tiara, halo, clip), **back** (wings, cape), **fur style** (fur front/side pieces).
+- Accessory slots: **neck** (12 pastel collars), **charm** (3 pendants: necklace alone, hang from the collar
+  when one is worn), **head** (ribbon, tiara, halo, clip), **fur** (fluffy ruffs), **back** later (wings, cape).
+- Only pastel pieces that match Light Lara are used. The 12 dark collars (collar0–11) in assets are not in the game.
 - Accessories attach to anchor points per pose (data table), so every pose stays dressed.
 - Dye/colour variants later.
 
@@ -188,7 +190,8 @@ swipe through owned/buyable variants, live preview, buy & place. Later: free pla
 ---
 
 ## 11. Day / night & weather
-- Game clock: 1 real minute = 10 game minutes by default (setting).
+- Game clock: 1 real minute = 10 game minutes by default (setting: Cosy ×5 / Normal ×10 / Quick ×30).
+- Lara sleeps in her den 22:00–07:00 (energy refills); time keeps passing while the game is closed (max 1 day).
 - Smooth phases: dawn → day → dusk → night with crossfade between `_day` / `_night` art plus a
   colour overlay. Lanterns glow at night, fireflies & stars, petals by day.
 - Weather (later): rain on windows (fx exists), snow, cherry blossom season. Seasonal events
@@ -197,6 +200,8 @@ swipe through owned/buyable variants, live preview, buy & place. Later: free pla
 ---
 
 ## 12. UI & Journal
+- **Full screen:** the room fills the phone; HUD and bottom bar float over it. The camera follows Lara and
+  can be dragged to look around. Full-screen button (and on first tap) hides the browser bars.
 - **HUD:** compact need rings around a Lara portrait, coins, day/time, notification bell.
 - **Bottom bar:** Care · Play · Train · Map · Bag · Journal.
 - **Journal (scrapbook style):** Lara's profile & traits, Skills, Friends (visitors), Collection
@@ -226,7 +231,7 @@ swipe through owned/buyable variants, live preview, buy & place. Later: free pla
 ## 15. Roadmap
 | Step | Scope | Done when |
 |---|---|---|
-| **1 Foundation** | state, save, clock + day/night, scene manager, asset loader, Lara rig (idle/blink/breathe, poses), accessories anchoring, HUD v2, bedroom | Lara lives in the bedroom, needs drain, time passes smoothly, save works |
+| **1 Foundation** ✔ | state, save, clock + day/night, scene manager, asset loader, Lara rig (idle/blink/breathe, poses), accessories anchoring, HUD v2, bedroom | Lara lives in the bedroom, needs drain, time passes smoothly, save works |
 | **2 Care loop** | feeding, water, bath scene, brush, potty, sleep, petting zones, sickness, egg hatch, ages | all care feels juicy and needs matter |
 | **3 Skills** | training framework + 3 skills, level scaling | skills level up and gate something |
 | **4 Park & first visitor** | map, park scenes, fetch, visitor system + Gojo chain | first visitor story playable |

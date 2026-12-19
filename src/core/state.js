@@ -1,20 +1,29 @@
-// The single game state object. Everything that is saved lives here.
+// The single game state object. Everything that is saved lives here (bump SAVE_VERSION on changes).
 import { NEEDS } from '../data/needs.js';
+import { STARTER_ACCESSORIES } from '../data/accessories.js';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 export function freshState() {
   return {
     version: SAVE_VERSION,
     lara: {
       name: 'Lara',
-      age: 'puppy',               // egg | puppy | young | grown | awakened
+      age: 'puppy',                 // egg | puppy | young | grown | awakened
       needs: Object.fromEntries(Object.entries(NEEDS).map(([k, n]) => [k, n.start])),
-      accessories: { neck: null, head: null, back: null },
+      activity: 'awake',            // awake | sleeping
+      x: 330, y: 620, facing: 1,    // where she was in the room
+      wear: { fur: null, neck: 'collar12', charm: null, head: null },
     },
     daddy: { coins: 25, level: 1, xp: 0 },
-    clock: { minutes: 8 * 60, day: 1, speed: 10 }, // game minutes since midnight; speed = game min per real min
+    bag: { accessories: [...STARTER_ACCESSORIES] },
+    clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight
+    settings: { speed: 10, fullscreen: true }, // speed = game minutes per real minute; fullscreen on first tap
+    place: 'bedroom',
     unlocked: { rooms: ['bedroom'] },
+    notes: [],                          // bell notifications, newest first
+    notesSeen: 0,                       // time Daddy last opened the bell
+    stats: { pets: 0, taps: 0, started: Date.now() },
     lastSaved: Date.now(),
   };
 }

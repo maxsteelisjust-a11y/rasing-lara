@@ -32,19 +32,26 @@ Full design lives in DESIGN.md — read only the section you need.
 ```
 index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
-src/core/             state, save, clock (day/night), event bus, asset loader
-src/systems/          needs, aging, (later: skills, garden, quests, shop, battle…)
-src/scenes/           one Phaser scene per place (Home, Park, Town, Trail…)
-src/ui/               HUD, menus, journal (DOM + style.css)
-src/data/             all content tables
+src/core/             state, save, clock (day/night), event bus, asset loader, scene manager
+src/systems/          needs, (later: aging, skills, garden, quests, shop, battle…)
+src/actors/           Lara.js = Lara's rig (poses, accessories on anchors), brain.js = her behaviour
+src/scenes/           Boot (loading), Room (every home room, from data/rooms.js) + roomCamera;
+                      special places (Park, Town, Trail…) get their own scene later
+src/ui/               HUD, bottom bar, sheets (dress-up, settings, bell), full screen (DOM + style.css)
+src/data/             all content tables (poses, accessories, needs, rooms, sky, speech, behaviours)
+tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, ui
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 ```
 Room art comes in pairs: `<room>_day` / `<room>_night`. fx sheets are 8 frames of 96×96.
+Full-screen layout: the canvas is as tall as the screen; rooms zoom to fill it and the camera follows Lara.
+Accessories: only pastel pieces that match Light Lara (dark collars collar0–11 stay out of the game).
 
 ## Status
-- Session 1 (Dec 2026): dark assets removed; 270+ images sorted & renamed out of the old 60 MB
-  single file; design doc written; Phaser skeleton with bedroom, day/night crossfade, Lara idle,
-  petting reaction and needs HUD. Next: Roadmap step 1 (foundation) in DESIGN.md.
-- Playable build lives in Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9
-  (only the files the game currently uses are uploaded there; the zip holds everything).
+- Session 1 (Dec 2026): assets sorted, design doc, Phaser skeleton.
+- Session 2 (Dec 2026): **Roadmap step 1 done.** Lara rig (25 poses, breathing, blinking, hops, facing,
+  accessories pinned per pose), behaviour brain (wanders, naps, sleeps in her den at night, talks when a
+  need is low), needs with moods/conditions, save v2 (migrations, backup, autosave, offline catch-up),
+  smooth clock with phases, HUD v2 + bell + dress-up + settings, full-screen layout with camera follow.
+- Next: Roadmap step 2 (care loop) in DESIGN.md §15.
+- Playable build: Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9 (only files the game uses).

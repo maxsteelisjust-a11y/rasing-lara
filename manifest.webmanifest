@@ -1,0 +1,12 @@
+{
+  "name": "Raising Lara",
+  "short_name": "Lara",
+  "description": "A cosy pastel pet game: raise Lara, a pink fluffy puppy.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#fbe4ef",
+  "theme_color": "#f7dcea",
+  "icons": [{ "src": "assets/lara/happy.webp", "sizes": "295x289", "type": "image/webp", "purpose": "any" }]
+}

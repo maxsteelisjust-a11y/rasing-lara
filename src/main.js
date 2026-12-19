@@ -1,33 +1,59 @@
-// Boots the game: loads the save, starts the clock and needs, creates Phaser and the UI.
+// Boots the game: loads the save, starts the clock, needs and autosave, creates Phaser and the UI.
 import { state } from './core/state.js';
-import { loadGame, startAutosave } from './core/save.js';
+import { bus } from './core/bus.js';
+import { loadGame, startAutosave, saveGame } from './core/save.js';
 import { clock } from './core/clock.js';
+import { scenes } from './core/scenes.js';
 import { needs } from './systems/needs.js';
-import { HomeScene } from './scenes/Home.js';
+import { BootScene } from './scenes/Boot.js';
+import { RoomScene } from './scenes/Room.js';
 import { initHud } from './ui/hud.js';
+import { initBar } from './ui/bar.js';
+import { initNotes } from './ui/notes.js';
+import { initFullscreen } from './ui/fullscreen.js';
 
-loadGame();
+const away = loadGame();
 initHud();
+initBar();
+initNotes(away);
+initFullscreen();
 startAutosave();
 
-new Phaser.Game({
+// The canvas has the same shape as the screen (720 wide, as tall as needed) so the room fills it.
+const gameEl = document.getElementById('game');
+const screenHeight = () => {
+  const r = gameEl.getBoundingClientRect();
+  return Math.round(Math.min(1800, Math.max(560, (720 * r.height) / Math.max(1, r.width))));
+};
+
+const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   width: 720,
-  height: 720,
+  height: screenHeight(),
   transparent: true,
-  pixelArt: false,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [HomeScene],
+  scene: [BootScene, RoomScene],
   callbacks: {
-    postBoot: (game) => {
-      // One simulation tick for the whole game, independent of which scene is showing.
-      game.events.on('step', (_t, dt) => {
-        const gameMinutes = clock.advance(dt);
-        needs.tick(gameMinutes);
-      });
+    postBoot: (g) => {
+      // One simulation tick for the whole game, whichever scene is showing.
+      g.events.on('step', (_t, dt) => needs.tick(clock.advance(Math.min(dt, 250))));
     },
   },
 });
+scenes.init(game);
+let resizeTimer;
+const refit = () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { const h = screenHeight(); if (Math.abs(h - game.scale.height) > 2) game.scale.setGameSize(720, h); }, 120);
+};
+window.addEventListener('resize', refit);
+bus.on('view:resized', refit);
 
-window.__lara = { state, clock, needs }; // handy for debugging in the console
+// Lara says hello when Daddy comes back after a while.
+const offReady = bus.on('room:ready', (room) => {
+  offReady();
+  if (away.awayMin > 3) setTimeout(() => room.brain.greet(), 1200);
+});
+
+window.__lara = { state, clock, needs, scenes, saveGame, game }; // handy for debugging in the console

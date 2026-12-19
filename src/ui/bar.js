@@ -1,0 +1,24 @@
+// Bottom action bar: Care · Play · Train · Map · Bag · Journal. Opens panels or says when they arrive.
+import { openWardrobe } from './wardrobe.js';
+import { toast } from './toast.js';
+
+const BAR = [
+  { id: 'care',    icon: '🧺', label: 'Care',    soon: 'Feeding, bath & potty arrive in the Care update' },
+  { id: 'play',    icon: '🎾', label: 'Play',    soon: 'Toys & fetch arrive soon' },
+  { id: 'train',   icon: '🏅', label: 'Train',   soon: 'Training arrives in the Skills update' },
+  { id: 'map',     icon: '🗺️', label: 'Map',     soon: 'The park opens in a later update' },
+  { id: 'bag',     icon: '🎀', label: 'Dress',   open: openWardrobe },
+  { id: 'journal', icon: '📖', label: 'Journal', soon: 'Lara\'s journal is being written' },
+];
+
+export function initBar() {
+  const bar = document.getElementById('bar');
+  bar.innerHTML = BAR.map((b) =>
+    `<button data-act="${b.id}" class="${b.open ? 'live' : 'soon'}"><span>${b.icon}</span><small>${b.label}</small></button>`).join('');
+  bar.addEventListener('click', (e) => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+    const b = BAR.find((x) => x.id === btn.dataset.act);
+    if (b.open) b.open(); else toast(`${b.soon} ✨`, 2400);
+  });
+}

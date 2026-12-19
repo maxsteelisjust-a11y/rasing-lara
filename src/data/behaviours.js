@@ -1,0 +1,35 @@
+// Lara's idle behaviours: what she does on her own, how long, and when she feels like it.
+// pose = pose to show. secs = [min,max] real seconds. weight = how often it is picked.
+// walk = trots to a random spot first. when = only if needs are inside these ranges
+// (e.g. energy: [0, 40]); mood works the same way; night: true/false limits to dark/light hours.
+// say = need whose "low" lines she may say. fx = effect played above her.
+export const BEHAVIOURS = [
+  { id: 'sit',      pose: 'idle',    secs: [5, 9],  weight: 5 },
+  { id: 'wander',   pose: 'idle',    secs: [3, 6],  weight: 4, walk: true, when: { energy: [20, 100] } },
+  { id: 'look',     pose: 'look',    secs: [2, 4],  weight: 2 },
+  { id: 'tilt',     pose: 'tilt',    secs: [2, 3],  weight: 2 },
+  { id: 'sniff',    pose: 'sniff',   secs: [2, 4],  weight: 2, walk: true, fx: 'sniff_puff' },
+  { id: 'happy',    pose: 'happy',   secs: [2, 4],  weight: 3, when: { mood: [65, 100] }, talk: 'happy' },
+  { id: 'paw',      pose: 'paw',     secs: [2, 3],  weight: 1, when: { mood: [50, 100] } },
+  { id: 'stretch',  pose: 'stretch', secs: [2, 3],  weight: 1 },
+  { id: 'yawn',     pose: 'yawn',    secs: [2, 3],  weight: 4, when: { energy: [0, 40] }, say: 'energy' },
+  { id: 'doze',     pose: 'doze',    secs: [6, 12], weight: 6, when: { energy: [0, 25] }, fx: 'sleep_zs' },
+  { id: 'beg',      pose: 'paw',     secs: [3, 4],  weight: 5, when: { affection: [0, 30] }, say: 'affection' },
+  { id: 'playbow',  pose: 'bow',     secs: [2, 3],  weight: 5, when: { fun: [0, 30] }, say: 'fun' },
+  { id: 'grumble',  pose: 'tilt',    secs: [3, 4],  weight: 6, when: { hunger: [0, 25] }, say: 'hunger' },
+  { id: 'thirsty',  pose: 'look',    secs: [3, 4],  weight: 5, when: { thirst: [0, 25] }, say: 'thirst' },
+  { id: 'potty',    pose: 'shake',   secs: [2, 3],  weight: 5, when: { bladder: [0, 25] }, say: 'bladder' },
+  { id: 'muddy',    pose: 'shake',   secs: [2, 3],  weight: 3, when: { hygiene: [0, 25] }, say: 'hygiene' },
+  { id: 'howl',     pose: 'howl',    secs: [2, 3],  weight: 1, night: true },
+];
+
+// Reactions to Daddy's touch.
+export const REACTIONS = {
+  stroke: { pose: 'pet',       fx: 'affection_heart', need: 'affection', amount: 2 },
+  tap:    { pose: 'celebrate', fx: 'belly_hearts',    gain: { affection: 3, fun: 2 } },
+  wake:   { pose: 'wake',      fx: 'surprise_bubble' },
+};
+
+// Sleep rules: she naps when energy drops below `napBelow`, wakes from a nap at `napUntil`,
+// and in the morning once energy is above `morningMin`. Woken at night = awake this many game minutes.
+export const SLEEP = { napBelow: 12, napUntil: 80, morningMin: 50, wokenAwake: 90 };

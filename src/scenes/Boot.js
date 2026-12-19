@@ -1,0 +1,47 @@
+// Boot scene: pretty loading screen, loads Lara's poses + worn accessories, makes small textures, then opens the room.
+import { queue } from '../core/assets.js';
+import { scenes } from '../core/scenes.js';
+import { state } from '../core/state.js';
+import { POSES } from '../data/lara.js';
+import { ACCESSORIES } from '../data/accessories.js';
+
+export class BootScene extends Phaser.Scene {
+  constructor() { super('Boot'); }
+
+  preload() {
+    const cy = this.scale.height / 2;
+    const bar = this.add.graphics();
+    const label = this.add.text(360, cy - 30, 'Lara is waking up…', {
+      fontFamily: 'Georgia, serif', fontSize: '34px', color: '#7a3b66',
+    }).setOrigin(0.5);
+    this.load.on('progress', (v) => {
+      bar.clear().fillStyle(0xf7c6dc).fillRoundedRect(160, cy + 20, 400, 22, 11)
+        .fillStyle(0xd9789f).fillRoundedRect(160, cy + 20, Math.max(22, 400 * v), 22, 11);
+    });
+    this.load.once('complete', () => label.setText('💗'));
+    const worn = Object.values(state.lara.wear).filter(Boolean).map((id) => ACCESSORIES[id]?.img);
+    queue(this, [...new Set(Object.values(POSES).map((p) => p.img)), ...worn, 'fx/sleep_zs', 'fx/affection_heart', 'fx/belly_hearts']);
+  }
+
+  create() {
+    this.makeTextures();
+    scenes.go(state.place);
+  }
+
+  makeTextures() {
+    const g = this.make.graphics({ add: false });
+    g.fillStyle(0xffb7d0).fillEllipse(8, 5, 16, 9).generateTexture('petal', 16, 10).clear();
+    g.fillStyle(0xfff3a8).fillCircle(16, 16, 6).fillStyle(0xfff3a8, 0.35).fillCircle(16, 16, 14).generateTexture('glow', 32, 32);
+    g.destroy();
+    // Soft warm lantern light: a radial gradient.
+    const c = this.textures.createCanvas('glow-big', 128, 128);
+    const ctx = c.getContext();
+    const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
+    grad.addColorStop(0, 'rgba(255,214,150,0.95)');
+    grad.addColorStop(0.35, 'rgba(255,170,140,0.45)');
+    grad.addColorStop(1, 'rgba(255,150,170,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 128, 128);
+    c.refresh();
+  }
+}
