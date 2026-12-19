@@ -6,7 +6,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 
 ## Next (roadmap step 2: care loop, house)
-- [ ] [ ] Quests that give the plush rewards (data is `quest:` in `toys.js`; everything owned for testing) and real angled bed art — DESIGN §4.8
+- [ ] [ ] Quests that give the plush rewards (data is `quest:` in `toys.js`; everything owned for testing) — DESIGN §4.8
 - [ ] [ ] Minigame engine + feedback kit (praise bubbles from src/data/praise.js, combo, stars, no fail) + first mechanics; build before bath/brush/cooking — docs/MINIGAMES.md
 - [ ] [ ] Kitchen on the shell + slots (table, fridge, stove; tap handlers) — DESIGN §10.1 (needs square kitchen shell art)
 - [ ] [ ] Unlocks for decor: shop / friendship / quest / explore (data is in `furniture.js` `unlock`; everything owned for testing now) — DESIGN §4.8
@@ -38,6 +38,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Claude] Installed all 10 beds as Decorate styles + plush shelf slot; removed code bed-turn (Dec 2026)
 - [x] [Astra] Decorated pastel open-door puppy crate source from owner reference (Dec 2026)
 - [x] [Astra] Cute bed concept refresh: two new three-design sheets (six alternatives) staged for Claude in the bedroom art inbox (Dec 2026)
 - [x] [Claude] Owner feedback pass (Dec 2026): basket bottom-left, smaller angled bed, softer lid blink, talk box with nap phrases, plush corner (5 plushies, quest-unlock data), hold-to-aim fetch with dotted arch + impatience lines

@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Claude · All beds + plush shelf installed
+Did: processed Astra's bedroom refresh. Ten beds are now styles in the bed slot (Decorate): the 3 angled dens (rose cage, cream canopy, moon nest, replacing the old pictures), the fairy floral crate, and the 6 cute round beds (rosebud, cloud, bunny, strawberry, seashell, teddy), each trimmed, cleaned of faint fringe pixels and converted to WebP. Owner said to add all of them. The code `yaw` trick and `propTurn.js` are deleted (the art is drawn at an angle now). The plush shelf art replaces the cushion pads: new slot `plush_shelf` (`furniture.js` `pads` = where each plush sits, `plushShelf.js`). Save v5 gives everything owned while testing.
+Tested: 412x880: room with the shelf and plushes; all ten beds with Lara lying in each; no console errors.
+Open: sleep spots (`sleep` in furniture.js) are tuned by eye; the crate door/bars are drawn over her; closed-eye pose sheets are not used (the lid blink covers it, they stay in the inbox); beds' unlock prices/quests are placeholders (all owned for testing).
+For Astra: nothing needed. If you want other poses to blink, the lid method only needs eye spots in `EYES` (data/lara.js).
+Art needed: none.
+
 ## 2026-12-19 · Astra · Decorated floral crate
 Did: recreated the owner's photographed pink puppy crate in the soft pastel bed style, with rose-gold grille, matching open door, cushion, blanket, flowers, fairy lights, bow, small bunny and attached supplies. Staged the preferred source in the bedroom art inbox.
 Tested: visually reviewed artwork, checked alpha and Git blob hash against the PNG. No game code changed or phone test performed.

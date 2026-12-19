@@ -12,7 +12,7 @@ export const TOYS = {
   star:  { name: 'Star pillow',  img: 'items/toy_star',  size: 0.26, play: ['fetch', 'tug'], love: 2 },
   bear:  { name: 'Teddy',        img: 'items/toy_bear',  size: 0.28, play: ['tug'],          love: 2 },
 
-  // Plushies sit on their pads in the plush corner (rooms.js plushSpots[spot]) and are quest rewards:
+  // Plushies sit on their pads of the plush shelf (furniture.js pads[spot]) and are quest rewards:
   // `quest` = the quest that gives it (everything starts owned while we test, see state.js).
   plush_gojo:    { name: 'Gojo plush',    img: 'visitors/gojoPlush',    size: 0.3,  play: ['fetch', 'tug'], love: 5, plush: true, spot: 0, quest: 'gojo_friend' },
   plush_duo:     { name: 'Pomni & Jax',   img: 'visitors/duoPlush',     size: 0.3,  play: ['fetch', 'tug'], love: 4, plush: true, spot: 1, quest: 'duo_friend' },

@@ -97,7 +97,7 @@ export class ToyPlay {
       const tok = this.begin('solo', id);
       const b = this.source(id);
       const side = b.x < 360 ? 1 : -1;
-      const stand = this.room.clampToFloor({ x: b.x + side * b.w * 0.6, y: b.y + 14 });
+      const stand = this.room.clampToFloor(b.stand || { x: b.x + side * b.w * 0.6, y: b.y + 14 });
       this.brain.setPlan([
         { walk: stand },
         { pose: 'sniff', ms: 1000, call: () => this.lara.face(b.x - this.lara.x) },

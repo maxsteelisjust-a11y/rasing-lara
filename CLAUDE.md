@@ -79,7 +79,8 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   unlocked for testing); toy basket (favourite toy, fetch, tug); Home button.
 - Astra (Dec 2026): all Session B requested source art staged: square kitchen day/night, table/stool and fridge/stove states, 12 care items, 3 lamps with on/off states, 3 bedroom pictures, two candidate toy poses. See inbox README; not yet integrated.
 - Session A2 (Dec 2026, Claude): owner feedback: basket bottom-left, smaller angled bed, lid blink, 💬 talk box (nap
-  phrases), plush corner (5 plushies), hold-to-aim fetch with dotted arch + impatience lines. Save is now v4.
+  phrases), plush corner (5 plushies), hold-to-aim fetch with dotted arch + impatience lines. Then Astra's bedroom art went in: 10 beds as Decorate
+  styles + a plush shelf slot. Save is now v5.
 - Astra (Dec 2026): three angled bed concepts, plush display, blink candidates and six additional cute bed designs staged in `assets/incoming/bedroom_refresh/`; Claude to select and process.
 - Astra (Dec 2026): decorated floral open-door crate source staged with scaling and layer notes; clean transparency before integration.
 - Next: Session B = care loop, kitchen, minigame engine (DESIGN.md §15 step 2, docs/MINIGAMES.md).

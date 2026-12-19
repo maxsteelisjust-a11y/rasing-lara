@@ -35,6 +35,13 @@ const MIGRATIONS = {
     d.version = 4;
     return d;
   },
+  // v5: more beds + the plush shelf (all owned while testing).
+  4: (d) => {
+    d.bag = d.bag || {};
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []), ...Object.keys(FURNITURE)])];
+    d.version = 5;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

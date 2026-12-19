@@ -3,7 +3,6 @@
 // slot   = which kind of slot it fits. img = picture. empty = picture when used up (bowls, later).
 // size   = how tall it is next to Lara standing at the same spot (2.5 = two and a half Laras tall).
 //          Carpets use the slot's width instead (they are flattened to the floor, never resized by hand).
-// yaw    = turns the picture so it stands at an angle (degrees; negative = front faces left, see propTurn.js).
 // sleep  = (beds) where she curls up: [x, y] as a share of the bed's width / height, measured from
 //          the middle of its bottom edge (y goes up). shadow = soft shadow width as a share of the picture.
 // unlock = how Daddy gets it: { start: true } | { shop: coins } | { friend: 'Gojo', level: 2 } |
@@ -14,12 +13,21 @@ export const SLOT_TYPES = {
   food_bowl:  { label: 'Food bowl',  icon: '🍖' },
   water_bowl: { label: 'Water bowl', icon: '💧' },
   toy_basket: { label: 'Toy basket', icon: '🧺' },
+  plush_shelf: { label: 'Plush shelf', icon: '🎀' },
 };
 
 export const FURNITURE = {
-  den_rose:     { name: 'Rose cage',      slot: 'bed', img: 'furniture/den_rose',  size: 1.9, yaw: -24, sleep: [0.08, 0.1],  unlock: { start: true } },
-  den_cream:    { name: 'Cream canopy',   slot: 'bed', img: 'furniture/den_cream', size: 1.9, yaw: -24, sleep: [0, 0.12],    unlock: { shop: 120 } },
-  den_lilac:    { name: 'Moon nest',      slot: 'bed', img: 'furniture/den_lilac', size: 1.8, yaw: -24, sleep: [0.05, 0.2],  unlock: { friend: 'Gojo', level: 2 } },
+  // Beds. Angled dens are about 2× Lara tall; the soft round beds are low (size = height next to Lara).
+  den_rose:     { name: 'Rose cage',          slot: 'bed', img: 'furniture/den_rose',      size: 1.9,  sleep: [-0.05, 0.12], unlock: { start: true } },
+  den_cream:    { name: 'Cream canopy',       slot: 'bed', img: 'furniture/den_cream',     size: 1.9,  sleep: [0, 0.14],     unlock: { shop: 120 } },
+  den_lilac:    { name: 'Moon nest',          slot: 'bed', img: 'furniture/den_lilac',     size: 1.7,  sleep: [0.02, 0.14],  unlock: { friend: 'Gojo', level: 2 } },
+  den_crate:    { name: 'Fairy floral crate', slot: 'bed', img: 'furniture/den_crate',     size: 1.5,  sleep: [-0.08, 0.16], unlock: { shop: 200 } },
+  bed_rosebud:  { name: 'Rosebud nest',       slot: 'bed', img: 'furniture/bed_rosebud',   size: 0.95, sleep: [0, 0.3],      unlock: { shop: 90 } },
+  bed_cloud:    { name: 'Sweet dreams cloud', slot: 'bed', img: 'furniture/bed_cloud',     size: 1.0,  sleep: [0, 0.3],      unlock: { shop: 110 } },
+  bed_bunny:    { name: 'Bunny cuddle bed',   slot: 'bed', img: 'furniture/bed_bunny',     size: 1.0,  sleep: [0, 0.3],      unlock: { friend: 'Pomni', level: 2 } },
+  bed_strawberry: { name: 'Strawberry shortcake', slot: 'bed', img: 'furniture/bed_strawberry', size: 1.0, sleep: [0, 0.3],   unlock: { shop: 140 } },
+  bed_seashell: { name: 'Pearl seashell',     slot: 'bed', img: 'furniture/bed_seashell',  size: 1.0,  sleep: [0, 0.3],      unlock: { explore: 'lake' } },
+  bed_teddy:    { name: 'Teddy cuddle bed',   slot: 'bed', img: 'furniture/bed_teddy',     size: 1.0,  sleep: [0, 0.3],      unlock: { quest: 'first_cup' } },
 
   carpet_rose:  { name: 'Rose paw rug',   slot: 'carpet', img: 'furniture/carpet_rose',  unlock: { start: true } },
   carpet_cream: { name: 'Cream bow rug',  slot: 'carpet', img: 'furniture/carpet_cream', unlock: { shop: 60 } },
@@ -36,6 +44,11 @@ export const FURNITURE = {
   basket_rose:  { name: 'Rose basket',  slot: 'toy_basket', img: 'furniture/basket_rose',  size: 0.8, unlock: { start: true } },
   basket_cream: { name: 'Cream basket', slot: 'toy_basket', img: 'furniture/basket_cream', size: 0.8, unlock: { shop: 80 } },
   basket_lilac: { name: 'Moon basket',  slot: 'toy_basket', img: 'furniture/basket_lilac', size: 0.8, unlock: { friend: 'Pomni', level: 1 } },
+
+  // Plush shelf: pads = where each plush sits, as [x, y] shares of the picture (from its top-left). Plush n
+  // (toys.js `spot`) sits on pad n; the shelf is drawn behind them.
+  plush_shelf_rose: { name: 'Rose plush shelf', slot: 'plush_shelf', img: 'furniture/plush_shelf', size: 1.15, unlock: { start: true },
+    pads: [[0.284, 0.46], [0.546, 0.467], [0.808, 0.47], [0.33, 0.715], [0.707, 0.706]] },
 };
 
 /** Words for the Decorate screen: how a locked piece is unlocked. */

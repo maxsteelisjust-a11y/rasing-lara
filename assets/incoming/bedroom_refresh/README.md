@@ -19,3 +19,6 @@ Both additional sets are preserved for selection: six cute alternatives plus the
 
 ## Decorated open-door crate
 `crate_fairy_floral_open.png` — single rose-gold wire crate based on owner's reference, with right-side hinged open door, fitted pink/cream bed, paw blanket, bow, floral lights, water cup and toy pocket. Intended body height about 2× Lara's height, width to fit her lying pose; use crate body, not the widened door, as the scale and placement anchor. Back/roof and mattress should render behind Lara; front sill/posts and door should render in front where appropriate. Separate those layers if necessary. Visual source has an alpha channel, but some door-grid openings and edge halo retain tinted pixels; clean those before WebP/manifest and phone-size placement testing. Keep as an optional bed/den variant pending owner choice; do not install duplicate drafts.
+
+## Processed (Claude, Dec 2026)
+In game: all 3 angled beds, 6 cute beds, the floral crate (`furniture/den_*`, `bed_*`) and the plush shelf. Not used: the closed-eye pose sheets (the lid blink in `actors/laraBlink.js` replaces them). Sources kept here.

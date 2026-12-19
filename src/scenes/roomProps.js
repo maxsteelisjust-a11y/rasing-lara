@@ -6,7 +6,6 @@ import { bus } from '../core/bus.js';
 import { decor } from '../systems/decor.js';
 import { FURNITURE } from '../data/furniture.js';
 import { POSES, SIZE, LOOK } from '../data/lara.js';
-import { turned } from './propTurn.js';
 
 export const FLOOR_DEPTH = 100;   // standing things are drawn at FLOOR_DEPTH + their y (Lara too)
 const CARPET_DEPTH = 5;
@@ -63,7 +62,7 @@ export class RoomProps {
       it.img = room.add.image(slot.x, slot.y, flatten(room, def.img, slot.taper ?? 1)).setDepth(CARPET_DEPTH);
       it.img.setDisplaySize(slot.w, slot.w * (slot.tilt ?? 0.4));
     } else {
-      it.img = room.add.image(slot.x, slot.y, def.yaw ? turned(room, def.img, def.yaw) : def.img).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + slot.y);
+      it.img = room.add.image(slot.x, slot.y, def.img).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + slot.y);
       it.img.setScale((def.size * this.laraHeightAt(slot.y)) / it.img.height);
       const sw = it.img.displayWidth * (def.shadow ?? 0.85);
       it.shadow = room.add.image(slot.x, slot.y - 2, 'contact-shadow').setDisplaySize(sw, sw * 0.2)
