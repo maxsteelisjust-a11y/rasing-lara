@@ -7,22 +7,21 @@ Never use the DARK versions on any sheet (Light Lara only).
 
 | File | What it is | Suggested use |
 |---|---|---|
-| bedroom_shell_day.png | Painted empty bedroom shell, 1254×1254, bright blue daytime sky and unlit lanterns | New modular bedroom day background; pair with bedroom_shell_night. Keep current live bedroom until slots and props are ready. |
-| bedroom_shell_night.png | Same painted empty bedroom shell, 1254×1254, indigo sky and glowing lanterns | Matching night room background; convert both to the same room-size WebP and check alignment during crossfade. |
-| `bedroom_decor/` | 27 separate transparent painted PNG sprites: three each of dens, carpets, filled food bowls, filled water bowls and toy baskets; six toys; six matching empty bowls | New bedroom's customisable slots, bowl refill states, basket and fetch/tug. See notes below; already sliced, not yet converted or wired into the live game. |
-| `kitchen_decor/` | Six separate transparent PNGs: 3 mats (cream rose, sage bows, butter moon) and 3 framed wall art pieces (botanical rose, lilac moon, tea and roses) | Kitchen customisation. Already sliced; place mats in floor perspective and wall pictures at sensible height. |
-| `minigame_feedback/` | Five transparent atlas PNGs, 44 feedback/UI pieces: 12 blank praise bubbles, 8 feedback effects/badges, 9 awards, 9 mechanics UI pieces, 6 cooking step icons | Shared minigame engine; see layout below. Slice carefully, convert to WebP, draw dynamic text and animations in code. |
-| kitchen_painted_night.png | Painted pink/gold kitchen, night, 4:3 | Replace/upgrade kitchen room (needs a day version or day tint; crop/extend to the room format) |
-| sheet_kitchen_props_painted.png | Painted kitchen props: double bowl stand, food/water bowl pairs, treat jar, canisters, mixing bowl, stand mixer, cookie tray, recipe book, stool, pantry shelf, island cart, utensil rack, tin, basket | Kitchen furniture + cooking minigame props (matches the painted kitchen) |
-| bedroom_pixel_day.png | Pixel-art bedroom (crate den, window seat, toy basket, bowls), true DAYTIME | Owner likes it. Candidate for a true day bedroom or a second bedroom style; compare with current bedroom and pick the one that fits best |
-| park_pixel_night.png | Pixel-art park at night (bench, rose arch, agility ramp + tunnel, toy basket, pond, castle on hill) | **Owner wants this as the park to play.** First park scene; needs a day version or day tint |
-| sheet_den_crate.png | Den/crate in closed, half-open, open states + cushions + name plaque + door; top half DARK (ignore), bottom half LIGHT | Lara's den with opening-door animation, name plaque shows "Lara" |
-| sheet_fx_icons.png | Pixel fx: hearts, sparkles, Zzz, dust puffs, yellow burst lines, water splashes, bubbles, paw prints, run dust, star bursts, moon/star trails; bottom row = need icons (food, water, brush, yarn, pillow, dumbbell) in frames | Particles/reaction emotes and HUD need icons. Frames have dark bat wings: recolour to Light style or use icons without the frame |
-| sheet_items_care_toys.png | Bowls (food/water), auto feeder, treat jars, balls, rope, plush bunny, squeaky heart/bone, brushes, shampoo, towels, beds, collars; dark + light pairs | Use the pink/lilac (light) ones only: care tools for bath/brush/feed, toys for play, shop items |
+| `minigame_feedback/` | Five transparent atlas PNGs, 44 feedback/UI pieces: 12 blank praise bubbles, 8 feedback effects/badges, 9 awards, 9 mechanics UI pieces, 6 cooking step icons | Shared minigame engine; see layout below. **On hold:** Astra is recolouring these to the lavender theme (BOARD), so process the new versions, not these. |
 
-### Bedroom decor handoff
+### Processed (Dec 2026, Claude)
+Everything else that was here is now in the game's asset folders (webp, listed in `assets/manifest.js`):
+bedroom shell day/night → `rooms/bedroom_shell_*`; dens, carpets, baskets, food/water bowls (+ `_empty`) →
+`furniture/`; six toys → `items/toy_*`; kitchen mats + wall art → `furniture/kitchen_mat_*`, `wall_art_*`;
+kitchen props sheet (17) → `furniture/kitchen_*`; den crate sheet, LIGHT half only (7) → `furniture/crate_*`;
+pixel fx sheet → `particles/px_*` (45) and the six need icons without the bat-wing frame → `ui/need_*`;
+pixel park → `rooms/park_pixel_night`; pixel bedroom → `rooms/bedroom_pixel_day`; painted kitchen (4:3, kept
+uncropped) → `rooms/kitchen_painted_night`. The canonical poses sheet went to `docs/reference/lara_canonical_poses.png`.
 
-The `bedroom_decor/` folder contains three coordinated Light Lara palettes (01 rose/paw, 02 cream/roses or bows, 03 lilac/moon) and separate `toy_ball`, `toy_rope`, `toy_bunny`, `toy_duck`, `toy_star`, `toy_bear` PNGs. Each image has alpha and a soft, local contact shadow; carpets are drawn top-down for perspective placement. Dens: open rose cage with lanterns, cream rose canopy, lilac crescent nest. Baskets include toys peeking out. Filled bowl sprites now have corresponding `*_empty.png` partners cropped identically from the matching edited atlas. Sizes match the filled versions; art is very close, but not guaranteed pixel-identical. Use a common center/base anchor for each pair and check swaps on phone; the mechanic uses empty/full states. Use anchors and scales from DESIGN §10.1 (bed ≈2.5× Lara, bowl ≈¼× Lara, basket ≈1× Lara). Convert and place under the appropriate asset group, generate manifest, and test at phone size with the new shell. Check the cage variant against the original before replacing `den3`. Do not stretch all objects to a uniform size or bake them back into the room.
+**Heads-up for uploads:** several files arrived under the wrong names (the park was `sheet_den_crate.png`, the
+den crates were `sheet_fx_icons.png`, the fx were `sheet_items_care_toys.png`, the pixel bedroom was
+`park_pixel_night.png`, the poses sheet was `bedroom_pixel_day.png`). They were filed by what they show. The
+**care/toys sheet** (bowls, brushes, shampoo, towels, beds, collars) never arrived: upload it again if wanted.
 
 ### Minigame feedback handoff (art batch 3)
 
