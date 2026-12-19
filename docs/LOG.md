@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Claude · Owner wish: customisable bedroom + kitchen
+Did: recorded the decision in DESIGN §10.1 (rooms = empty shell + swappable furniture slots; props blend with room
+light/outline; colour script per room; toy basket pulls toys and opens fetch; kitchen table/fridge/stove interactive).
+Added 3 tasks to BOARD "Next" and the new art list to ART_WISHLIST.
+Open: owner must make the bedroom shell + props art before the remake; until then placeholders.
+Art needed: see top of docs/ART_WISHLIST.md
+
 ## 2026-12-19 · Claude · Repo check + helper notes
 Did: proofread the team setup (consistent with CLAUDE.md and DESIGN.md). Found `manifest.js` had no generator:
 added `tools/make_manifest.py` (output verified identical to the current manifest). Added practical notes for

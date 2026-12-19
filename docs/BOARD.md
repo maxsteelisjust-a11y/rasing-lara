@@ -11,6 +11,9 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Play-build GitHub Action: one self-contained `RaisingLara.html` in the latest Release — DESIGN §14
 
 ## Next (roadmap step 2: care loop, house)
+- [ ] [ ] Room shell + slots system: rooms.js slots, furniture.js, swap sprites, tap handlers (basket, fridge, stove, table) — DESIGN §10.1
+- [ ] [ ] Toy basket: Lara pulls out a favourite toy; tap opens toy sheet → fetch/tug — DESIGN §10.1, §4.6
+- [ ] [ ] Bedroom remake on the shell (needs shell + props art, see ART_WISHLIST); kitchen with table, fridge, stove — DESIGN §10.1
 - [ ] [ ] Room exits + smooth slide between rooms (bedroom ↔ living ↔ kitchen ↔ bathroom) — DESIGN §4.0, §6
 - [ ] [ ] Feeding + water bowl — DESIGN §4.1
 - [ ] [ ] Bath scene (scrub, rinse, towel, shake) — DESIGN §4.2

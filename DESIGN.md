@@ -215,7 +215,27 @@ Each visitor has line pools in data (greeting, idle, gift liked/disliked, quest,
 Decorate mode (like My Tamagotchi Forever): pick a room slot (wall, floor, bed, sofa, lamp, bowl…),
 swipe through owned/buyable variants, live preview, buy & place. Later: free placement of small décor.
 
----
+### 10.1 Rooms are a shell + slots (owner decision, Dec 2026)
+Every room = one **empty room shell** (walls, floor, window, lanterns; day + night) plus **furniture slots**
+filled from data. Each slot holds one sprite the player can swap in Decorate mode. Nothing important is
+painted into the shell, so anything can be changed, moved or made interactive.
+- **Blending rule:** every prop is painted in the same style, light and soft outline as its room, with a
+  baked-in soft contact shadow, so it never looks "stuck on" or highlighted. The code adds the room's
+  light tint and a shadow as a safety net (same as Lara, §3.6). No glow/halo, no brighter-than-room props.
+- **Colour script:** all rooms share the same pastel palette, lantern light and rose/moon/bow motifs, but each
+  room has its own accent so walking between rooms feels pretty, not samey: bedroom = blush/rose,
+  living = cream/lilac, kitchen = warm cream + sage + butter yellow, bathroom = soft aqua-lilac. Never wash
+  the house out to one colour.
+- **Bedroom slots:** bed (den/cage-bed, must blend), carpet/rug, food bowl, water bowl, toy basket, wall art,
+  lamp. Variants unlock in shops. Bowls and carpet are free to swap; toy basket and bed are interactive.
+- **Toy basket (interactive):** holds the toys the player owns. Lara sometimes walks over and pulls out her
+  current favourite toy on her own and plays with it. Tapping the basket opens the **toy sheet**: pick a toy
+  → play **fetch** / tug (§4.6). Her favourite toy changes slowly with play.
+- **Kitchen slots:** table (Lara's eating spot: tap table to serve a meal), fridge (tap → see stored food,
+  pick a snack), stove/cooker (tap → starts the cooking minigame, §9), floor mat, bowls, wall shelf.
+- **Data:** `src/data/rooms.js` lists the slots (position, size, which sprite ids may go there, which are
+  interactive and what tapping does). `src/data/furniture.js` lists every sprite (name, slot, price, unlock).
+  Adding a new carpet = one art file + one data line, no code.
 
 ## 11. Day / night & weather
 - Game clock: 1 real minute = 10 game minutes by default (setting: Cosy ×5 / Normal ×10 / Quick ×30).

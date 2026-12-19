@@ -2,6 +2,11 @@
 Format: - [ ] what (count, notes) — needed for (roadmap step)
 
 ## Needed soon (care loop, house)
+- [ ] BEDROOM SHELL: the current bedroom (owner loves it) day + night, but EMPTY of the movable things (bed/den, carpet, bowls, toy basket, loose toys) so they can be separate sprites. Keep walls, window, lanterns, floor, mood — room remake / customisation
+- [ ] Bedroom props, each its own transparent sprite, SAME painted style/light/soft outline as the room, with a soft contact shadow baked in, nothing glowing: cage-bed/den (blends into the room, lantern-lit), carpet x3 (round rose, cream with bows, lilac moon), food bowl x2, water bowl x2, toy basket (open, toys peeking out) — customisation. Size: bed about 2.5x Lara, bowl about 1/4 Lara, basket about 1x Lara
+- [ ] Toys sheet (separate sprites): ball, rope, bunny, duck, star, plush bear — fetch / basket
+- [ ] KITCHEN SHELL day + night (empty, no table/fridge/stove): same theme as the house but its own accent (warm cream + sage + butter yellow), not washed out
+- [ ] Kitchen props, separate sprites, matching: table (with a chair/stool Lara's size), fridge (closed + open variant), stove/cooker (off + lit), floor mat, bowl set — table/fridge/stove interactive
 - [ ] True DAY version of the painted kitchen (same image, daytime light) — care loop / kitchen
 - [ ] Bathroom props: tub with foam states, shower head, soap, towel in the painted style — bath scene
 - [ ] Day/night pair for the living room and bathroom in the painted style, if the owner wants them to match the kitchen — consistency
