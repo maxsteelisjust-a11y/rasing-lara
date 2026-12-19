@@ -66,8 +66,15 @@ Performance: remember & repeat poses.
 **Exploring (later):** sniff-out (hot & cold) · dig spot (dig rhythm).
 
 ## Feedback kit (art needed, made by ChatGPT; code draws text with the game font where possible)
-- **Rating bubbles:** Perfect! Great! Good! Almost! in pastel bubbles (each its own colour: gold/pink, rose, lilac, soft blue)
-  that pop up with a bounce, float and fade. Blank bubbles too so code can write other words ("Combo x3", "Yum!").
+- **Praise bubbles (owner: say "Good girl!" and other affirmations, not just "Perfect"):** each rating tier has a
+  pool of Daddy's praise lines, one picked at random so it never gets repetitive. Lines live in `src/data/praise.js`:
+  - Perfect: Good girl! · Best girl! · Clever girl! · Perfect! · Amazing, Lara! · So good!
+  - Great: Great job! · Such a smart pup! · Well done! · Look at you!
+  - Good: Nice one! · That's my girl! · Good try! · Getting there!
+  - Almost: So close! · Almost! · Try again, you've got this! · You can do it!
+  Bubbles come in 4 colour tiers (gold-pink, rose, lilac, soft blue) in 2-3 shapes. The game writes the words on
+  BLANK bubbles with the game font, so any new line is just data. A few hero bubbles ("Good girl!", "Perfect!") are
+  also made as fully lettered art for extra charm. Shown with a bounce, float and fade; Lara reacts (happy hop, tail wag).
 - **Combo badge** (x2 x3 x4 … ), **star burst**, **sparkle trail** that follows a swipe, **tap ripple** at the touch point.
 - **Result banner** for 1/2/3 stars with rosettes, and "Recipe complete" / "Cup won" ribbons.
 - **UI pieces:** closing ring + target, rhythm lane + note, heat gauge, power gauge, progress ring, "Ready? Go!" bubbles,

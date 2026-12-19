@@ -11,7 +11,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Process the art inbox (`assets/incoming/`): den sheet, care/toy items, kitchen props, fx/icons, pixel bedroom, park — assets/incoming/README.md
 
 ## Next (roadmap step 2: care loop, house)
-- [ ] [ ] Minigame engine + feedback kit (rating bubbles, combo, stars, no fail) + first mechanics; build before bath/brush/cooking — docs/MINIGAMES.md
+- [ ] [ ] Minigame engine + feedback kit (praise bubbles from src/data/praise.js, combo, stars, no fail) + first mechanics; build before bath/brush/cooking — docs/MINIGAMES.md
 - [ ] [ ] Room shell + slots system: rooms.js slots, furniture.js, swap sprites, tap handlers (basket, fridge, stove, table) — DESIGN §10.1
 - [ ] [ ] Slots with 3 variants + unlock sources (shop / friendship / quest / explore); rug swap flattened to floor perspective — DESIGN §4.8, §10.1
 - [ ] [ ] Bowls fill 50% only + cooldown; kitchen prompt when she needs more — DESIGN §4.8
