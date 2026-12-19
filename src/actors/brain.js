@@ -1,24 +1,26 @@
-// Lara's brain: picks what she does on her own (data/behaviours.js), walks, naps, sleeps in her den
-// at bedtime, wakes in the morning, speaks up when a need is low and reacts to Daddy's touch.
+// Lara's brain: picks what she does on her own (data/behaviours.js), walks and runs, follows Daddy's
+// taps and finger, naps, sleeps in her den at bedtime, wakes in the morning, speaks up when a need is
+// low and reacts to Daddy's touch. After a Daddy command her own ideas come back after a few seconds.
 import { state } from '../core/state.js';
 import { clock, DAY } from '../core/clock.js';
 import { needs } from '../systems/needs.js';
-import { BEHAVIOURS, REACTIONS, SLEEP } from '../data/behaviours.js';
+import { BEHAVIOURS, REACTIONS, SLEEP, STEER } from '../data/behaviours.js';
 import { SPEECH } from '../data/speech.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const between = ([a, b]) => a + Math.random() * (b - a);
 const gameNow = () => state.clock.day * DAY + state.clock.minutes;
-const WALK_SPEED = 120; // px per second at the front of the room
+const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
 
 export class Brain {
   constructor(scene, lara, room) {
     this.scene = scene;
     this.lara = lara;
     this.room = room;
-    this.plan = [];       // steps still to do: { pose, ms, walk, fx, say, call }
+    this.plan = [];       // steps still to do: { pose, ms, walk, run, fx, say, call }
     this.timer = 600;     // ms left on the current step
-    this.walking = false;
+    this.goal = null;     // where she is walking to right now { x, y, run }
+    this.following = null; // Daddy's finger while he holds the floor
     this.sleeping = false;
     this.wokenAt = -Infinity;
     this.talkCd = 6000;
@@ -26,11 +28,14 @@ export class Brain {
     if (state.lara.activity === 'sleeping') this.sleepNow(true);
   }
 
+  get walking() { return !!this.goal; }
+
   update(dt) {
     this.talkCd -= dt;
     const L = this.lara;
     state.lara.x = Math.round(L.x); state.lara.y = Math.round(L.y); state.lara.facing = L.facing;
-    if (this.walking) return;
+    if (this.following) return this.followTick(dt);
+    if (this.goal) return this.moveTick(dt);
     if (this.sleeping) return this.sleepTick(dt);
     this.timer -= dt;
     if (this.timer > 0) return;
@@ -43,10 +48,10 @@ export class Brain {
   // ---- planning -------------------------------------------------------------------------
   run(s) {
     this.timer = s.ms ?? 0;
-    if (s.walk) { this.walkTo(s.walk); return; }
+    if (s.say) this.say(s.say);
+    if (s.walk) { this.walkTo(s.walk, s.run); return; }
     if (s.pose) this.lara.setPose(s.pose);
     if (s.fx) this.room.fx(s.fx, this.lara);
-    if (s.say) this.say(s.say);
     s.call?.();
   }
 
@@ -60,12 +65,14 @@ export class Brain {
     const n = state.lara.needs, mood = needs.mood(), night = clock.sky().night > 0.5;
     const ok = BEHAVIOURS.filter((b) => {
       if (b.night !== undefined && b.night !== night) return false;
+      if (b.act && !this.room.canAct?.(b.act)) return false;
       return Object.entries(b.when || {}).every(([k, [lo, hi]]) => { const v = k === 'mood' ? mood : n[k]; return v >= lo && v <= hi; });
     });
     const w = (b) => (b === this.last ? b.weight * 0.3 : b.weight);
     let r = Math.random() * ok.reduce((t, b) => t + w(b), 0);
     const b = ok.find((x) => (r -= w(x)) <= 0) || ok[0];
     this.last = b;
+    if (b.act) { this.setPlan(this.room.act(b.act, this)); return; }
     const low = needs.lowest();
     const say = b.say && this.talkCd <= 0 ? SPEECH.low[b.say]
       : low && this.talkCd <= 0 ? SPEECH.low[low]
@@ -82,27 +89,65 @@ export class Brain {
     this.talkCd = 18000;
   }
 
-  // ---- walking --------------------------------------------------------------------------
-  walkTo({ x, y }) {
+  // ---- walking (a little every frame, so she can chase a moving finger) -----------------
+  walkTo(p, run = false) {
     const L = this.lara;
-    const dist = Phaser.Math.Distance.Between(L.x, L.y, x, y);
-    if (dist < 8) return;
-    L.face(x >= L.x ? 1 : -1);
-    L.setPose('walk');
-    L.trot(true);
-    this.walking = true;
-    this.walkTween = this.scene.tweens.add({
-      targets: L, x, y, duration: (dist / WALK_SPEED) * 1000, ease: 'Sine.easeInOut',
-      onComplete: () => { L.trot(false); this.walking = false; this.walkTween = null; },
-    });
+    if (dist(L, p) < 6) return;
+    this.goal = { x: p.x, y: p.y, run };
+    L.face(p.x >= L.x ? 1 : -1);
+    L.setPose(run ? 'run' : 'walk');
+    L.trot(true, run);
+  }
+
+  moveTick(dt) {
+    const L = this.lara, g = this.goal;
+    const dx = g.x - L.x, dy = g.y - L.y, d = Math.hypot(dx, dy);
+    const step = (g.run ? STEER.run : STEER.walk) * this.room.scaleAt(L.y) * dt / 1000;
+    if (Math.abs(dx) > 3) L.face(dx);
+    if (d <= step) { L.setPosition(g.x, g.y); this.stopWalk(); return; }
+    L.setPosition(L.x + (dx / d) * step, L.y + (dy / d) * step);
   }
 
   stopWalk() {
-    if (!this.walkTween) return;
-    this.walkTween.remove();
-    this.walkTween = null;
-    this.walking = false;
+    if (!this.goal) return;
+    this.goal = null;
     this.lara.trot(false);
+  }
+
+  // ---- Daddy steering -------------------------------------------------------------------
+  /** Daddy tapped the floor: trot there, wait a moment, then carry on with her own ideas. */
+  command(p) {
+    if (this.sleeping) return false;
+    const far = dist(this.lara, p) > STEER.runFrom * 1.5;
+    const say = this.talkCd <= 0 && Math.random() < STEER.comeChance ? SPEECH.come : null;
+    this.setPlan([{ walk: p, run: far, say }, { pose: 'idle', ms: STEER.resumeMs }]);
+    return true;
+  }
+
+  /** Daddy is holding the floor: follow the finger (called every frame while held). */
+  followTo(p) {
+    if (this.sleeping) return false;
+    if (!this.following) { this.plan = []; this.stopWalk(); }
+    this.following = p;
+    return true;
+  }
+
+  followTick(dt) {
+    const L = this.lara, f = this.following, d = dist(L, f);
+    if (d > STEER.near) {
+      const run = d > STEER.runFrom || (this.goal?.run && d > STEER.near * 3);
+      if (!this.goal || this.goal.run !== run) this.walkTo(f, run);
+      else { this.goal.x = f.x; this.goal.y = f.y; }
+      if (this.goal) this.moveTick(dt);
+    } else if (this.goal || L.pose !== 'idle') { this.stopWalk(); L.setPose('idle'); }
+  }
+
+  /** Finger lifted: walk to where it was, then wait a moment. */
+  endFollow() {
+    const f = this.following;
+    this.following = null;
+    if (!f) return;
+    this.setPlan([{ walk: f }, { pose: 'idle', ms: STEER.resumeMs }]);
   }
 
   // ---- sleep ----------------------------------------------------------------------------
@@ -124,6 +169,7 @@ export class Brain {
 
   sleepNow(instant = false) {
     this.stopWalk();
+    this.following = null;
     this.plan = [];
     this.sleeping = true;
     state.lara.activity = 'sleeping';

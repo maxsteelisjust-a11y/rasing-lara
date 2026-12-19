@@ -33,3 +33,9 @@ export const REACTIONS = {
 // Sleep rules: she naps when energy drops below `napBelow`, wakes from a nap at `napUntil`,
 // and in the morning once energy is above `morningMin`. Woken at night = awake this many game minutes.
 export const SLEEP = { napBelow: 12, napUntil: 80, morningMin: 50, wokenAwake: 90 };
+
+// Daddy steering (tap the floor = walk there, hold = follow the finger). holdMs = how long a press must
+// last to become "follow me". resumeMs = idle time after a command before her own ideas come back.
+// walk / run = speed in px per second at the front of the room; she runs when the target is further
+// than runFrom. near = how close counts as "arrived" while following. comeChance = how often she answers.
+export const STEER = { holdMs: 260, resumeMs: 4000, walk: 125, run: 240, runFrom: 230, near: 28, comeChance: 0.25 };

@@ -1,0 +1,78 @@
+// Room touch: tap the floor = Lara walks there, hold the floor = she follows Daddy's finger, tap Lara =
+// happy hop, stroke Lara = petting, tap a prop with an action (e.g. the toy basket) = that action.
+// There is no drag-to-look: the camera always follows Lara (roomCamera.js).
+import { STEER } from '../data/behaviours.js';
+import { toast } from '../ui/toast.js';
+
+const TAP_TRAVEL = 22;   // finger travel (canvas px) still counted as a tap
+const TAP_MS = 320;      // a press shorter than this is a tap
+const STROKE_STEP = 70;  // finger travel on Lara per petting "stroke"
+
+export class RoomInput {
+  constructor(room) {
+    this.room = room;
+    this.mode = null;      // 'lara' | 'floor' | 'prop' | 'follow'
+    this.pointer = null;
+    this.hushAt = 0;
+    const inp = room.input;
+    inp.on('pointerdown', (p, over) => this.down(p, over));
+    inp.on('pointermove', (p) => this.move(p));
+    inp.on('pointerup', (p) => this.up(p));
+    inp.on('pointerupoutside', (p) => this.up(p));
+  }
+
+  /** World point under the finger right now (the camera may have moved since it went down). */
+  world(p) { return this.room.cameras.main.getWorldPoint(p.x, p.y); }
+
+  down(p, over) {
+    this.pointer = p;
+    this.downAt = this.room.time.now;
+    this.travelled = 0;
+    this.last = { x: p.x, y: p.y };
+    const { lara } = this.room;
+    if (over.includes(lara.img)) { this.mode = 'lara'; return; }
+    this.prop = over.find((o) => o.getData?.('tap')) || null;
+    this.mode = this.prop ? 'prop' : 'floor';
+  }
+
+  move(p) {
+    if (!this.mode || !p.isDown) return;
+    this.travelled += Phaser.Math.Distance.Between(this.last.x, this.last.y, p.x, p.y);
+    this.last = { x: p.x, y: p.y };
+    if (this.mode === 'lara') {
+      if (this.travelled > STROKE_STEP) { this.travelled = 0; this.room.brain.onStroke(p.worldX, p.worldY); }
+    } else if (this.mode !== 'follow' && this.travelled > TAP_TRAVEL) this.startFollow();
+  }
+
+  up(p) {
+    const mode = this.mode, quick = this.room.time.now - this.downAt < TAP_MS && this.travelled < TAP_TRAVEL;
+    this.mode = null;
+    const { brain } = this.room;
+    if (mode === 'follow') brain.endFollow();
+    else if (mode === 'lara' && quick) brain.onTap();
+    else if (mode === 'prop' && quick) this.room.tapProp(this.prop);
+    else if (mode === 'floor' && quick) {
+      const at = this.room.clampToFloor(this.world(p));
+      if (brain.command(at)) this.room.tapMark(at);
+      else this.hush();
+    }
+  }
+
+  startFollow() {
+    if (!this.room.brain.followTo(this.room.clampToFloor(this.world(this.pointer)))) { this.mode = null; this.hush(); return; }
+    this.mode = 'follow';
+  }
+
+  hush() {
+    if (this.room.time.now - this.hushAt < 4000) return;
+    this.hushAt = this.room.time.now;
+    toast('Shh… Lara is sleeping 💤 Tap her to wake her up', 2600);
+  }
+
+  /** Every frame: a long press turns into "follow me", and the follow target tracks the finger. */
+  update() {
+    if (!this.mode || !this.pointer?.isDown) return;
+    if ((this.mode === 'floor' || this.mode === 'prop') && this.room.time.now - this.downAt > STEER.holdMs) this.startFollow();
+    if (this.mode === 'follow') this.room.brain.followTo(this.room.clampToFloor(this.world(this.pointer)));
+  }
+}

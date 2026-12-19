@@ -1,5 +1,5 @@
 // Room scene (any home room from data/rooms.js): day/night art, furniture, lantern glow, ambient
-// particles, perspective, edge fill for tall screens, and Lara (rig + brain) with stroke/tap input.
+// particles, perspective, edge fill for tall screens, and Lara (rig + brain) steered by touch (roomInput.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
 import { bus } from '../core/bus.js';
@@ -8,6 +8,7 @@ import { ROOMS } from '../data/rooms.js';
 import { Lara } from '../actors/Lara.js';
 import { Brain } from '../actors/brain.js';
 import { RoomCamera } from './roomCamera.js';
+import { RoomInput } from './roomInput.js';
 
 const FX_FRAMES = 16;
 
@@ -42,7 +43,7 @@ export class RoomScene extends Phaser.Scene {
     this.lara.face(state.lara.facing);
     this.lara.setWear(state.lara.wear);
     this.brain = new Brain(this, this.lara, this);
-    this.setupTouch();
+    this.touch = new RoomInput(this);
 
     const offs = [
       bus.on('wear:changed', () => this.lara.setWear(state.lara.wear)),
@@ -122,23 +123,23 @@ export class RoomScene extends Phaser.Scene {
     });
   }
 
-  // ---- touch: stroke = petting, quick tap = happy hop -----------------------------------
-  setupTouch() {
-    let down = null, travelled = 0, last = null;
-    this.lara.img.on('pointerdown', (p) => { down = this.time.now; travelled = 0; last = { x: p.x, y: p.y }; });
-    this.input.on('pointermove', (p) => {
-      if (!p.isDown || !last || down === null) return;
-      travelled += Phaser.Math.Distance.Between(last.x, last.y, p.x, p.y);
-      last = { x: p.x, y: p.y };
-      if (travelled > 70) { travelled = 0; this.brain.onStroke(p.worldX, p.worldY); }
-    });
-    this.input.on('pointerup', () => {
-      if (down === null) return;
-      const quick = this.time.now - down < 240 && travelled < 30;
-      down = null;
-      if (quick) this.brain.onTap();
-    });
+  /** Nearest walkable point (taps on the wall send her to the floor below). */
+  clampToFloor({ x, y }) {
+    const f = this.room.floor;
+    return { x: Phaser.Math.Clamp(x, f.left, f.right), y: Phaser.Math.Clamp(y, f.top, f.bottom) };
   }
+
+  /** Soft ring on the floor where Daddy tapped. */
+  tapMark({ x, y }) {
+    const s = this.scaleAt(y);
+    const g = this.add.graphics({ x, y }).setDepth(1499);
+    g.lineStyle(4, 0xffffff, 0.9).strokeEllipse(0, 0, 72, 26).lineStyle(3, 0xd9789f, 0.8).strokeEllipse(0, 0, 52, 18);
+    g.setScale(0.5 * s);
+    this.tweens.add({ targets: g, scale: 1.25 * s, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => g.destroy() });
+  }
+
+  /** A prop with a tap action was tapped (filled in by the room's furniture). */
+  tapProp(obj) { obj.getData('tap')?.(); }
 
   applySky() {
     const { night, tint } = clock.sky();
@@ -153,6 +154,7 @@ export class RoomScene extends Phaser.Scene {
 
   update(_t, dt) {
     this.applySky();
+    this.touch.update();
     this.brain.update(dt);
     this.lara.setDepthScale(this.scaleAt(this.lara.y));
     this.lara.setDepth(1500 + this.lara.y);

@@ -148,12 +148,12 @@ export class Lara extends Phaser.GameObjects.Container {
     this.scene.tweens.add({ targets: this.hopper, scaleY: 0.95, scaleX: 1.04, duration: 110, yoyo: true, ease: 'Quad.easeOut' });
   }
 
-  /** Bouncy trot while walking. */
-  trot(on) {
+  /** Bouncy trot while walking (quicker and higher when running). */
+  trot(on, fast = false) {
     this.trotTween?.remove();
     this.trotTween = null;
     this.hopper.y = 0;
-    if (on) this.trotTween = this.scene.tweens.add({ targets: this.hopper, y: -7, duration: 150, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
+    if (on) this.trotTween = this.scene.tweens.add({ targets: this.hopper, y: fast ? -10 : -7, duration: fast ? 110 : 150, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
   }
 
   /** World point just above her head (for effects). */
