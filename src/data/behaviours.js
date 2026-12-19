@@ -3,6 +3,7 @@
 // walk = trots to a random spot first. when = only if needs are inside these ranges
 // (e.g. energy: [0, 40]); mood works the same way; night: true/false limits to dark/light hours.
 // say = need whose "low" lines she may say. fx = effect played above her.
+// act = a room activity instead of a pose ('toy' = fetch her favourite toy from the basket and play).
 export const BEHAVIOURS = [
   { id: 'sit',      pose: 'idle',    secs: [5, 9],  weight: 5 },
   { id: 'wander',   pose: 'idle',    secs: [3, 6],  weight: 4, walk: true, when: { energy: [20, 100] } },
@@ -21,6 +22,7 @@ export const BEHAVIOURS = [
   { id: 'potty',    pose: 'shake',   secs: [2, 3],  weight: 5, when: { bladder: [0, 25] }, say: 'bladder' },
   { id: 'muddy',    pose: 'shake',   secs: [2, 3],  weight: 3, when: { hygiene: [0, 25] }, say: 'hygiene' },
   { id: 'howl',     pose: 'howl',    secs: [2, 3],  weight: 1, night: true },
+  { id: 'favtoy',   act: 'toy',      weight: 2, when: { energy: [25, 100] } },
 ];
 
 // Reactions to Daddy's touch.

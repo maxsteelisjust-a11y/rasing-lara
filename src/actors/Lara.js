@@ -1,5 +1,5 @@
 // Lara's rig: draws any pose with breathing, blinking, facing, hops, size, soft contact shadow, warm rim
-// light, room light tint, speech bubbles and accessories pinned to each pose's anchors (data/lara.js +
+// light, room light tint, a carried toy, speech bubbles and accessories pinned to each pose's anchors (data/lara.js +
 // data/accessories.js). The softened outline and rim pictures are made at start-up (laraLook.js).
 import { POSES, BLINKS, SHADOW, SIZE, LOOK } from '../data/lara.js';
 import { ACCESSORIES, SLOTS } from '../data/accessories.js';
@@ -23,7 +23,8 @@ export class Lara extends Phaser.GameObjects.Container {
     this.rim = scene.add.image(0, 0, '__DEFAULT').setBlendMode(Phaser.BlendModes.ADD).setVisible(false);
     this.parts = {};
     for (const slot of SLOT_ORDER) this.parts[slot] = scene.add.image(0, 0, '__DEFAULT').setVisible(false);
-    this.flip.add([this.img, this.rim, ...SLOT_ORDER.map((s) => this.parts[s])]);
+    this.carried = scene.add.image(0, 0, '__DEFAULT').setVisible(false);
+    this.flip.add([this.img, this.rim, ...SLOT_ORDER.map((s) => this.parts[s]), this.carried]);
     this.hopper.add(this.flip);
     this.breath.add(this.hopper);
     this.add([this.shadow, this.breath]);
@@ -88,8 +89,24 @@ export class Lara extends Phaser.GameObjects.Container {
     ready();
   }
 
+  /** Carry a toy in her mouth (null = nothing). share = toy height as a share of her height. */
+  carry(key, share = 0.25) {
+    this.carryKey = key;
+    this.carryShare = share;
+    this.layoutCarried();
+  }
+
+  layoutCarried() {
+    const p = POSES[this.shown], m = p.mouth, c = this.carried;
+    if (!this.carryKey || !m || !this.scene.textures.exists(this.carryKey)) { c.setVisible(false); return; }
+    c.setTexture(this.carryKey).setVisible(true).setOrigin(0.5, 0.35).setTint(this.tintColor);
+    c.setScale((this.carryShare * this.dh) / Math.max(c.width, c.height));
+    c.setPosition((m[0] - 0.5) * this.dw, (m[1] - (p.foot ?? 1)) * this.dh);
+  }
+
   /** Pin each worn accessory to the current pose's anchor. */
   layout() {
+    this.layoutCarried();
     const p = POSES[this.shown];
     const foot = p.foot ?? 1;
     for (const slot of SLOT_ORDER) {
@@ -120,6 +137,7 @@ export class Lara extends Phaser.GameObjects.Container {
     if (color === this.tintColor) return;
     this.tintColor = color;
     this.img.setTint(color);
+    this.carried.setTint(color);
     for (const part of Object.values(this.parts)) part.setTint(color);
   }
 

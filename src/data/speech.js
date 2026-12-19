@@ -17,5 +17,8 @@ export const SPEECH = {
   bedtime:   ['Night night, Daddy…', 'Time for my den…'],
   welcome:   ['You came back!', 'I missed you, Daddy!'],
   newDay:    ['A brand new day!'],
+  toy:       ['My favourite!', 'Look what I found!', 'Play with me?', '*squeak squeak*'],
+  fetch:     ['Throw it, Daddy!', 'Got it!', 'Again! Again!'],
+  tug:       ['Grrr~ mine!', 'Pull harder, Daddy!', 'Hehe, I win!'],
   come:      ['Coming, Daddy!', 'Wait for me!', 'Here I come!', 'Where are we going?'],
 };

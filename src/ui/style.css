@@ -99,3 +99,9 @@ body.fast .sky .track{box-shadow:0 0 0 2px var(--rose)}
 .row-range{display:flex;align-items:center;gap:12px;padding:4px 0}
 .row-range input{flex:1;accent-color:var(--rose);height:28px}
 .row-range b{flex:none;min-width:96px;text-align:right;font-size:13px}
+.sheet .hint{margin:0 0 8px;font-size:12px;opacity:.75}
+.grid.toys{grid-template-columns:repeat(3,1fr)}
+.grid.toys .item img{height:56px}
+.item .love{font-style:normal;font-size:11px;color:var(--rose);letter-spacing:1px;line-height:1}
+.item .plays{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.item .plays button{border:0;background:var(--rose);color:#fff;border-radius:12px;padding:5px 8px;font-weight:700;font-size:11.5px}

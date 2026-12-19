@@ -1,5 +1,6 @@
 // Room touch: tap the floor = Lara walks there, hold the floor = she follows Daddy's finger, tap Lara =
 // happy hop, stroke Lara = petting, tap a prop with an action (e.g. the toy basket) = that action.
+// During a tug game every swipe anywhere is a pull (toyPlay.js).
 // There is no drag-to-look: the camera always follows Lara (roomCamera.js).
 import { STEER } from '../data/behaviours.js';
 import { toast } from '../ui/toast.js';
@@ -7,11 +8,12 @@ import { toast } from '../ui/toast.js';
 const TAP_TRAVEL = 22;   // finger travel (canvas px) still counted as a tap
 const TAP_MS = 320;      // a press shorter than this is a tap
 const STROKE_STEP = 70;  // finger travel on Lara per petting "stroke"
+const TUG_STEP = 50;     // finger travel in one direction that counts as a tug pull (back and forth = 2)
 
 export class RoomInput {
   constructor(room) {
     this.room = room;
-    this.mode = null;      // 'lara' | 'floor' | 'prop' | 'follow'
+    this.mode = null;      // 'lara' | 'floor' | 'prop' | 'follow' | 'tug'
     this.pointer = null;
     this.hushAt = 0;
     const inp = room.input;
@@ -29,7 +31,8 @@ export class RoomInput {
     this.downAt = this.room.time.now;
     this.travelled = 0;
     this.last = { x: p.x, y: p.y };
-    const { lara } = this.room;
+    const { lara, play } = this.room;
+    if (play.capturing()) { this.mode = 'tug'; this.tugDir = 0; return; }
     if (over.includes(lara.img)) { this.mode = 'lara'; return; }
     this.prop = over.find((o) => o.getData?.('tap')) || null;
     this.mode = this.prop ? 'prop' : 'floor';
@@ -37,9 +40,11 @@ export class RoomInput {
 
   move(p) {
     if (!this.mode || !p.isDown) return;
-    this.travelled += Phaser.Math.Distance.Between(this.last.x, this.last.y, p.x, p.y);
+    const dx = p.x - this.last.x, dy = p.y - this.last.y;
+    this.travelled += Math.hypot(dx, dy);
     this.last = { x: p.x, y: p.y };
-    if (this.mode === 'lara') {
+    if (this.mode === 'tug') this.tugMove(dx, dy);
+    else if (this.mode === 'lara') {
       if (this.travelled > STROKE_STEP) { this.travelled = 0; this.room.brain.onStroke(p.worldX, p.worldY); }
     } else if (this.mode !== 'follow' && this.travelled > TAP_TRAVEL) this.startFollow();
   }
@@ -56,6 +61,14 @@ export class RoomInput {
       if (brain.command(at)) this.room.tapMark(at);
       else this.hush();
     }
+  }
+
+  /** One pull per stroke in one direction; turning back starts the next pull. */
+  tugMove(dx, dy) {
+    if (Math.hypot(dx, dy) < 4) return;
+    const dir = Math.abs(dx) >= Math.abs(dy) ? Math.sign(dx) : 2 * Math.sign(dy);
+    if (dir !== this.tugDir) { this.tugDir = dir; this.tugDone = false; this.travelled = 0; }
+    if (!this.tugDone && this.travelled > TUG_STEP) { this.tugDone = true; this.room.play.pull(); }
   }
 
   startFollow() {

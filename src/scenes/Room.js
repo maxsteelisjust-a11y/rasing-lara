@@ -1,14 +1,17 @@
 // Room scene (any home room from data/rooms.js): the empty shell (roomBackdrop.js), furniture in its slots
 // (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
+// Toy games (her own and Daddy's) run in actors/toyPlay.js.
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
 import { bus } from '../core/bus.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
 import { LOOK } from '../data/lara.js';
+import { TOYS } from '../data/toys.js';
 import { Lara } from '../actors/Lara.js';
 import { Brain } from '../actors/brain.js';
+import { ToyPlay } from '../actors/toyPlay.js';
 import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
 import { RoomBackdrop } from './roomBackdrop.js';
@@ -25,7 +28,8 @@ export class RoomScene extends Phaser.Scene {
   init({ place }) { this.place = place; this.room = ROOMS[place]; }
 
   preload() {
-    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), 'fx/magic_twinkle']);
+    const toys = state.bag.toys.map((id) => TOYS[id]?.img).filter(Boolean);
+    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle']);
   }
 
   create() {
@@ -41,6 +45,7 @@ export class RoomScene extends Phaser.Scene {
     this.lara.setLaraSize(state.settings.laraSize);
     this.brain = new Brain(this, this.lara, this);
     this.touch = new RoomInput(this);
+    this.play = new ToyPlay(this);
 
     const offs = [
       bus.on('wear:changed', () => this.lara.setWear(state.lara.wear)),
@@ -79,6 +84,10 @@ export class RoomScene extends Phaser.Scene {
     }
     return p;
   }
+
+  /** Things she does on her own that need the room (behaviours with `act`). */
+  canAct(kind) { return kind === 'toy' && this.play.canSolo(); }
+  act(kind) { if (kind === 'toy') this.play.solo(); }
 
   homePoint() { return { ...this.room.home }; }
   denPoint() { return this.props.denPoint(); }
@@ -135,6 +144,7 @@ export class RoomScene extends Phaser.Scene {
     this.applySky();
     this.touch.update();
     this.brain.update(dt);
+    this.play.update();
     const L = this.lara;
     L.setDepthScale(this.scaleAt(L.y));
     // In front of everything at her spot; curled up in the bed she lies on top of its cushion.

@@ -2,6 +2,7 @@
 import { NEEDS } from '../data/needs.js';
 import { STARTER_ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
+import { TOYS } from '../data/toys.js';
 
 export const SAVE_VERSION = 3;
 
@@ -15,10 +16,11 @@ export function freshState() {
       activity: 'awake',            // awake | sleeping
       x: 360, y: 640, facing: 1,    // where she was in the room
       wear: { fur: null, neck: 'collar12', charm: null, head: null },
+      toyLove: {},                  // fondness each toy gained from play (her favourite = most loved)
     },
     daddy: { coins: 25, level: 1, xp: 0 },
-    // furniture: every piece starts owned while we test decorating (later: only unlock.start ones).
-    bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE) },
+    // furniture + toys: everything starts owned while we test (later: only unlock.start ones).
+    bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE), toys: Object.keys(TOYS) },
     home: {},                           // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight
     settings: { speed: 10, fullscreen: true, zoom: 'normal', laraSize: null }, // speed = game min per real min; fullscreen on

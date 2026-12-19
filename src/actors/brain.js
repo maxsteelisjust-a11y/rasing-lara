@@ -55,11 +55,16 @@ export class Brain {
     s.call?.();
   }
 
-  setPlan(steps) {
+  /** Replace what she is doing. owner = who made the plan (a game can tell when it was interrupted). */
+  setPlan(steps, owner = null) {
     this.stopWalk();
     this.plan = steps.filter(Boolean);
+    this.planOwner = owner;
     this.timer = 0;
   }
+
+  /** True while the plan made by `owner` is still running. */
+  busyWith(owner) { return this.planOwner === owner && (this.plan.length > 0 || this.goal || this.timer > 0); }
 
   choose() {
     const n = state.lara.needs, mood = needs.mood(), night = clock.sky().night > 0.5;
@@ -72,7 +77,7 @@ export class Brain {
     let r = Math.random() * ok.reduce((t, b) => t + w(b), 0);
     const b = ok.find((x) => (r -= w(x)) <= 0) || ok[0];
     this.last = b;
-    if (b.act) { this.setPlan(this.room.act(b.act, this)); return; }
+    if (b.act) { this.room.act(b.act); return; }
     const low = needs.lowest();
     const say = b.say && this.talkCd <= 0 ? SPEECH.low[b.say]
       : low && this.talkCd <= 0 ? SPEECH.low[low]
@@ -127,7 +132,7 @@ export class Brain {
   /** Daddy is holding the floor: follow the finger (called every frame while held). */
   followTo(p) {
     if (this.sleeping) return false;
-    if (!this.following) { this.plan = []; this.stopWalk(); }
+    if (!this.following) { this.plan = []; this.planOwner = null; this.stopWalk(); }
     this.following = p;
     return true;
   }
@@ -171,6 +176,7 @@ export class Brain {
     this.stopWalk();
     this.following = null;
     this.plan = [];
+    this.planOwner = null;
     this.sleeping = true;
     state.lara.activity = 'sleeping';
     if (instant) { const den = this.room.denPoint(); if (den) this.lara.setPosition(den.x, den.y); }
@@ -228,6 +234,7 @@ export class Brain {
     this.stopWalk();
     if (this.lara.pose !== r.pose) this.lara.setPose(r.pose);
     this.plan = [{ pose: 'happy', ms: 700, say: Math.random() < 0.12 ? SPEECH.pet : null }];
+    this.planOwner = null;
     this.timer = 650;
   }
 
@@ -244,7 +251,7 @@ export class Brain {
     this.held = on;
     if (this.sleeping) return;
     if (on) this.setPlan([{ walk: this.room.homePoint() }, { pose: 'idle', ms: 1e9 }]);
-    else { this.plan = []; this.timer = 600; }
+    else { this.plan = []; this.planOwner = null; this.timer = 600; }
   }
 
   /** Little happy hop to show off a new accessory. */

@@ -5,6 +5,7 @@ import { bus } from './bus.js';
 import { needs } from '../systems/needs.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
+import { TOYS } from '../data/toys.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
@@ -50,6 +51,9 @@ function sanitize() {
   for (const [slot, id] of Object.entries(state.lara.wear)) if (id && !ACCESSORIES[id]) state.lara.wear[slot] = null;
   state.bag.accessories = state.bag.accessories.filter((id) => ACCESSORIES[id]);
   state.bag.furniture = state.bag.furniture.filter((id) => FURNITURE[id]);
+  state.bag.toys = state.bag.toys.filter((id) => TOYS[id]);
+  if (!isObj(state.lara.toyLove)) state.lara.toyLove = {};
+  for (const [id, v] of Object.entries(state.lara.toyLove)) if (!TOYS[id] || !Number.isFinite(v)) delete state.lara.toyLove[id];
   if (!isObj(state.home)) state.home = {};
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];
   if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
