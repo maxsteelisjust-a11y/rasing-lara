@@ -67,5 +67,6 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   accessories pinned per pose), behaviour brain (wanders, naps, sleeps in her den at night, talks when a
   need is low), needs with moods/conditions, save v2 (migrations, backup, autosave, offline catch-up),
   smooth clock with phases, HUD v2 + bell + dress-up + settings, full-screen layout with camera follow.
+- Astra (Dec 2026): Offline phone HTML build and GitHub release automation complete; phone-size test and save reload passed.
 - Next: Roadmap step 2 (care loop) in DESIGN.md §15.
-- Playable build: Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9 (only files the game uses).
+- Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

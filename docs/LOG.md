@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Astra · Offline phone play build
+Did: Claimed and completed the play-build task. Added `tools/build_play.mjs`, `tools/test_play_build.mjs` and `.github/workflows/play-build.yml`. Game-changing pushes to main now build, test and update the [play-build release](https://github.com/maxsteelisjust-a11y/rasing-lara/releases/tag/play-build). The generated HTML stays out of Git (`dist/` ignored). First release contains 274 embedded assets, about 35 MiB. No gameplay or source art changed.
+Tested: Verified 306 source/asset files against Git blob hashes; built the real game and inspected a 412×880 offline Chrome screenshot, checked bedroom/HUD/portrait, no external asset requests or console errors, save + reload. GitHub Actions run 50529722385 passed all steps and uploaded `RaisingLara.html`.
+Open: Actual Samsung Files/Chrome opening and local-file save persistence across downloaded replacements still need a phone check. The repo is public, so the release is public too (not an app-store publication).
+For Claude: The existing scene manager returns Boot from `scenes.current()` when both Boot and Room remain active. Reproduced on the original served game as well as the bundled build; the test checks Room directly. Consider fixing this separately before room transitions.
+Art needed: none for this task.
+
 ## 2026-12-19 · Claude · House flow + rooms' purposes
 Did: DESIGN §4.8 written: room purposes, bowls 50%, kitchen full restore, fridge Market, stove/table food menu, cooking minigame, Home button, hold-to-walk, 3 variants per slot + unlock sources. Lounge proposed (IDEAS). Board + wishlist updated.
 Open: owner to confirm the lounge idea.
