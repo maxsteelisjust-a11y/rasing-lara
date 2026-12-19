@@ -42,6 +42,13 @@ const MIGRATIONS = {
     d.version = 5;
     return d;
   },
+  // v6: bedroom lamps + wall art (all owned while testing).
+  5: (d) => {
+    d.bag = d.bag || {};
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []), ...Object.keys(FURNITURE)])];
+    d.version = 6;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

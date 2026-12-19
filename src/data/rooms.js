@@ -4,7 +4,7 @@
 // drawn at topScale, at y=bottom at full size. home = where she trots back to (front middle).
 // slots: key = slot type (or give `type` for a second slot of the same kind). x, y = middle of the
 //   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
-//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed'). Carpets: w = width in
+//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp'). Carpets: w = width in
 //   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share.
 // The Home button on the bottom bar brings Daddy back here from anywhere.
 export const HOME_ROOM = 'bedroom';
@@ -16,7 +16,9 @@ export const ROOMS = {
     night: 'rooms/bedroom_shell_night',
     light: 0xfff0f5,
     slots: {
+      wall_art:   { x: 376, y: 314, default: 'bedroom_art_moon' },
       carpet:     { x: 372, y: 560, w: 440, tilt: 0.36, taper: 0.84, default: 'carpet_rose' },
+      lamp:       { x: 148, y: 432, default: 'lamp_rose', tap: 'lamp' },
       bed:        { x: 560, y: 436, default: 'den_rose', tap: 'bed' },
       plush_shelf: { x: 318, y: 478, default: 'plush_shelf_rose', tap: 'toys' },
       toy_basket: { x: 150, y: 640, default: 'basket_rose', tap: 'toys' },

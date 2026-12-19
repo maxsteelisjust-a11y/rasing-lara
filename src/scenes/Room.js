@@ -7,6 +7,7 @@ import { clock } from '../core/clock.js';
 import { bus } from '../core/bus.js';
 import { hear } from '../actors/listen.js';
 import { PlushShelf } from './plushShelf.js';
+import { RoomLamp } from './roomLamp.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
 import { LOOK } from '../data/lara.js';
@@ -39,6 +40,7 @@ export class RoomScene extends Phaser.Scene {
     this.backdrop = new RoomBackdrop(this, r);
     this.props = new RoomProps(this);
     this.plush = new PlushShelf(this);
+    this.lamp = new RoomLamp(this);
 
     const start = state.place === this.place ? state.lara : r.home;
     const at = this.clampToFloor({ x: start.x ?? r.home.x, y: start.y ?? r.home.y });
@@ -141,6 +143,7 @@ export class RoomScene extends Phaser.Scene {
     this.backdrop.applySky(night, tint);
     this.props.tint(tint);
     this.plush.tint(tint);
+    this.lamp.update(night);
     // Lara gets part of the room's light (LOOK.roomTint) times the room's own colour, plus a warm rim.
     const lit = mix(0xffffff, tint, LOOK.roomTint);
     const rim = LOOK.rim.day + (LOOK.rim.night - LOOK.rim.day) * night;

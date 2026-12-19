@@ -5,28 +5,21 @@ resize, convert to webp, name, file under assets/<group>/, add to manifest.js, c
 ART_GUIDE.md, then delete the source from this folder. Use what helps the game; skip what doesn't.
 Never use the DARK versions on any sheet (Light Lara only).
 
+Nothing is waiting here right now (Dec 2026). Drop new art in this folder with a line in the table below.
+
 | File | What it is | Suggested use |
 |---|---|---|
-| kitchen_shell_day.png | Square 1254×1254 empty cream/sage/butter kitchen shell with daytime sky | New kitchen day background, replace old wide room only once slots are ready. |
-| kitchen_shell_night.png | Same 1254×1254 empty shell at night, lanterns lit | Pair with day; check crossfade alignment. |
-| sheet_kitchen_furniture_states.png | Six isolated sprites, 1246×1263: table and stool, fridge closed/open, stove off/lit | Interactive kitchen furniture. |
-| sheet_care_items_light.png | Twelve separate Light Lara care objects, 1254×1254 (4 rows x 3) | Missing care sheet replacement; actual visual contents verified. |
-| sheet_bedroom_lamps_states.png | Three matching lamps, lit and unlit states (6), 1536×1024 | Bedroom lamp slot; code glow and bedtime toggling. |
-| sheet_bedroom_wall_art.png | Three bedroom-specific framed pictures, 2172×724 | Moon, roses, paw; distinct from kitchen pictures. |
-| sheet_lara_toy_poses.png | Two optional, transparent right-facing character poses, 1930×815 | Trot/carry and braced tug; keep toy separately pinned to mouth. |
 
-### Session B art handoff
+### Processed (Session B, Dec 2026, Claude)
+Square kitchen shell pair → `rooms/kitchen_shell_day/night` (1024). Kitchen furniture → `furniture/kitchen_table`,
+`kitchen_stool_sage`, `fridge_closed` / `fridge_open` (same scale; the open picture's body middle is at 0.31 of its width),
+`stove_off` / `stove_lit`. Care items → `items/brush_rose`, `comb_cream`, `brush_lilac`, `shampoo_*`, `towel_*`, `collar_paw/rose/moon`
+(collars are inventory pictures only; not wearable yet). Lamps → `furniture/lamp_<rose|cream|moon>_<on|off>` (same scale per
+pair). Bedroom wall art → `furniture/bedroom_art_moon/roses/paw`. Toy poses → `lara/trot` (walking with a toy) and `lara/tug`.
+Bedroom refresh: beds, crate and plush shelf were already in the game; their sources are deleted. The closed-eye pose sheets
+are not used (the lid blink covers it) and were moved to `docs/reference/art_sources/closed_eye_poses/`.
 
-The five sheets contain 29 objects/pose states. They use alpha; slice by actual bounds (not equal cell blindly), clean low-alpha haze, trim, convert to WebP and regenerate manifest. The bedroom shell and existing processed art remain unchanged. Reading order:
-- Kitchen furniture: top row table and stool; middle fridge closed/open (open door extends right of fridge body); bottom stove off/lit. Use common body/feet anchor on paired states, not full-image center for fridge. Preserve table/stool separate; place stool about Lara's height, table/fridge/stove proportional to her and room.
-- Care items: brushes/comb (rose, cream, lilac), shampoo pumps (rose, cream, lilac), folded towels (rose, cream, lilac), flat collars (paw, rose, moon). Collars are standalone inventory art; fitting may need the accessory rig/anchors.
-- Lamps: top lit, bottom unlit, columns rose petal, cream lace and lilac crescent. Common feet anchor, about Lara's height. Local glow may need cleaning from alpha; animate warm room light/glow in code instead of baking it onto the floor.
-- Wall art: moon, roses, paw (one row), approx 0.6x Lara. Use distinct bedroom slot assets, retain previous kitchen wall art.
-- Lara poses: left trotting with mouth open, right braced/playful tug with mouth open. No baked toy; re-pin the current toy to mouth. Compare outlines/proportions to actual canonical Lara; right pose is a crouched/braced tug candidate, not an exact backward lean. Test rig anchors before replacing/adding pose entries.
-
-Both new kitchen backgrounds are square, generation used day as edit target for night, and are close composition matches (not mathematically pixel-identical). Keep door exit functional and leave enough space for appliances, fridge open door and Lara. Verify all pairs and placement at phone size.
-
-### Processed (Dec 2026, Claude)
+### Processed (Session A, Dec 2026, Claude)
 Everything that was here is now in the game's asset folders (webp, listed in `assets/manifest.js`):
 bedroom shell day/night → `rooms/bedroom_shell_*`; dens, carpets, baskets, food/water bowls (+ `_empty`) →
 `furniture/`; six toys → `items/toy_*`; kitchen mats + wall art → `furniture/kitchen_mat_*`, `wall_art_*`;

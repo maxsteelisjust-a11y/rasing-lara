@@ -1,6 +1,7 @@
 // Room furniture: builds each slot's piece from data (rooms.js slots + furniture.js + decor picks), sizes
 // it next to Lara, flattens carpets to the floor's perspective, adds a soft contact shadow, takes the
-// room's light, swaps pieces live (Decorate screen) and runs tap actions with a little bounce + sparkle.
+// room's light, swaps pieces live (Decorate screen), shows a piece's states (lamp lit, fridge open) and runs
+// tap actions with a little bounce + sparkle.
 import { ensure } from '../core/assets.js';
 import { bus } from '../core/bus.js';
 import { decor } from '../systems/decor.js';
@@ -13,7 +14,12 @@ const PROP_SHADOW = 0.24;         // strength of the safety-net shadow under eac
 
 /** Pictures the room needs for the pieces currently chosen. */
 export function propImages(roomId, def) {
-  return Object.keys(def.slots || {}).map((s) => FURNITURE[decor.chosen(roomId, s)]?.img).filter(Boolean);
+  return Object.keys(def.slots || {}).flatMap((s) => pieceImages(FURNITURE[decor.chosen(roomId, s)]));
+}
+
+/** Every picture one piece can show (its own, its states, its empty look). */
+export function pieceImages(def) {
+  return def ? [def.img, ...Object.values(def.states || {}), def.empty].filter(Boolean) : [];
 }
 
 /** Carpet drawn top-down → squeezed to the floor: rows further away get narrower (true perspective). */
@@ -64,9 +70,11 @@ export class RoomProps {
     } else {
       it.img = room.add.image(slot.x, slot.y, def.img).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + slot.y);
       it.img.setScale((def.size * this.laraHeightAt(slot.y)) / it.img.height);
-      const sw = it.img.displayWidth * (def.shadow ?? 0.85);
-      it.shadow = room.add.image(slot.x, slot.y - 2, 'contact-shadow').setDisplaySize(sw, sw * 0.2)
-        .setTint(LOOK.shadow.color).setAlpha(PROP_SHADOW).setDepth(FLOOR_DEPTH + slot.y - 1);
+      if (!def.wall) {
+        const sw = it.img.displayWidth * (def.shadow ?? 0.85);
+        it.shadow = room.add.image(slot.x, slot.y - 2, 'contact-shadow').setDisplaySize(sw, sw * 0.2)
+          .setTint(LOOK.shadow.color).setAlpha(PROP_SHADOW).setDepth(FLOOR_DEPTH + slot.y - 1);
+      }
     }
     it.w = it.img.displayWidth; it.h = it.img.displayHeight;
     it.base = [it.img.scaleX, it.img.scaleY];
@@ -82,7 +90,7 @@ export class RoomProps {
   swap(slotId, id) {
     const def = FURNITURE[id];
     if (!def) return;
-    ensure(this.room, [def.img]).then(() => {
+    ensure(this.room, pieceImages(def)).then(() => {
       if (!this.room.scene.isActive()) return;
       const old = this.items[slotId];
       old?.img.destroy(); old?.shadow?.destroy();
@@ -92,7 +100,21 @@ export class RoomProps {
       if (!it) return;
       this.bounce(it, 1.12);
       this.room.fx('magic_twinkle', this.topOf(it), 1.1);
+      bus.emit('prop:swapped', slotId);
     });
+  }
+
+  /** Show one of a piece's states ('on', 'open', 'empty'…; null = its normal picture). Size stays the same. */
+  setState(slotId, name) {
+    const it = this.items[slotId];
+    if (!it || it.state === (name || null)) return;
+    const key = name === 'empty' ? it.def.empty : it.def.states?.[name];
+    const tex = name && key && this.room.textures.exists(key) ? key : it.def.img;
+    it.state = tex === it.def.img ? null : name;
+    it.img.setTexture(tex).setOrigin(it.def.origin?.[it.state] ?? 0.5, 1);
+    this.room.tweens.killTweensOf(it.img);
+    it.img.setScale(...it.base);   // state pictures are cut at the same scale as the normal one
+    if (it.img.input) it.img.removeInteractive().setInteractive({ pixelPerfect: true, alphaTolerance: 60 });
   }
 
   topOf(it) { return it.def.slot === 'carpet' ? { x: it.slot.x, y: it.slot.y } : { x: it.slot.x, y: it.slot.y - it.h * 0.75 }; }

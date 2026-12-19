@@ -1,6 +1,9 @@
 // Every piece of furniture that can stand in a room slot (rooms.js lists each room's slots).
 // Adding a new carpet = one picture + one line here, no code.
-// slot   = which kind of slot it fits. img = picture. empty = picture when used up (bowls, later).
+// slot   = which kind of slot it fits. img = picture. empty = picture when used up (bowls).
+// states = other pictures for the same piece ({ on: '…' } lamp lit, { open: '…' } fridge door open); they keep
+//          the piece's size. origin = { state: x } where the piece's middle is in that picture (0..1), for
+//          pictures that grow to one side (the open fridge door). wall = hangs on the wall (no floor shadow).
 // size   = how tall it is next to Lara standing at the same spot (2.5 = two and a half Laras tall).
 //          Carpets use the slot's width instead (they are flattened to the floor, never resized by hand).
 // sleep  = (beds) where she curls up: [x, y] as a share of the bed's width / height, measured from
@@ -14,6 +17,8 @@ export const SLOT_TYPES = {
   water_bowl: { label: 'Water bowl', icon: '💧' },
   toy_basket: { label: 'Toy basket', icon: '🧺' },
   plush_shelf: { label: 'Plush shelf', icon: '🎀' },
+  lamp:       { label: 'Lamp',       icon: '💡' },
+  wall_art:   { label: 'Wall art',   icon: '🖼️' },
 };
 
 export const FURNITURE = {
@@ -49,6 +54,16 @@ export const FURNITURE = {
   // (toys.js `spot`) sits on pad n; the shelf is drawn behind them.
   plush_shelf_rose: { name: 'Rose plush shelf', slot: 'plush_shelf', img: 'furniture/plush_shelf', size: 1.15, unlock: { start: true },
     pads: [[0.284, 0.46], [0.546, 0.467], [0.808, 0.47], [0.33, 0.715], [0.707, 0.706]] },
+
+  // Bedside lamps: lit at night by themselves, tap to switch. glow = where the light sits ([x, y] of the picture).
+  lamp_rose:  { name: 'Rose petal lamp', slot: 'lamp', img: 'furniture/lamp_rose_off',  states: { on: 'furniture/lamp_rose_on' },  size: 0.95, glow: [0.5, 0.28], unlock: { start: true } },
+  lamp_cream: { name: 'Cream lace lamp', slot: 'lamp', img: 'furniture/lamp_cream_off', states: { on: 'furniture/lamp_cream_on' }, size: 0.95, glow: [0.5, 0.3],  unlock: { shop: 90 } },
+  lamp_moon:  { name: 'Crescent lamp',   slot: 'lamp', img: 'furniture/lamp_moon_off',  states: { on: 'furniture/lamp_moon_on' },  size: 0.95, glow: [0.55, 0.3], unlock: { explore: 'woods' } },
+
+  // Bedroom wall art (hangs on the wall; size = height next to Lara at the back of the room).
+  bedroom_art_moon:  { name: 'Moon frame',  slot: 'wall_art', img: 'furniture/bedroom_art_moon',  size: 0.52, wall: true, unlock: { start: true } },
+  bedroom_art_roses: { name: 'Rose cloud',  slot: 'wall_art', img: 'furniture/bedroom_art_roses', size: 0.5, wall: true, unlock: { shop: 70 } },
+  bedroom_art_paw:   { name: 'Paw hoop',    slot: 'wall_art', img: 'furniture/bedroom_art_paw',   size: 0.55, wall: true, unlock: { friend: 'Pomni', level: 1 } },
 };
 
 /** Words for the Decorate screen: how a locked piece is unlocked. */

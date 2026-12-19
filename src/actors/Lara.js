@@ -41,10 +41,13 @@ export class Lara extends Phaser.GameObjects.Container {
   setPose(name) {
     if (!POSES[name]) name = 'idle';
     this.pose = name;
-    this.show(name);
+    this.show(this.drawn(name));
     this.restartBreath();
     return this;
   }
+
+  /** The picture for a pose right now (a pose can have its own picture for carrying a toy). */
+  drawn(name) { return (this.carryKey && POSES[name].withToy) || name; }
 
   /** Draw a pose without changing the logical pose. */
   show(name) {
@@ -95,7 +98,8 @@ export class Lara extends Phaser.GameObjects.Container {
   carry(key, share = 0.25) {
     this.carryKey = key;
     this.carryShare = share;
-    this.layoutCarried();
+    if (this.pose && this.drawn(this.pose) !== this.shown) this.show(this.drawn(this.pose));
+    else this.layoutCarried();
   }
 
   layoutCarried() {

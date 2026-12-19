@@ -278,7 +278,7 @@ export class ToyPlay {
         this.tugging = { pulls: 0, last: this.room.time.now };
         toast('Swipe on the room to tug! 🪢', 2200);
       } },
-      { pose: 'bow', ms: 1e9 },
+      { pose: 'tug', ms: 1e9 },
     ], tok);
   }
 

@@ -7,6 +7,7 @@
 //          views so a collar looks like it wraps her neck (default 1). Missing anchor = slot hidden
 //          (sniff, stretch and play-bow have no neck anchor: her head hides her neck there).
 // mouth  = [x, y] where a carried toy sits (0..1 of the image). Poses without it hide the toy.
+// withToy = pose drawn instead while she carries a toy (walk → trot, mouth open around the toy).
 // Tune anchors with tools/rig.html (shows every pose wearing a collar, ribbon and charm).
 export const POSES = {
   idle:      { img: 'lara/idle',      h: 270, faces: 'front', neck: [0.52, 0.575, 0.40, 0],   head: [0.50, 0.15, 0.56, 0], mouth: [0.50, 0.43] },
@@ -22,7 +23,8 @@ export const POSES = {
   belly:     { img: 'lara/belly',     h: 200, faces: 'front', neck: [0.60, 0.42, 0.40, 28],   head: [0.56, 0.07, 0.50, 12] },
   settle:    { img: 'lara/settle',    h: 150, faces: 'front',                                 head: [0.50, 0.10, 0.44, 0] },
   sleep:     { img: 'lara/sleep',     h: 175, faces: 'front',                                 head: [0.30, 0.20, 0.36, -18], breathe: 2600 },
-  walk:      { img: 'lara/walk',      h: 262, faces: 'right', neck: [0.61, 0.43, 0.26, 12, 0.72],   head: [0.66, 0.10, 0.40, 10], mouth: [0.87, 0.37] },
+  walk:      { img: 'lara/walk',      h: 262, faces: 'right', neck: [0.61, 0.43, 0.26, 12, 0.72],   head: [0.66, 0.10, 0.40, 10], mouth: [0.87, 0.37], withToy: 'trot' },
+  trot:      { img: 'lara/trot',      h: 268, faces: 'right', neck: [0.70, 0.60, 0.26, 10, 0.75],   head: [0.75, 0.15, 0.40, 10], mouth: [0.85, 0.47] },
   run:       { img: 'lara/run',       h: 245, faces: 'right', neck: [0.62, 0.42, 0.26, 12, 0.72],   head: [0.66, 0.12, 0.40, 10], mouth: [0.83, 0.43] },
   sniff:     { img: 'lara/sniff',     h: 238, faces: 'right',                                 head: [0.76, 0.35, 0.40, 32] },
   stretch:   { img: 'lara/stretch',   h: 245, faces: 'right',                                 head: [0.74, 0.39, 0.40, 18] },
@@ -32,6 +34,7 @@ export const POSES = {
   pounce:    { img: 'lara/pounce',    h: 225, faces: 'right', neck: [0.50, 0.47, 0.32, 0, 0.85],    head: [0.46, 0.09, 0.50, -4] },
   eat:       { img: 'lara/eat',       h: 220, faces: 'front',                                 head: [0.50, 0.08, 0.50, 0] },
   lap:       { img: 'lara/lap',       h: 250, faces: 'right',                                 head: [0.76, 0.30, 0.36, 24] },
+  tug:       { img: 'lara/tug',       h: 222, faces: 'right', neck: [0.66, 0.66, 0.26, 0, 0.8],     head: [0.75, 0.13, 0.40, 10], mouth: [0.86, 0.40] },
   carry:     { img: 'lara/carry',     h: 260, faces: 'right', neck: [0.52, 0.50, 0.26, 0, 0.75],    head: [0.56, 0.14, 0.34, 8] },
 };
 
@@ -40,7 +43,7 @@ export const POSES = {
 export const EYES = { idle: { at: [[0.463, 0.425], [0.70, 0.425]], w: 0.15 } };
 
 // How tall her shadow is drawn under each pose (share of the image width). Default 0.62.
-export const SHADOW = { sleep: 0.8, settle: 0.8, belly: 0.75, walk: 0.7, run: 0.7, lap: 0.6 };
+export const SHADOW = { sleep: 0.8, settle: 0.8, belly: 0.75, walk: 0.7, run: 0.7, trot: 0.7, tug: 0.72, lap: 0.6 };
 
 // Size: she is drawn at `base` × the pose heights above (0.8 = 20% smaller than the first build).
 // Settings has a test slider from min to max; once the owner picks a value, write it into `base`.
