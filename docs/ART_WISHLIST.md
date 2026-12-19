@@ -2,6 +2,7 @@
 Format: - [ ] what (count, notes) — needed for (roadmap step)
 
 ## Needed soon (care loop, house)
+- [ ] REDO the den/cage-bed (furniture/den3) with the room's thin soft outline instead of the thick one (owner: it stands out next to shelf, rug, paw cushion). Same design, same size, lantern kept. Carpets should be drawn flat, top-down-ish, on transparent background, so the game can scale them
 - [ ] BEDROOM SHELL: the current bedroom (owner loves it) day + night, but EMPTY of the movable things (bed/den, carpet, bowls, toy basket, loose toys) so they can be separate sprites. Keep walls, window, lanterns, floor, mood — room remake / customisation
 - [ ] Bedroom props, each its own transparent sprite, SAME painted style/light/soft outline as the room, with a soft contact shadow baked in, nothing glowing: cage-bed/den (blends into the room, lantern-lit), carpet x3 (round rose, cream with bows, lilac moon), food bowl x2, water bowl x2, toy basket (open, toys peeking out) — customisation. Size: bed about 2.5x Lara, bowl about 1/4 Lara, basket about 1x Lara
 - [ ] Toys sheet (separate sprites): ball, rope, bunny, duck, star, plush bear — fetch / basket

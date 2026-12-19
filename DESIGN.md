@@ -219,6 +219,9 @@ swipe through owned/buyable variants, live preview, buy & place. Later: free pla
 Every room = one **empty room shell** (walls, floor, window, lanterns; day + night) plus **furniture slots**
 filled from data. Each slot holds one sprite the player can swap in Decorate mode. Nothing important is
 painted into the shell, so anything can be changed, moved or made interactive.
+- **Outline rule:** furniture uses the room's own thin soft outline (see ART_GUIDE); only Lara/visitors get the thick plum one.
+- **Rug scaling:** the carpet slot has a size (small / medium / large, or a pinch/slider in Decorate mode). It is a flat floor
+  sprite, scaled and flattened with the floor's perspective, so one rug picture fits any size. Rug position can move too.
 - **Blending rule:** every prop is painted in the same style, light and soft outline as its room, with a
   baked-in soft contact shadow, so it never looks "stuck on" or highlighted. The code adds the room's
   light tint and a shadow as a safety net (same as Lara, §3.6). No glow/halo, no brighter-than-room props.

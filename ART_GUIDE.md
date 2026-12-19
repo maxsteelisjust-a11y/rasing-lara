@@ -26,8 +26,14 @@ generating art with an image AI, and by Claude when processing art (assets/incom
 ## Characters vs. world (why Lara looked "bold")
 Lara is drawn like a sticker: thick dark outline, bright colours. Rooms are softer, with no outline.
 The rule from now on:
-- **Lara and everything she can touch** (bowls, toys, den, tools, visitors) share one "character layer"
-  look: thin soft **plum** outline (not black), same saturation as Lara.
+- **Only Lara (and visitors/characters)** get the thicker sticker-style plum outline. They move, so they
+  may stand out a little.
+- **All furniture and props, even interactive ones (den/cage-bed, bowls, toy basket, fridge, stove)**
+  use the SAME thin, soft outline as the painted room: a slightly darker shade of the object's own colour,
+  about 1px at room size, never dark plum, never thicker than the rug/shelves/wardrobe in the room.
+  Owner feedback (Dec 2026): the den's outline looked heavier than the shelf, rug and paw cushion. It must
+  look like it was painted in the same session as them. Interactivity is shown by a tiny sparkle or a
+  gentle bounce on tap, never by a heavier outline.
 - **Backgrounds** stay soft. In game, Lara and props get the room's light tint, a soft contact shadow,
   and a slight warm rim light, so she sits in the room instead of floating on top.
 

@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-19 · Claude · Outline rule + rug scaling
+Did: ART_GUIDE now says furniture (even interactive) uses the room's thin soft outline; only Lara/visitors get the thick plum one. Rug slot scales (DESIGN §10.1). Den redo added to ART_WISHLIST, rug task to BOARD.
+Art needed: den redo with thin outline; see ART_WISHLIST
+
 ## 2026-12-19 · Claude · Owner wish: customisable bedroom + kitchen
 Did: recorded the decision in DESIGN §10.1 (rooms = empty shell + swappable furniture slots; props blend with room
 light/outline; colour script per room; toy basket pulls toys and opens fetch; kitchen table/fridge/stove interactive).
