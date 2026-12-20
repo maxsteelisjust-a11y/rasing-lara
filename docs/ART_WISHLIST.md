@@ -24,7 +24,7 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [x] BATHROOM SHELL day + night (empty square room like the kitchen shell, soft aqua-lilac accent): the current `rooms/bathroom_day` shows a NIGHT window in the daytime and has no matching shell, so the tub alcove and decor can't be swapped — bathroom polish PROCESSED (Session D, Dec 2026): `rooms/bathroom_shell_*`, tub fitted in the alcove.
 - [x] LOUNGE SHELL day + night (empty, cream/lilac) + sofa, TV, plush dolls display, card binder as separate sprites — the lounge is walkable now but bare (uses the old living room painting) PROCESSED (Session D, Dec 2026): shells + sofa/TV, pink-lilac bookcase `furniture/plush_shelf_lilac` (2nd plush display style), `furniture/card_binder`.
 - [x] Day/night pair for the living room and bathroom in the painted style, if the owner wants them to match the kitchen — consistency DONE by the Session C shells (Session D).
-- [ ] Park pixel scene DAY version (night exists: `rooms/park_pixel_night`) — park step
+- [x] Park scene DAY version — done by P1 (`rooms/park_day`, PROCESSED 20 Dec 2026)
 
 ## ChatGPT mockup sheet (Dec 2026) = STYLE APPROVAL ONLY, redo at real size
 The owner's contact sheet is good for approving the look, but each item is only ~70-350 px, too small for a phone
@@ -65,7 +65,7 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
   bare apart from the tub; house polish (before potty).
 
 ## Park pack + Cards (owner 20 Dec 2026; full table with sizes in docs/PARK_PLAN.md "Art needed")
-- [ ] P1 Park scene DAY + NIGHT, 1254x1254, path left (town) + right (meadow), scenery continues across edges, clear lawn — SOURCE STAGED (Astra, 20 Dec): `assets/incoming/park_priority/park_day.png` and `park_night.png`; E1 processing pending.
+- [x] P1 Park scene DAY + NIGHT, 1254x1254, path left (town) + right (meadow), scenery continues across edges, clear lawn — PROCESSED (Claude, E1, 20 Dec 2026): `assets/rooms/park_day.webp` + `park_night.webp` (1024 px, like the house shells), in use. Optional later: a house/front-gate corner or a gap for a dig-spot area; the player returns home by a "Home" sign at the bottom of the lawn for now.
 - [ ] P2 Training props (hurdle, tunnel, cones, mat, poles, signpost), 400 px, 3x3 sheet
 - [ ] P3 Dig + loot (sparkle crack + 8-frame fx, soil mound, 3 seed packets, buried chest closed/open), 300 px
 - [ ] C1 Card frames (owner 20 Dec: elements SCRAPPED, rarities Common/Rare/Epic/Legendary; reuse Astra's staged frames as placeholders: grass=Common, water=Rare, dark=Epic, star=Legendary): was 5 elements + star rarity + card back, portrait 700x980, empty art window, empty stat banners — SOURCE STAGED (Astra, 20 Dec): two sheets in `assets/incoming/park_priority/`, 700×980 cells resampled from smaller native output; clean art-window alpha and align anchors before processing.
@@ -77,7 +77,7 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 
 ## Later (park, zones, combat: don't make these before the house art is done)
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built
-- [ ] Park scene DAY (night exists) with a clear PATH leaving toward town (one side) and toward the meadow (other), scenery that continues across the edges
+- [x] Park scene DAY + NIGHT with paths to town and meadow — done (P1)
 - [ ] Park training area props (hurdle, tunnel, cones, mat) + dog-show stage with crowd, judge table, scoreboard, rosettes (1st/2nd/3rd), trophies, cup banners
 - [ ] Zone backgrounds in order: Meadow (dense flowers), Woods, Deep woods, Lake, Hills. Each with an entrance and exit path, day and night if possible
 - [ ] Obstacle props: fallen log, dense flower thicket, stream with stepping stones, swinging branch, rolling rock, loose-soil patch, gate, cliff step

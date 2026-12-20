@@ -29,7 +29,7 @@ export class RoomCamera {
     const H = this.scene.scale.height, W = this.scene.scale.width, k = this.k();
     this.top = (document.getElementById('hud')?.offsetHeight || 0) * k * HUD_TUCK;
     this.bottom = H - (document.getElementById('dock')?.offsetHeight || 0) * k * DOCK_TUCK;
-    const view = Phaser.Math.Clamp(Number(state.settings.zoom) || ZOOM.default, ZOOM.min, ZOOM.max);
+    const view = Phaser.Math.Clamp((Number(state.settings.zoom) || ZOOM.default) + (this.scene.room.wider || 0), ZOOM.min, ZOOM.max);
     // Show `view` of the room's width, but never so close that the floor slips under the dock.
     this.goalZoom = Phaser.Math.Clamp(W / (ROOM * view), 1, this.bottom / ROOM);
     this.setZoom(this.zoom ?? this.goalZoom);   // new top bar / dock / screen sizes apply at once; zoom eases in update

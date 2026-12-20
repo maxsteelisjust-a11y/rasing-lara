@@ -25,14 +25,15 @@ export const scenes = {
     state.place = place;
     bus.emit('place:changed', place);
     if (!from || from.scene.key === 'Boot') { game.scene.start(key, { place }); from?.scene.stop(); return; }
-    if (side && ROOMS[place] && ROOM_KEYS.includes(from.scene.key)) {
+    const via = ROOMS[place]?.entries?.[from.place];   // arrives at a set spot (a door): fade instead of slide
+    if (side && ROOMS[place] && !via && ROOM_KEYS.includes(from.scene.key)) {
       from.leave(side, SLIDE_MS);
       game.scene.start(key, { place, enter: { side: -side, from: from.place }, slide: { side, ms: SLIDE_MS, from } });
       return;
     }
     from.leaving = true;
     from.cameras.main.fadeOut(260, 251, 228, 239);
-    from.cameras.main.once('camerafadeoutcomplete', () => { game.scene.start(key, { place }); from.scene.stop(); });
+    from.cameras.main.once('camerafadeoutcomplete', () => { game.scene.start(key, { place, enter: via ? { side: 0, from: from.place } : null }); from.scene.stop(); });
   },
 
   /** Go to a place (if not there already), then do something once its room is ready (open a sheet, start a bath). */

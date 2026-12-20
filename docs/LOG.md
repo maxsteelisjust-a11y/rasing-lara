@@ -12,6 +12,21 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Park Stage E1: the park scene
+Did: processed Astra's P1 (park day + night, 1254 px → 1024 WebP in `assets/rooms/`, sources removed from the inbox, manifest
+rebuilt). New `src/data/zones.js` (park as a room-shaped zone: art, floor, depth, lanterns, petals/fireflies, exits, spots,
+`wider` view, `entries`); `rooms.js` merges it into ROOMS (so Room, Map, Decorate need no new logic) and adds `OUTSIDE` + new SOON
+lines. Bedroom front door now opens the park (fade, she appears from the door spot; back via the new "⌂ Home" sign at the bottom
+of the lawn, the Map or the Home button). Town exit says "The town opens soon"; meadow exit is locked ("Lara needs Track 2 first").
+Map shows a Park card. Small code: `roomExits` (a `down` sign, `entries`, `locked`), `core/scenes` (fade when the target has an
+entry), `roomCamera` (`wider`). A picnic basket slot in the park gives fetch its toy source.
+Tested: 412x880 headless Chrome: door → park → meadow (locked toast) → town (soon) → Home sign → bedroom; Map jump at night;
+fetch with the basket; day/night art lines up; no console errors.
+Open: no house/front-gate in the art, so "walk back" is the Home sign; the top/bottom bands past the art are flat fill colour (same
+system as the house). `spots.training_mat` is a position only (E2). Park has no Decorate pieces (basket styles come free).
+For Astra: P2 (training props) is next for E2.
+Art needed: P2 training props (E2), P3 dig + loot (E3); optional park front gate/house corner. (C1/C2 wait for E3.)
+
 ## 2026-12-20 · Astra · P1 + C1 priority park and card sources
 Did: owner requested only P1 and C1 first to conserve credits. Generated matching native 1254×1254 day/night park scenes (town exit left, meadow right, open lawn) and seven card designs in two PNG atlases (water, fire, grass, light; dark, star rarity, back). Staged four PNGs and a layout README in `assets/incoming/park_priority/`. Card cells normalized to 700×980 from smaller native generated atlases.
 Tested: inspected previews, verified image dimensions and uploaded Git blob hashes. No runtime edits or phone gameplay test.

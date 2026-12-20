@@ -8,17 +8,21 @@
 //   'cards' = card binder, not open yet). Carpets: w = width in
 //   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
-// exits: one per side ('left' / 'right'): to = the room next door ('park' = outside, not open yet). Walking her to
+// exits: one per side ('left' / 'right'): to = the room next door (a place not in ROOMS yet says its SOON line). Walking her to
 //   that floor edge while Daddy points past it slides the next room in. door = a doorway drawn in the room art
 //   ({ x, y, w, h }, middle + size): tapping it sends her through. spot = where she stands to go through the door
 //   (and where she arrives when she comes in that way). label = words on the little sign.
 // The Home button on the bottom bar brings Daddy back here from anywhere.
+// entries (optional): where she appears when she arrives from a place by fade instead of a slide, e.g. the front door
+//   ({ park: { start: [x, y], to: [x, y], door: true } }); places outside the house live in data/zones.js.
+import { ZONES } from './zones.js';
+
 export const HOME_ROOM = 'bedroom';
 
 // The house from left to right (the Map lists it in this order).
 export const HOUSE = ['bedroom', 'lounge', 'kitchen', 'bathroom'];
 
-export const ROOMS = {
+const HOUSE_ROOMS = {
   bedroom: {
     name: 'Bedroom', icon: '🛏️',
     day: 'rooms/bedroom_shell_day',
@@ -42,6 +46,7 @@ export const ROOMS = {
     depth: { top: 340, topScale: 0.55, bottom: 700, bottomScale: 1 },
     home: { x: 360, y: 640 },
     ambient: { day: 'petals', night: 'fireflies' },
+    entries: { park: { start: [104, 396], to: [214, 436], door: true } },
     exits: {
       left:  { to: 'park', door: { x: 100, y: 222, w: 104, h: 240 }, spot: [104, 396], label: 'Park' },
       right: { to: 'lounge', label: 'Lounge' },
@@ -116,5 +121,10 @@ export const ROOMS = {
   },
 };
 
-// Places outside the house that are not built yet: what the door says.
-export const SOON = { park: 'The park opens soon 🌳' };
+export const ROOMS = { ...HOUSE_ROOMS, ...ZONES };
+
+// The places outside the house the Map lists (in order).
+export const OUTSIDE = Object.keys(ZONES);
+
+// Places that are not built yet: what the way there says.
+export const SOON = { town: 'The town opens soon 🛍️', meadow: 'The meadow opens soon 🌼' };

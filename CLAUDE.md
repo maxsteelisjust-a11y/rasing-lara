@@ -59,7 +59,7 @@ src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, J
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
                       prompt), full screen
-src/data/             all content tables (poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
+src/data/             all content tables (zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
                       minigames, praise, economy = every price/reward number, camera, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
@@ -112,5 +112,6 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   icons in dock + tap ring (`ui/icon.js`); Journal cover + paper. New props' outlines softened to the bedroom look. Save v11.
 - Astra (20 Dec 2026): P1 park day/night and C1 seven card-frame designs staged in `assets/incoming/park_priority/`; source-only, see README for sizes and card transparency cleanup. Owner prioritised these two tiers only.
 - Cards (Dec 2026, Claude): **card game designed, not built** (DESIGN §8, docs/CARDS.md): 32-card first set, 4 rarities, lane duels, packs, art list.
-- Next (owner priority): park Stage E1 in `docs/PARK_PLAN.md`; P1 source ready for processing. Other care tasks remain on the board.
+- Park E1 (20 Dec 2026, Claude): **the park is open.** P1 art processed (`rooms/park_day/night`); `data/zones.js` (park = a room-shaped zone merged into ROOMS); bedroom door ↔ park by fade (`entries`), "Home" sign at the bottom, Map pin, town "soon", meadow locked ("Lara needs Track 2"); wider view outside; picnic basket for fetch. Save unchanged.
+- Next (owner priority): park Stage E2 (training) in `docs/PARK_PLAN.md`. Card frames (C1) wait for E3. Other care tasks remain on the board.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

@@ -7,7 +7,7 @@ import { ROOMS, SOON } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
 import { FONT } from '../minigames/feedback.js';
 
-const SIDES = { left: -1, right: 1 };
+const SIDES = { left: -1, right: 1, down: 0 };   // `down` = a sign at the bottom edge (tap only, no edge push)
 const EDGE = 8;           // how close to the floor edge counts as "at the edge" (places that are not open yet)
 const ZONE = 80;          // open rooms: pointing this far in from the floor edge (and being that near it) is a way out
 const TAP_MIN = [120, 84]; // a sign's tap area is at least this big (width, height)
@@ -24,10 +24,10 @@ export class RoomExits {
     for (const [name, ex] of Object.entries(room.room.exits || {})) this.build(SIDES[name], ex);
   }
 
-  exit(side) { return this.room.room.exits?.[side < 0 ? 'left' : 'right']; }
+  exit(side) { return this.room.room.exits?.[side < 0 ? 'left' : side > 0 ? 'right' : 'down']; }
 
   /** How far in from the floor edge counts as the way out: a wide strip for open rooms, the bare edge otherwise. */
-  reach(side) { return ROOMS[this.exit(side)?.to] ? ZONE : EDGE; }
+  reach(side) { const ex = this.exit(side); return ROOMS[ex?.to] && !ex.locked ? ZONE : EDGE; }
 
   /** The point she walks to for an exit: its doorway spot, or the floor edge at her height. */
   spotFor(side) {
@@ -38,8 +38,8 @@ export class RoomExits {
 
   build(side, ex) {
     const sc = this.room, f = sc.room.floor;
-    const label = side < 0 ? `‹ ${ex.label}` : `${ex.label} ›`;
-    const at = ex.door ? { x: ex.door.x, y: ex.door.y + ex.door.h * 0.18 } : { x: side < 0 ? f.left + 34 : f.right - 34, y: f.top + (f.bottom - f.top) * 0.42 };
+    const label = side < 0 ? `‹ ${ex.label}` : side > 0 ? `${ex.label} ›` : `⌂ ${ex.label}`;
+    const at = ex.sign ? { x: ex.sign[0], y: ex.sign[1] } : ex.door ? { x: ex.door.x, y: ex.door.y + ex.door.h * 0.18 } : { x: side < 0 ? f.left + 34 : f.right - 34, y: f.top + (f.bottom - f.top) * 0.42 };
     const t = sc.add.text(0, 0, label, { fontFamily: FONT, fontSize: '19px', fontStyle: 'bold', color: '#7a3b66' }).setOrigin(0.5);
     const bg = sc.add.graphics().fillStyle(0xfff7fb, 0.88).fillRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17)
       .lineStyle(2, 0xe8b8d2, 1).strokeRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17);
@@ -76,6 +76,8 @@ export class RoomExits {
   /** Where she appears when she comes in from `enter.side`, and the spot she walks to. */
   entry(enter) {
     const r = this.room.room, f = r.floor, side = enter.side, ex = this.exit(side);
+    const e = r.entries?.[enter.from];
+    if (e) return { start: { x: e.start[0], y: e.start[1] }, to: { x: e.to[0], y: e.to[1] }, door: e.door !== false };
     const from = ROOMS[enter.from]?.floor;
     const share = from ? Phaser.Math.Clamp((enter.y - from.top) / (from.bottom - from.top), 0, 1) : 0.6;
     if (ex?.spot) {
@@ -106,9 +108,9 @@ export class RoomExits {
     this.pending = null;
     this.push = 0;
     if (!ex) return;
-    if (ROOMS[ex.to]) { scenes.go(ex.to, side); return; }
+    if (ROOMS[ex.to] && !ex.locked) { scenes.go(ex.to, side); return; }
     this.quietUntil = this.room.time.now + 2500;
-    toast(SOON[ex.to] || 'Not open yet ✨', 2400);
+    toast(ex.locked || SOON[ex.to] || 'Not open yet ✨', 2400);
     this.room.brain.setPlan([{ pose: 'tilt', ms: 1200 }, { walk: { x: this.room.lara.x - side * 70, y: this.room.lara.y } }, { pose: 'idle', ms: 2500 }]);
   }
 
