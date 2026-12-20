@@ -8,8 +8,9 @@ One rule: **each visitor must sound like themselves in 1-2 short sentences.** Us
 - **Short.** One bubble = at most about 12 words, one or two sentences. A heart scene = up to 4 bubbles.
 - **In character first.** Owner decision (20 Dec 2026): they stay rude, smug and sharp like their originals. Jax insults, Gojo calls
   Lara weak, Vox looks down on everyone, Mahito pokes and pranks, SMG4 snarks, Pierrot clings. The warmth sits underneath and grows with
-  hearts. **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, mild swearing only (damn, hell,
-  idiot; no strong words or slurs). Full rule in CHARACTERS.md golden rule 2.
+  hearts. **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, swearing is fine where it fits the
+  character (damn, hell, shit, ass; Jax, Gojo, SMG4 and Vox most, Pomni only when panicking, Pierrot never), never every line and never
+  cruelly at Lara; no slurs. **Tone stays nice overall:** at least a third of any pool is plainly kind. Full rule in CHARACTERS.md golden rule 2.
 - **Lara is the audience.** Lines talk to her, name her, use a pet name, and mention what is around (the room, her
   toy, the weather, whether she looks hungry or sleepy).
 - **Same shape as the samples:** a tiny hesitation or joke, a real feeling underneath. Use "..." and "!" sparingly.
@@ -67,6 +68,7 @@ Calls her "Lara" or "legend". Sighs a lot ("Okay, okay."), jokes about himself, 
 - bye: "That's a wrap! See you tomorrow, Lara." / "Gotta edit. See ya, legend!" / away: "SMG4 films in the park in the afternoon."
 - meeting (the park buffers): "Whoa, whoa, nobody touch the park! It's buffering." / "...Oh. Hi. A dog. A very fluffy dog." / "I'm SMG4. I make videos. Mostly of friends being idiots." / "You fixed it? With a bark?! Okay, you're in the video." / "Mario's off eating spaghetti. Be right back. Actually, don't wait."
 - hearts: 2 "Can I film you? Don't look at the lens. ...Perfect, that sneeze is gold." / 4 "Every good video needs a star. Here's your card. Take two!" / 6 "Look, my friends never hit their marks. You did it first try."
+- swears (use sparingly): "Damn it, the footage glitched again." / "Mario ate the camera. Of course he did, the idiot." / "What the hell is that noise? Oh, that's you. Cute."
 - quests: ask "Can you sit on cue? Your mark is right there." / done "Look at that! Cleanest take I've ever filmed."
 
 ## Art needed for dialogue (also in ART_WISHLIST.md)

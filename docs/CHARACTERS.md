@@ -13,10 +13,11 @@ friendship hearts (DESIGN §7). A line or scene that breaks the "Canon core" is 
 2. **Original edge (owner decision, 20 Dec 2026): keep them rude, smug, sarcastic and a bit twisted, as they normally are.**
    The humour may be sharp: insults, boasting, sarcasm, put-downs, dark-comic jokes, jealousy, creepy-cute stares. They can call
    Lara weak, call each other idiots, mock Daddy's cooking, and be selfish or unsettling. The warmth is *underneath* and grows
-   with hearts; it is never the first thing they show. **Hard lines that stay (the only dial we do not turn):** nothing sexual;
+   with hearts. **Overall tone stays nice (owner, 20 Dec):** the game is cosy, so in every line pool at least a third of the lines are
+   plainly kind, rude lines are funny not bitter, and they all end up loving Lara. **Hard lines that stay (the only dial we do not turn):** nothing sexual;
    nobody really hurts, abandons or is cruel to Lara or any animal (the mean words are playful, she always ends up safe and
-   wanted); no gore, torture or graphic violence; no self-harm or suicide; mild swearing at most ("damn", "hell", "idiot"),
-   no slurs or strong swearing; nothing taken from the explicit parts of an 18+ original. If a line is rude, it should still
+   wanted); no gore, torture or graphic violence; no self-harm or suicide; swearing is **allowed where it fits the character** ("damn", "hell", "shit", "ass", "pain in the ass";
+   an occasional stronger word from Jax, Gojo, SMG4 or Vox is fine) but **never every line, never at Lara cruelly, and no slurs**; Pierrot never speaks swearing, Pomni only in panic, Mahito rarely; nothing taken from the explicit parts of an 18+ original. If a line is rude, it should still
    be a *joke the character would make*, not cruelty for its own sake.
 3. **They are all drawn to Lara.** A small, warm, uncritical puppy is exactly what each of them is missing.
 4. **Each has a flaw that softens.** The heart ladder is that flaw slowly easing because of Lara.
@@ -161,7 +162,7 @@ against a video director; they trade friendly digs about whose show is better. *
 complaints." **Gojo**: "he makes every shot look like a trailer, and he knows it." **Pomni**: fellow worrier, gets along instantly.
 **Jax**: "reminds me of my friends, which is a problem." **Mahito**: wary, "nobody film that."
 **Edge allowed (owner, 20 Dec):** sarcasm, calling Mario an idiot, snarky narration, meme-style jokes and cartoon slapstick (nobody is really hurt), roasting everyone's footage, sighing at Lara's "acting".
-**Never:** the series' darker storylines (deaths, grief, lawsuits), romance or shipping, telling Lara she is in a game, strong swearing, "reality-editing" that is scary.
+**Never:** the series' darker storylines (deaths, grief, lawsuits), romance or shipping, telling Lara she is in a game, "reality-editing" that is scary. Swearing is fine ("damn it", "what the hell", "idiot").
 **Heart ladder:**
 2 asks "can I film you?" and shows her first **blooper** (a clip of her mid-sneeze): "Okay, that's gold." (a Rare card).
 4 hands over his **Legendary card**, "Director's Cut": "Every good video needs a star. Take two!"
