@@ -64,6 +64,14 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
   (about 0.6× Lara wide), bath mat (flat, about 1.2× Lara wide), small potted plant (about 0.5× Lara) — the new bathroom is
   bare apart from the tub; house polish (before potty).
 
+## Park pack + Cards (owner 20 Dec 2026; full table with sizes in docs/PARK_PLAN.md "Art needed")
+- [ ] P1 Park scene DAY + NIGHT, 1254x1254, path left (town) + right (meadow), scenery continues across edges, clear lawn
+- [ ] P2 Training props (hurdle, tunnel, cones, mat, poles, signpost), 400 px, 3x3 sheet
+- [ ] P3 Dig + loot (sparkle crack + 8-frame fx, soil mound, 3 seed packets, buried chest closed/open), 300 px
+- [ ] C1 Card frames: 5 elements + star rarity + card back, portrait 700x980, empty art window, empty stat banners
+- [ ] C2 Card art: 12 starter illustrations, 512 px square (Lara, Gojo orb, Mahito, Vox, Pomni, Jax, Pierrot, butterfly, hedgehog, bunny, fox, moon sprite)
+- [ ] C3 Card extras: closed card pack, pack-open glow, new-card sparkle, 5 element icons, 3 rarity gems, 256 px
+
 ## Later (park, zones, combat: don't make these before the house art is done)
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built
 - [ ] Park scene DAY (night exists) with a clear PATH leaving toward town (one side) and toward the meadow (other), scenery that continues across the edges

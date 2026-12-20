@@ -17,6 +17,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Content: more foods + recipes (tables exist: `food.js`, `recipes.js`), more speech lines, daily wish — DESIGN §3.4, §4.1
 
 ## Later (roadmap steps 3–8)
+- [ ] PARK PLAN in docs/PARK_PLAN.md: stages E1 scene, E2 training, E3 dig spots + cards (data, collection, no battles), E4 visitor, E5 cups. Claim a stage before starting.
 - [ ] Skills data + park training area: Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance minigames — DESIGN §5.1
 - [ ] Cups: staged dog-show on the park stage, tier gates on skill levels, prizes — DESIGN §5.2
 - [ ] Training / cup / job numbers in `src/data/economy.js` (care-loop numbers are there) + diminishing returns — DESIGN §13

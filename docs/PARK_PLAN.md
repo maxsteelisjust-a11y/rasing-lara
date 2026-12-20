@@ -1,0 +1,52 @@
+# Park plan (owner asked 20 Dec 2026: "set up for the park", with cards in mind)
+Goal: leave the house, play and train outside, dig up the first cards. Built in small stages so each one is a cheap
+session (Sonnet Medium unless noted). Read DESIGN §5, §6, §8 first. No stage needs the one after it.
+
+## Stage E1: the park scene (walk out, walk back)
+- `src/data/zones.js` (new): zone list, each = scene art day/night, exits (left/right), spots, gates. Park first.
+- Park scene reuses Room (shell + slots + camera), but wider (DESIGN §4.0: outside is shown wider). Front door in the
+  bedroom opens it (replaces "Park opens soon"). Exit toward the town = "Town opens soon"; toward the meadow = locked
+  ("Lara needs Track 2").
+- Map sheet gets a Park pin; Home button works from the park. Zone dock for the park is already in `zoneDocks.js`.
+- Art: park scene art exists but small (720 px; `rooms/park_meadow_day/night`, `park_fountain_*`, `park_woodland_*`).
+  Use `park_meadow_day/night` as a placeholder now. Final art = wishlist "Park pack" below.
+- Done when: bedroom door → park → back works, day/night, Lara walks, fetch works there.
+
+## Stage E2: training (3 skills first)
+- `src/data/skills.js`: Sit/Wait/Paw, Come, Jump (rest of the list later). XP, levels 1-10, tier caps (cup gates come in E5).
+- Training spot in the park (mat + hurdles). Each skill is a minigame in `data/minigames.js` using the existing
+  mechanics (ring, hold, trace). Levels make it harder. Skill levels show on the Journal profile page.
+- Done when: train 3 skills, see them level, a "Lara needs Jump 2" message appears at a gate.
+
+## Stage E3: dig spots + CARD groundwork (the owner's card idea starts here)
+- `src/data/cards.js`: about 12 starter cards as data only: id, name, element (water/fire/grass/light/dark),
+  rarity (common/rare/star), cost, attack, health, art. Cards are friends, critters and skills. NO battle rules yet.
+- Collection: the card binder in the lounge opens a Collection page in the Journal (grid, locked = silhouette,
+  count "7/12", new-card "!" badge). Save stores owned cards + counts; duplicates give coins.
+- Dig spots in the park: sparkle crack appears; tap Lara near it, Dig minigame (needs Dig skill 1, so add Dig to
+  E2 if easy); loot table in `data/loot.js` (coins, seeds, forage, cards by rarity).
+- Done when: dig a spot, a card pops up with a reveal animation, it shows in the binder.
+- Card battles (rules, deck, AI) = separate Opus design session later (DESIGN §8). Don't build rules in E3.
+
+## Stage E4: first visitor (Gojo chain)
+- Visitor system (`data/visitors.js`), dialogue panel, friendship hearts, first quest. DESIGN §7. Opus Medium.
+
+## Stage E5: cups (needs E2 + E4)
+- Park stage show, 3 rounds, rosettes, prizes, tier gates. DESIGN §5.2.
+
+## Art needed (add to docs/ART_WISHLIST.md "Park pack"; owner gets ChatGPT/Astra to make it)
+Real size from the start (lesson from the house): scenes 1254x1254, other pieces see tiers.
+| Tier | Items | Size each |
+|---|---|---|
+| P1 Park scene | park DAY + NIGHT, matching layout: wide grassy park, fountain, a PATH leaving left (to town) and right (to the meadow), scenery that continues across both edges, a clear empty lawn for walking, a spot for a training mat | 1254x1254 each, 2 images |
+| P2 Training props | hurdle, tunnel, cones, training mat, 2-3 low agility poles, a signpost with 3 arrows | 400 px, 1 image (3x3) |
+| P3 Dig + loot | dig-spot sparkle crack (1 static, 8-frame 96x96 fx sheet), mound of soil, seed packet x3, buried chest (closed/open), 4 forage items exist already | 300 px, 1 image |
+| C1 Card frames | 5 blank card frames, one per element (water, fire, grass, light, dark) + 1 star-rarity frame + card back. Portrait 5:7, pastel, rose/moon/bow style, empty art window in the middle, empty banners for name/cost/attack/health | 700x980 each, 7 pieces on 2 images |
+| C2 Card art (12 starters) | square illustrations for the art window: Lara (hero), Gojo orb, Mahito, Vox, Pomni, Jax, Pierrot, butterfly, hedgehog, bunny, fox, moon sprite. Dark-free, cute | 512 px, 12 on 2 images (3x2 each) |
+| C3 Card extras | card pack (closed), pack opening glow, new-card sparkle, element icons x5, rarity gems x3 | 256 px, 1 image |
+Later (not now): meadow, woods, lake, town scenes; more cards; dock icons Train/Cups/Visitors.
+
+## Session prompts (paste into Code, one per stage; say which)
+> Read CLAUDE.md, docs/TEAM.md, pull, read newest LOG. Claim "Park Stage E<N>" on the board. Do only docs/PARK_PLAN.md
+> stage E<N> (and the DESIGN sections it names). Data in src/data, no new logic where data will do. Test at 412x880,
+> commit to main, update Status + LOG + wishlist, list "Art needed".
