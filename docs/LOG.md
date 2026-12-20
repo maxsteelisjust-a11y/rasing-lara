@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Praise as pop-up words, no bubbles
+Did: owner asked to drop the bubble border and use text that pops. `src/minigames/feedback.js`: praise, Ready?/Go! and combo are now big chunky rounded words in tier colours with a plum edge and soft shadow (no bubble images). Removed the `heroChance` setting; moved the 22 unused bubble images (praise_*, fb_combo/go/ready/perfect/good_girl*) to docs/reference/art_sources/praise_bubbles; manifest regenerated (450 images). Result card, stars and ribbons unchanged.
+Tested: 412x880 headless: practice minigame runs with no errors; Go! and praise words render and pop. Placement still to be tuned in Session C.
+Art needed: none (batch 3 bubbles no longer needed)
+
 ## 2026-12-20 · Claude · Lighting bug: stop phone forcing dark mode
 Did: owner's screenshots show the same room once dark (dark HUD/bar/sky strip, dim room) and once light. The dark one matches a phone's forced dark mode on web pages. Added `color-scheme: only light` (meta tag in index.html + :root in style.css) so browsers don't darken the game. Could not reproduce forced dark in headless Chrome, so owner must confirm on the phone.
 Open: if it still looks dark, tell Claude which browser/app opens the game (Chrome, Samsung Internet, file viewer).

@@ -1,17 +1,18 @@
-// Minigame feedback kit (lavender art in assets/ui): Daddy's praise bubbles with a random line from data/praise.js,
-// lettered hero bubbles for some Perfects, combo badge, tap ripple, sparkle trail behind the finger, star burst,
+// Minigame feedback kit: Daddy's praise as big pop-up WORDS (no bubble border, random line from data/praise.js,
+// tier colours), combo number, Ready/Go words, tap ripple, sparkle trail behind the finger, star burst,
 // little notes ("Too fast!") and the results banner with stars, ribbon and rewards.
 import { PRAISE, RESULT_WORDS } from '../data/praise.js';
 import { RATING } from '../data/minigames.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const SHAPES = ['pill', 'cloud', 'rect'];
 export const FONT = 'Georgia, "Times New Roman", serif';
+// Call-outs use a chunky rounded sans so they pop; each rating tier has its own colour.
+const POP_FONT = '"Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", system-ui, sans-serif';
+const TIER_COLOUR = { perfect: '#ffd45e', great: '#ff8fbd', good: '#c4a6ff', almost: '#8fcfff' };
 export const PLUM = '#7a3b66';
 
 export const FEEDBACK_IMAGES = [
-  ...['perfect', 'great', 'good', 'almost'].flatMap((t) => SHAPES.map((s) => `ui/praise_${t}_${s}`)),
-  'ui/fb_good_girl_hero', 'ui/fb_perfect', 'ui/fb_combo', 'ui/fb_star_burst', 'ui/fb_tap_ripple', 'ui/fb_ready', 'ui/fb_go',
+  'ui/fb_star_burst', 'ui/fb_tap_ripple',
   'ui/award_stars_1', 'ui/award_stars_2', 'ui/award_stars_3', 'ui/award_ribbon_recipe', 'ui/award_ribbon_blank',
   'ui/mg_btn_skip', 'ui/mg_btn_retry', 'ui/hand62', 'fx/confetti',
 ];
@@ -21,6 +22,14 @@ export function text(scene, x, y, str, size = 30, extra = {}) {
     fontFamily: FONT, fontSize: `${size}px`, fontStyle: 'bold', color: PLUM, align: 'center',
     stroke: '#fff7fb', strokeThickness: Math.round(size / 6), ...extra,
   }).setOrigin(0.5);
+}
+
+/** Big call-out word: chunky rounded font, colour fill, thick plum edge, soft drop shadow. */
+export function popText(scene, x, y, str, size, colour) {
+  return scene.add.text(x, y, str, {
+    fontFamily: POP_FONT, fontSize: `${size}px`, fontStyle: 'bold', color: colour, align: 'center',
+    stroke: PLUM, strokeThickness: Math.round(size / 4.5),
+  }).setOrigin(0.5).setShadow(0, Math.round(size / 11), '#7a3b6688', Math.round(size / 9), true, true);
 }
 
 export class Feedback {
@@ -40,38 +49,25 @@ export class Feedback {
     return { x: Phaser.Math.Clamp(at.x, halfW + 10, W - halfW - 10), y: Math.max(top, at.y) };
   }
 
-  /** Praise bubble for a hit: a blank tier bubble with a random line, or now and then a lettered hero bubble. */
+  /** Praise for a hit: a random line from data/praise.js as a big pop-up word, no bubble. */
   praise(tier, at, line = null) {
-    const sc = this.scene, p = this.clamp(at);
+    const sc = this.scene, p = this.clamp(at, 150);
     this.last?.active && sc.tweens.add({ targets: this.last, alpha: 0, duration: 120, onComplete: (_, [o]) => o.destroy() });
-    const parts = [];
-    if (!line && tier === 'perfect' && Math.random() < RATING.heroChance) {
-      const img = sc.add.image(0, 0, Math.random() < 0.6 ? 'ui/fb_good_girl_hero' : 'ui/fb_perfect');
-      parts.push(img.setScale(320 / img.width));
-    } else {
-      const img = sc.add.image(0, 0, `ui/praise_${tier}_${pick(SHAPES)}`);
-      img.setScale(310 / img.width);
-      const t = text(sc, 0, -6, line || pick(PRAISE[tier]), 38, { strokeThickness: 0 });
-      t.setScale(Math.min(1, 240 / t.width));
-      parts.push(img, t);
-    }
-    const c = sc.add.container(p.x, p.y, parts).setDepth(this.depth + 5).setScale(0.3);
-    this.last = c;
-    sc.tweens.add({ targets: c, scale: 1, duration: 260, ease: 'Back.easeOut' });
-    sc.tweens.add({ targets: c, y: p.y - 70, alpha: 0, delay: 650, duration: 650, ease: 'Sine.easeIn', onComplete: () => c.destroy() });
+    const t = popText(sc, p.x, p.y, line || pick(PRAISE[tier]), tier === 'perfect' ? 58 : 50, TIER_COLOUR[tier]);
+    t.setScale(Math.min(1, 300 / t.width)).setDepth(this.depth + 5);
+    const s = t.scale;
+    t.setScale(s * 0.3).setAngle(Phaser.Math.Between(-6, 6));
+    this.last = t;
+    sc.tweens.add({ targets: t, scale: s, duration: 260, ease: 'Back.easeOut' });
+    sc.tweens.add({ targets: t, y: p.y - 70, alpha: 0, delay: 600, duration: 600, ease: 'Sine.easeIn', onComplete: () => t.destroy() });
   }
 
   /** Combo badge (x2, x3 …) in the top corner of the play area; grows a little with the combo. */
   combo(n, at) {
     const sc = this.scene;
     if (n < RATING.comboFrom) { this.badge?.setVisible(false); return; }
-    if (!this.badge) {
-      const img = sc.add.image(0, 0, 'ui/fb_combo');
-      img.setScale(120 / img.width);
-      this.badgeText = text(sc, 0, 4, '', 40, { strokeThickness: 0 });
-      this.badge = sc.add.container(at.x, at.y, [img, this.badgeText]).setDepth(this.depth + 4);
-    }
-    this.badgeText.setText(`x${n}`);
+    if (!this.badge) this.badge = popText(sc, at.x, at.y, '', 44, TIER_COLOUR.perfect).setDepth(this.depth + 4);
+    this.badge.setText(`x${n}`);
     const s = Math.min(1.35, 0.9 + n * 0.06);
     this.badge.setVisible(true).setScale(s * 1.3);
     sc.tweens.add({ targets: this.badge, scale: s, duration: 220, ease: 'Back.easeOut' });
@@ -103,16 +99,16 @@ export class Feedback {
     this.scene.tweens.add({ targets: t, y: at.y - 50, alpha: 0, duration: 900, ease: 'Sine.easeOut', onComplete: () => t.destroy() });
   }
 
-  /** "Ready?" then "Go!" bubbles, then onGo(). */
+  /** "Ready?" then "Go!" as pop-up words, then onGo(). */
   readyGo(at, onGo) {
     const sc = this.scene;
-    const show = (key, delay, done) => {
-      const img = sc.add.image(at.x, at.y, key).setDepth(this.depth + 6).setScale(0.2);
-      sc.tweens.add({ targets: img, scale: 300 / img.width, duration: 240, delay, ease: 'Back.easeOut' });
-      sc.tweens.add({ targets: img, alpha: 0, scale: 0.9, delay: delay + 520, duration: 160, onComplete: () => { img.destroy(); done?.(); } });
+    const show = (str, colour, delay, done) => {
+      const t = popText(sc, at.x, at.y, str, 72, colour).setDepth(this.depth + 6).setScale(0.2).setAlpha(0);
+      sc.tweens.add({ targets: t, scale: 1, alpha: 1, duration: 240, delay, ease: 'Back.easeOut' });
+      sc.tweens.add({ targets: t, alpha: 0, scale: 0.9, delay: delay + 520, duration: 160, onComplete: () => { t.destroy(); done?.(); } });
     };
-    show('ui/fb_ready', 0);
-    show('ui/fb_go', 680, onGo);
+    show('Ready?', TIER_COLOUR.good, 0);
+    show('Go!', TIER_COLOUR.perfect, 680, onGo);
   }
 
   /** Results banner: ribbon, 1–3 stars, a result word, reward lines and a Done button. */

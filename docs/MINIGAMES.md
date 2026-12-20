@@ -72,16 +72,15 @@ Performance: remember & repeat poses.
 
 ## Feedback kit (owner-approved lavender artwork staged; code draws text with the game font where possible)
 For implementation use `assets/incoming/minigame_feedback/` (five replacement lavender atlases and the exact `good_girl_hero.png` preferred popup); the old pink atlases are archived and superseded. See inbox README for layout.
-- **Praise bubbles (owner: say "Good girl!" and other affirmations, not just "Perfect"):** each rating tier has a
-  pool of Daddy's praise lines, one picked at random so it never gets repetitive. Lines live in `src/data/praise.js`:
+- **Praise words (owner: no bubble border, just text that pops):** each rating tier has a pool of Daddy's praise
+  lines, one picked at random (`src/data/praise.js`). They pop up as big chunky rounded words with a thick plum
+  edge and soft shadow, in a tier colour (Perfect gold, Great rose, Good lilac, Almost sky blue), bounce in with a
+  little tilt, float up and fade. Same style for "Ready? Go!" and the combo number. No bubble images are used.
   - Perfect: Good girl! · Best girl! · Clever girl! · Perfect! · Amazing, Lara! · So good!
   - Great: Great job! · Such a smart pup! · Well done! · Look at you!
   - Good: Nice one! · That's my girl! · Good try! · Getting there!
   - Almost: So close! · Almost! · Try again, you've got this! · You can do it!
-  Bubbles come in 4 subtly distinct pastel lavender tiers (pale pearl-lavender, rose-orchid, lilac, cool periwinkle) in 3 shapes. The game writes the words on
-  BLANK bubbles with the game font, so any new line is just data. A few hero bubbles ("Good girl!", "Perfect!") are
-  also made as fully lettered art for extra charm. Shown with a bounce, float and fade; Lara reacts (happy hop, tail wag).
-- **Combo badge** (x2 x3 x4 … ), **star burst**, **sparkle trail** that follows a swipe, **tap ripple** at the touch point.
+- **Combo number** (x2 x3 x4 …, same pop-up text), **star burst**, **sparkle trail** that follows a swipe, **tap ripple** at the touch point.
 - **Result banner** for 1/2/3 stars with rosettes, and "Recipe complete" / "Cup won" ribbons.
 - **UI pieces:** closing ring + target, rhythm lane + note, heat gauge, power gauge, progress ring, "Ready? Go!" bubbles,
   skip/retry buttons, step icons (chop, stir, pour, flip, plate).

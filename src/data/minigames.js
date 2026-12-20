@@ -35,7 +35,6 @@ export const RATING = {
   overall: { perfect: 0.92, great: 0.74, good: 0.52 },  // game score → result word
   tighten: 0.07,       // windows shrink by this share per level above 1 …
   tightest: 0.6,       // … but never below this share of the level-1 window
-  heroChance: 0.3,     // a Perfect sometimes shows a fully lettered hero bubble instead of a written one
   comboFrom: 2,        // combo badge shows from this many good-or-better hits in a row
 };
 
