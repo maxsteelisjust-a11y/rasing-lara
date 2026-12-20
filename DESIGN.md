@@ -281,7 +281,9 @@ art pair). Four scenes in a chain: (1) **Willow Bridge**: a stream with stepping
 bridge (tutorial for skill gates), (2) **Lantern Lane**: a vendor cart (premium shop items) and a path to the tent,
 (3) **Tent Gate**: the entrance and Pierrot's greeting spot, (4) **The Stage**: the **Performance cups** and the circus
 minigames with Pomni and Jax, plus Pierrot's puppet stories. Art must be restyled to our soft pastel palette (the mockup is dark wine and
-gold). Phase: after E5 (cups) and once Pierrot's meeting is built.
+gold). The scenes flow into one another (owner's numbering 1 to 4), so the zone can **grow in three sizes**: **small = 3 + 4** (Tent Gate and Stage;
+enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (adds Lantern Lane and its shop cart), **full = 1 + 2 + 3 + 4**
+(adds the Willow Bridge approach with its skill gate). Build small first. Phase: after E5 (cups) and once Pierrot's meeting is built.
 
 
 ---
