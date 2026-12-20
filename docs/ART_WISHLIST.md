@@ -94,7 +94,7 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [ ] Card game art (later, needs its own design first): card frame by rarity, card back, ~30 first cards (visitors, critters, skills), card pack, binder
 - [ ] Villager homes (Gojo's academy first), each with a path to it
 - [ ] Skill icons (Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance) in the items-sheet style
-- [ ] Visitor dialogue head icons (owner 20 Dec, see docs/VOICES.md): 128 px pixel heads, transparent, 3 expressions (neutral/happy/annoyed) x 6 visitors = 18, in the style of the owner's sample lines image (Pomni jester hat, Jax purple bunny ears) — visitors step (E4)
+- [ ] Visitor dialogue head icons (owner 20 Dec, see docs/VOICES.md): 128 px pixel heads, transparent, 3 expressions (neutral/happy/annoyed) x 6 visitors = 18, in the style of the owner's sample lines image (Pomni jester hat, Jax purple bunny ears) — visitors step (E4) — SOURCE STAGED (Astra, 20 Dec): 18 icons in two 1254×1254 RGBA sheets; crop to 128×128 per expression, see `assets/incoming/visitor_dialogue_heads/README.md`.
 - [ ] Town shop fronts (market, bakery, atelier, clinic, arena) — town step
 
 ## Added after owner feedback (Dec 2026)

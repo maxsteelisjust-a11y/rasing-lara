@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · Visitor dialogue heads (18 expressions)
+Did: 18 cute pixel-style head icons, two 1254×1254 RGBA PNGs. Row order Gojo/Mahito/Vox and Pomni/Jax/Pierrot; each neutral/happy/annoyed left-to-right. Gojo's blindfold remains on; Pomni and Jax individually; character-specific expressions. Used docs/CHARACTERS.md, docs/VOICES.md, the actual friend58 visitor portraits and the documented dialogue-style sample (docs/reference/visitor_speech_bubbles.jpg). The separately named visitor_references.png was not found in the accessible reference folder, so used these existing game refs instead. Staged in `assets/incoming/visitor_dialogue_heads/`.
+Tested: inspected both generated previews, verified native PNG dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.
+Open: crop by silhouettes (some adjacent hat/bell and hair edges are close to cell boundaries), clear residual alpha fringe/stray pixels, align each character's three heads on one stable 128×128 canvas, preserve crisp pixel look and test in dialogue at phone size.
+For Claude: ready for Gojo's dialogue updates first, remaining visitors when needed. No game code or manifest changed.
+Art needed: Moonlit Circus Tent Gate and Stage are the next separate art task; not started here.
+
 ## 2026-12-20 · Claude · Park Stage E4: Gojo, the first visitor
 Did: `data/visitors.js` (FRIENDSHIP numbers + Gojo: park 9:00–19:00, spot, size, portrait + 5 moment sprites, likes sweets / dislikes
 veggies, line pools in his voice: meet, greet, chat, gifts, play, bye; heart scenes 2 / 4 / 6 → Cheeky Fox, Gojo (Legendary), Starlight
