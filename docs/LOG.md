@@ -22,8 +22,8 @@ take `mood`. `ui/dialogue.js`: say(lines, mood) swaps the head per line, neutral
 is no head; menus show neutral. Friends page shows the happy head for met friends, neutral (greyed) for unmet, a dark silhouette for locked.
 Tested: 412x880 headless: Gojo greet = happy head, menu = neutral, carrot gift = annoyed, chat = neutral, tag parsing, Friends page;
 save migration test passes; no console errors.
-Open / For the owner: the "original edge" pass (7963838) gave Gojo "What the hell, kiddo" (disliked gift); CHARACTERS.md earlier said Gojo
-never swears. Left as is; owner to confirm. SMG4's heads aren't in this batch (no SMG4 visitor data yet).
+Open: Gojo's "What the hell, kiddo" (from the "original edge" pass) fits the updated CHARACTERS.md rule (an occasional stronger word is
+fine). SMG4's heads aren't in this batch (no SMG4 visitor data yet).
 Art needed: none.
 
 ## 2026-12-21 · Astra · Visitor pose kit Tier 1 Round 3 (source art complete)
