@@ -29,11 +29,11 @@ export const SLOT_TYPES = {
 };
 
 export const FURNITURE = {
-  // Beds. Angled dens are about 2× Lara tall; the soft round beds are low (size = height next to Lara).
-  den_rose:     { name: 'Rose cage',          slot: 'bed', img: 'furniture/den_rose',      size: 1.9,  sleep: [-0.05, 0.12], unlock: { start: true } },
-  den_cream:    { name: 'Cream canopy',       slot: 'bed', img: 'furniture/den_cream',     size: 1.9,  sleep: [0, 0.14],     unlock: { shop: 120 } },
-  den_lilac:    { name: 'Moon nest',          slot: 'bed', img: 'furniture/den_lilac',     size: 1.7,  sleep: [0.02, 0.14],  unlock: { friend: 'Gojo', level: 2 } },
-  den_crate:    { name: 'Fairy floral crate', slot: 'bed', img: 'furniture/den_crate',     size: 1.5,  sleep: [-0.08, 0.16], unlock: { shop: 200 } },
+  // Beds. Angled dens are about 1.5× Lara tall; the soft round beds are low (size = height next to Lara).
+  den_rose:     { name: 'Rose cage',          slot: 'bed', img: 'furniture/den_rose',      size: 1.55,  sleep: [-0.05, 0.12], unlock: { start: true } },
+  den_cream:    { name: 'Cream canopy',       slot: 'bed', img: 'furniture/den_cream',     size: 1.55, sleep: [0, 0.14],     unlock: { shop: 120 } },
+  den_lilac:    { name: 'Moon nest',          slot: 'bed', img: 'furniture/den_lilac',     size: 1.45, sleep: [0.02, 0.14],  unlock: { friend: 'Gojo', level: 2 } },
+  den_crate:    { name: 'Fairy floral crate', slot: 'bed', img: 'furniture/den_crate',     size: 1.3,  sleep: [-0.08, 0.16], unlock: { shop: 200 } },
   bed_rosebud:  { name: 'Rosebud nest',       slot: 'bed', img: 'furniture/bed_rosebud',   size: 0.95, sleep: [0, 0.3],      unlock: { shop: 90 } },
   bed_cloud:    { name: 'Sweet dreams cloud', slot: 'bed', img: 'furniture/bed_cloud',     size: 1.0,  sleep: [0, 0.3],      unlock: { shop: 110 } },
   bed_bunny:    { name: 'Bunny cuddle bed',   slot: 'bed', img: 'furniture/bed_bunny',     size: 1.0,  sleep: [0, 0.3],      unlock: { friend: 'Pomni', level: 2 } },
@@ -75,7 +75,7 @@ export const FURNITURE = {
   // Kitchen (DESIGN §4.8): tap the fridge for the Market, the stove or table for the food menu.
   fridge_rose: { name: 'Rose fridge', slot: 'fridge', img: 'furniture/fridge_closed', states: { open: 'furniture/fridge_open' },
     origin: { open: 0.31 }, size: 1.75, unlock: { start: true } },
-  stove_cream: { name: 'Cream stove', slot: 'stove', img: 'furniture/stove_off', states: { lit: 'furniture/stove_lit' }, size: 1.4, unlock: { start: true } },
+  stove_cream: { name: 'Cream stove', slot: 'stove', img: 'furniture/stove_off', states: { lit: 'furniture/stove_lit' }, size: 1.3, unlock: { start: true } },
   kitchen_table: { name: 'Lace table', slot: 'table', img: 'furniture/kitchen_table', size: 0.8, unlock: { start: true } },
   stool_sage:  { name: 'Sage stool', slot: 'stool', img: 'furniture/kitchen_stool_sage', size: 0.5, unlock: { start: true } },
   stool_rose:  { name: 'Rose bow stool', slot: 'stool', img: 'furniture/kitchen_stool', size: 0.5, unlock: { shop: 40 } },
