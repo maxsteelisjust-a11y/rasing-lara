@@ -68,9 +68,9 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [ ] P1 Park scene DAY + NIGHT, 1254x1254, path left (town) + right (meadow), scenery continues across edges, clear lawn — SOURCE STAGED (Astra, 20 Dec): `assets/incoming/park_priority/park_day.png` and `park_night.png`; E1 processing pending.
 - [ ] P2 Training props (hurdle, tunnel, cones, mat, poles, signpost), 400 px, 3x3 sheet
 - [ ] P3 Dig + loot (sparkle crack + 8-frame fx, soil mound, 3 seed packets, buried chest closed/open), 300 px
-- [ ] C1 Card frames: 5 elements + star rarity + card back, portrait 700x980, empty art window, empty stat banners — SOURCE STAGED (Astra, 20 Dec): two sheets in `assets/incoming/park_priority/`, 700×980 cells resampled from smaller native output; clean art-window alpha and align anchors before processing.
+- [ ] C1 Card frames (owner 20 Dec: elements SCRAPPED, rarities Common/Rare/Epic/Legendary; reuse Astra's staged frames as placeholders: grass=Common, water=Rare, dark=Epic, star=Legendary): was 5 elements + star rarity + card back, portrait 700x980, empty art window, empty stat banners — SOURCE STAGED (Astra, 20 Dec): two sheets in `assets/incoming/park_priority/`, 700×980 cells resampled from smaller native output; clean art-window alpha and align anchors before processing.
 - [ ] C2 Card art: 12 starter illustrations, 512 px square (Lara, Gojo orb, Mahito, Vox, Pomni, Jax, Pierrot, butterfly, hedgehog, bunny, fox, moon sprite)
-- [ ] C3 Card extras: closed card pack, pack-open glow, new-card sparkle, 5 element icons, 3 rarity gems, 256 px
+- [ ] C3 Card extras: closed card pack, pack-open glow, new-card sparkle, 4 rarity gems (no element icons), 256 px
 
 ## Later (park, zones, combat: don't make these before the house art is done)
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built
@@ -79,7 +79,7 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [ ] Zone backgrounds in order: Meadow (dense flowers), Woods, Deep woods, Lake, Hills. Each with an entrance and exit path, day and night if possible
 - [ ] Obstacle props: fallen log, dense flower thicket, stream with stepping stones, swinging branch, rolling rock, loose-soil patch, gate, cliff step
 - [ ] Dig-spot sparkle fx, treasure items, seed packets
-- [ ] Card game art (later, needs its own design first): card frame by element, card back, ~30 first cards (visitors, critters, skills), card pack, binder
+- [ ] Card game art (later, needs its own design first): card frame by rarity, card back, ~30 first cards (visitors, critters, skills), card pack, binder
 - [ ] Villager homes (Gojo's academy first), each with a path to it
 - [ ] Skill icons (Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance) in the items-sheet style
 - [ ] Visitor portraits (one pastel portrait per visitor, neutral/happy/annoyed) — visitors step

@@ -266,8 +266,11 @@ Each visitor has line pools in data (greeting, idle, gift liked/disliked, quest,
 Hatching companions and egg incubators are **scrapped**. Fighting is a **collectible card game** in the spirit
 of Hearthstone: gentle and pretty, short matches, no gore. Detailed rules get their own design session when we
 reach it; the plan so far:
-- **Cards** show Lara's friends and moves: visitors, forest creatures, skills, items. Each card has an element
-  (water beats fire, fire beats grass, grass beats water; light and dark strong against each other).
+- **Cards** show Lara's friends and moves: visitors, forest creatures, skills, items. **No elements** (owner, 20 Dec:
+  scrapped). Cards have **rarity** instead: **Common, Rare, Epic, Legendary**. **Legendary = the visitors** (Gojo,
+  Mahito, Vox, Pomni, Jax, Pierrot; maybe a few other special things, e.g. Lara's hero card), earned through
+  friendship, not luck. Rarity sets the frame, how often it drops, and how strong/complex the card is. Variety comes
+  from card types and effects (creature, skill/move, item) and tags, decided in the card design session.
 - **Collecting:** cards come from dig spots, trails, quests, friendship rewards, cups, and card packs in the Town
   shop. Duplicates can be traded in for coins or crafting.
 - **Deck & battle:** build a small deck; turn-based duel (play cards from a hand, a few mana-style points per turn).
@@ -276,7 +279,7 @@ reach it; the plan so far:
 - **Encounter feel:** exploring can trigger a Pokémon-style swirl ("Oh no, Lara sniffed out danger!") into a quick
   duel against the wild critter, then swirl back. Escaping is always possible (Come / Agility help).
 - **Where it lives:** the **Lounge is the collection area**: card binder, the plush dolls display, trophies.
-- Data: `src/data/cards.js` (card list, art, element, cost, effect), decks in the save.
+- Data: `src/data/cards.js` (card list, art, rarity, cost, effect), decks in the save.
 
 ---
 

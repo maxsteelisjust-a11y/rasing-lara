@@ -19,14 +19,21 @@ session (Sonnet Medium unless noted). Read DESIGN §5, §6, §8 first. No stage 
 - Done when: train 3 skills, see them level, a "Lara needs Jump 2" message appears at a gate.
 
 ## Stage E3: dig spots + CARD groundwork (the owner's card idea starts here)
-- `src/data/cards.js`: about 12 starter cards as data only: id, name, element (water/fire/grass/light/dark),
-  rarity (common/rare/star), cost, attack, health, art. Cards are friends, critters and skills. NO battle rules yet.
+- `src/data/cards.js`: about 12 starter cards as data only: id, name, rarity (common/rare/epic/legendary;
+  legendary = visitors), type, cost, attack, health, art. No elements (owner scrapped them). Cards are friends, critters and skills. NO battle rules yet.
 - Collection: the card binder in the lounge opens a Collection page in the Journal (grid, locked = silhouette,
   count "7/12", new-card "!" badge). Save stores owned cards + counts; duplicates give coins.
 - Dig spots in the park: sparkle crack appears; tap Lara near it, Dig minigame (needs Dig skill 1, so add Dig to
   E2 if easy); loot table in `data/loot.js` (coins, seeds, forage, cards by rarity).
 - Done when: dig a spot, a card pops up with a reveal animation, it shows in the binder.
 - Card battles (rules, deck, AI) = separate Opus design session later (DESIGN §8). Don't build rules in E3.
+
+## Card design session (Opus, before or right after E3; chat only, cheap, no building)
+Owner direction (20 Dec): no elements; rarity Common / Rare / Epic / Legendary; Legendary = visitors (+ other special
+things). Opus should decide and write into DESIGN §8 + `docs/CARDS.md`: card types and effects, stat scale per rarity,
+how many starter cards (about 12) and their names, drop rates per source (dig, quests, cups, shop packs), duplicate
+rules, hero card for Lara, how Moon Energy fits, a first draft of battle rules (hand, energy, turns, win condition,
+how much strategy a beginner/cosy audience wants), and the list of card art still needed. Keep it simple and gentle.
 
 ## Stage E4: first visitor (Gojo chain)
 - Visitor system (`data/visitors.js`), dialogue panel, friendship hearts, first quest. DESIGN §7. Opus Medium.
@@ -41,9 +48,9 @@ Real size from the start (lesson from the house): scenes 1254x1254, other pieces
 | P1 Park scene | park DAY + NIGHT, matching layout: wide grassy park, fountain, a PATH leaving left (to town) and right (to the meadow), scenery that continues across both edges, a clear empty lawn for walking, a spot for a training mat | 1254x1254 each, 2 images |
 | P2 Training props | hurdle, tunnel, cones, training mat, 2-3 low agility poles, a signpost with 3 arrows | 400 px, 1 image (3x3) |
 | P3 Dig + loot | dig-spot sparkle crack (1 static, 8-frame 96x96 fx sheet), mound of soil, seed packet x3, buried chest (closed/open), 4 forage items exist already | 300 px, 1 image |
-| C1 Card frames | 5 blank card frames, one per element (water, fire, grass, light, dark) + 1 star-rarity frame + card back. Portrait 5:7, pastel, rose/moon/bow style, empty art window in the middle, empty banners for name/cost/attack/health | 700x980 each, 7 pieces on 2 images |
+| C1 Card frames | 4 rarity frames (Common, Rare, Epic, Legendary) + card back. Astra already made 5 element frames + star + back (staged in `assets/incoming/park_priority/`): REUSE them as placeholders now (Common=grass/sage, Rare=water/blue, Epic=dark/plum, Legendary=star; fire + light spare). Only regenerate if the owner wants them to look more distinct per rarity | staged, 700x980 |
 | C2 Card art (12 starters) | square illustrations for the art window: Lara (hero), Gojo orb, Mahito, Vox, Pomni, Jax, Pierrot, butterfly, hedgehog, bunny, fox, moon sprite. Dark-free, cute | 512 px, 12 on 2 images (3x2 each) |
-| C3 Card extras | card pack (closed), pack opening glow, new-card sparkle, element icons x5, rarity gems x3 | 256 px, 1 image |
+| C3 Card extras | card pack (closed), pack opening glow, new-card sparkle, 4 rarity gems (no element icons now) | 256 px, 1 image |
 Later (not now): meadow, woods, lake, town scenes; more cards; dock icons Train/Cups/Visitors.
 
 ## Session prompts (paste into Code, one per stage; say which)
