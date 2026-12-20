@@ -12,6 +12,31 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Session D: Session C art processed + furniture consistency check
+Did: sliced Astra's 11 approved sheets (alpha haze + stray islands cleared, trimmed, WebP; sources removed from the inbox).
+1) Bathroom + lounge now use the new shell pairs (day windows finally show day). Bathroom: tub stands in the tiled alcove,
+floor in front walkable. Lounge: TV + paw sofa along the back wall, plush display in the right corner, moon card binder
+leaning on the sofa (replaces the recipe-book placeholder), right edge → kitchen. New slots `sofa`, `tv`; pink-lilac rose
+bookcase = 2nd plush display style (a pad per board, two on the bottom). Save v11 (binder pick moved, new pieces owned).
+Old living/bathroom paintings archived in docs/reference/art_sources/old_rooms. 2) Bath: sponge scrubs, the shower nozzle
+sprays the rinse (hold step `tool`), the room tub fills with foam for a bath and drains after (`tub_foam` = the empty tub
+with painted foam, so nothing jumps). Cooking: rose pot simmers the stew, cake tin fills/bakes, moon cake gets iced, steam
+(`fx/steam`, 8×96, rises from its base) over the pot/tin and the lit stove. 3) Market, fridge, food menu, Journal use the
+new food + dish pictures. 4) Dock + tap ring show the picture icons (`ui/icon.js`; Cards/Potty stay "soon", Wake stays ☀️).
+5) Journal: tiled paper page, cover in its title and on the top-bar button. Fixed: `assets.ensure` now waits for pictures
+another scene is already loading (was a duplicate-texture console error with steam).
+Consistency check: new props sat next to the bedroom pieces had a much darker plum outline (edge brightness 82-133 vs
+165-185); softened toward the bedroom's rosy-brown line. Still cooler lilac + smoother shading: listed in ART_WISHLIST.
+Tested: 412x880 headless, before/after: bathroom + lounge at day, dusk crossfade, night (lantern glows line up with the new
+night lanterns, tint correction fine); both plush styles with plushies; Decorate in the lounge; bath steps (sponge, nozzle,
+foam → empty tub); stew + cake steps (pot, tin, steam, room stove steam); Market, snacks/drinks, food menu; dock in all 4
+rooms; tap ring; Journal profile + collection. v10 → v11 save migration checked. Offline play build test passed. No
+console errors.
+Open: play build is 32.2 MiB (base64), right at the Claude-artifact limit: prune unused art (old town/park rooms, unused
+furniture like `living_*`) before the next artifact refresh. Lounge sofa/TV are looks-only for now.
+For Astra: optional regeneration list + bathroom decor + Wake icon in docs/ART_WISHLIST.md ("Session D").
+Art needed: optional only (style-matched redo of sofa/TV/tub/bookcase/binder, bathroom decor, Wake icon).
+
 ## 2026-12-20 · Astra · Approved Session C production art
 Did: recreated the owner's approved bundle as 11 source PNGs in `assets/incoming/session_c_art/`: separate bathroom and lounge day/night shells (native 887×887), 4 lounge pieces including the approved pink-lilac shelf and moon-clasp card binder, 5 bath/cooking props, 8 steam/sizzle frame candidates, 11 Market/drink icons, 4 meals, 16 dock/ring icons, Journal cover and paper. All five requested tiers addressed; 4 backgrounds + 50 sprite/FX elements. No private concept experiments, labels or game/UI logic changes.
 Tested: visually reviewed rendered sheets, confirmed counts, dimensions, RGBA on all seven sprite sheets, room crops and exact Git blob hashes for all 11 PNGs. No runtime phone test (source-art session only).

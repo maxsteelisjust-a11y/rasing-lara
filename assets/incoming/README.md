@@ -5,11 +5,19 @@ resize, convert to webp, name, file under assets/<group>/, add to manifest.js, c
 ART_GUIDE.md, then delete the source from this folder. Use what helps the game; skip what doesn't.
 Never use the DARK versions on any sheet (Light Lara only).
 
-**New Session C approved production sources are waiting** in `session_c_art/` (20 Dec 2026). See its README for exact layouts, data IDs, scaling and integration notes.
+The inbox is empty. Drop new art here (or in a dated subfolder with its own README) for the next session to process.
 
-| File | What it is | Suggested use |
-|---|---|---|
-| `session_c_art/` | 4 bathroom/lounge day/night shells, 9 furniture/care/cooking props, 8 steam frames, 11 Market/drink icons, 4 meals, 16 dock/ring icons, Journal cover and paper | Owner-approved full-size production sources. Slice, clean alpha, convert and integrate; see folder README. |
+### Processed (Session D, Dec 2026, Claude)
+Astra's approved Session C sources (`session_c_art/`, 11 PNGs) are in the game and the sources were removed (git history
+keeps them). Shells (887 → 1024) → `rooms/bathroom_shell_day/night`, `rooms/lounge_shell_day/night`. Lounge sheet →
+`furniture/lounge_sofa`, `lounge_tv`, `plush_shelf_lilac` (2nd plush display style, a pad per board), `card_binder`.
+Bath/cooking sheet → `items/bath_sponge`, `shower_nozzle`, `cooking_pot`, `cake_tin`, `furniture/tub_empty` + `tub_foam`
+(the empty tub with a painted foam heap; replaces the old pixel `furniture/tub`). Steam → `fx/steam` (8 × 96, shared
+bottom-centre window). Market sheet → `items/food_<egg|milk|flour|carrot|chicken|rice|berries|honey|pumpkin|water|pupmilk>`;
+dishes → `items/dish_<pancakes|porridge|stew|cake>`. Dock/ring sheet → `ui/icon_<home|map|care|play|decor|collection|dress|
+market|recipes|pantry|bath|brush|pet|cuddle|treat|talk>`. Journal sheet → `ui/journal_cover`, `ui/journal_paper` (mirrored
+seamless tile). Alpha haze (< 24) and stray islands cleared; room props' dark outlines softened toward the bedroom line.
+The old `rooms/living_*` / `rooms/bathroom_day|night` paintings moved to `docs/reference/art_sources/old_rooms/`.
 
 ### Processed (Session B, Dec 2026, Claude)
 Square kitchen shell pair → `rooms/kitchen_shell_day/night` (1024). Kitchen furniture → `furniture/kitchen_table`,

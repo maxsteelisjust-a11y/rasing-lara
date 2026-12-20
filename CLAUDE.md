@@ -53,8 +53,9 @@ src/scenes/           Boot (loading), Room (every home room, from data/rooms.js;
                       Park, Town, Trail… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
                       hold, trace) — see docs/MINIGAMES.md
-src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, 📖 Journal with "!"), dock (5 slots,
-                      zone-aware from data/zoneDocks.js), ring (tap Lara: pet, cuddle, treat, talk; data/ring.js),
+src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, Journal cover with "!"), dock (5 slots,
+                      zone-aware from data/zoneDocks.js), ring (tap Lara: pet, cuddle, treat, talk; data/ring.js), icon
+                      (picture-or-emoji for buttons),
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
                       prompt), full screen
@@ -104,5 +105,9 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   moved to the lounge. Zoom is a slider (50–100%). DESIGN §12 UI: slim top bar, need bubble by Lara, zone dock,
   tap-Lara ring, Journal book (Settings + diary inside). Minigame Ready/Go line + praise above finger/Lara. Save v10.
 - Astra (Dec 2026): all approved Session C art sources staged in `assets/incoming/session_c_art/` (4 room shells + 50 sprite/FX elements); layout/IDs and integration notes in the folder README.
-- Next: potty, sleep via lamp + dreams, petting zones; lounge furniture; then the park (DESIGN §15 step 3).
+- Session D (Dec 2026, Claude): **Astra's Session C art processed.** Bathroom + lounge on new shell pairs (tub in the
+  alcove; lounge TV + sofa + plush display + moon card binder, pink-lilac bookcase as 2nd plush style). Sponge, shower
+  nozzle, foam/empty tub, cooking pot, cake tin, steam fx in bath/cooking; food + dish pictures in Market/menu; picture
+  icons in dock + tap ring (`ui/icon.js`); Journal cover + paper. New props' outlines softened to the bedroom look. Save v11.
+- Next: potty, sleep via lamp + dreams, petting zones; then the park (DESIGN §15 step 3).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

@@ -4,7 +4,6 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Claude] Session C UI pass + fixes: slim top bar, zone dock (docs in DESIGN §12), tap-Lara ring, bubble needs, Journal book, zoom slider, furniture spacing, house lighting bug, minigame Ready/Go + praise placement, plush dolls to the lounge
-- [ ] [Claude] Session D: process Session C art + furniture consistency check — assets/incoming/session_c_art/README.md
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 
 ## Next (roadmap step 2: care loop, house)
@@ -22,7 +21,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Cups: staged dog-show on the park stage, tier gates on skill levels, prizes — DESIGN §5.2
 - [ ] Training / cup / job numbers in `src/data/economy.js` (care-loop numbers are there) + diminishing returns — DESIGN §13
 - [ ] Zones data (`zones.js`): Park → Meadow → Woods → Deep woods → Lake, skill-gated obstacles, dig spots, villager homes + teleport map, friend-quest item spawns — DESIGN §5.3, §6.2
-- [ ] Lounge as the collection area: plush display + card-binder spot are in (Session C); the binder opens when cards exist — DESIGN §4.8, §8
+- [ ] Lounge as the collection area: plush display (2 styles), sofa, TV and the moon card binder are in (Session D); the binder opens when cards exist — DESIGN §4.8, §8
 - [ ] Card collecting + card battles (Hearthstone-like), `cards.js`, Gojo teaches Moon Energy hero power; needs its own design session first — DESIGN §8
 - [ ] Park + first visitor (Gojo chain), dialogue panel — DESIGN §6, §7
 - [ ] Garden (+ garden minigames; cooking is done) — DESIGN §9
@@ -31,6 +30,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Claude] Session D (Dec 2026): processed Astra's Session C art (bathroom + lounge shells, lounge sofa/TV/bookcase/binder, bath + cooking props, steam fx, food/dish pictures, dock/ring icons, Journal cover + paper) + furniture consistency check (outlines softened; regeneration list in ART_WISHLIST)
 - [x] [Astra] Produced approved Session C art batch: 4 room shells + 50 sprite/FX elements in 7 sheets, staged in the art inbox (Dec 2026)
 - [x] [Claude] Session B (Dec 2026): art inbox processed (kitchen shells + fridge/stove states, table/stool, 3 lamps on/off, 3 wall art, 12 care items, trot/tug poses); bedroom lamp + wall art slots
 - [x] [Claude] Minigame engine + feedback kit + 5 mechanics (ring, stir, rub, hold, trace), all minigames as data, Practice in Settings (Dec 2026)
