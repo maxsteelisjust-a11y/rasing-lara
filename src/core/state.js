@@ -4,8 +4,9 @@ import { STARTER_ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
+import { ZOOM } from '../data/camera.js';
 
-export const SAVE_VERSION = 9;
+export const SAVE_VERSION = 10;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -32,8 +33,8 @@ export function freshState() {
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight
-    settings: { speed: 10, fullscreen: true, zoom: 'normal', laraSize: null }, // speed = game min per real min; fullscreen on
-    // first tap; zoom = data/camera.js; laraSize = test slider (null = SIZE.base in data/lara.js)
+    settings: { speed: 10, fullscreen: true, zoom: ZOOM.default, laraSize: null }, // speed = game min per real min; fullscreen
+    // on first tap; zoom = share of the room's width on screen (data/camera.js); laraSize = test slider (null = SIZE.base)
     place: 'bedroom',
     unlocked: { rooms: ['bedroom'] },
     notes: [],                          // bell notifications, newest first

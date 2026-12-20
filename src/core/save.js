@@ -7,6 +7,7 @@ import { ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
+import { ZOOM } from '../data/camera.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
@@ -75,6 +76,13 @@ const MIGRATIONS = {
     d.version = 9;
     return d;
   },
+  // v10: Zoom is a slider (share of the room's width on screen) instead of Close / Normal / Wide.
+  9: (d) => {
+    const steps = { close: 0.56, normal: 0.7, wide: 0.86 };
+    d.settings = { ...(d.settings || {}), zoom: steps[d.settings?.zoom] ?? (Number(d.settings?.zoom) || ZOOM.default) };
+    d.version = 10;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -104,6 +112,7 @@ function sanitize() {
   if (!isObj(state.home)) state.home = {};
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];
   if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
+  if (!Number.isFinite(state.settings.zoom)) state.settings.zoom = ZOOM.default;
 }
 
 function storage() { try { return window.localStorage; } catch { return null; } }

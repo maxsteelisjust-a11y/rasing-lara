@@ -6,7 +6,7 @@ import { clock } from '../core/clock.js';
 import { saveGame, resetGame } from '../core/save.js';
 import { needs } from '../systems/needs.js';
 import { SPEEDS, FAST_FORWARD } from '../data/sky.js';
-import { ZOOMS } from '../data/camera.js';
+import { ZOOM } from '../data/camera.js';
 import { SIZE } from '../data/lara.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { openSheet, closeSheet } from './sheet.js';
@@ -28,8 +28,8 @@ export function openSettings() {
         <h3>Time speed</h3>
         <div class="seg" id="speeds">${SPEEDS.map((s) => `<button data-v="${s.value}"><b>${s.label}</b><small>${s.note}</small></button>`).join('')}</div>
         <label class="row-toggle"><span>⏩ Fast-forward ×${FAST_FORWARD} <small>for testing day & night</small></span><input type="checkbox" id="ff"></label>
-        <h3>Zoom</h3>
-        <div class="seg" id="zooms">${ZOOMS.map((z) => `<button data-v="${z.id}"><b>${z.label}</b><small>${z.note}</small></button>`).join('')}</div>
+        <h3>Zoom <small class="hint">close ← → whole room</small></h3>
+        <div class="row-range"><input type="range" id="zoom" min="${ZOOM.min}" max="${ZOOM.max}" step="${ZOOM.step}"><b id="zoomVal"></b></div>
         <h3>Lara size <small class="hint">testing: tell Claude the number you like</small></h3>
         <div class="row-range"><input type="range" id="size" min="${SIZE.min}" max="${SIZE.max}" step="${SIZE.step}"><b id="sizeVal"></b></div>
         <h3>Screen</h3>
@@ -47,7 +47,9 @@ export function openSettings() {
         <p class="ver">Save version ${SAVE_VERSION}</p>`;
       const mark = () => {
         for (const b of body.querySelectorAll('#speeds button')) b.classList.toggle('on', +b.dataset.v === state.settings.speed);
-        for (const b of body.querySelectorAll('#zooms button')) b.classList.toggle('on', b.dataset.v === state.settings.zoom);
+        const zoom = state.settings.zoom;
+        if (document.activeElement !== body.querySelector('#zoom')) body.querySelector('#zoom').value = zoom;
+        body.querySelector('#zoomVal').textContent = zoom >= ZOOM.max ? 'whole room' : `${Math.round(zoom * 100)}% of room`;
         body.querySelector('#ff').checked = clock.fast;
         body.querySelector('#fsAuto').checked = state.settings.fullscreen;
         const size = state.settings.laraSize ?? SIZE.base;
@@ -59,10 +61,10 @@ export function openSettings() {
         const b = e.target.closest('button'); if (!b) return;
         state.settings.speed = +b.dataset.v; saveGame(); mark();
       });
-      body.querySelector('#zooms').addEventListener('click', (e) => {
-        const b = e.target.closest('button'); if (!b) return;
-        state.settings.zoom = b.dataset.v; bus.emit('view:zoom'); saveGame(); mark();
+      body.querySelector('#zoom').addEventListener('input', (e) => {
+        state.settings.zoom = +e.target.value; bus.emit('view:zoom'); mark();
       });
+      body.querySelector('#zoom').addEventListener('change', () => saveGame());
       body.querySelector('#size').addEventListener('input', (e) => {
         const v = +e.target.value;
         state.settings.laraSize = Math.abs(v - SIZE.base) < 0.001 ? null : v;
