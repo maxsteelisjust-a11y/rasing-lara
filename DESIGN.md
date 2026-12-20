@@ -256,6 +256,7 @@ signature mini-activity and a plush reward. **Each visitor's Legendary card** ar
 | **Pierrot** | theatrical gentle clown | juggling, gifts, storytelling |
 
 Visitors appear by day/location/progress. First visitor arrives when the Park unlocks.
+**Who they are:** `docs/CHARACTERS.md` (personalities, likes, never-lists, heart ladders); **how they talk:** `docs/VOICES.md`.
 Later: more visitors added by data only.
 **Dialogue look:** portrait + pastel speech bubble in a framed panel (docs/reference/visitor_speech_bubbles.jpg).
 Each visitor has line pools in data (greeting, idle, gift liked/disliked, quest, heart scene) in their voice.

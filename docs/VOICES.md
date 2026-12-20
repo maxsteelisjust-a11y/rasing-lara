@@ -1,4 +1,5 @@
 # Visitor voices: the standard for every line of dialogue (owner, 20 Dec 2026)
+Personality, likes, never-lists and heart ladders for each visitor live in `docs/CHARACTERS.md`. Read it first.
 One rule: **each visitor must sound like themselves in 1-2 short sentences.** Used by Claude when writing line pools in
 `src/data/visitors.js` (DESIGN §7), and by Astra when making portrait art. Owner supplied the Pomni and Jax samples
 (the reference image); the other four are my drafts for the owner to tweak. Lines marked [owner] are final.
@@ -47,8 +48,8 @@ Calls her "darling".
 - "Ugh, the signal's fuzzy. Ahem. As I was saying..."
 - "You, my dear, have star quality. Obviously."
 
-## Pierrot: gentle, theatrical clown, storyteller, a little sad-sweet (draft)
-Calls her "little star".
+## Pierrot: gentle, theatrical clown, mostly silent mime (draft; see CHARACTERS.md §6)
+Calls her "little star". Speaks rarely: picture-symbol bubbles (flower, heart, juggling ball) plus one or two soft words.
 - "Oh, hello, little star. Shall I tell you a story?"
 - "Three balls, then four... oh! Not those, those are fragile."
 - "A gift for you. Ta-da! Do you like it?"
