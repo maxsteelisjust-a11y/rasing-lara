@@ -72,8 +72,8 @@ export class MinigameScene extends Phaser.Scene {
     this.api = this.makeApi();
 
     this.input.on('pointerdown', (p, over) => this.down(p, over));
-    this.input.on('pointermove', (p) => { if (p.isDown && this.mech) { this.fb.trail(p); this.mech.move?.(p); } });
-    this.input.on('pointerup', (p) => this.mech?.up?.(p));
+    this.input.on('pointermove', (p) => { if (p.isDown && this.mech) { this.touch = { x: p.x, y: p.y }; this.fb.trail(p); this.mech.move?.(p); } });
+    this.input.on('pointerup', (p) => { if (this.mech) this.touch = { x: p.x, y: p.y }; this.mech?.up?.(p); });
     this.events.once('shutdown', () => this.cleanup());
     this.results = [];
     this.index = -1;
@@ -136,7 +136,7 @@ export class MinigameScene extends Phaser.Scene {
       get lara() { return this.scene.lara; },
       at: (u, v) => ({ x: a.x + (u - 0.5) * a.s, y: a.y + (v - 0.5) * a.s }),
       windows: (kind) => windows(kind, this.level),
-      hit: (tier, at) => this.hit(tier, at),
+      hit: (tier) => this.hit(tier),
       note: (str, at) => this.fb.note(str, at || { x: a.x, y: a.y - a.s * 0.3 }),
       progress: (p) => this.progress(p),
       done: (score) => this.stepDone(score),
@@ -180,12 +180,14 @@ export class MinigameScene extends Phaser.Scene {
     this.tip.timer.remove();
     this.tip.parts.forEach((o) => { this.tweens.killTweensOf(o); o.destroy(); });
     this.tip = null;
-    this.fb.readyGo({ x: this.area.x, y: this.area.y }, () => this.startStep());
+    this.tweens.add({ targets: this.title, alpha: 0, duration: 100 });
+    this.fb.readyGo(this.title.y - 6, () => this.startStep(), () => this.tweens.add({ targets: this.title, alpha: 1, duration: 200 }));
   }
 
   startStep() {
     const step = this.def.steps[this.index];
     this.hits = [];
+    this.touch = null;
     this.combo = 0;
     this.fb.combo(0);
     this.progress(0);
@@ -202,20 +204,30 @@ export class MinigameScene extends Phaser.Scene {
   down(p, over) {
     if (this.tip) { this.closeTip(); return; }
     if (!this.mech || over.some((o) => this.buttons.includes(o))) return;
+    this.touch = { x: p.x, y: p.y };
     this.fb.ripple(p);
     this.mech.down?.(p);
   }
 
-  /** One judged action inside a step. */
-  hit(tier, at) {
+  /** One judged action inside a step. Praise pops above the finger (or Lara's head), clear of what the mechanic
+   *  says is still to come (its avoid() boxes); the combo number sits on the stage frame's top corner. */
+  hit(tier) {
     this.hits.push(scoreOf(tier));
     this.combo = tier === 'almost' ? 0 : this.combo + 1;
     const a = this.area;
-    this.fb.praise(tier, at || { x: a.x, y: a.y - a.s * 0.3 });
-    this.fb.combo(this.combo, { x: a.x + a.s / 2 - 30, y: a.y - a.s / 2 + 30 });
-    if (tier === 'perfect') this.fb.burst(at || { x: a.x, y: a.y });
+    const at = this.fb.praise(tier, this.praiseAnchor(), this.mech?.avoid?.() || []);
+    this.fb.combo(this.combo, { x: a.x + a.s / 2 - 26, y: a.y - a.s / 2 - 14 });
+    if (tier === 'perfect') this.fb.burst(at);
     this.react(tier);
     navigator.vibrate?.(tier === 'perfect' ? 18 : 8);
+  }
+
+  /** Where praise pops from: above Lara's head when the step is done on her, else just above the finger. */
+  praiseAnchor() {
+    const step = this.def.steps[this.index], L = this.lara;
+    if (L && (step.on === 'lara' || step.onLara)) return { x: L.x, y: this.laraY - L.displayHeight * 0.92 - 8 };
+    const p = this.touch || this.area;
+    return { x: p.x, y: p.y - 64 };
   }
 
   /** Stage Lara: happy hop for good hits, a head tilt for "almost". */

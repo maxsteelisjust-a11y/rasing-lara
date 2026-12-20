@@ -38,6 +38,14 @@ export class Trace {
     return out;
   }
 
+  /** Where praise must not land: the next line of dots (called after a line is done, so k is the next one). */
+  avoid() {
+    const pts = this.paths[this.k];
+    if (!pts) return [];
+    const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y), m = REACH;
+    return [{ x: Math.min(...xs) - m, y: Math.min(...ys) - m, w: Math.max(...xs) - Math.min(...xs) + m * 2, h: Math.max(...ys) - Math.min(...ys) + m * 2 }];
+  }
+
   show() {
     const sc = this.mg.scene;
     this.dots?.forEach((d) => d.destroy());
@@ -81,9 +89,9 @@ export class Trace {
     const err = this.errs.reduce((t, e) => t + e, 0) / Math.max(1, this.errs.length);
     const tier = tierFor(cover * 0.75 + (1 - Math.min(1, err / (REACH * 1.5))) * 0.25);
     const end = this.paths[this.k][this.paths[this.k].length - 1];
-    this.mg.hit(tier, { x: end.x, y: end.y - 70 });
-    if (this.step.glint && tier !== 'almost') this.mg.scene.fxAt?.(this.step.glint, end, 1.5);
     this.k++;
+    this.mg.hit(tier);
+    if (this.step.glint && tier !== 'almost') this.mg.scene.fxAt?.(this.step.glint, end, 1.5);
     this.mg.progress(this.k / this.paths.length);
     if (this.k >= this.paths.length) { this.over = true; this.dots.forEach((d) => d.destroy()); this.dots = null; this.timer = this.mg.scene.time.delayedCall(500, () => this.mg.done()); }
     else this.show();

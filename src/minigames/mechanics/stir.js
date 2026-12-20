@@ -36,6 +36,13 @@ export class Stir {
     this.drawMeter();
   }
 
+  /** Where praise must not land: the stirring circle and the speed meter above it. */
+  avoid() {
+    const a = this.mg.area, w = a.s * 0.62;
+    return [{ x: this.c.x - this.R * 1.4, y: this.c.y - this.R * 1.2, w: this.R * 2.8, h: this.R * 2.4 },
+      { x: a.x - w / 2, y: a.y - a.s * 0.38 - 26, w, h: 38 }];
+  }
+
   drawMeter() {
     const a = this.mg.area, w = a.s * 0.62, x0 = a.x - w / 2, y = a.y - a.s * 0.38, m = this.max;
     const g = this.meter.clear().fillStyle(0xeadcf2, 1).fillRoundedRect(x0, y - 10, w, 20, 10)
@@ -88,7 +95,7 @@ export class Stir {
     this.spilt = false;
     this.done++;
     this.mg.progress(this.done / this.turns);
-    this.mg.hit(tier, { x: this.c.x, y: this.c.y - this.R * 1.5 });
+    this.mg.hit(tier);
     if (this.done >= this.turns) { this.over = true; this.timer = this.mg.scene.time.delayedCall(500, () => this.mg.done()); }
   }
 

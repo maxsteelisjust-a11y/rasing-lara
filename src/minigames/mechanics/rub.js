@@ -93,10 +93,13 @@ export class Rub {
     const q = Math.floor((share / this.goal) * 4);
     if (q > this.milestone && q < 4) {
       this.milestone = q;
-      this.mg.hit(this.t / 1000 < (this.secs * q) / 6 ? 'great' : 'good', { x: p.x, y: p.y - 80 });
+      this.mg.hit(this.t / 1000 < (this.secs * q) / 6 ? 'great' : 'good');
     }
     if (share >= this.goal) this.end(share);
   }
+
+  /** Where praise must not land: Lara or the picture being rubbed. */
+  avoid() { const b = this.target.getBounds(); return [{ x: b.x, y: b.y, w: b.width, h: b.height }]; }
 
   update(dt) {
     if (this.over) return;

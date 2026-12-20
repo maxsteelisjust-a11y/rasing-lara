@@ -6,6 +6,8 @@
 // onLara: true = Lara stays centre stage and keeps still.
 import { rate } from '../rating.js';
 
+const rect = (b) => ({ x: b.x, y: b.y, w: b.width, h: b.height });
+
 export class Hold {
   static images = ['ui/mg_gauge_power'];
 
@@ -58,6 +60,9 @@ export class Hold {
     this.spray?.start();
   }
 
+  /** Where praise must not land: the gauge and the thing being filled. */
+  avoid() { return [this.frame, this.thing].filter(Boolean).map((o) => rect(o.getBounds())); }
+
   update(dt) {
     if (!this.holding) return;
     this.v += (this.dir * dt) / this.fillMs;
@@ -76,7 +81,7 @@ export class Hold {
     if (off > 1) this.mg.note(this.v < mid ? 'A bit longer!' : 'Let go sooner!', { x: this.frame.x, y: this.frame.y - 70 });
     this.n++;
     this.mg.progress(this.n / this.count);
-    this.mg.hit(tier, { x: this.mg.area.x, y: this.mg.area.y - this.mg.area.s * 0.25 });
+    this.mg.hit(tier);
     if (this.step.washes) this.mg.unkeep(this.n >= this.count ? 1 : 1 / (this.count - this.n + 1));
     if (this.thing && tier !== 'almost') this.mg.scene.tweens.add({ targets: this.thing, scale: this.thing.scale * 1.1, duration: 140, yoyo: true });
     if (this.n >= this.count) { this.over = true; this.timer = this.mg.scene.time.delayedCall(550, () => this.mg.done()); }

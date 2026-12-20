@@ -23,10 +23,15 @@ Windows are **forgiving**: Good is wide, Perfect is generous at low levels and t
 A combo counter (x2, x3…) raises sparkle size and sound pitch. Stars and ratings decide *bonuses* (coins,
 happiness, rarer rewards), not whether basic care works.
 
-## Call-out placement (owner feedback: "Go" and "Good puppy" were poorly placed)
-"Ready? Go!" = one slim banner in the upper third of the screen, quick (about 0.8 s), never over the play area.
-Praise bubbles pop **above the touch point or above Lara's head**, smaller, float up and fade in about 0.7 s, and
-never cover the next target. Result card appears centred only at the end.
+## Call-out placement (owner feedback: "Go" and "Good puppy" were poorly placed) — built in Session C
+"Ready? Go!" = one slim line on a soft strip in the title row (upper third), quick (about 0.8 s), never over the play
+area: "Ready?" shows, "Go!" pops in beside it and play starts that moment. The title hides while it shows.
+Praise words pop **just above the finger** (or **above Lara's head** when the step is done on her: rub, rinse,
+brushing), smaller, and are gone in about 0.8 s. They never cover what is still to come: each mechanic has an
+`avoid()` that lists the boxes of its targets (ring + picture, stirring circle + speed meter, gauge + thing, the
+next line of dots, the thing being rubbed) and the praise moves above them, or below when there is no room.
+The combo number sits on the stage frame's top-right corner, outside the play field. Result card appears centred
+only at the end.
 
 ## Mechanics (building blocks)
 | Mechanic | Feels like | Used for |
@@ -76,6 +81,7 @@ For implementation use `assets/incoming/minigame_feedback/` (five replacement la
   lines, one picked at random (`src/data/praise.js`). They pop up as big chunky rounded words with a thick plum
   edge and soft shadow, in a tier colour (Perfect gold, Great rose, Good lilac, Almost sky blue), bounce in with a
   little tilt, float up and fade. Same style for "Ready? Go!" and the combo number. No bubble images are used.
+  Where they go: see Call-out placement above.
   - Perfect: Good girl! · Best girl! · Clever girl! · Perfect! · Amazing, Lara! · So good!
   - Great: Great job! · Such a smart pup! · Well done! · Look at you!
   - Good: Nice one! · That's my girl! · Good try! · Getting there!
@@ -90,7 +96,8 @@ For implementation use `assets/incoming/minigame_feedback/` (five replacement la
 ## Code layout (built in Session B, Dec 2026)
 `src/minigames/engine.js` = the Minigame scene laid over the room (tip card + ghost hand, Ready? Go!, steps, Skip /
 Retry, results; `startMinigame(idOrDef, { level, rewards, onDone })`), `rating.js` (the one place that rates),
-`feedback.js` (praise bubbles, hero bubbles, combo badge, ripple, sparkle trail, star burst, results banner),
+`feedback.js` (praise words + where they go, Ready? Go! line, combo number, ripple, sparkle trail, star burst,
+results banner),
 `stage.js` (code-made foam/drop/mud/dot/spoon pictures, ghost hand), `mechanics/*.js` (one file per mechanic: ring,
 stir, rub, hold, trace so far; register new ones in `mechanics/index.js`). Data: `src/data/minigames.js` (RATING +
 every minigame's steps; the fields each mechanic reads are listed at its top), `src/data/praise.js`, recipes in
@@ -98,5 +105,7 @@ every minigame's steps; the fields each mechanic reads are listed at its top), `
 Built so far: practice, 4 cooking games (pancakes, porridge, stew, cake), bath, brushing. Care games start through
 `src/systems/rewards.js` `play()` (pays the stars, and a game that closes without a result still counts: no game
 over). Any step can set the stage Lara's `pose`; rub can show a `tool` under the finger; hold's `gauge` can move.
+A mechanic reports a judged action with `mg.hit(tier)` (no position: the engine places the praise) and lists its
+targets in `avoid()`.
 Settings → Test helpers → Practice tries every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there
 than on the phone.

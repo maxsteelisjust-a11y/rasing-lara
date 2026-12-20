@@ -1,6 +1,7 @@
-// Minigame feedback kit: Daddy's praise as big pop-up WORDS (no bubble border, random line from data/praise.js,
-// tier colours), combo number, Ready/Go words, tap ripple, sparkle trail behind the finger, star burst,
-// little notes ("Too fast!") and the results banner with stars, ribbon and rewards.
+// Minigame feedback kit: Daddy's praise as quick pop-up WORDS (no bubble border, random line from data/praise.js,
+// tier colours) placed just above the finger or Lara's head and clear of the targets still to come, combo number,
+// the slim "Ready? Go!" line, tap ripple, sparkle trail behind the finger, star burst, little notes ("Too fast!")
+// and the results banner with stars, ribbon and rewards.
 import { PRAISE, RESULT_WORDS } from '../data/praise.js';
 import { RATING } from '../data/minigames.js';
 
@@ -43,34 +44,49 @@ export class Feedback {
     }).setDepth(depth + 2);
   }
 
-  /** Keep a popup inside the screen. */
-  clamp(at, halfW = 170, top = 130) {
-    const W = this.scene.scale.width;
-    return { x: Phaser.Math.Clamp(at.x, halfW + 10, W - halfW - 10), y: Math.max(top, at.y) };
+  /** Where a w×h popup goes: centred just above `at`, kept on screen, and moved above (or, with no room
+   *  there, below) any `avoid` box ({ x, y, w, h }: targets still to come) it would cover. */
+  spot(at, w, h, avoid = []) {
+    const W = this.scene.scale.width, minY = 40 + h / 2, pad = 10;
+    const x = Phaser.Math.Clamp(at.x, w / 2 + 12, W - w / 2 - 12);
+    let y = Math.max(minY, at.y - h / 2);
+    for (let pass = 0; pass < 2; pass++) {
+      for (const r of avoid) {
+        const hitX = Math.abs(x - (r.x + r.w / 2)) < (w + r.w) / 2 + pad;
+        const hitY = Math.abs(y - (r.y + r.h / 2)) < (h + r.h) / 2 + pad;
+        if (!hitX || !hitY) continue;
+        const up = r.y - h / 2 - pad;
+        y = up >= minY ? up : r.y + r.h + h / 2 + pad;
+      }
+    }
+    return { x, y };
   }
 
-  /** Praise for a hit: a random line from data/praise.js as a big pop-up word, no bubble. */
-  praise(tier, at, line = null) {
-    const sc = this.scene, p = this.clamp(at, 150);
-    this.last?.active && sc.tweens.add({ targets: this.last, alpha: 0, duration: 120, onComplete: (_, [o]) => o.destroy() });
-    const t = popText(sc, p.x, p.y, line || pick(PRAISE[tier]), tier === 'perfect' ? 58 : 50, TIER_COLOUR[tier]);
-    t.setScale(Math.min(1, 300 / t.width)).setDepth(this.depth + 5);
-    const s = t.scale;
-    t.setScale(s * 0.3).setAngle(Phaser.Math.Between(-6, 6));
+  /** Praise for a hit: a random line from data/praise.js pops just above `at` (the finger, or Lara's head when the
+   *  step is done on her), clear of the `avoid` boxes, and is gone again in about 0.8 s. Returns where it popped. */
+  praise(tier, at, avoid = [], line = null) {
+    const sc = this.scene;
+    this.last?.active && sc.tweens.add({ targets: this.last, alpha: 0, duration: 100, onComplete: (_, [o]) => o.destroy() });
+    const t = popText(sc, 0, 0, line || pick(PRAISE[tier]), tier === 'perfect' ? 46 : 40, TIER_COLOUR[tier]);
+    const s = Math.min(1, 270 / t.width);
+    const p = this.spot(at, t.width * s, t.height * s, avoid);
+    t.setPosition(p.x, p.y).setDepth(this.depth + 5).setScale(s * 0.4).setAngle(Phaser.Math.Between(-5, 5));
     this.last = t;
-    sc.tweens.add({ targets: t, scale: s, duration: 260, ease: 'Back.easeOut' });
-    sc.tweens.add({ targets: t, y: p.y - 70, alpha: 0, delay: 600, duration: 600, ease: 'Sine.easeIn', onComplete: () => t.destroy() });
+    sc.tweens.add({ targets: t, scale: s, duration: 180, ease: 'Back.easeOut' });
+    sc.tweens.add({ targets: t, y: p.y - 34, alpha: 0, delay: 480, duration: 300, ease: 'Sine.easeIn', onComplete: () => t.destroy() });
+    return p;
   }
 
-  /** Combo badge (x2, x3 …) in the top corner of the play area; grows a little with the combo. */
+  /** Combo number (x2, x3 …) pinned at `at` (the stage frame's top corner, outside the play field); grows a little
+   *  with the combo. */
   combo(n, at) {
     const sc = this.scene;
     if (n < RATING.comboFrom) { this.badge?.setVisible(false); return; }
-    if (!this.badge) this.badge = popText(sc, at.x, at.y, '', 44, TIER_COLOUR.perfect).setDepth(this.depth + 4);
+    if (!this.badge) this.badge = popText(sc, at.x, at.y, '', 36, TIER_COLOUR.perfect).setDepth(this.depth + 4);
     this.badge.setText(`x${n}`);
-    const s = Math.min(1.35, 0.9 + n * 0.06);
+    const s = Math.min(1.3, 0.9 + n * 0.05);
     this.badge.setVisible(true).setScale(s * 1.3);
-    sc.tweens.add({ targets: this.badge, scale: s, duration: 220, ease: 'Back.easeOut' });
+    sc.tweens.add({ targets: this.badge, scale: s, duration: 200, ease: 'Back.easeOut' });
   }
 
   ripple(at) {
@@ -99,16 +115,23 @@ export class Feedback {
     this.scene.tweens.add({ targets: t, y: at.y - 50, alpha: 0, duration: 900, ease: 'Sine.easeOut', onComplete: () => t.destroy() });
   }
 
-  /** "Ready?" then "Go!" as pop-up words, then onGo(). */
-  readyGo(at, onGo) {
-    const sc = this.scene;
-    const show = (str, colour, delay, done) => {
-      const t = popText(sc, at.x, at.y, str, 72, colour).setDepth(this.depth + 6).setScale(0.2).setAlpha(0);
-      sc.tweens.add({ targets: t, scale: 1, alpha: 1, duration: 240, delay, ease: 'Back.easeOut' });
-      sc.tweens.add({ targets: t, alpha: 0, scale: 0.9, delay: delay + 520, duration: 160, onComplete: () => { t.destroy(); done?.(); } });
-    };
-    show('Ready?', TIER_COLOUR.good, 0);
-    show('Go!', TIER_COLOUR.perfect, 680, onGo);
+  /** "Ready? Go!" as one slim line on a soft strip at height y (the title row, upper third): "Ready?" shows, "Go!"
+   *  pops in beside it 0.36 s later and onGo() runs right then; the line is gone after about 0.8 s, then done(). */
+  readyGo(y, onGo, done) {
+    const sc = this.scene, W = sc.scale.width;
+    const ready = popText(sc, 0, 0, 'Ready?', 38, TIER_COLOUR.good);
+    const go = popText(sc, 0, 0, 'Go!', 44, TIER_COLOUR.perfect).setAlpha(0);
+    const gap = 26, w = ready.width + gap + go.width, h = 66;
+    ready.setX(-w / 2 + ready.width / 2);
+    go.setX(w / 2 - go.width / 2);
+    const strip = sc.add.graphics().fillStyle(0xfff7fb, 0.94).fillRoundedRect(-w / 2 - 34, -h / 2, w + 68, h, h / 2)
+      .lineStyle(4, 0xe6c8ff, 1).strokeRoundedRect(-w / 2 - 34, -h / 2, w + 68, h, h / 2);
+    const line = sc.add.container(W / 2, y, [strip, ready, go]).setDepth(this.depth + 6).setAlpha(0).setScale(0.9, 0.5);
+    sc.tweens.add({ targets: line, alpha: 1, scaleX: 1, scaleY: 1, duration: 150, ease: 'Back.easeOut' });
+    // One timeline (tweens only), so "Go!", the start of play and the fade can never drift apart.
+    sc.tweens.add({ targets: go, alpha: 1, scale: { from: 1.7, to: 1 }, delay: 360, duration: 170, ease: 'Back.easeOut', onStart: () => onGo?.() });
+    sc.tweens.add({ targets: ready, alpha: 0.6, delay: 360, duration: 170 });
+    sc.tweens.add({ targets: line, alpha: 0, y: y - 16, delay: 720, duration: 150, onComplete: () => { line.destroy(); done?.(); } });
   }
 
   /** Results banner: ribbon, 1–3 stars, a result word, reward lines and a Done button. */

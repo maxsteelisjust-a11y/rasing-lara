@@ -30,6 +30,12 @@ export class Ring {
     this.wait = 600;
   }
 
+  /** Where praise must not land: the target ring and the picture in it (big in cooking games). */
+  avoid() {
+    const r = this.R * 1.3, b = this.thing?.getBounds();
+    return [{ x: this.c.x - r, y: this.c.y - r, w: r * 2, h: r * 2 }, ...(b ? [{ x: b.x, y: b.y, w: b.width, h: b.height }] : [])];
+  }
+
   radius() { return this.R * (2.7 - 1.7 * (this.t / this.ms)); }
 
   update(dt) {
@@ -56,7 +62,7 @@ export class Ring {
     this.g.clear();
     this.n++;
     this.mg.progress(this.n / this.count);
-    this.mg.hit(tier, { x: this.c.x, y: this.c.y - this.R * 2.2 });
+    this.mg.hit(tier);
     if (word) this.mg.note(word, { x: this.c.x, y: this.c.y + this.R * 2 });
     sc.tweens.add({ targets: this.target, scale: this.target.scale * 1.15, duration: 110, yoyo: true });
     if (tier !== 'almost') {
