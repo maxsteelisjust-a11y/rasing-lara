@@ -52,6 +52,7 @@ Furniture consistency check (owner wants one look): when processing, Code puts e
 - [ ] Optional: Journal book cover + paper page texture (soft lilac cover with a rose and moon) — UI polish **SOURCE STAGED (Astra, 20 Dec):** `assets/incoming/session_c_art/`; awaiting Claude processing.
 
 ## Later (park, zones, combat: don't make these before the house art is done)
+- [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built
 - [ ] Park scene DAY (night exists) with a clear PATH leaving toward town (one side) and toward the meadow (other), scenery that continues across the edges
 - [ ] Park training area props (hurdle, tunnel, cones, mat) + dog-show stage with crowd, judge table, scoreboard, rosettes (1st/2nd/3rd), trophies, cup banners
 - [ ] Zone backgrounds in order: Meadow (dense flowers), Woods, Deep woods, Lake, Hills. Each with an entrance and exit path, day and night if possible
