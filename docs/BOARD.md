@@ -3,7 +3,6 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Park art P2 + P3 and optional home gate — docs/PARK_PLAN.md
 - [x] [Claude] Session C UI pass + fixes: slim top bar, zone dock (docs in DESIGN §12), tap-Lara ring, bubble needs, Journal book, zoom slider, furniture spacing, house lighting bug, minigame Ready/Go + praise placement, plush dolls to the lounge
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 
@@ -33,6 +32,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Astra] Park P2 training props + optional home gate and P3 dig/loot source art staged; Claude to process in E2/E3 (20 Dec 2026)
 - [x] [Claude] Park Stage E1 (20 Dec 2026): park scene from Astra's P1 art (day/night), bedroom front door ↔ park, Home sign, Map pin, town = soon, meadow = locked ("Lara needs Track 2"), fetch with a picnic basket; `src/data/zones.js`
 - [x] [Astra] Park plan P1 + C1 priority source art staged; Claude to process — docs/PARK_PLAN.md (20 Dec 2026)
 - [x] [Claude] Session D (Dec 2026): processed Astra's Session C art (bathroom + lounge shells, lounge sofa/TV/bookcase/binder, bath + cooking props, steam fx, food/dish pictures, dock/ring icons, Journal cover + paper) + furniture consistency check (outlines softened; regeneration list in ART_WISHLIST)

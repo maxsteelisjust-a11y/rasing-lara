@@ -113,5 +113,6 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
 - Astra (20 Dec 2026): P1 park day/night and C1 seven card-frame designs staged in `assets/incoming/park_priority/`; source-only, see README for sizes and card transparency cleanup. Owner prioritised these two tiers only.
 - Cards (Dec 2026, Claude): **card game designed, not built** (DESIGN §8, docs/CARDS.md): 32-card first set, 4 rarities, lane duels, packs, art list.
 - Park E1 (20 Dec 2026, Claude): **the park is open.** P1 art processed (`rooms/park_day/night`); `data/zones.js` (park = a room-shaped zone merged into ROOMS); bedroom door ↔ park by fade (`entries`), "Home" sign at the bottom, Map pin, town "soon", meadow locked ("Lara needs Track 2"); wider view outside; picnic basket for fetch. Save unchanged.
-- Next (owner priority): park Stage E2 (training) in `docs/PARK_PLAN.md`. Card frames (C1) wait for E3. Other care tasks remain on the board.
+- Astra (20 Dec 2026): P2 training props + optional open home gate and P3 dig/loot (including 8 sparkle frames) staged in `assets/incoming/park_training_dig/` with slice/placement notes. Source-only; alpha cleanup pending.
+- Next (owner priority): park Stage E2 (training) in `docs/PARK_PLAN.md`, process P2. P3 and C1 wait for E3. Other care tasks remain on the board.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

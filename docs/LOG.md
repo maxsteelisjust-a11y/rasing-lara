@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · P2 training, P3 dig/loot and optional home gate
+Did: generated two native 1254×1254 PNG atlases matching the existing park palette. P2 = hurdle, tunnel, cones, mat, weave poles, three-way blank signpost, open rose/moon home gate. P3 = static dig sparkle crack, soil pile, three seed packets, matching closed/open treasure chest and eight successive sparkle FX frames. Sources + slicing/placement notes in `assets/incoming/park_training_dig/`.
+Tested: inspected both artwork previews, confirmed dimensions and source alpha/approximate silhouettes, verified Git blob hashes. Source-only, no runtime/gameplay test.
+Open: alpha haze/fringes need removal, P2 silhouettes slightly under 400 px (about 345–398), P3 chest states need base alignment, eight FX need extraction at 96×96. Gate needs walk-through and exit anchor tested; keep existing Home controls.
+For Claude: P2 ready for E2 processing; P3 for E3. Keep the existing park day/night backgrounds. See README. No game code or manifest changes.
+Art needed: updated plan C2a and C3 (when their stages need them).
+
 ## 2026-12-20 · Claude · Park Stage E1: the park scene
 Did: processed Astra's P1 (park day + night, 1254 px → 1024 WebP in `assets/rooms/`, sources removed from the inbox, manifest
 rebuilt). New `src/data/zones.js` (park as a room-shaped zone: art, floor, depth, lanterns, petals/fireflies, exits, spots,
