@@ -166,15 +166,4 @@ export const MINIGAMES = {
         img: 'items/soil_mound', imgSize: 0.36, at: [0.5, 0.5], size: 0.18, pose: 'sniff', fx: 'landing_poof', grow: { count: 0.5, ms: -60 } },
     ],
   },
-
-  // Dig spot in a zone (scenes/digSpots.js): plays at Lara's Dig level; stars decide how much comes up (systems/dig.js).
-  dig_spot: {
-    title: 'Something sparkly!', icon: '✨', stage: TRAIN_STAGE,
-    steps: [
-      { mechanic: 'rub', title: 'Dig it up', tip: 'Rub the soil away to find what sparkles', mode: 'clear', look: 'dirt', on: 'items/dig_crack', goal: 0.8, secs: 14,
-        size: 0.62, pose: 'pounce' },
-      { mechanic: 'ring', title: 'Pull it out!', tip: 'Tap when the ring closes', count: 2, ms: 1400, img: 'items/soil_mound', imgSize: 0.34,
-        at: [0.5, 0.5], size: 0.18, pose: 'happy', fx: 'magic_twinkle', grow: { count: 0.34, ms: -50 } },
-    ],
-  },
 };

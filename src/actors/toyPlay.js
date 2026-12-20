@@ -21,8 +21,12 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export const toyLove = (id) => (TOYS[id]?.love ?? 0) + (state.lara.toyLove?.[id] ?? 0);
 
 /** Her favourite toy among the ones Daddy owns. */
+/** Her favourite: the toy Daddy picked in the house toy sheet, else the one she loves most. It is the toy she takes
+ *  along (Play on the tap-Lara ring, anywhere) and fetches on her own. */
 export function favouriteToy() {
-  return state.bag.toys.filter((id) => TOYS[id]).sort((a, b) => toyLove(b) - toyLove(a))[0] || null;
+  const owned = state.bag.toys.filter((id) => TOYS[id]);
+  if (owned.includes(state.lara.favToy)) return state.lara.favToy;
+  return owned.sort((a, b) => toyLove(b) - toyLove(a))[0] || null;
 }
 
 export class ToyPlay {

@@ -12,6 +12,20 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Owner feedback: tap-to-dig, Play on Lara, softer crack
+Did: (owner asked) 1) Digging is now in the world (`scenes/digAction.js`, numbers in `data/loot.js` DIG_ACTION): Daddy keeps tapping;
+each tap Lara scoops (pounce / sniff), clods fly, a soil heap grows, dirt splats hit the screen and slide down (`.splat` in style.css),
+a track shows progress, "Later" stops. When done she turns to Daddy proud (happy → celebrate, "Look, Daddy, look!") and then the reveal
+shows. Taps needed drop with Dig level; stars = tap speed (3 stars = a second find). The `dig_spot` minigame is removed (the Dig lesson
+stays a minigame). Taps are held during the proud turn and the find is paid by a timer, so steering her away can't lose it.
+2) Crack blends in: edges faded in an oval, squashed onto the ground, a little see-through, follows the day/night light.
+3) Picnic basket removed from the park. Play is on the tap-Lara ring (5 buttons, spread evenly now): her favourite toy, its first game,
+anywhere. Favourite = picked with "⭐ Favourite" in the toy sheet (only opens in the house), else the most-loved toy. Save v14 (`lara.favToy`).
+Tested: 412x880 headless: dig with splats mid-way, proud turn, starter chest reveal, ring with Play → fetch in the park, crack day + night,
+Favourite button; save migration test (now to v14, bad favToy dropped) passes; no console errors.
+Open: splat look is CSS (could become art); tune taps/splat chance in DIG_ACTION.
+Art needed: optional dirt-splat sprites (3 blobs, 256 px) to replace the CSS splats.
+
 ## 2026-12-20 · Claude · Park Stage E3: dig spots + card groundwork
 Did: C2c visitor pictures processed early (`cards/art_mahito, vox, pomni, jax, pierrot, daddys_hug`) because the owner wanted the new
 portraits used; they show as locked Legendaries in the binder until visitors give them (E4). `data/cards.js`: rarity table (frame, gem,

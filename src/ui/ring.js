@@ -11,11 +11,13 @@ import { fridge } from '../systems/fridge.js';
 import { give } from '../systems/cooking.js';
 import { openTalk } from './talk.js';
 import { openFridge } from './kitchen.js';
+import { TOYS } from '../data/toys.js';
+import { favouriteToy } from '../actors/toyPlay.js';
 import { toast } from './toast.js';
 import { iconHtml } from './icon.js';
 
-const RADIUS = 92;                       // CSS px from the middle of the arc
-const ANGLES = [-162, -114, -66, -18];   // degrees, 0 = right, -90 = straight up
+const RADIUS = 100;                      // CSS px from the middle of the arc
+const ARC = [-165, -15];                 // degrees the buttons spread over, 0 = right, -90 = straight up
 const EDGE = 34;                         // keep buttons this far inside the screen
 
 let el = null, timer = null, raf = null;
@@ -58,7 +60,8 @@ function place() {
   const w = el.parentElement.clientWidth, h = el.parentElement.clientHeight;
   const cx = head.x, cy = head.y + RADIUS * 0.55;
   el.querySelectorAll('button').forEach((b, i) => {
-    const a = (ANGLES[i] * Math.PI) / 180;
+    const n = RING.length, deg = ARC[0] + ((ARC[1] - ARC[0]) * i) / Math.max(1, n - 1);
+    const a = (deg * Math.PI) / 180;
     const x = Math.min(w - EDGE, Math.max(EDGE, cx + RADIUS * Math.cos(a)));
     const y = Math.min(h - EDGE, Math.max(EDGE + 60, cy + RADIUS * Math.sin(a)));
     b.style.left = `${x}px`; b.style.top = `${y}px`;
@@ -78,6 +81,12 @@ function act(id, room) {
   if (id === 'pet') brain.onTap();
   else if (id === 'cuddle') brain.cuddle();
   else if (id === 'talk') openTalk();
+  else if (id === 'play') {
+    const toy = favouriteToy();
+    if (asleep()) toast('Shh… Lara is sleeping 💤 Play when she wakes up', 2200);
+    else if (toy) bus.emit('toy:play', { id: toy, mode: TOYS[toy].play[0] });
+    else toast('No toys yet 🧸', 2000);
+  }
   else if (id === 'treat') {
     if (asleep()) { toast('Shh… Lara is sleeping 💤 Treats when she wakes up', 2200); return; }
     const treat = TREATS.find((t) => fridge.count(t) > 0);

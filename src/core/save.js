@@ -113,6 +113,12 @@ const MIGRATIONS = {
     d.version = 13;
     return d;
   },
+  // v14: Lara's favourite toy can be picked (toy sheet in the house); none picked = the most loved one, as before.
+  13: (d) => {
+    if (d.lara) d.lara.favToy = null;
+    d.version = 14;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -138,6 +144,7 @@ function sanitize() {
   state.bag.furniture = state.bag.furniture.filter((id) => FURNITURE[id]);
   state.bag.toys = state.bag.toys.filter((id) => TOYS[id]);
   if (!isObj(state.lara.toyLove)) state.lara.toyLove = {};
+  if (state.lara.favToy && !TOYS[state.lara.favToy]) state.lara.favToy = null;
   for (const [id, v] of Object.entries(state.lara.toyLove)) if (!TOYS[id] || !Number.isFinite(v)) delete state.lara.toyLove[id];
   if (!isObj(state.home)) state.home = {};
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];

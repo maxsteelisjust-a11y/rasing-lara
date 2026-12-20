@@ -51,12 +51,12 @@ src/scenes/           Boot (loading), Room (every home room, from data/rooms.js;
                       next room slides in) + roomCamera, roomInput (touch), roomProps (furniture in slots),
                       roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBowls,
                       roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara),
-                      digSpots (sparkle crack outside);
+                      digSpots (sparkle crack outside), digAction (tap-to-dig);
                       Park, Town, Trail… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
                       hold, trace) — see docs/MINIGAMES.md
 src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, Journal cover with "!"), dock (5 slots,
-                      zone-aware from data/zoneDocks.js), ring (tap Lara: pet, cuddle, treat, talk; data/ring.js), icon
+                      zone-aware from data/zoneDocks.js), ring (tap Lara: pet, cuddle, treat, play, talk; data/ring.js), icon
                       (picture-or-emoji for buttons),
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
@@ -126,5 +126,8 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   (`scenes/digSpots.js`, needs Dig 1, new Dig lesson), dig minigame, reveal overlay (`ui/cardReveal.js`: chest with the Starter
   Deck, card flip, coins, seeds/forage), Cards page in the Journal = the lounge binder (`ui/cardsPage.js`, `ui/cardView.js`,
   `ui/cards.css`), spares → coins, park dock picture icons. Save v13. No duel rules yet.
+- Owner feedback (20 Dec 2026, Claude): **tap-to-dig** (`scenes/digAction.js`: keep tapping, clods fly, dirt splats slide down the
+  screen, proud turn, stars by tap speed; dig minigame removed), softer crack (faded edges, flattened, day/night light), park basket
+  removed: **Play** on the tap-Lara ring = her favourite toy anywhere; favourite picked with ⭐ in the house toy sheet. Save v14.
 - Next (owner priority): park Stage E4 (first visitor, Gojo chain) in `docs/PARK_PLAN.md`. Other care tasks remain on the board.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

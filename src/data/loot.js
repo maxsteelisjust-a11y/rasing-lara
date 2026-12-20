@@ -1,11 +1,17 @@
 // What a dig spot gives (DESIGN §6.2, docs/CARDS.md §8). systems/dig.js rolls it.
-// DIG_SPOTS: how many cracks a zone can show at once is 1; respawnMin = game minutes before the next crack appears;
+// DIG_SPOTS: a zone shows one crack at a time; respawnMin = game minutes before the next crack appears;
 //   gate = skill needed to dig (data/skills.js).
 // DIG_LOOT[zone]: weights = chance of each kind of find (card / coins / seed / forage); coins = [min, max];
 //   seeds / forage = which finds can come up; cardOdds = rarity weights for a card; pity = digs in a row without a card
 //   before the next one always gives a card. The very first dig gives the Starter Deck chest instead (STARTER in cards.js).
 // FINDS: every seed and forage item: name, picture, kind (kept in the bag, shown in the Journal Collection).
 export const DIG_SPOTS = { respawnMin: 90, gate: { skill: 'dig', level: 1 } };
+
+// Tap-to-dig (scenes/digAction.js): taps needed (fewer per Dig level above 1, never below minTaps), stars by how fast
+// Daddy tapped (taps per second for 3 and 2 stars), chance a tap throws a dirt splat at the screen, what she says proudly,
+// and how long her proud turn takes (happy, celebrate) before the finds show.
+export const DIG_ACTION = { taps: 16, fewerPerLevel: 2, minTaps: 8, stars: { 3: 4, 2: 2.5 }, splatChance: 0.4,
+  proud: ['I found something!', 'Look, Daddy, look!', '*proud wiggle* Treasure!'], proudMs: [350, 1300] };
 
 export const DIG_LOOT = {
   park: {

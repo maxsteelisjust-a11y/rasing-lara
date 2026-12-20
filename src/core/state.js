@@ -7,7 +7,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 13;
+export const SAVE_VERSION = 14;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -24,7 +24,8 @@ export function freshState() {
       activity: 'awake',            // awake | sleeping
       x: 360, y: 640, facing: 1,    // where she was in the room
       wear: { fur: null, neck: 'collar12', charm: null, head: null },
-      toyLove: {},                  // fondness each toy gained from play (her favourite = most loved)
+      toyLove: {},                  // fondness each toy gained from play
+      favToy: null,                 // favourite toy picked in the house toy sheet (null = the most loved one)
     },
     daddy: { coins: ECONOMY.startCoins, level: 1, xp: 0, giftDay: 1 }, // giftDay = last game day the morning coins came
     // furniture + toys: everything starts owned while we test (later: only unlock.start ones).

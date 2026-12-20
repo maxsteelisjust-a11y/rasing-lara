@@ -16,7 +16,6 @@ export const ZONES = {
     night: 'rooms/park_night',
     light: 0xfffaf2,
     slots: {
-      toy_basket: { x: 110, y: 610, default: 'basket_rose', tap: 'toys' },   // the picnic basket: where fetch toys come from
       // Training spot (E2): tap the mat = pick a lesson (ui/training.js). Kit pieces swap in Decorate.
       train_mat:  { x: 258, y: 498, w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
       training:   { x: 420, y: 452, default: 'train_hurdle' },

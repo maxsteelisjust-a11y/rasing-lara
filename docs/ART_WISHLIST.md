@@ -98,3 +98,4 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [ ] Card cost badge: small gold star or moon coin with an empty middle for the number, matching the owner's new frames, 256 px, 1 image (E3 uses a CSS star for now)
 - [ ] Lounge dock icon "Cards" (a card binder / fanned cards), same style as the other dock icons, 1 image (dock shows 🃏 for now)
 - [x] C2c visitor card art (Mahito, Vox, Pomni, Jax, Pierrot, Daddy's Warm Hug) — PROCESSED early in E3: `assets/cards/art_*.webp`, locked in the binder until E4
+- [ ] Optional: dirt splat sprites for tap-to-dig (3 soft brown blobs with specks, 256 px, 1 image) to replace the CSS splats
