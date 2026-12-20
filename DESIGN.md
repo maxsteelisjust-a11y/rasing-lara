@@ -31,7 +31,7 @@ sparkle and sound.
 - **Session loop (5–15 min):** fill needs → do 1–2 activities → earn coins/XP → spend.
 - **Day loop:** visitors rotate, garden grows, daily wish from Lara, daily reward.
 - **Long loop:** age stages, skill mastery, visitor friendship stories, house & town upgrades,
-  companion collection.
+  card collection.
 
 ---
 
@@ -381,7 +381,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - Phaser 3 scenes for places; HTML/CSS overlay for UI.
 - Event bus decouples systems (`needs:changed`, `clock:phase`, `lara:react`).
 - Assets loaded **per scene** from the manifest (fast start, low memory).
-- Data tables: `items, foods, accessories, furniture, visitors, quests, skills, rooms, recipes, crops, companions`.
+- Data tables: `items, foods, accessories, furniture, visitors, quests, skills, rooms, recipes, crops, cards`.
 - Save versioning + migrations; autosave every 10 s and on hide.
 - APK: Capacitor, haptics plugin, local notifications ("Lara is hungry!").
 - **Play builds (owner plays from phone files):** a GitHub Action builds `RaisingLara.html`, one
@@ -410,7 +410,6 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - Animal Crossing **daily rotating visitors** & seasonal events.
 - Sims-style **wishes**.
 - Nintendogs **trick teaching** by gesture shapes (draw a circle = spin).
-- Pokémon-style card dex / collection album (cards, not egg hatching).
 - **Photo mode** with frames & stickers → saves to phone (APK).
 - **Lara's diary** written in her voice at day's end.
 - **Dream sequences**: tiny dream minigame while sleeping.
