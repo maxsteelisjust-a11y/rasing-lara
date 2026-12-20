@@ -6,14 +6,17 @@
 // ring:  count rings, ms = how long a ring takes to close, img = thing in the middle, at = its spot, size = ring size,
 //        imgSize = the picture's size (share of the area; leave out to fit it inside the ring).
 // stir:  turns = full circles to stir, speed = [slow, fast] good speed in turns per second, img = the bowl.
-// rub:   mode 'add' (rubbing paints `look` on) or 'clear' (it starts covered, rubbing wipes it off);
+// rub:   mode 'add' (rubbing paints `look` on) or 'clear' (it starts covered, rubbing wipes it off); tool = picture
+//        under the finger (sponge, towel);
 //        look = 'foam' | 'drops' | 'dirt' | 'crumbs'; on = 'lara' (her picture) or an img; goal = share to cover;
 //        secs = time before it ends by itself (it never fails, the cover decides the rating); brush = finger size.
-// hold:  count tries, fillMs = time for the gauge to fill, zone = [from, to] share of the gauge to let go in;
+// hold:  count tries, fillMs = time for the gauge to fill, zone = [from, to] share of the gauge to let go in, gauge = the
+//        gauge's height in the area (0 top .. 1 bottom); washes = each try rinses kept foam away;
 //        img = thing being filled or sprayed; spray = 'water' | 'milk' shows a stream while holding.
 // trace: paths = lines to follow, each a list of [x, y] points; along = 'lara' draws them over her (brushing);
 //        img = thing under the lines (a carrot to chop).
 // stage: what stands in the play area: lara = { pose, at: [x, y], h: share of the area's height }, bg = colour.
+// Any step: pose = the stage Lara's pose during that step; onLara: true = Lara stays centre stage for it.
 // level: 1 = gentle windows; higher levels tighten them (RATING.tighten).
 
 // Rating, the same for every minigame. score = what a hit is worth (a step = average of its hits, a game = average
@@ -90,6 +93,32 @@ export const MINIGAMES = {
       { mechanic: 'hold', title: 'Bake', tip: 'Hold to bake, let go before it burns', count: 2, fillMs: 1400, zone: [0.6, 0.76], img: 'furniture/stove_lit', size: 0.4 },
       { mechanic: 'trace', title: 'Decorate', tip: 'Draw the icing along the dots', img: 'furniture/kitchen_cookie_tray', size: 0.72,
         paths: [[[0.2, 0.5], [0.35, 0.4], [0.5, 0.5], [0.65, 0.4], [0.8, 0.5]]] },
+    ],
+  },
+
+  // Care (bathroom tub, Care button; data/care.js).
+  bath: {
+    title: 'Bath time', icon: '🛁', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, bg: 0xf4fbfc },
+    steps: [
+      { mechanic: 'rub', title: 'Scrub', tip: 'Rub Lara all over to make bubbles', mode: 'add', look: 'foam', on: 'lara', goal: 0.85, secs: 18,
+        keep: true, tool: 'items/soap' },
+      { mechanic: 'hold', title: 'Rinse', tip: 'Hold to spray, let go in the pink zone', count: 3, fillMs: 1500, zone: [0.6, 0.84],
+        spray: 'water', from: [0.86, 0.2], washes: true, onLara: true, gauge: 0.1 },
+      { mechanic: 'rub', title: 'Towel dry', tip: 'Rub the drops away with the towel', mode: 'clear', look: 'drops', on: 'lara', goal: 0.85, secs: 16,
+        tool: 'items/towel_rose' },
+      { mechanic: 'ring', title: 'Shake!', tip: 'Tap when the ring closes and she shakes', count: 2, ms: 1400, at: [0.5, 0.62], size: 0.2,
+        onLara: true, pose: 'shake', fx: 'rinse_shake' },
+    ],
+  },
+  brush: {
+    title: 'Brushing', icon: '🪮', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 } },
+    steps: [
+      { mechanic: 'trace', title: 'Brush her fur', tip: 'Brush down along each dotted line', onLara: true, tool: 'items/brush_rose', glint: 'brush_glint',
+        paths: [[[0.3, 0.47], [0.29, 0.66]], [[0.7, 0.47], [0.71, 0.66]], [[0.42, 0.74], [0.44, 0.92]], [[0.58, 0.74], [0.56, 0.92]]] },
+      { mechanic: 'ring', title: 'Tangles', tip: 'Tap the tangle when the ring closes', count: 3, ms: 1300, at: [0.62, 0.8], size: 0.12,
+        onLara: true, fx: 'brush_glint' },
+      { mechanic: 'trace', title: 'Shiny finish', tip: 'One long stroke with the comb', onLara: true, tool: 'items/comb_cream', glint: 'brush_glint',
+        paths: [[[0.36, 0.42], [0.5, 0.38], [0.64, 0.42]]] },
     ],
   },
 };

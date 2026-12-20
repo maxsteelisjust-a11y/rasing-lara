@@ -2,7 +2,8 @@
 // (mode 'clear'). The share covered is the progress; praise at each quarter. It ends at the goal share, or when the
 // time is up (never a fail): reaching the goal quickly = Perfect, slowly = Good, not reaching it = by how close.
 // Step: mode, look ('foam' | 'drops' | 'dirt' | 'crumbs'), on ('lara' or an img), goal, secs, brush (finger size),
-// keep: true = what was painted stays on the stage for the next step (foam that rinsing washes off).
+// keep: true = what was painted stays on the stage for the next step (foam that rinsing washes off),
+// tool = picture that follows the finger (sponge, towel).
 import { tierFor, scoreOf } from '../rating.js';
 
 const LOOK = { foam: 'mg-bubble', drops: 'mg-drop', dirt: 'mg-dirt', crumbs: 'mg-crumb' };
@@ -31,6 +32,10 @@ export class Rub {
     this.covered = 0;
     this.marks = [];
     this.milestone = 0;
+    if (step.tool) {
+      this.tool = sc.add.image(0, 0, step.tool).setDepth(12).setVisible(false);
+      this.tool.setScale((mg.area.s * 0.2) / Math.max(this.tool.width, this.tool.height));
+    }
   }
 
   /** Grid cells over the solid part of the target picture. */
@@ -60,8 +65,12 @@ export class Rub {
     return m;
   }
 
-  down(p) { this.rub(p); }
-  move(p) { this.rub(p); }
+  down(p) { this.showTool(p); this.rub(p); }
+  move(p) { this.showTool(p); this.rub(p); }
+  up() { this.tool?.setVisible(false); }
+
+  /** The sponge / towel wiggles under the finger. */
+  showTool(p) { this.tool?.setPosition(p.x, p.y).setAngle(Math.sin(this.t / 70) * 14).setVisible(!this.over); }
 
   rub(p) {
     if (this.over) return;
@@ -111,5 +120,6 @@ export class Rub {
     for (const m of this.marks) m.destroy();
     for (const c of this.cells) c.mark?.destroy();
     this.own?.destroy();
+    this.tool?.destroy();
   }
 }

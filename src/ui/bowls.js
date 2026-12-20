@@ -44,10 +44,7 @@ export function askKitchen(hungry, why) {
 }
 
 /** Go to the kitchen (if not there) and open the food menu or the fridge. */
-function toKitchen(hungry) {
+export function toKitchen(hungry) {
   const drinks = Object.keys(FOODS).some((f) => FOODS[f].kind === 'drink' && fridge.count(f) > 0);
-  const open = () => (hungry ? openFoodMenu() : openFridge(drinks ? 'stock' : 'market'));
-  if (state.place === 'kitchen') { setTimeout(open, 320); return; }
-  const off = bus.on('room:ready', (room) => { if (room.place === 'kitchen') { off(); setTimeout(open, 700); } });
-  scenes.go('kitchen');
+  scenes.goThen('kitchen', () => (hungry ? openFoodMenu() : openFridge(drinks ? 'stock' : 'market')));
 }

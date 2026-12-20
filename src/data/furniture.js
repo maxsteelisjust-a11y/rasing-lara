@@ -25,6 +25,7 @@ export const SLOT_TYPES = {
   table:      { label: 'Table',      icon: '🍽️' },
   stool:      { label: 'Stool',      icon: '🪑' },
   mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
+  tub:        { label: 'Bathtub',    icon: '🛁' },
 };
 
 export const FURNITURE = {
@@ -81,6 +82,9 @@ export const FURNITURE = {
   mat_butter:  { name: 'Butter moon mat', slot: 'mat', img: 'furniture/kitchen_mat_butter', unlock: { start: true } },
   mat_cream:   { name: 'Cream rose mat',  slot: 'mat', img: 'furniture/kitchen_mat_cream',  unlock: { shop: 40 } },
   mat_sage:    { name: 'Sage bow mat',    slot: 'mat', img: 'furniture/kitchen_mat_sage',   unlock: { shop: 40 } },
+
+  // Bathroom: tap the tub for a bath.
+  tub_rose: { name: 'Bubble tub', slot: 'tub', img: 'furniture/tub', size: 0.95, unlock: { start: true } },
 };
 
 /** Words for the Decorate screen: how a locked piece is unlocked. */

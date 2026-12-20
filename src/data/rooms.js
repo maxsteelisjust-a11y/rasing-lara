@@ -4,7 +4,7 @@
 // drawn at topScale, at y=bottom at full size. home = where she trots back to (front middle).
 // slots: key = slot type (or give `type` for a second slot of the same kind). x, y = middle of the
 //   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
-//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu). Carpets: w = width in
+//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu, 'bath'). Carpets: w = width in
 //   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
 // exits: one per side ('left' / 'right'): to = the room next door ('park' = outside, not open yet). Walking her to
@@ -96,7 +96,9 @@ export const ROOMS = {
     day: 'rooms/bathroom_day',
     night: 'rooms/bathroom_night',
     light: 0xf6f2ff,
-    slots: {},
+    slots: {
+      tub: { x: 615, y: 424, default: 'tub_rose', tap: 'bath' },
+    },
     lanterns: [{ x: 128, y: 165, r: 60 }],
     floor: { left: 70, right: 660, top: 425, bottom: 685 },
     depth: { top: 400, topScale: 0.6, bottom: 705, bottomScale: 1 },

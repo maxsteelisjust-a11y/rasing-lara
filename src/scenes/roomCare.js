@@ -1,13 +1,14 @@
-// Food in the room: the fridge door opens while the Fridge sheet is up, the stove glows while a meal cooks,
-// and Lara eats (a cooked meal at the room's `meal` spot by the kitchen table, a snack or drink where she is) with
-// crumbs, a happy hop and a little line. The eat pose has her bowl drawn in, so no extra bowl is needed.
+// Care moments in the room: the fridge door opens while the Fridge sheet is up, the stove glows while a meal
+// cooks, Lara eats (a cooked meal at the room's `meal` spot by the kitchen table, a snack or drink where she is)
+// with crumbs, a happy hop and a little line (the eat pose has her bowl drawn in), and after a bath she steps out
+// of the tub and shakes, after brushing she shows off her shiny fur.
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { FOODS } from '../data/food.js';
 
 const EAT_MS = { meal: 3800, snack: 1900, drink: 2600 };
 
-export class RoomFood {
+export class RoomCare {
   constructor(room) {
     this.room = room;
     const offs = [
@@ -16,6 +17,7 @@ export class RoomFood {
       bus.on('cook:start', () => room.props.setState('stove', 'lit')),
       bus.on('cook:end', () => room.time.delayedCall(2500, () => room.props.setState('stove', null))),
       bus.on('lara:eat', (e) => this.eat(e)),
+      bus.on('care:done', (e) => this.afterCare(e)),
     ];
     room.events.once('shutdown', () => offs.forEach((off) => off()));
   }
@@ -33,6 +35,19 @@ export class RoomFood {
       { pose: 'happy', ms: 1800, say, call: () => { L.hop(30); room.fx('belly_hearts', L); } },
     ], 'food');
     if (snack || drink) this.treatPop(FOODS[snack || drink]?.img);
+  }
+
+  /** After a bath she hops out by the tub and shakes; after brushing she sparkles. */
+  afterCare({ id, say }) {
+    const { room } = this, { brain, lara: L } = room;
+    if (room.leaving) return;
+    if (brain.sleeping) brain.wake(true);
+    const tub = id === 'bath' && room.props.spot('tub');
+    if (tub) { brain.stopWalk(); L.setPosition(tub.x - tub.w * 0.1, Math.min(room.room.floor.bottom, tub.y + 50)); }
+    brain.setPlan([
+      id === 'bath' && { pose: 'shake', ms: 1500, call: () => room.fx('rinse_shake', L, 1.2) },
+      { pose: 'happy', ms: 2000, say, call: () => { L.hop(30); room.fx('magic_twinkle', L, 1.2); } },
+    ], 'care');
   }
 
   /** Crumbs puff at her bowl a few times while she eats. */

@@ -1,5 +1,5 @@
 // Recipes cooked at the kitchen stove (DESIGN §4.8). Cooking always fills Lara's hunger to 100; the
-// cooking minigame's stars only add a bonus (ECONOMY.cookBonus). needs = ingredients used (data/food.js),
+// cooking minigame's stars only add a bonus (ECONOMY.starBonus). needs = ingredients used (data/food.js),
 // game = its cooking minigame in data/minigames.js (3–5 steps; harder recipes have more steps and a higher
 // level, so tighter timing). img / icon = picture of the dish on the food menu. gain = extra needs the dish adds.
 // say = what Lara says after eating it (one at random).

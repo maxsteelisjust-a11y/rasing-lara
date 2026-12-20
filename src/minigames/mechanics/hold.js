@@ -2,7 +2,8 @@
 // and rises again, so it never fails. Rated by how far from the zone's middle it was let go (RATING.share).
 // Step: count (tries), fillMs (time to fill), zone [from, to], img (thing being filled / sprayed),
 // spray: 'water' | 'milk' = a stream while holding, from [x, y] (area shares), washes: true = each try rinses off a
-// share of the foam the last step left on the stage.
+// share of the foam the last step left on the stage, gauge = the gauge's height (0 top .. 1 bottom of the area),
+// onLara: true = Lara stays centre stage and keeps still.
 import { rate } from '../rating.js';
 
 export class Hold {
@@ -19,7 +20,8 @@ export class Hold {
     this.v = 0;
     this.dir = 1;
     this.holding = false;
-    this.frame = sc.add.image(a.x, a.y + a.s * 0.36, 'ui/mg_gauge_power').setDepth(9);
+    this.holdsLara = !!step.onLara;   // rinsing her: she keeps still so the foam stays on her
+    this.frame = sc.add.image(a.x, a.y + a.s * ((step.gauge ?? 0.86) - 0.5), 'ui/mg_gauge_power').setDepth(9);
     this.frame.setScale((a.s * 0.82) / this.frame.width);
     const fw = this.frame.displayWidth, fh = this.frame.displayHeight;
     this.box = { x: this.frame.x - fw * 0.335, y: this.frame.y - fh * 0.03, w: fw * 0.67, h: fh * 0.34 };   // the frame's open window

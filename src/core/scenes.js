@@ -34,4 +34,11 @@ export const scenes = {
     from.cameras.main.fadeOut(260, 251, 228, 239);
     from.cameras.main.once('camerafadeoutcomplete', () => { game.scene.start(key, { place }); from.scene.stop(); });
   },
+
+  /** Go to a place (if not there already), then do something once its room is ready (open a sheet, start a bath). */
+  goThen(place, fn) {
+    if (state.place === place && this.room()) { setTimeout(fn, 320); return; }
+    const off = bus.on('room:ready', (room) => { if (room.place === place) { off(); setTimeout(fn, 700); } });
+    this.go(place);
+  },
 };

@@ -95,15 +95,19 @@ export class MinigameScene extends Phaser.Scene {
     this.kept = [];
   }
 
-  /** Steps done on Lara (rub on her, brushing) have her centre stage; other steps she watches from the corner. */
+  /** Steps done on Lara (rub on her, brushing) have her centre stage; other steps she watches from the corner.
+   *  A step's `pose` shows her in that pose for the step (she shakes in the bath's last step). */
   placeLara(step) {
     if (!this.lara) return;
     const a = this.area, on = step.on === 'lara' || step.onLara, k = on ? 1 : 0.42;
     const x = on ? this.laraSpot.x : a.x - a.s * 0.4, y = on ? this.laraSpot.y : a.y + a.s / 2 + 6;
     this.laraY = y;
     this.laraH = this.def.stage.lara.h * a.s * k;
+    this.stepPose = POSES[step.pose] || null;
+    const pose = this.stepPose || this.laraPose;
+    this.lara.setTexture(pose.img);
     this.tweens.killTweensOf(this.lara);
-    this.tweens.add({ targets: this.lara, x, y, scale: this.laraH / this.lara.height, duration: 380, ease: 'Sine.easeInOut' });
+    this.tweens.add({ targets: this.lara, x, y, scale: (this.laraH * pose.h) / this.laraPose.h / this.lara.height, duration: 380, ease: 'Sine.easeInOut' });
   }
 
   /** Show another pose on the stage Lara, sized like the pose table says. */
@@ -222,7 +226,7 @@ export class MinigameScene extends Phaser.Scene {
     this.lara.y = this.laraY;
     if (tier !== 'almost') this.tweens.add({ targets: this.lara, y: this.laraY - 26, duration: 160, yoyo: true, ease: 'Quad.easeOut' });
     this.reactTimer?.remove();
-    this.reactTimer = this.time.delayedCall(800, () => this.setLaraPose(this.laraPose));
+    this.reactTimer = this.time.delayedCall(800, () => this.setLaraPose(this.stepPose || this.laraPose));
   }
 
   progress(p) {

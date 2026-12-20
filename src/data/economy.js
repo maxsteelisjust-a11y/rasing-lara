@@ -16,8 +16,9 @@ export const ECONOMY = {
   // What a fresh save finds in the fridge: enough for one pancake breakfast, two biscuits and a drink.
   starterFridge: { flour: 1, egg: 1, milk: 1, biscuit: 2, water: 1 },
 
-  // Cooking always fills hunger to 100. Stars add this on top: need points and coins.
-  cookBonus: {
+  // Care minigames (cooking, bath, brushing) always do their job (a meal fills hunger to 100, a bath leaves her
+  // fully clean). Stars add this on top: need points and coins.
+  starBonus: {
     1: { coins: 0, gain: { fun: 4 } },
     2: { coins: 3, gain: { fun: 8, affection: 4 } },
     3: { coins: 6, gain: { fun: 12, affection: 8 } },

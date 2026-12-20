@@ -1,5 +1,6 @@
 // Bottom action bar: Home · Care · Play · Decor · Map · Dress · Journal. Opens panels or says when they arrive.
-// Home closes any open sheet and goes back to the bedroom; already there, Lara trots over to Daddy. Map = map.js.
+// Home closes any open sheet and goes back to the bedroom; already there, Lara trots over to Daddy. Map = map.js,
+// Care = care.js.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
@@ -9,11 +10,12 @@ import { openWardrobe } from './wardrobe.js';
 import { openDecorate } from './decorate.js';
 import { openToys } from './toys.js';
 import { openMap } from './map.js';
+import { openCare } from './care.js';
 import { toast } from './toast.js';
 
 const BAR = [
   { id: 'home',    icon: '🏠', label: 'Home',    open: goHome },
-  { id: 'care',    icon: '🧺', label: 'Care',    soon: 'Feeding, bath & potty arrive in the Care update' },
+  { id: 'care',    icon: '🧺', label: 'Care',    open: openCare },
   { id: 'play',    icon: '🎾', label: 'Play',    open: openToys },
   { id: 'decor',   icon: '🛋️', label: 'Decor',   open: openDecorate },
   { id: 'map',     icon: '🗺️', label: 'Map',     open: openMap },

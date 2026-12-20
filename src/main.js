@@ -18,6 +18,7 @@ import { initTalk } from './ui/talk.js';
 import { initMap } from './ui/map.js';
 import { initKitchen } from './ui/kitchen.js';
 import { initBowls } from './ui/bowls.js';
+import { initCare } from './ui/care.js';
 import { initWallet } from './systems/wallet.js';
 
 const away = loadGame();
@@ -31,6 +32,7 @@ initTalk();
 initMap();
 initKitchen();
 initBowls();
+initCare();
 initWallet();
 startAutosave();
 
