@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · C2a wave-1 card illustrations
+Did: all 12 wave-1 pictures plus Lara hero (13 total), four native 1254×1254 RGB PNGs. Three 2×2 sheets (627×627 art tile each), and standalone hero using Lara's existing idle sprite; used the staged card-frame artwork as palette reference. Staged in `assets/incoming/card_wave1/`, with crop order, size and naming notes.
+Tested: checked generated previews, PNG dimensions, and Git blob hashes against local originals. Source artwork only; not a runtime/gameplay test.
+Open: crop and resize to 512×512, integrate with C1 rarity frames/manifest and verify the collection at phone size. Gojo has a light pastel visitor interpretation rather than reusing the existing portrait.
+For Claude: C2a is ready for E3. Preserve full painted backgrounds; never trim them as transparent sprite cutouts. Lara is the hero, not a collectible card.
+Art needed: optional park dock icons and C3 (in progress); C2b/C4/C5 later.
+
 ## 2026-12-20 · Claude · Park Stage E2: training
 Did: P2 sliced (alpha haze < 28 cleared, stray islands dropped, trimmed, 400 px WebP): `furniture/train_mat, train_hurdle, train_cones,
 train_poles, train_tunnel, train_signpost, park_gate`; source removed, manifest rebuilt. New `data/skills.js` (Sit/Wait/Paw, Come, Jump;
