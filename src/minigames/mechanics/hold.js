@@ -3,10 +3,14 @@
 // Step: count (tries), fillMs (time to fill), zone [from, to], img (thing being filled / sprayed),
 // spray: 'water' | 'milk' = a stream while holding, from [x, y] (area shares), washes: true = each try rinses off a
 // share of the foam the last step left on the stage, gauge = the gauge's height (0 top .. 1 bottom of the area),
-// onLara: true = Lara stays centre stage and keeps still.
+// onLara: true = Lara stays centre stage and keeps still. tool = picture the stream comes out of (the shower nozzle),
+// held at `from`; steam: true = steam wisps rise from the thing while Daddy holds (simmering, baking).
 import { rate } from '../rating.js';
 
 const rect = (b) => ({ x: b.x, y: b.y, w: b.width, h: b.height });
+const NOZZLE_HEAD = [0.66, 0.2];   // where the spray face is in the nozzle picture (it is turned so the face points down-left)
+const NOZZLE_ANGLE = 200;          // degrees: the handle points up-right, away from Lara
+const STEAM_MS = 420;              // a new steam wisp this often while holding
 
 export class Hold {
   static images = ['ui/mg_gauge_power'];
@@ -35,6 +39,10 @@ export class Hold {
     }
     if (step.spray) {
       const from = mg.at(...(step.from || [0.78, 0.12]));
+      if (step.tool) {
+        this.tool = sc.add.image(from.x, from.y, step.tool).setOrigin(...NOZZLE_HEAD).setAngle(NOZZLE_ANGLE).setDepth(10);
+        this.tool.setScale((a.s * 0.3) / Math.max(this.tool.width, this.tool.height));
+      }
       this.spray = sc.add.particles(from.x, from.y, 'mg-drop', {
         speedX: { min: -260, max: -140 }, speedY: { min: 120, max: 260 }, gravityY: 500, lifespan: 900,
         scale: { start: 0.7, end: 0.3 }, alpha: { start: 0.9, end: 0 }, frequency: 25, emitting: false,
@@ -58,10 +66,16 @@ export class Hold {
     this.v = 0;
     this.dir = 1;
     this.spray?.start();
+    if (this.tool) this.mg.scene.tweens.add({ targets: this.tool, angle: NOZZLE_ANGLE + 6, duration: 180, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    if (this.step.steam && this.thing) {
+      const puff = () => this.mg.scene.fxAt('steam', { x: this.thing.x, y: this.thing.y - this.thing.displayHeight * 0.3 }, this.thing.displayWidth / 125, 1);
+      puff();
+      this.steamTimer = this.mg.scene.time.addEvent({ delay: STEAM_MS, loop: true, callback: puff });
+    }
   }
 
   /** Where praise must not land: the gauge and the thing being filled. */
-  avoid() { return [this.frame, this.thing].filter(Boolean).map((o) => rect(o.getBounds())); }
+  avoid() { return [this.frame, this.thing, this.tool].filter(Boolean).map((o) => rect(o.getBounds())); }
 
   update(dt) {
     if (!this.holding) return;
@@ -75,6 +89,8 @@ export class Hold {
     if (!this.holding) return;
     this.holding = false;
     this.spray?.stop();
+    this.steamTimer?.remove();
+    if (this.tool) { this.mg.scene.tweens.killTweensOf(this.tool); this.tool.setAngle(NOZZLE_ANGLE); }
     const [z0, z1] = this.zone, mid = (z0 + z1) / 2, half = (z1 - z0) / 2;
     const off = Math.abs(this.v - mid) / half;
     const tier = off <= 1 ? rate(off, this.mg.windows('share')) : 'almost';
@@ -90,6 +106,7 @@ export class Hold {
 
   destroy() {
     this.timer?.remove();
-    for (const o of [this.frame, this.g, this.thing, this.spray]) o?.destroy();
+    this.steamTimer?.remove();
+    for (const o of [this.frame, this.g, this.thing, this.spray, this.tool]) o?.destroy();
   }
 }

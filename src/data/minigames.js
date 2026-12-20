@@ -12,7 +12,8 @@
 //        secs = time before it ends by itself (it never fails, the cover decides the rating); brush = finger size.
 // hold:  count tries, fillMs = time for the gauge to fill, zone = [from, to] share of the gauge to let go in, gauge = the
 //        gauge's height in the area (0 top .. 1 bottom); washes = each try rinses kept foam away;
-//        img = thing being filled or sprayed; spray = 'water' | 'milk' shows a stream while holding.
+//        img = thing being filled or sprayed; spray = 'water' | 'milk' shows a stream while holding, from = where it
+//        starts, tool = what it comes out of (shower nozzle); steam: true = steam rises from img while holding.
 // trace: paths = lines to follow, each a list of [x, y] points; along = 'lara' draws them over her (brushing);
 //        img = thing under the lines (a carrot to chop).
 // stage: what stands in the play area: lara = { pose, at: [x, y], h: share of the area's height }, bg = colour.
@@ -70,7 +71,7 @@ export const MINIGAMES = {
     steps: [
       { mechanic: 'hold', title: 'Pour the milk', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1600, zone: [0.6, 0.84], img: 'ui/cook_pour', size: 0.42 },
       { mechanic: 'stir', title: 'Stir the rice', tip: 'Stir slowly so nothing splashes', turns: 4, speed: [0.45, 1.4], img: 'ui/cook_stir' },
-      { mechanic: 'ring', title: 'Berries on top', tip: 'Tap as each ring closes to drop a berry', count: 3, ms: 1400, img: 'items/forage_berry', size: 0.16, imgSize: 0.3, at: [0.5, 0.42] },
+      { mechanic: 'ring', title: 'Berries on top', tip: 'Tap as each ring closes to drop a berry', count: 3, ms: 1400, img: 'items/food_berries', size: 0.16, imgSize: 0.3, at: [0.5, 0.42] },
     ],
   },
   cook_stew: {
@@ -79,8 +80,8 @@ export const MINIGAMES = {
       { mechanic: 'trace', title: 'Chop the carrots', tip: 'Slice along each dotted line', img: 'ui/cook_chop', size: 0.72,
         paths: [[[0.4, 0.46], [0.4, 0.74]], [[0.49, 0.46], [0.49, 0.74]], [[0.58, 0.46], [0.58, 0.74]]] },
       { mechanic: 'stir', title: 'Stir the pot', tip: 'Keep a steady circle', turns: 4, speed: [0.5, 1.4], img: 'ui/cook_stir' },
-      { mechanic: 'hold', title: 'Simmer', tip: 'Hold to heat, let go before it burns', count: 2, fillMs: 1500, zone: [0.58, 0.78], img: 'furniture/stove_lit', size: 0.4 },
-      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1300, img: 'items/meal3', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'hold', title: 'Simmer', tip: 'Hold to heat, let go before it bubbles over', count: 2, fillMs: 1500, zone: [0.58, 0.78], img: 'items/cooking_pot', size: 0.36, steam: true },
+      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1300, img: 'items/dish_stew', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
     ],
   },
   cook_cake: {
@@ -88,9 +89,9 @@ export const MINIGAMES = {
     steps: [
       { mechanic: 'ring', title: 'Crack the eggs', tip: 'Tap when the ring meets the bowl', count: 3, ms: 1300, img: 'ui/cook_crack_egg', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
       { mechanic: 'stir', title: 'Whisk the batter', tip: 'Fast but smooth, no splashes', turns: 5, speed: [0.55, 1.35], img: 'ui/cook_stir' },
-      { mechanic: 'hold', title: 'Fill the tray', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1400, zone: [0.62, 0.8], img: 'furniture/kitchen_cookie_tray', size: 0.5, spray: 'milk', from: [0.5, 0.12] },
-      { mechanic: 'hold', title: 'Bake', tip: 'Hold to bake, let go before it burns', count: 2, fillMs: 1400, zone: [0.6, 0.76], img: 'furniture/stove_lit', size: 0.4 },
-      { mechanic: 'trace', title: 'Decorate', tip: 'Draw the icing along the dots', img: 'furniture/kitchen_cookie_tray', size: 0.72,
+      { mechanic: 'hold', title: 'Fill the tin', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1400, zone: [0.62, 0.8], img: 'items/cake_tin', size: 0.42, spray: 'milk', from: [0.5, 0.12] },
+      { mechanic: 'hold', title: 'Bake', tip: 'Hold to bake, let go before it burns', count: 2, fillMs: 1400, zone: [0.6, 0.76], img: 'items/cake_tin', size: 0.42, steam: true },
+      { mechanic: 'trace', title: 'Decorate', tip: 'Draw the icing along the dots', img: 'items/dish_cake', size: 0.62,
         paths: [[[0.2, 0.5], [0.35, 0.4], [0.5, 0.5], [0.65, 0.4], [0.8, 0.5]]] },
     ],
   },
@@ -100,9 +101,9 @@ export const MINIGAMES = {
     title: 'Bath time', icon: '🛁', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, bg: 0xf4fbfc },
     steps: [
       { mechanic: 'rub', title: 'Scrub', tip: 'Rub Lara all over to make bubbles', mode: 'add', look: 'foam', on: 'lara', goal: 0.85, secs: 18,
-        keep: true, tool: 'items/soap' },
+        keep: true, tool: 'items/bath_sponge' },
       { mechanic: 'hold', title: 'Rinse', tip: 'Hold to spray, let go in the pink zone', count: 3, fillMs: 1500, zone: [0.6, 0.84],
-        spray: 'water', from: [0.86, 0.2], washes: true, onLara: true, gauge: 0.1 },
+        spray: 'water', from: [0.76, 0.42], tool: 'items/shower_nozzle', washes: true, onLara: true, gauge: 0.1 },
       { mechanic: 'rub', title: 'Towel dry', tip: 'Rub the drops away with the towel', mode: 'clear', look: 'drops', on: 'lara', goal: 0.85, secs: 16,
         tool: 'items/towel_rose' },
       { mechanic: 'ring', title: 'Shake!', tip: 'Tap when the ring closes and she shakes', count: 2, ms: 1400, at: [0.5, 0.62], size: 0.2,

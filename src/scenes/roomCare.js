@@ -1,5 +1,5 @@
-// Care moments in the room: the fridge door opens while the Fridge sheet is up, the stove glows while a meal
-// cooks, Lara eats (a cooked meal at the room's `meal` spot by the kitchen table, a snack or drink where she is)
+// Care moments in the room: the fridge door opens while the Fridge sheet is up, the stove glows and steams while a
+// meal cooks, the tub fills with foam for a bath (and drains a little after she hops out), Lara eats (a cooked meal at the room's `meal` spot by the kitchen table, a snack or drink where she is)
 // with crumbs, a happy hop and a little line (the eat pose has her bowl drawn in), and after a bath she steps out
 // of the tub and shakes, after brushing she shows off her shiny fur.
 import { bus } from '../core/bus.js';
@@ -7,6 +7,8 @@ import { ensure } from '../core/assets.js';
 import { FOODS } from '../data/food.js';
 
 const EAT_MS = { meal: 3800, snack: 1900, drink: 2600 };
+const STEAM_MS = 900;        // a new steam wisp over the stove this often while it is lit
+const FOAM_AFTER_MS = 4000;  // the tub keeps its foam this long after the bath
 
 export class RoomCare {
   constructor(room) {
@@ -14,8 +16,10 @@ export class RoomCare {
     const offs = [
       bus.on('sheet:opened', (id) => { if (id === 'fridge') room.props.setState('fridge', 'open'); }),
       bus.on('sheet:closed', (id) => { if (id === 'fridge') room.props.setState('fridge', null); }),
-      bus.on('cook:start', () => room.props.setState('stove', 'lit')),
-      bus.on('cook:end', () => room.time.delayedCall(2500, () => room.props.setState('stove', null))),
+      bus.on('cook:start', () => { room.props.setState('stove', 'lit'); this.steam(true); }),
+      bus.on('cook:end', () => room.time.delayedCall(2500, () => { room.props.setState('stove', null); this.steam(false); })),
+      bus.on('care:start', (id) => { if (id === 'bath') room.props.setState('tub', 'foam'); }),
+      bus.on('minigame:closed', () => room.time.delayedCall(FOAM_AFTER_MS, () => room.props.setState('tub', null))),
       bus.on('lara:eat', (e) => this.eat(e)),
       bus.on('care:done', (e) => this.afterCare(e)),
     ];
@@ -35,6 +39,18 @@ export class RoomCare {
       { pose: 'happy', ms: 1800, say, call: () => { L.hop(30); room.fx('belly_hearts', L); } },
     ], 'food');
     if (snack || drink) this.treatPop(FOODS[snack || drink]?.img);
+  }
+
+  /** Steam wisps rising from the stove top while it is lit. */
+  steam(on) {
+    const { room } = this;
+    this.steamTimer?.remove();
+    this.steamTimer = null;
+    const st = on && room.props.spot('stove');
+    if (!st) return;
+    const puff = () => room.fx('steam', { x: st.x + Phaser.Math.Between(-12, 12), y: st.y - st.h * 0.62 }, st.h / 150, 1);
+    puff();
+    this.steamTimer = room.time.addEvent({ delay: STEAM_MS, loop: true, callback: puff });
   }
 
   /** After a bath she hops out by the tub and shakes; after brushing she sparkles. */

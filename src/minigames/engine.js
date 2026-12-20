@@ -30,6 +30,7 @@ function imagesOf(def) {
   for (const s of def.steps) {
     out.push(...(MECHANICS[s.mechanic]?.images || []));
     for (const k of ['img', 'icon', 'on', 'tool']) if (typeof s[k] === 'string' && s[k].includes('/')) out.push(s[k]);
+    if (s.steam) out.push('fx/steam');
   }
   return out;
 }
@@ -285,13 +286,13 @@ export class MinigameScene extends Phaser.Scene {
     if (this.outcome) this.opts.onDone?.(this.outcome);
   }
 
-  /** Play an fx sheet (assets/fx) at a point. */
-  fxAt(name, at, scale = 2) {
+  /** Play an fx sheet (assets/fx) at a point. oy = the sheet's anchor (1 = it rises from the point). */
+  fxAt(name, at, scale = 2, oy = 0.5) {
     const key = `fx/${name}`;
     ensure(this, [key]).then(() => {
       if (!this.sys.isActive()) return;
       if (!this.anims.exists(`mg-${name}`)) this.anims.create({ key: `mg-${name}`, frames: this.anims.generateFrameNumbers(key), frameRate: 16, hideOnComplete: true });
-      const fx = this.add.sprite(at.x, at.y, key).setScale(scale).setDepth(40);
+      const fx = this.add.sprite(at.x, at.y, key).setOrigin(0.5, oy).setScale(scale).setDepth(40);
       fx.play(`mg-${name}`);
       fx.once('animationcomplete', () => fx.destroy());
     });
