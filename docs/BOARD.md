@@ -7,7 +7,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Astra] Visitor pose kit Tier 1: Pomni solo + Jax solo + SMG4 — 54 standard pose sources across all 9 sheets staged in `assets/incoming/visitor_poses_round1/`, `visitor_poses_round2/` and `visitor_poses_round3/`; Claude to slice/process (21 Dec)
 - [x] [Astra] Visitor pose kit Tier 2 gap-fill for Gojo, Mahito, Vox and Pierrot — 24 new pose sources across four sheets staged in `assets/incoming/visitor_poses_tier2/`; Claude to slice/process (21 Dec); existing talk/annoyed fallbacks retained as explained in README
 - [x] [Astra] SMG4 art set (portrait + 5 poses, 3 head icons, Legendary card art, buffering ring + flash fx, plush) — source art staged in `assets/incoming/visitor_poses_round1/`; Claude to process
-- [ ] [Code, Sonnet Medium] Add SMG4 once his art is processed: `visitors.js` entry + `meetings.js` meeting + `HOMES.glitch_studio` + `cards.js` card, all specified in `docs/CHARACTERS.md` section 7, VOICES.md and CARDS.md
+- [ ] [Claude] Add SMG4 once his art is processed: `visitors.js` entry + `meetings.js` meeting + `HOMES.glitch_studio` + `cards.js` card, all specified in `docs/CHARACTERS.md` section 7, VOICES.md and CARDS.md
 - [x] [Astra] Moonlit Circus owner-approved wine/gold lighting revision + Lantern Lane and Willow Bridge — all four sources staged in the two Circus inbox folders
 - [x] [Astra] Moonlit Circus small zone art — Tent Gate + Stage source staged in `assets/incoming/moonlit_circus_small/`; after E5
 - [x] [Astra] 18 visitor dialogue head icons (6 visitors × neutral/happy/annoyed) — source staged in `assets/incoming/visitor_dialogue_heads/`
