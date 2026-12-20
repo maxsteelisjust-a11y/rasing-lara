@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] 18 visitor dialogue head icons (6 visitors × neutral/happy/annoyed) — docs/ART_WISHLIST.md, docs/VOICES.md
 - [ ] [Claude] Park Stage E4b: meeting events — docs/PARK_PLAN.md, DESIGN §7.1
 - [x] [Astra] C2c visitor Legendary art + Daddy's Warm Hug — source staged in `assets/incoming/card_visitors/`; for E4, not E3
 - [x] [Astra] C2a wave-1 card art and Lara hero — source PNGs staged for E3 in `assets/incoming/card_wave1/`
