@@ -5,7 +5,7 @@
 // slots: key = slot type (or give `type` for a second slot of the same kind). x, y = middle of the
 //   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
 //   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu, 'bath',
-//   'cards' = card binder, not open yet). Carpets: w = width in
+//   'cards' = card binder, 'tv' = the TV: a show, or a meeting, data/meetings.js). Carpets: w = width in
 //   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
 // exits: one per side ('left' / 'right'): to = the room next door (a place not in ROOMS yet says its SOON line). Walking her to
@@ -61,7 +61,7 @@ const HOUSE_ROOMS = {
     night: 'rooms/lounge_shell_night',
     light: 0xfff2f6,
     slots: {
-      tv:          { x: 258, y: 448, default: 'tv_rose' },
+      tv:          { x: 258, y: 448, default: 'tv_rose', tap: 'tv' },
       sofa:        { x: 438, y: 468, default: 'sofa_lilac' },
       plush_shelf: { x: 612, y: 540, default: 'plush_shelf_rose', tap: 'toys' },
       card_binder: { x: 312, y: 486, default: 'binder_moon', tap: 'cards' },

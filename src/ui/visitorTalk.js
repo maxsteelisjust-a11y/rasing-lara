@@ -16,6 +16,7 @@ const HOLD = { talk: true };   // brain plan owner while talking
 
 export function initVisitorTalk() {
   bus.on('visitor:talk', ({ id, done }) => talk(id).finally(done));
+  bus.on('meeting:done', ({ note }) => { if (note) addNote('✨', note); });
   bus.on('friend:heart', ({ id, hearts }) => addNote('💗', `${VISITORS[id].name} and Lara: ${hearts} heart${hearts === 1 ? '' : 's'} of friendship!`));
 }
 
@@ -48,22 +49,15 @@ async function talk(id) {
   openPanel({ name: v.name, portrait: v.portrait, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max });
   const room = scenes.room();
   try {
-    if (!friends.of(id).met) {
-      room?.visitors.pose(id, 'wave', 2500);
-      const r = friends.chat(id);
-      await say(r.lines);
-      if (await scenesOf(id, r.scenes)) return;
-    } else {
-      room?.visitors.pose(id, 'wave', 1500);
-      const n = state.lara.needs;
-      await say([friends.line(id, n.hunger < 30 && VISITORS[id].lines.hungry ? 'hungry' : n.energy < 25 && VISITORS[id].lines.sleepy ? 'sleepy' : 'greet')]);
-    }
+    room?.visitors.pose(id, 'wave', 1500);
+    const n = state.lara.needs;
+    await say([friends.line(id, n.hunger < 30 && v.lines.hungry ? 'hungry' : n.energy < 25 && v.lines.sleepy ? 'sleepy' : 'greet')]);
     for (;;) {
       const q = friends.quest(id), qs = friends.questState(id);
       const options = [
         { id: 'chat', label: '💬 Chat', off: friends.of(id).talkDay === state.clock.day },
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
-        { id: 'play', label: `🔮 ${v.play?.label || 'Play'}`, off: !friends.canPlay(id) },
+        v.play && { id: 'play', label: `🔮 ${v.play.label}`, off: !friends.canPlay(id) },
         q && { id: 'quest', label: `📜 ${q.title}`, note: qs === 'new' ? 'New!' : qs === 'ready' ? 'Done!' : 'In progress', hot: qs !== 'active' },
         { id: 'bye', label: '👋 Bye' },
       ].filter(Boolean);

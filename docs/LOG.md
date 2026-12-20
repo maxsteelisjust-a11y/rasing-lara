@@ -12,6 +12,27 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Park Stage E4b: meeting events
+Did: `data/meetings.js` (trigger: day / digs / zone / gate / prop / friend hearts; steps: actor appears, sprite change, leave, dialogue,
+Lara pose + line, walk, fx, `trail` and `bark` tiny minigames, wait; result: unlock, from today/tomorrow, first heart (10 points), coins,
+home, diary note; HOMES; TV_SHOWS), `systems/meetings.js` (waiting / ready / due here / for gate / for prop, finish, homes, hints),
+`scenes/meetingScene.js` (a "!" over a due meeting in the zone, tap → Lara trots over and it plays; a blocked gate or the TV can start
+one; a clear layer blocks room taps; code-drawn placeholder goose). Four meetings: **Gojo** at the blocked meadow gate (day 1), **Mahito**
+(day 5, after a dig): "where's my toy?", 4 paw prints to tap, he pops out of the Prank Burrow under the right cherry tree, **Vox** on the
+lounge TV (day 4; TV now tappable, otherwise a random show), visits from the next day, **Pierrot** (day 3) at the park's back gate with
+a grumpy goose: tap to bark it away, he bows. Visitors now come only once met (`friends.here` checks met + from day); Mahito 14–21,
+Vox 10–17, Pierrot 17–22 joined `data/visitors.js` with greet/chat/gift/bye pools + hearts 2/4 (Rare card, then their Legendary). All
+lines checked against CHARACTERS.md + VOICES.md (≤12 words, pet names: kiddo / little one / darling / little star; Pierrot mimes with
+symbols). Pomni, Jax = locked visitors; `pomni_jax` meeting locked (after Pierrot 2 hearts); `LATER_ZONES.circus` (sizes small /
+medium / full, Willow Bridge gate Jump 3) in zones.js. Map: "Friends' places" (homes of met friends; Prank Burrow teleports, others
+"later"). Friends page: unmet friends show their meeting hint, "Visits from tomorrow". Save v16 (`meetings.done`; a Gojo met before
+counts as met at the gate).
+Tested: 412x880 headless: no Gojo before his meeting; gate → Gojo scene → he stays in the park with a first heart; day 3 "!" → Pierrot
++ goose → bark ×4 → goose waddles off → bow → done; day 5 trail → Mahito → done, he stays, coins +15; lounge TV day 5 → Vox (from day 6),
+TV again → a show; leaving mid-scene leaves the meeting waiting; reload keeps meetings; Map pins + teleport; save migration test (v15
+Gojo-met save keeps him, bad meeting ids cleaned) passes; no console errors.
+Open: goose is a placeholder drawing; the Prank Burrow is a spot, not a prop yet; Vox's next-day appearance not shown with a fanfare.
+Art needed: goose (grumpy, cute, honking + waddling poses), Prank Burrow hollow prop, optional TV glitch screen.
 ## 2026-12-20 · Astra · Visitor dialogue heads (18 expressions)
 Did: 18 cute pixel-style head icons, two 1254×1254 RGBA PNGs. Row order Gojo/Mahito/Vox and Pomni/Jax/Pierrot; each neutral/happy/annoyed left-to-right. Gojo's blindfold remains on; Pomni and Jax individually; character-specific expressions. Used docs/CHARACTERS.md, docs/VOICES.md, the actual friend58 visitor portraits and the documented dialogue-style sample (docs/reference/visitor_speech_bubbles.jpg). The separately named visitor_references.png was not found in the accessible reference folder, so used these existing game refs instead. Staged in `assets/incoming/visitor_dialogue_heads/`.
 Tested: inspected both generated previews, verified native PNG dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.

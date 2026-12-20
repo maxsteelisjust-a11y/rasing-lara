@@ -4,7 +4,6 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Astra] 18 visitor dialogue head icons (6 visitors × neutral/happy/annoyed) — source staged in `assets/incoming/visitor_dialogue_heads/`
-- [ ] [Claude] Park Stage E4b: meeting events — docs/PARK_PLAN.md, DESIGN §7.1
 - [x] [Astra] C2c visitor Legendary art + Daddy's Warm Hug — source staged in `assets/incoming/card_visitors/`; for E4, not E3
 - [x] [Astra] C2a wave-1 card art and Lara hero — source PNGs staged for E3 in `assets/incoming/card_wave1/`
 - [x] [Astra] C3 card extras — source staged in `assets/incoming/park_dock_card_extras/`
@@ -37,6 +36,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Claude] Park Stage E4b (20 Dec 2026): meeting events as data (Gojo gate, Mahito trail, Vox TV, Pierrot goose stand-in), visitors unlocked by meetings, Friends' places on the Map, Pomni/Jax/circus locked data, save v16
 - [x] [Claude] Park Stage E4 (20 Dec 2026): Gojo visits the park (9–19h), dialogue panel, hearts 0–10 (chat / gift / orb fetch daily, quests), heart scenes with cards (2 Cheeky Fox, 4 Gojo, 6 Starlight Stag), 3-quest chain → Gojo plush, Friends page, save v15
 - [x] [Claude] Owner feedback (20 Dec 2026): tap-to-dig with dirt splats + proud turn, softer crack, Play on the tap-Lara ring with her favourite toy (picked in the house toy sheet), park basket removed, save v14
 - [x] [Claude] Park Stage E3 (20 Dec 2026): owner's card frames, `data/cards.js` (12 W1 + 6 visitor Legendaries locked), loot table, dig crack in the park + Dig skill/lesson + dig minigame, reveal (starter chest, card flip, finds), Cards page = lounge binder, spares → coins, park dock icons, save v13

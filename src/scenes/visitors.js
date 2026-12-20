@@ -65,7 +65,7 @@ export class Visitors {
   mark(id) {
     const it = this.list[id];
     if (!it) return;
-    const st = friends.questState(id), want = (st === 'new' && friends.of(id).met) || st === 'ready' || !friends.of(id).met;
+    const st = friends.questState(id), want = st === 'new' || st === 'ready';
     if (want && !it.mark) {
       const sc = this.room;
       it.mark = sc.add.text(it.img.x, it.img.y - it.img.displayHeight - 14, '!', { fontFamily: 'Trebuchet MS', fontSize: '34px', fontStyle: 'bold', color: '#ffffff', stroke: '#d9789f', strokeThickness: 8 })

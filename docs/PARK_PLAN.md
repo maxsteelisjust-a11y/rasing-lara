@@ -39,7 +39,7 @@ how much strategy a beginner/cosy audience wants), and the list of card art stil
 ## Stage E4: first visitor (Gojo chain) — DONE 20 Dec 2026 (see LOG)
 - Visitor system (`data/visitors.js`), dialogue panel, friendship hearts, first quest. DESIGN §7. Opus Medium.
 
-## Stage E4b: meeting events (owner idea 20 Dec; needs approval, DESIGN §7.1)
+## Stage E4b: meeting events (owner idea 20 Dec, DESIGN §7.1) — DONE 20 Dec 2026 (see LOG); Pomni + Jax + circus wait
 - `src/data/meetings.js` + `src/systems/meetings.js`: trigger conditions (day, skill, first-time flags, TV on, dig count,
   zone entered), short scene steps (dialogue + optional tiny minigame), results (unlock visitor, first heart, home zone,
   map teleport). Data only per visitor.

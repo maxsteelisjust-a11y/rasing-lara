@@ -7,7 +7,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 15;
+export const SAVE_VERSION = 16;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -35,7 +35,8 @@ export function freshState() {
     skills: Object.fromEntries(Object.keys(SKILLS).map((id) => [id, { level: 0, xp: 0 }])), // data/skills.js; level 0 = not learned
     cards: { owned: asMap(), seen: [], pity: 0, starter: false }, // data/cards.js: copies owned, looked at, digs since a card, starter chest found
     digs: asMap(),
-    friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)                         // dig crack per zone: { park: { spot, at } } (systems/dig.js)
+    friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)
+    meetings: { done: [] },                // meeting events played (data/meetings.js, systems/meetings.js)                         // dig crack per zone: { park: { spot, at } } (systems/dig.js)
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight

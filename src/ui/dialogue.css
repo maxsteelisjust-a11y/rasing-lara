@@ -31,3 +31,11 @@
 .scrap.friend .bar u{display:block;height:100%;background:#e0628f;border-radius:4px}
 .scrap.friend .quest small{opacity:.6}
 .scrap.friend.unmet img{filter:grayscale(.6) opacity(.6)}
+/* Meeting scenes (scenes/meetingScene.js): a clear layer over the room, paw prints to tap, a cue line for barking. */
+.cutscene{position:absolute;inset:0;z-index:22}
+.cutscene .pawmark{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #fff;background:#d9789fcc;font-size:26px;line-height:1;
+  box-shadow:0 0 0 6px #fff6,0 4px 12px #9a3e6a66;animation:pawpulse 1s ease-in-out infinite;padding:0}
+@keyframes pawpulse{50%{transform:scale(1.12)}}
+.cutscene .pawmark.found{opacity:.35;animation:none}
+.cutscene .cuetip{position:absolute;left:50%;top:22%;transform:translateX(-50%);margin:0;background:#fff7fbee;border:2px solid var(--pink);border-radius:18px;
+  padding:8px 16px;font-weight:800;color:var(--plum);box-shadow:var(--shadow);white-space:nowrap;animation:digpulse 1s ease-in-out infinite}

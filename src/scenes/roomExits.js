@@ -3,6 +3,7 @@
 // reaches a tapped doorway, the next room slides in (core/scenes.js). The strip is generous (ZONE) for rooms that
 // are open; places that are not open yet keep the strict edge and say so instead.
 import { scenes } from '../core/scenes.js';
+import { bus } from '../core/bus.js';
 import { ROOMS, SOON } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
 import { skills } from '../systems/skills.js';
@@ -113,6 +114,7 @@ export class RoomExits {
     if (ROOMS[ex.to] && !shut) { scenes.go(ex.to, side); return; }
     this.quietUntil = this.room.time.now + 2500;
     toast(shut ? skills.needText(ex.gate) : SOON[ex.to] || 'Not open yet ✨', 2400);
+    if (shut) bus.emit('gate:blocked', { to: ex.to, gate: ex.gate });   // a meeting may start here (data/meetings.js)
     this.room.brain.setPlan([{ pose: 'tilt', ms: 1200 }, { walk: { x: this.room.lara.x - side * 70, y: this.room.lara.y } }, { pose: 'idle', ms: 2500 }]);
   }
 

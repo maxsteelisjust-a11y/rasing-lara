@@ -36,3 +36,11 @@ export const ZONES = {
     },
   },
 };
+
+// Places planned but not built (data only, not in ROOMS): the Map lists them as "soon".
+// Moonlit Circus (DESIGN §7.2): always warm evening, grows in sizes: small = tent gate + stage, medium adds Lantern Lane,
+// full adds the Willow Bridge (gate: Jump 3). Opens when Pomni + Jax's meeting is built (data/meetings.js pomni_jax).
+export const LATER_ZONES = {
+  circus: { name: 'Moonlit Circus', icon: '🎪', scenes: ['willow_bridge', 'lantern_lane', 'tent_gate', 'stage'], build: { small: ['tent_gate', 'stage'], medium: ['lantern_lane', 'tent_gate', 'stage'], full: ['willow_bridge', 'lantern_lane', 'tent_gate', 'stage'] },
+    gates: { willow_bridge: { skill: 'jump', level: 3 } }, light: 'evening' },
+};

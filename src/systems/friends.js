@@ -14,16 +14,16 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 export const friends = {
   of(id) {
-    return (state.friends[id] ||= { points: 0, met: false, quest: 0, questOn: false, questDigs: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {} });
+    return (state.friends[id] ||= { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {} });
   },
   hearts(id) { return Math.min(F.max, Math.floor(this.of(id).points / F.perHeart)); },
   /** Share of the way to the next heart (0..1). */
   toNext(id) { return this.hearts(id) >= F.max ? 1 : (this.of(id).points % F.perHeart) / F.perHeart; },
 
-  /** Is the visitor in their zone right now? */
+  /** Is the visitor in their zone right now? Only once met (data/meetings.js) and from the day they start visiting. */
   here(id, place = state.place) {
-    const v = VISITORS[id], m = state.clock.minutes;
-    return !!v && v.zone === place && m >= v.hours[0] && m < v.hours[1];
+    const v = VISITORS[id], m = state.clock.minutes, f = state.friends[id];
+    return !!v && !v.locked && !!f?.met && state.clock.day >= (f.from || 0) && v.zone === place && m >= v.hours[0] && m < v.hours[1];
   },
 
   line(id, pool) { return pick(VISITORS[id].lines[pool] || ['…']); },
@@ -48,10 +48,9 @@ export const friends = {
     return r.card ? [{ kind: 'card', ...cards.add(r.card) }] : [];
   },
 
-  /** First meeting, or today's chat. Returns { lines, scenes }. */
+  /** Today's chat (the first meeting is a scene of its own, systems/meetings.js). Returns { lines, scenes }. */
   chat(id) {
     const f = this.of(id), day = state.clock.day;
-    if (!f.met) { f.met = true; f.talkDay = day; return { lines: VISITORS[id].lines.meet, scenes: this.addPoints(id, F.talk) }; }
     if (f.talkDay === day) return { lines: [this.line(id, 'again')], scenes: [] };
     f.talkDay = day;
     return { lines: [this.line(id, 'chat')], scenes: this.addPoints(id, F.talk) };

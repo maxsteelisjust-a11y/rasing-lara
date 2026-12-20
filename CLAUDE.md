@@ -44,14 +44,16 @@ src/main.js           boots Phaser, registers scenes
 src/core/             state, save, clock (day/night), event bus, asset loader, scene manager
 src/systems/          needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
-                      spares → coins), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests); later: aging, skills, garden, quests, shop…
+                      spares → coins), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
+                      (meeting triggers + results); later: aging, skills, garden, quests, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
                       next room slides in) + roomCamera, roomInput (touch), roomProps (furniture in slots),
                       roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBowls,
                       roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara),
-                      digSpots (sparkle crack outside), digAction (tap-to-dig), visitors (friends in a zone);
+                      digSpots (sparkle crack outside), digAction (tap-to-dig), visitors (friends in a zone),
+                      meetingScene (first-meeting scenes);
                       Park, Town, Trail… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
                       hold, trace) — see docs/MINIGAMES.md
@@ -134,5 +136,9 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   Cheeky Fox / Gojo / Starlight Stag cards, 3-quest chain ending in the Gojo plush), `systems/friends.js` (points → hearts, daily
   chat/gift/play, quests), `scenes/visitors.js` (in the park 9–19h, "!" for quests, orb fetch), `ui/dialogue.js` panel +
   `ui/visitorTalk.js`, Friends page in the Journal = park dock Visitors. Save v15.
+- Park E4b (20 Dec 2026, Claude): **meeting events.** `data/meetings.js` + `systems/meetings.js` + `scenes/meetingScene.js`: visitors
+  visit only once met. Gojo at the blocked meadow gate, Mahito's paw-print trail (day 5, after a dig), Vox on the lounge TV (day 4,
+  visits from the next day), Pierrot + placeholder goose at the park gate (day 3, bark minigame). "!" marks a due meeting; each plays once,
+  waits if missed, first heart + coins, home pinned on the Map (Prank Burrow teleports). Pomni, Jax, circus = locked data. Save v16.
 - Next (owner priority): park Stage E5 (cups) in `docs/PARK_PLAN.md`. Other care tasks remain on the board.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

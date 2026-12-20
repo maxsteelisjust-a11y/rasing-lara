@@ -12,12 +12,13 @@ import { SKILLS, CAP } from '../data/skills.js';
 import { CARDS } from '../data/cards.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
+import { MEETINGS } from '../data/meetings.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
 const AUTOSAVE_MS = 10000;
 const MAX_AWAY = 24 * 60; // catch-up never simulates more than one game day
-const FRIEND_DEFAULTS = { points: 0, met: false, quest: 0, questOn: false, questDigs: 0, talkDay: 0, giftDay: 0, playDay: 0 };
+const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, talkDay: 0, giftDay: 0, playDay: 0 };
 
 // One function per version bump: MIGRATIONS[1] turns a v1 save into v2, etc.
 const MIGRATIONS = {
@@ -128,6 +129,15 @@ const MIGRATIONS = {
     d.version = 15;
     return d;
   },
+  // v16: meeting events (Park Stage E4b). Visitors now visit only once met. A Gojo met before this (he used to just be in
+  // the park) counts as met at the meadow gate, so nothing is lost.
+  15: (d) => {
+    const done = [];
+    if (d.friends?.gojo?.met) { done.push('gojo'); d.friends.gojo.from = 0; }
+    d.meetings = { done };
+    d.version = 16;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -163,6 +173,7 @@ function sanitize() {
     if (!isObj(f.given)) f.given = {};
   }
   if (!Number.isFinite(state.stats.digs)) state.stats.digs = 0;
+  state.meetings.done = [...new Set((Array.isArray(state.meetings.done) ? state.meetings.done : []).filter((id) => MEETINGS[id]))];
   for (const [id, v] of Object.entries(state.lara.toyLove)) if (!TOYS[id] || !Number.isFinite(v)) delete state.lara.toyLove[id];
   if (!isObj(state.home)) state.home = {};
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];

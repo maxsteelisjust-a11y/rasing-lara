@@ -1,10 +1,12 @@
 // The Friends page of the Journal (also the park dock's Visitors button): every visitor with their hearts, when and where
 // they come, gifts Lara found they love, and their current quest with how far it is. Not-met visitors show as a hint.
 import { url } from '../core/assets.js';
+import { state } from '../core/state.js';
 import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { ROOMS } from '../data/rooms.js';
 import { FOODS } from '../data/food.js';
 import { friends } from '../systems/friends.js';
+import { meetings } from '../systems/meetings.js';
 
 const time = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
@@ -12,13 +14,14 @@ export function friendsPage(el) {
   el.innerHTML = `<h3>💌 Lara’s friends</h3>${Object.entries(VISITORS).map(([id, v]) => {
     const f = friends.of(id), h = friends.hearts(id), q = friends.quest(id), qs = friends.questState(id);
     const where = `${ROOMS[v.zone]?.name || v.zone} · ${time(v.hours[0])}–${time(v.hours[1])}`;
-    if (!f.met) return `<div class="scrap friend unmet"><img src="${url(v.portrait)}" alt=""><div><h3>${v.name}</h3><p>Not met yet · comes to the ${where}</p></div></div>`;
+    const starts = f.met && f.from > state.clock.day ? '<p>Visits from tomorrow ✨</p>' : '';
+    if (!f.met) return `<div class="scrap friend unmet"><img src="${url(v.portrait)}" alt=""><div><h3>${v.locked ? '???' : v.name}</h3><p>Not met yet</p><p class="hint">${meetings.hintFor(id) || `Comes to the ${where}`}</p></div></div>`;
     const loves = Object.entries(f.given).filter(([, k]) => k === 'liked').map(([food]) => FOODS[food]?.name).filter(Boolean);
     return `<div class="scrap friend"><img src="${url(v.portrait)}" alt="">
       <div><h3>${v.name}</h3>
         <p class="hearts">${'♥'.repeat(h)}<s>${'♥'.repeat(FRIENDSHIP.max - h)}</s> <small>${h}/${FRIENDSHIP.max}</small></p>
         <i class="bar"><u style="width:${Math.round(friends.toNext(id) * 100)}%"></u></i>
-        <p>${where}</p>
+        <p>${where}</p>${starts}
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
         ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>` : '<p class="quest">📜 All quests done for now ✨</p>'}
       </div></div>`;

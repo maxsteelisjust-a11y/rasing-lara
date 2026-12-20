@@ -106,3 +106,6 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [x] C2c visitor card art (Mahito, Vox, Pomni, Jax, Pierrot, Daddy's Warm Hug) — PROCESSED early in E3: `assets/cards/art_*.webp`, locked in the binder until E4
 - [ ] Optional: dirt splat sprites for tap-to-dig (3 soft brown blobs with specks, 256 px, 1 image) to replace the CSS splats
 - [ ] Optional: Gojo dialogue portrait, a round head-and-shoulders bust painted like his card art, 256 px (the panel uses the small framed chibi `friend58_gojo` for now) — E4
+- [ ] E4b meetings: a grumpy but cute goose (white with orange beak, 2 poses: honking with wings up, waddling away), about 0.75× Lara's height, 1 image (the game draws a plain placeholder goose for now)
+- [ ] E4b meetings: Prank Burrow, a cosy hollow under a tree root with a little stitched flag (Mahito's home in the park), about 1.2× Lara's height, 1 image
+- [ ] Optional: lounge TV "glitch" screen state (static + Vox's grin on the screen), same size as `furniture/lounge_tv`, 1 image

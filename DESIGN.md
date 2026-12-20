@@ -260,7 +260,7 @@ Visitors appear by day/location/progress. First visitor arrives when the Park un
 Later: more visitors added by data only.
 **Dialogue look:** portrait + pastel speech bubble in a framed panel (docs/reference/visitor_speech_bubbles.jpg).
 Each visitor has line pools in data (greeting, idle, gift liked/disliked, quest, heart scene) in their voice.
-### 7.1 How we meet them: discovery events (owner idea, 20 Dec 2026; PROPOSED, owner to approve)
+### 7.1 How we meet them: discovery events (owner idea, 20 Dec 2026; owner asked to build it: Gojo, Mahito, Vox, Pierrot BUILT in E4b)
 Not every visitor just turns up at the park. Some are **found or triggered by an event**, which makes meeting them a
 little story. Each visitor has a `meet` entry in data (`src/data/meetings.js`: trigger conditions, scene steps, result).
 Three kinds: **Arrives** (knocks or appears at a set time), **Found** (a trail or place Lara discovers), **Event** (a short

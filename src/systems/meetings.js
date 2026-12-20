@@ -1,0 +1,67 @@
+// Meeting events (DESIGN §7.1, data/meetings.js): which meetings are waiting and whether their trigger is met, and what
+// happens once one has played: the visitor is unlocked (they start visiting from today or tomorrow), a first heart, a few
+// coins, their home pinned on the Map, a diary line. Each meeting plays once; one that is due waits until Daddy gets there.
+// Saved in state.meetings ({ done: [ids] }).
+import { state } from '../core/state.js';
+import { bus } from '../core/bus.js';
+import { wallet } from './wallet.js';
+import { friends } from './friends.js';
+import { MEETINGS, HOMES } from '../data/meetings.js';
+
+export const meetings = {
+  isDone(id) { return state.meetings.done.includes(id); },
+
+  /** Meetings that can still happen (not played, not locked, their visitor not met another way). */
+  waiting() {
+    return Object.keys(MEETINGS).filter((id) => !MEETINGS[id].locked && !this.isDone(id) && !state.friends[MEETINGS[id].who]?.met);
+  },
+
+  /** True when every condition of the trigger holds. ctx = { place, gate, prop } for the moment being checked. */
+  ready(id, ctx = {}) {
+    const t = MEETINGS[id].trigger;
+    if (t.day && state.clock.day < t.day) return false;
+    if (t.digs && (state.stats.digs || 0) < t.digs) return false;
+    if (t.friend && friends.hearts(t.friend.id) < t.friend.hearts) return false;
+    if (t.zone && t.zone !== (ctx.place ?? state.place)) return false;
+    if (t.gate && t.gate !== ctx.gate) return false;
+    if (t.prop && t.prop !== ctx.prop) return false;
+    return true;
+  },
+
+  /** Meetings in this zone that are due now (they show a "!" at their spot). */
+  dueHere(place) { return this.waiting().filter((id) => MEETINGS[id].trigger.zone === place && this.ready(id, { place })); },
+  /** The meeting this blocked gate starts, if any. */
+  forGate(to, place) { return this.waiting().find((id) => MEETINGS[id].trigger.gate && this.ready(id, { place, gate: to })) || null; },
+  /** The meeting tapping this furniture action starts, if any. */
+  forProp(tap, place) { return this.waiting().find((id) => MEETINGS[id].trigger.prop && this.ready(id, { place, prop: tap })) || null; },
+
+  /** The scene has played: apply its result. Returns { coins, scenes } (scenes = heart scenes reached, rare at 1 heart). */
+  finish(id) {
+    if (this.isDone(id)) return { coins: 0, scenes: [] };
+    const m = MEETINGS[id], r = m.result || {};
+    state.meetings.done.push(id);
+    const scenes = [];
+    for (const who of [r.unlock, r.also].filter(Boolean)) {
+      const f = friends.of(who);
+      f.met = true;
+      f.from = state.clock.day + (r.from === 'tomorrow' ? 1 : 0);
+      f.talkDay = state.clock.day;      // today's chat is the meeting itself
+      scenes.push(...friends.addPoints(who, r.points || 0));
+    }
+    if (r.coins) wallet.earn(r.coins);
+    bus.emit('meeting:done', { id, note: r.note });
+    bus.emit('save:now');
+    return { coins: r.coins || 0, scenes };
+  },
+
+  /** Homes of the friends Lara has met (Map pins): [{ id, name, icon, zone, spot, note }]. */
+  homes() {
+    return state.meetings.done.map((id) => MEETINGS[id]?.result?.home).filter(Boolean).map((h) => ({ id: h, ...HOMES[h] }));
+  },
+
+  /** What the Friends page says about a visitor not met yet. */
+  hintFor(who) {
+    const m = Object.values(MEETINGS).find((x) => x.who === who || x.also === who);
+    return m?.hint || null;
+  },
+};
