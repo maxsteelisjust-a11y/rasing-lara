@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Astra · Additional dialogue heads (surprised and shy/sad)
+Did: owner approved the 14 new dialogue heads for Gojo, Mahito, Vox, Pomni, Jax, Pierrot and SMG4, using the existing head sheets as matching references. Two transparent source atlases (1536×1024, 3×2; 1774×887, 4×2), staged with per-cell README in `assets/incoming/visitor_dialogue_heads_extra/`. Keep previous neutral/happy/annoyed heads; no code or manifest changes.
+Tested: visually checked all 14 faces, expressions and layout, verified native RGBA and zero-alpha background samples, matching Git blob hashes. Not tested in game.
+For Claude: crop and downsample each to 128×128, register face positions against the existing three moods; preserve Pomni's bells, Jax's variable ear silhouette and the other visitors' hat/antenna. Sheet A's raw hidden RGB appears gradient in preview but alpha is zero in background samples; clean faint alpha fringes. Use existing MOODS convention; one shy/sad icon can serve both aliases. SMG4's original three are in his Round 1 folder and can be integrated together with these two when his data lands.
+Art needed: Tier 3 heart-scene special poses only once the story chains are written; later card-duel/seasonal art remains separate. No other art started.
+
 ## 2026-12-21 · Astra · Visitor pose kit Tier 2 (source art complete)
 Did: owner approved Tier 2. Created 4 native transparent 1254×1254 six-pose source sheets for Gojo, Mahito, Vox, Pierrot (24 new poses). Used their original visitor sprite references, character notes and actual food likes/dislikes. Wishlist says six per sheet but lists seven moments; to keep 4 sheets and avoid duplicate art, used existing talk/mime gesture fallbacks for Gojo/Mahito/Pierrot, and Vox's existing angry for annoyed. New poses shy/sad, surprised, liked and disliked gift, seated rest for each, plus sulk for Gojo/Mahito/Pierrot and talk for Vox. Gojo's blindfold stays on; Pierrot remains silent. Staged four PNGs and README in `assets/incoming/visitor_poses_tier2/`. Board and wishlist updated. No game code/manifest edits.
 Tested: inspected previews, native dimensions and RGBA; verified matching uploaded Git blob hashes. Not tested in game.
