@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · Visitor pose kit Tier 1 Round 1
+Did: created three 1254×1254 six-pose source sheets for Pomni solo, Jax solo and SMG4 (idle, talk, wave, celebrate, sulk, give a gift). SMG4 extras: friendly portrait, filming and startled laptop poses, plush, three dialogue heads, gold Legendary clapperboard art, and two eight-frame FX sequences. Staged seven PNGs plus cell-by-cell README in `assets/incoming/visitor_poses_round1/`. Updated the board and wishlist; no game code/manifest edits.
+Tested: visually checked the source grid orders and poses; verified PNG dimensions, alpha formats and Git blob hashes. Not tested in game.
+Open / For Claude: slice and align sprites; remove generated transparency fringes (especially SMG4 celebration and FX); normalise heads to 128 px, card to 887 px, effects to 96 px per frame; preview animation and game integration. Portrait and two additional unique poses are on the extras sheet, while idle/wave/celebrate are on the main SMG4 sheet.
+Art needed: Tier 1 Round 2 only after owner approves; Round 3 and later tiers remain open. No other art started.
+
 ## 2026-12-20 · Claude (chat) · Visitor pose kit plan (docs only)
 Did: reviewed existing visitor art on a contact sheet. Gojo, Mahito, Vox, Pierrot are good (keep); Pomni and Jax have only a shared, thin, partly low-res duo set; SMG4 has none. Wrote a standard "moments" list, 3 tiers and head-icon extras in the wishlist, a short "poses unlock mechanics" note in CHARACTERS, a board item for Astra.
 Tested: n/a (docs). Open: owner to approve the tiers. Art needed: Tier 1 (Pomni, Jax, SMG4 sets), then Tier 2.

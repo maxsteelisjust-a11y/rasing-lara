@@ -84,7 +84,7 @@ Reviewed the existing visitor art on a contact sheet: **Gojo, Mahito, Vox and Pi
 idle, talk (mouth open), greet/wave, happy/celebrate, laugh or tease, annoyed/sulk, shy or sad (soft, brief), surprised, give a gift, gift LIKED reaction, gift DISLIKED reaction, play (their activity), crouch and pet Lara, sit and rest, sleepy, farewell, plus **2 signature poses** (Gojo: infinity sparkle; Mahito: reshaping a toy; Vox: broadcast screen; Pierrot: jealous side-glance and puppet show; Pomni: panicking; Jax: prank grin; SMG4: filming). For card duels later (B2): **thinking, play a card, win, lose.**
 **Tiers (generate in this order; a 1254x1254 sheet fits about 6 poses):**
 - [ ] **Tier 1, needed first (they are blocked or weak):** **Pomni solo set** and **Jax solo set** (full moments list, redrawn in the style of the other four, keep their signature looks: Pomni's red/blue jester hat with bells, Jax's periwinkle bunny ears and pink overalls), and the **SMG4 set** (already listed in section SMG4, extend it to the full moments list). **9 sheets in 3 rounds (owner approves each round before the next):**
-  - **Round 1 (essential, 6 poses per sheet, one sheet per character):** idle, talk, greet/wave, happy/celebrate, annoyed/sulk, give a gift. (SMG4's round 1 also includes his portrait and the other items in section SMG4.)
+  - **Round 1 (essential, 6 poses per sheet, one sheet per character):** idle, talk, greet/wave, happy/celebrate, annoyed/sulk, give a gift. (SMG4's round 1 also includes his portrait and the other items in section SMG4.) **Round 1 source staged** in `assets/incoming/visitor_poses_round1/` (20 Dec 2026); Claude to slice/process. Round 2 needs owner approval.
   - **Round 2:** laugh or tease, shy/sad, surprised, gift LIKED reaction, gift DISLIKED reaction, play (their activity).
   - **Round 3:** crouch and pet Lara, sit and rest, sleepy, farewell, signature pose 1, signature pose 2.
   - **Sheet format:** one 1254x1254 transparent PNG per sheet, 3 columns x 2 rows, one pose per cell with clear space around it (nothing touching a cell edge), full body, all poses the same scale and the same ground line, no text or labels in the picture.
@@ -95,11 +95,11 @@ idle, talk (mouth open), greet/wave, happy/celebrate, laugh or tease, annoyed/su
 ## SMG4 (owner request 20 Dec 2026; see docs/CHARACTERS.md section 7). Needed before he can go in the game
 Owner attaches reference screenshots of SMG4 in the ChatGPT chat (the official look changed over time). Keep his signature: blue cap, white
 overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Recolour to our soft pastel palette (periwinkle blue, cream, a little pink), never grim. About 1.7x Lara's height.
-- [ ] Portrait like the other visitors (`friend58_*` style, full body, neutral, friendly) + 5 poses on one sheet: idle, wave, **filming** (camera or phone raised), celebrate (thumbs up), **startled** (peeking from behind a laptop, used in his meeting).
-- [ ] 3 dialogue head icons, 128 px pixel heads, transparent: neutral, happy, annoyed (sigh face). Same style as the other 18.
-- [ ] Legendary card art, 887x887 tile, the same gold/special look as the other visitor Legendaries: SMG4 holding a clapperboard, warm glow, gold sparkles, simple background. Name on the card: SMG4.
-- [ ] FX sheets (8 frames 96x96 each): a blue **buffering ring** (a soft spinning loading circle) and a **camera flash** pop.
-- [ ] Plush toy: SMG4 plush, same size and style as the Gojo plush (`visitors/gojoPlush`).
+- [ ] Portrait like the other visitors (`friend58_*` style, full body, neutral, friendly) + 5 poses on one sheet: idle, wave, **filming** (camera or phone raised), celebrate (thumbs up), **startled** (peeking from behind a laptop, used in his meeting). — **source staged** (Round 1 folder; Claude to process).
+- [ ] 3 dialogue head icons, 128 px pixel heads, transparent: neutral, happy, annoyed (sigh face). Same style as the other 18. — **source staged** (Round 1 folder; Claude to process).
+- [ ] Legendary card art, 887x887 tile, the same gold/special look as the other visitor Legendaries: SMG4 holding a clapperboard, warm glow, gold sparkles, simple background. Name on the card: SMG4. — **source staged** (Round 1 folder; Claude to process).
+- [ ] FX sheets (8 frames 96x96 each): a blue **buffering ring** (a soft spinning loading circle) and a **camera flash** pop. — **source staged** (Round 1 folder; Claude to process).
+- [ ] Plush toy: SMG4 plush, same size and style as the Gojo plush (`visitors/gojoPlush`). — **source staged** (Round 1 folder; Claude to process).
 - [ ] Later, low priority: a gold **director's chair** decoration (heart 10 reward) and the **Edit Bay** zone (a cosy studio of glowing monitors, one lighting).
 
 ## Moonlit Circus zone (owner mockup 20 Dec 2026, see DESIGN §7.2; after E5, not urgent)
