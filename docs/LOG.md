@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Astra · E4b meeting art (goose, Prank Burrow, Vox TV)
+Did: owner requested a grumpy-but-cute goose for Pierrot's meeting (two poses, honking left and waddling right, 1774×887 sheet), the park Prank Burrow (1254×1254 root hollow with lantern and stitched flag), plus optional fuzzy Vox-on-screen state (1199×1312 source based on original pink 389×426 TV). Staged three transparent PNGs and README in `assets/incoming/e4b_meetings/`. Updated board and wishlist; no game code/manifest changes.
+Tested: visually inspected source art, checked PNG dimensions/RGBA and verified uploaded Git blob hashes. Not tested in game.
+For Claude: slice goose and clean prominent generated alpha fringe, match body scale/foot anchor around 0.75× Lara; burrow around 1.2× Lara under right cherry tree. TV source casing differs slightly, so composite ONLY the screen content into existing 389×426 TV asset for a perfect state swap with original frame unchanged. Use scene triggers/positions already in meetings.js. README includes all layout and sizing notes.
+Art needed: none for the requested E4b batch. No other art started; existing paw-print FX not redrawn.
+
 ## 2026-12-21 · Astra · Additional dialogue heads (surprised and shy/sad)
 Did: owner approved the 14 new dialogue heads for Gojo, Mahito, Vox, Pomni, Jax, Pierrot and SMG4, using the existing head sheets as matching references. Two transparent source atlases (1536×1024, 3×2; 1774×887, 4×2), staged with per-cell README in `assets/incoming/visitor_dialogue_heads_extra/`. Keep previous neutral/happy/annoyed heads; no code or manifest changes.
 Tested: visually checked all 14 faces, expressions and layout, verified native RGBA and zero-alpha background samples, matching Git blob hashes. Not tested in game.
