@@ -76,6 +76,7 @@ docs/reference/       reference images (pose sheets, minigame + dialogue style);
 docs/MINIGAMES.md     minigame engine, mechanics, rating, feedback kit (read before building any minigame)
 docs/CARDS.md         the card game: cards, rarity, duel rules, odds, art list (read before any card work)
 docs/CHARACTERS.md    the seven visitors: personality, likes, never-lists, heart ladders; docs/VOICES.md = line standard (read before ANY visitor text)
+docs/OWNER_PLAYBOOK.md the owner's queue of next steps + paste-ready prompts for Astra and Code
 docs/TEAM.md          how helpers work together; docs/BOARD.md tasks, docs/LOG.md diary, docs/IDEAS.md ideas
 ART_GUIDE.md          look, palette, character-vs-world rule, how new art is made and processed
 ```
