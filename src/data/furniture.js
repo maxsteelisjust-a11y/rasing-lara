@@ -17,7 +17,8 @@ export const SLOT_TYPES = {
   food_bowl:  { label: 'Food bowl',  icon: '🍖', fills: 'hunger' },
   water_bowl: { label: 'Water bowl', icon: '💧', fills: 'thirst' },
   toy_basket: { label: 'Toy basket', icon: '🧺' },
-  plush_shelf: { label: 'Plush shelf', icon: '🎀' },
+  plush_shelf: { label: 'Plush display', icon: '🎀' },
+  card_binder: { label: 'Card binder', icon: '🃏' },
   lamp:       { label: 'Lamp',       icon: '💡' },
   wall_art:   { label: 'Wall art',   icon: '🖼️' },
   fridge:     { label: 'Fridge',     icon: '🧊' },
@@ -57,10 +58,14 @@ export const FURNITURE = {
   basket_cream: { name: 'Cream basket', slot: 'toy_basket', img: 'furniture/basket_cream', size: 0.8, unlock: { shop: 80 } },
   basket_lilac: { name: 'Moon basket',  slot: 'toy_basket', img: 'furniture/basket_lilac', size: 0.8, unlock: { friend: 'Pomni', level: 1 } },
 
-  // Plush shelf: pads = where each plush sits, as [x, y] shares of the picture (from its top-left). Plush n
-  // (toys.js `spot`) sits on pad n; the shelf is drawn behind them.
+  // Plush display (lounge, the collection area): pads = where each plush sits, as [x, y] shares of the picture
+  // (from its top-left). Plush n (toys.js `spot`) sits on pad n; the shelf is drawn behind them.
   plush_shelf_rose: { name: 'Rose plush shelf', slot: 'plush_shelf', img: 'furniture/plush_shelf', size: 1.15, unlock: { start: true },
     pads: [[0.284, 0.46], [0.546, 0.467], [0.808, 0.47], [0.33, 0.715], [0.707, 0.706]] },
+
+  // Card binder (lounge bookcase). Placeholder: the open storybook picture stands in until card art exists (§8).
+  binder_rose: { name: 'Card binder', slot: 'card_binder', img: 'furniture/kitchen_recipe_book', size: 0.5, wall: true,
+    placeholder: true, unlock: { start: true } },
 
   // Bedside lamps: lit at night by themselves, tap to switch. glow = where the light sits ([x, y] of the picture).
   lamp_rose:  { name: 'Rose petal lamp', slot: 'lamp', img: 'furniture/lamp_rose_off',  states: { on: 'furniture/lamp_rose_on' },  size: 0.95, glow: [0.5, 0.28], unlock: { start: true } },

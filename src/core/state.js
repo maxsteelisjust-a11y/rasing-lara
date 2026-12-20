@@ -5,7 +5,7 @@ import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
 
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');

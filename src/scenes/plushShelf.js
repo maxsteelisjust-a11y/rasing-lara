@@ -1,4 +1,4 @@
-// Plush shelf: Lara's plushies sit on the pads of the shelf piece in the room (slot `plush_shelf`, furniture.js
+// Plush display (lounge, the collection area): Lara's plushies sit on the pads of the shelf piece (slot `plush_shelf`, furniture.js
 // `pads`). Each plush (data/toys.js, `plush: true`, `spot` = its pad) is a quest reward: its pad stays empty
 // until Daddy owns it. She plays with them like any toy (toyPlay.js); a plush that is out playing leaves its
 // pad empty until it hops back. Tapping the shelf or a plush opens the toy sheet.

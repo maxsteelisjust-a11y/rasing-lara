@@ -1,7 +1,7 @@
 // Toy play in a room: Lara fetches her favourite toy from the basket on her own and plays with it, and
 // Daddy's games from the toy sheet: fetch (she waits with the toy; Daddy HOLDS the floor to aim a dotted arch
 // and lets go to throw; she runs after it and brings it back; tap the toy to go again) and tug (swipe to pull).
-// Plushies live on their pads in the plush corner (plushShelf.js), other toys in the basket; a toy left
+// Plushies live on their pads of the lounge plush display (plushShelf.js), other toys in the basket; a toy left
 // lying around hops back home.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
@@ -38,10 +38,11 @@ export class ToyPlay {
 
   get lara() { return this.room.lara; }
   get brain() { return this.room.brain; }
-  /** Where a toy lives: its plush pad, or the basket. */
+  /** Where a toy lives: its plush pad (lounge display), or the basket (also for plushies in other rooms). */
   source(id) {
     if (!id || !TOYS[id]) return null;
-    if (TOYS[id].plush) return this.room.plush.spotOf(id);
+    const pad = TOYS[id].plush && this.room.plush.spotOf(id);
+    if (pad) return pad;
     const b = this.room.props.spot('toy_basket');
     return b && { x: b.x, y: b.y, w: b.w, h: b.h, topY: b.y - b.h * 0.55 };
   }

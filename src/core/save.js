@@ -65,6 +65,16 @@ const MIGRATIONS = {
     d.version = 8;
     return d;
   },
+  // v9: the plush display moved from the bedroom to the lounge (collection area) with a card binder spot.
+  8: (d) => {
+    const home = d.home || {};
+    if (home.bedroom?.plush_shelf) { (home.lounge ||= {}).plush_shelf = home.bedroom.plush_shelf; delete home.bedroom.plush_shelf; }
+    d.home = home;
+    d.bag = d.bag || {};
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []), ...Object.keys(FURNITURE)])];
+    d.version = 9;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

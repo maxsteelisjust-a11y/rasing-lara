@@ -4,7 +4,8 @@
 // drawn at topScale, at y=bottom at full size. home = where she trots back to (front middle).
 // slots: key = slot type (or give `type` for a second slot of the same kind). x, y = middle of the
 //   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
-//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu, 'bath'). Carpets: w = width in
+//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu, 'bath',
+//   'cards' = card binder, not open yet). Carpets: w = width in
 //   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
 // exits: one per side ('left' / 'right'): to = the room next door ('park' = outside, not open yet). Walking her to
@@ -28,7 +29,6 @@ export const ROOMS = {
       carpet:     { x: 372, y: 566, w: 430, tilt: 0.36, taper: 0.84, default: 'carpet_rose' },
       bed:        { x: 566, y: 448, default: 'den_rose', tap: 'bed' },
       lamp:       { x: 384, y: 470, default: 'lamp_rose', tap: 'lamp' },
-      plush_shelf: { x: 226, y: 456, default: 'plush_shelf_rose', tap: 'toys' },
       toy_basket: { x: 138, y: 650, default: 'basket_rose', tap: 'toys' },
       food_bowl:  { x: 528, y: 652, default: 'food_bowl_rose', tap: 'bowl' },
       water_bowl: { x: 610, y: 646, default: 'water_bowl_rose', tap: 'bowl' },
@@ -48,13 +48,17 @@ export const ROOMS = {
     },
   },
 
-  // Lounge: the cosy room (sofa, TV and egg incubator come later, §4.8). Painted room for now, no slots yet.
+  // Lounge: the cosy room and the collection area (§4.8): plush dolls display under the window, the card binder
+  // in the arched bookcase (placeholder picture until card art exists). Sofa and TV come later.
   lounge: {
     name: 'Lounge', icon: '🛋️',
     day: 'rooms/living_day',
     night: 'rooms/living_night',
     light: 0xfff2f6,
-    slots: {},
+    slots: {
+      plush_shelf: { x: 262, y: 470, default: 'plush_shelf_rose', tap: 'toys' },
+      card_binder: { x: 448, y: 354, default: 'binder_rose', tap: 'cards' },
+    },
     lanterns: [{ x: 128, y: 165, r: 60 }, { x: 610, y: 130, r: 70, soft: true }],
     floor: { left: 70, right: 660, top: 432, bottom: 685 },
     depth: { top: 400, topScale: 0.6, bottom: 705, bottomScale: 1 },
