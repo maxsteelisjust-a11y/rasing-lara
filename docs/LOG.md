@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · C2c Legendary visitor card art
+Did: six card illustrations, Mahito, Vox, Pomni solo, Jax solo, Pierrot and Daddy's Warm Hug. Three native 1774×887 RGB PNGs, two 887×887 squares each. Used the actual friend58 visitor portraits (including Gojo as style reference), duo, mahito_smirk, vox_smug, pierrot_bow, Lara idle and C2a art as visual references. New expressive poses, separate backgrounds, warm golden sparkle treatment. Staged in `assets/incoming/card_visitors/` with layout/crop instructions. Updated wishlist and board; six C2c subjects are also covered for C2b.
+Tested: checked source previews, native dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.
+Open: crop and resize each to 512×512; integrate with the Legendary frame in E4 when needed. Retained the visitors' identifying costume/colour accents, adapted to the game's pastel lit style. Daddy's Warm Hug is a big golden-rimmed pink heart held by hands with Lara nestled in it.
+For Claude: these are for E4, not a blocker for E3. C2a is already available; no game code, assets manifest or card data changed. C2c includes the six overlapping C2b art requests so do not regenerate them.
+Art needed: none for this session; remaining C2b subjects, C4 and C5 when their respective stages need them.
+
 ## 2026-12-20 · Astra · Park dock icons and C3 card extras
 Did: fresh 3-icon park dock atlas (Train, Cups, Visitors; 2172×724 RGBA, reference existing dock art) and C3 atlas (closed pack, pack-open glow, new-card sparkle, sage/sky/lilac/gold rarity gems; 1254×1254 RGBA, 418×418 cells). Staged both in `assets/incoming/park_dock_card_extras/` with layout and cleanup notes. All three owner-requested art tasks for this session now have sources staged.
 Tested: checked source previews, native dimensions and matching local/uploaded Git blob hashes. No runtime/gameplay test.
