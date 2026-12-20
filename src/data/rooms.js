@@ -25,10 +25,10 @@ export const ROOMS = {
     night: 'rooms/bedroom_shell_night',
     light: 0xfff0f5,
     slots: {
-      wall_art:   { x: 366, y: 318, default: 'bedroom_art_moon' },
+      wall_art:   { x: 606, y: 172, default: 'bedroom_art_moon' },
       carpet:     { x: 372, y: 566, w: 430, tilt: 0.36, taper: 0.84, default: 'carpet_rose' },
       bed:        { x: 566, y: 448, default: 'den_rose', tap: 'bed' },
-      lamp:       { x: 212, y: 418, default: 'lamp_rose', tap: 'lamp' },
+      lamp:       { x: 392, y: 398, default: 'lamp_rose', tap: 'lamp' },
       toy_basket: { x: 120, y: 672, default: 'basket_rose', tap: 'toys' },
       food_bowl:  { x: 528, y: 652, default: 'food_bowl_rose', tap: 'bowl' },
       water_bowl: { x: 610, y: 646, default: 'water_bowl_rose', tap: 'bowl' },
@@ -79,7 +79,7 @@ export const ROOMS = {
     light: 0xfff6ea,
     slots: {
       mat:    { x: 350, y: 596, w: 380, tilt: 0.34, taper: 0.86, default: 'mat_butter' },
-      fridge: { x: 206, y: 406, default: 'fridge_rose', tap: 'fridge' },
+      fridge: { x: 302, y: 406, default: 'fridge_rose', tap: 'fridge' },
       stove:  { x: 604, y: 406, default: 'stove_cream', tap: 'cook' },
       table:  { x: 340, y: 580, default: 'kitchen_table', tap: 'cook' },
       stool:  { x: 522, y: 616, default: 'stool_sage' },
@@ -96,14 +96,14 @@ export const ROOMS = {
     },
   },
 
-  // Bathroom: bath, potty and brushing (§4.8). The tub stands in the tiled alcove on the right; the floor in front stays free.
+  // Bathroom: bath, potty and brushing (§4.8). The tub stands in the middle of the room; Lara walks round it.
   bathroom: {
     name: 'Bathroom', icon: '🛁',
     day: 'rooms/bathroom_shell_day',
     night: 'rooms/bathroom_shell_night',
     light: 0xf6f2ff,
     slots: {
-      tub: { x: 598, y: 460, default: 'tub_rose', tap: 'bath' },
+      tub: { x: 404, y: 578, default: 'tub_rose', tap: 'bath' },
     },
     lanterns: [{ x: 40, y: 244, r: 58 }, { x: 270, y: 248, r: 58 }],
     floor: { left: 70, right: 650, top: 470, bottom: 685 },

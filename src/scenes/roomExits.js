@@ -1,13 +1,17 @@
 // Room exits (data/rooms.js `exits`): a soft sign at each way out, doorways Daddy can tap, and the edge slide:
-// when Lara reaches a floor edge while Daddy points past it (tap or hold beyond the floor), or reaches a tapped
-// doorway, the next room slides in (core/scenes.js). Ways to places that are not open yet say so instead.
+// when Lara is near a floor edge while Daddy points at the edge strip (tap or hold there, or past the floor), or
+// reaches a tapped doorway, the next room slides in (core/scenes.js). The strip is generous (ZONE) for rooms that
+// are open; places that are not open yet keep the strict edge and say so instead.
 import { scenes } from '../core/scenes.js';
 import { ROOMS, SOON } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
 import { FONT } from '../minigames/feedback.js';
 
 const SIDES = { left: -1, right: 1 };
-const EDGE = 8;           // how close to the floor edge counts as "at the edge"
+const EDGE = 8;           // how close to the floor edge counts as "at the edge" (places that are not open yet)
+const ZONE = 80;          // open rooms: pointing this far in from the floor edge (and being that near it) is a way out
+const TAP_MIN = [120, 84]; // a sign's tap area is at least this big (width, height)
+const DOOR_PAD = 36;      // doorways can be tapped this far outside the painted door
 const STEP_IN = 110;      // how far she walks into a room after coming in
 
 export class RoomExits {
@@ -21,6 +25,9 @@ export class RoomExits {
   }
 
   exit(side) { return this.room.room.exits?.[side < 0 ? 'left' : 'right']; }
+
+  /** How far in from the floor edge counts as the way out: a wide strip for open rooms, the bare edge otherwise. */
+  reach(side) { return ROOMS[this.exit(side)?.to] ? ZONE : EDGE; }
 
   /** The point she walks to for an exit: its doorway spot, or the floor edge at her height. */
   spotFor(side) {
@@ -39,11 +46,11 @@ export class RoomExits {
     const sign = sc.add.container(at.x, at.y, [bg, t]).setDepth(2600).setAlpha(0.85).setSize(t.width + 24, 34);
     sc.tweens.add({ targets: sign, y: at.y - 6, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     const go = () => this.walkOut(side);
-    sign.setInteractive().setData('tap', go);
+    sign.setSize(Math.max(t.width + 24, TAP_MIN[0]), TAP_MIN[1]).setInteractive().setData('tap', go);
     this.signs.push(sign);
     if (ex.door) {
       const d = ex.door;
-      this.signs.push(sc.add.zone(d.x, d.y, d.w, d.h).setDepth(50).setInteractive().setData('tap', go));
+      this.signs.push(sc.add.zone(d.x, d.y, d.w + DOOR_PAD * 2, d.h + DOOR_PAD).setDepth(50).setInteractive().setData('tap', go));
     }
   }
 
@@ -61,7 +68,8 @@ export class RoomExits {
   /** Where Daddy points (tap or held finger, before it is kept on the floor). */
   aim(raw) {
     const f = this.room.room.floor;
-    this.push = raw.x < f.left - 4 ? -1 : raw.x > f.right + 4 ? 1 : 0;
+    this.push = this.exit(-1) && raw.x < f.left + (this.reach(-1) > EDGE ? ZONE : -4) ? -1
+      : this.exit(1) && raw.x > f.right - (this.reach(1) > EDGE ? ZONE : -4) ? 1 : 0;
     if (!this.push) this.pending = null;
   }
 
@@ -89,7 +97,7 @@ export class RoomExits {
     }
     if (!this.push) return;
     const f = sc.room.floor, edge = this.push < 0 ? f.left : f.right;
-    if (Math.abs(L.x - edge) < EDGE && this.exit(this.push)) this.through(this.push);
+    if (Math.abs(L.x - edge) < this.reach(this.push) && this.exit(this.push)) this.through(this.push);
   }
 
   /** Go through the exit on that side. */

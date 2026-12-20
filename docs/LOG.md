@@ -12,6 +12,16 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Owner tweaks: lamp, exits, fridge, tub
+Did: (owner asked) bedroom lamp moved under the window, right of the bookshelf (wall picture moved up beside the bed, the open
+cage door hid it at the old spot); kitchen fridge moved right so it no longer covers the left lantern; bathroom tub now in the
+middle of the floor (the alcove stays empty); room exits are more generous: in open rooms a tap or held finger within 80 px of
+the floor edge (and Lara within 80 px of it) leads through, the exit signs have a bigger tap area, doorways can be tapped
+36 px outside the painted door. Park (not open yet) keeps the strict edge. All in `data/rooms.js` + `scenes/roomExits.js`.
+Tested: 412x880 headless: all four rooms at full view; tap near the right edge took her bedroom → lounge and kitchen → bathroom;
+no console errors.
+Art needed: none
+
 ## 2026-12-20 · Claude · Session D: Session C art processed + furniture consistency check
 Did: sliced Astra's 11 approved sheets (alpha haze + stray islands cleared, trimmed, WebP; sources removed from the inbox).
 1) Bathroom + lounge now use the new shell pairs (day windows finally show day). Bathroom: tub stands in the tiled alcove,
