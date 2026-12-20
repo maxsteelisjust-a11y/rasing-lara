@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude (chat) · Swearing and crude humour allowed where it fits (owner decision)
+Did: owner said swearing is fine where it makes sense and likes the sharper humour, but wants the overall tone nice. Updated CHARACTERS golden rule 2 (swearing allowed per character, never every line, no slurs, a third of every pool plainly kind), VOICES house rule and SMG4 never-list; added a few in-character swears to the Gojo, Mahito, Vox, Pomni and Jax line pools in `src/data/visitors.js`. Pierrot stays silent.
+Tested: data imports in node. Not tested visually.
+Open: none. Art needed: none.
+
 ## 2026-12-20 · Claude (chat) · Characters back to their original edge (owner decision)
 Did: owner asked to keep every visitor rude/sharp like their originals, Pierrot included. Rewrote CHARACTERS golden rule 2 (original edge allowed, hard lines kept: nothing sexual, no real harm to Lara or animals, no gore, no self-harm, mild swearing only), each visitor's "Edge allowed / Never" line, Pierrot's section (possessive, jealous, clingy devotion, played as creepy-cute dark comedy) and the VOICES house rule. Rewrote the line pools of Gojo, Mahito, Vox and Pierrot in `src/data/visitors.js` plus a few meeting lines in `src/data/meetings.js` (data only, no logic).
 Tested: data files import cleanly in node; every line is 14 words or fewer. Not tested visually in the game.
