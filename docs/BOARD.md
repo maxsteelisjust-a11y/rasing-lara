@@ -3,7 +3,8 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Visitor pose kit Tier 1: Pomni solo + Jax solo + SMG4 (full moments list) — `docs/ART_WISHLIST.md` "Visitor pose kit"; Tier 2 (gap-fill for Gojo, Mahito, Vox, Pierrot) after — Round 1 source art staged in `assets/incoming/visitor_poses_round1/`; Claude to process; Round 2 source art staged in `assets/incoming/visitor_poses_round2/` (21 Dec); Claude to process; Round 3 approved by owner (21 Dec), Astra in progress
+- [x] [Astra] Visitor pose kit Tier 1: Pomni solo + Jax solo + SMG4 — 54 standard pose sources across all 9 sheets staged in `assets/incoming/visitor_poses_round1/`, `visitor_poses_round2/` and `visitor_poses_round3/`; Claude to slice/process (21 Dec)
+- [ ] [Astra] Visitor pose kit Tier 2 gap-fill for Gojo, Mahito, Vox and Pierrot — `docs/ART_WISHLIST.md` "Visitor pose kit"; not started; wait for owner's next task
 - [x] [Astra] SMG4 art set (portrait + 5 poses, 3 head icons, Legendary card art, buffering ring + flash fx, plush) — source art staged in `assets/incoming/visitor_poses_round1/`; Claude to process
 - [ ] [Code, Sonnet Medium] Add SMG4 once his art is processed: `visitors.js` entry + `meetings.js` meeting + `HOMES.glitch_studio` + `cards.js` card, all specified in `docs/CHARACTERS.md` section 7, VOICES.md and CARDS.md
 - [x] [Astra] Moonlit Circus owner-approved wine/gold lighting revision + Lantern Lane and Willow Bridge — all four sources staged in the two Circus inbox folders

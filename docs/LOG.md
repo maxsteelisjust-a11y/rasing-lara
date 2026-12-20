@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Astra · Visitor pose kit Tier 1 Round 3 (source art complete)
+Did: owner approved Round 3. Created three native 1254×1254 transparent sheets (Pomni solo, Jax solo, SMG4), each crouch/pet, sit/rest, sleepy, farewell and two signature poses. Pomni panic + theatrical bow; Jax prank grin + treat-jar swap; SMG4 low-angle filming + focused laptop edit. Staged three PNGs and README in `assets/incoming/visitor_poses_round3/`. Tier 1 now has all 54 standard moment sources across 9 sheets; SMG4 extras remain in Round 1. Board and wishlist updated; no game code/manifest edits.
+Tested: visually checked the pose order, scale and anatomy; verified the PNG dimensions, RGBA and matching uploaded Git blob hashes. Not tested in game.
+For Claude: slice and clean alpha fringes; keep sit and crouch proportionally smaller and grounded like standing poses. Petting has no baked puppy: place the game Lara beside the extended hand (Pomni/Jax face right; SMG4 reaches left). README lists every cell. Second signatures are visual choices only, not added mechanics.
+Art needed: Tier 2 gap-fill, additional dialogue heads, and later tiers as requested; none started.
+
 ## 2026-12-21 · Astra · Visitor pose kit Tier 1 Round 2
 Did: owner approved Round 2. Created three native 1254×1254 transparent six-pose sheets (Pomni solo, Jax solo, SMG4), each laugh/tease, shy/sad, surprised, liked gift, disliked gift, play. Read Claude's character notes and did brief public character research; made the individual poses more expressive. Pomni juggles, Jax sets up a harmless prank, SMG4 throws his camera-flash fetch ball. Corrected an extra hand in the first SMG4 render before staging only the corrected version. Staged three PNGs plus README in `assets/incoming/visitor_poses_round2/`. Board and wishlist updated; no game code/manifest edits.
 Tested: visually inspected six poses and cell ordering, checked native dimensions and RGBA, verified uploaded blob hashes. Not tested in game.
