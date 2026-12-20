@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · P1 + C1 priority park and card sources
+Did: owner requested only P1 and C1 first to conserve credits. Generated matching native 1254×1254 day/night park scenes (town exit left, meadow right, open lawn) and seven card designs in two PNG atlases (water, fire, grass, light; dark, star rarity, back). Staged four PNGs and a layout README in `assets/incoming/park_priority/`. Card cells normalized to 700×980 from smaller native generated atlases.
+Tested: inspected previews, verified image dimensions and uploaded Git blob hashes. No runtime edits or phone gameplay test.
+Open: Claude still needs to process sources; card-window transparency contains haze/stray pixels, and frame anchors must be aligned. Validate P1 exit anchors and day/night swap in E1.
+For Claude: P1 is ready for the normal art-inbox processing pass; follow `docs/PARK_PLAN.md` Stage E1 only. C1 can wait until the collecting stage; see the inbox README. Keep older art until replacement is verified.
+Art needed: P2, P3, C2, C3 deferred at owner's direction.
+
 ## 2026-12-20 · Claude · Owner tweaks: lamp, exits, fridge, tub
 Did: (owner asked) bedroom lamp moved under the window, right of the bookshelf (wall picture moved up beside the bed, the open
 cage door hid it at the old spot); kitchen fridge moved right so it no longer covers the left lantern; bathroom tub now in the

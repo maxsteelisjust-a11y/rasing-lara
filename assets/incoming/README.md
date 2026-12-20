@@ -5,7 +5,7 @@ resize, convert to webp, name, file under assets/<group>/, add to manifest.js, c
 ART_GUIDE.md, then delete the source from this folder. Use what helps the game; skip what doesn't.
 Never use the DARK versions on any sheet (Light Lara only).
 
-The inbox is empty. Drop new art here (or in a dated subfolder with its own README) for the next session to process.
+**Waiting (Astra, 20 Dec):** `park_priority/` contains P1 park day/night (native 1254×1254 each) and C1 two card-frame sheets (seven 700×980 cells, resampled from smaller native art). See the folder README for atlas order, alpha cleanup and path anchors. Process P1 for Stage E1 first; keep C1 until the card stage. P2/P3/C2/C3 deferred to save credits.
 
 ### Processed (Session D, Dec 2026, Claude)
 Astra's approved Session C sources (`session_c_art/`, 11 PNGs) are in the game and the sources were removed (git history

@@ -109,5 +109,6 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   alcove; lounge TV + sofa + plush display + moon card binder, pink-lilac bookcase as 2nd plush style). Sponge, shower
   nozzle, foam/empty tub, cooking pot, cake tin, steam fx in bath/cooking; food + dish pictures in Market/menu; picture
   icons in dock + tap ring (`ui/icon.js`); Journal cover + paper. New props' outlines softened to the bedroom look. Save v11.
-- Next: potty, sleep via lamp + dreams, petting zones; then the park (DESIGN §15 step 3).
+- Astra (20 Dec 2026): P1 park day/night and C1 seven card-frame designs staged in `assets/incoming/park_priority/`; source-only, see README for sizes and card transparency cleanup. Owner prioritised these two tiers only.
+- Next (owner priority): park Stage E1 in `docs/PARK_PLAN.md`; P1 source ready for processing. Other care tasks remain on the board.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

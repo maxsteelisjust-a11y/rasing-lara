@@ -65,10 +65,10 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
   bare apart from the tub; house polish (before potty).
 
 ## Park pack + Cards (owner 20 Dec 2026; full table with sizes in docs/PARK_PLAN.md "Art needed")
-- [ ] P1 Park scene DAY + NIGHT, 1254x1254, path left (town) + right (meadow), scenery continues across edges, clear lawn
+- [ ] P1 Park scene DAY + NIGHT, 1254x1254, path left (town) + right (meadow), scenery continues across edges, clear lawn — SOURCE STAGED (Astra, 20 Dec): `assets/incoming/park_priority/park_day.png` and `park_night.png`; E1 processing pending.
 - [ ] P2 Training props (hurdle, tunnel, cones, mat, poles, signpost), 400 px, 3x3 sheet
 - [ ] P3 Dig + loot (sparkle crack + 8-frame fx, soil mound, 3 seed packets, buried chest closed/open), 300 px
-- [ ] C1 Card frames: 5 elements + star rarity + card back, portrait 700x980, empty art window, empty stat banners
+- [ ] C1 Card frames: 5 elements + star rarity + card back, portrait 700x980, empty art window, empty stat banners — SOURCE STAGED (Astra, 20 Dec): two sheets in `assets/incoming/park_priority/`, 700×980 cells resampled from smaller native output; clean art-window alpha and align anchors before processing.
 - [ ] C2 Card art: 12 starter illustrations, 512 px square (Lara, Gojo orb, Mahito, Vox, Pomni, Jax, Pierrot, butterfly, hedgehog, bunny, fox, moon sprite)
 - [ ] C3 Card extras: closed card pack, pack-open glow, new-card sparkle, 5 element icons, 3 rarity gems, 256 px
 
