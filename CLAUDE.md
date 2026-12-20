@@ -103,5 +103,6 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   Bedroom/kitchen/bathroom re-spaced (owner: basket front-left, lamp back-left). Plush display + card-binder spot
   moved to the lounge. Zoom is a slider (50–100%). DESIGN §12 UI: slim top bar, need bubble by Lara, zone dock,
   tap-Lara ring, Journal book (Settings + diary inside). Minigame Ready/Go line + praise above finger/Lara. Save v10.
+- Astra (Dec 2026): all approved Session C art sources staged in `assets/incoming/session_c_art/` (4 room shells + 50 sprite/FX elements); layout/IDs and integration notes in the folder README.
 - Next: potty, sleep via lamp + dreams, petting zones; lounge furniture; then the park (DESIGN §15 step 3).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

@@ -3,7 +3,6 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Produce owner-approved Session C art board: bathroom/lounge shells, house/care/cooking props, food/drinks, dock/ring icons and Journal sources — art inbox
 - [x] [Claude] Session C UI pass + fixes: slim top bar, zone dock (docs in DESIGN §12), tap-Lara ring, bubble needs, Journal book, zoom slider, furniture spacing, house lighting bug, minigame Ready/Go + praise placement, plush dolls to the lounge
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 
@@ -31,6 +30,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Astra] Produced approved Session C art batch: 4 room shells + 50 sprite/FX elements in 7 sheets, staged in the art inbox (Dec 2026)
 - [x] [Claude] Session B (Dec 2026): art inbox processed (kitchen shells + fridge/stove states, table/stool, 3 lamps on/off, 3 wall art, 12 care items, trot/tug poses); bedroom lamp + wall art slots
 - [x] [Claude] Minigame engine + feedback kit + 5 mechanics (ring, stir, rub, hold, trace), all minigames as data, Practice in Settings (Dec 2026)
 - [x] [Claude] Room exits: doors + edge slide bedroom ↔ lounge ↔ kitchen ↔ bathroom, Map sheet, "Park opens soon" (Dec 2026)

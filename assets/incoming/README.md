@@ -5,10 +5,11 @@ resize, convert to webp, name, file under assets/<group>/, add to manifest.js, c
 ART_GUIDE.md, then delete the source from this folder. Use what helps the game; skip what doesn't.
 Never use the DARK versions on any sheet (Light Lara only).
 
-Nothing is waiting here right now (Dec 2026). Drop new art in this folder with a line in the table below.
+**New Session C approved production sources are waiting** in `session_c_art/` (20 Dec 2026). See its README for exact layouts, data IDs, scaling and integration notes.
 
 | File | What it is | Suggested use |
 |---|---|---|
+| `session_c_art/` | 4 bathroom/lounge day/night shells, 9 furniture/care/cooking props, 8 steam frames, 11 Market/drink icons, 4 meals, 16 dock/ring icons, Journal cover and paper | Owner-approved full-size production sources. Slice, clean alpha, convert and integrate; see folder README. |
 
 ### Processed (Session B, Dec 2026, Claude)
 Square kitchen shell pair → `rooms/kitchen_shell_day/night` (1024). Kitchen furniture → `furniture/kitchen_table`,
