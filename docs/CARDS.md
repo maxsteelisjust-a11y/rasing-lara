@@ -51,8 +51,8 @@ special because of what it *does*, not because its numbers are huge.
 | **Duo** | Pomni and Jax: both in play = each +1 Power |
 A card's effect is written as data (`when: onPlay | startTurn`, `kind`, `amount`, `target`), so new cards need no new code.
 
-## 5. The first set: "Park Friends", 32 cards
-Counts: **12 Common, 8 Rare, 4 Epic, 8 Legendary** (6 visitors + 2 specials). Wave 1 (marked **W1**) is the first 12:
+## 5. The first set: "Park Friends", 33 cards
+Counts: **12 Common, 8 Rare, 4 Epic, 9 Legendary** (7 visitors + 2 specials). Wave 1 (marked **W1**) is the first 12:
 enough for digging, the binder and a first small deck; the rest (W2) arrives with the duels and visitors.
 Numbers are P/H = Power/Heart.
 
@@ -92,7 +92,7 @@ Numbers are P/H = Power/Heart.
 | Rose Fairy | Friend | 3 | 2/3 | Start of your turn: a friend gets **+1 Heart**. | |
 | Wishing Star | Move | 4 | – | **Draw 3.** | |
 
-### Legendary (8): the visitors and two special things
+### Legendary (9): the visitors and two special things
 | Card | Type | ★ | P/H | Text | How you get it | |
 |---|---|---|---|---|---|---|
 | **Gojo** | Friend | 5 | 6/6 | **Zoomies.** "Throws a sparkly orb right away." | friendship 4 hearts | W1 |
@@ -102,10 +102,12 @@ Numbers are P/H = Power/Heart.
 | **Pomni** | Friend | 2 | 1/4 | When played: **heal 3** to a friend. **Duo.** | friendship 4 hearts | |
 | **Jax** | Friend | 3 | 4/3 | When played: an enemy friend is **Sleepy**. **Duo.** | friendship 4 hearts | |
 | **Pierrot** | Friend | 4 | 4/5 | Start of your turn: a friend gets **+1 Heart**. | friendship 4 hearts | |
+| **SMG4** | Friend | 3 | 2/4 | When played: **draw 1**, and a friend gets **+2 Power** this turn. "Take two!" | friendship 4 hearts (added 20 Dec) | |
 | **Daddy's Warm Hug** | Move | 5 | – | **Heal 4** to Lara and every friend you have. | special quest: a 7-day care streak | |
 
 Visitor cards come at **4 hearts** (heart scene 4, DESIGN §7) because that is reachable in the first week or two and
-a cosy game should hand out its stars generously. The plush toys keep their existing quest rewards.
+a cosy game should hand out its stars generously.
+*SMG4's budget check: cost 3 gives 2×3+1+3 = 10; stats 2+4 = 6, so the effect is worth 4 (draw 1 about 2, +2 Power this turn about 2). Same shape as Vox (draw 2).* Data (when his art exists): `smg4: { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. "Take two!"', wave: 2, source: 'SMG4’s friendship (4 hearts)', effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] }`. Do not add before `cards/art_smg4` exists: the binder shows every card as a silhouette and would show a broken picture. The plush toys keep their existing quest rewards.
 
 ## 6. Lara, the hero
 - **Lara is the hero card** (not collectible: always yours). She has **Hearts**: 15 as a puppy, 18 young, 20 grown
@@ -184,7 +186,7 @@ friendship is ever lost. Running away from a wild duel ("Run along!") is always 
 
 ## 9. Where it lives in the game
 - **Lounge = collection area.** Tap the **card binder** or the lounge dock's **Cards** button: the **Collection page** in
-  the Journal (grid by rarity, locked cards are soft silhouettes, "7/32", a "!" for new cards, long-press to read).
+  the Journal (grid by rarity, locked cards are soft silhouettes, "7/33", a "!" for new cards, long-press to read).
 - **Deck screen** (same page, a tab): 3 deck slots, Auto-fill, Lara's hero power picker.
 - **Duels:** from the Visitors dock (park), wild encounters on trails (DESIGN §6.2: the swirl "Lara sniffed out danger!"),
   cups in the Arena. Never random while she is on the way home or hungry; Track skill lowers the chance (DESIGN §6.2).

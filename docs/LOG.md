@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude (chat) · SMG4 added to the character standard (docs only)
+Did: researched SMG4 (Wikipedia stub, TV Tropes, fan wikis; confidence low to medium) and wrote his full sheet (`docs/CHARACTERS.md` section 7: canon core, Lara's-world version, voice, likes, relationships, never-list, heart ladder, quests, data spec), line pools in `docs/VOICES.md`, a meeting in DESIGN 7.1 (the park "buffers" after day 6 and 2 digs), a Legendary card "SMG4" in `docs/CARDS.md` (cost 3, 2/4, draw 1 + a friend gets +2 Power; budget checked) and the counts (33 cards, 9 Legendary). Art list in the wishlist, a photo-shoot idea in IDEAS.
+Tested: none needed (docs only). No game code or data changed on purpose: a card or visitor entry without art would show a broken picture in the binder.
+Open: owner to confirm she meant SMG4 (not Mario) and to attach reference screenshots for Astra. Code adds the data once art is processed.
+For Astra: SMG4 list is in the wishlist (section SMG4). For Code: spec is in CHARACTERS.md section 7 ("Data spec").
+Art needed: SMG4 set (see wishlist).
+
 ## 2026-12-20 · Astra · Moonlit Circus approaches (Lantern Lane and Willow Bridge)
 Did: scene 2 Lantern Lane and scene 1 Willow Bridge, two native 1254×1254 RGB PNGs, generated against the owner-approved remade Tent Gate. Matched the same night sky, warm gold lantern pools, lush natural shadows and burgundy/cream/gold accents. Lane has vendor cart, lamp post, flower borders and the tent in the distance; bridge has willow, stream, central wooden crossing and separate stepping-stone route. Both have a broad centered approach path from the lower foreground. Sources in `assets/incoming/moonlit_circus_approaches/`; revised Gate and Stage already in `assets/incoming/moonlit_circus_small/`. All four backgrounds delivered, no code or manifest edited.
 Tested: inspected previews, native dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.

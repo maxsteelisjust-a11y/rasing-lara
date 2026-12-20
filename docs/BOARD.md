@@ -3,6 +3,8 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] SMG4 art set (portrait + 5 poses, 3 head icons, Legendary card art, buffering ring + flash fx, plush) — list in `docs/ART_WISHLIST.md` section SMG4
+- [ ] [Code, Sonnet Medium] Add SMG4 once his art is processed: `visitors.js` entry + `meetings.js` meeting + `HOMES.glitch_studio` + `cards.js` card, all specified in `docs/CHARACTERS.md` section 7, VOICES.md and CARDS.md
 - [x] [Astra] Moonlit Circus owner-approved wine/gold lighting revision + Lantern Lane and Willow Bridge — all four sources staged in the two Circus inbox folders
 - [x] [Astra] Moonlit Circus small zone art — Tent Gate + Stage source staged in `assets/incoming/moonlit_circus_small/`; after E5
 - [x] [Astra] 18 visitor dialogue head icons (6 visitors × neutral/happy/annoyed) — source staged in `assets/incoming/visitor_dialogue_heads/`

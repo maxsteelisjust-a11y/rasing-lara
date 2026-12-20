@@ -254,6 +254,7 @@ signature mini-activity and a plush reward. **Each visitor's Legendary card** ar
 | **Vox** | vain TV showman, glitchy when annoyed | "Lara Live" performance show, sells premium items |
 | **Pomni & Jax** | Pomni anxious & sweet, Jax smug prankster | circus minigames, chaos events |
 | **Pierrot** | theatrical gentle clown | juggling, gifts, storytelling |
+| **SMG4** | frazzled, sarcastic, loyal director who films everything | photo shoots ("Blooper reel"), "Take two!" fetch, props quests |
 
 Visitors appear by day/location/progress. First visitor arrives when the Park unlocks.
 **Who they are:** `docs/CHARACTERS.md` (personalities, likes, never-lists, heart ladders); **how they talk:** `docs/VOICES.md`.
@@ -271,6 +272,7 @@ scene where Lara helps). After meeting, each gets a **home zone** that is telepo
 | **Mahito** | Found | about day 5, after her first dig: a toy goes missing | paw-print clue trail (uses Track/sniff), a giggle, he pops out of a hollow | the Prank Burrow (under a big tree in the park) |
 | **Vox** | Arrives | first time Lara turns on the lounge TV after day 4 (later: buying a TV in town) | the screen fuzzes and his face appears and invites her to "Lara Live"; next day he is in the park | the Lara Live studio (a TV-set zone) |
 | **Pierrot** | Event | about day 3, in town (stand-in before the town exists: the park gate) | a big grumpy goose is honking at a lonely clown, Lara barks it away; he bows, silently adores her, and later invites her to the circus | the Moonlit Circus (below) |
+| **SMG4** | Event | park, after day 6 and 2 digs | the park freezes with a spinning blue "buffering" ring; Lara barks it back to life; he pops up from behind a laptop, "Nobody touch the park!" and asks to film her | SMG4's Edit Bay (a studio of screens, later) |
 | **Pomni + Jax** | Found | after Pierrot reaches 2 hearts, "a circus tent has appeared" | Pomni hides behind the tent and needs a quiet minigame to coax her out; Jax is caught pranking on the roof | the circus caravan |
 Rules: events are **never missable** (they wait until the trigger is met, then show a "!"); **no fear or danger** (the goose is
 silly); every meeting gives a small reward and a first heart; the first meeting is a short scene (4-8 bubbles) plus at most one tiny minigame.
@@ -293,17 +295,17 @@ enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (
 Hatching companions and egg incubators are **scrapped**. Fighting is a **collectible card game** with the gentleness of a
 cosy game: short duels, no gore, nothing is ever lost. **Full design: `docs/CARDS.md`** (card list, numbers, rules, odds,
 art list). Decisions (design session, 20 Dec 2026):
-- **No elements.** Cards have **rarity**: **Common, Rare, Epic, Legendary**. **Legendary = the six visitors** (Gojo, Mahito,
-  Vox, Pomni, Jax, Pierrot, each given at **friendship 4 hearts**, never random) **plus two special things**: **Moon Sprite**
+- **No elements.** Cards have **rarity**: **Common, Rare, Epic, Legendary**. **Legendary = the seven visitors** (Gojo, Mahito,
+  Vox, Pomni, Jax, Pierrot, SMG4, each given at **friendship 4 hearts**, never random) **plus two special things**: **Moon Sprite**
   (win the Moon Cup) and **Daddy's Warm Hug** (a 7-day care streak). Legendaries never come from digs or packs.
 - **Three card types:** **Friend** (Power + Heart, stands in a lane), **Move** (a one-off trick), **Gift** (a bow or bell that
   stays on a friend). Cost in **Stars ★** (1–6). Effects come from a short word list (Zoomies, Fluffy, Heal, Boost, Draw,
   Sleepy, Swap, start-of-turn, Duo), all written as data.
 - **Stat scale:** budget = 2 × cost + 1 + rarity bonus (Common 0, Rare 1, Epic 2, Legendary 3). Rarer cards win by what
   they *do*, not by huge numbers.
-- **First set "Park Friends": 32 cards** (12 Common, 8 Rare, 4 Epic, 8 Legendary). The first 12 (wave 1: bunny, butterfly,
+- **First set "Park Friends": 33 cards** (12 Common, 8 Rare, 4 Epic, 9 Legendary). The first 12 (wave 1: bunny, butterfly,
   hedgehog, duckling, mouse, Happy Hop, Cosy Bow, fox, owl, Starlight Stag, Gojo, Moon Sprite) arrive with digging; the
-  other 20 with the duels and visitors. The first dig finds a **Starter Deck** of 10 Commons.
+  other 21 with the duels and visitors. The first dig finds a **Starter Deck** of 10 Commons.
 - **Lara is the hero:** 15 Hearts (18 young, 20 grown). Hero power **Cuddle** (1★, heal 2) from the start; **Moon Energy**
   (2★, a friend gets +1/+1 for good) **taught by Gojo** (friendship 6 hearts).
 - **Duel (about 3–5 min):** deck of 10, 3 lanes per side, hand limit 5, Stars grow 1 → 5 a turn. Play friends into lanes,
@@ -461,7 +463,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - **Achievements** wall with badge art (exists).
 
 ## 17. Open questions
-- Card game: rules and the first 32 cards are decided (§8, docs/CARDS.md); still open: playtest numbers, 3 vs 4 lanes, pack price, final card art.
+- Card game: rules and the first 33 cards are decided (§8, docs/CARDS.md); still open: playtest numbers, 3 vs 4 lanes, pack price, final card art.
 - Exact order of zone art and which visitor lives in which zone.
 - Does Daddy appear on screen (hand only like `hand62`, or a character)?
 - Additional visitors to add later.

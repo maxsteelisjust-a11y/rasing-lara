@@ -78,6 +78,16 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [ ] C4 Duel table (later, with the duels): board backdrop 1254x1254, a cosy picnic blanket or rug with 3 soft lane slots per side, day look (night optional)
 - [ ] C5 Duel UI pieces (later): Power icon, Heart icon, Star gem (full/empty), Cuddle icon, Moon Energy icon, End-turn button, Hint icon, lane glow, 256 px, 4x4 on one image
 
+## SMG4 (owner request 20 Dec 2026; see docs/CHARACTERS.md section 7). Needed before he can go in the game
+Owner attaches reference screenshots of SMG4 in the ChatGPT chat (the official look changed over time). Keep his signature: blue cap, white
+overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Recolour to our soft pastel palette (periwinkle blue, cream, a little pink), never grim. About 1.7x Lara's height.
+- [ ] Portrait like the other visitors (`friend58_*` style, full body, neutral, friendly) + 5 poses on one sheet: idle, wave, **filming** (camera or phone raised), celebrate (thumbs up), **startled** (peeking from behind a laptop, used in his meeting).
+- [ ] 3 dialogue head icons, 128 px pixel heads, transparent: neutral, happy, annoyed (sigh face). Same style as the other 18.
+- [ ] Legendary card art, 887x887 tile, the same gold/special look as the other visitor Legendaries: SMG4 holding a clapperboard, warm glow, gold sparkles, simple background. Name on the card: SMG4.
+- [ ] FX sheets (8 frames 96x96 each): a blue **buffering ring** (a soft spinning loading circle) and a **camera flash** pop.
+- [ ] Plush toy: SMG4 plush, same size and style as the Gojo plush (`visitors/gojoPlush`).
+- [ ] Later, low priority: a gold **director's chair** decoration (heart 10 reward) and the **Edit Bay** zone (a cosy studio of glowing monitors, one lighting).
+
 ## Moonlit Circus zone (owner mockup 20 Dec 2026, see DESIGN §7.2; after E5, not urgent)
 - [ ] PRIORITY ORDER (owner: the scenes flow 1>2>3>4, 3+4 alone is enough to start): first Tent Gate + Stage (2 images), then Lantern Lane, then Willow Bridge. The path must continue across the edges between scenes. 4 scenes in the owner's composition: Willow Bridge (stream, stepping stones, wooden bridge, big weeping willow), Lantern Lane (vendor cart, lamp post, path to the tent in the distance), Tent Gate (striped big top entrance, banners, red carpet), The Stage (inside: curtains, spotlights, round rug, two drums). 1254x1254 each, ONE lighting (warm evening), no night/day pair. — SOURCE STAGED (Astra, 20 Dec): scenes 3 and 4 (native 1254×1254 each) in `assets/incoming/moonlit_circus_small/`. Remade in the owner-approved burgundy and gold style (20 Dec); scenes 1 and 2 are also SOURCE STAGED (Astra, 20 Dec) in `assets/incoming/moonlit_circus_approaches/`. All four backgrounds are delivered.
 - [ ] CIRCUS PALETTE (owner correction, 20 Dec): use the owner's burgundy/wine-red and antique gold reference with deep blue-violet moonlight, amber lantern pools, warm stage spotlights and reflective walnut floor. Preserve detailed pixel-storybook rendering, cozy rather than horror. This is a circus-specific exception to the usual pastel environment palette. The prior pastel Gate/Stage sources have been replaced in place; Lantern Lane and Willow Bridge have now been generated in the same palette and lighting.

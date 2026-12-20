@@ -1,5 +1,5 @@
 # Visitor character sheets: who they are, and who they are in Lara's world
-Owner request (20 Dec 2026): keep the six visitors consistent with how they normally are, but safe and cosy for a
+Owner request (20 Dec 2026): keep the visitors consistent with how they normally are, but safe and cosy for a
 puppy game. Read this together with `docs/VOICES.md` (the line standard) before writing ANY visitor text, quest,
 heart scene or card. Researched from public wiki and fan-reference summaries (see Sources at the end); everything below is
 written in our own words. Private, never-published fan project.
@@ -8,7 +8,7 @@ written in our own words. Private, never-published fan project.
 shows up in a cosy game (we adapt this). *Never* = things we leave out. *Heart ladder* = what opens up at 2/4/6/8/10
 friendship hearts (DESIGN §7). A line or scene that breaks the "Canon core" is wrong; a line that breaks "Never" is wrong.
 
-## The golden rules for all six
+## The golden rules for all seven
 1. **Recognisable first.** Someone who knows the original should smile and say "that's so them".
 2. **Soft edges.** The dark parts of the originals (violence, horror, cruelty, obsession) never appear. We keep the
    *flavour* (teasing, tricks, vanity, nerves), not the harm. Nobody hurts, scares for real, or tricks Lara cruelly.
@@ -129,10 +129,57 @@ smile. 8 acts out a short story with puppets (tiny picture-bubble scene). 10 spe
 
 ---
 
+## 7. SMG4 (the SMG4 web series): the frazzled director
+*Added 20 Dec 2026 at the owner's request (someone asked for him). He is **not** Mario: SMG4 is Mario's blue-capped friend and the
+show's title character. If the owner meant Mario himself, he can be added the same way (see "Mario" below).*
+**Canon core:** the title character and "author surrogate" of a long-running comedy web series that began as Super Mario 64
+machinima (2011). A blue-capped, overalls-wearing video-maker who loves memes and treats the world like footage to edit. He is the
+**exasperated "sane one"** in a gang of absurd friends: dry, sarcastic, quick to sigh, but loyal to the bone and quietly
+protective of Mario, who is sweet, dim and obsessed with spaghetti. Flaws: perfectionist, worries whether his videos are any good,
+cranky when his plans fall apart. Voiced by the series' creator, with a casual, energetic, slightly Australian way of talking.
+**In Lara's world:** the **director / cameraman**. He turns up with a camera and a laptop to film "Lara's Bloopers", because Lara
+is the first actor who actually **hits her mark** (she sits when told, unlike his friends). His "meme powers" show as harmless
+**glitch sparkle**: a blue **buffering ring** that freezes the park for a second, a duck that "replays" its waddle, a camera flash.
+Nothing he does hurts or deletes anyone. Mario is a **running gag, never a visitor** ("Mario's busy. Spaghetti. Don't ask.").
+**Voice:** dry, quick, a little frazzled, jokes at his own expense; film-set words ("rolling", "take two", "that's a wrap",
+"cut"). Calls her "Lara" or "legend". About 12 words a bubble like everyone. Sighs in text ("Okay, okay.") but is never mean.
+**Likes:** bone biscuits, berries, treat jars (snacks between takes), a perfect shot, being told his video was good (a gift of
+any snack counts as "craft services"). **Dislikes:** carrots, flour mess near the camera (my guesses; nothing canon), shaky footage,
+people walking into his shot. *(Food likes are mine; the sources do not say.)*
+**Relationships:** **Mario** (offstage gag, his best friend and constant headache). **Vox**: rival media makers, a TV showman
+against a video director; they trade friendly digs about whose show is better. **Pierrot**: "best actor I ever had: no ad-libs, no
+complaints." **Gojo**: "he makes every shot look like a trailer, and he knows it." **Pomni**: fellow worrier, gets along instantly.
+**Jax**: "reminds me of my friends, which is a problem." **Mahito**: wary, "nobody film that."
+**Never:** crude or edgy meme humour (the original series is rated TV-14 and can be rude; we keep only the dry, exasperated
+director), swearing, the series' darker storylines (deaths, grief, lawsuits), slapstick that hurts anyone, "reality-editing" that
+is scary, romance or shipping, telling Lara she is in a game, real brand or meme jokes that need explaining.
+**Heart ladder:**
+2 asks "can I film you?" and shows her first **blooper** (a clip of her mid-sneeze): "Okay, that's gold." (a Rare card).
+4 hands over his **Legendary card**, "Director's Cut": "Every good video needs a star. Take two!"
+6 **behind the scenes**: shows his editing screen, admits his friends never hit their marks, Lara does it first try (an Epic card).
+8 a quiet bench moment: he confesses he worries his stuff isn't good enough; Lara wags; "Thanks, legend. Best review I ever got."
+10 he dedicates a short film, "**Lara: The Movie**", premiered on the lounge TV with every friend watching (a group event; needs the
+group-event system, so for now it is a Journal page and a gold director's-chair decoration).
+**How he is met:** the park **buffers** (a spinning blue ring freezes it for a second) after day 6 and two digs; Lara barks it
+back to life, and he pops up from behind a laptop: "Nobody touch the park! ...Oh. Hi. A dog." (DESIGN §7.1). **Home:** SMG4's Edit
+Bay, a tiny studio of glowing screens (later zone, teleportable from the Map).
+**Activity:** a **photo shoot** (proposed, `docs/IDEAS.md`): Lara poses on cue and the pictures fill a "Blooper reel" Journal page.
+Until the owner approves it, his play is plain data, a fetch called "Take two!" with a camera-flash ball (same as the orb system).
+**Quests (3, like Gojo):** *Hit your mark* (Sit/Wait/Paw level 1), *Craft services* (give a bone biscuit), *Props department* (dig two
+sparkly spots). Reward at the end: an **SMG4 plush** (needs art).
+**Data spec (for Code, when the art is processed; do not add before the art exists, a missing picture shows as a broken card in the binder):**
+`name 'SMG4'`, `zone 'park'`, `hours 12:00-20:00`, `spot [330, 590]`, `size 1.7` (a bit smaller than Gojo's 1.9), `bubble '#dcf6f2'` (soft aqua),
+`likes ['biscuit','berries','treats']`, `dislikes ['carrot','flour']`, hearts 2 → `wise_owl`, 4 → card `smg4`, sprites idle / wave /
+filming / celebrate / startled. Meeting + home + lines are in `docs/VOICES.md` and DESIGN §7.1. Card: see `docs/CARDS.md`.
+**Confidence: low to medium.** The sources were a Wikipedia stub, TV Tropes pages and several fan-wiki and AI-character-card pages, so
+the broad personality (sarcastic, exasperated "only sane man", loyal to Mario, meme and video obsessed) is consistent, but the
+exact catchphrases, hat emblem and outfit details are not confirmed. The owner should check the look against the reference
+screenshots when attaching them for Astra.
+
 ## How each one is met (summary; full table in DESIGN §7.1)
 Gojo: appears when the meadow gate stops her. Mahito: missing-toy clue trail. Vox: the lounge TV switches on. Pierrot: Lara
 shoos a grumpy goose off a lonely clown (replaces canon's "defending him in town"; his devotion starts here). Pomni and
-Jax: found at the circus after Pierrot's second heart. Meeting scenes use the same voice rules as everything else.
+Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" after day 6 and two digs; Lara barks it back to life. Meeting scenes use the same voice rules as everything else.
 
 ## Duo and group dynamics (for the Visitors screen and group events)
 | Pair | Dynamic |
@@ -142,18 +189,22 @@ Jax: found at the circus after Pierrot's second heart. Meeting scenes use the sa
 | **Gojo + Mahito** | Playful wariness only. Gojo: "I'm watching you." Mahito: "Hee hee." |
 | **Vox + Pierrot** | Show host and silent performer; Vox talks, Pierrot steals the applause. |
 | **Gojo + Vox** | Two egos sharing a stage. Funny, never mean. |
+| **SMG4 + Vox** | Rival show makers: a TV host against a video director. Friendly digs about whose show is better. |
+| **SMG4 + Pierrot** | The director has found his dream actor: silent, no ad-libs. Pierrot bows at every "action". |
+| **SMG4 + Gojo** | Gojo photobombs every shot; SMG4 sighs, "you make everything look like a trailer". |
+| **SMG4 + Pomni / Jax** | Pomni and he swap worry stories; Jax is "my friends, but worse". They star in circus "bloopers". |
 
 ## Writing checklist (run it on every line)
 - Does it fit in 12 words? Could only that visitor say it? (Swap names: if it still works, rewrite.)
 - Is there a hint of the flaw and a hint of warmth?
 - Is it kind to Lara, even if it teases?
 - No spoilers, no harm, no scary or adult content, no dark backstory.
-- Is the pet name right? Pomni: Lara. Jax: fluffball. Gojo: Lara / kiddo. Mahito: little one. Vox: darling. Pierrot: little star.
+- Is the pet name right? Pomni: Lara. Jax: fluffball. Gojo: Lara / kiddo. Mahito: little one. Vox: darling. Pierrot: little star. SMG4: Lara / legend.
 
 ## Art notes for portraits and card art (for Astra)
 Keep each design's **signature**: Gojo (white hair, blindfold, soft robe), Mahito (stitched seams, long grey-blue hair, uneven
 eyes, smirk, no scary details), Vox (TV head with expressive faces, tie), Pomni (red-and-blue jester hat with bells, scribble pupils when
-scared), Jax (periwinkle rabbit, pink overalls, grin), Pierrot (checkered red/black hat with gold stars and bells, wide grin).
+scared), Jax (periwinkle rabbit, pink overalls, grin), Pierrot (checkered red/black hat with gold stars and bells, wide grin), SMG4 (blue cap, white overalls over a blue shirt, big expressive eyes, a camera or laptop in hand; **owner attaches reference screenshots**, since the official look changed over the years).
 Pastel and soft; never grim.
 
 ## Sources and confidence
@@ -161,3 +212,5 @@ Researched 20 Dec 2026 from Wikipedia pages for Satoru Gojo, Vox (Hazbin Hotel),
 *Jujutsu Kaisen* character list, plus fan reference pages (pixiv encyclopedia, TV Tropes, itch.io for *The Freak Circus*).
 These pages are sparse on speech habits, so **voice details are my own adaptation** and are for the owner to tweak.
 Highest confidence: Gojo, Pomni, Jax. Medium: Vox, Mahito. **Lowest: Pierrot (source identity not confirmed).**
+SMG4 (added later the same day) was researched from a Wikipedia stub, TV Tropes and fan-wiki / character-card pages: **low to
+medium** (see his section).
