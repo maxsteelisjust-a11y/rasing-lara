@@ -4,8 +4,8 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Astra] C2a wave-1 card art and Lara hero — source PNGs staged for E3 in `assets/incoming/card_wave1/`
-- [ ] [Astra] C3 card extras — docs/ART_WISHLIST.md
-- [ ] [Astra] Park dock art: Train, Cups, Visitors — docs/ART_WISHLIST.md
+- [x] [Astra] C3 card extras — source staged in `assets/incoming/park_dock_card_extras/`
+- [x] [Astra] Park dock art: Train, Cups, Visitors — source staged in `assets/incoming/park_dock_card_extras/`
 - [x] [Claude] Session C UI pass + fixes: slim top bar, zone dock (docs in DESIGN §12), tap-Lara ring, bubble needs, Journal book, zoom slider, furniture spacing, house lighting bug, minigame Ready/Go + praise placement, plush dolls to the lounge
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 

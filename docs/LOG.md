@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · Park dock icons and C3 card extras
+Did: fresh 3-icon park dock atlas (Train, Cups, Visitors; 2172×724 RGBA, reference existing dock art) and C3 atlas (closed pack, pack-open glow, new-card sparkle, sage/sky/lilac/gold rarity gems; 1254×1254 RGBA, 418×418 cells). Staged both in `assets/incoming/park_dock_card_extras/` with layout and cleanup notes. All three owner-requested art tasks for this session now have sources staged.
+Tested: checked source previews, native dimensions and matching local/uploaded Git blob hashes. No runtime/gameplay test.
+Open: crop, clean alpha/fringe pixels, match visual scale and resize to 256 px; C3 has apparent gray/low-alpha haze and grid remnants, particularly around glow effects. Preserve their intentional light and remove stray background. No code or manifest changes.
+For Claude: dock icons are ready for UI integration; C3 is ready when pack/rarity UI needs them. C2a is already staged separately for immediate E3 work.
+Art needed: C2b wave 2, C4 duel table and C5 duel UI only when those stages need them.
+
 ## 2026-12-20 · Astra · C2a wave-1 card illustrations
 Did: all 12 wave-1 pictures plus Lara hero (13 total), four native 1254×1254 RGB PNGs. Three 2×2 sheets (627×627 art tile each), and standalone hero using Lara's existing idle sprite; used the staged card-frame artwork as palette reference. Staged in `assets/incoming/card_wave1/`, with crop order, size and naming notes.
 Tested: checked generated previews, PNG dimensions, and Git blob hashes against local originals. Source artwork only; not a runtime/gameplay test.
