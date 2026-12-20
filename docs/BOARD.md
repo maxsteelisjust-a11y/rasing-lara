@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] E4b meeting art: grumpy goose (2 poses), Prank Burrow and optional Vox TV glitch state — owner approved (21 Dec), Astra in progress; `docs/ART_WISHLIST.md`
 - [x] [Astra] 14 additional visitor dialogue heads (7 visitors × surprised/shy-sad) — source staged in `assets/incoming/visitor_dialogue_heads_extra/` (21 Dec); Claude to slice/register and connect moods
 - [x] [Astra] Visitor pose kit Tier 1: Pomni solo + Jax solo + SMG4 — 54 standard pose sources across all 9 sheets staged in `assets/incoming/visitor_poses_round1/`, `visitor_poses_round2/` and `visitor_poses_round3/`; Claude to slice/process (21 Dec)
 - [x] [Astra] Visitor pose kit Tier 2 gap-fill for Gojo, Mahito, Vox and Pierrot — 24 new pose sources across four sheets staged in `assets/incoming/visitor_poses_tier2/`; Claude to slice/process (21 Dec); existing talk/annoyed fallbacks retained as explained in README
