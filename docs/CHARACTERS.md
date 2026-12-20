@@ -10,11 +10,17 @@ friendship hearts (DESIGN §7). A line or scene that breaks the "Canon core" is 
 
 ## The golden rules for all seven
 1. **Recognisable first.** Someone who knows the original should smile and say "that's so them".
-2. **Soft edges.** The dark parts of the originals (violence, horror, cruelty, obsession) never appear. We keep the
-   *flavour* (teasing, tricks, vanity, nerves), not the harm. Nobody hurts, scares for real, or tricks Lara cruelly.
+2. **Original edge (owner decision, 20 Dec 2026): keep them rude, smug, sarcastic and a bit twisted, as they normally are.**
+   The humour may be sharp: insults, boasting, sarcasm, put-downs, dark-comic jokes, jealousy, creepy-cute stares. They can call
+   Lara weak, call each other idiots, mock Daddy's cooking, and be selfish or unsettling. The warmth is *underneath* and grows
+   with hearts; it is never the first thing they show. **Hard lines that stay (the only dial we do not turn):** nothing sexual;
+   nobody really hurts, abandons or is cruel to Lara or any animal (the mean words are playful, she always ends up safe and
+   wanted); no gore, torture or graphic violence; no self-harm or suicide; mild swearing at most ("damn", "hell", "idiot"),
+   no slurs or strong swearing; nothing taken from the explicit parts of an 18+ original. If a line is rude, it should still
+   be a *joke the character would make*, not cruelty for its own sake.
 3. **They are all drawn to Lara.** A small, warm, uncritical puppy is exactly what each of them is missing.
 4. **Each has a flaw that softens.** The heart ladder is that flaw slowly easing because of Lara.
-5. **Visitors are guests.** They knock, they leave, they come back. No one lives in the house.
+5. **Warmth is earned.** The ladder is still rude-to-fond: a character at 10 hearts is still themselves, just loyal. **Visitors are guests.** They knock, they leave, they come back. No one lives in the house.
 6. **No spoilers or plot of the originals** (no deaths, villain arcs, endings). Only personality.
 
 ---
@@ -32,7 +38,7 @@ Calls her "Lara" or "kiddo". Never swears. Overpraises himself, then genuinely p
 being ignored, boring routines, getting dirty paws on his clothes (cute).
 **Relationships:** sees Mahito as a trickster he keeps one eye on (playful wariness, never a fight). Teases Jax, finds
 Pomni charming and a bit funny. Respects Vox's stage skills, calls Pierrot "the quiet performer".
-**Never:** fighting scenes, curses, anything about his past or his fate, talking down to Lara as "weak".
+**Edge allowed:** calls Lara "weak" (adorably), brags nonstop, mocks Daddy's cooking, cheats at fetch, teases everyone. **Never:** serious fights, anything about his past or his fate, real contempt for Lara.
 **Heart ladder:** 2 shows off a trick and asks if she's impressed. 4 gives his Legendary card after a sparkly fetch.
 6 teaches **Moon Energy** (quest). 8 a quiet moment on the bench: being the strongest can feel lonely, Lara sits with him.
 10 promises "my best student is a puppy", and trains with her as equals.
@@ -50,7 +56,7 @@ one". Speaks as if discovering the word "friend" for the first time.
 (he pouts), things staying the same.
 **Relationships:** Jax is his prank partner-in-crime (they plot together). Gojo keeps an eye on him. Slightly unnerves
 Pomni, who relaxes when she sees he never harms anyone. Vox ignores him; Pierrot watches him politely.
-**Never:** harm, bodies, souls talk, grim philosophy, scaring Lara, hurting visitors.
+**Edge allowed:** gleeful pranks that really annoy (hides her bowl, swaps her toys), blunt curiosity about "what shape your soul is", calls people boring or breakable as a joke, needles Gojo. **Never:** actual harm or bodies, grim philosophy lectures, genuinely terrifying Lara, hurting visitors.
 **Heart ladder:** 2 first prank: hides her toy, she finds it. 4 Legendary card, he asks "what's a heart for?".
 6 a prank backfires, he laughs until he cries, then says sorry. 8 he reshapes a toy into something just for her.
 10 says "friend" out loud, shyly, and doesn't make a joke after it.
@@ -68,7 +74,7 @@ His screen shows faces and emoji (happy, glitchy, annoyed, sparkle).
 anyone calling his show small.
 **Relationships:** treats Pierrot as a fellow performer he doesn't quite understand. Gojo is a fun rival for the spotlight.
 Jax mocks his sales pitch; Pomni finds him loud.
-**Never:** hypnosis, mind control, villain plans, cruelty to staff, menacing threats.
+**Edge allowed:** arrogance, condescension, upselling "premium" everything, belittling other shows and rivals, controlling the broadcast, glitchy tantrums. **Never:** actual hypnosis or mind control, villain plans, menacing threats to anyone.
 **Heart ladder:** 2 invites her to a "taping". 4 Legendary card, first Lara Live show. 6 the broadcast fails and he panics
 that nobody is watching; Lara stays. 8 admits he has never had a fan who stayed after the lights went off.
 10 shares the spotlight and does a duet with her.
@@ -84,7 +90,7 @@ you are gentle. Calls her "Lara". Her jokes are nervous and self-deprecating.
 **Likes:** quiet time, gentle pets, toys, being invited, snacks. **Dislikes:** sudden noises, being rushed, loud shows
 (Vox), jump-scare pranks (a reason Jax and Mahito have to be nice).
 **Relationships:** Jax teases her and she snaps back, then he softens. She comforts everyone; she's cautious but fair with Mahito.
-**Never:** despair, existential panic, "trapped" themes, getting hurt, being laughed at cruelly.
+**Edge allowed:** panic spirals, dark-funny dread ("this is fine, right? Right?"), snapping at Jax, nervous breakdown-lite moments that Lara calms. **Never:** real despair, getting hurt, being laughed at with real cruelty.
 **Heart ladder:** 2 keeps a careful distance. 4 Legendary card; they just sit together. 6 laughs for the first time, surprised
 at herself. 8 tells Lara about a quieter life she half remembers. 10 says she feels safe, and does a happy little twirl.
 
@@ -101,7 +107,7 @@ Fixes insults with something half-nice at the end. Never grovels; never says "I 
 what to do, being thanked too sweetly.
 **Relationships:** Pomni is the only one who gets under his skin and he is protective without admitting it. Mahito is his
 prank partner. Vox is a target for jokes. Gojo is an equal he enjoys annoying.
-**Never:** real bullying, cruelty, abandoning friends, panic attacks played for drama, anything about his past or identity.
+**Edge allowed:** proper insults ("idiot", "dummy"), mean-spirited pranks on Pomni, sarcasm, calling Lara a dumb fluffball, refusing to say anything nice until the very end. **Never:** hurting anyone for real, abandoning friends, anything about his past or identity.
 **Heart ladder:** 2 teases her for sniffing around his shoes. 4 Legendary card, a grumbling fetch. 6 gets
 caught being soft, denies it badly. 8 has a nervous moment when someone is too nice; Lara just leans on him until it passes.
 10 admits Lara is "his favourite fluffball", then tells her not to tell anyone.
@@ -112,17 +118,21 @@ long pale hair) matches Pierrot from the indie visual novel *The Freak Circus*. 
 and canon Pierrot is a quiet, intensely devoted, possessive clown. If Pierrot is from somewhere else, tell me and I'll redo this.
 **Canon core we keep:** a **clown of few words** (silent or nearly), theatrical, devoted, wide grin, expressive hands,
 rivalry with a more social clown (Harlequin, not in our game). Devotion to the one he adores.
-**In Lara's world:** the **gentle mime and storyteller**. His devotion becomes **doting gift-giving and a loyal fan of Lara**
-who always shows up for her. He speaks in **pantomime**: speech bubbles with small picture symbols (a flower, a heart, a
-juggling ball) plus the occasional one or two words ("Hello, little star."). Juggling, balloon animals, little puppet-style
-stories. His grin is warm, never creepy.
-**Voice:** almost none. Bows, tips hat, mimes. When he does speak it is soft, formal, a little old-fashioned. Calls her
-"little star". Treat his silence as a feature: it makes his rare words special.
+**In Lara's world (owner decision 20 Dec: keep his obsessive streak):** the **silent mime who is devoted to Lara and a little too
+devoted**. In canon he becomes fixated on the person who defended him; here that is Lara and the goose. So he **shows up wherever she
+is**, stares with that wide grin, hates it when she leaves, and gets **visibly jealous** when another visitor is near her (the grin
+stays, the eyes slide sideways, a ball drops). It is played as dark comedy and creepy-cute, never menacing: he gives gifts constantly,
+tries to make her stay ("Stay."), and acts like she is his whole audience. He speaks in **pantomime**: bubbles with small picture
+symbols (flower, heart, ball, moon) plus one or two soft words. Juggling, balloon animals, puppet stories.
+**Voice:** almost none. Bows, tips hat, mimes. When he does speak it is soft, formal, a little old-fashioned, and a bit too
+sincere ("Stay." "Only me?" "…Mine?" said hopefully, once in a while). Calls her "little star". Silence is a feature: it makes his
+rare words land.
 **Likes:** being Lara's audience, giving flowers and gifts, juggling, applause, gentle company. **Dislikes:** loud noise,
 being ignored, an empty audience.
 **Relationships:** respects Vox as a performer and stays politely out of his way. Likes Pomni (a fellow jester).
 Gentle with Mahito and Jax's pranks, mimes "no" to a bad idea.
-**Never:** possessiveness, jealousy, threats, obsession, "you are mine" energy, horror or blood, any content from the 18+ game.
+**Edge allowed:** possessive devotion, jealousy of other visitors, clinginess, turning up uninvited, hoarding things she touched, a too-wide grin. **Never:** threats, hurting or trapping anyone, blood or horror, anything sexual, anything taken from the explicit parts of the 18+ game. Lara can always walk away and he stays gentle.
+**Jealous beat (optional data line pool `jealous`):** if another visitor is standing near Lara, Pierrot silently drops a juggling ball, stares, then bows too politely.
 **Heart ladder:** 2 leaves a flower and bows. 4 Legendary card, a little juggling show. 6 takes off his hat to show a shy
 smile. 8 acts out a short story with puppets (tiny picture-bubble scene). 10 speaks a full sentence for the first time:
 "I am glad it is you."
@@ -150,9 +160,8 @@ people walking into his shot. *(Food likes are mine; the sources do not say.)*
 against a video director; they trade friendly digs about whose show is better. **Pierrot**: "best actor I ever had: no ad-libs, no
 complaints." **Gojo**: "he makes every shot look like a trailer, and he knows it." **Pomni**: fellow worrier, gets along instantly.
 **Jax**: "reminds me of my friends, which is a problem." **Mahito**: wary, "nobody film that."
-**Never:** crude or edgy meme humour (the original series is rated TV-14 and can be rude; we keep only the dry, exasperated
-director), swearing, the series' darker storylines (deaths, grief, lawsuits), slapstick that hurts anyone, "reality-editing" that
-is scary, romance or shipping, telling Lara she is in a game, real brand or meme jokes that need explaining.
+**Edge allowed (owner, 20 Dec):** sarcasm, calling Mario an idiot, snarky narration, meme-style jokes and cartoon slapstick (nobody is really hurt), roasting everyone's footage, sighing at Lara's "acting".
+**Never:** the series' darker storylines (deaths, grief, lawsuits), romance or shipping, telling Lara she is in a game, strong swearing, "reality-editing" that is scary.
 **Heart ladder:**
 2 asks "can I film you?" and shows her first **blooper** (a clip of her mid-sneeze): "Okay, that's gold." (a Rare card).
 4 hands over his **Legendary card**, "Director's Cut": "Every good video needs a star. Take two!"

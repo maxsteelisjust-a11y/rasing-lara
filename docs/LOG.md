@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude (chat) · Characters back to their original edge (owner decision)
+Did: owner asked to keep every visitor rude/sharp like their originals, Pierrot included. Rewrote CHARACTERS golden rule 2 (original edge allowed, hard lines kept: nothing sexual, no real harm to Lara or animals, no gore, no self-harm, mild swearing only), each visitor's "Edge allowed / Never" line, Pierrot's section (possessive, jealous, clingy devotion, played as creepy-cute dark comedy) and the VOICES house rule. Rewrote the line pools of Gojo, Mahito, Vox and Pierrot in `src/data/visitors.js` plus a few meeting lines in `src/data/meetings.js` (data only, no logic).
+Tested: data files import cleanly in node; every line is 14 words or fewer. Not tested visually in the game.
+Open: Code can optionally add a Pierrot `jealous` line pool (CHARACTERS section 6). Jax and Pomni are locked data, their lines get the same treatment when the circus is built.
+Art needed: none new (Pierrot's staring grin and jealous glance may want an extra pose later, low priority).
+
 ## 2026-12-20 · Claude (chat) · SMG4 added to the character standard (docs only)
 Did: researched SMG4 (Wikipedia stub, TV Tropes, fan wikis; confidence low to medium) and wrote his full sheet (`docs/CHARACTERS.md` section 7: canon core, Lara's-world version, voice, likes, relationships, never-list, heart ladder, quests, data spec), line pools in `docs/VOICES.md`, a meeting in DESIGN 7.1 (the park "buffers" after day 6 and 2 digs), a Legendary card "SMG4" in `docs/CARDS.md` (cost 3, 2/4, draw 1 + a friend gets +2 Power; budget checked) and the counts (33 cards, 9 Legendary). Art list in the wishlist, a photo-shoot idea in IDEAS.
 Tested: none needed (docs only). No game code or data changed on purpose: a card or visitor entry without art would show a broken picture in the binder.

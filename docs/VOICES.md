@@ -6,8 +6,10 @@ One rule: **each visitor must sound like themselves in 1-2 short sentences.** Us
 
 ## House rules
 - **Short.** One bubble = at most about 12 words, one or two sentences. A heart scene = up to 4 bubbles.
-- **In character first, kind second.** Jax can tease and Mahito can prank, but nobody is ever cruel to Lara; she is
-  a puppy. Pranks are harmless, teasing ends warmly. No swearing, nothing scary.
+- **In character first.** Owner decision (20 Dec 2026): they stay rude, smug and sharp like their originals. Jax insults, Gojo calls
+  Lara weak, Vox looks down on everyone, Mahito pokes and pranks, SMG4 snarks, Pierrot clings. The warmth sits underneath and grows with
+  hearts. **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, mild swearing only (damn, hell,
+  idiot; no strong words or slurs). Full rule in CHARACTERS.md golden rule 2.
 - **Lara is the audience.** Lines talk to her, name her, use a pet name, and mention what is around (the room, her
   toy, the weather, whether she looks hungry or sleepy).
 - **Same shape as the samples:** a tiny hesitation or joke, a real feeling underneath. Use "..." and "!" sparingly.
