@@ -59,6 +59,8 @@ export const CARDS = {
     effects: [{ when: 'onPlay', kind: 'heal', amount: 3, target: 'friend' }] },
   jax:                { name: 'Jax', rarity: 'legendary', type: 'friend', cost: 3, power: 4, heart: 3, keywords: ['Duo'], text: 'When played: an enemy friend is Sleepy.', wave: 2, source: 'Jax’s friendship (4 hearts)',
     effects: [{ when: 'onPlay', kind: 'sleepy', target: 'enemy' }] },
+  smg4:               { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. “Take two!”', wave: 2, source: 'SMG4’s friendship (4 hearts)',
+    effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] },
   pierrot:            { name: 'Pierrot', rarity: 'legendary', type: 'friend', cost: 4, power: 4, heart: 5, text: 'Start of your turn: a friend gets +1 Heart.', wave: 2, source: 'Pierrot’s friendship (4 hearts)',
     effects: [{ when: 'startTurn', kind: 'boost', heart: 1, target: 'friend' }] },
   daddys_hug:         { name: 'Daddy’s Warm Hug', rarity: 'legendary', type: 'move', cost: 5, text: 'Heal 4 to Lara and every friend you have.', wave: 2, source: 'Care for Lara 7 days in a row',

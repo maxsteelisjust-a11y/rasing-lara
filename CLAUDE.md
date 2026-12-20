@@ -144,5 +144,7 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
 - Dialogue heads (21 Dec 2026, Claude): Astra's 18 pixel heads (`visitors/head_<id>_<neutral|happy|annoyed>`, 128 px, one crop per
   visitor so faces don't jump) in the talk panel: mood per kind of line (`MOODS` in data/visitors.js), per-line `[mood]` tag, meeting
   steps take `mood`; neutral fallback, then the portrait. Friends page shows the heads (locked visitors as a dark silhouette).
+- Visitor poses (21 Dec 2026, Claude): Astra's Tier 1 sheets processed (Pomni, Jax, SMG4: 18 poses each, one pixel scale, `standScale`), poses shown
+  by kind of line (`MOMENTS` in data/visitors.js). **SMG4 added as data**: visitor, "park buffers" meeting (day 6 + 2 digs), Edit Bay home, Legendary card, plush (basket). Tier 2 sheets still to process.
 - Next (owner priority): park Stage E5 (cups) in `docs/PARK_PLAN.md`. Other care tasks remain on the board.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

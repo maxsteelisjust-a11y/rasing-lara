@@ -24,6 +24,7 @@ export const HOMES = {
   gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: null, note: 'deep in the woods, later' },
   prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [600, 420] },   // under the right cherry tree
   lara_live:      { name: 'Lara Live studio', icon: '📺', zone: null, note: 'a TV-set place, later' },
+  glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: null, note: 'a studio of glowing screens, later' },
   moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: null, note: 'found from the park, later' },
 };
 
@@ -92,6 +93,29 @@ export const MEETINGS = {
       { say: 'pierrot', mood: 'happy', lines: ['*a deep, grateful bow* ✨', '*offers a pretend flower* 🌸 …Thank you, little star.', '*grips your paw gently and will not let go* …Stay?', '*mimes a tent and a moon* 🎪 🌙 …Someday.'] },
     ],
     result: { unlock: 'pierrot', from: 'today', points: 10, coins: 15, home: 'moonlit_circus', note: 'Lara shooed a grumpy goose away from Pierrot. He bowed and called her "little star".' },
+  },
+
+  // SMG4: the park buffers (spinning blue ring), Lara barks it back to life (DESIGN §7.1). He is on the scene from the start,
+  // behind his laptop, because the bark minigame needs someone to bark at.
+  smg4: {
+    who: 'smg4', kind: 'event', hint: 'The park has been a little… laggy lately.', at: [420, 540],
+    trigger: { zone: 'park', day: 6, digs: 2 },
+    steps: [
+      { fx: 'smg4_buffer', at: [470, 420] },
+      { actor: 'smg4', sprite: 'startled', at: [470, 470] },
+      { fx: 'smg4_buffer', at: [470, 420] },
+      { lara: 'tilt', ms: 800, line: '?!' },
+      { say: 'smg4', mood: 'annoyed', lines: ['Whoa, whoa, nobody touch the park! It\'s buffering.', 'Come on, come on… damn it, why now?'] },
+      { walk: [390, 520] },
+      { bark: 3, at: 'smg4', tip: 'Tap to bark! Wake the park back up 🐶' },
+      { fx: 'smg4_flash', at: [470, 420] },
+      { sprite: { actor: 'smg4', name: 'surprised' } },
+      { say: 'smg4', lines: ['…Oh. Hi. A dog. A very fluffy dog.', 'You fixed it? With a bark?! Okay, you\'re in the video.'] },
+      { sprite: { actor: 'smg4', name: 'wave' } },
+      { lara: 'happy', ms: 600, line: 'Woof!' },
+      { say: 'smg4', mood: 'happy', lines: ['I\'m SMG4. I make videos. Mostly of friends being idiots.', 'Mario\'s off eating spaghetti. Be right back. Actually, don\'t wait.', 'Find me in the park in the afternoon. Bring snacks!'] },
+    ],
+    result: { unlock: 'smg4', from: 'today', points: 10, coins: 15, home: 'glitch_studio', note: 'The park froze and Lara barked it back to life. A director named SMG4 wants her in his video!' },
   },
 
   // Locked until the Moonlit Circus is built (after E5 and the circus art).

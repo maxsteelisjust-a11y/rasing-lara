@@ -107,7 +107,7 @@ Numbers are P/H = Power/Heart.
 
 Visitor cards come at **4 hearts** (heart scene 4, DESIGN §7) because that is reachable in the first week or two and
 a cosy game should hand out its stars generously.
-*SMG4's budget check: cost 3 gives 2×3+1+3 = 10; stats 2+4 = 6, so the effect is worth 4 (draw 1 about 2, +2 Power this turn about 2). Same shape as Vox (draw 2).* Data (when his art exists): `smg4: { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. "Take two!"', wave: 2, source: 'SMG4’s friendship (4 hearts)', effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] }`. Do not add before `cards/art_smg4` exists: the binder shows every card as a silhouette and would show a broken picture. The plush toys keep their existing quest rewards.
+*SMG4's budget check: cost 3 gives 2×3+1+3 = 10; stats 2+4 = 6, so the effect is worth 4 (draw 1 about 2, +2 Power this turn about 2). Same shape as Vox (draw 2).* Data (when his art exists): `smg4: { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. "Take two!"', wave: 2, source: 'SMG4’s friendship (4 hearts)', effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] }`. Added 21 Dec 2026 (art exists). Never add a card before its `cards/art_<id>` exists: the binder would show a broken picture. The plush toys keep their existing quest rewards.
 
 ## 6. Lara, the hero
 - **Lara is the hero card** (not collectible: always yours). She has **Hearts**: 15 as a puppy, 18 young, 20 grown

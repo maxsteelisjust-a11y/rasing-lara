@@ -18,6 +18,8 @@ export const TOYS = {
   plush_duo:     { name: 'Pomni & Jax',   img: 'visitors/duoPlush',     size: 0.3,  play: ['fetch', 'tug'], love: 4, plush: true, spot: 1, quest: 'duo_friend' },
   plush_mahito:  { name: 'Mahito plush',  img: 'visitors/mahitoPlush',  size: 0.3,  play: ['fetch', 'tug'], love: 3, plush: true, spot: 2, quest: 'mahito_friend' },
   plush_pierrot: { name: 'Pierrot plush', img: 'visitors/pierrotPlush', size: 0.32, play: ['fetch', 'tug'], love: 3, plush: true, spot: 3, quest: 'pierrot_friend' },
+  // SMG4's plush has no pad yet (the shelf has five): it lives in the basket until the shelf gets a sixth pad.
+  plush_smg4:    { name: 'SMG4 plush',    img: 'visitors/smg4Plush',    size: 0.3,  play: ['fetch', 'tug'], love: 3, quest: 'smg4_props' },
   plush_vox:     { name: 'Vox plush',     img: 'visitors/voxPlush',     size: 0.3,  play: ['fetch', 'tug'], love: 2, plush: true, spot: 4, quest: 'vox_friend' },
 };
 

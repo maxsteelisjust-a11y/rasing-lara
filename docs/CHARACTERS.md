@@ -177,7 +177,7 @@ Bay, a tiny studio of glowing screens (later zone, teleportable from the Map).
 Until the owner approves it, his play is plain data, a fetch called "Take two!" with a camera-flash ball (same as the orb system).
 **Quests (3, like Gojo):** *Hit your mark* (Sit/Wait/Paw level 1), *Craft services* (give a bone biscuit), *Props department* (dig two
 sparkly spots). Reward at the end: an **SMG4 plush** (needs art).
-**Data spec (for Code, when the art is processed; do not add before the art exists, a missing picture shows as a broken card in the binder):**
+**Data spec (added to the game 21 Dec 2026; sprite names are in `data/visitors.js`):**
 `name 'SMG4'`, `zone 'park'`, `hours 12:00-20:00`, `spot [330, 590]`, `size 1.7` (a bit smaller than Gojo's 1.9), `bubble '#dcf6f2'` (soft aqua),
 `likes ['biscuit','berries','treats']`, `dislikes ['carrot','flour']`, hearts 2 → `wise_owl`, 4 → card `smg4`, sprites idle / wave /
 filming / celebrate / startled. Meeting + home + lines are in `docs/VOICES.md` and DESIGN §7.1. Card: see `docs/CARDS.md`.

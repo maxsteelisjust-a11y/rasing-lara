@@ -18,6 +18,21 @@ Tested: visually checked all 14 faces, expressions and layout, verified native R
 For Claude: crop and downsample each to 128×128, register face positions against the existing three moods; preserve Pomni's bells, Jax's variable ear silhouette and the other visitors' hat/antenna. Sheet A's raw hidden RGB appears gradient in preview but alpha is zero in background samples; clean faint alpha fringes. Use existing MOODS convention; one shy/sad icon can serve both aliases. SMG4's original three are in his Round 1 folder and can be integrated together with these two when his data lands.
 Art needed: Tier 3 heart-scene special poses only once the story chains are written; later card-duel/seasonal art remains separate. No other art started.
 
+## 2026-12-21 · Claude · Visitor poses Tier 1 processed + SMG4 added (data only)
+Did: sliced Astra's 9 pose sheets (Rounds 1-3) + SMG4 extras into `assets/visitors/`: every pose of a character uses one pixel scale (idle = 315 px tall), so seated /
+crouching ones stay shorter; stray specks and fringes cleaned; sources deleted; manifest rebuilt (628 images). Names: `<id>` (idle), `<id>_<talk|wave|celebrate|sulk|gift|laugh|shy|surprised|liked|disliked|play|pet|sit|sleepy|bye>`,
+Pomni `_panic` `_bow`, Jax `_prank` `_jarswap`, SMG4 `_film` `_film_low` `_startled` `_edit`; solo portraits `friend58_pomni|jax|smg4`; `head_smg4_*`;
+`cards/art_smg4` (512 px like the others, not 887); `fx/smg4_buffer` + `fx/smg4_flash`; `smg4Plush`. Pomni + Jax in `visitors.js` now use their solo pictures (not the duo).
+Wiring: `MOMENTS` (kind of line → moment) + `MOMENT_FALLBACK` in data/visitors.js; `Visitors.pose()` resolves them (a missing moment falls back, then stays standing);
+talk panel poses: chat = talk, gift liked / disliked, repeat chat or gift = shy, sleepy, bye, play done = laugh, quest done = celebrate. `standScale()` (scenes/visitors.js, also used by
+meetingScene) scales every picture by the visitor's idle height instead of its own, which fixes crouch / sit being stretched to standing height.
+SMG4 = data only: `visitors.js` entry (park 12-20h, aqua bubble, 3 quests, hearts 2 → Wise Owl, 4 → SMG4 card, "Take two!" orb fetch), `meetings.js` meeting (park buffers: day 6 + 2 digs, bark him awake), `HOMES.glitch_studio` (Edit Bay, "soon" on the Map), `cards.js` `smg4` (wave 2, per CARDS.md), `toys.js` `plush_smg4` (quest reward).
+Tested: 412x880 headless: meeting plays start to end (ring, startled pose, bark minigame, flash, dialogue with SMG4 heads, unlocked + first heart), talk menu, chat / carrot (disliked) / bye poses,
+Gojo still fine next to him, all sprite / head / card / toy keys exist in the manifest, save migration test passes, no console errors. Pomni + Jax are still locked (circus), so checked on contact sheets only.
+Open: SMG4's plush has no shelf pad (five pads, five plush), so it is a basket toy for now. The buffering ring is small on the phone (fx scale is fixed per step). Duo art (`duo*`, `friend58_duo`) is now unused by visitors but kept for later duo scenes.
+For Astra: the 14 extra heads (surprised, shy/sad) can include SMG4; Tier 2 sheets are next to process (not touched here).
+Art needed: 6th plush pad on the lounge shelf; circus art later (Pomni/Jax have all poses now).
+
 ## 2026-12-21 · Astra · Visitor pose kit Tier 2 (source art complete)
 Did: owner approved Tier 2. Created 4 native transparent 1254×1254 six-pose source sheets for Gojo, Mahito, Vox, Pierrot (24 new poses). Used their original visitor sprite references, character notes and actual food likes/dislikes. Wishlist says six per sheet but lists seven moments; to keep 4 sheets and avoid duplicate art, used existing talk/mime gesture fallbacks for Gojo/Mahito/Pierrot, and Vox's existing angry for annoyed. New poses shy/sad, surprised, liked and disliked gift, seated rest for each, plus sulk for Gojo/Mahito/Pierrot and talk for Vox. Gojo's blindfold stays on; Pierrot remains silent. Staged four PNGs and README in `assets/incoming/visitor_poses_tier2/`. Board and wishlist updated. No game code/manifest edits.
 Tested: inspected previews, native dimensions and RGBA; verified matching uploaded Git blob hashes. Not tested in game.

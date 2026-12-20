@@ -9,6 +9,7 @@ import { friends } from '../systems/friends.js';
 import { MEETINGS, TV_SHOWS } from '../data/meetings.js';
 import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { FLOOR_DEPTH } from './roomProps.js';
+import { standScale } from './visitors.js';
 import { openPanel, closePanel, say } from '../ui/dialogue.js';
 import { toast } from '../ui/toast.js';
 
@@ -105,6 +106,8 @@ export class MeetingScenes {
 
   spriteKey(actor, name) { return name === 'goose' ? GOOSE : VISITORS[actor]?.sprites[name] || VISITORS[actor]?.sprites.idle; }
 
+  /** Visitors keep the standing scale for every picture (seated ones stay shorter); the goose scales by its own picture. */
+  scaleOf(actor, size, img, y) { return VISITORS[actor] ? standScale(this.room, actor, size, y) : (size * this.room.props.laraHeightAt(y)) / img.height; }
   sizeOf(actor, s) { return s.size ?? (actor === 'goose' ? GOOSE_SIZE : VISITORS[actor]?.size ?? 1); }
 
   async step(s) {
@@ -112,7 +115,7 @@ export class MeetingScenes {
     if (s.actor) {
       if (s.sprite === 'goose') gooseTexture(sc);
       const [x, y] = s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
-      img.setScale((this.sizeOf(s.actor, s) * sc.props.laraHeightAt(y)) / img.height).setTint(sc.props.tintColor ?? 0xffffff);
+      img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), img, y)).setTint(sc.props.tintColor ?? 0xffffff);
       img.setData('size', this.sizeOf(s.actor, s));
       this.actors[s.actor] = img;
       if (s.fx) sc.fx(s.fx, { x, y: y - img.displayHeight * 0.5 }, 1.4);
@@ -120,7 +123,7 @@ export class MeetingScenes {
       await wait(550);
     } else if (s.sprite) {
       const a = this.actors[s.sprite.actor];
-      if (a) { a.setTexture(this.spriteKey(s.sprite.actor, s.sprite.name)); a.setScale((a.getData('size') * sc.props.laraHeightAt(a.y)) / a.height); }
+      if (a) { a.setTexture(this.spriteKey(s.sprite.actor, s.sprite.name)); a.setScale(this.scaleOf(s.sprite.actor, a.getData('size'), a, a.y)); }
       await wait(300);
     } else if (s.leave) {
       const a = this.actors[s.leave];

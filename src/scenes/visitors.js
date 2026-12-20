@@ -5,7 +5,7 @@
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { friends } from '../systems/friends.js';
-import { VISITORS } from '../data/visitors.js';
+import { VISITORS, MOMENTS, MOMENT_FALLBACK } from '../data/visitors.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 
 const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are checked
@@ -14,6 +14,12 @@ const ORB_REACH = [140, 260];
 
 export const visitorImages = (place) => Object.values(VISITORS).filter((v) => v.zone === place)
   .flatMap((v) => [...Object.values(v.sprites), v.portrait]);
+
+/** Scale that makes a visitor's standing picture `size` × Lara's height at y. Every moment picture uses this same scale, so
+ *  seated and crouching pictures stay shorter than standing ones instead of being stretched to full height. */
+export function standScale(scene, id, size, y) {
+  return (size * scene.props.laraHeightAt(y)) / scene.textures.get(VISITORS[id].sprites.idle).getSourceImage().height;
+}
 
 export class Visitors {
   constructor(room) {
@@ -44,7 +50,7 @@ export class Visitors {
     const v = VISITORS[id], sc = this.room, [x, y] = v.spot;
     if (!sc.textures.exists(v.sprites.idle)) { ensure(sc, [...Object.values(v.sprites), v.portrait]).then(() => sc.sys.isActive() && this.sync()); return; }
     const img = sc.add.image(x, y, v.sprites.idle).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y);
-    img.setScale((v.size * this.heightAt(y)) / img.height);
+    img.setScale(standScale(sc, id, v.size, y));
     img.setInteractive({ pixelPerfect: true, alphaTolerance: 60 }).setData('tap', () => this.tap(id));
     const shadow = sc.add.image(x, y - 2, 'contact-shadow').setDisplaySize(img.displayWidth * 0.8, img.displayWidth * 0.16).setAlpha(0.35).setDepth(FLOOR_DEPTH + y - 1);
     const base = img.scaleY;
@@ -74,13 +80,17 @@ export class Visitors {
     } else if (!want && it.mark) { it.mark.destroy(); it.mark = null; }
   }
 
-  /** Show a moment picture (wave, throw, celebrate, pet) for ms, then back to standing. */
+  /** Show a moment picture for ms, then back to standing. `name` is a moment (wave, liked, bye…) or a kind of line
+   *  (greet, chat… see MOMENTS in data/visitors.js); a visitor without that picture falls back (MOMENT_FALLBACK), then idle. */
   pose(id, name, ms = 1200) {
-    const it = this.list[id], v = VISITORS[id], key = v.sprites[name];
-    if (!it || !key || !this.room.textures.exists(key)) return;
-    it.img.setTexture(key).setScale((v.size * this.heightAt(it.img.y)) / it.img.height);
+    const it = this.list[id], v = VISITORS[id];
+    if (!it) return;
+    const moment = MOMENTS[name] || name;
+    const key = [moment, ...(MOMENT_FALLBACK[moment] || [])].map((n) => v.sprites[n]).find(Boolean);
+    if (!key || key === v.sprites.idle || !this.room.textures.exists(key)) return;
+    it.img.setTexture(key).setScale(standScale(this.room, id, v.size, it.img.y));
     clearTimeout(it.back);
-    it.back = setTimeout(() => { if (it.img.active) it.img.setTexture(v.sprites.idle).setScale((v.size * this.heightAt(it.img.y)) / it.img.height); }, ms);
+    it.back = setTimeout(() => { if (it.img.active) it.img.setTexture(v.sprites.idle).setScale(standScale(this.room, id, v.size, it.img.y)); }, ms);
   }
 
   /** Where Lara stands to talk (on the side she is coming from). */

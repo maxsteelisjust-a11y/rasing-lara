@@ -52,6 +52,7 @@ async function talk(id) {
     room?.visitors.pose(id, 'wave', 1500);
     const n = state.lara.needs;
     const pool = n.hunger < 30 && v.lines.hungry ? 'hungry' : n.energy < 25 && v.lines.sleepy ? 'sleepy' : 'greet';
+    if (pool !== 'greet') room?.visitors.pose(id, pool, 2600);
     await say([friends.line(id, pool)], MOODS[pool]);
     for (;;) {
       const q = friends.quest(id), qs = friends.questState(id);
@@ -63,15 +64,16 @@ async function talk(id) {
         { id: 'bye', label: '👋 Bye' },
       ].filter(Boolean);
       const pick = await choose(options, { prompt: `What shall we do with ${v.name}?` });
-      if (pick === 'bye') { await say([friends.line(id, 'bye')], MOODS.bye); break; }
+      if (pick === 'bye') { room?.visitors.pose(id, 'bye', 2600); await say([friends.line(id, 'bye')], MOODS.bye); break; }
       if (pick === 'chat') {
         const r = friends.chat(id);
+        room?.visitors.pose(id, r.again ? 'again' : 'chat', 3000);
         await say(r.lines, r.again ? MOODS.again : MOODS.chat);
         setHearts(friends.hearts(id), FRIENDSHIP.max);
         if (await scenesOf(id, r.scenes)) return;
       }
       if (pick === 'gift') {
-        if (!friends.canGift(id)) { await say([friends.line(id, 'giftAgain')], MOODS.giftAgain); continue; }
+        if (!friends.canGift(id)) { room?.visitors.pose(id, 'giftAgain', 2200); await say([friends.line(id, 'giftAgain')], MOODS.giftAgain); continue; }
         const foods = Object.keys(FOODS).filter((f) => fridge.count(f) > 0);
         if (!foods.length) { await say(['(The fridge is empty. Buy something at the Market first!)']); continue; }
         const gifts = [...foods.map((f) => ({ id: f, label: FOODS[f].name, img: FOODS[f].img, note: `×${fridge.count(f)}${friends.of(id).given[f] === 'liked' ? ' ♥' : ''}` })), { id: 'back', label: '↩ Back' }];
@@ -80,7 +82,7 @@ async function talk(id) {
         const r = friends.gift(id, food);
         if (!r) continue;
         const taste = friends.taste(id, food);
-        if (taste === 'liked') room?.visitors.pose(id, 'celebrate', 1600);
+        if (taste === 'liked' || taste === 'disliked') room?.visitors.pose(id, taste, 2200);
         await say(r.lines, MOODS[taste]);
         setHearts(friends.hearts(id), FRIENDSHIP.max);
         if (await scenesOf(id, r.scenes)) return;
@@ -93,6 +95,7 @@ async function talk(id) {
         const s = friends.played(id);
         hold(true);
         openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max });
+        room?.visitors.pose(id, 'playDone', 2400);
         await say([friends.line(id, 'playDone')], MOODS.playDone);
         if (await scenesOf(id, s)) return;
       }
@@ -104,7 +107,7 @@ async function talk(id) {
         } else if (qs === 'active') {
           await say([q.hint], MOODS.hint);
         } else {
-          room?.visitors.pose(id, 'celebrate', 1800);
+          room?.visitors.pose(id, 'done', 2200);
           const r = friends.complete(id);
           await say(r.lines, MOODS.done);
           if (r.rewardText) toast(`📜 ${q.title} done! ${r.rewardText}`, 2800);

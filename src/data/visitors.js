@@ -9,11 +9,18 @@
 //   ({ card } from data/cards.js), locked = data only (their place doesn't exist yet), quests = their chain in order: id, title, ask (lines), need (one of
 //   { skill, level } | { give: foodId } | { dig: count } dug while the quest runs), hint (what to do, shown in the
 //   Journal), done (lines), reward ({ points, coins, toy }: a toy already owned turns into coins).
+// MOMENTS / MOMENT_FALLBACK: which standing picture a kind of line shows (scenes/visitors.js pose()). A visitor's `sprites` may hold
+//   any of the standard moments: idle talk wave celebrate sulk gift laugh shy surprised liked disliked play pet sit sleepy bye
+//   (+ their own signatures). A moment a visitor has no picture for falls back along MOMENT_FALLBACK, then stays standing.
 // MOODS: which dialogue head (head_<id>_<mood>, ui/dialogue.js) each kind of line shows. A single line can pick its own
 // mood with a tag at its start: '[annoyed] Ugh, the signal…' (neutral when a mood has no picture).
 export const MOODS = { greet: 'happy', chat: 'neutral', again: 'neutral', hungry: 'neutral', sleepy: 'neutral', liked: 'happy', ok: 'neutral',
   disliked: 'annoyed', giftAgain: 'neutral', playStart: 'happy', playDone: 'happy', playAgain: 'neutral', bye: 'happy', away: 'neutral',
   ask: 'neutral', hint: 'neutral', done: 'happy', heart: 'happy' };
+
+export const MOMENTS = { greet: 'wave', chat: 'talk', again: 'shy', giftAgain: 'shy', sleepy: 'sleepy', hungry: 'surprised',
+  liked: 'liked', disliked: 'disliked', playDone: 'laugh', bye: 'bye', done: 'celebrate', heart: 'celebrate' };
+export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'sulk'], laugh: ['celebrate'], bye: ['wave'], play: ['throw'] };
 
 export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
 
@@ -131,16 +138,81 @@ export const VISITORS = {
     },
     quests: [],
   },
+  // Met through data/meetings.js (the park buffers, day 6 + 2 digs). Lines: docs/VOICES.md SMG4; hearts + quests: docs/CHARACTERS.md §7.
+  smg4: {
+    name: 'SMG4', zone: 'park', hours: [12 * 60, 20 * 60], spot: [330, 590], size: 1.7,
+    portrait: 'visitors/friend58_smg4', head: 'visitors/head_smg4', bubble: '#dcf6f2',
+    sprites: {
+      idle: 'visitors/smg4', talk: 'visitors/smg4_talk', wave: 'visitors/smg4_wave', celebrate: 'visitors/smg4_celebrate',
+      sulk: 'visitors/smg4_sulk', gift: 'visitors/smg4_gift', laugh: 'visitors/smg4_laugh', shy: 'visitors/smg4_shy',
+      surprised: 'visitors/smg4_surprised', liked: 'visitors/smg4_liked', disliked: 'visitors/smg4_disliked', play: 'visitors/smg4_play',
+      throw: 'visitors/smg4_play', pet: 'visitors/smg4_pet', sit: 'visitors/smg4_sit', sleepy: 'visitors/smg4_sleepy', bye: 'visitors/smg4_bye',
+      film: 'visitors/smg4_film', filmLow: 'visitors/smg4_film_low', startled: 'visitors/smg4_startled', edit: 'visitors/smg4_edit' },
+    play: { kind: 'orb', label: 'Take two!' },
+    likes: ['biscuit', 'berries', 'treats'], dislikes: ['carrot', 'flour'],
+    lines: {
+      greet: ['Oh, hey Lara! Don\'t mind the camera. Or do. Smile!', 'Lara! Perfect timing. I need a hero shot.', 'Okay, rolling. Act natural, legend.', 'Mario\'s busy. Spaghetti. Don\'t ask. Anyway, hi!'],
+      chat: ['Every good video needs a good puppy. Probably a law.', 'You hit your mark every time. Do you know how rare that is?', 'Okay, that one\'s going in the blooper reel.', 'I once spent six hours on one joke. Worth it. Mostly.', 'Mario\'s my best friend. Also an idiot. Mostly the second one.', 'Vox calls himself a producer. I call him a TV with opinions.', 'Damn it, the footage is shaky again. Lara, stop being so fast.'],
+      hungry: ['Your tummy just did a sound effect. Snack break, legend.'],
+      sleepy: ['You look tired, Lara. Take five. That\'s a wrap.'],
+      again: ['We got the shot today. Come back tomorrow for the sequel.', 'Okay, okay, enough footage. My SD card is crying. Tomorrow!'],
+      liked: ['Craft services! You\'re hired, Lara.', 'Snacks between takes? Okay, you\'re officially my favourite crew.', 'Oh hell yes, that\'s the good stuff. Thanks, legend!'],
+      ok: ['Thanks, legend. I\'ll eat it between takes.', 'Not my usual, but hey. Free food is free food.'],
+      disliked: ['Uh… I\'m cutting that from the scene. Thanks, though.', 'A carrot? What the hell, legend. I\'m a director, not Bugs Bunny.'],
+      giftAgain: ['One snack per scene, legend. Union rules.'],
+      playStart: ['Okay, big smile. Three, two, one… take two!', 'Flash ball! Catch it. Don\'t blink, you\'ll miss the shot.'],
+      playDone: ['Perfect take! Don\'t tell the others I\'m impressed.', 'Nailed it. First try. Why can\'t my friends do that?'],
+      playAgain: ['That\'s enough footage for today. Tomorrow!'],
+      bye: ['That\'s a wrap! See you tomorrow, Lara.', 'Gotta edit. See ya, legend!', 'Cut! Print it! …Okay, bye!'],
+      away: ['SMG4 films in the park in the afternoon.'],
+    },
+    hearts: {
+      2: { lines: ['Can I film you? Don\'t answer, I\'m filming.', 'Look, your first blooper: mid-sneeze. Okay, that\'s gold.', 'Here, a wise old owl. Great extra, zero ad-libs.'], reward: { card: 'wise_owl' } },
+      4: { lines: ['Every good video needs a star. Take two!', 'This is my Director\'s Cut. A card. Of me. Awkward.', 'Keep it safe, legend. It\'s my best work.'], reward: { card: 'smg4' } },
+    },
+    quests: [
+      { id: 'smg4_mark', title: 'Hit your mark',
+        ask: ['I need an actor who hits her mark. Can you Sit?', 'Train Sit / Wait / Paw on the mat. Level 1 is fine!'],
+        need: { skill: 'manners', level: 1 }, hint: 'Train Sit / Wait / Paw on the park mat to level 1, then talk to SMG4.',
+        done: ['Sat first try! My friends take six takes. Six!', 'Here, petty cash. Spend it on treats.'],
+        reward: { points: 10, coins: 20 } },
+      { id: 'smg4_craft', title: 'Craft services',
+        ask: ['Quick one: set catering needs a bone biscuit.', 'Bring me a biscuit? The fridge Market sells them.'],
+        need: { give: 'biscuit' }, hint: 'Bring SMG4 a bone biscuit (buy one at the fridge Market).',
+        done: ['Biscuit! You\'re a lifesaver. *crunch* Great take.', 'Okay, you\'ve earned a bonus. Union rules.'],
+        reward: { points: 10, coins: 30 } },
+      { id: 'smg4_props', title: 'Props department',
+        ask: ['The next video needs props. Sparkly, buried, mysterious.', 'Dig up two sparkly spots. Finders keepers.'],
+        need: { dig: 2 }, hint: 'Dig up 2 sparkly cracks in the park, then talk to SMG4.',
+        done: ['Two props! That\'s a wrap on the shopping.', 'And this is an SMG4 plush. Don\'t ask who made it.'],
+        reward: { points: 10, toy: 'plush_smg4' } },
+    ],
+  },
+
   // Locked until the Moonlit Circus exists (DESIGN §7.1, §7.2): data only, never in a zone yet.
   pomni: {
     name: 'Pomni', zone: 'circus', locked: true, hours: [17 * 60, 22 * 60], spot: [300, 500], size: 1.7,
-    portrait: 'visitors/friend58_duo', head: 'visitors/head_pomni', bubble: '#ffeef0', sprites: { idle: 'visitors/duo' }, likes: ['treats', 'pupmilk'], dislikes: ['bone'],
+    portrait: 'visitors/friend58_pomni', head: 'visitors/head_pomni', bubble: '#ffeef0', 
+    sprites: {
+      idle: 'visitors/pomni', talk: 'visitors/pomni_talk', wave: 'visitors/pomni_wave', celebrate: 'visitors/pomni_celebrate',
+      sulk: 'visitors/pomni_sulk', gift: 'visitors/pomni_gift', laugh: 'visitors/pomni_laugh', shy: 'visitors/pomni_shy',
+      surprised: 'visitors/pomni_surprised', liked: 'visitors/pomni_liked', disliked: 'visitors/pomni_disliked', play: 'visitors/pomni_play',
+      pet: 'visitors/pomni_pet', sit: 'visitors/pomni_sit', sleepy: 'visitors/pomni_sleepy', bye: 'visitors/pomni_bye',
+      panic: 'visitors/pomni_panic', bow: 'visitors/pomni_bow' },
+    likes: ['treats', 'pupmilk'], dislikes: ['bone'],
     lines: { greet: ['Um… hi, Lara. You\'re not going to judge me, right?'], chat: ['Could we just sit here for a minute?', 'Oh my god, I can\'t do this. Okay. I can do this.'], bye: ['Bye, Lara! Um, thanks for staying.'] },
     hearts: {}, quests: [],
   },
   jax: {
     name: 'Jax', zone: 'circus', locked: true, hours: [17 * 60, 22 * 60], spot: [420, 500], size: 2.0,
-    portrait: 'visitors/friend58_duo', head: 'visitors/head_jax', bubble: '#efe6fb', sprites: { idle: 'visitors/duo' }, likes: ['bone', 'treats'], dislikes: ['milk'],
+    portrait: 'visitors/friend58_jax', head: 'visitors/head_jax', bubble: '#efe6fb', 
+    sprites: {
+      idle: 'visitors/jax', talk: 'visitors/jax_talk', wave: 'visitors/jax_wave', celebrate: 'visitors/jax_celebrate',
+      sulk: 'visitors/jax_sulk', gift: 'visitors/jax_gift', laugh: 'visitors/jax_laugh', shy: 'visitors/jax_shy',
+      surprised: 'visitors/jax_surprised', liked: 'visitors/jax_liked', disliked: 'visitors/jax_disliked', play: 'visitors/jax_play',
+      pet: 'visitors/jax_pet', sit: 'visitors/jax_sit', sleepy: 'visitors/jax_sleepy', bye: 'visitors/jax_bye',
+      prank: 'visitors/jax_prank', jarswap: 'visitors/jax_jarswap' },
+    likes: ['bone', 'treats'], dislikes: ['milk'],
     lines: { greet: ['What\'s up, fluffball? Fetch something weird.'], chat: ['Heh. Nice room. I\'m not touching anything. Probably.', 'Relax, fluffball. I\'m a pain in the ass, not a monster.', 'Pomni\'s panicking again. Hell, it\'s funny every time.'], bye: ['Later, fluffball. Don\'t miss me. Or do.'] },
     hearts: {}, quests: [],
   },
