@@ -1,6 +1,7 @@
 // Cooking and treats: cook a recipe (uses its ingredients, plays its cooking minigame, ALWAYS fills hunger
-// to 100; stars only add the bonus from ECONOMY.cookBonus) and give Lara a snack from the fridge (snacks stop
-// at ECONOMY.snackUpTo). The room shows her eating ('lara:eat'); the stove lights on 'cook:start'.
+// to 100; stars only add the bonus from ECONOMY.cookBonus) and give Lara a snack or drink from the fridge
+// (snacks stop at ECONOMY.snackUpTo, drinks fill thirst all the way). The room shows her eating ('lara:eat');
+// the stove lights on 'cook:start'.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { needs } from './needs.js';
@@ -54,15 +55,15 @@ function finish(id, stars) {
   bus.emit('save:now');
 }
 
-/** Give Lara a snack from the fridge. */
-export function giveSnack(id) {
+/** Give Lara a snack or a drink from the fridge. */
+export function give(id) {
   const f = FOODS[id];
-  if (f?.kind !== 'snack' || !fridge.take({ [id]: 1 })) return false;
+  if (!['snack', 'drink'].includes(f?.kind) || !fridge.take({ [id]: 1 })) return false;
   for (const [k, v] of Object.entries(f.gain || {})) {
     const room = k === 'hunger' ? Math.max(0, ECONOMY.snackUpTo - state.lara.needs.hunger) : v;
     if (room > 0) needs.add(k, Math.min(v, room));
   }
-  bus.emit('lara:eat', { snack: id, say: f.say });
+  bus.emit('lara:eat', { [f.kind]: id, say: f.say });
   bus.emit('save:now');
   return true;
 }

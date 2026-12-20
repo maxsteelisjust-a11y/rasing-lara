@@ -5,7 +5,7 @@ import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
 
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -28,6 +28,7 @@ export function freshState() {
     // furniture + toys: everything starts owned while we test (later: only unlock.start ones).
     bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE), toys: Object.keys(TOYS) },
     fridge: asMap({ ...ECONOMY.starterFridge }),  // food in stock: { egg: 2, biscuit: 1 } (data/food.js ids)
+    bowls: { food_bowl: 0, water_bowl: 0 }, // game time each bowl is full again (0 = full now)
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight

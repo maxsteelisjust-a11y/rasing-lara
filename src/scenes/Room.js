@@ -1,7 +1,7 @@
 // Room scene (any home room from data/rooms.js): the empty shell (roomBackdrop.js), furniture in its slots
 // (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
-// Toy games (her own and Daddy's) run in actors/toyPlay.js, eating and the kitchen props in roomFood.js. Ways out to the next room: roomExits.js. The class runs as
+// Toy games (her own and Daddy's) run in actors/toyPlay.js, eating and the kitchen props in roomFood.js, bowls in roomBowls.js. Ways out to the next room: roomExits.js. The class runs as
 // two scenes ('Room', 'RoomB') so the next room can slide in while this one slides away (core/scenes.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -11,6 +11,7 @@ import { PlushShelf } from './plushShelf.js';
 import { RoomLamp } from './roomLamp.js';
 import { RoomExits } from './roomExits.js';
 import { RoomFood } from './roomFood.js';
+import { RoomBowls } from './roomBowls.js';
 import { STEER } from '../data/behaviours.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
@@ -65,6 +66,7 @@ export class RoomScene extends Phaser.Scene {
     this.touch = new RoomInput(this);
     this.play = new ToyPlay(this);
     this.food = new RoomFood(this);
+    this.bowls = new RoomBowls(this);
     if (way) this.brain.setPlan([{ walk: way.to }, { pose: 'idle', ms: STEER.resumeMs }]);
     if (way?.door) { this.lara.setAlpha(0); this.tweens.add({ targets: this.lara, alpha: 1, duration: 350 }); }
 
@@ -128,8 +130,8 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /** Things she does on her own that need the room (behaviours with `act`). */
-  canAct(kind) { return kind === 'toy' && this.play.canSolo(); }
-  act(kind) { if (kind === 'toy') this.play.solo(); }
+  canAct(kind) { return kind === 'toy' ? this.play.canSolo() : this.bowls.canGo(kind); }
+  act(kind) { if (kind === 'toy') this.play.solo(); else this.bowls.goTo(kind); }
 
   homePoint() { return { ...this.room.home }; }
   denPoint() { return this.props.denPoint(); }
@@ -193,6 +195,7 @@ export class RoomScene extends Phaser.Scene {
     this.exits.update();
     this.brain.update(dt);
     this.play.update();
+    this.bowls.update(dt);
     // Homing: the camera shows the home spot until she gets there (or Daddy sends her elsewhere).
     const g = this.brain.goal;
     if (this.homing && !(g && g.x === this.homing.x && g.y === this.homing.y)) { this.homing = null; this.cam.setFocus(null); }

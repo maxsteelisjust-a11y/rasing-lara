@@ -1,6 +1,7 @@
 // Every piece of furniture that can stand in a room slot (rooms.js lists each room's slots).
 // Adding a new carpet = one picture + one line here, no code.
-// slot   = which kind of slot it fits (SLOT_TYPES; flat = laid on the floor like a carpet). img = picture. empty = picture when used up (bowls).
+// slot   = which kind of slot it fits (SLOT_TYPES; flat = laid on the floor like a carpet; fills = the need a bowl
+//          tops up, see systems/bowls.js). img = picture. empty = picture when used up (bowls).
 // states = other pictures for the same piece ({ on: '…' } lamp lit, { open: '…' } fridge door open); they keep
 //          the piece's size. origin = { state: x } where the piece's middle is in that picture (0..1), for
 //          pictures that grow to one side (the open fridge door). wall = hangs on the wall (no floor shadow).
@@ -13,8 +14,8 @@
 export const SLOT_TYPES = {
   bed:        { label: 'Bed',        icon: '🛏️' },
   carpet:     { label: 'Carpet',     icon: '🧶', flat: true },
-  food_bowl:  { label: 'Food bowl',  icon: '🍖' },
-  water_bowl: { label: 'Water bowl', icon: '💧' },
+  food_bowl:  { label: 'Food bowl',  icon: '🍖', fills: 'hunger' },
+  water_bowl: { label: 'Water bowl', icon: '💧', fills: 'thirst' },
   toy_basket: { label: 'Toy basket', icon: '🧺' },
   plush_shelf: { label: 'Plush shelf', icon: '🎀' },
   lamp:       { label: 'Lamp',       icon: '💡' },

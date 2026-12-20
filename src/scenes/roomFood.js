@@ -1,11 +1,11 @@
 // Food in the room: the fridge door opens while the Fridge sheet is up, the stove glows while a meal cooks,
-// and Lara eats (a cooked meal at the room's `meal` spot by the kitchen table, a snack wherever she is) with
+// and Lara eats (a cooked meal at the room's `meal` spot by the kitchen table, a snack or drink where she is) with
 // crumbs, a happy hop and a little line. The eat pose has her bowl drawn in, so no extra bowl is needed.
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { FOODS } from '../data/food.js';
 
-const EAT_MS = { meal: 3800, snack: 1900 };
+const EAT_MS = { meal: 3800, snack: 1900, drink: 2600 };
 
 export class RoomFood {
   constructor(room) {
@@ -20,18 +20,19 @@ export class RoomFood {
     room.events.once('shutdown', () => offs.forEach((off) => off()));
   }
 
-  eat({ meal = null, snack = null, say = null }) {
+  eat({ meal = null, snack = null, drink = null, say = null }) {
     const { room } = this, { brain, lara: L } = room;
     if (room.leaving) return;
     if (brain.sleeping) brain.wake(true);
     const spot = meal && room.room.meal ? { x: room.room.meal[0], y: room.room.meal[1] } : null;
-    const ms = meal ? EAT_MS.meal : EAT_MS.snack;
+    const ms = meal ? EAT_MS.meal : drink ? EAT_MS.drink : EAT_MS.snack;
     brain.setPlan([
       spot && { walk: spot },
-      { pose: 'eat', ms, call: () => this.crumbs(ms) },
+      drink ? { pose: 'lap', ms, call: () => room.fx('water_splash', { x: L.x + L.facing * 40 * room.scaleAt(L.y), y: L.y - 10 }, 0.7) }
+        : { pose: 'eat', ms, call: () => this.crumbs(ms) },
       { pose: 'happy', ms: 1800, say, call: () => { L.hop(30); room.fx('belly_hearts', L); } },
     ], 'food');
-    if (snack) this.treatPop(FOODS[snack]?.img);
+    if (snack || drink) this.treatPop(FOODS[snack || drink]?.img);
   }
 
   /** Crumbs puff at her bowl a few times while she eats. */

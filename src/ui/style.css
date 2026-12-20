@@ -143,3 +143,5 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 .ing{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:700;background:#eaf6ec;color:#4f7a58;border-radius:10px;padding:1px 6px 1px 2px}
 .ing.miss{background:#ffe3ea;color:#a3304d}
 .ing .mini{width:18px;height:18px;object-fit:contain;font-size:13px;line-height:18px}
+.sheet .ask{margin:0 0 8px;font-size:14px;line-height:1.35}
+.row-btn button.go{background:var(--rose);color:#fff;font-size:14px;padding:8px 14px}

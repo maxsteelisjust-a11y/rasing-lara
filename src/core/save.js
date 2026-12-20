@@ -58,6 +58,13 @@ const MIGRATIONS = {
     d.version = 7;
     return d;
   },
+  // v8: bowls empty and refill (both start full); fresh water in the fridge.
+  7: (d) => {
+    d.bowls = { food_bowl: 0, water_bowl: 0 };
+    d.fridge = { ...(d.fridge || {}), water: (d.fridge?.water || 0) + 1 };
+    d.version = 8;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

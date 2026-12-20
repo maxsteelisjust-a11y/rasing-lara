@@ -10,10 +10,11 @@ export const ECONOMY = {
   prices: {
     egg: 6, milk: 6, flour: 8, carrot: 5, chicken: 14, rice: 7, berries: 9, honey: 10, pumpkin: 8,
     biscuit: 10, bone: 12, treats: 15,
+    water: 3, pupmilk: 7,
   },
 
-  // What a fresh save finds in the fridge: enough for one pancake breakfast and two biscuits.
-  starterFridge: { flour: 1, egg: 1, milk: 1, biscuit: 2 },
+  // What a fresh save finds in the fridge: enough for one pancake breakfast, two biscuits and a drink.
+  starterFridge: { flour: 1, egg: 1, milk: 1, biscuit: 2, water: 1 },
 
   // Cooking always fills hunger to 100. Stars add this on top: need points and coins.
   cookBonus: {
@@ -24,4 +25,8 @@ export const ECONOMY = {
 
   // Snacks are treats: they never fill hunger past this (meals from the kitchen fill her up).
   snackUpTo: 80,
+
+  // Bowls are fillers (DESIGN §4.8): they lift hunger / thirst only up to `upTo`, then stay empty and refill
+  // by themselves after `refillMins` game minutes (12 real minutes at normal speed). Free.
+  bowls: { upTo: 50, refillMins: 120 },
 };

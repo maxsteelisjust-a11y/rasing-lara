@@ -6,7 +6,8 @@
 //          as a share of the image width, angle in degrees, squash = horizontal squeeze for side
 //          views so a collar looks like it wraps her neck (default 1). Missing anchor = slot hidden
 //          (sniff, stretch and play-bow have no neck anchor: her head hides her neck there).
-// mouth  = [x, y] where a carried toy sits (0..1 of the image). Poses without it hide the toy.
+// mouth  = [x, y] where a carried toy sits (0..1 of the image; lap = where she drinks). Poses without it hide the toy.
+// bowl   = [x, y] where the bowl drawn into the eat pose sits, so she lines it up with the room's real bowl.
 // withToy = pose drawn instead while she carries a toy (walk → trot, mouth open around the toy).
 // Tune anchors with tools/rig.html (shows every pose wearing a collar, ribbon and charm).
 export const POSES = {
@@ -32,8 +33,8 @@ export const POSES = {
   shake:     { img: 'lara/shake',     h: 235, faces: 'front', neck: [0.62, 0.53, 0.32, 0],    head: [0.60, 0.14, 0.48, 6] },
   wake:      { img: 'lara/wake',      h: 215, faces: 'right', neck: [0.77, 0.60, 0.26, -4, 0.8],   head: [0.72, 0.10, 0.44, 10] },
   pounce:    { img: 'lara/pounce',    h: 225, faces: 'right', neck: [0.50, 0.47, 0.32, 0, 0.85],    head: [0.46, 0.09, 0.50, -4] },
-  eat:       { img: 'lara/eat',       h: 220, faces: 'front',                                 head: [0.50, 0.08, 0.50, 0] },
-  lap:       { img: 'lara/lap',       h: 250, faces: 'right',                                 head: [0.76, 0.30, 0.36, 24] },
+  eat:       { img: 'lara/eat',       h: 220, faces: 'front',                                 head: [0.50, 0.08, 0.50, 0], bowl: [0.33, 0.98] },
+  lap:       { img: 'lara/lap',       h: 250, faces: 'right',                                 head: [0.76, 0.30, 0.36, 24], mouth: [0.70, 0.86] },
   tug:       { img: 'lara/tug',       h: 222, faces: 'right', neck: [0.66, 0.66, 0.26, 0, 0.8],     head: [0.75, 0.13, 0.40, 10], mouth: [0.86, 0.40] },
   carry:     { img: 'lara/carry',     h: 260, faces: 'right', neck: [0.52, 0.50, 0.26, 0, 0.75],    head: [0.56, 0.14, 0.34, 8] },
 };

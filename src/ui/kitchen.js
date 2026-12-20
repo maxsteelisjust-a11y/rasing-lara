@@ -1,4 +1,4 @@
-// Kitchen sheets. Fridge (tap the fridge): what is in stock (give Lara a snack) and the Market (buy food with
+// Kitchen sheets. Fridge (tap the fridge): what is in stock (give Lara a snack or drink) and the Market (buy food with
 // coins). Food menu (tap the stove or table): every recipe with its ingredients; missing ones can be bought
 // right there, then the cooking minigame starts. Data: food.js, recipes.js, prices in economy.js.
 import { state } from '../core/state.js';
@@ -9,7 +9,7 @@ import { RECIPES } from '../data/recipes.js';
 import { MINIGAMES } from '../data/minigames.js';
 import { fridge } from '../systems/fridge.js';
 import { wallet } from '../systems/wallet.js';
-import { cook, giveSnack } from '../systems/cooking.js';
+import { cook, give } from '../systems/cooking.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 
@@ -40,7 +40,7 @@ export function openFridge(start = null) {
       body.addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.tab) { tab = b.dataset.tab; render(); return; }
-        if (b.dataset.give) { close(); giveSnack(b.dataset.give); return; }
+        if (b.dataset.give) { close(); give(b.dataset.give); return; }
         if (b.dataset.menu) { close(); setTimeout(openFoodMenu, 300); return; }
         if (b.dataset.buy) {
           const id = b.dataset.buy;
@@ -56,9 +56,9 @@ export function openFridge(start = null) {
 function stockHtml() {
   const ids = Object.keys(FOODS).filter((id) => fridge.count(id) > 0);
   if (!ids.length) return '<p class="hint">The fridge is empty. Buy food at the Market 🛒</p>';
-  return `<p class="hint">Snacks are little treats. Cook a meal to fill her tummy right up.</p>
+  return `<p class="hint">Snacks are little treats, drinks quench her thirst. Cook a meal to fill her tummy right up.</p>
     <div class="grid food">${ids.map((id) => `<div class="item">${foodPic(id)}<small>${FOODS[id].name}</small><i class="count">×${fridge.count(id)}</i>
-      ${FOODS[id].kind === 'snack' ? `<button class="go" data-give="${id}">Give</button>` : '<i class="for">for cooking</i>'}</div>`).join('')}</div>
+      ${FOODS[id].kind === 'ingredient' ? '<i class="for">for cooking</i>' : `<button class="go" data-give="${id}">Give</button>`}</div>`).join('')}</div>
     <div class="row-btn"><button data-menu="1">🍳 What shall we cook?</button></div>`;
 }
 
@@ -70,7 +70,8 @@ function marketHtml() {
   }).join('');
   return `<p class="hint">You have <b>${wallet.coins()} 🪙</b>. Tap a price to buy one.</p>
     <h3>Ingredients</h3><div class="grid food">${row('ingredient')}</div>
-    <h3>Snacks</h3><div class="grid food">${row('snack')}</div>`;
+    <h3>Snacks</h3><div class="grid food">${row('snack')}</div>
+    <h3>Drinks</h3><div class="grid food">${row('drink')}</div>`;
 }
 
 // ---- food menu --------------------------------------------------------------------------

@@ -3,7 +3,8 @@
 // walk = trots to a random spot first. when = only if needs are inside these ranges
 // (e.g. energy: [0, 40]); mood works the same way; night: true/false limits to dark/light hours.
 // say = need whose "low" lines she may say. fx = effect played above her.
-// act = a room activity instead of a pose ('toy' = fetch her favourite toy from the basket and play).
+// act = a room activity instead of a pose ('toy' = fetch her favourite toy from the basket and play,
+// 'food_bowl' / 'water_bowl' = trot to that bowl and eat or drink, if it is full and still does her good).
 export const BEHAVIOURS = [
   { id: 'sit',      pose: 'idle',    secs: [5, 9],  weight: 5 },
   { id: 'wander',   pose: 'idle',    secs: [3, 6],  weight: 4, walk: true, when: { energy: [20, 100] } },
@@ -19,6 +20,8 @@ export const BEHAVIOURS = [
   { id: 'playbow',  pose: 'bow',     secs: [2, 3],  weight: 5, when: { fun: [0, 30] }, say: 'fun' },
   { id: 'grumble',  pose: 'tilt',    secs: [3, 4],  weight: 6, when: { hunger: [0, 25] }, say: 'hunger' },
   { id: 'thirsty',  pose: 'look',    secs: [3, 4],  weight: 5, when: { thirst: [0, 25] }, say: 'thirst' },
+  { id: 'eatbowl',  act: 'food_bowl',  weight: 7, when: { hunger: [0, 40] } },
+  { id: 'drinkbowl', act: 'water_bowl', weight: 7, when: { thirst: [0, 40] } },
   { id: 'potty',    pose: 'shake',   secs: [2, 3],  weight: 5, when: { bladder: [0, 25] }, say: 'bladder' },
   { id: 'muddy',    pose: 'shake',   secs: [2, 3],  weight: 3, when: { hygiene: [0, 25] }, say: 'hygiene' },
   { id: 'howl',     pose: 'howl',    secs: [2, 3],  weight: 1, night: true },

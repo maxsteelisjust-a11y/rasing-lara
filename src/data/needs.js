@@ -2,8 +2,8 @@
 
 // drain = points lost per game hour while awake. weight = how much it counts towards mood.
 export const NEEDS = {
-  hunger:    { label: 'Hunger', icon: '🍖', color: '#f59ab5', start: 80, drain: 4,   weight: 1.3, comes: 'Cook a meal in the kitchen 🍳 · the fridge has snacks' },
-  thirst:    { label: 'Thirst', icon: '💧', color: '#8fc8f2', start: 80, drain: 5,   weight: 1.1, comes: 'The water bowl arrives in the Care update' },
+  hunger:    { label: 'Hunger', icon: '🍖', color: '#f59ab5', start: 80, drain: 4,   weight: 1.3, comes: 'Food bowl fills her halfway · cook in the kitchen for a full tummy 🍳' },
+  thirst:    { label: 'Thirst', icon: '💧', color: '#8fc8f2', start: 80, drain: 5,   weight: 1.1, comes: 'Water bowl fills her halfway · fresh water in the kitchen fridge 🧊' },
   energy:    { label: 'Energy', icon: '⚡', color: '#f7cf7a', start: 90, drain: 3,   weight: 1.0, comes: 'She sleeps in her den at night to recharge' },
   hygiene:   { label: 'Clean',  icon: '🫧', color: '#a9e0d4', start: 85, drain: 2,   weight: 0.7, comes: 'Bath time arrives in the Care update' },
   bladder:   { label: 'Potty',  icon: '🚽', color: '#c9b3f0', start: 90, drain: 4,   weight: 0.6, comes: 'Potty trips arrive in the Care update' },
