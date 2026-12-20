@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Lighting bug: stop phone forcing dark mode
+Did: owner's screenshots show the same room once dark (dark HUD/bar/sky strip, dim room) and once light. The dark one matches a phone's forced dark mode on web pages. Added `color-scheme: only light` (meta tag in index.html + :root in style.css) so browsers don't darken the game. Could not reproduce forced dark in headless Chrome, so owner must confirm on the phone.
+Open: if it still looks dark, tell Claude which browser/app opens the game (Chrome, Samsung Internet, file viewer).
+Art needed: none
+
 ## 2026-12-20 · Claude · Owner decisions: UI plan, cards, lounge collection
 Did: DESIGN §12 rewritten (slim top bar, zone dock, tap-Lara ring, Journal book, zoom slider, call-out placement); §8 now card collecting + card battles (companion hatching scrapped); lounge = collection area (plush dolls + card binder). BOARD "Session C" task, wishlist and MINIGAMES updated.
 Open: owner reports furniture spacing is off, a weird lighting bug across the whole house, and Ready/Go + praise bubbles badly placed (Session C). Card rules need their own design session.
