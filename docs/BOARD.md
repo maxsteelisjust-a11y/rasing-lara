@@ -3,7 +3,6 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Park Stage E3: dig spots + card groundwork (+ park dock icons) — docs/PARK_PLAN.md · art processed, code PAUSED by owner
 - [x] [Astra] C2c visitor Legendary art + Daddy's Warm Hug — source staged in `assets/incoming/card_visitors/`; for E4, not E3
 - [x] [Astra] C2a wave-1 card art and Lara hero — source PNGs staged for E3 in `assets/incoming/card_wave1/`
 - [x] [Astra] C3 card extras — source staged in `assets/incoming/park_dock_card_extras/`
@@ -37,6 +36,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Claude] Park Stage E3 (20 Dec 2026): owner's card frames, `data/cards.js` (12 W1 + 6 visitor Legendaries locked), loot table, dig crack in the park + Dig skill/lesson + dig minigame, reveal (starter chest, card flip, finds), Cards page = lounge binder, spares → coins, park dock icons, save v13
 - [x] [Claude] Park Stage E2 (20 Dec 2026): P2 training props processed; `data/skills.js` (Sit/Wait/Paw, Come, Jump; Track listed as soon) with XP + levels capped at 3; training mat + hurdle + cones in the park; Train dock button + mat open a skill picker; 3 training minigames that grow harder per level; skills on the Journal profile + Skills page; meadow gate reads the skill data; save v12 + `tools/test_save_migration.mjs`
 - [x] [Astra] Park P2 training props + optional home gate and P3 dig/loot source art staged; Claude to process in E2/E3 (20 Dec 2026)
 - [x] [Claude] Park Stage E1 (20 Dec 2026): park scene from Astra's P1 art (day/night), bedroom front door ↔ park, Home sign, Map pin, town = soon, meadow = locked ("Lara needs Track 2"), fetch with a picnic basket; `src/data/zones.js`

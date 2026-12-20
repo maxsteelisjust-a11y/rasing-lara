@@ -1,0 +1,29 @@
+// What a dig spot gives (DESIGN §6.2, docs/CARDS.md §8). systems/dig.js rolls it.
+// DIG_SPOTS: how many cracks a zone can show at once is 1; respawnMin = game minutes before the next crack appears;
+//   gate = skill needed to dig (data/skills.js).
+// DIG_LOOT[zone]: weights = chance of each kind of find (card / coins / seed / forage); coins = [min, max];
+//   seeds / forage = which finds can come up; cardOdds = rarity weights for a card; pity = digs in a row without a card
+//   before the next one always gives a card. The very first dig gives the Starter Deck chest instead (STARTER in cards.js).
+// FINDS: every seed and forage item: name, picture, kind (kept in the bag, shown in the Journal Collection).
+export const DIG_SPOTS = { respawnMin: 90, gate: { skill: 'dig', level: 1 } };
+
+export const DIG_LOOT = {
+  park: {
+    weights: { card: 34, coins: 30, seed: 20, forage: 16 },
+    coins: [4, 12],
+    seeds: ['seed_blossom', 'seed_sprout', 'seed_lavender'],
+    forage: ['forage_berry', 'forage_feather', 'forage_moonstone', 'forage_rose'],
+    cardOdds: { common: 70, rare: 25, epic: 5 },
+    pity: 5,
+  },
+};
+
+export const FINDS = {
+  seed_blossom:     { name: 'Blossom seeds', img: 'items/seed_blossom', kind: 'seed' },
+  seed_sprout:      { name: 'Sprout seeds', img: 'items/seed_sprout', kind: 'seed' },
+  seed_lavender:    { name: 'Lavender seeds', img: 'items/seed_lavender', kind: 'seed' },
+  forage_berry:     { name: 'Wild berries', img: 'items/forage_berry', kind: 'forage' },
+  forage_feather:   { name: 'Soft feather', img: 'items/forage_feather', kind: 'forage' },
+  forage_moonstone: { name: 'Moonstone', img: 'items/forage_moonstone', kind: 'forage' },
+  forage_rose:      { name: 'Wild rose', img: 'items/forage_rose', kind: 'forage' },
+};

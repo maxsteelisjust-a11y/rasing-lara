@@ -23,6 +23,8 @@ export const SKILLS = {
     what: 'Run back to Daddy when called' },
   jump:    { name: 'Jump', short: 'Jump', icon: '🌟', game: 'train_jump',
     what: 'Hop over hurdles and logs' },
+  dig:     { name: 'Dig', short: 'Dig', icon: '⛏️', game: 'train_dig',
+    what: 'Dig without hitting the stones' },
   track:   { name: 'Track', short: 'Track', icon: '👃',
     what: 'Follow a scent trail', soon: 'Tracking lessons come later 👃' },
 };

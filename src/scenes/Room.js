@@ -2,7 +2,7 @@
 // (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
-// roomBowls.js; ways out to the next room in roomExits.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
+// roomBowls.js; dig spots outside in digSpots.js; ways out to the next room in roomExits.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -14,6 +14,7 @@ import { RoomExits } from './roomExits.js';
 import { RoomCare } from './roomCare.js';
 import { RoomBowls } from './roomBowls.js';
 import { NeedBubble } from './needBubble.js';
+import { DigSpots, DIG_IMAGES } from './digSpots.js';
 import { STEER } from '../data/behaviours.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
@@ -46,7 +47,7 @@ export class RoomScene extends Phaser.Scene {
 
   preload() {
     const toys = state.bag.toys.map((id) => TOYS[id]?.img).filter(Boolean);
-    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle']);
+    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : [])]);
   }
 
   create() {
@@ -56,6 +57,7 @@ export class RoomScene extends Phaser.Scene {
     this.plush = new PlushShelf(this);
     this.lamp = new RoomLamp(this);
     this.exits = new RoomExits(this);
+    this.digs = new DigSpots(this);
 
     const start = state.place === this.place && !this.enter ? state.lara : r.home;
     const way = this.enter && this.exits.entry({ ...this.enter, y: state.lara.y });

@@ -43,13 +43,15 @@ index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
 src/core/             state, save, clock (day/night), event bus, asset loader, scene manager
 src/systems/          needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
-                      rewards (star bonus for care minigames), skills (XP, levels, gates, training); later: aging, skills, garden, quests, shop…
+                      rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
+                      spares → coins), dig (crack per zone, loot rolls, starter chest); later: aging, skills, garden, quests, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
                       next room slides in) + roomCamera, roomInput (touch), roomProps (furniture in slots),
                       roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBowls,
-                      roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara);
+                      roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara),
+                      digSpots (sparkle crack outside);
                       Park, Town, Trail… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
                       hold, trace) — see docs/MINIGAMES.md
@@ -58,13 +60,14 @@ src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, J
                       (picture-or-emoji for buttons),
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
-                      prompt, training = skill picker), full screen
+                      prompt, training = skill picker), cardView + cards.css (one card in HTML), cardsPage (binder),
+                      cardReveal (dig finds), full screen
 src/data/             all content tables (zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
                       minigames, praise, economy = every price/reward number, camera, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
-assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, particles, ui
+assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, particles, ui, cards
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
 docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art
@@ -118,7 +121,10 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
 - Park E2 (20 Dec 2026, Claude): **training.** `data/skills.js` + `systems/skills.js` (Sit/Wait/Paw, Come, Jump; Track = soon; XP, levels
   capped at 3 until cups), training mat + hurdle + cones (P2 art) in the park, Train button / mat → skill picker (`ui/training.js`),
   3 training minigames (step `grow` makes higher levels harder), skills in the Journal, meadow gate = real `{ skill, level }`. Save v12.
-- E3 art (20 Dec 2026, Claude): owner's new card frames + back, 12 wave-1 card pictures + Lara hero, pack/gems, dig + loot art, park
-  dock icons processed into `assets/cards/`, `items/`, `fx/`, `ui/` (not used by code yet). E3 code paused by the owner.
-- Next (owner priority): park Stage E3 code (card data, binder page, dig spots) in `docs/PARK_PLAN.md`, when the owner says go.
+- Park E3 (20 Dec 2026, Claude): **dig spots + cards.** Owner's new card frames + back; `data/cards.js` (12 wave-1 cards + the 6
+  visitor Legendaries, locked until E4), `data/loot.js`, `systems/cards.js` + `systems/dig.js`; a sparkle crack in the park
+  (`scenes/digSpots.js`, needs Dig 1, new Dig lesson), dig minigame, reveal overlay (`ui/cardReveal.js`: chest with the Starter
+  Deck, card flip, coins, seeds/forage), Cards page in the Journal = the lounge binder (`ui/cardsPage.js`, `ui/cardView.js`,
+  `ui/cards.css`), spares → coins, park dock picture icons. Save v13. No duel rules yet.
+- Next (owner priority): park Stage E4 (first visitor, Gojo chain) in `docs/PARK_PLAN.md`. Other care tasks remain on the board.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

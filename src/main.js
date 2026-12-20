@@ -22,6 +22,7 @@ import { initKitchen } from './ui/kitchen.js';
 import { initBowls } from './ui/bowls.js';
 import { initCare } from './ui/care.js';
 import { initTraining } from './ui/training.js';
+import { initCardReveal } from './ui/cardReveal.js';
 import { initWallet } from './systems/wallet.js';
 
 const away = loadGame();
@@ -38,6 +39,7 @@ initKitchen();
 initBowls();
 initCare();
 initTraining();
+initCardReveal();
 initWallet();
 startAutosave();
 

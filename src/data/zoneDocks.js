@@ -17,7 +17,7 @@ export const ZONE_DOCKS = {
   ],
   lounge: [
     { img: 'ui/icon_collection', label: 'Collection', act: 'collection' },
-    { icon: '🃏', label: 'Cards',      soon: 'Card collecting and card battles come later 🃏' },
+    { icon: '🃏', label: 'Cards',      act: 'cards' },
     { img: 'ui/icon_dress', label: 'Dress',      act: 'wardrobe' },
   ],
   kitchen: [
@@ -31,9 +31,9 @@ export const ZONE_DOCKS = {
     { icon: '🚽', label: 'Potty', soon: 'Potty trips come in a later update 🚽' },
   ],
   park: [
-    { icon: '🏅', label: 'Train',    act: 'train' },
-    { icon: '🏆', label: 'Cups',     soon: 'Dog-show cups open with the park 🏆' },
-    { icon: '💌', label: 'Visitors', soon: 'Visitors come with the park 💌' },
+    { img: 'ui/icon_train', label: 'Train',    act: 'train' },
+    { img: 'ui/icon_cups', label: 'Cups',     soon: 'Dog-show cups come in a later update 🏆' },
+    { img: 'ui/icon_visitors', label: 'Visitors', soon: 'Visitors come to the park soon 💌' },
   ],
   town: [
     { icon: '🛍️', label: 'Shops', soon: 'The town opens later 🛍️' },

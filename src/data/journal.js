@@ -5,6 +5,7 @@ export const JOURNAL = [
   { id: 'diary',      icon: '📝', label: 'Diary' },
   { id: 'skills',     icon: '🏅', label: 'Skills' },
   { id: 'friends',    icon: '💌', label: 'Friends', soon: 'Visitors come to the park and become Lara\'s friends. Their friendship hearts and gifts will live here.' },
+  { id: 'cards',      icon: '🃏', label: 'Cards' },
   { id: 'collection', icon: '🎀', label: 'Collection' },
   { id: 'quests',     icon: '📜', label: 'Quests',  soon: 'Friends will ask Lara for little favours. Each quest gives a reward, like a plush doll for the lounge display.' },
   { id: 'settings',   icon: '⚙️', label: 'Settings' },

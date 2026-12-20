@@ -1,5 +1,5 @@
-// Journal pages (ui/journal.js): Lara's profile (with her skills), the Skills page, the Collection (plush dolls, toys, recipes, accessories, cards
-// later) and the "coming soon" pages. The Diary page lives in notes.js, Settings in settings.js.
+// Journal pages (ui/journal.js): Lara's profile (with her skills), the Skills page, the Cards page (ui/cardsPage.js), the
+// Collection (plush dolls, toys, recipes, accessories, finds) and the "coming soon" pages. The Diary page lives in notes.js, Settings in settings.js.
 import { state } from '../core/state.js';
 import { url } from '../core/assets.js';
 import { needs } from '../systems/needs.js';
@@ -11,11 +11,13 @@ import { ACCESSORIES } from '../data/accessories.js';
 import { diaryPage } from './notes.js';
 import { settingsPage } from './settings.js';
 import { skillRows } from './training.js';
+import { cardsPage } from './cardsPage.js';
+import { FINDS } from '../data/loot.js';
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
-export const PAGES = { profile: profilePage, diary: diaryPage, skills: skillsPage, collection: collectionPage, settings: settingsPage };
+export const PAGES = { profile: profilePage, diary: diaryPage, skills: skillsPage, cards: cardsPage, collection: collectionPage, settings: settingsPage };
 
 /** A page whose part of the game is not built yet. */
 export function soonPage(el, def) {
@@ -53,6 +55,7 @@ function collectionPage(el) {
   const plush = Object.keys(TOYS).filter((id) => TOYS[id].plush).sort((a, b) => TOYS[a].spot - TOYS[b].spot);
   const toys = Object.keys(TOYS).filter((id) => !TOYS[id].plush && owned(id));
   const acc = state.bag.accessories.filter((id) => ACCESSORIES[id]);
+  const finds = Object.keys(FINDS).filter((id) => state.bag.finds?.[id] > 0);
   const card = (img, name, note = '', locked = false) =>
     `<div class="item${locked ? ' locked' : ''}"><img src="${url(img)}" alt="" loading="lazy"><small>${name}</small>${note ? `<i class="for">${note}</i>` : ''}</div>`;
   el.innerHTML = `
@@ -68,6 +71,7 @@ function collectionPage(el) {
     }).join('')}</div>
     <h3>👗 Accessories <span class="hint">${acc.length} of ${Object.keys(ACCESSORIES).length}</span></h3>
     <div class="grid">${acc.map((id) => card(ACCESSORIES[id].img, ACCESSORIES[id].name)).join('')}</div>
-    <h3>🃏 Cards</h3>
-    <div class="scrap soon small"><p>Lara's card binder leans on the lounge sofa. Cards to collect and card battles come later.</p></div>`;
+    <h3>🌱 Finds <span class="hint">dug up in the park</span></h3>
+    ${finds.length ? `<div class="grid">${finds.map((id) => `<div class="item"><img src="${url(FINDS[id].img)}" alt="" loading="lazy"><small>${FINDS[id].name}</small><i class="count">×${state.bag.finds[id]}</i></div>`).join('')}</div>`
+      : '<div class="scrap soon small"><p>Seeds and little treasures Lara digs up show here. Cards live on the Cards page.</p></div>'}`;
 }

@@ -18,7 +18,7 @@ session (Sonnet Medium unless noted). Read DESIGN §5, §6, §8 first. No stage 
   mechanics (ring, hold, trace). Levels make it harder. Skill levels show on the Journal profile page.
 - Done when: train 3 skills, see them level, a "Lara needs Jump 2" message appears at a gate.
 
-## Stage E3: dig spots + CARD groundwork (the owner's card idea starts here)
+## Stage E3: dig spots + CARD groundwork (the owner's card idea starts here) — DONE 20 Dec 2026 (see LOG)
 - `src/data/cards.js`: the **12 wave-1 cards** of `docs/CARDS.md` §5 as data only: id, name, rarity (common/rare/epic/legendary;
   legendary = visitors + specials), type (friend/move/gift), cost, power, heart, keywords/effects, text, art. No elements (owner scrapped them). Cards are friends, critters and skills. NO battle rules yet.
 - Collection: the card binder in the lounge opens a Collection page in the Journal (grid, locked = silhouette,

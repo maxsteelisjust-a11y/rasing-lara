@@ -7,7 +7,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 12;
+export const SAVE_VERSION = 13;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -28,10 +28,12 @@ export function freshState() {
     },
     daddy: { coins: ECONOMY.startCoins, level: 1, xp: 0, giftDay: 1 }, // giftDay = last game day the morning coins came
     // furniture + toys: everything starts owned while we test (later: only unlock.start ones).
-    bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE), toys: Object.keys(TOYS) },
+    bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE), toys: Object.keys(TOYS), finds: asMap() }, // finds = seeds + forage (data/loot.js)
     fridge: asMap({ ...ECONOMY.starterFridge }),  // food in stock: { egg: 2, biscuit: 1 } (data/food.js ids)
     bowls: { food_bowl: 0, water_bowl: 0 }, // game time each bowl is full again (0 = full now)
     skills: Object.fromEntries(Object.keys(SKILLS).map((id) => [id, { level: 0, xp: 0 }])), // data/skills.js; level 0 = not learned
+    cards: { owned: asMap(), seen: [], pity: 0, starter: false }, // data/cards.js: copies owned, looked at, digs since a card, starter chest found
+    digs: asMap(),                         // dig crack per zone: { park: { spot, at } } (systems/dig.js)
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight

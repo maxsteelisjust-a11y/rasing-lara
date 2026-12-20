@@ -1,0 +1,53 @@
+/* Cards (ui/cardView.js, ui/cardReveal.js, the Cards page in the Journal). Sizes use the card's own width (cqw). */
+.card{position:relative;width:100%;aspect-ratio:487/694;container-type:inline-size;user-select:none}
+.card .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:contain}
+.card .art{position:absolute;z-index:1;object-fit:cover;border-radius:5cqw;box-shadow:0 0 0 .6cqw #fff8f0}   /* on top: the frame's window is painted cream */
+.card .name{position:absolute;z-index:2;left:24%;right:24%;transform:translateY(-50%);text-align:center;font:800 6.2cqw/1 "Trebuchet MS",system-ui,sans-serif;
+  color:#7a3b66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+.card .name.long{font-size:4.8cqw}
+.card .cost{position:absolute;z-index:2;width:14cqw;height:14cqw;transform:translate(-50%,-50%);display:grid;place-items:center;font:900 7.4cqw/1 "Trebuchet MS",sans-serif;
+  font-style:normal;color:#fff;text-shadow:0 .5cqw 0 #b97a1e;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  background:radial-gradient(circle at 50% 40%,#ffe9a3,#f2b84b 70%);padding-top:1.5cqw}
+.card .text{position:absolute;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font:600 4.6cqw/1.2 "Trebuchet MS",sans-serif;color:#6b3a5c;padding:0 2cqw}
+.card .text b{color:#a3457a}
+.card .text.long{font-size:3.9cqw}
+.card .text small{display:block;margin-top:1cqw;font-size:3.4cqw;opacity:.6;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.card .pw,.card .ht{position:absolute;transform:translate(-50%,-52%);font:900 9cqw/1 "Trebuchet MS",sans-serif;color:#b5487f}
+.card .ht{color:#d0567f}
+.card.locked .art{filter:brightness(0) opacity(.16)}
+.card.locked .frame{filter:grayscale(.7) opacity(.75)}
+.card.locked .cost{filter:grayscale(1);opacity:.5}
+.card.mini .name{font-size:7cqw}.card.mini .name.long{font-size:5.4cqw}
+
+.grid.cards{grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.cardcell{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cardcell small{font-size:10px;opacity:.6;text-align:center;line-height:1.1}
+.cardcell .n{position:absolute;z-index:3;right:2px;bottom:16px;background:#fff;border:2px solid var(--pink);border-radius:10px;font:800 11px/1 sans-serif;padding:2px 5px;color:#a3457a}
+.cardcell .new{position:absolute;right:-2px;top:-2px;z-index:3;background:var(--rose);color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;
+  font:900 13px/1 sans-serif;box-shadow:0 2px 4px #9a3e6a55;animation:cardpop .6s ease-out}
+.tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-left:4px;vertical-align:middle}
+.tabs button.on .dot{background:#fff}
+
+.card-view,.reveal{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 45%,#fff6fbee,#e9d3f0f2 70%);animation:fadein .25s ease-out}
+.card-view.out,.reveal.out{opacity:0;transition:opacity .22s}
+.card-view .holder{width:min(76vw,330px)}
+.reveal .stage{position:relative;width:min(70vw,300px);display:grid;place-items:center}
+.reveal .glow{position:absolute;width:150%;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 62%);mask-image:radial-gradient(circle,#000 30%,transparent 62%);max-width:none;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;animation:spin 9s linear infinite;opacity:.9}
+.reveal .spark{position:absolute;width:70%;right:-22%;top:-14%;pointer-events:none;animation:twinkle 1.4s ease-in-out infinite}
+.reveal .flip{position:relative;width:100%;aspect-ratio:487/694;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.reveal .flip>.card{position:absolute;inset:0;backface-visibility:hidden}
+.reveal .flip>.card.back{transform:rotateY(180deg)}
+.reveal .flip.down{transform:rotateY(180deg)}
+.reveal h3{margin:18px 0 4px;font:900 24px/1.1 "Trebuchet MS",sans-serif;color:#7a3b66;text-align:center;display:flex;align-items:center;gap:8px}
+.reveal h3 img{width:30px;height:30px}
+.reveal p{margin:0 16px;font-size:14px;color:#7a3b66;opacity:.85;text-align:center}
+.reveal .find{width:min(42vw,170px);filter:drop-shadow(0 6px 10px #9a3e6a33);animation:cardpop .5s ease-out}
+.reveal .coin{font-size:84px;line-height:1;animation:cardpop .5s ease-out}
+.reveal .tapnext{position:absolute;bottom:calc(var(--dock-h,96px) + 24px);font-size:13px;opacity:.6;animation:twinkle 1.6s ease-in-out infinite}
+.reveal .fan{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(90vw,380px);margin-top:10px}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes twinkle{50%{opacity:.35;transform:scale(.9)}}
+@keyframes cardpop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes fadein{from{opacity:0}}

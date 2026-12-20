@@ -4,6 +4,7 @@
 //   wider = how much more of the scene fits on screen than in the house (added to the Zoom setting, §4.0).
 //   entries = where she appears when she arrives from a place that has no side to slide in from (the house doors):
 //     { from-place: { start: [x, y], to: [x, y] } }, she fades in at start and walks to `to`.
+//   digs = spots on the lawn where a dig crack can appear, [x, y] (scenes/digSpots.js, data/loot.js).
 //   exits: left / right as in rooms.js; `down` = a sign at the bottom edge, tap only (sign = where it floats, spot = where
 //     she stands). `gate` = { skill, level } from data/skills.js: shut until Lara has it ("Lara needs Track 2");
 //     a place not built yet uses SOON in rooms.js.
@@ -28,6 +29,7 @@ export const ZONES = {
     wider: 0.1,
     ambient: { day: 'petals', night: 'fireflies' },
     entries: { bedroom: { start: [360, 680], to: [360, 600] } },
+    digs: [[560, 600], [470, 360], [150, 380], [620, 540], [330, 640]],   // where a sparkle crack can appear (one at a time)
     exits: {
       left:  { to: 'town', spot: [24, 330], label: 'Town' },
       right: { to: 'meadow', spot: [696, 335], label: 'Meadow', gate: { skill: 'track', level: 2 } },

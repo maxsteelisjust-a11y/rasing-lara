@@ -9,6 +9,8 @@ import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS, CAP } from '../data/skills.js';
+import { CARDS } from '../data/cards.js';
+import { FINDS } from '../data/loot.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
@@ -102,6 +104,15 @@ const MIGRATIONS = {
     d.version = 12;
     return d;
   },
+  // v13: cards + dig spots (Park Stage E3): no cards yet (the first dig gives the Starter Deck), an empty finds bag. The Dig
+  // skill is added by sanitize like any new skill.
+  12: (d) => {
+    d.cards = { owned: {}, seen: [], pity: 0, starter: false };
+    d.digs = {};
+    d.bag = { ...(d.bag || {}), finds: d.bag?.finds || {} };
+    d.version = 13;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -138,6 +149,11 @@ function sanitize() {
     s.xp = Number.isFinite(s.xp) && s.xp > 0 ? s.xp : 0;
   }
   for (const id of Object.keys(SKILLS)) state.skills[id] ||= { level: 0, xp: 0 };
+  const c = state.cards;
+  for (const [id, n] of Object.entries(c.owned)) if (!CARDS[id] || !(n > 0)) delete c.owned[id];
+  c.seen = (Array.isArray(c.seen) ? c.seen : []).filter((id) => CARDS[id]);
+  if (!Number.isFinite(c.pity)) c.pity = 0;
+  for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
 }
 
 function storage() { try { return window.localStorage; } catch { return null; } }

@@ -33,6 +33,7 @@ const ACTS = {
   bath: () => care('bath'),
   brush: () => care('brush'),
   train: openTraining,
+  cards: () => openJournal('cards'),
 };
 
 function goHome() {

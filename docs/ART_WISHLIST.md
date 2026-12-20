@@ -95,3 +95,6 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [x] (done, in game Dec 2026) Bed in a 3/4 angled view (rose cage, cream canopy, moon nest), slightly smaller than now; the game turns the front picture in code for now (`yaw`).
 - [x] (done, in game Dec 2026) Plush corner: a small shelf or row of pads for 5 plushies (now a reused cushion picture). Phase: house polish.
 - [ ] Optional: closed-eye versions of her other open-eyed poses (look, tilt, paw) so they can blink too.
+- [ ] Card cost badge: small gold star or moon coin with an empty middle for the number, matching the owner's new frames, 256 px, 1 image (E3 uses a CSS star for now)
+- [ ] Lounge dock icon "Cards" (a card binder / fanned cards), same style as the other dock icons, 1 image (dock shows 🃏 for now)
+- [x] C2c visitor card art (Mahito, Vox, Pomni, Jax, Pierrot, Daddy's Warm Hug) — PROCESSED early in E3: `assets/cards/art_*.webp`, locked in the binder until E4

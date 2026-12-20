@@ -12,6 +12,28 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Park Stage E3: dig spots + card groundwork
+Did: C2c visitor pictures processed early (`cards/art_mahito, vox, pomni, jax, pierrot, daddys_hug`) because the owner wanted the new
+portraits used; they show as locked Legendaries in the binder until visitors give them (E4). `data/cards.js`: rarity table (frame, gem,
+deck limit, spare coins), the 12 wave-1 cards + 6 visitor Legendaries as data (effects written for the duels later, no rules), Starter
+Deck, LAYOUT (where name/text/numbers sit on the owner's frames; the picture is drawn over the frame's cream window; a star badge
+shows the cost because the frames have no cost spot). `data/loot.js`: dig loot for the park (card 1 in 3-ish, bad-luck guard at 5,
+Common 70 / Rare 25 / Epic 5, never Legendary), coins, 3 seeds, 4 forage finds. `systems/cards.js` (copies over the deck limit turn
+into coins at once), `systems/dig.js` (one crack per zone at a time, new one 90 game minutes after digging, first dig = Starter chest,
+3 stars = a second roll). Park: `digs` spots in zones.js, `scenes/digSpots.js` (twinkling crack; tap → Lara trots over and sniffs; Dig 1
+needed, else "Lara needs Dig 1 · train Dig on the mat"). New Dig skill + `train_dig` lesson, `dig_spot` minigame (rub the soil away,
+ring "Pull it out!"). `ui/cardReveal.js`: chest opens → Starter Deck fan; a card flips from its back with the pack glow + sparkle, "New
+card!" or "A spare copy · +3 🪙"; coins and finds pop up. Cards page in the Journal (tab dot for new cards) = the lounge binder and the
+lounge dock's Cards button: by rarity, locked = silhouette + where it comes from, ×2, "!", "8 of 18", tap = big card. Collection page
+gets a Finds section. Park dock shows the Train/Cups/Visitors pictures. Save v13 (cards, digs, finds bag; sanitize drops unknown ids).
+Tested: 412x880 headless: crack in the park, gate toast without Dig, dig minigame, chest → Starter Deck, card flip (spare copy paid
+coins 25 → 28), binder with art, big card (Common + Legendary Pomni), binder prop opens the page; `tools/test_save_migration.mjs`
+(v11 → v13 and v12 → v13 keep progress, Dig skill added, bad card/finds data repaired) passes; no console errors.
+Open: cost star is CSS, not art (frames have no cost spot). Seeds wait for the garden. Pack glow had grey haze: grey pixels faded and a
+soft mask added. Odds/respawn numbers are first guesses (data/loot.js).
+For Astra: optional: a small cost badge picture (gold star or moon coin, 256 px) to replace the CSS star; a "Cards" dock icon for the lounge.
+Art needed: optional cost badge + lounge Cards dock icon (see wishlist).
+
 ## 2026-12-20 · Claude · E3 art processed (code paused)
 Did: owner sent new rarity frames + card back and asked to use them instead of the element frames: cut from their cream background,
 all four aligned on one 487×694 canvas so one layout fits every rarity (art window x 86.6, y 175.1, 306×282; two hearts at the bottom,
