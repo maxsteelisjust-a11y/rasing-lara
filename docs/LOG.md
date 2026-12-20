@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · Moonlit Circus small zone backgrounds
+Did: Tent Gate (scene 3) and Stage (scene 4), two native 1254×1254 RGB PNGs. Pearl lavender/pink/cream with champagne gold, one fixed warm evening. Tent entrance, banners and pink velvet runner; Stage has curtains, two lights, round rug and two drums. Matching center paths, broad open walkable foregrounds. Used game park/lounge art and the written DESIGN §7.2 and wishlist layouts; the original wine-red mockup was not available at checked reference paths, so exact layout could not be visually matched. Staged in `assets/incoming/moonlit_circus_small/`.
+Tested: checked source previews, native dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.
+Open: confirm world coordinates, camera and walkable bounds on phone; the two decorative drums are baked into the Stage background and may need separate sprites/clean plate later if interactive. No gameplay or manifest edits.
+For Claude: these are for the small circus after E5/Pierrot meeting; Gate bottom center connects to park or future Lantern Lane, Gate tent opening to Stage, Stage bottom center returns to Gate. Keep one fixed warm-evening lighting. README has anchors and suggested names.
+Art needed: Lantern Lane, Willow Bridge and independent circus props only when the owner requests expansion.
+
 ## 2026-12-20 · Claude · Park Stage E4b: meeting events
 Did: `data/meetings.js` (trigger: day / digs / zone / gate / prop / friend hearts; steps: actor appears, sprite change, leave, dialogue,
 Lara pose + line, walk, fx, `trail` and `bark` tiny minigames, wait; result: unlock, from today/tomorrow, first heart (10 points), coins,
