@@ -28,6 +28,8 @@ Dig count kept in stats for quests. Save v15 (friends, stats.digs; sanitize repa
 Tested: 412x880 headless: Gojo in the park with "!", first meeting, gift grid → Treat jar liked (celebrate), quest accepted, orb
 fetch, 1 heart; 39 → 41 points played both scenes and revealed Cheeky Fox then the Gojo Legendary card; quest hand-in paid 20 coins and
 offered the next quest; Friends page; save migration test (to v15) passes; no console errors.
+Follow-up: matched the new `docs/VOICES.md` (arrived during this session): Gojo's lines cut to ≤12 words, calls her "kiddo", the guide's
+draft lines used, hungry / sleepy greeting pools, per-visitor bubble tint (`bubble`, Gojo ice blue).
 Open: Gojo's sprites are pixel-style and his dialogue portrait is a small framed chibi (works, but a softer painted bust would match the
 dialogue panel); heart scenes 8 / 10 and other visitors later (data only). Numbers are first guesses.
 For Astra: optional Gojo dialogue portrait (round bust, painted to match the card art), 256 px.

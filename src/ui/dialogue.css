@@ -7,7 +7,7 @@
 .dialogue .portrait{width:58px;height:58px;border-radius:50%;border:3px solid #e6c8ff;background:#fde3ee;object-fit:cover;margin-top:-30px;box-shadow:0 3px 8px #9a3e6a44}
 .dialogue .head b{font:800 18px/1 "Trebuchet MS",sans-serif;color:var(--plum)}
 .dialogue .hearts{margin-left:auto;color:#e0628f;font-size:13px;letter-spacing:1px}.dialogue .hearts s{text-decoration:none;color:#ead3df}
-.dialogue .bubble{position:relative;background:linear-gradient(#fdf0ff,#f6e6fb);border:2px solid #d9b8e8;border-radius:16px;padding:10px 14px 14px;min-height:46px}
+.dialogue .bubble{position:relative;background:linear-gradient(#fffafd,var(--bubble,#f6e6fb));border:2px solid #d9b8e8;border-radius:16px;padding:10px 14px 14px;min-height:46px}
 .dialogue .bubble::before{content:"";position:absolute;left:22px;top:-9px;border:8px solid transparent;border-bottom-color:#d9b8e8;border-top:0}
 .dialogue .bubble p{margin:0;font:600 15px/1.35 "Trebuchet MS",sans-serif;color:#5b3050}
 .dialogue .bubble p.in{animation:lineIn .22s ease-out}

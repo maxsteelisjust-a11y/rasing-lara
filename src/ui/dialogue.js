@@ -5,7 +5,7 @@ import { url } from '../core/assets.js';
 
 let el = null;
 
-export function openPanel({ name, portrait, hearts = 0, max = 10 }) {
+export function openPanel({ name, portrait, hearts = 0, max = 10, bubble = null }) {
   closePanel();
   el = document.createElement('div');
   el.className = 'dialogue';
@@ -14,6 +14,7 @@ export function openPanel({ name, portrait, hearts = 0, max = 10 }) {
       <div class="bubble"><p></p><i class="more">▼</i></div>
       <div class="choices"></div>
     </div>`;
+  if (bubble) el.style.setProperty('--bubble', bubble);
   document.getElementById('app').appendChild(el);
   setHearts(hearts, max);
 }

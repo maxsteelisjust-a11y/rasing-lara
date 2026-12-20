@@ -45,7 +45,7 @@ async function scenesOf(id, list) {
 async function talk(id) {
   const v = VISITORS[id];
   hold(true);
-  openPanel({ name: v.name, portrait: v.portrait, hearts: friends.hearts(id), max: FRIENDSHIP.max });
+  openPanel({ name: v.name, portrait: v.portrait, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max });
   const room = scenes.room();
   try {
     if (!friends.of(id).met) {
@@ -55,7 +55,8 @@ async function talk(id) {
       if (await scenesOf(id, r.scenes)) return;
     } else {
       room?.visitors.pose(id, 'wave', 1500);
-      await say([friends.line(id, 'greet')]);
+      const n = state.lara.needs;
+      await say([friends.line(id, n.hunger < 30 && VISITORS[id].lines.hungry ? 'hungry' : n.energy < 25 && VISITORS[id].lines.sleepy ? 'sleepy' : 'greet')]);
     }
     for (;;) {
       const q = friends.quest(id), qs = friends.questState(id);
@@ -95,7 +96,7 @@ async function talk(id) {
         await room?.visitors.playOrb(id);
         const s = friends.played(id);
         hold(true);
-        openPanel({ name: v.name, portrait: v.portrait, hearts: friends.hearts(id), max: FRIENDSHIP.max });
+        openPanel({ name: v.name, portrait: v.portrait, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max });
         await say([friends.line(id, 'playDone')]);
         if (await scenesOf(id, s)) return;
       }
