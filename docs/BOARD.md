@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] Moonlit Circus owner-approved wine/gold lighting revision + Lantern Lane and Willow Bridge — docs/ART_WISHLIST.md
 - [x] [Astra] Moonlit Circus small zone art — Tent Gate + Stage source staged in `assets/incoming/moonlit_circus_small/`; after E5
 - [x] [Astra] 18 visitor dialogue head icons (6 visitors × neutral/happy/annoyed) — source staged in `assets/incoming/visitor_dialogue_heads/`
 - [x] [Astra] C2c visitor Legendary art + Daddy's Warm Hug — source staged in `assets/incoming/card_visitors/`; for E4, not E3
