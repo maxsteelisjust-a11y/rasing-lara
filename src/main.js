@@ -1,4 +1,5 @@
-// Boots the game: loads the save, starts the clock, needs and autosave, creates Phaser and the UI.
+// Boots the game: loads the save, starts the clock, needs and autosave, creates Phaser and the UI (top bar, dock,
+// tap-Lara ring, sheets).
 import { state } from './core/state.js';
 import { bus } from './core/bus.js';
 import { loadGame, startAutosave, saveGame } from './core/save.js';
@@ -9,12 +10,13 @@ import { BootScene } from './scenes/Boot.js';
 import { RoomScene } from './scenes/Room.js';
 import { MinigameScene, initMinigames, startMinigame } from './minigames/engine.js';
 import { initHud } from './ui/hud.js';
-import { initBar } from './ui/bar.js';
+import { initDock } from './ui/dock.js';
 import { initNotes } from './ui/notes.js';
 import { initFullscreen } from './ui/fullscreen.js';
 import { initPropTaps } from './ui/propTaps.js';
 import { initToys } from './ui/toys.js';
-import { initTalk } from './ui/talk.js';
+import { initRing } from './ui/ring.js';
+import { initDecorate } from './ui/decorate.js';
 import { initMap } from './ui/map.js';
 import { initKitchen } from './ui/kitchen.js';
 import { initBowls } from './ui/bowls.js';
@@ -23,12 +25,13 @@ import { initWallet } from './systems/wallet.js';
 
 const away = loadGame();
 initHud();
-initBar();
+initDock();
 initNotes(away);
 initFullscreen();
 initPropTaps();
 initToys();
-initTalk();
+initRing();
+initDecorate();
 initMap();
 initKitchen();
 initBowls();

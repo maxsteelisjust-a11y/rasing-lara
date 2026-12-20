@@ -1,17 +1,8 @@
-// Talk to Lara: a 💬 button above the bar opens a little box where Daddy types (or taps a suggestion) things
+// Talk to Lara (Talk in her tap ring, ui/ring.js): a little box where Daddy types (or taps a suggestion) things
 // like "it's time for a nap". What she understands lives in data/commands.js; she answers in the room.
 import { bus } from '../core/bus.js';
 import { SUGGESTIONS } from '../data/commands.js';
 import { openSheet } from './sheet.js';
-
-export function initTalk() {
-  const btn = document.createElement('button');
-  btn.id = 'talk'; btn.setAttribute('aria-label', 'Talk to Lara'); btn.textContent = '💬';
-  btn.addEventListener('click', openTalk);
-  document.getElementById('app').append(btn);
-  bus.on('sheet:opened', () => { btn.hidden = true; });   // sheets float over the bar; the button would sit on top of them
-  bus.on('sheet:closed', () => { btn.hidden = false; });
-}
 
 export function openTalk() {
   openSheet({

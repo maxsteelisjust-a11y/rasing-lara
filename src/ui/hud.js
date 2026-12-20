@@ -1,62 +1,82 @@
-// Top HUD v2: Lara portrait with mood ring, name, mood + condition chips, coins, bell, full screen, settings,
-// a sky strip where the sun/moon glides across the day, and tappable need rings.
+// Slim top bar (DESIGN §12): Lara's face with her mood ring (tap = a card with all her needs), small rings only
+// for needs that are low (hidden otherwise), the sun/moon with the time, coins, and the Journal book, which shows a
+// "!" when the diary has news (it replaces the old bell). Settings and full screen live in the Journal.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
-import { clock, DAY } from '../core/clock.js';
+import { clock } from '../core/clock.js';
 import { url } from '../core/assets.js';
 import { needs } from '../systems/needs.js';
 import { NEEDS, LOW } from '../data/needs.js';
 import { POSES } from '../data/lara.js';
-import { openSettings } from './settings.js';
-import { openNotes, unread } from './notes.js';
+import { unread } from './notes.js';
+import { openJournal } from './journal.js';
 import { toast } from './toast.js';
 
 const C = 2 * Math.PI * 15;    // need ring circumference
 const MC = 2 * Math.PI * 29;   // mood ring circumference
+const CARD_MS = 9000;          // the needs card closes by itself
 const $ = (id) => document.getElementById(id);
 
-const ring = (key) => `<button class="need" data-need="${key}" aria-label="${NEEDS[key].label}">
+const ring = (key, cls = 'need') => `<button class="${cls}" data-need="${key}" aria-label="${NEEDS[key].label}">
   <svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15"/><circle class="fill" cx="18" cy="18" r="15"
   stroke="${NEEDS[key].color}" stroke-dasharray="${C}"/></svg><span>${NEEDS[key].icon}</span></button>`;
 
 export function initHud() {
   $('hud').innerHTML = `
-    <div class="card">
-      <div class="row">
-        <button class="portrait" id="portrait" aria-label="Lara's mood">
-          <svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="29"/><circle id="moodRing" class="fill" cx="32" cy="32" r="29" stroke-dasharray="${MC}"/></svg>
-          <img id="face" alt="">
-        </button>
-        <div class="who"><b>${state.lara.name}</b><div class="mood"><span id="moodWord"></span><span id="chips"></span></div></div>
-        <div class="coins" id="coinPill">🪙 <span id="coins"></span><i id="coinPop"></i></div>
-        <button class="icon" id="bell" aria-label="Notifications">🔔<i id="badge"></i></button>
-        <button class="icon" id="fs" aria-label="Full screen">⛶</button>
-        <button class="icon" id="gear" aria-label="Settings">⚙️</button>
-      </div>
-      <div class="needs">${Object.keys(NEEDS).map(ring).join('')}</div>
-      <div class="tip" id="tip"></div>
+    <div class="topbar">
+      <button class="portrait" id="portrait" aria-label="Lara's needs">
+        <svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="29"/><circle id="moodRing" class="fill" cx="32" cy="32" r="29" stroke-dasharray="${MC}"/></svg>
+        <img id="face" alt="">
+      </button>
+      <div class="lows" id="lows"></div>
+      <span class="grow"></span>
+      <button class="pill" id="sunPill" aria-label="Time of day"><i id="sunIcon"></i><span id="time"></span></button>
+      <div class="pill coins" id="coinPill">🪙 <span id="coins"></span><i id="coinPop"></i></div>
+      <button class="icon" id="journalBtn" aria-label="Journal">📖<i id="bang">!</i></button>
     </div>
-    <div class="sky"><div class="track"><i id="sun"></i></div><span id="time"></span></div>`;
+    <div class="needs-card" id="needsCard">
+      <div class="who"><b>${state.lara.name}</b> <span id="moodWord"></span><span id="chips"></span></div>
+      <div class="needs">${Object.keys(NEEDS).map((k) => `<div class="cell">${ring(k)}<small data-v="${k}"></small></div>`).join('')}</div>
+      <p class="say" id="needSay">Tap a ring to see what helps.</p>
+    </div>
+    <div class="tip" id="tip"></div>`;
 
-  $('gear').addEventListener('click', openSettings);
-  $('bell').addEventListener('click', openNotes);
-  $('portrait').addEventListener('click', () => {
-    const m = needs.moodInfo();
-    showTip(`${state.lara.name} feels ${m.label.toLowerCase()} · mood ${Math.round(needs.mood())}%`);
-  });
-  document.querySelector('#hud .needs').addEventListener('click', (e) => {
-    const b = e.target.closest('.need'); if (!b) return;
-    const k = b.dataset.need, def = NEEDS[k], v = Math.round(state.lara.needs[k]);
-    showTip(`${def.icon} ${def.label} ${v}% · ${def.comes}`);
-  });
+  $('portrait').addEventListener('click', () => toggleCard());
+  $('lows').addEventListener('click', (e) => { const b = e.target.closest('[data-need]'); if (b) toggleCard(b.dataset.need, true); });
+  $('needsCard').addEventListener('click', (e) => { const b = e.target.closest('[data-need]'); if (b) explain(b.dataset.need); });
+  $('sunPill').addEventListener('click', () => showTip(`Day ${state.clock.day} · ${clock.time()} · ${clock.phase().label}${clock.fast ? ' · ⏩ fast' : ''}`));
+  $('journalBtn').addEventListener('click', () => openJournal(unread() ? 'diary' : null));
+  document.addEventListener('pointerdown', (e) => { if (cardOpen() && !e.target.closest('#needsCard, #portrait, #lows')) toggleCard(null, false); }, true);
 
   bus.on('needs:changed', renderNeeds);
+  bus.on('needs:show', (key) => toggleCard(key, true));
   bus.on('notes:changed', renderBadge);
   bus.on('coins:changed', coinPop);
   renderNeeds();
   renderBadge();
   renderTime();
   setInterval(renderTime, 250);
+}
+
+const cardOpen = () => $('needsCard').classList.contains('open');
+let cardTimer;
+
+/** Open or close the card with all her needs (key = a need to explain right away). */
+function toggleCard(key = null, open = !cardOpen()) {
+  $('needsCard').classList.toggle('open', open);
+  clearTimeout(cardTimer);
+  if (!open) return;
+  lastDraw = 0; renderNeeds();
+  if (key) explain(key); else $('needSay').textContent = 'Tap a ring to see what helps.';
+  cardTimer = setTimeout(() => toggleCard(null, false), CARD_MS);
+}
+
+function explain(key) {
+  const def = NEEDS[key];
+  $('needSay').textContent = `${def.icon} ${def.label} ${Math.round(state.lara.needs[key])}% · ${def.comes}`;
+  for (const b of document.querySelectorAll('#needsCard .need')) b.classList.toggle('on', b.dataset.need === key);
+  clearTimeout(cardTimer);
+  cardTimer = setTimeout(() => toggleCard(null, false), CARD_MS);
 }
 
 /** Coins went up or down: the pill pops and shows the change for a moment. */
@@ -75,49 +95,46 @@ function showTip(text) {
   t.textContent = text;
   t.classList.add('show');
   clearTimeout(tipTimer);
-  tipTimer = setTimeout(() => t.classList.remove('show'), 3200);
+  tipTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-let lastDraw = 0;
+const fill = (el, v) => { el.querySelector('.fill').style.strokeDashoffset = `${C * (1 - v / 100)}`; };
+
+let lastDraw = 0, lowKeys = '';
 function renderNeeds() {
   const now = performance.now();
   if (now - lastDraw < 250) return;
   lastDraw = now;
   const n = state.lara.needs;
-  for (const el of document.querySelectorAll('#hud .need')) {
-    const v = n[el.dataset.need];
-    el.querySelector('.fill').style.strokeDashoffset = `${C * (1 - v / 100)}`;
-    el.classList.toggle('low', v < LOW);
+  // Only low needs get a ring in the bar (most urgent first, at most three).
+  const lows = Object.keys(NEEDS).filter((k) => n[k] < LOW).sort((a, b) => n[a] - n[b]).slice(0, 3);
+  if (lows.join() !== lowKeys) { lowKeys = lows.join(); $('lows').innerHTML = lows.map((k) => ring(k, 'need low')).join(''); }
+  for (const el of document.querySelectorAll('#hud .need')) fill(el, n[el.dataset.need]);
+  if (cardOpen()) {
+    for (const el of document.querySelectorAll('#needsCard small[data-v]')) el.textContent = `${Math.round(n[el.dataset.v])}%`;
+    for (const el of document.querySelectorAll('#needsCard .need')) el.classList.toggle('low', n[el.dataset.need] < LOW);
   }
   const mood = needs.mood(), info = needs.moodInfo();
-  const ring = $('moodRing');
-  ring.style.strokeDashoffset = `${MC * (1 - mood / 100)}`;
-  ring.style.stroke = `hsl(${200 + (mood / 100) * 135}, ${50 + mood / 3}%, ${72 - mood / 8}%)`;
-  const face = state.lara.activity === 'sleeping' ? 'doze' : info.face;
-  const src = url(POSES[face].img);
+  const moodRing = $('moodRing');
+  moodRing.style.strokeDashoffset = `${MC * (1 - mood / 100)}`;
+  moodRing.style.stroke = `hsl(${200 + (mood / 100) * 135}, ${50 + mood / 3}%, ${72 - mood / 8}%)`;
+  const asleep = state.lara.activity === 'sleeping';
+  const src = url(POSES[asleep ? 'doze' : info.face].img);
   if (!$('face').src.endsWith(src)) $('face').src = src;
-  $('moodWord').textContent = state.lara.activity === 'sleeping' ? 'Sleeping 💤' : info.label;
+  $('moodWord').textContent = `· ${asleep ? 'Sleeping 💤' : info.label} · mood ${Math.round(mood)}%`;
   $('chips').innerHTML = needs.conditions().map((c) => `<em title="${c.label}">${c.icon} ${c.label}</em>`).join('');
 }
 
-let lastLeft = 0;
+let lastAsleep = null;
 function renderTime() {
-  const m = state.clock.minutes, ph = clock.phase();
-  $('time').textContent = `Day ${state.clock.day} · ${clock.time()} · ${ph.label}`;
-  const sun = $('sun');
-  const left = (m / DAY) * 100;
-  sun.style.transition = left < lastLeft ? 'none' : '';
-  sun.style.left = `${left}%`;
-  sun.textContent = clock.sky().night > 0.5 ? '🌙' : '☀️';
-  lastLeft = left;
+  $('time').textContent = clock.time();
+  $('sunIcon').textContent = clock.sky().night > 0.5 ? '🌙' : '☀️';
+  $('sunPill').classList.toggle('fast', clock.fast);
   $('coins').textContent = state.daddy.coins;
-  document.body.classList.toggle('fast', clock.fast);
   const asleep = state.lara.activity === 'sleeping';
-  if (asleep !== $('moodWord').textContent.startsWith('Sleeping')) { lastDraw = 0; renderNeeds(); }
+  if (asleep !== lastAsleep) { lastAsleep = asleep; lastDraw = 0; renderNeeds(); }
 }
 
 function renderBadge() {
-  const n = unread();
-  $('badge').textContent = n > 9 ? '9+' : n || '';
-  $('badge').classList.toggle('on', n > 0);
+  $('bang').classList.toggle('on', unread() > 0);
 }

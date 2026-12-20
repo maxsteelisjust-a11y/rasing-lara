@@ -1,4 +1,4 @@
-// Map sheet (bar button): the rooms of the house in order, tap one to go there (soft fade); the park shows when it
+// Map sheet (last dock button): the rooms of the house in order, tap one to go there (soft fade); the park shows when it
 // opens. Also shows the room's name for a moment when Daddy arrives somewhere new.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';

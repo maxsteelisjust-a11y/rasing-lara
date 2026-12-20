@@ -6,6 +6,7 @@ import { clock, DAY } from '../core/clock.js';
 import { needs } from '../systems/needs.js';
 import { BEHAVIOURS, REACTIONS, SLEEP, STEER } from '../data/behaviours.js';
 import { SPEECH } from '../data/speech.js';
+import { CUDDLE } from '../data/ring.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const between = ([a, b]) => a + Math.random() * (b - a);
@@ -244,6 +245,19 @@ export class Brain {
   sync() {
     if (state.lara.activity === 'sleeping' && !this.sleeping) { this.nap = false; this.sleepNow(true); }
     else if (state.lara.activity === 'awake' && this.sleeping) this.wake(false);
+  }
+
+  /** Daddy opened the tap ring: she stops and tilts her head ("yes, Daddy?") while he picks. */
+  listen(ms) { if (!this.sleeping) this.setPlan([{ pose: 'tilt', ms }, { pose: 'happy', ms: 600 }]); }
+
+  /** A cuddle from the tap ring: a long happy pet with hearts (half the love while she sleeps, and she stays asleep). */
+  cuddle() {
+    state.stats.pets++;
+    for (const [k, v] of Object.entries(CUDDLE.gain)) needs.add(k, this.sleeping ? v / 2 : v);
+    navigator.vibrate?.(15);
+    this.lara.squish();
+    if (this.sleeping) { this.room.fx(CUDDLE.fx, this.lara); return; }
+    this.setPlan([{ pose: CUDDLE.pose, ms: CUDDLE.ms, fx: CUDDLE.fx, say: CUDDLE.say }, { pose: 'happy', ms: 900 }]);
   }
 
   greet() { if (!this.sleeping) { this.lara.say(pick(SPEECH.welcome)); this.talkCd = 12000; } }

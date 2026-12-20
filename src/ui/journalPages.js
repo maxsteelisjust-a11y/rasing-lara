@@ -1,0 +1,64 @@
+// Journal pages (ui/journal.js): Lara's profile, the Collection (plush dolls, toys, recipes, accessories, cards
+// later) and the "coming soon" pages. The Diary page lives in notes.js, Settings in settings.js.
+import { state } from '../core/state.js';
+import { url } from '../core/assets.js';
+import { needs } from '../systems/needs.js';
+import { NEEDS } from '../data/needs.js';
+import { POSES } from '../data/lara.js';
+import { TOYS } from '../data/toys.js';
+import { RECIPES } from '../data/recipes.js';
+import { ACCESSORIES } from '../data/accessories.js';
+import { diaryPage } from './notes.js';
+import { settingsPage } from './settings.js';
+
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const stars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+
+export const PAGES = { profile: profilePage, diary: diaryPage, collection: collectionPage, settings: settingsPage };
+
+/** A page whose part of the game is not built yet. */
+export function soonPage(el, def) {
+  el.innerHTML = `<div class="scrap soon"><span class="big">${def.icon}</span><h3>${def.label}</h3><p>${def.soon}</p><i>Coming soon ✨</i></div>`;
+}
+
+function profilePage(el) {
+  const L = state.lara, info = needs.moodInfo(), asleep = L.activity === 'sleeping';
+  const cooked = Object.keys(state.cooked || {}).length;
+  el.innerHTML = `
+    <div class="scrap profile"><img src="${url(POSES[asleep ? 'doze' : info.face].img)}" alt="">
+      <div><h3>${L.name}</h3><p>${cap(L.age)} · day ${state.clock.day} together</p>
+      <p>${asleep ? 'Sleeping 💤' : info.label} · mood ${Math.round(needs.mood())}%</p>
+      <p class="chips">${needs.conditions().map((c) => `<em>${c.icon} ${c.label}</em>`).join('')}</p></div></div>
+    <h3>How she feels</h3>
+    <div class="bars">${Object.entries(NEEDS).map(([k, d]) => {
+      const v = Math.round(L.needs[k]);
+      return `<div class="bar-row"><span>${d.icon}</span><b>${d.label}</b><i><u style="width:${v}%;background:${d.color}"></u></i><small>${v}%</small></div>`;
+    }).join('')}</div>
+    <h3>Together</h3>
+    <div class="scrap"><p>🤚 ${state.stats.pets} pets · 💗 ${state.stats.taps} taps · 🍳 ${cooked} recipe${cooked === 1 ? '' : 's'} cooked</p>
+      <p class="hint">Her traits grow as she does: they arrive with her ages (puppy → young → grown).</p></div>`;
+}
+
+function collectionPage(el) {
+  const owned = (id) => state.bag.toys.includes(id);
+  const plush = Object.keys(TOYS).filter((id) => TOYS[id].plush).sort((a, b) => TOYS[a].spot - TOYS[b].spot);
+  const toys = Object.keys(TOYS).filter((id) => !TOYS[id].plush && owned(id));
+  const acc = state.bag.accessories.filter((id) => ACCESSORIES[id]);
+  const card = (img, name, note = '', locked = false) =>
+    `<div class="item${locked ? ' locked' : ''}"><img src="${url(img)}" alt="" loading="lazy"><small>${name}</small>${note ? `<i class="for">${note}</i>` : ''}</div>`;
+  el.innerHTML = `
+    <h3>🎀 Plush dolls <span class="hint">on the lounge display</span></h3>
+    <div class="grid">${plush.map((id) => card(TOYS[id].img, TOYS[id].name, owned(id) ? '' : 'Quest reward', !owned(id))).join('')}</div>
+    <h3>🎾 Toys</h3>
+    <div class="grid">${toys.map((id) => card(TOYS[id].img, TOYS[id].name)).join('')}</div>
+    <h3>🍳 Recipes</h3>
+    <div class="grid">${Object.entries(RECIPES).map(([id, r]) => {
+      const best = state.cooked?.[id] || 0;
+      return `<div class="item${best ? '' : ' locked'}">${r.img ? `<img src="${url(r.img)}" alt="" loading="lazy">` : `<span class="nothing">${r.icon}</span>`}
+        <small>${r.name}</small><i class="love">${best ? stars(best) : 'not cooked yet'}</i></div>`;
+    }).join('')}</div>
+    <h3>👗 Accessories <span class="hint">${acc.length} of ${Object.keys(ACCESSORIES).length}</span></h3>
+    <div class="grid">${acc.map((id) => card(ACCESSORIES[id].img, ACCESSORIES[id].name)).join('')}</div>
+    <h3>🃏 Cards</h3>
+    <div class="scrap soon small"><p>Lara's card binder waits in the lounge bookcase. Cards to collect and card battles come later.</p></div>`;
+}

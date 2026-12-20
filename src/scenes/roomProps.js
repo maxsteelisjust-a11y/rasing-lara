@@ -1,7 +1,7 @@
 // Room furniture: builds each slot's piece from data (rooms.js slots + furniture.js + decor picks), sizes
 // it next to Lara, flattens carpets and mats to the floor's perspective, adds a soft contact shadow, takes the
 // room's light, swaps pieces live (Decorate screen), shows a piece's states (lamp lit, fridge open) and runs
-// tap actions with a little bounce + sparkle.
+// tap actions with a little bounce + sparkle. Standing pieces are touchable (hold = Decorate, see roomInput).
 import { ensure } from '../core/assets.js';
 import { bus } from '../core/bus.js';
 import { decor } from '../systems/decor.js';
@@ -79,9 +79,11 @@ export class RoomProps {
     }
     it.w = it.img.displayWidth; it.h = it.img.displayHeight;
     it.base = [it.img.scaleX, it.img.scaleY];
-    if (slot.tap) {
+    // Standing pieces answer touch: tap = their action (if any), press and hold = their Decorate tab (roomInput).
+    if (slot.tap || !isFlat(def)) {
       it.img.setInteractive({ pixelPerfect: true, alphaTolerance: 60 });
-      it.img.setData('tap', () => this.tap(slotId));
+      it.img.setData('slot', slotId);
+      if (slot.tap) it.img.setData('tap', () => this.tap(slotId));
     }
     it.img.setTint(this.tintColor);
     this.items[slotId] = it;

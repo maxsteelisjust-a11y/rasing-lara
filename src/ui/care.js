@@ -1,4 +1,4 @@
-// Care sheet (Care button on the bar): Lara's daily care in one place, with how full each need is. Meals and
+// Care sheet (Care button on the bedroom dock): Lara's daily care in one place, with how full each need is. Meals and
 // the fridge take Daddy to the kitchen, the bath to the bathroom tub (tapping the tub starts one too);
 // brushing works anywhere. Routines themselves are data (data/care.js) played as minigames.
 import { state } from '../core/state.js';

@@ -1,4 +1,4 @@
-// Toy sheet (tap the toy basket or Play on the bar): every toy Daddy owns with Lara's favourite starred
+// Toy sheet (tap the toy basket or Play on the dock): every toy Daddy owns with Lara's favourite starred
 // and a heart row for how much she loves it; each toy offers its games (fetch / tug) from data/toys.js.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';

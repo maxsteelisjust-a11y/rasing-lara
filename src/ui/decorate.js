@@ -1,5 +1,6 @@
 // Decorate sheet: a tab per furniture slot of the room Daddy is in; tap a style to swap it live in the
-// room (the camera shows that slot). Locked styles say how they unlock (data/furniture.js).
+// room (the camera shows that slot). Locked styles say how they unlock (data/furniture.js). Opens from the
+// dock's Decor button, or on a piece's own tab when Daddy presses and holds it in the room.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
@@ -11,10 +12,15 @@ import { toast } from './toast.js';
 
 let tab = null;
 
-export function openDecorate() {
+export function initDecorate() {
+  bus.on('prop:hold', ({ slot }) => openDecorate(slot));
+}
+
+export function openDecorate(slot = null) {
   const roomId = state.place, room = ROOMS[roomId];
   const slots = Object.keys(room?.slots || {});
   if (!slots.length) { toast('Nothing to decorate here yet ✨'); return; }
+  if (slots.includes(slot)) tab = slot;
   if (!slots.includes(tab)) tab = slots[0];
   openSheet({
     id: 'decorate', title: `🛋️ Decorate · ${room.name}`, compact: true,

@@ -48,7 +48,7 @@ try {
     throw error;
   }
   assert.equal(await page.locator('#hud').isVisible(), true);
-  assert.equal(await page.locator('#bar').isVisible(), true);
+  assert.equal(await page.locator('#dock').isVisible(), true);
   await page.screenshot({ path: screenshot });
 
   // Use only the temporary test browser's save. Verify reopening this same file retains it.

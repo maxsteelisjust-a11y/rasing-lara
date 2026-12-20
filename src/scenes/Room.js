@@ -2,7 +2,7 @@
 // (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
-// roomBowls.js; ways out to the next room in roomExits.js. The class runs as two scenes ('Room', 'RoomB') so
+// roomBowls.js; ways out to the next room in roomExits.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -13,6 +13,7 @@ import { RoomLamp } from './roomLamp.js';
 import { RoomExits } from './roomExits.js';
 import { RoomCare } from './roomCare.js';
 import { RoomBowls } from './roomBowls.js';
+import { NeedBubble } from './needBubble.js';
 import { STEER } from '../data/behaviours.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
@@ -68,6 +69,7 @@ export class RoomScene extends Phaser.Scene {
     this.play = new ToyPlay(this);
     this.care = new RoomCare(this);
     this.bowls = new RoomBowls(this);
+    this.needBubble = new NeedBubble(this);
     if (way) this.brain.setPlan([{ walk: way.to }, { pose: 'idle', ms: STEER.resumeMs }]);
     if (way?.door) { this.lara.setAlpha(0); this.tweens.add({ targets: this.lara, alpha: 1, duration: 350 }); }
 
@@ -143,6 +145,13 @@ export class RoomScene extends Phaser.Scene {
     return { x: Phaser.Math.Clamp(x, f.left, f.right), y: Phaser.Math.Clamp(y, f.top, f.bottom) };
   }
 
+  /** Where a room point shows on the page (CSS px from the app's top-left), for HTML pieces that follow Lara. */
+  screenPoint({ x, y }) {
+    const cam = this.cameras.main, cv = this.game.canvas.getBoundingClientRect();
+    const app = document.getElementById('app').getBoundingClientRect(), k = cv.width / this.scale.width;
+    return { x: cv.left - app.left + (cam.x + (x - cam.worldView.x) * cam.zoom) * k, y: cv.top - app.top + (cam.y + (y - cam.worldView.y) * cam.zoom) * k };
+  }
+
   /** Soft ring on the floor where Daddy tapped. */
   tapMark({ x, y }) {
     const s = this.scaleAt(y);
@@ -197,6 +206,7 @@ export class RoomScene extends Phaser.Scene {
     this.brain.update(dt);
     this.play.update();
     this.bowls.update(dt);
+    this.needBubble.update(_t);
     // Homing: the camera shows the home spot until she gets there (or Daddy sends her elsewhere).
     const g = this.brain.goal;
     if (this.homing && !(g && g.x === this.homing.x && g.y === this.homing.y)) { this.homing = null; this.cam.setFocus(null); }

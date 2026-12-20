@@ -8,4 +8,4 @@
 //   height that becomes extra floor under the room (the rest becomes wall above it).
 export const ZOOM = { min: 0.5, max: 1, step: 0.01, default: 0.7, glideMs: 200 };
 
-export const FOLLOW = { edge: 0.26, glideMs: 420, below: 0.3 };
+export const FOLLOW = { edge: 0.26, glideMs: 420, below: 0.5 };

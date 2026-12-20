@@ -1,65 +1,79 @@
-/* Look of the HTML overlay: pastel pink/lilac cards, need rings, sky strip, bottom bar and sheets. */
-:root{color-scheme:only light;--bar-h:calc(72px + env(safe-area-inset-bottom));--cream:#fff7fb;--pink:#f7c6dc;--rose:#d9789f;--plum:#7a3b66;--lilac:#c9b3f0;--shadow:0 4px 14px #b0507a33}
+/* Look of the HTML overlay: slim top bar, needs card, bottom dock, tap-Lara ring, sheets and the Journal. */
+:root{color-scheme:only light;--dock-h:calc(70px + env(safe-area-inset-bottom));--cream:#fff7fb;--pink:#f7c6dc;--rose:#d9789f;--plum:#7a3b66;--lilac:#c9b3f0;--shadow:0 4px 14px #b0507a33}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:linear-gradient(#fbe4ef,#ead9f5);font:15px/1.25 "Trebuchet MS",system-ui,sans-serif;color:var(--plum);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
 #app{height:100dvh;max-width:560px;margin:auto;position:relative;overflow:hidden;background:#3d2a45}
 
-/* ---- HUD (floats over the full-screen room) ---- */
-#hud{position:absolute;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 10px 0;z-index:5;pointer-events:none}
+/* ---- slim top bar (floats over the full-screen room) ---- */
+#hud{position:absolute;top:0;left:0;right:0;padding:calc(6px + env(safe-area-inset-top)) 8px 0;z-index:5;pointer-events:none}
 #hud>*{pointer-events:auto}
-#hud .card{position:relative;background:#fff7fbd9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid #fbd9e8cc;border-radius:24px;padding:8px 10px 10px;box-shadow:var(--shadow)}
-#hud .row{display:flex;align-items:center;gap:8px}
-.portrait{position:relative;flex:none;width:60px;height:60px;border:0;padding:0;border-radius:50%;background:var(--cream)}
+.topbar{display:flex;align-items:center;gap:6px;background:#fff7fbcc;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid #fbd9e8aa;border-radius:30px;padding:3px 5px 3px 3px;box-shadow:0 3px 12px #b0507a26}
+.topbar .grow{flex:1}
+.portrait{position:relative;flex:none;width:46px;height:46px;border:0;padding:0;border-radius:50%;background:var(--cream)}
 .portrait svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.portrait circle{fill:none;stroke-width:4.5}.portrait .track{stroke:#f3dbe7}.portrait .fill{stroke-linecap:round;transition:stroke-dashoffset .8s ease,stroke .8s}
-.portrait img{position:absolute;left:7px;top:7px;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#fde9f2;transform:scale(1.02)}
-.who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.who b{font:700 21px/1 Georgia,serif}
-.mood{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12.5px;font-weight:700;opacity:.9}
-.mood em{font-style:normal;font-size:11px;background:#fde3ee;border-radius:10px;padding:1px 6px}
-.coins{position:relative;flex:none;background:var(--cream);border:2px solid var(--pink);border-radius:20px;padding:5px 10px;font-weight:700;font-size:14px}
-.icon{position:relative;flex:none;width:38px;height:38px;border:0;border-radius:50%;background:var(--cream);box-shadow:0 2px 8px #b0507a26;font-size:17px;padding:0}
-#fs{font-size:19px;font-weight:700}#fs.on{background:#fde3ee}
-#badge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:var(--rose);color:#fff;font:700 10px/17px sans-serif;font-style:normal;display:none;padding:0 4px}
-#badge.on{display:block;animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
-#hud .needs{display:flex;justify-content:space-between;margin-top:8px;gap:2px}
+.portrait circle{fill:none;stroke-width:5}.portrait .track{stroke:#f3dbe7}.portrait .fill{stroke-linecap:round;transition:stroke-dashoffset .8s ease,stroke .8s}
+.portrait img{position:absolute;left:5px;top:5px;width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#fde9f2}
+.lows{display:flex;gap:3px}
+.pill{position:relative;flex:none;display:flex;align-items:center;gap:3px;height:32px;background:var(--cream);border:2px solid var(--pink);border-radius:18px;padding:0 9px;font-weight:700;font-size:13.5px}
+.pill i{font-style:normal;font-size:15px}
+.pill.fast{box-shadow:0 0 0 2px var(--rose)}
+.icon{position:relative;flex:none;width:38px;height:38px;border:0;border-radius:50%;background:var(--cream);box-shadow:0 2px 8px #b0507a26;font-size:19px;padding:0}
+#bang{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:var(--rose);color:#fff;font:900 12px/17px sans-serif;font-style:normal;text-align:center;display:none}
+#bang.on{display:block;animation:pop .35s cubic-bezier(.3,1.8,.5,1),nudge 2.4s 1s infinite}
+@keyframes nudge{0%,88%,100%{transform:none}92%{transform:scale(1.25) rotate(-8deg)}96%{transform:scale(1.25) rotate(8deg)}}
 .need{position:relative;width:40px;height:40px;border:0;padding:0;display:grid;place-items:center;background:var(--cream);border-radius:50%;box-shadow:0 2px 8px #b0507a22}
 .need svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .need circle{fill:none;stroke-width:3.6}.need .track{stroke:#f3dbe7}.need .fill{stroke-linecap:round;transition:stroke-dashoffset .6s ease}
 .need span{font-size:16px}
 .need.low{animation:wobble 1.2s infinite}
 .need.low .track{stroke:#ffc2d6}
+.need.on{box-shadow:0 0 0 3px var(--pink)}
+.lows .need{width:32px;height:32px}.lows .need span{font-size:13px}
 @keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
-.tip{position:absolute;left:8px;right:8px;top:calc(100% + 4px);background:#fffdfe;border:2px solid var(--pink);border-radius:14px;padding:7px 10px;font-size:13px;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(-6px);transition:.25s;pointer-events:none;z-index:6}
+/* Tap Lara's face: every need in one card under the bar. */
+.needs-card{position:absolute;left:8px;right:8px;top:calc(100% + 6px);background:#fff7fbf2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid #fbd9e8;border-radius:22px;padding:8px 10px 9px;box-shadow:var(--shadow);transform-origin:24px 0;transform:scale(.6) translateY(-20px);opacity:0;pointer-events:none;transition:.22s cubic-bezier(.3,1.4,.5,1)}
+#hud .needs-card:not(.open){pointer-events:none}
+.needs-card.open{transform:none;opacity:1;pointer-events:auto}
+.needs-card .who{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;font-weight:700}
+.needs-card .who b{font:700 18px Georgia,serif}
+.needs-card .who em{font-style:normal;font-size:11px;background:#fde3ee;border-radius:10px;padding:1px 6px}
+.needs-card .needs{display:flex;justify-content:space-between;margin-top:7px}
+.needs-card .cell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.needs-card .cell small{font-size:10.5px;font-weight:700;opacity:.8}
+.needs-card .say{margin:6px 0 0;font-size:12.5px;font-weight:700;line-height:1.3}
+.tip{position:absolute;left:8px;right:8px;top:calc(100% + 4px);background:#fffdfe;border:2px solid var(--pink);border-radius:14px;padding:7px 10px;font-size:13px;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(-6px);transition:.25s;pointer-events:none;z-index:6;text-align:center}
 .tip.show{opacity:1;transform:none}
-.sky{display:flex;align-items:center;gap:8px;margin:6px 2px 0;background:#fff7fbcc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:14px;padding:4px 10px;box-shadow:0 2px 10px #b0507a22}
-.sky .track{position:relative;flex:1;height:10px;border-radius:6px;border:2px solid #fff7fb;box-shadow:inset 0 1px 3px #6b2f5533;
-  background:linear-gradient(90deg,#8f80d6 0%,#8f80d6 20%,#ffc9b0 27%,#fff0c9 33%,#fff3d6 73%,#ffb3c6 79%,#8f80d6 85%,#8f80d6 100%)}
-#sun{position:absolute;top:50%;left:0;transform:translate(-50%,-52%);font-style:normal;font-size:17px;line-height:1;transition:left .25s linear;filter:drop-shadow(0 1px 2px #6b2f5555)}
-#time{font-size:12.5px;font-weight:700;white-space:nowrap}
-body.fast .sky .track{box-shadow:0 0 0 2px var(--rose)}
 
 /* ---- room (fills the whole screen; HUD and bar float on top) ---- */
 #stage{position:absolute;inset:0;z-index:0}
 #game{width:100%;height:100%}
 #game canvas{display:block;touch-action:none}
-#toast{position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#fff7fbee;border:2px solid var(--pink);padding:9px 16px;border-radius:18px;font-weight:700;box-shadow:var(--shadow);transition:.3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;max-width:92%;text-align:center;z-index:30}
+#toast{position:absolute;left:50%;bottom:calc(var(--dock-h) + 14px);transform:translate(-50%,20px);opacity:0;background:#fff7fbee;border:2px solid var(--pink);padding:9px 16px;border-radius:18px;font-weight:700;box-shadow:var(--shadow);transition:.3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;max-width:92%;text-align:center;z-index:30}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---- bottom bar (floats over the room) ---- */
-#bar{position:absolute;left:0;right:0;bottom:0;z-index:22;display:flex;gap:5px;padding:6px 8px calc(10px + env(safe-area-inset-bottom))}
-#bar button{flex:1;min-height:56px;border:0;background:#fff7fbe0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:7px 0 5px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-#bar button span{font-size:22px}#bar button small{font-size:11px;font-weight:700}
-#bar button.soon span{opacity:.75}
-#bar button.live{background:linear-gradient(#fff7fbf0,#fde3eef0);outline:2px solid var(--pink)}
-#bar button.pop{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
+/* ---- bottom dock: Home, 3 zone slots, Map (fades while Daddy steers) ---- */
+#dock{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:22;display:flex;gap:2px;padding:4px;background:#fff7fbd9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid #fbd9e8aa;border-radius:24px;box-shadow:var(--shadow);transition:opacity .25s,transform .25s}
+#dock.faded{opacity:.12;transform:translateY(6px);pointer-events:none}
+#dock button{flex:1;min-height:52px;border:0;background:none;border-radius:18px;padding:4px 0 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#dock button span{font-size:22px;line-height:1.1}#dock button small{font-size:10px;font-weight:700;letter-spacing:.1px;white-space:nowrap}
+#dock button:first-child,#dock button:last-child{background:#fde3ee88}
+#dock button.here{background:linear-gradient(#fde3ee,#f9cfe2)}
+#dock button.soon{opacity:.55}
+#dock button.pop{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+
+/* ---- tap Lara: a ring of actions over her head ---- */
+#ring{position:absolute;inset:0;z-index:24;pointer-events:none}
+#ring button{position:absolute;pointer-events:auto;width:58px;height:58px;margin:-29px 0 0 -29px;border:2px solid var(--pink);border-radius:50%;background:radial-gradient(circle at 50% 35%,#fffdfe,#fde3ee);box-shadow:0 4px 14px #9a3e6a40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;animation:ringIn .3s var(--d) both cubic-bezier(.3,1.7,.5,1)}
+#ring button span{font-size:22px;line-height:1}#ring button small{font-size:9.5px;font-weight:800;margin-top:1px}
+#ring button:active{transform:scale(.92)}
+@keyframes ringIn{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
 
 /* ---- sheets ---- */
 .sheet-back{position:absolute;inset:0;background:#5a2a4a2a;opacity:0;transition:opacity .25s;z-index:20}
 .sheet-back.open{opacity:1}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;display:flex;flex-direction:column;background:var(--cream);border-radius:26px 26px 0 0;box-shadow:0 -6px 30px #9a3e6a40;transform:translateY(105%);transition:transform .3s cubic-bezier(.3,1.25,.5,1);z-index:21;padding:0 14px calc(10px + var(--bar-h))}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;display:flex;flex-direction:column;background:var(--cream);border-radius:26px 26px 0 0;box-shadow:0 -6px 30px #9a3e6a40;transform:translateY(105%);transition:transform .3s cubic-bezier(.3,1.25,.5,1);z-index:21;padding:0 14px calc(10px + var(--dock-h))}
 .sheet.compact{max-height:52%}
 .sheet.open{transform:none}
 .sheet .grab{width:44px;height:5px;border-radius:3px;background:#efc3d7;margin:8px auto 2px}
@@ -105,14 +119,12 @@ body.fast .sky .track{box-shadow:0 0 0 2px var(--rose)}
 .item .love{font-style:normal;font-size:11px;color:var(--rose);letter-spacing:1px;line-height:1}
 .item .plays{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .item .plays button{border:0;background:var(--rose);color:#fff;border-radius:12px;padding:5px 8px;font-weight:700;font-size:11.5px}
-#talk{position:absolute;right:12px;bottom:calc(var(--bar-h) + 10px);z-index:22;width:50px;height:50px;border:0;border-radius:50%;font-size:24px;background:linear-gradient(#fff7fbf0,#fde3eef0);outline:2px solid var(--pink);box-shadow:var(--shadow)}
 form.talk{display:flex;gap:8px;margin-bottom:6px}
 form.talk input{flex:1;min-width:0;border:2px solid var(--pink);border-radius:16px;padding:11px 14px;font-size:16px;background:#fffafd;color:inherit}
 form.talk .go{border:0;border-radius:16px;padding:0 18px;font-weight:700;background:var(--rose);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:7px}.chips .chip{border:0;border-radius:14px;padding:9px 12px;font-size:13px;background:#fde3ee;color:inherit;box-shadow:var(--shadow)}
-#talk[hidden]{display:none}
-/* While a minigame runs the HUD, bar and talk button step aside. */
-body.minigame #hud,body.minigame #bar,body.minigame #talk{opacity:0;pointer-events:none;transition:opacity .25s}
+/* While a minigame runs the top bar and dock step aside. */
+body.minigame #hud,body.minigame #dock{opacity:0;pointer-events:none;transition:opacity .25s}
 /* Map sheet room cards. */
 .grid.rooms{grid-template-columns:repeat(3,1fr)}
 .item.room{padding:10px 4px;font:inherit;color:inherit}
@@ -145,3 +157,24 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 .ing .mini{width:18px;height:18px;object-fit:contain;font-size:13px;line-height:18px}
 .sheet .ask{margin:0 0 8px;font-size:14px;line-height:1.35}
 .row-btn button.go{background:var(--rose);color:#fff;font-size:14px;padding:8px 14px}
+
+/* Journal: one scrapbook, a tab per page (tabs stay on top while the page scrolls). */
+.journal .tabs{position:sticky;top:0;z-index:2;background:var(--cream);margin:0 -2px;padding:2px 2px 8px}
+.journal .grid{grid-template-columns:repeat(4,1fr)}
+.journal .item{min-height:78px}
+.journal .item img{height:44px}
+.scrap{background:#fffdf8;border:2px dashed #f1c9da;border-radius:18px;padding:10px 12px;box-shadow:0 3px 10px #b0507a1a;margin:4px 0 8px}
+.scrap p{margin:3px 0;font-size:13.5px}
+.scrap h3{margin:2px 0 4px}
+.scrap.profile{display:flex;gap:12px;align-items:center;transform:rotate(-.6deg)}
+.scrap.profile img{width:92px;height:92px;object-fit:contain;background:#fde9f2;border-radius:16px;border:3px solid #fff;box-shadow:0 3px 10px #b0507a33;transform:rotate(-3deg)}
+.scrap .chips em{font-style:normal;font-size:11px;background:#fde3ee;border-radius:10px;padding:1px 6px;margin-right:3px}
+.scrap.soon{text-align:center;padding:18px 14px}
+.scrap.soon .big{font-size:42px;display:block}
+.scrap.soon i{display:inline-block;margin-top:6px;font-style:normal;font-weight:700;font-size:12px;background:#fde3ee;border-radius:12px;padding:3px 10px}
+.scrap.soon.small{padding:10px 12px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar-row{display:grid;grid-template-columns:22px 58px 1fr 38px;align-items:center;gap:6px;font-size:13px}
+.bar-row i{height:10px;border-radius:6px;background:#f6e3ec;overflow:hidden;box-shadow:inset 0 1px 2px #6b2f5522}
+.bar-row u{display:block;height:100%;border-radius:6px}
+.bar-row small{text-align:right;font-weight:700}

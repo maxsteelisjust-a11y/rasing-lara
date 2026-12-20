@@ -1,4 +1,4 @@
-// Full screen: hides the browser bars so the room gets the whole phone. Button in the HUD, plus
+// Full screen: hides the browser bars so the room gets the whole phone. Button in Settings (Journal), plus
 // (if the setting is on) on Daddy's first tap. Falls back quietly where the browser refuses.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
@@ -31,9 +31,7 @@ export const fullscreen = {
 };
 
 export function initFullscreen() {
-  const btn = doc.getElementById('fs');
-  btn?.addEventListener('click', () => fullscreen.toggle());
-  const mark = () => { btn?.classList.toggle('on', fullscreen.active()); bus.emit('view:resized'); };
+  const mark = () => bus.emit('view:resized');
   doc.addEventListener('fullscreenchange', mark);
   doc.addEventListener('webkitfullscreenchange', mark);
   // First tap anywhere goes full screen (browsers only allow it from a tap).

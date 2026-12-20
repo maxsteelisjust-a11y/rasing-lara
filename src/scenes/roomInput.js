@@ -1,11 +1,13 @@
-// Room touch: tap the floor = Lara walks there, hold the floor = she follows Daddy's finger, tap Lara =
-// happy hop, stroke Lara = petting, tap a prop with an action (e.g. the toy basket) = that action. Pointing past
+// Room touch: tap the floor = Lara walks there, hold the floor = she follows Daddy's finger (the dock fades while
+// steering: bus 'steer'), tap Lara = her action ring (ui/ring.js), stroke Lara = petting, tap a prop with an action
+// (e.g. the toy basket) = that action, press and hold a piece of furniture still = its Decorate tab. Pointing past
 // the floor's left or right edge tells the exits (roomExits.js) Daddy wants to walk into the next room.
 // During a tug game every swipe anywhere is a pull; while she waits to fetch, holding the floor aims the
 // throw (dotted arch) and letting go throws (toyPlay.js).
 // There is no drag-to-look: the camera always follows Lara (roomCamera.js).
 import { STEER } from '../data/behaviours.js';
 import { toast } from '../ui/toast.js';
+import { bus } from '../core/bus.js';
 
 const TAP_TRAVEL = 22;   // finger travel (canvas px) still counted as a tap
 const TAP_MS = 320;      // a press shorter than this is a tap
@@ -38,6 +40,7 @@ export class RoomInput {
     if (play.aiming()) { this.mode = 'aim'; play.aimDown(this.world(p)); return; }
     if (over.includes(lara.img)) { this.mode = 'lara'; return; }
     this.prop = over.find((o) => o.getData?.('tap')) || null;
+    this.slot = over.find((o) => o.getData?.('slot'))?.getData('slot') || null;   // furniture under the finger
     this.mode = this.prop ? 'prop' : 'floor';
   }
 
@@ -58,8 +61,8 @@ export class RoomInput {
     this.mode = null;
     const { brain } = this.room;
     if (mode === 'aim') this.room.play.aimRelease();
-    else if (mode === 'follow') brain.endFollow();
-    else if (mode === 'lara' && quick) brain.onTap();
+    else if (mode === 'follow') { brain.endFollow(); bus.emit('steer', false); }
+    else if (mode === 'lara' && quick) bus.emit('lara:tapped');
     else if (mode === 'prop' && quick) this.room.tapProp(this.prop);
     else if (mode === 'floor' && quick) {
       this.room.exits.aim(this.world(p));
@@ -80,6 +83,7 @@ export class RoomInput {
   startFollow() {
     if (!this.room.brain.followTo(this.room.clampToFloor(this.world(this.pointer)))) { this.mode = null; this.hush(); return; }
     this.mode = 'follow';
+    bus.emit('steer', true);
   }
 
   hush() {
@@ -91,7 +95,12 @@ export class RoomInput {
   /** Every frame: a long press turns into "follow me", and the follow target tracks the finger. */
   update() {
     if (!this.mode || !this.pointer?.isDown) return;
-    if ((this.mode === 'floor' || this.mode === 'prop') && this.room.time.now - this.downAt > STEER.holdMs) this.startFollow();
+    const held = this.room.time.now - this.downAt;
+    if (this.mode === 'floor' || this.mode === 'prop') {
+      // On furniture a still press opens its Decorate tab (moving the finger still steers); elsewhere it steers.
+      if (!this.slot) { if (held > STEER.holdMs) this.startFollow(); }
+      else if (held > STEER.propHoldMs) { this.mode = null; navigator.vibrate?.(15); bus.emit('prop:hold', { slot: this.slot }); }
+    }
     if (this.mode === 'follow') {
       const raw = this.world(this.pointer);
       this.room.exits.aim(raw);

@@ -5,7 +5,7 @@ import { state } from '../core/state.js';
 import { ZOOM, FOLLOW } from '../data/camera.js';
 
 const HUD_TUCK = 0.55;     // share of the HUD height the room may slide under
-const BAR_TUCK = 0.6;      // same for the bottom bar
+const DOCK_TUCK = 0.6;     // same for the bottom dock
 const ROOM = 720;          // rooms are 720×720 world units
 
 export class RoomCamera {
@@ -24,19 +24,19 @@ export class RoomCamera {
   /** Game pixels per CSS pixel (the canvas is scaled to fit the screen). */
   k() { return this.scene.scale.height / (this.scene.scale.displaySize.height || this.scene.scale.height); }
 
-  /** The zoom the setting asks for (eased to in update), from the screen shape and the HUD / bar sizes. */
+  /** The zoom the setting asks for (eased to in update), from the screen shape and the top bar / dock sizes. */
   fit() {
     const H = this.scene.scale.height, W = this.scene.scale.width, k = this.k();
     this.top = (document.getElementById('hud')?.offsetHeight || 0) * k * HUD_TUCK;
-    this.bottom = H - (document.getElementById('bar')?.offsetHeight || 0) * k * BAR_TUCK;
+    this.bottom = H - (document.getElementById('dock')?.offsetHeight || 0) * k * DOCK_TUCK;
     const view = Phaser.Math.Clamp(Number(state.settings.zoom) || ZOOM.default, ZOOM.min, ZOOM.max);
-    // Show `view` of the room's width, but never so close that the floor slips under the bar.
+    // Show `view` of the room's width, but never so close that the floor slips under the dock.
     this.goalZoom = Phaser.Math.Clamp(W / (ROOM * view), 1, this.bottom / ROOM);
-    this.setZoom(this.zoom ?? this.goalZoom);   // new HUD / bar / screen sizes apply at once; zoom eases in update
+    this.setZoom(this.zoom ?? this.goalZoom);   // new top bar / dock / screen sizes apply at once; zoom eases in update
     if (this.x !== undefined) { this.x = this.clampX(this.x); this.goalX = this.clampX(this.goalX); }
   }
 
-  /** Use a zoom now: the room sits between the HUD and the bar, spare height split into wall and floor. */
+  /** Use a zoom now: the room sits between the top bar and the dock, spare height split into wall and floor. */
   setZoom(z) {
     const H = this.scene.scale.height;
     this.zoom = z;

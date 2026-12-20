@@ -1,9 +1,9 @@
-// Bell notifications: remembers what happened (low needs, new days, welcome back) and lists it in a sheet.
+// Diary: remembers what happened (low needs, new days, welcome back) and lists it on the Journal's Diary page. News
+// Daddy has not read yet puts a "!" on the Journal button in the top bar (it replaced the bell).
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { clock } from '../core/clock.js';
 import { NEEDS } from '../data/needs.js';
-import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 
 const MAX = 30;
@@ -16,17 +16,13 @@ export function addNote(icon, text) {
 
 export function unread() { return state.notes.filter((n) => n.t > state.notesSeen).length; }
 
-export function openNotes() {
+/** The Journal's Diary page: everything that happened, newest first. Opening it marks the news as read. */
+export function diaryPage(body) {
   state.notesSeen = Date.now();
   bus.emit('notes:changed');
-  openSheet({
-    id: 'notes', title: '🔔 What happened', compact: true,
-    build(body) {
-      body.innerHTML = state.notes.length
-        ? `<ul class="notes">${state.notes.map((n) => `<li><span>${n.icon}</span><p>${n.text}<small>${n.when}</small></p></li>`).join('')}</ul>`
-        : '<p class="empty">Nothing yet — Lara is having a calm day 🌸</p>';
-    },
-  });
+  body.innerHTML = state.notes.length
+    ? `<ul class="notes">${state.notes.map((n) => `<li><span>${n.icon}</span><p>${n.text}<small>${n.when}</small></p></li>`).join('')}</ul>`
+    : '<p class="empty">Nothing yet · Lara is having a calm day 🌸</p>';
 }
 
 /** Hook game events to notes. away = what loadGame() reported. */
