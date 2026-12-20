@@ -6,40 +6,35 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 
 ## Next (roadmap step 2: care loop, house)
-- [ ] [Claude] Process art inbox: kitchen shells, kitchen furniture states, care items, bedroom lamps + wall art, toy poses — assets/incoming/README.md
-- [ ] [Claude] `src/data/economy.js` (care loop numbers: prices, coins, bowl cooldown) — DESIGN §13
 - [ ] [ ] Quests that give the plush rewards (data is `quest:` in `toys.js`; everything owned for testing) — DESIGN §4.8
-- [ ] [Claude] Minigame engine + feedback kit (praise bubbles from src/data/praise.js, combo, stars, no fail) + first mechanics; build before bath/brush/cooking — docs/MINIGAMES.md
-- [ ] [Claude] Kitchen on the shell + slots (table, fridge, stove; tap handlers) — DESIGN §10.1 (needs square kitchen shell art)
 - [ ] [ ] Unlocks for decor: shop / friendship / quest / explore (data is in `furniture.js` `unlock`; everything owned for testing now) — DESIGN §4.8
-- [ ] [Claude] More bedroom slots: wall art, lamp (new bedroom-specific art and on/off lamps in inbox) — DESIGN §10.1
-- [ ] [Claude] Bowls fill 50% only + cooldown; kitchen prompt when she needs more — DESIGN §4.8
-- [ ] [Claude] Fridge Market menu, food menu on stove/table with buy-missing, cooking minigame (full restore, star quality) — DESIGN §4.8, §9
-- [ ] [Claude] Room exits + hold-to-walk edge slide between rooms (bedroom ↔ living ↔ kitchen ↔ bathroom) — DESIGN §4.0, §4.8, §6
-- [ ] [Claude] Feeding + water bowl — DESIGN §4.1
-- [ ] [Claude] Bath scene (scrub, rinse, towel, shake) — DESIGN §4.2
-- [ ] [Claude] Brushing — DESIGN §4.3
-- [ ] [ ] Potty — DESIGN §4.4
+- [ ] [ ] Potty (Care menu shows it as "soon"; could use the toilet art `furniture/toilet` in the bathroom) — DESIGN §4.4
 - [ ] [ ] Sleep via lamp + dream bubbles, cuddle bonus — DESIGN §4.5
 - [ ] [ ] Petting zones (head, ears, chin, belly, tail) — DESIGN §3.4, §4.7
 - [ ] [ ] Sickness + conditions with effects — DESIGN §3.2
 - [ ] [ ] Egg hatch + ages (puppy → young → grown) — DESIGN §3.3
-- [ ] [ ] Content: foods table, more speech lines, daily wish — DESIGN §3.4, §4.1
+- [ ] [ ] Content: more foods + recipes (tables exist: `food.js`, `recipes.js`), more speech lines, daily wish — DESIGN §3.4, §4.1
 
 ## Later (roadmap steps 3–8)
 - [ ] Skills data + park training area: Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance minigames — DESIGN §5.1
 - [ ] Cups: staged dog-show on the park stage, tier gates on skill levels, prizes — DESIGN §5.2
-- [ ] `src/data/economy.js` with the tuning numbers + diminishing returns — DESIGN §13
+- [ ] Training / cup / job numbers in `src/data/economy.js` (care-loop numbers are there) + diminishing returns — DESIGN §13
 - [ ] Zones data (`zones.js`): Park → Meadow → Woods → Deep woods → Lake, skill-gated obstacles, dig spots, villager homes + teleport map, friend-quest item spawns — DESIGN §5.3, §6.2
 - [ ] Lounge: cosy room + egg incubator + companion swap — DESIGN §4.8, §8
 - [ ] Combat (later): encounter swirl, elements triangle + light/dark, Gojo teaches Moon Energy — DESIGN §8
 - [ ] Park + first visitor (Gojo chain), dialogue panel — DESIGN §6, §7
-- [ ] Garden + cooking (+ cooking minigames) — DESIGN §9
+- [ ] Garden (+ garden minigames; cooking is done) — DESIGN §9
 - [ ] Town: shops, decorating, jobs, competitions — DESIGN §6.1, §10
 - [ ] Trails, companions, battles — DESIGN §6.2, §8
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Claude] Session B (Dec 2026): art inbox processed (kitchen shells + fridge/stove states, table/stool, 3 lamps on/off, 3 wall art, 12 care items, trot/tug poses); bedroom lamp + wall art slots
+- [x] [Claude] Minigame engine + feedback kit + 5 mechanics (ring, stir, rub, hold, trace), all minigames as data, Practice in Settings (Dec 2026)
+- [x] [Claude] Room exits: doors + edge slide bedroom ↔ lounge ↔ kitchen ↔ bathroom, Map sheet, "Park opens soon" (Dec 2026)
+- [x] [Claude] Kitchen on shell + slots (fridge, stove, table, stool, mat); fridge Market, food menu with buy-missing, 4 cooking minigames; `src/data/economy.js` (Dec 2026)
+- [x] [Claude] Bowls fill 50% + refill cooldown, empty/full pictures, Lara eats/drinks there (also by herself), kitchen prompt; fridge drinks (Dec 2026)
+- [x] [Claude] Bath (scrub, rinse, towel, shake) at the bathroom tub + brushing; Care menu on the bar (Dec 2026)
 - [x] [Claude] Installed all 10 beds as Decorate styles + plush shelf slot; removed code bed-turn (Dec 2026)
 - [x] [Astra] Decorated pastel open-door puppy crate source from owner reference (Dec 2026)
 - [x] [Astra] Cute bed concept refresh: two new three-design sheets (six alternatives) staged for Claude in the bedroom art inbox (Dec 2026)

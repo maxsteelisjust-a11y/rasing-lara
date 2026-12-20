@@ -10,8 +10,8 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [x] Bedroom lamp x3 with matching lit/unlit states (6 sprites): rose petal, cream lace, lilac crescent. IN GAME (Session B): bedroom `lamp` slot, lights at dusk, tap to switch.
 - [x] Bedroom wall art x3 (moon, roses, paw), approx 0.6x Lara at placement — IN GAME (Session B): bedroom `wall_art` slot (small, above the plush shelf: the only free wall the dens don't hide).
 - [x] Optional Lara poses: trot/carry and braced tug (open mouths to dynamically attach any toy). IN GAME (Session B): `lara/trot` while carrying a toy, `lara/tug` in tug games.
-- [ ] Food art for the Market/food menu: ingredient icons (about 12: flour, egg, milk, berries, carrot, fish, meat, cheese, honey, apple, fish, bone treat), finished meal plates (about 6), snack icons (about 6). Cute, pastel, same icon style as assets/items
-- [ ] Cooking minigame props: pan, pot, chopping board and knife, mixing bowl, spatula, steam/sizzle fx sheet (8 frames 96x96)
+- [ ] Food art for the Market/food menu (Session B uses emoji or borrowed pictures until then): ingredient icons x9 (egg, milk carton, flour sack, carrot, chicken, rice, berries, honey jar, pumpkin), finished dish pictures x4 (puppy pancakes, berry milk porridge, chicken carrot stew, pumpkin moon cake), drink icons x2 (fresh water bottle, puppy milk bottle). Cute, pastel, about the size of the snack icons in assets/items. Names to match `src/data/food.js` / `recipes.js`
+- [ ] Cooking minigame extras: a cooking pot (stew), a cake tin (cake), steam/sizzle fx sheet (8 frames 96x96). Session B reuses the step icons (cook_crack_egg, cook_pour, cook_stir, cook_flip, cook_chop) and the stove picture
 - [ ] Lounge shell day + night (cosy sofa room) + sofa, TV, training-corner props, if owner says yes to the lounge idea
 - [x] REDO the den/cage-bed (furniture/den3) with the room's thin soft outline instead of the thick one (owner: it stands out next to shelf, rug, paw cushion). Same design, same size, lantern kept. Candidate replacement `assets/incoming/bedroom_decor/den_01_rose_cage.png` preserves the open cage, lanterns and soft painted outline; IN GAME as `furniture/den_rose` (Dec 2026); old den0-3 are no longer used. Shown at 2.4× Lara (2.5× poked past the wall).
 - [x] BEDROOM SHELL: the current bedroom (owner loves it) day + night, but EMPTY of the movable things (bed/den, carpet, bowls, toy basket, loose toys) so they can be separate sprites. Keep walls, window, lanterns, floor, mood — room remake / customisation — IN GAME as `rooms/bedroom_shell_day/night` (Dec 2026).
@@ -20,7 +20,9 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [x] KITCHEN SHELL day + night: matching empty square 1254×1254 room pair, cream + sage + butter yellow accent. PROCESSED (Session B): `rooms/kitchen_shell_day/night`.
 - [x] Kitchen interactive furniture: table and stool separately, fridge closed/open, stove off/lit (6 matching sprites) — PROCESSED (Session B): `furniture/kitchen_table`, `kitchen_stool_sage`, `fridge_*`, `stove_*`. Existing kitchen bowl sets and floor mats were processed in Session A.
 - [x] True DAY kitchen — provided by new matching square shell pair above; no separate wide kitchen remake needed.
-- [ ] Bathroom props: tub with foam states, shower head, soap, towel in the painted style — bath scene
+- [ ] Bathroom: a bath SPONGE (scrubbing uses the soap bottle for now), a shower head / spray nozzle for rinsing, an empty tub (no foam) to pair with `furniture/tub` (foam) so the tub can show both — bath scene (Session B built the bath with what exists)
+- [ ] BATHROOM SHELL day + night (empty square room like the kitchen shell, soft aqua-lilac accent): the current `rooms/bathroom_day` shows a NIGHT window in the daytime and has no matching shell, so the tub alcove and decor can't be swapped — bathroom polish
+- [ ] LOUNGE SHELL day + night (empty, cream/lilac) + sofa, TV, egg shelf as separate sprites — the lounge is walkable now but bare (uses the old living room painting)
 - [ ] Day/night pair for the living room and bathroom in the painted style, if the owner wants them to match the kitchen — consistency
 - [ ] Park pixel scene DAY version (night exists: `rooms/park_pixel_night`) — park step
 

@@ -42,14 +42,20 @@ Full design lives in DESIGN.md — read only the section you need.
 index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
 src/core/             state, save, clock (day/night), event bus, asset loader, scene manager
-src/systems/          needs, decor (furniture picked per slot), (later: aging, skills, garden, quests, shop…)
+src/systems/          needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
+                      rewards (star bonus for care minigames); later: aging, skills, garden, quests, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
-src/scenes/           Boot (loading), Room (every home room, from data/rooms.js) + roomCamera, roomInput
-                      (touch), roomProps (furniture in slots), roomBackdrop (shell, lanterns, particles);
-                      special places (Park, Town, Trail…) get their own scene later
-src/ui/               HUD, bottom bar (Home first), sheets (dress-up, decorate, toys, settings, bell), full screen
-src/data/             all content tables (poses, accessories, needs, rooms, furniture, toys, camera, sky, speech…)
+src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
+                      next room slides in) + roomCamera, roomInput (touch), roomProps (furniture in slots),
+                      roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBowls,
+                      roomCare (eating, fridge door, stove, after-bath); Park, Town, Trail… get their own scene later
+src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
+                      hold, trace) — see docs/MINIGAMES.md
+src/ui/               HUD, bottom bar (Home first), sheets (dress-up, decorate, toys, map, care, kitchen = fridge +
+                      Market + food menu, bowls prompt, settings, bell), full screen
+src/data/             all content tables (poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
+                      minigames, praise, economy = every price/reward number, camera, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, particles, ui
@@ -83,5 +89,11 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   styles + a plush shelf slot. Save is now v5.
 - Astra (Dec 2026): three angled bed concepts, plush display, blink candidates and six additional cute bed designs staged in `assets/incoming/bedroom_refresh/`; Claude to select and process.
 - Astra (Dec 2026): decorated floral open-door crate source staged with scaling and layer notes; clean transparency before integration.
-- Next: Session B = care loop, kitchen, minigame engine (DESIGN.md §15 step 2, docs/MINIGAMES.md).
+- Session B (Dec 2026, Claude): **care loop in the house.** Inbox processed (kitchen shells + furniture states, lamps,
+  wall art, care items, trot/tug poses). Shared minigame engine (5 mechanics, Perfect→Almost, 1-3 stars, combo, no
+  game over). Rooms connect: walk/slide bedroom ↔ lounge ↔ kitchen ↔ bathroom, Map sheet, front door "Park opens
+  soon". Kitchen: fridge Market, food menu with buy-missing, 4 cooking minigames (always full, stars = bonus). Bowls
+  fill to 50% and refill after a cooldown, prompt to the kitchen. Bath (scrub, rinse, towel, shake) + brushing,
+  Care menu. Prices/rewards in data/economy.js, morning coins 40/day. Save v8.
+- Next: potty, sleep via lamp + dreams, petting zones; lounge furniture; then the park (DESIGN §15 step 3).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

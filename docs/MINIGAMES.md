@@ -90,5 +90,9 @@ Retry, results; `startMinigame(idOrDef, { level, rewards, onDone })`), `rating.j
 `stage.js` (code-made foam/drop/mud/dot/spoon pictures, ghost hand), `mechanics/*.js` (one file per mechanic: ring,
 stir, rub, hold, trace so far; register new ones in `mechanics/index.js`). Data: `src/data/minigames.js` (RATING +
 every minigame's steps; the fields each mechanic reads are listed at its top), `src/data/praise.js`, recipes in
-`src/data/recipes.js`, coin/happiness rewards in `src/data/economy.js`. Settings → Test helpers → Practice tries
-every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there than on the phone.
+`src/data/recipes.js`, bath/brushing in `src/data/care.js`, star rewards in `src/data/economy.js` (`starBonus`).
+Built so far: practice, 4 cooking games (pancakes, porridge, stew, cake), bath, brushing. Care games start through
+`src/systems/rewards.js` `play()` (pays the stars, and a game that closes without a result still counts: no game
+over). Any step can set the stage Lara's `pose`; rub can show a `tool` under the finger; hold's `gauge` can move.
+Settings → Test helpers → Practice tries every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there
+than on the phone.
