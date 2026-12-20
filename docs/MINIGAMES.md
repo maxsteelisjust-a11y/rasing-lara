@@ -23,6 +23,11 @@ Windows are **forgiving**: Good is wide, Perfect is generous at low levels and t
 A combo counter (x2, x3…) raises sparkle size and sound pitch. Stars and ratings decide *bonuses* (coins,
 happiness, rarer rewards), not whether basic care works.
 
+## Call-out placement (owner feedback: "Go" and "Good puppy" were poorly placed)
+"Ready? Go!" = one slim banner in the upper third of the screen, quick (about 0.8 s), never over the play area.
+Praise bubbles pop **above the touch point or above Lara's head**, smaller, float up and fade in about 0.7 s, and
+never cover the next target. Result card appears centred only at the end.
+
 ## Mechanics (building blocks)
 | Mechanic | Feels like | Used for |
 |---|---|---|

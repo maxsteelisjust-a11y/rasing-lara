@@ -156,7 +156,7 @@ Each room has ONE clear purpose, so the house has a daily rhythm:
   levels with visitors, quests, and exploring (finds on trails). Data: each furniture entry has `unlock:
   {shop: price} | {friend: name, level} | {quest: id} | {explore: place}` in `src/data/furniture.js`.
 - **Lounge (owner: a cosy place):** the comfort room. Sofa for cuddles (raises Bond and happiness), TV for
-  cosy shows, and the **egg incubator** shelf where eggs hatch and companions are swapped (§8).
+  cosy shows, the **plush dolls** display and the **card binder**: the lounge is the **collection area** (§8).
   Training is NOT here: it is outside in the park (§5).
 
 ### 4.9 Minigames & feedback (Dec 2026)
@@ -179,7 +179,7 @@ tier's top level Lara must **win that skill's Cup** (§5.2). So cups gate skill 
 | **Jump** | swipe over logs/hurdles, rhythm | logs, ditches, low fences, shortcuts |
 | **Agility** | swipe left/right/duck through a mini course | dodge swinging branches, rolling rocks, wild critters |
 | **Track** (Scent) | follow a scent trail with sniff-puffs, avoid false trails | find the way through dense flowers/fog, reveal hidden dig spots |
-| **Dig** | rub/tap in rhythm without hitting the rock | dig spots, buried treasure, eggs, planting, ways under fences |
+| **Dig** | rub/tap in rhythm without hitting the rock | dig spots, buried treasure, cards, planting, ways under fences |
 | **Swim** | hold-and-release strokes against a current | rivers, the lake, water routes |
 | **Performance** | repeat a growing pose/trick sequence | cups, Vox's "Lara Live", town shows |
 Later skills can be added the same way (Moon Energy from Gojo, §8).
@@ -201,7 +201,7 @@ the last, same layout as the cups in the owner's original game.
 ## 6. World & progression
 **Unlock order (tutorial flows into progression):**
 1. **Bedroom** — hatch egg, pet, feed. 2. **Kitchen, bathroom** — wash, potty, cook later.
-3. **Lounge** — cosy room, **egg incubator**, companions (§4.8, §8). 4. **Garden** — dig with Lara, plant.
+3. **Lounge** — cosy room, **collection area** (plush dolls, card binder; §4.8, §8). 4. **Garden** — dig with Lara, plant.
 5. **Park** (home door → park; training area, cup stage, **first visitor**, fetch).
 6. **Town** — Market, Furniture, Bakery, Atelier (clothes), Toys, Clinic, Arena, Job board.
 7. **Trails** — from the park path: meadows → woods → deep woods → lake → hills…, each gated by skills (§5.3).
@@ -228,7 +228,7 @@ logic once and copy it; do not invent a different one.*
 ### 6.2 Trails & exploring
 Zones in a chain, each its own scene and each opened by a skill gate (§5.3): **Park → Meadow → Woods → Deep
 woods → Lake → Hills** (extendable in `src/data/zones.js`). Inside a zone: forage items, **dig spots**
-(sparkle cracks, Animal-Crossing style: treasure, seeds, rare **eggs**), obstacles, hidden paths, villagers.
+(sparkle cracks, Animal-Crossing style: treasure, seeds, rare **cards**), obstacles, hidden paths, villagers.
 - **Tracking** reveals hidden dig spots and paths; **Digging** opens them. Higher skill = rarer loot.
 - **Villager homes:** some zones hold a first meeting; others lead to a visitor's home. Once a home is
   discovered, the player can **teleport to it** from the map to hang out. No walking the path again.
@@ -236,7 +236,7 @@ woods → Lake → Hills** (extendable in `src/data/zones.js`). Inside a zone: f
   ribbon in the meadow, a rare flower in the woods). Spawns are data: `{zone, item, needs: friend+level}`.
 - **Energy and hunger drain** outside, so trips end with going home; Lara never faints, she gets sleepy and
   wants to turn back.
-- **Encounters:** moving through wild areas has a small chance to trigger a battle (§8). Her **Track** skill
+- **Encounters:** moving through wild areas has a small chance to trigger a battle (§8, card duel). Her **Track** skill
   lowers the chance and lets her sniff out danger early.
 - **Camera:** places outside are shown **wider** than the house (see §4.0 camera note), so running doesn't
   mean constant scrolling.
@@ -262,21 +262,21 @@ Each visitor has line pools in data (greeting, idle, gift liked/disliked, quest,
 
 ---
 
-## 8. Companions & battling (design now, build later: keep it simple)
-- **Eggs** come from dig spots, trails, quests and cups. They hatch in the **Lounge incubator** (warm them with
-  a rub gesture; time + care). The lounge shows the egg shelf and lets the player swap which companion
-  travels with Lara.
-- **Elements:** 🌊 Water beats 🔥 Fire, 🔥 Fire beats 🌿 Grass, 🌿 Grass beats 🌊 Water (rock-paper-scissors).
-  ☀️ Light and 🌙 Dark are super-effective against each other and neutral to the other three.
-- **Battle:** short, turn-based, gentle (no gore). Lara + one companion vs a wild critter; each has 3 moves.
-  Lara's bond with her companion boosts it. Winning gives coins, small XP, sometimes an egg or seed.
-- **Encounter feel:** exploring can trigger a Pokémon-style swirl transition and a line like
-  "Oh no, Lara sniffed out danger!" → battle → swirl back. Escaping is always possible (Come / Agility help).
-- **Combat teacher (story):** after friendship with **Gojo**, he teaches Lara to channel **Moon Energy** (a
-  cute, cursed-energy-flavoured attack skill) at his academy / in the deep woods. A later option: she can
-  *summon* a spirit companion (Megumi-style shadow-plush) as an extra move. Both are open ideas; decide when
-  we reach combat.
-- Companions follow Lara in the house and appear in the journal.
+## 8. Card collecting & card battles (owner decision, Dec 2026: replaces companion hatching)
+Hatching companions and egg incubators are **scrapped**. Fighting is a **collectible card game** in the spirit
+of Hearthstone: gentle and pretty, short matches, no gore. Detailed rules get their own design session when we
+reach it; the plan so far:
+- **Cards** show Lara's friends and moves: visitors, forest creatures, skills, items. Each card has an element
+  (water beats fire, fire beats grass, grass beats water; light and dark strong against each other).
+- **Collecting:** cards come from dig spots, trails, quests, friendship rewards, cups, and card packs in the Town
+  shop. Duplicates can be traded in for coins or crafting.
+- **Deck & battle:** build a small deck; turn-based duel (play cards from a hand, a few mana-style points per turn).
+  The player's "hero" is Lara; her special power (**Moon Energy**, taught by Gojo after friendship) works like a
+  hero ability. Opponents: visitors, wild critters on trails, tournament cups.
+- **Encounter feel:** exploring can trigger a Pokémon-style swirl ("Oh no, Lara sniffed out danger!") into a quick
+  duel against the wild critter, then swirl back. Escaping is always possible (Come / Agility help).
+- **Where it lives:** the **Lounge is the collection area**: card binder, the plush dolls display, trophies.
+- Data: `src/data/cards.js` (card list, art, element, cost, effect), decks in the save.
 
 ---
 
@@ -331,13 +331,32 @@ painted into the shell, so anything can be changed, moved or made interactive.
 
 ---
 
-## 12. UI & Journal
-- **Full screen:** the room fills the phone; HUD and bottom bar float over it. The camera follows Lara and
-  can be dragged to look around. Full-screen button (and on first tap) hides the browser bars.
-- **HUD:** compact need rings around a Lara portrait, coins, day/time, notification bell.
-- **Bottom bar:** Care · Play · Train · Map · Bag · Journal.
-- **Journal (scrapbook style):** Lara's profile & traits, Skills, Friends (visitors), Collection
-  (items, recipes, companions), Memories (auto-snapshots of special moments), Quests, Growth Book.
+## 12. UI & Journal (owner approved the "world is the menu" plan, Dec 2026)
+Principle: the world is the screen; chrome is small and fades away. Lara and objects are controlled directly.
+- **Slim top bar:** Lara's face, coins, and a small sun/moon only. Need rings stay hidden until a need is low;
+  then a bubble pops up by Lara ("I'm hungry"). Tap her face to see all needs. Diary/quest alerts are a small "!"
+  on the Journal, so the bell button goes away.
+- **One zone-aware dock at the bottom, 5 slots, icons + tiny labels.** Slot 1 = Home (always), slot 5 = Map
+  (always), the middle 3 change per zone (`src/data/zoneDocks.js`). The dock fades while the player holds to steer
+  Lara and comes back when they let go.
+  | Zone | Middle 3 |
+  |---|---|
+  | Home (bedroom) | Care, Play, Decor |
+  | Lounge | Collection, Cards, Dress |
+  | Kitchen | Market, Recipes, Pantry |
+  | Bathroom | Bath, Brush, Potty |
+  | Park | Train, Cups, Visitors |
+  | Town | Shops, Jobs, Arena |
+  | Trails | Bag, Skills, Camp |
+- **Actions live in the world:** tap bowls (food/water), toy basket (play), bed (sleep), mirror or wardrobe (dress),
+  tub (bath), the diary book on the shelf (Journal), shop fronts in Town. **Tap Lara** = a small ring of actions
+  around her (pet, cuddle, treat, talk). Press-and-hold an object for its extra options.
+- **Journal (scrapbook style):** one book: Lara's profile & traits, Skills, Friends, Collection (items, recipes,
+  cards, dolls), Memories, Quests, Growth Book, Settings. Replaces separate tabs.
+- **Zoom:** a smooth slider in Settings (not steps), range wide enough to see most of a room. Remembered.
+- **Minigame call-outs ("Ready? Go!", praise bubbles):** small, near the action or above Lara's head, never over
+  the thing being tapped; Ready/Go as one quick slim banner in the upper third; praise pops above the touch point,
+  floats and fades fast.
 - Style: rounded cards, soft shadows, serif headings, pink/lilac/cream palette, gentle bounce on open.
 
 ---
@@ -380,7 +399,7 @@ painted into the shell, so anything can be changed, moved or made interactive.
 | **4 Park & first visitor** | map, park scenes, fetch, visitor system + Gojo chain | first visitor story playable |
 | **5 Garden & cooking** | crops, tools, recipes | food grown → cooked → fed |
 | **6 Town** | shops, decorating mode, jobs, competitions | economy loop works |
-| **7 Trails** | exploring, forage, eggs, companions, battles | first trail region complete |
+| **7 Trails** | exploring, forage, cards, card battles | first trail region complete |
 | **8 Polish & APK** | sound, haptics, notifications, Capacitor build | APK installs on Samsung |
 
 ---
@@ -391,7 +410,7 @@ painted into the shell, so anything can be changed, moved or made interactive.
 - Animal Crossing **daily rotating visitors** & seasonal events.
 - Sims-style **wishes**.
 - Nintendogs **trick teaching** by gesture shapes (draw a circle = spin).
-- Neopets/Pokémon **egg hatching** & companion dex.
+- Pokémon-style card dex / collection album (cards, not egg hatching).
 - **Photo mode** with frames & stickers → saves to phone (APK).
 - **Lara's diary** written in her voice at day's end.
 - **Dream sequences**: tiny dream minigame while sleeping.
@@ -399,8 +418,7 @@ painted into the shell, so anything can be changed, moved or made interactive.
 - **Achievements** wall with badge art (exists).
 
 ## 17. Open questions
-- Exact list of companions & types.
-- Combat details: Moon Energy vs summoned spirit companion; how many battle moves.
+- Card battle rules (mana, hand size, deck size), first 30 cards and their art.
 - Exact order of zone art and which visitor lives in which zone.
 - Does Daddy appear on screen (hand only like `hand62`, or a character)?
 - Additional visitors to add later.

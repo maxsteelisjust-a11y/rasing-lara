@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Owner decisions: UI plan, cards, lounge collection
+Did: DESIGN §12 rewritten (slim top bar, zone dock, tap-Lara ring, Journal book, zoom slider, call-out placement); §8 now card collecting + card battles (companion hatching scrapped); lounge = collection area (plush dolls + card binder). BOARD "Session C" task, wishlist and MINIGAMES updated.
+Open: owner reports furniture spacing is off, a weird lighting bug across the whole house, and Ready/Go + praise bubbles badly placed (Session C). Card rules need their own design session.
+Art needed: lounge shell + display pieces (wishlist); card art much later
+
 ## 2026-12-20 · Claude · Session B: care loop in the house
 Did: (1) processed the art inbox (kitchen shells, fridge open/closed, stove off/lit, table, stool, 3 lamps with on/off, 3 bedroom wall art, 12 care items, trot + tug poses); bedroom got lamp (lights at dusk, tap to switch) and wall art slots. (2) Shared minigame engine `src/minigames/` (tip card + ghost hand, Ready/Go, praise bubbles from `praise.js`, combo, Perfect/Great/Good/Almost → 1-3 stars, Skip/Retry, no game over) with 5 mechanics (ring, stir, rub, hold, trace); every minigame is data in `data/minigames.js`. (3) Room exits: doors and floor edges lead bedroom ↔ lounge ↔ kitchen ↔ bathroom with a slide (two Room scenes, no flash), Map sheet, front door says the park opens soon. (4) Kitchen shell + slots (fridge, stove, table, stool, mat): fridge = stock + Market, stove/table = food menu with "Buy & cook", 4 recipes with 3-5 step cooking games, meals always fill hunger, stars add fun/love/coins. `data/economy.js` holds all prices and rewards; morning coins 40 per game day. (5) Bowls fill to 50%, show empty, refill after 2 game hours; Lara eats/drinks there (also on her own); a card sends Daddy to the kitchen; fridge drinks fill thirst. (6) Bath at the bathroom tub (scrub, rinse, towel, shake) + brushing; Care button opens a Care menu. Save v8.
 Tested: 412x880 headless Chrome screenshots of every step: practice + all cooking/bath/brush games played through, kitchen menus, bowls eat/drink/empty/refill, kitchen prompt trip, room slides + map + park door, save migrations; no console errors.

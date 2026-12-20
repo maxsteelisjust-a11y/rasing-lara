@@ -22,7 +22,7 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [x] True DAY kitchen — provided by new matching square shell pair above; no separate wide kitchen remake needed.
 - [ ] Bathroom: a bath SPONGE (scrubbing uses the soap bottle for now), a shower head / spray nozzle for rinsing, an empty tub (no foam) to pair with `furniture/tub` (foam) so the tub can show both — bath scene (Session B built the bath with what exists)
 - [ ] BATHROOM SHELL day + night (empty square room like the kitchen shell, soft aqua-lilac accent): the current `rooms/bathroom_day` shows a NIGHT window in the daytime and has no matching shell, so the tub alcove and decor can't be swapped — bathroom polish
-- [ ] LOUNGE SHELL day + night (empty, cream/lilac) + sofa, TV, egg shelf as separate sprites — the lounge is walkable now but bare (uses the old living room painting)
+- [ ] LOUNGE SHELL day + night (empty, cream/lilac) + sofa, TV, plush dolls display, card binder as separate sprites — the lounge is walkable now but bare (uses the old living room painting)
 - [ ] Day/night pair for the living room and bathroom in the painted style, if the owner wants them to match the kitchen — consistency
 - [ ] Park pixel scene DAY version (night exists: `rooms/park_pixel_night`) — park step
 
@@ -31,8 +31,8 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [ ] Park training area props (hurdle, tunnel, cones, mat) + dog-show stage with crowd, judge table, scoreboard, rosettes (1st/2nd/3rd), trophies, cup banners
 - [ ] Zone backgrounds in order: Meadow (dense flowers), Woods, Deep woods, Lake, Hills. Each with an entrance and exit path, day and night if possible
 - [ ] Obstacle props: fallen log, dense flower thicket, stream with stepping stones, swinging branch, rolling rock, loose-soil patch, gate, cliff step
-- [ ] Dig-spot sparkle fx, treasure items, seed packets, eggs (6 colours), a nest/incubator for the lounge
-- [ ] Companion creatures: 5 starters (one per element water/fire/grass/light/dark), cute baby stage, matching the pastel style
+- [ ] Dig-spot sparkle fx, treasure items, seed packets
+- [ ] Card game art (later, needs its own design first): card frame by element, card back, ~30 first cards (visitors, critters, skills), card pack, binder
 - [ ] Villager homes (Gojo's academy first), each with a path to it
 - [ ] Skill icons (Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance) in the items-sheet style
 - [ ] Visitor portraits (one pastel portrait per visitor, neutral/happy/annoyed) — visitors step
