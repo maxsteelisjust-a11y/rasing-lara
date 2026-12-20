@@ -34,3 +34,9 @@ Owner:
 
 ## Parked
 (none yet)
+
+## Merge minigame (owner idea, 20 Dec 2026; Claude recommends YES, low priority)
+Suika-style: drop balls into a jar, two the same merge into the next bigger one, a soft overflow line (no game over, "match the top pair to recover").
+Owner's video shows a dark CRT look with face balls; we would restyle it pastel. Best homes: the **lounge TV arcade** (daily coin cap) and/or a **Pomni and Jax circus game**.
+Chain idea: bunny > hedgehog > duckling > fox > stag > Lara, so it matches the cards. Touch: drag to aim, release to drop. Needs a physics engine (Phaser's Matter, check).
+Plan: one Sonnet High session as a new minigame mechanic, after Stage E4. Owner has not said yes yet.
