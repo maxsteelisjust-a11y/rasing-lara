@@ -23,3 +23,5 @@ Crop the individual silhouettes, remove residual alpha haze and stray pixels, an
 Normalize each sprite to a 256×256 transparent square appropriate to the UI (pack upright, centered gems, centered FX). Crop by each cell; art contains visible alpha haze and apparent grid/fringe artifacts, especially around the effects. Use normal inbox process to clear unwanted background and edge remnants; use a gentler alpha cleanup or mask for the glow and sparkle so the intended soft lighting is preserved. Ignore both empty bottom cells. Keep natural gem rarity hues consistent with C1. No labels baked into art.
 
 Use card system IDs when named and generate WebP/manifest in normal processing, not by editing source art manifest manually. Test runtime visual scale and alpha on the actual pastel UI at 412×880. No code, card data, or asset manifest modified here.
+
+**Processed (Claude, 20 Dec 2026):** dock icons → `assets/ui/icon_train|icon_cups|icon_visitors.webp` (160 px like the other dock icons); C3 → `assets/cards/pack, pack_glow, new_sparkle, gem_common|rare|epic|legendary.webp` (256 px). Sources removed.

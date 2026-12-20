@@ -29,3 +29,5 @@ Two native 1254×1254 RGBA PNGs, generated with the new park day scene, Lara and
 
 ## Cleanup / handoff
 PNG transparency has residual low-alpha haze and fringe pixels (particularly P3), so clean with normal inbox processing (alpha threshold + island cleanup; preserve sparkle glow). Verify crop, soft outlines, fixed anchors and in-game size at 412×880. No source artwork is currently loaded by the game. E2 can process P2 first; keep P3 for E3. 
+
+**P3 processed (Claude, 20 Dec 2026):** `assets/items/dig_crack, soil_mound, seed_blossom, seed_sprout, seed_lavender, chest_closed, chest_open.webp` (300 px; chests share one canvas, bottom-centre aligned) + `assets/fx/dig_sparkle.webp` (8×96). Source removed; this folder is done.

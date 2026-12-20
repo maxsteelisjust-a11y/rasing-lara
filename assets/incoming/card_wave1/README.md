@@ -11,3 +11,5 @@ Source-only. All four PNGs are native 1254×1254 RGB. The three card sheets have
 `c2a_lara_hero.png` is a standalone 1254×1254 hero illustration (not a collectible card); shrink to desired 512×512. Artwork was matched to the staged C1 frame reference and Lara's existing idle sprite for the hero. All artwork is Light Lara only.
 
 Use the actual card IDs from the card data (docs/CARDS.md); suggested snake-case illustration names correspond to the labels in the table. Use separate WebP images, registered through the normal generated manifest, under the group chosen for E3. C1 is a separate rarity-frame layer. Check each crop in the card art window at 412×880, and ensure the hero portrait appears only in the hero slot. No game code or manifest changed by Astra.
+
+**Processed (Claude, 20 Dec 2026):** cropped to 512×512 WebP in `assets/cards/art_<card id>.webp` (+ `art_lara_hero.webp`); sources removed.

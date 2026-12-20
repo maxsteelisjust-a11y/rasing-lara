@@ -115,5 +115,10 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
 - Cards (Dec 2026, Claude): **card game designed, not built** (DESIGN §8, docs/CARDS.md): 32-card first set, 4 rarities, lane duels, packs, art list.
 - Park E1 (20 Dec 2026, Claude): **the park is open.** P1 art processed (`rooms/park_day/night`); `data/zones.js` (park = a room-shaped zone merged into ROOMS); bedroom door ↔ park by fade (`entries`), "Home" sign at the bottom, Map pin, town "soon", meadow locked ("Lara needs Track 2"); wider view outside; picnic basket for fetch. Save unchanged.
 - Astra (20 Dec 2026): P2 training props + optional open home gate and P3 dig/loot (including 8 sparkle frames) staged in `assets/incoming/park_training_dig/` with slice/placement notes. Source-only; alpha cleanup pending.
-- Next (owner priority): park Stage E2 (training) in `docs/PARK_PLAN.md`, process P2. P3 and C1 wait for E3. Other care tasks remain on the board.
+- Park E2 (20 Dec 2026, Claude): **training.** `data/skills.js` + `systems/skills.js` (Sit/Wait/Paw, Come, Jump; Track = soon; XP, levels
+  capped at 3 until cups), training mat + hurdle + cones (P2 art) in the park, Train button / mat → skill picker (`ui/training.js`),
+  3 training minigames (step `grow` makes higher levels harder), skills in the Journal, meadow gate = real `{ skill, level }`. Save v12.
+- E3 art (20 Dec 2026, Claude): owner's new card frames + back, 12 wave-1 card pictures + Lara hero, pack/gems, dig + loot art, park
+  dock icons processed into `assets/cards/`, `items/`, `fx/`, `ui/` (not used by code yet). E3 code paused by the owner.
+- Next (owner priority): park Stage E3 code (card data, binder page, dig spots) in `docs/PARK_PLAN.md`, when the owner says go.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

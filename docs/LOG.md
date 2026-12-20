@@ -12,6 +12,20 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · E3 art processed (code paused)
+Did: owner sent new rarity frames + card back and asked to use them instead of the element frames: cut from their cream background,
+all four aligned on one 487×694 canvas so one layout fits every rarity (art window x 86.6, y 175.1, 306×282; two hearts at the bottom,
+no cost badge, so cost needs its own small badge in the card layout); back cut from its white corners. Sources saved in
+`docs/reference/art_sources/cards_v2/`. Also processed: 12 wave-1 card pictures + Lara hero (512 px, full painted backgrounds),
+C3 pack / glow / sparkle / 4 rarity gems, P3 dig crack, soil, 3 seed packets, chest closed/open (shared canvas), `fx/dig_sparkle`,
+park dock icons Train / Cups / Visitors (160 px like the other dock icons). Manifest rebuilt; processed sources removed.
+Tested: contact sheets + a frame-with-art mock-up (bunny, fox, stag, Gojo) checked by eye. No game code changed, so nothing in the
+game looks different yet.
+Open: E3 code (card data, binder page, dig spots, reveal) paused by the owner; dock icons not wired yet. C2c visitor art untouched (E4).
+Astra's element frames left in the inbox, unused.
+For Astra: C1 is settled with the owner's frames; no regeneration needed.
+Art needed: none.
+
 ## 2026-12-20 · Astra · C2c Legendary visitor card art
 Did: six card illustrations, Mahito, Vox, Pomni solo, Jax solo, Pierrot and Daddy's Warm Hug. Three native 1774×887 RGB PNGs, two 887×887 squares each. Used the actual friend58 visitor portraits (including Gojo as style reference), duo, mahito_smirk, vox_smug, pierrot_bow, Lara idle and C2a art as visual references. New expressive poses, separate backgrounds, warm golden sparkle treatment. Staged in `assets/incoming/card_visitors/` with layout/crop instructions. Updated wishlist and board; six C2c subjects are also covered for C2b.
 Tested: checked source previews, native dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.
