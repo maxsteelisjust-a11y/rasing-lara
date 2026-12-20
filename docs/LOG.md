@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Astra · Visitor pose kit Tier 2 (source art complete)
+Did: owner approved Tier 2. Created 4 native transparent 1254×1254 six-pose source sheets for Gojo, Mahito, Vox, Pierrot (24 new poses). Used their original visitor sprite references, character notes and actual food likes/dislikes. Wishlist says six per sheet but lists seven moments; to keep 4 sheets and avoid duplicate art, used existing talk/mime gesture fallbacks for Gojo/Mahito/Pierrot, and Vox's existing angry for annoyed. New poses shy/sad, surprised, liked and disliked gift, seated rest for each, plus sulk for Gojo/Mahito/Pierrot and talk for Vox. Gojo's blindfold stays on; Pierrot remains silent. Staged four PNGs and README in `assets/incoming/visitor_poses_tier2/`. Board and wishlist updated. No game code/manifest edits.
+Tested: inspected previews, native dimensions and RGBA; verified matching uploaded Git blob hashes. Not tested in game.
+For Claude: slice, check alpha/fringes and alignment at existing visitor scale, preserve shorter seated silhouettes. Use custom crops for Mahito rice bowl and Vox talk hand extending slightly beyond nominal cell; preserve Pierrot's left gift-pose hat bell and Gojo/Vox top edge detail. README lists every cell and proposed fallback mapping; confirm in game. Keep all existing assets.
+Art needed: two additional dialogue heads per visitor (surprised and shy/sad, 14 total) as separate task; Tier 3 heart scene poses only after stories are written. No other art started.
+
 ## 2026-12-21 · Claude · Dialogue head icons in the talk panel
 Did: sliced Astra's two head sheets (shapes assigned per row by where they sit, so bells crossing cell lines stay whole and neighbours'
 slivers are dropped), one shared square crop per visitor for all three moods (no jitter), 128 px WebP:
