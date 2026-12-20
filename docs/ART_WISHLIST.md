@@ -26,6 +26,12 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [ ] Day/night pair for the living room and bathroom in the painted style, if the owner wants them to match the kitchen — consistency
 - [ ] Park pixel scene DAY version (night exists: `rooms/park_pixel_night`) — park step
 
+## Added in Session C (Dec 2026)
+- [ ] Card binder (1 sprite, closed rose/lilac binder with a moon clasp, about 0.5x Lara tall, sits on the lounge wall shelf); the lounge uses the recipe book as a placeholder — lounge collection (house polish)
+- [ ] Lounge + bathroom DAY pictures show a NIGHT window (moon, dark sky): the shells listed above fix it; until then the day room looks odd — house polish
+- [ ] Optional: small icons for the dock and the tap-Lara ring in the items-sheet style (Home, Map, Care, Play, Decor, Collection, Dress, Market, Recipes, Pantry, Bath, Brush; pet, cuddle, treat, talk), about the size of a coin icon; emoji are used now — UI polish
+- [ ] Optional: Journal book cover + paper page texture (soft lilac cover with a rose and moon) — UI polish
+
 ## Later (park, zones, combat: don't make these before the house art is done)
 - [ ] Park scene DAY (night exists) with a clear PATH leaving toward town (one side) and toward the meadow (other), scenery that continues across the edges
 - [ ] Park training area props (hurdle, tunnel, cones, mat) + dog-show stage with crowd, judge table, scoreboard, rosettes (1st/2nd/3rd), trophies, cup banners

@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Session C UI pass + fixes: slim top bar, zone dock (docs in DESIGN §12), tap-Lara ring, bubble needs, Journal book, zoom slider, furniture spacing, house lighting bug, minigame Ready/Go + praise placement, plush dolls to the lounge
+- [x] [Claude] Session C UI pass + fixes: slim top bar, zone dock (docs in DESIGN §12), tap-Lara ring, bubble needs, Journal book, zoom slider, furniture spacing, house lighting bug, minigame Ready/Go + praise placement, plush dolls to the lounge
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 
 ## Next (roadmap step 2: care loop, house)
@@ -21,7 +21,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Cups: staged dog-show on the park stage, tier gates on skill levels, prizes — DESIGN §5.2
 - [ ] Training / cup / job numbers in `src/data/economy.js` (care-loop numbers are there) + diminishing returns — DESIGN §13
 - [ ] Zones data (`zones.js`): Park → Meadow → Woods → Deep woods → Lake, skill-gated obstacles, dig spots, villager homes + teleport map, friend-quest item spawns — DESIGN §5.3, §6.2
-- [ ] Lounge as the collection area: plush dolls display moves here, card binder — DESIGN §4.8, §8
+- [ ] Lounge as the collection area: plush display + card-binder spot are in (Session C); the binder opens when cards exist — DESIGN §4.8, §8
 - [ ] Card collecting + card battles (Hearthstone-like), `cards.js`, Gojo teaches Moon Energy hero power; needs its own design session first — DESIGN §8
 - [ ] Park + first visitor (Gojo chain), dialogue panel — DESIGN §6, §7
 - [ ] Garden (+ garden minigames; cooking is done) — DESIGN §9

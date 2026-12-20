@@ -49,11 +49,15 @@ src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carri
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
                       next room slides in) + roomCamera, roomInput (touch), roomProps (furniture in slots),
                       roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBowls,
-                      roomCare (eating, fridge door, stove, after-bath); Park, Town, Trail… get their own scene later
+                      roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara);
+                      Park, Town, Trail… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
                       hold, trace) — see docs/MINIGAMES.md
-src/ui/               HUD, bottom bar (Home first), sheets (dress-up, decorate, toys, map, care, kitchen = fridge +
-                      Market + food menu, bowls prompt, settings, bell), full screen
+src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, 📖 Journal with "!"), dock (5 slots,
+                      zone-aware from data/zoneDocks.js), ring (tap Lara: pet, cuddle, treat, talk; data/ring.js),
+                      journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
+                      sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
+                      prompt), full screen
 src/data/             all content tables (poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
                       minigames, praise, economy = every price/reward number, camera, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
@@ -68,8 +72,8 @@ ART_GUIDE.md          look, palette, character-vs-world rule, how new art is mad
 ```
 Rooms = an empty shell pair (`<room>_shell_day` / `_night`) + furniture slots filled from data; props are sized
 as a share of Lara's height, never baked into the room. fx sheets are 8 frames of 96×96.
-Full-screen layout: the canvas is as tall as the screen; the camera shows ~70% of the room (Zoom setting)
-and only glides when Lara nears a screen edge.
+Full-screen layout: the canvas is as tall as the screen; the camera shows ~70% of the room (Zoom slider in
+Journal → Settings, 50–100%) and only glides when Lara nears a screen edge. Hold a piece of furniture = Decorate.
 Accessories: only pastel pieces that match Light Lara (dark collars collar0–11 stay out of the game).
 
 ## Status
@@ -95,5 +99,9 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   soon". Kitchen: fridge Market, food menu with buy-missing, 4 cooking minigames (always full, stars = bonus). Bowls
   fill to 50% and refill after a cooldown, prompt to the kitchen. Bath (scrub, rinse, towel, shake) + brushing,
   Care menu. Prices/rewards in data/economy.js, morning coins 40/day. Save v8.
+- Session C (Dec 2026, Claude): **UI pass + fixes.** Night lighting fixed (no more glowing rugs/props, lamp warm).
+  Bedroom/kitchen/bathroom re-spaced (owner: basket front-left, lamp back-left). Plush display + card-binder spot
+  moved to the lounge. Zoom is a slider (50–100%). DESIGN §12 UI: slim top bar, need bubble by Lara, zone dock,
+  tap-Lara ring, Journal book (Settings + diary inside). Minigame Ready/Go line + praise above finger/Lara. Save v10.
 - Next: potty, sleep via lamp + dreams, petting zones; lounge furniture; then the park (DESIGN §15 step 3).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.
