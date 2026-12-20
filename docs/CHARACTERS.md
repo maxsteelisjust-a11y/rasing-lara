@@ -217,6 +217,13 @@ eyes, smirk, no scary details), Vox (TV head with expressive faces, tie), Pomni 
 scared), Jax (periwinkle rabbit, pink overalls, grin), Pierrot (checkered red/black hat with gold stars and bells, wide grin), SMG4 (blue cap, white overalls over a blue shirt, big expressive eyes, a camera or laptop in hand; **owner attaches reference screenshots**, since the official look changed over the years).
 Pastel and soft; never grim.
 
+## Poses ("moments") and what they unlock (owner, 20 Dec 2026: stay ahead)
+Every visitor gets the **same standard moments** (list and tiers in `docs/ART_WISHLIST.md`, "Visitor pose kit"), so mechanics are data, not art requests:
+gift reactions (liked / disliked), moods by time of day, group scenes (picnic, movie night with all of them), visitor-to-visitor banter,
+rainy or sleepy days, birthdays, daily wish ("can we see Gojo?"), more quest types (bring food, show a skill, dig, photo, garden),
+visitor homes, card duels (thinking, play, win, lose) and the circus minigames. The heart-scene special poses (6, 8, 10) are drawn
+only after the quest writing exists.
+
 ## Sources and confidence
 Researched 20 Dec 2026 from Wikipedia pages for Satoru Gojo, Vox (Hazbin Hotel), *The Amazing Digital Circus* and the
 *Jujutsu Kaisen* character list, plus fan reference pages (pixiv encyclopedia, TV Tropes, itch.io for *The Freak Circus*).

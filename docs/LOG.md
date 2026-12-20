@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude (chat) · Visitor pose kit plan (docs only)
+Did: reviewed existing visitor art on a contact sheet. Gojo, Mahito, Vox, Pierrot are good (keep); Pomni and Jax have only a shared, thin, partly low-res duo set; SMG4 has none. Wrote a standard "moments" list, 3 tiers and head-icon extras in the wishlist, a short "poses unlock mechanics" note in CHARACTERS, a board item for Astra.
+Tested: n/a (docs). Open: owner to approve the tiers. Art needed: Tier 1 (Pomni, Jax, SMG4 sets), then Tier 2.
+
 ## 2026-12-20 · Claude (chat) · Swearing and crude humour allowed where it fits (owner decision)
 Did: owner said swearing is fine where it makes sense and likes the sharper humour, but wants the overall tone nice. Updated CHARACTERS golden rule 2 (swearing allowed per character, never every line, no slurs, a third of every pool plainly kind), VOICES house rule and SMG4 never-list; added a few in-character swears to the Gojo, Mahito, Vox, Pomni and Jax line pools in `src/data/visitors.js`. Pierrot stays silent.
 Tested: data imports in node. Not tested visually.
