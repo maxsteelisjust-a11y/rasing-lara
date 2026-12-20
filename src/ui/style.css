@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #dock{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:22;display:flex;gap:2px;padding:4px;background:#fff7fbd9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid #fbd9e8aa;border-radius:24px;box-shadow:var(--shadow);transition:opacity .25s,transform .25s}
 #dock.faded{opacity:.12;transform:translateY(6px);pointer-events:none}
 #dock button{flex:1;min-height:52px;border:0;background:none;border-radius:18px;padding:4px 0 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-#dock button span{font-size:22px;line-height:1.1}#dock button small{font-size:10px;font-weight:700;letter-spacing:.1px;white-space:nowrap}
+#dock button span{font-size:22px;line-height:1.1}#dock button span img{display:block;width:30px;height:28px;object-fit:contain;margin-bottom:1px}#dock button small{font-size:10px;font-weight:700;letter-spacing:.1px;white-space:nowrap}
 #dock button:first-child,#dock button:last-child{background:#fde3ee88}
 #dock button.here{background:linear-gradient(#fde3ee,#f9cfe2)}
 #dock button.soon{opacity:.55}
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---- tap Lara: a ring of actions over her head ---- */
 #ring{position:absolute;inset:0;z-index:24;pointer-events:none}
 #ring button{position:absolute;pointer-events:auto;width:58px;height:58px;margin:-29px 0 0 -29px;border:2px solid var(--pink);border-radius:50%;background:radial-gradient(circle at 50% 35%,#fffdfe,#fde3ee);box-shadow:0 4px 14px #9a3e6a40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;animation:ringIn .3s var(--d) both cubic-bezier(.3,1.7,.5,1)}
-#ring button span{font-size:22px;line-height:1}#ring button small{font-size:9.5px;font-weight:800;margin-top:1px}
+#ring button span{font-size:22px;line-height:1}#ring button span img{display:block;width:30px;height:28px;object-fit:contain}#ring button small{font-size:9.5px;font-weight:800;margin-top:1px}
 #ring button:active{transform:scale(.92)}
 @keyframes ringIn{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
 

@@ -12,6 +12,7 @@ import { give } from '../systems/cooking.js';
 import { openTalk } from './talk.js';
 import { openFridge } from './kitchen.js';
 import { toast } from './toast.js';
+import { iconHtml } from './icon.js';
 
 const RADIUS = 92;                       // CSS px from the middle of the arc
 const ANGLES = [-162, -114, -66, -18];   // degrees, 0 = right, -90 = straight up
@@ -36,7 +37,7 @@ function open() {
   el.id = 'ring';
   el.innerHTML = RING.map((r, i) => {
     const b = asleep() && r.asleep ? { ...r, ...r.asleep } : r;
-    return `<button data-act="${r.id}" style="--d:${i * 40}ms"><span>${b.icon}</span><small>${b.label}</small></button>`;
+    return `<button data-act="${r.id}" style="--d:${i * 40}ms"><span>${iconHtml(b)}</span><small>${b.label}</small></button>`;
   }).join('');
   el.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;

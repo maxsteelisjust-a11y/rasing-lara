@@ -15,6 +15,7 @@ import { openCare, care } from './care.js';
 import { openFridge, openFoodMenu } from './kitchen.js';
 import { openJournal } from './journal.js';
 import { toast } from './toast.js';
+import { iconHtml } from './icon.js';
 
 // What each dock `act` opens.
 const ACTS = {
@@ -44,7 +45,7 @@ function render() {
   const dock = document.getElementById('dock');
   const list = slots();
   dock.innerHTML = list.map((s, i) =>
-    `<button data-i="${i}" class="${s.soon ? 'soon' : ''}${i === 0 && state.place === HOME_ROOM ? ' here' : ''}"><span>${s.icon}</span><small>${s.label}</small></button>`).join('');
+    `<button data-i="${i}" class="${s.soon ? 'soon' : ''}${i === 0 && state.place === HOME_ROOM ? ' here' : ''}"><span>${iconHtml(s)}</span><small>${s.label}</small></button>`).join('');
   dock.list = list;
 }
 
