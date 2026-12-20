@@ -78,6 +78,12 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [ ] C4 Duel table (later, with the duels): board backdrop 1254x1254, a cosy picnic blanket or rug with 3 soft lane slots per side, day look (night optional)
 - [ ] C5 Duel UI pieces (later): Power icon, Heart icon, Star gem (full/empty), Cuddle icon, Moon Energy icon, End-turn button, Hint icon, lane glow, 256 px, 4x4 on one image
 
+## Moonlit Circus zone (owner mockup 20 Dec 2026, see DESIGN §7.2; after E5, not urgent)
+- [ ] 4 scenes in the owner's composition: Willow Bridge (stream, stepping stones, wooden bridge, big weeping willow), Lantern Lane (vendor cart, lamp post, path to the tent in the distance), Tent Gate (striped big top entrance, banners, red carpet), The Stage (inside: curtains, spotlights, round rug, two drums). 1254x1254 each, ONE lighting (warm evening), no night/day pair.
+- [ ] RESTYLE to our palette: pearly lavender/pink and cream with gold, soft shading, NOT the mockup's dark wine red. Keep the layouts and the story props (cart, lantern, bridge, tent, stage).
+- [ ] Separate props: vendor cart (so it can be a shop spot), lantern post, circus drum x2, red carpet, hanging bunting, balloon bunch; and a closed-eye-free Pierrot pantomime set later.
+- [ ] Meeting event art: a grumpy goose (cute, not scary), a missing-toy clue (paw prints), TV static face frame for Vox.
+
 ## Later (park, zones, combat: don't make these before the house art is done)
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built; Train/Cups/Visitors SOURCE STAGED (Astra, 20 Dec) in `assets/incoming/park_dock_card_extras/`. Other later icons remain open.
 - [x] Park scene DAY + NIGHT with paths to town and meadow — done (P1)

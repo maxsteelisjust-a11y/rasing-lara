@@ -39,6 +39,14 @@ how much strategy a beginner/cosy audience wants), and the list of card art stil
 ## Stage E4: first visitor (Gojo chain) — DONE 20 Dec 2026 (see LOG)
 - Visitor system (`data/visitors.js`), dialogue panel, friendship hearts, first quest. DESIGN §7. Opus Medium.
 
+## Stage E4b: meeting events (owner idea 20 Dec; needs approval, DESIGN §7.1)
+- `src/data/meetings.js` + `src/systems/meetings.js`: trigger conditions (day, skill, first-time flags, TV on, dig count,
+  zone entered), short scene steps (dialogue + optional tiny minigame), results (unlock visitor, first heart, home zone,
+  map teleport). Data only per visitor.
+- Build the ones that need no town: **Gojo at the meadow gate**, **Mahito's missing toy + clue trail**, **Vox on the lounge TV**,
+  and a **stand-in Pierrot goose scene** at the park gate. Pomni and Jax and the Moonlit Circus zone come after E5 and the circus art.
+- Done when: each triggers once at its condition, never twice, survives save/load, and visitors unlocked this way show in the Friends page.
+
 ## Stage E5: cups (needs E2 + E4)
 - Park stage show, 3 rounds, rosettes, prizes, tier gates. DESIGN §5.2.
 

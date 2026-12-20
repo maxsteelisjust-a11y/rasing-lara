@@ -129,6 +129,11 @@ smile. 8 acts out a short story with puppets (tiny picture-bubble scene). 10 spe
 
 ---
 
+## How each one is met (summary; full table in DESIGN §7.1)
+Gojo: appears when the meadow gate stops her. Mahito: missing-toy clue trail. Vox: the lounge TV switches on. Pierrot: Lara
+shoos a grumpy goose off a lonely clown (replaces canon's "defending him in town"; his devotion starts here). Pomni and
+Jax: found at the circus after Pierrot's second heart. Meeting scenes use the same voice rules as everything else.
+
 ## Duo and group dynamics (for the Visitors screen and group events)
 | Pair | Dynamic |
 |---|---|

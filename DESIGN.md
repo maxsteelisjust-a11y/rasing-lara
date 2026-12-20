@@ -260,6 +260,29 @@ Visitors appear by day/location/progress. First visitor arrives when the Park un
 Later: more visitors added by data only.
 **Dialogue look:** portrait + pastel speech bubble in a framed panel (docs/reference/visitor_speech_bubbles.jpg).
 Each visitor has line pools in data (greeting, idle, gift liked/disliked, quest, heart scene) in their voice.
+### 7.1 How we meet them: discovery events (owner idea, 20 Dec 2026; PROPOSED, owner to approve)
+Not every visitor just turns up at the park. Some are **found or triggered by an event**, which makes meeting them a
+little story. Each visitor has a `meet` entry in data (`src/data/meetings.js`: trigger conditions, scene steps, result).
+Three kinds: **Arrives** (knocks or appears at a set time), **Found** (a trail or place Lara discovers), **Event** (a short
+scene where Lara helps). After meeting, each gets a **home zone** that is teleportable from the Map (DESIGN §6.2).
+| Visitor | Kind | Trigger | What happens | Home zone |
+|---|---|---|---|---|
+| **Gojo** | Event | Lara first tries the locked meadow gate (skill too low) | he appears: "Not yet, kiddo. Want training?" Then he is a park regular | Gojo's academy (deep woods, later) |
+| **Mahito** | Found | about day 5, after her first dig: a toy goes missing | paw-print clue trail (uses Track/sniff), a giggle, he pops out of a hollow | the Prank Burrow (under a big tree in the park) |
+| **Vox** | Arrives | first time Lara turns on the lounge TV after day 4 (later: buying a TV in town) | the screen fuzzes and his face appears and invites her to "Lara Live"; next day he is in the park | the Lara Live studio (a TV-set zone) |
+| **Pierrot** | Event | about day 3, in town (stand-in before the town exists: the park gate) | a big grumpy goose is honking at a lonely clown, Lara barks it away; he bows, silently adores her, and later invites her to the circus | the Moonlit Circus (below) |
+| **Pomni + Jax** | Found | after Pierrot reaches 2 hearts, "a circus tent has appeared" | Pomni hides behind the tent and needs a quiet minigame to coax her out; Jax is caught pranking on the roof | the circus caravan |
+Rules: events are **never missable** (they wait until the trigger is met, then show a "!"); **no fear or danger** (the goose is
+silly); every meeting gives a small reward and a first heart; the first meeting is a short scene (4-8 bubbles) plus at most one tiny minigame.
+
+### 7.2 The Moonlit Circus (zone idea from owner's mockup, 20 Dec 2026)
+A magical place found by following a trail from the park, **always warm evening** (one lighting, so it needs no day/night
+art pair). Four scenes in a chain: (1) **Willow Bridge**: a stream with stepping stones, a gate needing **Jump 3** or the
+bridge (tutorial for skill gates), (2) **Lantern Lane**: a vendor cart (premium shop items) and a path to the tent,
+(3) **Tent Gate**: the entrance and Pierrot's greeting spot, (4) **The Stage**: the **Performance cups** and the circus
+minigames with Pomni and Jax, plus Pierrot's puppet stories. Art must be restyled to our soft pastel palette (the mockup is dark wine and
+gold). Phase: after E5 (cups) and once Pierrot's meeting is built.
+
 
 ---
 
