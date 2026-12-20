@@ -1,22 +1,42 @@
 // Dialogue panel (DESIGN §7, look of docs/reference/visitor_speech_bubbles.jpg): a framed cream panel at the bottom
 // with the visitor's portrait, name and hearts, a pastel speech bubble (tap to go on) and choice buttons. A clear layer
-// behind it keeps taps off the room while it is open. Promise based: await say(lines), await choose(options).
-import { url } from '../core/assets.js';
+// behind it keeps taps off the room while it is open. Promise based: await say(lines, mood), await choose(options).
+// Head: the visitor's pixel head shows the mood of each line (head_<id>_neutral / _happy / _annoyed); a line can carry
+// its own mood tag ('[annoyed] Ugh…'); a missing mood falls back to neutral, then to the portrait.
+import { url, info } from '../core/assets.js';
 
-let el = null;
+const TAG = /^\[(neutral|happy|annoyed)\]\s*/;
+let el = null, head = null, portrait = null;
 
-export function openPanel({ name, portrait, hearts = 0, max = 10, bubble = null }) {
+/** Show the head for a mood (neutral if that mood has no picture, the portrait if there is no head at all). */
+function setMood(mood) {
+  const img = el?.querySelector('.portrait');
+  if (!img) return;
+  const key = [head && `${head}_${mood}`, head && `${head}_neutral`].find((k) => k && info(k));
+  img.src = url(key || portrait);
+  img.classList.toggle('head', !!key);
+}
+
+/** A line's own mood tag, if it has one: [mood, text]. */
+export function splitMood(line, mood = 'neutral') {
+  const m = TAG.exec(line);
+  return m ? [m[1], line.slice(m[0].length)] : [mood, line];
+}
+
+export function openPanel({ name, portrait: pic, head: heads = null, hearts = 0, max = 10, bubble = null }) {
   closePanel();
+  head = heads; portrait = pic;
   el = document.createElement('div');
   el.className = 'dialogue';
   el.innerHTML = `<div class="panel">
-      <div class="head"><img class="portrait" src="${url(portrait)}" alt=""><b>${name}</b><span class="hearts"></span></div>
+      <div class="head"><img class="portrait" src="${url(pic)}" alt=""><b>${name}</b><span class="hearts"></span></div>
       <div class="bubble"><p></p><i class="more">▼</i></div>
       <div class="choices"></div>
     </div>`;
   if (bubble) el.style.setProperty('--bubble', bubble);
   document.getElementById('app').appendChild(el);
   setHearts(hearts, max);
+  setMood('neutral');
 }
 
 export function setHearts(n, max = 10) {
@@ -26,15 +46,15 @@ export function setHearts(n, max = 10) {
 
 export const panelOpen = () => !!el;
 
-/** Show lines one after another; resolves after the last one is tapped away. */
-export function say(lines) {
+/** Show lines one after another (mood = the head for lines without their own tag); resolves after the last is tapped away. */
+export function say(lines, mood = 'neutral') {
   if (!el) return Promise.resolve();
   const p = el.querySelector('.bubble p'), more = el.querySelector('.more'), box = el.querySelector('.choices');
   box.innerHTML = '';
   el.querySelector('.bubble').hidden = false;
   return new Promise((done) => {
     let i = 0;
-    const show = () => { p.textContent = lines[i]; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); more.hidden = false; };
+    const show = () => { const [m, text] = splitMood(lines[i], mood); setMood(m); p.textContent = text; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); more.hidden = false; };
     const tap = () => {
       i++;
       if (i < lines.length) { show(); return; }
@@ -50,7 +70,7 @@ export function say(lines) {
 /** Buttons under the bubble; resolves with the chosen id. options: [{ id, label, note?, img?, off? }]. grid = picture tiles. */
 export function choose(options, { grid = false, prompt = null } = {}) {
   if (!el) return Promise.resolve(null);
-  if (prompt) el.querySelector('.bubble p').textContent = prompt;
+  if (prompt) { el.querySelector('.bubble p').textContent = prompt; setMood('neutral'); }
   el.querySelector('.more').hidden = true;
   const box = el.querySelector('.choices');
   box.className = `choices${grid ? ' grid' : ''}`;

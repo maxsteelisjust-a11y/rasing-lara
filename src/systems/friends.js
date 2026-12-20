@@ -51,7 +51,7 @@ export const friends = {
   /** Today's chat (the first meeting is a scene of its own, systems/meetings.js). Returns { lines, scenes }. */
   chat(id) {
     const f = this.of(id), day = state.clock.day;
-    if (f.talkDay === day) return { lines: [this.line(id, 'again')], scenes: [] };
+    if (f.talkDay === day) return { lines: [this.line(id, 'again')], scenes: [], again: true };
     f.talkDay = day;
     return { lines: [this.line(id, 'chat')], scenes: this.addPoints(id, F.talk) };
   },

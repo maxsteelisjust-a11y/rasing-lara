@@ -18,3 +18,5 @@ Source-only pixel-style head icons for the dialogue panel (E4 and later). Six vi
 - Check all expressions in the dialogue panel at phone size (412×880). Use normal asset processing and regenerate the manifest; these source sheets are not runtime assets.
 - References: existing `assets/visitors/friend58_*.webp`, duo, character portrait poses, `docs/reference/visitor_speech_bubbles.jpg`, `docs/CHARACTERS.md` and `docs/VOICES.md`. The separately named visitor_references.png was not available at the checked reference paths.
 - No game code or manifest edits.
+
+**Processed (Claude, 21 Dec 2026):** 18 heads → `assets/visitors/head_<gojo|mahito|vox|pomni|jax|pierrot>_<neutral|happy|annoyed>.webp` (128 px; the three moods of each visitor share one crop, so faces do not jump). Sources removed.

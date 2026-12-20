@@ -5,6 +5,7 @@
   box-shadow:0 0 0 3px #f6dbe8 inset,0 8px 24px #6b2f5555;border-radius:20px;padding:10px 12px 12px}
 .dialogue .head{display:flex;align-items:center;gap:8px;margin:-4px 0 6px}
 .dialogue .portrait{width:58px;height:58px;border-radius:50%;border:3px solid #e6c8ff;background:#fde3ee;object-fit:cover;margin-top:-30px;box-shadow:0 3px 8px #9a3e6a44}
+.dialogue .portrait.head{object-fit:contain;padding:3px;background:radial-gradient(circle at 50% 40%,#fff,#fde3ee 70%)}
 .dialogue .head b{font:800 18px/1 "Trebuchet MS",sans-serif;color:var(--plum)}
 .dialogue .hearts{margin-left:auto;color:#e0628f;font-size:13px;letter-spacing:1px}.dialogue .hearts s{text-decoration:none;color:#ead3df}
 .dialogue .bubble{position:relative;background:linear-gradient(#fffafd,var(--bubble,#f6e6fb));border:2px solid #d9b8e8;border-radius:16px;padding:10px 14px 14px;min-height:46px}
@@ -24,13 +25,14 @@
 @keyframes lineIn{from{opacity:0;transform:translateY(4px)}}
 /* Friends page (ui/friendsPage.js) */
 .scrap.friend{display:flex;gap:10px;align-items:flex-start}
-.scrap.friend img{width:64px;height:64px;border-radius:50%;border:3px solid #e6c8ff;background:#fde3ee;object-fit:cover;flex:none}
+.scrap.friend img{width:64px;height:64px;border-radius:50%;border:3px solid #e6c8ff;background:radial-gradient(circle at 50% 40%,#fff,#fde3ee 70%);object-fit:contain;padding:3px;flex:none}
 .scrap.friend h3{margin:0 0 2px}.scrap.friend p{margin:2px 0;font-size:12.5px}
 .scrap.friend .hearts{color:#e0628f;letter-spacing:1px}.scrap.friend .hearts s{text-decoration:none;color:#ead3df}.scrap.friend .hearts small{color:var(--plum);opacity:.6;letter-spacing:0}
 .scrap.friend .bar{display:block;height:6px;border-radius:4px;background:#f6e3ec;overflow:hidden;margin:2px 0 4px;width:70%}
 .scrap.friend .bar u{display:block;height:100%;background:#e0628f;border-radius:4px}
 .scrap.friend .quest small{opacity:.6}
 .scrap.friend.unmet img{filter:grayscale(.6) opacity(.6)}
+.scrap.friend.locked img{filter:brightness(0) opacity(.22)}
 /* Meeting scenes (scenes/meetingScene.js): a clear layer over the room, paw prints to tap, a cue line for barking. */
 .cutscene{position:absolute;inset:0;z-index:22}
 .cutscene .pawmark{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #fff;background:#d9789fcc;font-size:26px;line-height:1;

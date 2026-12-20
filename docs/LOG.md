@@ -12,6 +12,20 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude · Dialogue head icons in the talk panel
+Did: sliced Astra's two head sheets (shapes assigned per row by where they sit, so bells crossing cell lines stay whole and neighbours'
+slivers are dropped), one shared square crop per visitor for all three moods (no jitter), 128 px WebP:
+`assets/visitors/head_<gojo|mahito|vox|pomni|jax|pierrot>_<neutral|happy|annoyed>`; sources removed, manifest rebuilt. Data: each visitor
+has `head`; `MOODS` in data/visitors.js maps each kind of line to a mood (greet / liked / play / bye / quest done / heart scenes happy,
+disliked annoyed, the rest neutral); any line can start with a `[happy]` / `[annoyed]` / `[neutral]` tag (a few added); meeting `say` steps
+take `mood`. `ui/dialogue.js`: say(lines, mood) swaps the head per line, neutral when a mood has no picture, the old portrait when there
+is no head; menus show neutral. Friends page shows the happy head for met friends, neutral (greyed) for unmet, a dark silhouette for locked.
+Tested: 412x880 headless: Gojo greet = happy head, menu = neutral, carrot gift = annoyed, chat = neutral, tag parsing, Friends page;
+save migration test passes; no console errors.
+Open / For the owner: the "original edge" pass (7963838) gave Gojo "What the hell, kiddo" (disliked gift); CHARACTERS.md earlier said Gojo
+never swears. Left as is; owner to confirm. SMG4's heads aren't in this batch (no SMG4 visitor data yet).
+Art needed: none.
+
 ## 2026-12-21 · Astra · Visitor pose kit Tier 1 Round 3 (source art complete)
 Did: owner approved Round 3. Created three native 1254×1254 transparent sheets (Pomni solo, Jax solo, SMG4), each crouch/pet, sit/rest, sleepy, farewell and two signature poses. Pomni panic + theatrical bow; Jax prank grin + treat-jar swap; SMG4 low-angle filming + focused laptop edit. Staged three PNGs and README in `assets/incoming/visitor_poses_round3/`. Tier 1 now has all 54 standard moment sources across 9 sheets; SMG4 extras remain in Round 1. Board and wishlist updated; no game code/manifest edits.
 Tested: visually checked the pose order, scale and anatomy; verified the PNG dimensions, RGBA and matching uploaded Git blob hashes. Not tested in game.

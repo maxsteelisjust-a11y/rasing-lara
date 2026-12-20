@@ -3,18 +3,24 @@
 // FRIENDSHIP: points per heart, most hearts, what each kind of moment gives (talk / play once a day, one gift a day).
 // Each visitor:
 //   name, zone (where they come), hours [from, to] in game minutes, spot [x, y] where they stand, size = height next to
-//   Lara, portrait (dialogue panel), bubble = their speech bubble tint (docs/VOICES.md), sprites (idle, wave, throw, celebrate, pet: pictures for moments), play = their
+//   Lara, portrait (Friends page fallback), head = dialogue head pictures (head + '_neutral' / '_happy' / '_annoyed'), bubble = their speech bubble tint (docs/VOICES.md), sprites (idle, wave, throw, celebrate, pet: pictures for moments), play = their
 //   activity ({ kind: 'orb', label }: throws an orb Lara fetches), likes / dislikes = food ids (data/food.js) for gifts,
 //   lines = pools in their voice (one is picked at random; follow docs/VOICES.md: about 12 words a bubble), hearts = scenes at 2 / 4 / 6 hearts: lines + reward
 //   ({ card } from data/cards.js), locked = data only (their place doesn't exist yet), quests = their chain in order: id, title, ask (lines), need (one of
 //   { skill, level } | { give: foodId } | { dig: count } dug while the quest runs), hint (what to do, shown in the
 //   Journal), done (lines), reward ({ points, coins, toy }: a toy already owned turns into coins).
+// MOODS: which dialogue head (head_<id>_<mood>, ui/dialogue.js) each kind of line shows. A single line can pick its own
+// mood with a tag at its start: '[annoyed] Ugh, the signal…' (neutral when a mood has no picture).
+export const MOODS = { greet: 'happy', chat: 'neutral', again: 'neutral', hungry: 'neutral', sleepy: 'neutral', liked: 'happy', ok: 'neutral',
+  disliked: 'annoyed', giftAgain: 'neutral', playStart: 'happy', playDone: 'happy', playAgain: 'neutral', bye: 'happy', away: 'neutral',
+  ask: 'neutral', hint: 'neutral', done: 'happy', heart: 'happy' };
+
 export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
 
 export const VISITORS = {
   gojo: {
     name: 'Gojo', zone: 'park', hours: [9 * 60, 19 * 60], spot: [140, 444], size: 1.9,
-    portrait: 'visitors/friend58_gojo', bubble: '#e6f2ff',
+    portrait: 'visitors/friend58_gojo', head: 'visitors/head_gojo', bubble: '#e6f2ff',
     sprites: { idle: 'visitors/gojo', wave: 'visitors/gojo_wave', throw: 'visitors/gojo_throw_orb', celebrate: 'visitors/gojo_celebrate', pet: 'visitors/gojo_crouch_pet' },
     play: { kind: 'orb', label: 'Orb fetch' },
     likes: ['treats', 'honey', 'biscuit'], dislikes: ['carrot', 'chicken'],
@@ -61,7 +67,7 @@ export const VISITORS = {
   // Met through data/meetings.js (DESIGN §7.1). No quest chains yet; lines follow docs/CHARACTERS.md + docs/VOICES.md.
   mahito: {
     name: 'Mahito', zone: 'park', hours: [14 * 60, 21 * 60], spot: [648, 392], size: 1.9,
-    portrait: 'visitors/friend58_mahito', bubble: '#e9f5e6',
+    portrait: 'visitors/friend58_mahito', head: 'visitors/head_mahito', bubble: '#e9f5e6',
     sprites: { idle: 'visitors/mahito_smirk', wave: 'visitors/mahito_laugh', celebrate: 'visitors/mahito_laugh', gift: 'visitors/mahito_offer_gift', plush: 'visitors/mahito_hold_plush' },
     likes: ['berries', 'pumpkin', 'bone'], dislikes: ['rice', 'water'],
     lines: {
@@ -83,12 +89,12 @@ export const VISITORS = {
   },
   vox: {
     name: 'Vox', zone: 'park', hours: [10 * 60, 17 * 60], spot: [500, 580], size: 2.0,
-    portrait: 'visitors/friend58_vox', bubble: '#fff1dc',
+    portrait: 'visitors/friend58_vox', head: 'visitors/head_vox', bubble: '#fff1dc',
     sprites: { idle: 'visitors/vox_smug', wave: 'visitors/vox_smug', celebrate: 'visitors/vox_shop', glitch: 'visitors/vox_glitch', annoyed: 'visitors/vox_angry' },
     likes: ['honey', 'pupmilk', 'treats'], dislikes: ['flour', 'egg'],
     lines: {
       greet: ['Darling! My favourite guest star has arrived. Late, but fine.', 'Lara Live starts in five! Smile, darling. Look expensive.', 'You, my dear, have star quality. Barely. I\'m working on it.'],
-      chat: ['Ugh, the signal\'s fuzzy. Ahem. As I was saying…', 'Premium content, darling. Only the best. Which is me.', 'The audience adores you. Well, they adore me. You\'re adjacent.', 'Exclusive tip: always find your light. And never share it.', 'That radio fella? Never heard of him. Never. Ahem.', 'Other shows? Cute. Like a puppy trying to read.', 'Damn this signal. Ahem. Sorry, darling. Technical difficulties.'],
+      chat: ['[annoyed] Ugh, the signal\'s fuzzy. Ahem. As I was saying…', 'Premium content, darling. Only the best. Which is me.', 'The audience adores you. Well, they adore me. You\'re adjacent.', 'Exclusive tip: always find your light. And never share it.', 'That radio fella? Never heard of him. Never. Ahem.', 'Other shows? Cute. Like a puppy trying to read.', 'Damn this signal. Ahem. Sorry, darling. Technical difficulties.'],
       again: ['No more airtime today, darling. I\'m a busy man. Obviously.'],
       liked: ['Premium! At last, someone with taste. Surprising, darling.', 'Exquisite. You may stay on my show.'],
       ok: ['Hm. Acceptable. Barely. Thank you, my dear.', 'A gift? Naturally. I deserved it.'],
@@ -105,7 +111,7 @@ export const VISITORS = {
   },
   pierrot: {
     name: 'Pierrot', zone: 'park', hours: [17 * 60, 22 * 60], spot: [500, 350], size: 1.9,
-    portrait: 'visitors/friend58_pierrot', bubble: '#ffe8ee',
+    portrait: 'visitors/friend58_pierrot', head: 'visitors/head_pierrot', bubble: '#ffe8ee',
     sprites: { idle: 'visitors/pierrot', wave: 'visitors/pierrot_bow', celebrate: 'visitors/pierrot_juggle', gift: 'visitors/pierrot_offer_gift', bye: 'visitors/pierrot_farewell' },
     likes: ['berries', 'biscuit', 'honey'], dislikes: ['chicken', 'carrot'],
     lines: {
@@ -128,13 +134,13 @@ export const VISITORS = {
   // Locked until the Moonlit Circus exists (DESIGN §7.1, §7.2): data only, never in a zone yet.
   pomni: {
     name: 'Pomni', zone: 'circus', locked: true, hours: [17 * 60, 22 * 60], spot: [300, 500], size: 1.7,
-    portrait: 'visitors/friend58_duo', bubble: '#ffeef0', sprites: { idle: 'visitors/duo' }, likes: ['treats', 'pupmilk'], dislikes: ['bone'],
+    portrait: 'visitors/friend58_duo', head: 'visitors/head_pomni', bubble: '#ffeef0', sprites: { idle: 'visitors/duo' }, likes: ['treats', 'pupmilk'], dislikes: ['bone'],
     lines: { greet: ['Um… hi, Lara. You\'re not going to judge me, right?'], chat: ['Could we just sit here for a minute?', 'Oh my god, I can\'t do this. Okay. I can do this.'], bye: ['Bye, Lara! Um, thanks for staying.'] },
     hearts: {}, quests: [],
   },
   jax: {
     name: 'Jax', zone: 'circus', locked: true, hours: [17 * 60, 22 * 60], spot: [420, 500], size: 2.0,
-    portrait: 'visitors/friend58_duo', bubble: '#efe6fb', sprites: { idle: 'visitors/duo' }, likes: ['bone', 'treats'], dislikes: ['milk'],
+    portrait: 'visitors/friend58_duo', head: 'visitors/head_jax', bubble: '#efe6fb', sprites: { idle: 'visitors/duo' }, likes: ['bone', 'treats'], dislikes: ['milk'],
     lines: { greet: ['What\'s up, fluffball? Fetch something weird.'], chat: ['Heh. Nice room. I\'m not touching anything. Probably.', 'Relax, fluffball. I\'m a pain in the ass, not a monster.', 'Pomni\'s panicking again. Hell, it\'s funny every time.'], bye: ['Later, fluffball. Don\'t miss me. Or do.'] },
     hearts: {}, quests: [],
   },

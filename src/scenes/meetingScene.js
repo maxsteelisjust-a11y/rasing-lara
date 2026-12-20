@@ -132,8 +132,8 @@ export class MeetingScenes {
       await wait(s.to ? 900 : 500);
     } else if (s.say) {
       const v = VISITORS[s.say];
-      openPanel({ name: v.name, portrait: v.portrait, bubble: v.bubble, hearts: friends.hearts(s.say), max: FRIENDSHIP.max });
-      await say(s.lines);
+      openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(s.say), max: FRIENDSHIP.max });
+      await say(s.lines, s.mood);
       closePanel();
       await wait(220);
     } else if (s.lara) {

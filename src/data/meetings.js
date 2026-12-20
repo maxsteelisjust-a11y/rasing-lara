@@ -10,7 +10,7 @@
 //   steps = the little scene, in order:
 //     { actor, sprite, at, fx }   someone appears (sprite = a visitors.js sprite name, or 'goose' = placeholder goose)
 //     { sprite: { actor, name } } an actor changes picture        { leave: actor, to }   an actor walks off and fades
-//     { say: actor, lines }       dialogue panel                   { lara: pose, ms, line }   Lara poses (and speaks)
+//     { say: actor, lines, mood }  dialogue panel (mood = head for the lines, default neutral; '[happy] …' tags one line)                  { lara: pose, ms, line }   Lara poses (and speaks)
 //     { walk: [x, y] }            Lara trots somewhere             { fx, at }   an effect ('lara' = over her)
 //     { trail: [[x, y], ...], tip }   tiny minigame: tap each paw print in turn, Lara sniffs along the trail
 //     { bark: n, at: actor, tip }     tiny minigame: tap n times, Lara barks and the actor hops back
@@ -36,10 +36,10 @@ export const MEETINGS = {
     trigger: { gate: 'meadow' },
     steps: [
       { actor: 'gojo', sprite: 'idle', at: [612, 380], fx: 'gojo_infinity' },
-      { say: 'gojo', lines: ['Whoa there, kiddo. Not yet.', 'That meadow needs a nose for trails. Track 2, at least. You\'re weak.', 'I\'m Gojo. The strongest. Also great with puppies. Cute ones.', 'Want training? I\'ll be around the park in the daytime.'] },
+      { say: 'gojo', lines: ['Whoa there, kiddo. Not yet.', 'That meadow needs a nose for trails. Track 2, at least. You\'re weak.', 'I\'m Gojo. The strongest. Also great with puppies. Cute ones.', '[happy] Want training? I\'ll be around the park in the daytime.'] },
       { sprite: { actor: 'gojo', name: 'wave' } },
       { lara: 'happy', ms: 600, line: 'Woof!' },
-      { say: 'gojo', lines: ['Ha! I\'ll take that as a yes.'] },
+      { say: 'gojo', mood: 'happy', lines: ['Ha! I\'ll take that as a yes.'] },
     ],
     result: { unlock: 'gojo', from: 'today', points: 10, coins: 15, home: 'gojo_academy', note: 'Lara met Gojo at the meadow gate. He wants to train her!' },
   },
@@ -56,7 +56,7 @@ export const MEETINGS = {
       { say: 'mahito', lines: ['Hee hee! You found me, little one. Slowly.', 'I only borrowed your toy. A tiny bit.', 'I made it bouncier. See? Much better.', 'I\'m Mahito. You\'re fun. Can I poke you?'] },
       { sprite: { actor: 'mahito', name: 'gift' } },
       { lara: 'happy', ms: 700, line: 'My toy!' },
-      { say: 'mahito', lines: ['Come play again. I live in that burrow. Hee hee.'] },
+      { say: 'mahito', mood: 'happy', lines: ['Come play again. I live in that burrow. Hee hee.'] },
     ],
     result: { unlock: 'mahito', from: 'today', points: 10, coins: 15, home: 'prank_burrow', note: 'Lara followed a trail of paw prints and met Mahito. He gave her toy back (bouncier).' },
   },
@@ -89,7 +89,7 @@ export const MEETINGS = {
       { bark: 4, at: 'goose', tip: 'Tap to bark! Shoo the grumpy goose 🐶' },
       { leave: 'goose', to: [780, 330] },
       { sprite: { actor: 'pierrot', name: 'wave' } },
-      { say: 'pierrot', lines: ['*a deep, grateful bow* ✨', '*offers a pretend flower* 🌸 …Thank you, little star.', '*grips your paw gently and will not let go* …Stay?', '*mimes a tent and a moon* 🎪 🌙 …Someday.'] },
+      { say: 'pierrot', mood: 'happy', lines: ['*a deep, grateful bow* ✨', '*offers a pretend flower* 🌸 …Thank you, little star.', '*grips your paw gently and will not let go* …Stay?', '*mimes a tent and a moon* 🎪 🌙 …Someday.'] },
     ],
     result: { unlock: 'pierrot', from: 'today', points: 10, coins: 15, home: 'moonlit_circus', note: 'Lara shooed a grumpy goose away from Pierrot. He bowed and called her "little star".' },
   },

@@ -3,7 +3,6 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Process 18 dialogue head icons into the talk panel (expression per line) — assets/incoming/visitor_dialogue_heads/
 - [x] [Astra] Visitor pose kit Tier 1: Pomni solo + Jax solo + SMG4 — 54 standard pose sources across all 9 sheets staged in `assets/incoming/visitor_poses_round1/`, `visitor_poses_round2/` and `visitor_poses_round3/`; Claude to slice/process (21 Dec)
 - [ ] [Astra] Visitor pose kit Tier 2 gap-fill for Gojo, Mahito, Vox and Pierrot — `docs/ART_WISHLIST.md` "Visitor pose kit"; owner approved (21 Dec), Astra in progress
 - [x] [Astra] SMG4 art set (portrait + 5 poses, 3 head icons, Legendary card art, buffering ring + flash fx, plush) — source art staged in `assets/incoming/visitor_poses_round1/`; Claude to process
@@ -43,6 +42,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Claude] 18 dialogue head icons processed and shown in the talk panel by line mood (21 Dec 2026)
 - [x] [Claude] Park Stage E4b (20 Dec 2026): meeting events as data (Gojo gate, Mahito trail, Vox TV, Pierrot goose stand-in), visitors unlocked by meetings, Friends' places on the Map, Pomni/Jax/circus locked data, save v16
 - [x] [Claude] Park Stage E4 (20 Dec 2026): Gojo visits the park (9–19h), dialogue panel, hearts 0–10 (chat / gift / orb fetch daily, quests), heart scenes with cards (2 Cheeky Fox, 4 Gojo, 6 Starlight Stag), 3-quest chain → Gojo plush, Friends page, save v15
 - [x] [Claude] Owner feedback (20 Dec 2026): tap-to-dig with dirt splats + proud turn, softer crack, Play on the tap-Lara ring with her favourite toy (picked in the house toy sheet), park basket removed, save v14
