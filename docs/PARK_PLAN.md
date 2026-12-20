@@ -12,7 +12,7 @@ session (Sonnet Medium unless noted). Read DESIGN §5, §6, §8 first. No stage 
   Use `park_meadow_day/night` as a placeholder now. Final art = wishlist "Park pack" below.
 - Done when: bedroom door → park → back works, day/night, Lara walks, fetch works there.
 
-## Stage E2: training (3 skills first)
+## Stage E2: training (3 skills first) — DONE 20 Dec 2026 (see LOG)
 - `src/data/skills.js`: Sit/Wait/Paw, Come, Jump (rest of the list later). XP, levels 1-10, tier caps (cup gates come in E5).
 - Training spot in the park (mat + hurdles). Each skill is a minigame in `data/minigames.js` using the existing
   mechanics (ring, hold, trace). Levels make it harder. Skill levels show on the Journal profile page.

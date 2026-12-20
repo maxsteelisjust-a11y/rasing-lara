@@ -29,6 +29,8 @@ export const SLOT_TYPES = {
   stool:      { label: 'Stool',      icon: '🪑' },
   mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
   tub:        { label: 'Bathtub',    icon: '🛁' },
+  train_mat:  { label: 'Training mat', icon: '🏅', flat: true },
+  training:   { label: 'Training kit', icon: '🚧' },
 };
 
 export const FURNITURE = {
@@ -98,6 +100,14 @@ export const FURNITURE = {
 
   // Bathroom: tap the tub for a bath. It shows its foam while a bath runs (and a little after).
   tub_rose: { name: 'Bubble tub', slot: 'tub', img: 'furniture/tub_empty', states: { foam: 'furniture/tub_foam' }, size: 1.05, unlock: { start: true } },
+
+  // Park training spot (Stage E2). The mat is painted already foreshortened, so it is laid flat with little taper.
+  train_mat:      { name: 'Paw training mat', slot: 'train_mat', img: 'furniture/train_mat', unlock: { start: true } },
+  train_hurdle:   { name: 'Bow hurdle',       slot: 'training', img: 'furniture/train_hurdle',   size: 1.0, unlock: { start: true } },
+  train_poles:    { name: 'Weave poles',      slot: 'training', img: 'furniture/train_poles',    size: 1.05, unlock: { start: true } },
+  train_tunnel:   { name: 'Lilac tunnel',     slot: 'training', img: 'furniture/train_tunnel',   size: 1.2, unlock: { start: true } },
+  train_cones:    { name: 'Paw cones',        slot: 'training', img: 'furniture/train_cones',    size: 0.45, unlock: { start: true } },
+  train_signpost: { name: 'Moon signpost',    slot: 'training', img: 'furniture/train_signpost', size: 1.6, unlock: { start: true } },
 };
 
 /** Words for the Decorate screen: how a locked piece is unlocked. */

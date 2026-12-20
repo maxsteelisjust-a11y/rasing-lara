@@ -1,4 +1,4 @@
-// Journal pages (ui/journal.js): Lara's profile, the Collection (plush dolls, toys, recipes, accessories, cards
+// Journal pages (ui/journal.js): Lara's profile (with her skills), the Skills page, the Collection (plush dolls, toys, recipes, accessories, cards
 // later) and the "coming soon" pages. The Diary page lives in notes.js, Settings in settings.js.
 import { state } from '../core/state.js';
 import { url } from '../core/assets.js';
@@ -10,11 +10,12 @@ import { RECIPES } from '../data/recipes.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { diaryPage } from './notes.js';
 import { settingsPage } from './settings.js';
+import { skillRows } from './training.js';
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
-export const PAGES = { profile: profilePage, diary: diaryPage, collection: collectionPage, settings: settingsPage };
+export const PAGES = { profile: profilePage, diary: diaryPage, skills: skillsPage, collection: collectionPage, settings: settingsPage };
 
 /** A page whose part of the game is not built yet. */
 export function soonPage(el, def) {
@@ -34,9 +35,17 @@ function profilePage(el) {
       const v = Math.round(L.needs[k]);
       return `<div class="bar-row"><span>${d.icon}</span><b>${d.label}</b><i><u style="width:${v}%;background:${d.color}"></u></i><small>${v}%</small></div>`;
     }).join('')}</div>
+    <h3>Skills</h3>
+    ${skillRows()}
     <h3>Together</h3>
     <div class="scrap"><p>🤚 ${state.stats.pets} pets · 💗 ${state.stats.taps} taps · 🍳 ${cooked} recipe${cooked === 1 ? '' : 's'} cooked</p>
       <p class="hint">Her traits grow as she does: they arrive with her ages (puppy → young → grown).</p></div>`;
+}
+
+function skillsPage(el) {
+  el.innerHTML = `<h3>🏅 Skills <span class="hint">trained on the park mat</span></h3>${skillRows()}
+    <div class="scrap"><p class="hint">Training raises each skill to level 3 for now. Cups in the park will lift the cap later, and skills open new places
+    (the meadow path needs Track 2).</p></div>`;
 }
 
 function collectionPage(el) {

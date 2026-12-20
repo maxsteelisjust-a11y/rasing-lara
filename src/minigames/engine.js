@@ -35,6 +35,14 @@ function imagesOf(def) {
   return out;
 }
 
+/** A step's numbers at this level: grow = { field: change per level above 1 } (count rounds: 0.5 = one more every 2 levels). */
+function grown(step, level) {
+  if (!step.grow) return step;
+  const s = { ...step };
+  for (const [k, d] of Object.entries(step.grow)) s[k] = k === 'count' ? Math.round((s[k] ?? 3) + d * (level - 1)) : s[k] + d * (level - 1);
+  return s;
+}
+
 const DOT = { done: { perfect: 0xf6c75a, great: 0xd9789f, good: 0xb79be8, almost: 0xc9b8d8 }, todo: 0xeadcf2, now: 0xffffff };
 
 export class MinigameScene extends Phaser.Scene {
@@ -192,7 +200,7 @@ export class MinigameScene extends Phaser.Scene {
     this.combo = 0;
     this.fb.combo(0);
     this.progress(0);
-    this.mech = new MECHANICS[step.mechanic](this.api, step);
+    this.mech = new MECHANICS[step.mechanic](this.api, grown(step, this.level));
     this.buttons.forEach((b) => b.setVisible(true));
   }
 

@@ -5,6 +5,7 @@
 import { scenes } from '../core/scenes.js';
 import { ROOMS, SOON } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
+import { skills } from '../systems/skills.js';
 import { FONT } from '../minigames/feedback.js';
 
 const SIDES = { left: -1, right: 1, down: 0 };   // `down` = a sign at the bottom edge (tap only, no edge push)
@@ -27,7 +28,7 @@ export class RoomExits {
   exit(side) { return this.room.room.exits?.[side < 0 ? 'left' : side > 0 ? 'right' : 'down']; }
 
   /** How far in from the floor edge counts as the way out: a wide strip for open rooms, the bare edge otherwise. */
-  reach(side) { const ex = this.exit(side); return ROOMS[ex?.to] && !ex.locked ? ZONE : EDGE; }
+  reach(side) { const ex = this.exit(side); return ROOMS[ex?.to] && skills.meets(ex.gate) ? ZONE : EDGE; }
 
   /** The point she walks to for an exit: its doorway spot, or the floor edge at her height. */
   spotFor(side) {
@@ -108,9 +109,10 @@ export class RoomExits {
     this.pending = null;
     this.push = 0;
     if (!ex) return;
-    if (ROOMS[ex.to] && !ex.locked) { scenes.go(ex.to, side); return; }
+    const shut = !skills.meets(ex.gate);
+    if (ROOMS[ex.to] && !shut) { scenes.go(ex.to, side); return; }
     this.quietUntil = this.room.time.now + 2500;
-    toast(ex.locked || SOON[ex.to] || 'Not open yet ✨', 2400);
+    toast(shut ? skills.needText(ex.gate) : SOON[ex.to] || 'Not open yet ✨', 2400);
     this.room.brain.setPlan([{ pose: 'tilt', ms: 1200 }, { walk: { x: this.room.lara.x - side * 70, y: this.room.lara.y } }, { pose: 'idle', ms: 2500 }]);
   }
 

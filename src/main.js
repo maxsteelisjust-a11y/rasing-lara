@@ -21,6 +21,7 @@ import { initMap } from './ui/map.js';
 import { initKitchen } from './ui/kitchen.js';
 import { initBowls } from './ui/bowls.js';
 import { initCare } from './ui/care.js';
+import { initTraining } from './ui/training.js';
 import { initWallet } from './systems/wallet.js';
 
 const away = loadGame();
@@ -36,6 +37,7 @@ initMap();
 initKitchen();
 initBowls();
 initCare();
+initTraining();
 initWallet();
 startAutosave();
 

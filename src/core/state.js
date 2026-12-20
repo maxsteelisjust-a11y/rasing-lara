@@ -5,8 +5,9 @@ import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
+import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 11;
+export const SAVE_VERSION = 12;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -30,6 +31,7 @@ export function freshState() {
     bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE), toys: Object.keys(TOYS) },
     fridge: asMap({ ...ECONOMY.starterFridge }),  // food in stock: { egg: 2, biscuit: 1 } (data/food.js ids)
     bowls: { food_bowl: 0, water_bowl: 0 }, // game time each bowl is full again (0 = full now)
+    skills: Object.fromEntries(Object.keys(SKILLS).map((id) => [id, { level: 0, xp: 0 }])), // data/skills.js; level 0 = not learned
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight

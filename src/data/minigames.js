@@ -18,7 +18,9 @@
 //        img = thing under the lines (a carrot to chop).
 // stage: what stands in the play area: lara = { pose, at: [x, y], h: share of the area's height }, bg = colour.
 // Any step: pose = the stage Lara's pose during that step; onLara: true = Lara stays centre stage for it.
-// level: 1 = gentle windows; higher levels tighten them (RATING.tighten).
+// level: 1 = gentle windows; higher levels tighten them (RATING.tighten). Training plays at the skill's level.
+// grow (any step): { field: change per level above 1 }, e.g. { count: 0.5, ms: -60 } = one more ring every 2 levels, each 60 ms
+//        quicker. Used by training so higher skill levels are harder.
 
 // Rating, the same for every minigame. score = what a hit is worth (a step = average of its hits, a game = average
 // of its steps). Windows are forgiving: timing in ms either side of the perfect moment; share = how far off as a
@@ -41,6 +43,9 @@ export const RATING = {
 
 // Cooking games share one stage: Lara watches from the corner, begging with her paw.
 const COOK_STAGE = { lara: { pose: 'paw', at: [0.5, 0.97], h: 0.62 } };
+// Training games (park mat, data/skills.js): Lara on the lawn.
+const TRAIN_STAGE = { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, bg: 0xf4fbef };
+const HURDLE = 'furniture/train_hurdle';
 
 export const MINIGAMES = {
   // Opened from Settings → Test helpers: one step of every mechanic.
@@ -119,6 +124,37 @@ export const MINIGAMES = {
         onLara: true, fx: 'brush_glint' },
       { mechanic: 'trace', title: 'Shiny finish', tip: 'One long stroke with the comb', onLara: true, tool: 'items/comb_cream', glint: 'brush_glint',
         paths: [[[0.36, 0.42], [0.5, 0.38], [0.64, 0.42]]] },
+    ],
+  },
+
+  // Training (park mat, data/skills.js). Never a game over; stars give bonus XP.
+  train_manners: {
+    title: 'Sit, wait, paw', icon: '🐾', stage: TRAIN_STAGE,
+    steps: [
+      { mechanic: 'ring', title: 'Sit!', tip: 'Tap when the ring closes and she sits', count: 3, ms: 1500, at: [0.5, 0.74], size: 0.13,
+        onLara: true, pose: 'idle', grow: { count: 0.5, ms: -60 } },
+      { mechanic: 'hold', title: 'Wait…', tip: 'Hold while she waits, let go in the pink zone', count: 2, fillMs: 1800, zone: [0.62, 0.84],
+        onLara: true, pose: 'look', gauge: 0.1, grow: { count: 0.34, fillMs: -80 } },
+      { mechanic: 'ring', title: 'Paw!', tip: 'Tap when the ring meets her paw', count: 3, ms: 1400, at: [0.6, 0.8], size: 0.14,
+        onLara: true, pose: 'paw', grow: { count: 0.5, ms: -60 } },
+    ],
+  },
+  train_come: {
+    title: 'Come here!', icon: '📣', stage: TRAIN_STAGE,
+    steps: [
+      { mechanic: 'hold', title: 'Call her', tip: 'Hold to call, let go when she is close', count: 3, fillMs: 1500, zone: [0.6, 0.82],
+        pose: 'run', grow: { count: 0.34, fillMs: -70 } },
+      { mechanic: 'ring', title: 'Catch her', tip: 'Tap as she reaches you', count: 3, ms: 1300, at: [0.5, 0.62], size: 0.2,
+        onLara: true, pose: 'happy', fx: 'happy_bounce', grow: { count: 0.5, ms: -50 } },
+    ],
+  },
+  train_jump: {
+    title: 'Hop the hurdles', icon: '🌟', stage: TRAIN_STAGE,
+    steps: [
+      { mechanic: 'trace', title: 'Over she goes', tip: 'Swipe over the hurdle, left to right', img: HURDLE, size: 0.5, pose: 'pounce',
+        paths: [[[0.12, 0.62], [0.3, 0.38], [0.5, 0.3], [0.7, 0.38], [0.88, 0.62]], [[0.12, 0.7], [0.32, 0.44], [0.5, 0.36], [0.68, 0.44], [0.88, 0.7]]] },
+      { mechanic: 'ring', title: 'Jump!', tip: 'Tap when the ring closes on the hurdle', count: 3, ms: 1400, img: HURDLE, imgSize: 0.4,
+        at: [0.5, 0.45], size: 0.2, pose: 'celebrate', fx: 'landing_poof', grow: { count: 0.5, ms: -60 } },
     ],
   },
 };

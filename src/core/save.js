@@ -8,6 +8,7 @@ import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
+import { SKILLS, CAP } from '../data/skills.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
@@ -93,6 +94,14 @@ const MIGRATIONS = {
     d.version = 11;
     return d;
   },
+  // v12: skills (Park Stage E2): every skill starts not learned; the park training kit is owned like all furniture.
+  11: (d) => {
+    d.skills = Object.fromEntries(Object.keys(SKILLS).map((id) => [id, { level: 0, xp: 0 }]));
+    d.bag = d.bag || {};
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []).filter((id) => FURNITURE[id]), ...Object.keys(FURNITURE)])];
+    d.version = 12;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -123,6 +132,12 @@ function sanitize() {
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];
   if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
   if (!Number.isFinite(state.settings.zoom)) state.settings.zoom = ZOOM.default;
+  for (const [id, s] of Object.entries(state.skills)) {
+    if (!SKILLS[id] || !isObj(s)) { delete state.skills[id]; continue; }
+    s.level = Number.isFinite(s.level) ? Math.min(CAP, Math.max(0, Math.floor(s.level))) : 0;
+    s.xp = Number.isFinite(s.xp) && s.xp > 0 ? s.xp : 0;
+  }
+  for (const id of Object.keys(SKILLS)) state.skills[id] ||= { level: 0, xp: 0 };
 }
 
 function storage() { try { return window.localStorage; } catch { return null; } }

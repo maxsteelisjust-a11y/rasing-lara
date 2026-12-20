@@ -12,6 +12,24 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Park Stage E2: training
+Did: P2 sliced (alpha haze < 28 cleared, stray islands dropped, trimmed, 400 px WebP): `furniture/train_mat, train_hurdle, train_cones,
+train_poles, train_tunnel, train_signpost, park_gate`; source removed, manifest rebuilt. New `data/skills.js` (Sit/Wait/Paw, Come, Jump;
+Track listed as "soon" so the meadow gate can name it; tiers 3/6/10, CAP 3 until cups, XP table, stars = bonus XP, needs gain) and
+`systems/skills.js` (levels, XP, `meets(gate)`, `train(id)`). Park: training mat (flat, tap = lessons), hurdle and cones as `training`
+slots (poles, tunnel, signpost are Decorate styles). Park dock Train + mat open `ui/training.js` (skill picker); Lara trots to the mat
+and the skill's minigame starts. Minigames `train_manners` (ring Sit, hold Wait, ring Paw), `train_come` (hold call, ring catch),
+`train_jump` (trace over the hurdle, ring Jump), all data; engine reads a new step field `grow` (e.g. one more ring every 2 levels, each
+quicker) on top of the existing per-level window tightening. Skills show on the Journal profile and the Skills tab (no longer "soon").
+Meadow exit uses `gate: { skill: 'track', level: 2 }` → "Lara needs Track 2". Save v12 (skills; sanitize caps/repairs numbers).
+Tested: 412x880 headless: park day + night with the kit, picker, jump game at level 1, manners at level 2 (4 rings, faster), level-up
+toast, cap at 3, Journal bars, gate toast, mat tap; `tools/test_save_migration.mjs` (v11 save → v12, progress kept, bad skill numbers
+repaired) passes; no console errors.
+Open: Track has no lessons yet (gate can't be opened, as planned). The home gate sprite is processed but not placed. Training costs a
+little energy; numbers in `data/skills.js` (TRAIN, XP) are first guesses for the owner to tune.
+For Astra: P3 is next (E3). Optional: park dock icons Train/Cups/Visitors.
+Art needed: none for E2. Optional: park dock icons (Train, Cups, Visitors).
+
 ## 2026-12-20 · Astra · P2 training, P3 dig/loot and optional home gate
 Did: generated two native 1254×1254 PNG atlases matching the existing park palette. P2 = hurdle, tunnel, cones, mat, weave poles, three-way blank signpost, open rose/moon home gate. P3 = static dig sparkle crack, soil pile, three seed packets, matching closed/open treasure chest and eight successive sparkle FX frames. Sources + slicing/placement notes in `assets/incoming/park_training_dig/`.
 Tested: inspected both artwork previews, confirmed dimensions and source alpha/approximate silhouettes, verified Git blob hashes. Source-only, no runtime/gameplay test.

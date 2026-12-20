@@ -43,7 +43,7 @@ index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
 src/core/             state, save, clock (day/night), event bus, asset loader, scene manager
 src/systems/          needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
-                      rewards (star bonus for care minigames); later: aging, skills, garden, quests, shop…
+                      rewards (star bonus for care minigames), skills (XP, levels, gates, training); later: aging, skills, garden, quests, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
@@ -58,10 +58,11 @@ src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, J
                       (picture-or-emoji for buttons),
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
-                      prompt), full screen
+                      prompt, training = skill picker), full screen
 src/data/             all content tables (zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
                       minigames, praise, economy = every price/reward number, camera, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
+tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, particles, ui
 assets/manifest.js    generated list of every image (name → file, w, h, frames)

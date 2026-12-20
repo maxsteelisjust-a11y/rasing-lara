@@ -31,7 +31,7 @@ export const ZONE_DOCKS = {
     { icon: '🚽', label: 'Potty', soon: 'Potty trips come in a later update 🚽' },
   ],
   park: [
-    { icon: '🏅', label: 'Train',    soon: 'Training opens with the park 🏅' },
+    { icon: '🏅', label: 'Train',    act: 'train' },
     { icon: '🏆', label: 'Cups',     soon: 'Dog-show cups open with the park 🏆' },
     { icon: '💌', label: 'Visitors', soon: 'Visitors come with the park 💌' },
   ],

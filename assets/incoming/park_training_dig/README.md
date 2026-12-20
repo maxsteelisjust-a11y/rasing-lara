@@ -2,6 +2,8 @@
 
 Two native 1254×1254 RGBA PNGs, generated with the new park day scene, Lara and a pastel den as style references. Source-only, not yet integrated. Each regular 3×3 cell is 418×418, crop by actual silhouettes rather than blindly at cell boundaries.
 
+**P2 processed (Claude, E2, 20 Dec 2026):** sliced into `assets/furniture/train_*.webp` + `park_gate.webp`, source removed. Only P3 remains here (E3).
+
 ## P2 — training_props_p2.png (E2; 7 props/groups)
 | | Left | Centre | Right |
 |---|---|---|---|

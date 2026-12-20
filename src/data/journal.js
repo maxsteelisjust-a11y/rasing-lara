@@ -3,7 +3,7 @@
 export const JOURNAL = [
   { id: 'profile',    icon: '🐶', label: 'Lara' },
   { id: 'diary',      icon: '📝', label: 'Diary' },
-  { id: 'skills',     icon: '🏅', label: 'Skills',  soon: 'Lara learns skills in the park: Sit, Paw, Come, Jump, Agility and more. Each one opens new places to explore.' },
+  { id: 'skills',     icon: '🏅', label: 'Skills' },
   { id: 'friends',    icon: '💌', label: 'Friends', soon: 'Visitors come to the park and become Lara\'s friends. Their friendship hearts and gifts will live here.' },
   { id: 'collection', icon: '🎀', label: 'Collection' },
   { id: 'quests',     icon: '📜', label: 'Quests',  soon: 'Friends will ask Lara for little favours. Each quest gives a reward, like a plush doll for the lounge display.' },
