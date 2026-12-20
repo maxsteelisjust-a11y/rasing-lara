@@ -3,6 +3,8 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] C2a wave-1 card art and Lara hero — docs/CARDS.md §12
+- [ ] [Astra] C3 card extras — docs/ART_WISHLIST.md
 - [ ] [Astra] Park dock art: Train, Cups, Visitors — docs/ART_WISHLIST.md
 - [x] [Claude] Session C UI pass + fixes: slim top bar, zone dock (docs in DESIGN §12), tap-Lara ring, bubble needs, Journal book, zoom slider, furniture spacing, house lighting bug, minigame Ready/Go + praise placement, plush dolls to the lounge
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
