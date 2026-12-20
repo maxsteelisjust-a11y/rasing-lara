@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · Moonlit Circus approaches (Lantern Lane and Willow Bridge)
+Did: scene 2 Lantern Lane and scene 1 Willow Bridge, two native 1254×1254 RGB PNGs, generated against the owner-approved remade Tent Gate. Matched the same night sky, warm gold lantern pools, lush natural shadows and burgundy/cream/gold accents. Lane has vendor cart, lamp post, flower borders and the tent in the distance; bridge has willow, stream, central wooden crossing and separate stepping-stone route. Both have a broad centered approach path from the lower foreground. Sources in `assets/incoming/moonlit_circus_approaches/`; revised Gate and Stage already in `assets/incoming/moonlit_circus_small/`. All four backgrounds delivered, no code or manifest edited.
+Tested: inspected previews, native dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.
+Open: test walks/bridging anchors, stepping-stone Jump gate, shop hotspot and visual depth at 412×880. Cart and lantern are baked into Lane, so use a tappable spot or ask for separated prop/clean plate if needed; separate props remain a later art task. Avoid second tint on the pre-lit backgrounds.
+For Claude: chain in order Willow Bridge → Lantern Lane → Tent Gate → Stage, allowing small and medium variants as planned. See folder READMEs for layout and anchor suggestions.
+Art needed: only separate circus props and other wishlist art if/when requested.
+
 ## 2026-12-20 · Astra · Moonlit Circus Gate/Stage lighting revision
 Did: owner supplied the original two-panel concept and explicitly approved its rich wine-red/burgundy, antique gold, cool moonlit shadows and warm amber lighting. Remade both 1254×1254 scenes to closely follow their respective reference panels; replaced the previous pastel `assets/incoming/moonlit_circus_small/tent_gate.png` and `circus_stage.png` in place. Gate now has grass, embroidered carpet, lantern pools and moonlight; Stage has deep velvet curtains, pink spotlight beams, reflective walnut floor, rug and two drums. Updated wishlist, DESIGN §7.2 and source notes to record the owner-approved circus-specific palette.
 Tested: inspected previews, native dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.
