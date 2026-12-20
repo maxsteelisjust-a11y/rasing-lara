@@ -1,6 +1,8 @@
 // The Journal (DESIGN §12): one scrapbook sheet with a tab per page (data/journal.js): Lara's profile, Diary,
-// Skills, Friends, Collection, Quests and Settings. Opens from the book in the top bar (a "!" there = diary news),
+// Skills, Friends, Collection, Quests and Settings, on cream paper under the lilac moon-and-rose cover (ui/journal_*;
+// the card binder in the lounge is a different book). Opens from the book in the top bar (a "!" there = diary news),
 // or straight on a page (the lounge dock's Collection button).
+import { url } from '../core/assets.js';
 import { JOURNAL } from '../data/journal.js';
 import { openSheet } from './sheet.js';
 import { PAGES, soonPage } from './journalPages.js';
@@ -11,9 +13,11 @@ export function openJournal(start = null) {
   if (start) page = start;
   let cleanup = null;
   openSheet({
-    id: 'journal', title: '📖 Lara\'s Journal',
+    id: 'journal', title: `<img class="cover" src="${url('ui/journal_cover')}" alt=""> Lara's Journal`,
     build(body) {
       body.classList.add('journal');
+      body.parentElement.classList.add('journal-book');
+      body.parentElement.style.setProperty('--paper', `url("${new URL(url('ui/journal_paper'), document.baseURI).href}")`);  // absolute: CSS reads it from the stylesheet's folder
       body.innerHTML = `<nav class="tabs">${JOURNAL.map((p) => `<button data-page="${p.id}">${p.icon} ${p.label}</button>`).join('')}</nav>
         <div class="page"></div>`;
       const show = () => {

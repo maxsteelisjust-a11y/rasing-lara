@@ -32,7 +32,7 @@ export function initHud() {
       <span class="grow"></span>
       <button class="pill" id="sunPill" aria-label="Time of day"><i id="sunIcon"></i><span id="time"></span></button>
       <div class="pill coins" id="coinPill">🪙 <span id="coins"></span><i id="coinPop"></i></div>
-      <button class="icon" id="journalBtn" aria-label="Journal">📖<i id="bang">!</i></button>
+      <button class="icon" id="journalBtn" aria-label="Journal"><img src="${url('ui/journal_cover')}" alt=""><i id="bang">!</i></button>
     </div>
     <div class="needs-card" id="needsCard">
       <div class="who"><b>${state.lara.name}</b> <span id="moodWord"></span><span id="chips"></span></div>

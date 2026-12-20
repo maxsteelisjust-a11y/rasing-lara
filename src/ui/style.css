@@ -18,6 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill{position:relative;flex:none;display:flex;align-items:center;gap:3px;height:32px;background:var(--cream);border:2px solid var(--pink);border-radius:18px;padding:0 9px;font-weight:700;font-size:13.5px}
 .pill i{font-style:normal;font-size:15px}
 .pill.fast{box-shadow:0 0 0 2px var(--rose)}
+#journalBtn img{width:24px;height:28px;object-fit:contain;display:block;margin:auto}
 .icon{position:relative;flex:none;width:38px;height:38px;border:0;border-radius:50%;background:var(--cream);box-shadow:0 2px 8px #b0507a26;font-size:19px;padding:0}
 #bang{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:var(--rose);color:#fff;font:900 12px/17px sans-serif;font-style:normal;text-align:center;display:none}
 #bang.on{display:block;animation:pop .35s cubic-bezier(.3,1.8,.5,1),nudge 2.4s 1s infinite}
@@ -159,7 +160,10 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 .row-btn button.go{background:var(--rose);color:#fff;font-size:14px;padding:8px 14px}
 
 /* Journal: one scrapbook, a tab per page (tabs stay on top while the page scrolls). */
-.journal .tabs{position:sticky;top:0;z-index:2;background:var(--cream);margin:0 -2px;padding:2px 2px 8px}
+.journal-book{background:var(--paper) 0 0/256px repeat,var(--cream);border-top:5px solid #cdb0e6}
+.journal-book h2{display:flex;align-items:center;gap:8px}
+.journal-book h2 .cover{height:34px;filter:drop-shadow(0 2px 3px #9a3e6a33);transform:rotate(-4deg)}
+.journal .tabs{position:sticky;top:0;z-index:2;background:var(--paper) 0 0/256px repeat,var(--cream);margin:0 -2px;padding:2px 2px 8px}
 .journal .grid{grid-template-columns:repeat(4,1fr)}
 .journal .item{min-height:78px}
 .journal .item img{height:44px}
