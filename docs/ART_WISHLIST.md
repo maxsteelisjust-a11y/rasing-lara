@@ -26,6 +26,12 @@ Format: - [ ] what (count, notes) — needed for (roadmap step)
 - [ ] Day/night pair for the living room and bathroom in the painted style, if the owner wants them to match the kitchen — consistency
 - [ ] Park pixel scene DAY version (night exists: `rooms/park_pixel_night`) — park step
 
+## ChatGPT sheet received (Dec 2026, owner pasted the contact sheet; files not in git yet, Astra to cut + push)
+Covers: bathroom shell day/night, lounge shell day/night, sofa, TV, card binder, bath sponge, shower spray, empty tub, cooking pot, cake tin, 9 ingredient icons, 2 drinks, 4 dishes, 16 dock/tap-ring icons, journal cover, paper texture.
+Not needed: the sheet's "Display shelf (5 plush)": the game already has `furniture/plush_shelf` (moves to the lounge). Steam is one picture, not 8 frames: the game will fade/float it.
+Still missing (needed when those zones are built): dock icons for Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp.
+Owner note: bathroom and lounge shells reuse the same arched door/wreath as the bedroom shell; fine for a house, but a different door per room would make rooms feel less samey.
+
 ## Added in Session C (Dec 2026)
 - [ ] Card binder (1 sprite, closed rose/lilac binder with a moon clasp, about 0.5x Lara tall, sits on the lounge wall shelf); the lounge uses the recipe book as a placeholder — lounge collection (house polish)
 - [ ] Lounge + bathroom DAY pictures show a NIGHT window (moon, dark sky): the shells listed above fix it; until then the day room looks odd — house polish
