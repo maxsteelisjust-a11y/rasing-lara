@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Astra · Moonlit Circus Gate/Stage lighting revision
+Did: owner supplied the original two-panel concept and explicitly approved its rich wine-red/burgundy, antique gold, cool moonlit shadows and warm amber lighting. Remade both 1254×1254 scenes to closely follow their respective reference panels; replaced the previous pastel `assets/incoming/moonlit_circus_small/tent_gate.png` and `circus_stage.png` in place. Gate now has grass, embroidered carpet, lantern pools and moonlight; Stage has deep velvet curtains, pink spotlight beams, reflective walnut floor, rug and two drums. Updated wishlist, DESIGN §7.2 and source notes to record the owner-approved circus-specific palette.
+Tested: inspected previews, native dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.
+Open: verify walkable anchors and one fixed lighting in game; no extra night tint. The older pastel sources remain in Git history, not in the active inbox paths.
+For Claude: use these replacement files. Lantern Lane and Willow Bridge are being made next in matching style.
+Art needed: two approach backgrounds in progress.
+
 ## 2026-12-20 · Astra · Moonlit Circus small zone backgrounds
 Did: Tent Gate (scene 3) and Stage (scene 4), two native 1254×1254 RGB PNGs. Pearl lavender/pink/cream with champagne gold, one fixed warm evening. Tent entrance, banners and pink velvet runner; Stage has curtains, two lights, round rug and two drums. Matching center paths, broad open walkable foregrounds. Used game park/lounge art and the written DESIGN §7.2 and wishlist layouts; the original wine-red mockup was not available at checked reference paths, so exact layout could not be visually matched. Staged in `assets/incoming/moonlit_circus_small/`.
 Tested: checked source previews, native dimensions and matching local/uploaded Git blob hashes. Source-only, not a game test.

@@ -1,15 +1,15 @@
-# Moonlit Circus small zone — Astra, 20 December 2026
+# Moonlit Circus small zone — approved lighting revision (Astra, 20 December 2026)
 
-Two source-only native 1254×1254 RGB square paintings, scene 3 and scene 4. One fixed warm-evening lighting, no day/night pair. The layout follows DESIGN §7.2 and the Moonlit Circus wishlist. Existing park and lounge artwork guided the pastel palette; the original dark wine-colored composition mockup was not available at checked reference paths.
+**These two PNGs replace the previous pastel versions at the same paths.** The owner supplied a two-panel reference and requested its rich burgundy/wine-red, antique gold and deep violet moonlight; warm amber pools and stage spotlight beams. This is the chosen circus-specific palette. One fixed warm-evening/night lighting, no day/night pair. Source-only, native 1254×1254 RGB.
 
 | File | Dimensions | Scene / use |
 |---|---|---|
-| tent_gate.png | 1254×1254 | Scene 3, striped big-top entrance and Pierrot's greeting area, banners, lanterns and continuous pale rose runner |
-| circus_stage.png | 1254×1254 | Scene 4, indoor stage, curtains, spotlights, round rug, two decorative drums; performance cups, circus minigames and puppet stories |
+| tent_gate.png | 1254×1254 | Scene 3, striped big top entrance, central embroidered red carpet, banners, gold lanterns; Pierrot greeting spot |
+| circus_stage.png | 1254×1254 | Scene 4, indoor velvet curtains, two pink spotlights, reflective walnut floor, circular red/gold rug and two drums; performance cups, minigames and puppet stories |
 
 ## Placement and exits
-- The Gate runner is centered at x≈627. Its bottom edge is the future Lantern Lane connection (or park in the small zone). Tent entrance/opening is around x≈627, y≈570 in source coordinates; use a walkable hotspot near the doorway rather than trying to walk onto the backdrop itself.
-- Stage arrival and return exit are centered along the lower edge x≈627; the rose runner meets the round performance rug at y≈755. Rug center x≈627, y≈650; use the open rug/floor for performance and visitor spots.
-- Adjust coordinates to the runtime scaled world and test depth/edge travel in the phone layout. Preserve matching central carpet alignment and broad lower walkable floor. Keep the two baked-in drums purely decorative for now; if they become interactive, request separate sprites and a clean background instead of layering duplicates.
-- Use suggested names `rooms/circus_tent_gate` and `rooms/circus_stage` or the appropriate scene IDs. Convert to WebP and rebuild the manifest during normal art inbox processing. Do not apply a second night tint onto these one-lighting scenes.
-- Lantern Lane and Willow Bridge remain future scenes, with connecting paths centered consistently. No code, manifest, or runtime asset changes by Astra.
+- **Gate:** center x≈627. Bottom edge connects to park (small zone) or Lantern Lane. Center grass is clear and has a subtle worn path up toward the carpet; entrance hotspot around x≈627, y≈700, carpet ends around y≈810.
+- **Stage:** centered bottom edge returns to Gate. Empty wood floor extends to the bottom; the carpet/rug is at the back-middle around x≈627, y≈850 (source pixel coordinates). Use round rug plus open floor for performance and visitor spots.
+- Adjust coordinates to scaled runtime world; test actor visibility in the dark background and warm rim lighting, depth, camera and exits at 412×880. Do not apply a second global night tint to the already-lit scenes. Two drums are baked decorative props; if interactive later, request separate sprites and a clean plate.
+- Suggested IDs `rooms/circus_tent_gate`, `rooms/circus_stage` or the scene IDs chosen by code. Convert to WebP and regenerate manifest during normal inbox processing.
+- Later approaches: Lantern Lane and Willow Bridge should match this visual style and keep center path connections. No game code or runtime manifest changed by Astra.
