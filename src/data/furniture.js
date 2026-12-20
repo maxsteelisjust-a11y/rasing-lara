@@ -19,6 +19,8 @@ export const SLOT_TYPES = {
   toy_basket: { label: 'Toy basket', icon: '🧺' },
   plush_shelf: { label: 'Plush display', icon: '🎀' },
   card_binder: { label: 'Card binder', icon: '🃏' },
+  sofa:       { label: 'Sofa',       icon: '🛋️' },
+  tv:         { label: 'TV',         icon: '📺' },
   lamp:       { label: 'Lamp',       icon: '💡' },
   wall_art:   { label: 'Wall art',   icon: '🖼️' },
   fridge:     { label: 'Fridge',     icon: '🧊' },
@@ -60,12 +62,18 @@ export const FURNITURE = {
 
   // Plush display (lounge, the collection area): pads = where each plush sits, as [x, y] shares of the picture
   // (from its top-left). Plush n (toys.js `spot`) sits on pad n; the shelf is drawn behind them.
-  plush_shelf_rose: { name: 'Rose plush shelf', slot: 'plush_shelf', img: 'furniture/plush_shelf', size: 1.15, unlock: { start: true },
+  plush_shelf_rose:  { name: 'Rose plush shelf', slot: 'plush_shelf', img: 'furniture/plush_shelf', size: 0.95, unlock: { start: true },
     pads: [[0.284, 0.46], [0.546, 0.467], [0.808, 0.47], [0.33, 0.715], [0.707, 0.706]] },
+  // Tall pink-lilac rose bookcase: one plush per board, two on the bottom one.
+  plush_shelf_lilac: { name: 'Rose bookcase', slot: 'plush_shelf', img: 'furniture/plush_shelf_lilac', size: 1.7, unlock: { shop: 150 },
+    pads: [[0.5, 0.35], [0.5, 0.53], [0.5, 0.715], [0.36, 0.9], [0.64, 0.9]] },
 
-  // Card binder (lounge bookcase). Placeholder: the open storybook picture stands in until card art exists (§8).
-  binder_rose: { name: 'Card binder', slot: 'card_binder', img: 'furniture/kitchen_recipe_book', size: 0.5, wall: true,
-    placeholder: true, unlock: { start: true } },
+  // Lounge sofa and TV (just for looks for now).
+  sofa_lilac: { name: 'Paw cushion sofa', slot: 'sofa', img: 'furniture/lounge_sofa', size: 1.0, unlock: { start: true } },
+  tv_rose:    { name: 'Bow TV',           slot: 'tv',   img: 'furniture/lounge_tv',   size: 0.95, unlock: { start: true } },
+
+  // Card binder (leans on the sofa): opens when the card game exists (§8).
+  binder_moon: { name: 'Moon card binder', slot: 'card_binder', img: 'furniture/card_binder', size: 0.5, unlock: { start: true } },
 
   // Bedside lamps: lit at night by themselves, tap to switch. glow = where the light sits ([x, y] of the picture).
   lamp_rose:  { name: 'Rose petal lamp', slot: 'lamp', img: 'furniture/lamp_rose_off',  states: { on: 'furniture/lamp_rose_on' },  size: 0.95, glow: [0.5, 0.28], unlock: { start: true } },
@@ -88,8 +96,8 @@ export const FURNITURE = {
   mat_cream:   { name: 'Cream rose mat',  slot: 'mat', img: 'furniture/kitchen_mat_cream',  unlock: { shop: 40 } },
   mat_sage:    { name: 'Sage bow mat',    slot: 'mat', img: 'furniture/kitchen_mat_sage',   unlock: { shop: 40 } },
 
-  // Bathroom: tap the tub for a bath.
-  tub_rose: { name: 'Bubble tub', slot: 'tub', img: 'furniture/tub', size: 0.95, unlock: { start: true } },
+  // Bathroom: tap the tub for a bath. It shows its foam while a bath runs (and a little after).
+  tub_rose: { name: 'Bubble tub', slot: 'tub', img: 'furniture/tub_empty', states: { foam: 'furniture/tub_foam' }, size: 1.05, unlock: { start: true } },
 };
 
 /** Words for the Decorate screen: how a locked piece is unlocked. */

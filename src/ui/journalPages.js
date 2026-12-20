@@ -60,5 +60,5 @@ function collectionPage(el) {
     <h3>👗 Accessories <span class="hint">${acc.length} of ${Object.keys(ACCESSORIES).length}</span></h3>
     <div class="grid">${acc.map((id) => card(ACCESSORIES[id].img, ACCESSORIES[id].name)).join('')}</div>
     <h3>🃏 Cards</h3>
-    <div class="scrap soon small"><p>Lara's card binder waits in the lounge bookcase. Cards to collect and card battles come later.</p></div>`;
+    <div class="scrap soon small"><p>Lara's card binder leans on the lounge sofa. Cards to collect and card battles come later.</p></div>`;
 }

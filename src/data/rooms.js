@@ -48,25 +48,27 @@ export const ROOMS = {
     },
   },
 
-  // Lounge: the cosy room and the collection area (§4.8): plush dolls display under the window, the card binder
-  // in the arched bookcase (placeholder picture until card art exists). Sofa and TV come later.
+  // Lounge: the cosy room and the collection area (§4.8): sofa under the curtained window, the TV by the door, the plush
+  // dolls display in the right corner and the card binder leaning on the sofa's arm (opens when cards exist, §8).
   lounge: {
     name: 'Lounge', icon: '🛋️',
-    day: 'rooms/living_day',
-    night: 'rooms/living_night',
+    day: 'rooms/lounge_shell_day',
+    night: 'rooms/lounge_shell_night',
     light: 0xfff2f6,
     slots: {
-      plush_shelf: { x: 262, y: 470, default: 'plush_shelf_rose', tap: 'toys' },
-      card_binder: { x: 448, y: 354, default: 'binder_rose', tap: 'cards' },
+      tv:          { x: 258, y: 448, default: 'tv_rose' },
+      sofa:        { x: 438, y: 468, default: 'sofa_lilac' },
+      plush_shelf: { x: 612, y: 540, default: 'plush_shelf_rose', tap: 'toys' },
+      card_binder: { x: 312, y: 486, default: 'binder_moon', tap: 'cards' },
     },
-    lanterns: [{ x: 128, y: 165, r: 60 }, { x: 610, y: 130, r: 70, soft: true }],
-    floor: { left: 70, right: 660, top: 432, bottom: 685 },
+    lanterns: [{ x: 216, y: 214, r: 58 }, { x: 648, y: 208, r: 58 }],
+    floor: { left: 70, right: 660, top: 440, bottom: 685 },
     depth: { top: 400, topScale: 0.6, bottom: 705, bottomScale: 1 },
-    home: { x: 360, y: 600 },
+    home: { x: 360, y: 630 },
     ambient: { night: 'fireflies' },
     exits: {
-      left:  { to: 'bedroom', door: { x: 66, y: 262, w: 92, h: 350 }, spot: [96, 448], label: 'Bedroom' },
-      right: { to: 'kitchen', door: { x: 610, y: 238, w: 170, h: 330 }, spot: [610, 440], label: 'Kitchen' },
+      left:  { to: 'bedroom', door: { x: 129, y: 282, w: 138, h: 312 }, spot: [132, 452], label: 'Bedroom' },
+      right: { to: 'kitchen', label: 'Kitchen' },
     },
   },
 
@@ -94,22 +96,22 @@ export const ROOMS = {
     },
   },
 
-  // Bathroom: bath, potty and brushing (§4.8). Painted room for now.
+  // Bathroom: bath, potty and brushing (§4.8). The tub stands in the tiled alcove on the right; the floor in front stays free.
   bathroom: {
     name: 'Bathroom', icon: '🛁',
-    day: 'rooms/bathroom_day',
-    night: 'rooms/bathroom_night',
+    day: 'rooms/bathroom_shell_day',
+    night: 'rooms/bathroom_shell_night',
     light: 0xf6f2ff,
     slots: {
-      tub: { x: 612, y: 422, default: 'tub_rose', tap: 'bath' },
+      tub: { x: 598, y: 460, default: 'tub_rose', tap: 'bath' },
     },
-    lanterns: [{ x: 128, y: 165, r: 60 }],
-    floor: { left: 70, right: 660, top: 425, bottom: 685 },
-    depth: { top: 400, topScale: 0.6, bottom: 705, bottomScale: 1 },
-    home: { x: 360, y: 600 },
+    lanterns: [{ x: 40, y: 244, r: 58 }, { x: 270, y: 248, r: 58 }],
+    floor: { left: 70, right: 650, top: 470, bottom: 685 },
+    depth: { top: 420, topScale: 0.6, bottom: 705, bottomScale: 1 },
+    home: { x: 340, y: 620 },
     ambient: {},
     exits: {
-      left: { to: 'kitchen', door: { x: 66, y: 262, w: 92, h: 350 }, spot: [96, 442], label: 'Kitchen' },
+      left: { to: 'kitchen', door: { x: 150, y: 306, w: 186, h: 370 }, spot: [156, 496], label: 'Kitchen' },
     },
   },
 };

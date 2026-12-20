@@ -83,6 +83,16 @@ const MIGRATIONS = {
     d.version = 10;
     return d;
   },
+  // v11: lounge + bathroom shells (Session D): the lounge gets sofa + TV slots and a pink-lilac plush bookcase, the
+  // placeholder card binder becomes the real moon binder. Everything stays owned while testing.
+  10: (d) => {
+    const lounge = d.home?.lounge;
+    if (lounge?.card_binder === 'binder_rose') lounge.card_binder = 'binder_moon';
+    d.bag = d.bag || {};
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []).filter((id) => FURNITURE[id]), ...Object.keys(FURNITURE)])];
+    d.version = 11;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
