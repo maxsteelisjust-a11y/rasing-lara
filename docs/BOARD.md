@@ -3,8 +3,8 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Visitor pose kit Tier 1: Pomni solo + Jax solo + SMG4 (full moments list) — `docs/ART_WISHLIST.md` "Visitor pose kit"; Tier 2 (gap-fill for Gojo, Mahito, Vox, Pierrot) after
-- [ ] [Astra] SMG4 art set (portrait + 5 poses, 3 head icons, Legendary card art, buffering ring + flash fx, plush) — list in `docs/ART_WISHLIST.md` section SMG4
+- [ ] [Astra] Visitor pose kit Tier 1: Pomni solo + Jax solo + SMG4 (full moments list) — `docs/ART_WISHLIST.md` "Visitor pose kit"; Tier 2 (gap-fill for Gojo, Mahito, Vox, Pierrot) after — Round 1 in progress (owner-approved)
+- [ ] [Astra] SMG4 art set (portrait + 5 poses, 3 head icons, Legendary card art, buffering ring + flash fx, plush) — list in `docs/ART_WISHLIST.md` section SMG4 — Round 1 in progress
 - [ ] [Code, Sonnet Medium] Add SMG4 once his art is processed: `visitors.js` entry + `meetings.js` meeting + `HOMES.glitch_studio` + `cards.js` card, all specified in `docs/CHARACTERS.md` section 7, VOICES.md and CARDS.md
 - [x] [Astra] Moonlit Circus owner-approved wine/gold lighting revision + Lantern Lane and Willow Bridge — all four sources staged in the two Circus inbox folders
 - [x] [Astra] Moonlit Circus small zone art — Tent Gate + Stage source staged in `assets/incoming/moonlit_circus_small/`; after E5
