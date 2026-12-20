@@ -59,7 +59,7 @@ export const SIZE = { base: 0.8, min: 0.6, max: 1.1, step: 0.05 };
 // shadow   = soft contact shadow under her feet: colour, strength, and how much darker right under her.
 export const LOOK = {
   outline: { color: 0x9a5c8c, mix: 0.62, band: 7, dark: 125 },
-  roomTint: 0.55,
+  roomTint: 0.7,
   rim: { color: 0xffe6c4, width: 6, day: 0.32, night: 0.55, from: [-0.55, -0.85] },
   shadow: { color: 0x5a2448, alpha: 0.42, core: 0.55 },
 };

@@ -4,7 +4,8 @@ import { bus } from '../core/bus.js';
 import { toast } from '../ui/toast.js';
 
 const DUSK = 0.5;        // night amount (clock.sky) at which lamps light by themselves
-const GLOW_ALPHA = 0.5;
+const GLOW_ALPHA = 0.32;
+const LIT = 0xfff3e6;     // a lit lamp shines in its own warm light, the night does not darken it
 
 export class RoomLamp {
   constructor(room) {
@@ -41,6 +42,7 @@ export class RoomLamp {
     const it = this.item;
     if (!it) { this.glow.setVisible(false); return; }
     this.room.props.setState('lamp', this.lit ? 'on' : null);
+    this.room.props.setLit('lamp', this.lit ? LIT : null);
     const [gx, gy] = it.def.glow || [0.5, 0.3];
     this.glow.setPosition(it.slot.x + (gx - 0.5) * it.w, it.slot.y - (1 - gy) * it.h)
       .setScale((it.w * 2.2) / 128).setDepth(it.img.depth + 0.5).setAlpha(GLOW_ALPHA).setVisible(this.lit);

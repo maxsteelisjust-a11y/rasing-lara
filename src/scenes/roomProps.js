@@ -138,11 +138,19 @@ export class RoomProps {
     bus.emit(`prop:${it.slot.tap}`, { slot: slotId, id: it.id, at: { x: it.slot.x, y: it.slot.y } });
   }
 
-  /** Day/night light on every piece (the same as the walls get). */
+  /** Day/night light on every piece (the same as the walls get); a lit lamp keeps its own light. */
   tint(color) {
     if (color === this.tintColor) return;
     this.tintColor = color;
-    for (const it of Object.values(this.items)) it.img.setTint(color);
+    for (const it of Object.values(this.items)) it.img.setTint(it.lit ?? color);
+  }
+
+  /** A piece that gives light (a lit lamp) is not darkened by the night: color = its own light, null = room light. */
+  setLit(slotId, color) {
+    const it = this.items[slotId];
+    if (!it) return;
+    it.lit = color ?? undefined;
+    it.img.setTint(it.lit ?? this.tintColor);
   }
 
   /** Where Lara curls up: on the bed piece's cushion. */
