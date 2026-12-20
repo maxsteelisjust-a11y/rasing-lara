@@ -69,8 +69,11 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [ ] P2 Training props (hurdle, tunnel, cones, mat, poles, signpost), 400 px, 3x3 sheet
 - [ ] P3 Dig + loot (sparkle crack + 8-frame fx, soil mound, 3 seed packets, buried chest closed/open), 300 px
 - [ ] C1 Card frames (owner 20 Dec: elements SCRAPPED, rarities Common/Rare/Epic/Legendary; reuse Astra's staged frames as placeholders: grass=Common, water=Rare, dark=Epic, star=Legendary): was 5 elements + star rarity + card back, portrait 700x980, empty art window, empty stat banners — SOURCE STAGED (Astra, 20 Dec): two sheets in `assets/incoming/park_priority/`, 700×980 cells resampled from smaller native output; clean art-window alpha and align anchors before processing.
-- [ ] C2 Card art: 12 starter illustrations, 512 px square (Lara, Gojo orb, Mahito, Vox, Pomni, Jax, Pierrot, butterfly, hedgehog, bunny, fox, moon sprite)
+- [ ] C2a Card art, wave 1 (needed for the digging stage): 13 pictures, 512 px square, soft pastel, one subject on a soft background: Meadow Bunny, Fluttery Butterfly, Little Hedgehog, Pond Duckling, Garden Mouse, Happy Hop (a hopping paw/bunny trick), Cosy Bow (a bow gift), Cheeky Fox, Wise Owl, Starlight Stag, Gojo throwing an orb, Moon Sprite, + Lara as the hero. Card list: `docs/CARDS.md`.
+- [ ] C2b Card art, wave 2 (needed with the duels): 20 pictures, 512 px: Busy Bee, Snuggly Squirrel, Sleepy Snail, Warm Cuddle, Jingle Bell, Meadow Fawn, Rainy Frog, Moonlit Cat, Honey Bear, Tickle Time, Golden Collar, Giant Teddy, Rose Fairy, Wishing Star, Mahito, Vox, **Pomni alone**, **Jax alone** (we only have them as a pair), Pierrot, Daddy's Warm Hug (a big cosy hug, Daddy's hand and Lara). Visitors can start from their existing portraits.
 - [ ] C3 Card extras: closed card pack, pack-open glow, new-card sparkle, 4 rarity gems (no element icons), 256 px
+- [ ] C4 Duel table (later, with the duels): board backdrop 1254x1254, a cosy picnic blanket or rug with 3 soft lane slots per side, day look (night optional)
+- [ ] C5 Duel UI pieces (later): Power icon, Heart icon, Star gem (full/empty), Cuddle icon, Moon Energy icon, End-turn button, Hint icon, lane glow, 256 px, 4x4 on one image
 
 ## Later (park, zones, combat: don't make these before the house art is done)
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built

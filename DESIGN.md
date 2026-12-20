@@ -182,7 +182,7 @@ tier's top level Lara must **win that skill's Cup** (§5.2). So cups gate skill 
 | **Dig** | rub/tap in rhythm without hitting the rock | dig spots, buried treasure, cards, planting, ways under fences |
 | **Swim** | hold-and-release strokes against a current | rivers, the lake, water routes |
 | **Performance** | repeat a growing pose/trick sequence | cups, Vox's "Lara Live", town shows |
-Later skills can be added the same way (Moon Energy from Gojo, §8).
+Later skills can be added the same way (Moon Energy from Gojo at 6 hearts: a hero power in card duels, §8).
 
 ### 5.2 Cups (dog-show tournaments in the park)
 Each skill has a ladder of cups: Puppy Cup → Garden Cup → Moon Cup → Star Cup (names editable). A cup is a
@@ -245,7 +245,7 @@ woods → Lake → Hills** (extendable in `src/data/zones.js`). Inside a zone: f
 
 ## 7. Visitors (famous characters, stay true to personality)
 Each visitor: friendship 0–10 hearts, gift likes/dislikes, a quest chain, heart scenes at 2/4/6/8/10,
-signature mini-activity and a plush reward.
+signature mini-activity and a plush reward. **Each visitor's Legendary card** arrives at 4 hearts (§8, docs/CARDS.md).
 
 | Visitor | Personality | Role / activity |
 |---|---|---|
@@ -263,23 +263,37 @@ Each visitor has line pools in data (greeting, idle, gift liked/disliked, quest,
 ---
 
 ## 8. Card collecting & card battles (owner decision, Dec 2026: replaces companion hatching)
-Hatching companions and egg incubators are **scrapped**. Fighting is a **collectible card game** in the spirit
-of Hearthstone: gentle and pretty, short matches, no gore. Detailed rules get their own design session when we
-reach it; the plan so far:
-- **Cards** show Lara's friends and moves: visitors, forest creatures, skills, items. **No elements** (owner, 20 Dec:
-  scrapped). Cards have **rarity** instead: **Common, Rare, Epic, Legendary**. **Legendary = the visitors** (Gojo,
-  Mahito, Vox, Pomni, Jax, Pierrot; maybe a few other special things, e.g. Lara's hero card), earned through
-  friendship, not luck. Rarity sets the frame, how often it drops, and how strong/complex the card is. Variety comes
-  from card types and effects (creature, skill/move, item) and tags, decided in the card design session.
-- **Collecting:** cards come from dig spots, trails, quests, friendship rewards, cups, and card packs in the Town
-  shop. Duplicates can be traded in for coins or crafting.
-- **Deck & battle:** build a small deck; turn-based duel (play cards from a hand, a few mana-style points per turn).
-  The player's "hero" is Lara; her special power (**Moon Energy**, taught by Gojo after friendship) works like a
-  hero ability. Opponents: visitors, wild critters on trails, tournament cups.
-- **Encounter feel:** exploring can trigger a Pokémon-style swirl ("Oh no, Lara sniffed out danger!") into a quick
-  duel against the wild critter, then swirl back. Escaping is always possible (Come / Agility help).
-- **Where it lives:** the **Lounge is the collection area**: card binder, the plush dolls display, trophies.
-- Data: `src/data/cards.js` (card list, art, rarity, cost, effect), decks in the save.
+Hatching companions and egg incubators are **scrapped**. Fighting is a **collectible card game** with the gentleness of a
+cosy game: short duels, no gore, nothing is ever lost. **Full design: `docs/CARDS.md`** (card list, numbers, rules, odds,
+art list). Decisions (design session, 20 Dec 2026):
+- **No elements.** Cards have **rarity**: **Common, Rare, Epic, Legendary**. **Legendary = the six visitors** (Gojo, Mahito,
+  Vox, Pomni, Jax, Pierrot, each given at **friendship 4 hearts**, never random) **plus two special things**: **Moon Sprite**
+  (win the Moon Cup) and **Daddy's Warm Hug** (a 7-day care streak). Legendaries never come from digs or packs.
+- **Three card types:** **Friend** (Power + Heart, stands in a lane), **Move** (a one-off trick), **Gift** (a bow or bell that
+  stays on a friend). Cost in **Stars ★** (1–6). Effects come from a short word list (Zoomies, Fluffy, Heal, Boost, Draw,
+  Sleepy, Swap, start-of-turn, Duo), all written as data.
+- **Stat scale:** budget = 2 × cost + 1 + rarity bonus (Common 0, Rare 1, Epic 2, Legendary 3). Rarer cards win by what
+  they *do*, not by huge numbers.
+- **First set "Park Friends": 32 cards** (12 Common, 8 Rare, 4 Epic, 8 Legendary). The first 12 (wave 1: bunny, butterfly,
+  hedgehog, duckling, mouse, Happy Hop, Cosy Bow, fox, owl, Starlight Stag, Gojo, Moon Sprite) arrive with digging; the
+  other 20 with the duels and visitors. The first dig finds a **Starter Deck** of 10 Commons.
+- **Lara is the hero:** 15 Hearts (18 young, 20 grown). Hero power **Cuddle** (1★, heal 2) from the start; **Moon Energy**
+  (2★, a friend gets +1/+1 for good) **taught by Gojo** (friendship 6 hearts).
+- **Duel (about 3–5 min):** deck of 10, 3 lanes per side, hand limit 5, Stars grow 1 → 5 a turn. Play friends into lanes,
+  press **End turn**: your friends push whoever is across from them (or the hero if the lane is empty); **only the active
+  player pushes, nobody pushes back**. 0 Hearts = the friend naps / the hero gets sleepy. Most Hearts after 10 turns wins.
+  **Losing is soft:** a cuddle, a treat, "Try again"; no card, coin or friend is ever lost. Run away from wild duels
+  any time. Hint button, guided practice with Gojo, Auto-fill deck, no timers.
+- **Collecting:** dig spots (about 1 dig in 3 gives a card; Common/Rare/Epic odds by zone, with a bad-luck guard), wild
+  duels, quests (fixed cards), visitor friendship, cups (first-win picks), and **Friend Packs in the Town shop** (3 cards,
+  60 coins, 3 a day, always one Rare or better, never Legendary). **Duplicates:** a deck takes 2 of a Common/Rare and 1 of
+  an Epic/Legendary; spares can be traded for coins (3 / 8 / 20).
+- **Encounter feel:** exploring can trigger a Pokémon-style swirl ("Oh no, Lara sniffed out danger!") into a short wild duel
+  (8 Hearts each, a few cards), then swirl back. Escaping is always possible (Come / Agility / Track help).
+- **Where it lives:** the **Lounge is the collection area**: the card binder (opens the Journal's Collection page, with a
+  Deck tab), the plush dolls display, trophies. Duels start from the Visitors dock, trails and the Arena.
+- Data: `src/data/cards.js` (cards), `duels.js` (opponents), `loot.js` (odds), `economy.js` (prices); owned cards and decks
+  are in the save. Build order: park plan stage E3, then B1–B4 in `docs/CARDS.md` §10.
 
 ---
 
@@ -420,7 +434,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - **Achievements** wall with badge art (exists).
 
 ## 17. Open questions
-- Card battle rules (mana, hand size, deck size), first 30 cards and their art.
+- Card game: rules and the first 32 cards are decided (§8, docs/CARDS.md); still open: playtest numbers, 3 vs 4 lanes, pack price, final card art.
 - Exact order of zone art and which visitor lives in which zone.
 - Does Daddy appear on screen (hand only like `hand62`, or a character)?
 - Additional visitors to add later.

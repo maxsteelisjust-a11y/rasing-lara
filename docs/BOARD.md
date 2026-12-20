@@ -23,7 +23,8 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Training / cup / job numbers in `src/data/economy.js` (care-loop numbers are there) + diminishing returns — DESIGN §13
 - [ ] Zones data (`zones.js`): Park → Meadow → Woods → Deep woods → Lake, skill-gated obstacles, dig spots, villager homes + teleport map, friend-quest item spawns — DESIGN §5.3, §6.2
 - [ ] Lounge as the collection area: plush display (2 styles), sofa, TV and the moon card binder are in (Session D); the binder opens when cards exist — DESIGN §4.8, §8
-- [ ] Card collecting + card battles (Hearthstone-like; rarity Common/Rare/Epic/Legendary, no elements, legendary = visitors), `cards.js`, Gojo teaches Moon Energy hero power; needs its own design session first — DESIGN §8
+- [x] [Claude] Card design session (20 Dec 2026): rarity, 32-card first set, battle rules, odds, art list — DESIGN §8, `docs/CARDS.md`
+- [ ] Card game build (design is final, see `docs/CARDS.md` §10): E3 collection + 12 wave-1 cards (park plan), then B1 duel engine, B2 AI + practice + deck screen, B3 packs + shop, B4 wild duels + cups
 - [ ] Park + first visitor (Gojo chain), dialogue panel — DESIGN §6, §7
 - [ ] Garden (+ garden minigames; cooking is done) — DESIGN §9
 - [ ] Town: shops, decorating, jobs, competitions — DESIGN §6.1, §10

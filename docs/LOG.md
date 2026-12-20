@@ -19,6 +19,20 @@ Open: Claude still needs to process sources; card-window transparency contains h
 For Claude: P1 is ready for the normal art-inbox processing pass; follow `docs/PARK_PLAN.md` Stage E1 only. C1 can wait until the collecting stage; see the inbox README. Keep older art until replacement is verified.
 Art needed: P2, P3, C2, C3 deferred at owner's direction.
 
+## 2026-12-20 · Claude · Card design session (design only, no code)
+Did: with the owner's direction (no elements; Common/Rare/Epic/Legendary; Legendary = visitors + other special things) wrote
+`docs/CARDS.md` and DESIGN §8. Decisions: 3 card types (Friend, Move, Gift); cost in Stars; a stat formula per rarity; a
+**32-card first set** (12 Common, 8 Rare, 4 Epic, 8 Legendary = 6 visitors + Moon Sprite + Daddy's Warm Hug) with a wave-1 of 12
+for digging; visitor card at 4 hearts; Lara is the hero (15 Hearts) with Cuddle, then **Moon Energy** from Gojo at 6 hearts;
+duels with a deck of 10, 3 lanes, Stars 1→5, friends push the one across at end of turn and nobody pushes back, most Hearts
+wins; soft losing (nothing is ever lost); AI tiers gentle/clever/tricky; drop odds for dig, wild duel, quests, visitors, cups,
+Friend Packs (60 coins, 3/day); duplicate and trade rules; save + data shape; build order B1–B4. Also updated PARK_PLAN (E3 uses
+the 12 wave-1 cards), the wishlist (C2a/C2b/C4/C5), BOARD.
+Tested: not applicable (documents only).
+Open (owner can change, listed in CARDS §11): 3 lanes vs 4, visitor card at 4 hearts, pack price, "nobody pushes back".
+For Astra: card art list in `docs/ART_WISHLIST.md` (wave 1 first; Pomni and Jax need separate pictures).
+Art needed: card frames (reuse staged), 13 wave-1 card pictures, 20 wave-2, pack/gems, duel table + UI pieces.
+
 ## 2026-12-20 · Claude · Owner tweaks: lamp, exits, fridge, tub
 Did: (owner asked) bedroom lamp moved under the window, right of the bookshelf (wall picture moved up beside the bed, the open
 cage door hid it at the old spot); kitchen fridge moved right so it no longer covers the left lantern; bathroom tub now in the
