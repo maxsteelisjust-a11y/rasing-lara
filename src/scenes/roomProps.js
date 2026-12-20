@@ -1,16 +1,17 @@
 // Room furniture: builds each slot's piece from data (rooms.js slots + furniture.js + decor picks), sizes
-// it next to Lara, flattens carpets to the floor's perspective, adds a soft contact shadow, takes the
+// it next to Lara, flattens carpets and mats to the floor's perspective, adds a soft contact shadow, takes the
 // room's light, swaps pieces live (Decorate screen), shows a piece's states (lamp lit, fridge open) and runs
 // tap actions with a little bounce + sparkle.
 import { ensure } from '../core/assets.js';
 import { bus } from '../core/bus.js';
 import { decor } from '../systems/decor.js';
-import { FURNITURE } from '../data/furniture.js';
+import { FURNITURE, SLOT_TYPES } from '../data/furniture.js';
 import { POSES, SIZE, LOOK } from '../data/lara.js';
 
 export const FLOOR_DEPTH = 100;   // standing things are drawn at FLOOR_DEPTH + their y (Lara too)
 const CARPET_DEPTH = 5;
 const PROP_SHADOW = 0.24;         // strength of the safety-net shadow under each piece
+const isFlat = (def) => !!SLOT_TYPES[def.slot]?.flat;   // carpets and mats lie on the floor
 
 /** Pictures the room needs for the pieces currently chosen. */
 export function propImages(roomId, def) {
@@ -64,7 +65,7 @@ export class RoomProps {
     const def = FURNITURE[id];
     if (!def || !room.textures.exists(def.img)) return;
     const it = { id, slot, def };
-    if (def.slot === 'carpet') {
+    if (isFlat(def)) {
       it.img = room.add.image(slot.x, slot.y, flatten(room, def.img, slot.taper ?? 1)).setDepth(CARPET_DEPTH);
       it.img.setDisplaySize(slot.w, slot.w * (slot.tilt ?? 0.4));
     } else {
@@ -117,7 +118,7 @@ export class RoomProps {
     if (it.img.input) it.img.removeInteractive().setInteractive({ pixelPerfect: true, alphaTolerance: 60 });
   }
 
-  topOf(it) { return it.def.slot === 'carpet' ? { x: it.slot.x, y: it.slot.y } : { x: it.slot.x, y: it.slot.y - it.h * 0.75 }; }
+  topOf(it) { return isFlat(it.def) ? { x: it.slot.x, y: it.slot.y } : { x: it.slot.x, y: it.slot.y - it.h * 0.75 }; }
 
   bounce(it, amount = 1.06) {
     const img = it.img, [sx, sy] = it.base;
@@ -160,7 +161,7 @@ export class RoomProps {
 
   /** True if a point is inside a standing piece's footprint (so wandering doesn't end inside the bed). */
   blocks({ x, y }) {
-    return Object.values(this.items).some((it) => it.def.slot !== 'carpet'
+    return Object.values(this.items).some((it) => !isFlat(it.def)
       && Math.abs(x - it.slot.x) < it.w * 0.5 && y < it.slot.y + 12 && y > it.slot.y - Math.max(30, it.h * 0.35));
   }
 }

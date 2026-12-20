@@ -1,6 +1,6 @@
 // Every piece of furniture that can stand in a room slot (rooms.js lists each room's slots).
 // Adding a new carpet = one picture + one line here, no code.
-// slot   = which kind of slot it fits. img = picture. empty = picture when used up (bowls).
+// slot   = which kind of slot it fits (SLOT_TYPES; flat = laid on the floor like a carpet). img = picture. empty = picture when used up (bowls).
 // states = other pictures for the same piece ({ on: '…' } lamp lit, { open: '…' } fridge door open); they keep
 //          the piece's size. origin = { state: x } where the piece's middle is in that picture (0..1), for
 //          pictures that grow to one side (the open fridge door). wall = hangs on the wall (no floor shadow).
@@ -12,13 +12,18 @@
 //          { quest: 'id' } | { explore: 'meadow' }. For testing, every piece starts owned (state.js).
 export const SLOT_TYPES = {
   bed:        { label: 'Bed',        icon: '🛏️' },
-  carpet:     { label: 'Carpet',     icon: '🧶' },
+  carpet:     { label: 'Carpet',     icon: '🧶', flat: true },
   food_bowl:  { label: 'Food bowl',  icon: '🍖' },
   water_bowl: { label: 'Water bowl', icon: '💧' },
   toy_basket: { label: 'Toy basket', icon: '🧺' },
   plush_shelf: { label: 'Plush shelf', icon: '🎀' },
   lamp:       { label: 'Lamp',       icon: '💡' },
   wall_art:   { label: 'Wall art',   icon: '🖼️' },
+  fridge:     { label: 'Fridge',     icon: '🧊' },
+  stove:      { label: 'Stove',      icon: '🍳' },
+  table:      { label: 'Table',      icon: '🍽️' },
+  stool:      { label: 'Stool',      icon: '🪑' },
+  mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
 };
 
 export const FURNITURE = {
@@ -64,6 +69,17 @@ export const FURNITURE = {
   bedroom_art_moon:  { name: 'Moon frame',  slot: 'wall_art', img: 'furniture/bedroom_art_moon',  size: 0.52, wall: true, unlock: { start: true } },
   bedroom_art_roses: { name: 'Rose cloud',  slot: 'wall_art', img: 'furniture/bedroom_art_roses', size: 0.5, wall: true, unlock: { shop: 70 } },
   bedroom_art_paw:   { name: 'Paw hoop',    slot: 'wall_art', img: 'furniture/bedroom_art_paw',   size: 0.55, wall: true, unlock: { friend: 'Pomni', level: 1 } },
+
+  // Kitchen (DESIGN §4.8): tap the fridge for the Market, the stove or table for the food menu.
+  fridge_rose: { name: 'Rose fridge', slot: 'fridge', img: 'furniture/fridge_closed', states: { open: 'furniture/fridge_open' },
+    origin: { open: 0.31 }, size: 1.75, unlock: { start: true } },
+  stove_cream: { name: 'Cream stove', slot: 'stove', img: 'furniture/stove_off', states: { lit: 'furniture/stove_lit' }, size: 1.4, unlock: { start: true } },
+  kitchen_table: { name: 'Lace table', slot: 'table', img: 'furniture/kitchen_table', size: 0.8, unlock: { start: true } },
+  stool_sage:  { name: 'Sage stool', slot: 'stool', img: 'furniture/kitchen_stool_sage', size: 0.5, unlock: { start: true } },
+  stool_rose:  { name: 'Rose bow stool', slot: 'stool', img: 'furniture/kitchen_stool', size: 0.5, unlock: { shop: 40 } },
+  mat_butter:  { name: 'Butter moon mat', slot: 'mat', img: 'furniture/kitchen_mat_butter', unlock: { start: true } },
+  mat_cream:   { name: 'Cream rose mat',  slot: 'mat', img: 'furniture/kitchen_mat_cream',  unlock: { shop: 40 } },
+  mat_sage:    { name: 'Sage bow mat',    slot: 'mat', img: 'furniture/kitchen_mat_sage',   unlock: { shop: 40 } },
 };
 
 /** Words for the Decorate screen: how a locked piece is unlocked. */

@@ -1,11 +1,12 @@
 // Saving/loading to localStorage: versioned migrations, backup copy, autosave and offline catch-up.
-import { state, freshState, replaceState, SAVE_VERSION } from './state.js';
+import { state, freshState, replaceState, isMap, SAVE_VERSION } from './state.js';
 import { clock } from './clock.js';
 import { bus } from './bus.js';
 import { needs } from '../systems/needs.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
+import { ECONOMY } from '../data/economy.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
@@ -49,6 +50,14 @@ const MIGRATIONS = {
     d.version = 6;
     return d;
   },
+  // v7: kitchen (fridge stock, best cooking stars, morning coins).
+  6: (d) => {
+    d.fridge = d.fridge || { ...ECONOMY.starterFridge };
+    d.cooked = d.cooked || {};
+    d.daddy = { ...(d.daddy || {}), giftDay: d.clock?.day || 1 };
+    d.version = 7;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -59,8 +68,8 @@ function merge(base, data) {
   const out = { ...base };
   for (const k of Object.keys(base)) {
     if (!(k in data)) continue;
-    // An empty object in the fresh state is a free-form map (e.g. home decor picks): keep it as saved.
-    const map = isObj(base[k]) && !Object.keys(base[k]).length;
+    // Free-form maps (asMap in state.js, or any empty object) are kept as saved.
+    const map = isMap(base[k]) || (isObj(base[k]) && !Object.keys(base[k]).length);
     out[k] = isObj(base[k]) && isObj(data[k]) && !map ? merge(base[k], data[k]) : data[k];
   }
   return out;

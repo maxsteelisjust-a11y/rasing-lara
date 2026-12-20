@@ -9,6 +9,7 @@ import { NEEDS, LOW } from '../data/needs.js';
 import { POSES } from '../data/lara.js';
 import { openSettings } from './settings.js';
 import { openNotes, unread } from './notes.js';
+import { toast } from './toast.js';
 
 const C = 2 * Math.PI * 15;    // need ring circumference
 const MC = 2 * Math.PI * 29;   // mood ring circumference
@@ -27,7 +28,7 @@ export function initHud() {
           <img id="face" alt="">
         </button>
         <div class="who"><b>${state.lara.name}</b><div class="mood"><span id="moodWord"></span><span id="chips"></span></div></div>
-        <div class="coins">🪙 <span id="coins"></span></div>
+        <div class="coins" id="coinPill">🪙 <span id="coins"></span><i id="coinPop"></i></div>
         <button class="icon" id="bell" aria-label="Notifications">🔔<i id="badge"></i></button>
         <button class="icon" id="fs" aria-label="Full screen">⛶</button>
         <button class="icon" id="gear" aria-label="Settings">⚙️</button>
@@ -51,10 +52,21 @@ export function initHud() {
 
   bus.on('needs:changed', renderNeeds);
   bus.on('notes:changed', renderBadge);
+  bus.on('coins:changed', coinPop);
   renderNeeds();
   renderBadge();
   renderTime();
   setInterval(renderTime, 250);
+}
+
+/** Coins went up or down: the pill pops and shows the change for a moment. */
+function coinPop({ change, why }) {
+  $('coins').textContent = state.daddy.coins;
+  const pill = $('coinPill'), pop = $('coinPop');
+  pop.textContent = change > 0 ? `+${change}` : `${change}`;
+  pop.className = change > 0 ? 'up' : 'down';
+  pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop');
+  if (why) toast(`${why} · +${change} 🪙`, 2800);
 }
 
 let tipTimer;

@@ -4,8 +4,9 @@
 // drawn at topScale, at y=bottom at full size. home = where she trots back to (front middle).
 // slots: key = slot type (or give `type` for a second slot of the same kind). x, y = middle of the
 //   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
-//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp'). Carpets: w = width in
+//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu). Carpets: w = width in
 //   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share.
+// meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
 // exits: one per side ('left' / 'right'): to = the room next door ('park' = outside, not open yet). Walking her to
 //   that floor edge while Daddy points past it slides the next room in. door = a doorway drawn in the room art
 //   ({ x, y, w, h }, middle + size): tapping it sends her through. spot = where she stands to go through the door
@@ -70,7 +71,14 @@ export const ROOMS = {
     day: 'rooms/kitchen_shell_day',
     night: 'rooms/kitchen_shell_night',
     light: 0xfff6ea,
-    slots: {},
+    slots: {
+      mat:    { x: 372, y: 566, w: 360, tilt: 0.34, taper: 0.86, default: 'mat_butter' },
+      fridge: { x: 180, y: 402, default: 'fridge_rose', tap: 'fridge' },
+      stove:  { x: 612, y: 402, default: 'stove_cream', tap: 'cook' },
+      table:  { x: 372, y: 548, default: 'kitchen_table', tap: 'cook' },
+      stool:  { x: 528, y: 566, default: 'stool_sage' },
+    },
+    meal: [372, 640],
     lanterns: [{ x: 186, y: 178, r: 60 }, { x: 594, y: 178, r: 60 }],
     floor: { left: 92, right: 650, top: 398, bottom: 685 },
     depth: { top: 360, topScale: 0.58, bottom: 705, bottomScale: 1 },

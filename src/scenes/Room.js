@@ -1,7 +1,7 @@
 // Room scene (any home room from data/rooms.js): the empty shell (roomBackdrop.js), furniture in its slots
 // (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
-// Toy games (her own and Daddy's) run in actors/toyPlay.js. Ways out to the next room: roomExits.js. The class runs as
+// Toy games (her own and Daddy's) run in actors/toyPlay.js, eating and the kitchen props in roomFood.js. Ways out to the next room: roomExits.js. The class runs as
 // two scenes ('Room', 'RoomB') so the next room can slide in while this one slides away (core/scenes.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -10,6 +10,7 @@ import { hear } from '../actors/listen.js';
 import { PlushShelf } from './plushShelf.js';
 import { RoomLamp } from './roomLamp.js';
 import { RoomExits } from './roomExits.js';
+import { RoomFood } from './roomFood.js';
 import { STEER } from '../data/behaviours.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
@@ -63,6 +64,7 @@ export class RoomScene extends Phaser.Scene {
     this.brain = new Brain(this, this.lara, this);
     this.touch = new RoomInput(this);
     this.play = new ToyPlay(this);
+    this.food = new RoomFood(this);
     if (way) this.brain.setPlan([{ walk: way.to }, { pose: 'idle', ms: STEER.resumeMs }]);
     if (way?.door) { this.lara.setAlpha(0); this.tweens.add({ targets: this.lara, alpha: 1, duration: 350 }); }
 

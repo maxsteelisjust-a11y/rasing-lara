@@ -1,6 +1,7 @@
 // Tap on the ring: a ring closes on the thing in the middle; tap when it meets the target ring. Rated by how many ms
 // early or late the tap was (RATING.timing). Too early taps are ignored with a hint; a ring that passes is "Almost".
-// Step: count, ms (closing time), gap (pause between rings), img (thing in the middle), at ([x, y] of the area),
+// Step: count, ms (closing time), gap (pause between rings), img (thing in the middle), imgSize (its size as a share of
+// the area; default just inside the ring), size (ring size), at ([x, y] of the area),
 // fx (effect on a good tap, e.g. 'rinse_shake'), onLara: true = the ring sits on the stage Lara.
 import { rate } from '../rating.js';
 
@@ -20,7 +21,8 @@ export class Ring {
     this.target.setScale((this.R * 2.5) / this.target.width);
     if (step.img) {
       this.thing = sc.add.image(this.c.x, this.c.y, step.img).setDepth(5);
-      this.thing.setScale((this.R * 1.25) / Math.max(this.thing.width, this.thing.height));
+      const px = step.imgSize ? step.imgSize * mg.area.s : this.R * 1.25;
+      this.thing.setScale(px / Math.max(this.thing.width, this.thing.height));
     }
     this.g = sc.add.graphics().setDepth(7);
     this.n = 0;

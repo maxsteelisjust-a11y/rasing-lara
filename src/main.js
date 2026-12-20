@@ -16,6 +16,8 @@ import { initPropTaps } from './ui/propTaps.js';
 import { initToys } from './ui/toys.js';
 import { initTalk } from './ui/talk.js';
 import { initMap } from './ui/map.js';
+import { initKitchen } from './ui/kitchen.js';
+import { initWallet } from './systems/wallet.js';
 
 const away = loadGame();
 initHud();
@@ -26,6 +28,8 @@ initPropTaps();
 initToys();
 initTalk();
 initMap();
+initKitchen();
+initWallet();
 startAutosave();
 
 // The canvas has the same shape as the screen (720 wide, as tall as needed) so the room fills it.

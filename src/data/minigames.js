@@ -3,7 +3,8 @@
 // Positions are shares of the square play area: [0, 0] top-left, [1, 1] bottom-right.
 //
 // Step fields every mechanic understands: mechanic, title, tip (one short line), icon (picture on the tip card).
-// ring:  count rings, ms = how long a ring takes to close, img = thing in the middle, at = its spot.
+// ring:  count rings, ms = how long a ring takes to close, img = thing in the middle, at = its spot, size = ring size,
+//        imgSize = the picture's size (share of the area; leave out to fit it inside the ring).
 // stir:  turns = full circles to stir, speed = [slow, fast] good speed in turns per second, img = the bowl.
 // rub:   mode 'add' (rubbing paints `look` on) or 'clear' (it starts covered, rubbing wipes it off);
 //        look = 'foam' | 'drops' | 'dirt' | 'crumbs'; on = 'lara' (her picture) or an img; goal = share to cover;
@@ -35,6 +36,9 @@ export const RATING = {
   comboFrom: 2,        // combo badge shows from this many good-or-better hits in a row
 };
 
+// Cooking games share one stage: Lara watches from the corner, begging with her paw.
+const COOK_STAGE = { lara: { pose: 'paw', at: [0.5, 0.97], h: 0.62 } };
+
 export const MINIGAMES = {
   // Opened from Settings → Test helpers: one step of every mechanic.
   practice: {
@@ -46,6 +50,46 @@ export const MINIGAMES = {
       { mechanic: 'rub', title: 'Bubbles', tip: 'Rub Lara all over to make foam', mode: 'add', look: 'foam', on: 'lara', goal: 0.85, secs: 18 },
       { mechanic: 'hold', title: 'Hold and let go', tip: 'Hold to fill, let go in the pink zone', count: 3, fillMs: 1600, zone: [0.62, 0.84], img: 'furniture/water_bowl_rose', spray: 'water', from: [0.75, 0.15] },
       { mechanic: 'trace', title: 'Follow the dots', tip: 'Drag along the dotted line', paths: [[[0.15, 0.3], [0.85, 0.3]], [[0.15, 0.55], [0.5, 0.42], [0.85, 0.55]]] },
+    ],
+  },
+
+  // Cooking (kitchen stove, data/recipes.js).
+  cook_pancakes: {
+    title: 'Puppy pancakes', icon: '🥞', level: 1, stage: COOK_STAGE,
+    steps: [
+      { mechanic: 'ring', title: 'Crack the egg', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1500, img: 'ui/cook_crack_egg', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'hold', title: 'Pour the milk', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1600, zone: [0.6, 0.84], img: 'ui/cook_pour', size: 0.42 },
+      { mechanic: 'stir', title: 'Mix the batter', tip: 'Stir round and round, not too fast', turns: 3, speed: [0.45, 1.5], img: 'ui/cook_stir' },
+      { mechanic: 'ring', title: 'Flip!', tip: 'Tap to flip when the ring closes', count: 3, ms: 1400, img: 'ui/cook_flip', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+    ],
+  },
+  cook_porridge: {
+    title: 'Berry milk porridge', icon: '🥣', level: 1, stage: COOK_STAGE,
+    steps: [
+      { mechanic: 'hold', title: 'Pour the milk', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1600, zone: [0.6, 0.84], img: 'ui/cook_pour', size: 0.42 },
+      { mechanic: 'stir', title: 'Stir the rice', tip: 'Stir slowly so nothing splashes', turns: 4, speed: [0.45, 1.4], img: 'ui/cook_stir' },
+      { mechanic: 'ring', title: 'Berries on top', tip: 'Tap as each ring closes to drop a berry', count: 3, ms: 1400, img: 'items/forage_berry', size: 0.16, imgSize: 0.3, at: [0.5, 0.42] },
+    ],
+  },
+  cook_stew: {
+    title: 'Chicken carrot stew', icon: '🍲', level: 2, stage: COOK_STAGE,
+    steps: [
+      { mechanic: 'trace', title: 'Chop the carrots', tip: 'Slice along each dotted line', img: 'ui/cook_chop', size: 0.72,
+        paths: [[[0.4, 0.46], [0.4, 0.74]], [[0.49, 0.46], [0.49, 0.74]], [[0.58, 0.46], [0.58, 0.74]]] },
+      { mechanic: 'stir', title: 'Stir the pot', tip: 'Keep a steady circle', turns: 4, speed: [0.5, 1.4], img: 'ui/cook_stir' },
+      { mechanic: 'hold', title: 'Simmer', tip: 'Hold to heat, let go before it burns', count: 2, fillMs: 1500, zone: [0.58, 0.78], img: 'furniture/stove_lit', size: 0.4 },
+      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1300, img: 'items/meal3', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+    ],
+  },
+  cook_cake: {
+    title: 'Pumpkin moon cake', icon: '🎂', level: 3, stage: COOK_STAGE,
+    steps: [
+      { mechanic: 'ring', title: 'Crack the eggs', tip: 'Tap when the ring meets the bowl', count: 3, ms: 1300, img: 'ui/cook_crack_egg', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'stir', title: 'Whisk the batter', tip: 'Fast but smooth, no splashes', turns: 5, speed: [0.55, 1.35], img: 'ui/cook_stir' },
+      { mechanic: 'hold', title: 'Fill the tray', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1400, zone: [0.62, 0.8], img: 'furniture/kitchen_cookie_tray', size: 0.5, spray: 'milk', from: [0.5, 0.12] },
+      { mechanic: 'hold', title: 'Bake', tip: 'Hold to bake, let go before it burns', count: 2, fillMs: 1400, zone: [0.6, 0.76], img: 'furniture/stove_lit', size: 0.4 },
+      { mechanic: 'trace', title: 'Decorate', tip: 'Draw the icing along the dots', img: 'furniture/kitchen_cookie_tray', size: 0.72,
+        paths: [[[0.2, 0.5], [0.35, 0.4], [0.5, 0.5], [0.65, 0.4], [0.8, 0.5]]] },
     ],
   },
 };

@@ -1,0 +1,59 @@
+// Food in the room: the fridge door opens while the Fridge sheet is up, the stove glows while a meal cooks,
+// and Lara eats (a cooked meal at the room's `meal` spot by the kitchen table, a snack wherever she is) with
+// crumbs, a happy hop and a little line. The eat pose has her bowl drawn in, so no extra bowl is needed.
+import { bus } from '../core/bus.js';
+import { ensure } from '../core/assets.js';
+import { FOODS } from '../data/food.js';
+
+const EAT_MS = { meal: 3800, snack: 1900 };
+
+export class RoomFood {
+  constructor(room) {
+    this.room = room;
+    const offs = [
+      bus.on('sheet:opened', (id) => { if (id === 'fridge') room.props.setState('fridge', 'open'); }),
+      bus.on('sheet:closed', (id) => { if (id === 'fridge') room.props.setState('fridge', null); }),
+      bus.on('cook:start', () => room.props.setState('stove', 'lit')),
+      bus.on('cook:end', () => room.time.delayedCall(2500, () => room.props.setState('stove', null))),
+      bus.on('lara:eat', (e) => this.eat(e)),
+    ];
+    room.events.once('shutdown', () => offs.forEach((off) => off()));
+  }
+
+  eat({ meal = null, snack = null, say = null }) {
+    const { room } = this, { brain, lara: L } = room;
+    if (room.leaving) return;
+    if (brain.sleeping) brain.wake(true);
+    const spot = meal && room.room.meal ? { x: room.room.meal[0], y: room.room.meal[1] } : null;
+    const ms = meal ? EAT_MS.meal : EAT_MS.snack;
+    brain.setPlan([
+      spot && { walk: spot },
+      { pose: 'eat', ms, call: () => this.crumbs(ms) },
+      { pose: 'happy', ms: 1800, say, call: () => { L.hop(30); room.fx('belly_hearts', L); } },
+    ], 'food');
+    if (snack) this.treatPop(FOODS[snack]?.img);
+  }
+
+  /** Crumbs puff at her bowl a few times while she eats. */
+  crumbs(ms) {
+    const { room } = this, L = room.lara;
+    for (let t = 0; t < ms - 400; t += 1100) {
+      room.time.delayedCall(t, () => room.fx('food_crumbs', { x: L.x, y: L.y - 26 * room.scaleAt(L.y) }, 0.9));
+    }
+  }
+
+  /** The snack pops up above her head and drops into her mouth. */
+  treatPop(img) {
+    const { room } = this;
+    if (!img) return;
+    ensure(room, [img]).then(() => {
+      if (!room.sys.isActive()) return;
+      const L = room.lara, top = L.headPoint(), s = (60 * room.scaleAt(L.y)) / room.textures.get(img).getSourceImage().height;
+      const pic = room.add.image(top.x, top.y - 30, img).setDepth(3001).setScale(s * 0.3);
+      room.tweens.chain({ targets: pic, tweens: [
+        { scale: s, y: top.y - 70, duration: 260, ease: 'Back.easeOut' },
+        { y: top.y + 30, scale: s * 0.4, alpha: 0, duration: 380, delay: 260, ease: 'Quad.easeIn' },
+      ], onComplete: () => pic.destroy() });
+    });
+  }
+}

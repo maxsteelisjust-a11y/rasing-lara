@@ -3,8 +3,14 @@ import { NEEDS } from '../data/needs.js';
 import { STARTER_ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
+import { ECONOMY } from '../data/economy.js';
 
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
+
+// Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
+const MAP = Symbol('map');
+export const asMap = (o = {}) => Object.defineProperty(o, MAP, { value: true });
+export const isMap = (o) => !!o?.[MAP];
 
 export function freshState() {
   return {
@@ -18,10 +24,12 @@ export function freshState() {
       wear: { fur: null, neck: 'collar12', charm: null, head: null },
       toyLove: {},                  // fondness each toy gained from play (her favourite = most loved)
     },
-    daddy: { coins: 25, level: 1, xp: 0 },
+    daddy: { coins: ECONOMY.startCoins, level: 1, xp: 0, giftDay: 1 }, // giftDay = last game day the morning coins came
     // furniture + toys: everything starts owned while we test (later: only unlock.start ones).
     bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE), toys: Object.keys(TOYS) },
-    home: {},                           // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
+    fridge: asMap({ ...ECONOMY.starterFridge }),  // food in stock: { egg: 2, biscuit: 1 } (data/food.js ids)
+    cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
+    home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight
     settings: { speed: 10, fullscreen: true, zoom: 'normal', laraSize: null }, // speed = game min per real min; fullscreen on
     // first tap; zoom = data/camera.js; laraSize = test slider (null = SIZE.base in data/lara.js)
