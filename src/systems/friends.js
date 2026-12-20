@@ -1,0 +1,118 @@
+// Friendship with visitors (data/visitors.js): points → hearts, one chat / gift / play a day, heart scenes with their
+// rewards, and each visitor's quest chain (offered → active → ready → done). Saved in state.friends.
+import { state } from '../core/state.js';
+import { bus } from '../core/bus.js';
+import { wallet } from './wallet.js';
+import { fridge } from './fridge.js';
+import { skills } from './skills.js';
+import { cards } from './cards.js';
+import { VISITORS, FRIENDSHIP as F } from '../data/visitors.js';
+import { TOYS } from '../data/toys.js';
+import { FOODS } from '../data/food.js';
+
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+export const friends = {
+  of(id) {
+    return (state.friends[id] ||= { points: 0, met: false, quest: 0, questOn: false, questDigs: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {} });
+  },
+  hearts(id) { return Math.min(F.max, Math.floor(this.of(id).points / F.perHeart)); },
+  /** Share of the way to the next heart (0..1). */
+  toNext(id) { return this.hearts(id) >= F.max ? 1 : (this.of(id).points % F.perHeart) / F.perHeart; },
+
+  /** Is the visitor in their zone right now? */
+  here(id, place = state.place) {
+    const v = VISITORS[id], m = state.clock.minutes;
+    return !!v && v.zone === place && m >= v.hours[0] && m < v.hours[1];
+  },
+
+  line(id, pool) { return pick(VISITORS[id].lines[pool] || ['…']); },
+
+  /** Add points. Returns the heart scenes newly reached ([{ hearts, lines, reward }]) for the talk to play. */
+  addPoints(id, n) {
+    const f = this.of(id), before = this.hearts(id);
+    f.points = Math.min(F.max * F.perHeart, f.points + n);
+    const after = this.hearts(id);
+    if (after > before) bus.emit('friend:heart', { id, hearts: after });
+    const out = [];
+    for (const [h, scene] of Object.entries(VISITORS[id].hearts || {})) {
+      if (+h <= after && !f.scenes.includes(+h)) { f.scenes.push(+h); out.push({ hearts: +h, ...scene }); }
+    }
+    bus.emit('save:now');
+    return out;
+  },
+
+  /** A heart scene's reward: returns finds for ui/cardReveal.js. */
+  rewardScene(scene) {
+    const r = scene.reward || {};
+    return r.card ? [{ kind: 'card', ...cards.add(r.card) }] : [];
+  },
+
+  /** First meeting, or today's chat. Returns { lines, scenes }. */
+  chat(id) {
+    const f = this.of(id), day = state.clock.day;
+    if (!f.met) { f.met = true; f.talkDay = day; return { lines: VISITORS[id].lines.meet, scenes: this.addPoints(id, F.talk) }; }
+    if (f.talkDay === day) return { lines: [this.line(id, 'again')], scenes: [] };
+    f.talkDay = day;
+    return { lines: [this.line(id, 'chat')], scenes: this.addPoints(id, F.talk) };
+  },
+
+  canGift(id) { return this.of(id).giftDay !== state.clock.day; },
+  taste(id, food) { const v = VISITORS[id]; return v.likes.includes(food) ? 'liked' : v.dislikes.includes(food) ? 'disliked' : 'ok'; },
+  /** Give one food from the fridge. Returns { lines, scenes } (or null if it can't be given). */
+  gift(id, food) {
+    if (!this.canGift(id) || !fridge.count(food)) return null;
+    fridge.take({ [food]: 1 });
+    const f = this.of(id), kind = this.taste(id, food);
+    f.giftDay = state.clock.day;
+    f.given[food] = kind;
+    return { lines: [this.line(id, kind)], scenes: this.addPoints(id, F.gift[kind]) };
+  },
+
+  canPlay(id) { return this.of(id).playDay !== state.clock.day; },
+  played(id) { this.of(id).playDay = state.clock.day; return this.addPoints(id, F.play); },
+
+  // ---- quests ------------------------------------------------------------------------------
+  quest(id) { const q = VISITORS[id].quests?.[this.of(id).quest]; return q || null; },
+  /** 'new' (not asked yet) | 'active' | 'ready' (can be handed in) | null (chain finished). */
+  questState(id) {
+    const q = this.quest(id), f = this.of(id);
+    if (!q) return null;
+    if (!f.questOn) return 'new';
+    return this.questReady(id, q) ? 'ready' : 'active';
+  },
+  questReady(id, q) {
+    const n = q.need, f = this.of(id);
+    if (n.skill) return skills.meets({ skill: n.skill, level: n.level });
+    if (n.give) return fridge.count(n.give) > 0;
+    if (n.dig) return (state.stats.digs || 0) - f.questDigs >= n.dig;
+    return true;
+  },
+  /** Progress words for the Journal ("1 of 2 dug"). */
+  questProgress(id) {
+    const q = this.quest(id), f = this.of(id);
+    if (!q || !f.questOn) return '';
+    if (q.need.dig) return `${Math.min(q.need.dig, (state.stats.digs || 0) - f.questDigs)} of ${q.need.dig} dug`;
+    if (q.need.give) return fridge.count(q.need.give) ? `${FOODS[q.need.give].name} ready to give` : `needs a ${FOODS[q.need.give].name}`;
+    if (q.need.skill) return `${skills.needText(q.need).replace(' 🐾', '')} (now ${skills.level(q.need.skill)})`;
+    return '';
+  },
+  accept(id) { const f = this.of(id); f.questOn = true; f.questDigs = state.stats.digs || 0; bus.emit('save:now'); },
+
+  /** Hand the quest in. Returns { lines, rewardText, scenes }. */
+  complete(id) {
+    const q = this.quest(id), f = this.of(id), r = q.reward || {};
+    if (q.need.give) fridge.take({ [q.need.give]: 1 });
+    const parts = [];
+    let coins = r.coins || 0;
+    if (r.toy) {
+      if (state.bag.toys.includes(r.toy)) coins += F.ownedToyCoins;
+      else { state.bag.toys.push(r.toy); parts.push(`🎀 ${TOYS[r.toy].name}`); }
+    }
+    if (coins) { wallet.earn(coins); parts.push(`+${coins} 🪙`); }
+    f.quest++;
+    f.questOn = false;
+    bus.emit('quest:done', { id, quest: q.id });
+    return { lines: q.done, rewardText: parts.join(' · '), scenes: this.addPoints(id, r.points || 0) };
+  },
+};

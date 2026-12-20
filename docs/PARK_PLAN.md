@@ -36,7 +36,7 @@ how many starter cards (about 12) and their names, drop rates per source (dig, q
 rules, hero card for Lara, how Moon Energy fits, a first draft of battle rules (hand, energy, turns, win condition,
 how much strategy a beginner/cosy audience wants), and the list of card art still needed. Keep it simple and gentle.
 
-## Stage E4: first visitor (Gojo chain)
+## Stage E4: first visitor (Gojo chain) — DONE 20 Dec 2026 (see LOG)
 - Visitor system (`data/visitors.js`), dialogue panel, friendship hearts, first quest. DESIGN §7. Opus Medium.
 
 ## Stage E5: cups (needs E2 + E4)

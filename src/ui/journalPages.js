@@ -12,12 +12,13 @@ import { diaryPage } from './notes.js';
 import { settingsPage } from './settings.js';
 import { skillRows } from './training.js';
 import { cardsPage } from './cardsPage.js';
+import { friendsPage } from './friendsPage.js';
 import { FINDS } from '../data/loot.js';
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
-export const PAGES = { profile: profilePage, diary: diaryPage, skills: skillsPage, cards: cardsPage, collection: collectionPage, settings: settingsPage };
+export const PAGES = { profile: profilePage, diary: diaryPage, skills: skillsPage, friends: friendsPage, cards: cardsPage, collection: collectionPage, settings: settingsPage };
 
 /** A page whose part of the game is not built yet. */
 export function soonPage(el, def) {

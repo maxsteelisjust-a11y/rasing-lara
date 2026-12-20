@@ -33,7 +33,7 @@ export const ZONE_DOCKS = {
   park: [
     { img: 'ui/icon_train', label: 'Train',    act: 'train' },
     { img: 'ui/icon_cups', label: 'Cups',     soon: 'Dog-show cups come in a later update 🏆' },
-    { img: 'ui/icon_visitors', label: 'Visitors', soon: 'Visitors come to the park soon 💌' },
+    { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
   ],
   town: [
     { icon: '🛍️', label: 'Shops', soon: 'The town opens later 🛍️' },

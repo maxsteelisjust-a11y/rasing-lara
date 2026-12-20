@@ -11,11 +11,13 @@ import { ZOOM } from '../data/camera.js';
 import { SKILLS, CAP } from '../data/skills.js';
 import { CARDS } from '../data/cards.js';
 import { FINDS } from '../data/loot.js';
+import { VISITORS } from '../data/visitors.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
 const AUTOSAVE_MS = 10000;
 const MAX_AWAY = 24 * 60; // catch-up never simulates more than one game day
+const FRIEND_DEFAULTS = { points: 0, met: false, quest: 0, questOn: false, questDigs: 0, talkDay: 0, giftDay: 0, playDay: 0 };
 
 // One function per version bump: MIGRATIONS[1] turns a v1 save into v2, etc.
 const MIGRATIONS = {
@@ -119,6 +121,13 @@ const MIGRATIONS = {
     d.version = 14;
     return d;
   },
+  // v15: visitors (Park Stage E4): no friends met yet; digs are counted for quests.
+  14: (d) => {
+    d.friends = {};
+    d.stats = { ...(d.stats || {}), digs: d.stats?.digs || 0 };
+    d.version = 15;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -145,6 +154,15 @@ function sanitize() {
   state.bag.toys = state.bag.toys.filter((id) => TOYS[id]);
   if (!isObj(state.lara.toyLove)) state.lara.toyLove = {};
   if (state.lara.favToy && !TOYS[state.lara.favToy]) state.lara.favToy = null;
+  for (const [id, f] of Object.entries(state.friends)) {
+    if (!VISITORS[id] || !isObj(f)) { delete state.friends[id]; continue; }
+    for (const [k, v] of Object.entries(FRIEND_DEFAULTS)) if (typeof f[k] !== typeof v) f[k] = v;
+    if (!Number.isFinite(f.points) || f.points < 0) f.points = 0;
+    if (!Number.isFinite(f.quest) || f.quest < 0) f.quest = 0;
+    if (!Array.isArray(f.scenes)) f.scenes = [];
+    if (!isObj(f.given)) f.given = {};
+  }
+  if (!Number.isFinite(state.stats.digs)) state.stats.digs = 0;
   for (const [id, v] of Object.entries(state.lara.toyLove)) if (!TOYS[id] || !Number.isFinite(v)) delete state.lara.toyLove[id];
   if (!isObj(state.home)) state.home = {};
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];

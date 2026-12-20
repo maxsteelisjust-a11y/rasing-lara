@@ -12,6 +12,27 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-20 · Claude · Park Stage E4: Gojo, the first visitor
+Did: `data/visitors.js` (FRIENDSHIP numbers + Gojo: park 9:00–19:00, spot, size, portrait + 5 moment sprites, likes sweets / dislikes
+veggies, line pools in his voice: meet, greet, chat, gifts, play, bye; heart scenes 2 / 4 / 6 → Cheeky Fox, Gojo (Legendary), Starlight
+Stag cards as in CARDS §8; quests: Show me a jump (Jump 1), Something sweet (give a Treat jar), Treasure hunters (dig 2) → Gojo plush
+(already owned while testing → coins)). `systems/friends.js`: 10 points a heart, chat +2 / gift +5 liked, +2 ok, 0 disliked / play +3
+(each once a day), quests +10; heart scenes collected when reached; quest states new → active → ready → done. `scenes/visitors.js`:
+Gojo appears/leaves with the clock, sorted by depth with Lara, lit like the park, waves on arrival, "!" while a quest waits; tap → Lara
+trots beside him and the talk opens; orb fetch (he throws a blue orb, she runs and brings it back, he celebrates). `ui/dialogue.js`
+(+ dialogue.css, look of the speech-bubble reference: portrait, name, hearts, lilac bubble, tap to go on, choice buttons, gift grid
+from the fridge with ♥ on known favourites). `ui/visitorTalk.js` runs it: Chat / Gift / Orb fetch / quest / Bye; several hearts at once
+play every scene and reveal all cards together. Friends page in the Journal (hearts, bar to next heart, hours, loves, quest + progress)
+= park dock Visitors. Diary notes on new hearts and finished quests. `finds:show` is now the one reveal event (digs + friend gifts).
+Dig count kept in stats for quests. Save v15 (friends, stats.digs; sanitize repairs friend data).
+Tested: 412x880 headless: Gojo in the park with "!", first meeting, gift grid → Treat jar liked (celebrate), quest accepted, orb
+fetch, 1 heart; 39 → 41 points played both scenes and revealed Cheeky Fox then the Gojo Legendary card; quest hand-in paid 20 coins and
+offered the next quest; Friends page; save migration test (to v15) passes; no console errors.
+Open: Gojo's sprites are pixel-style and his dialogue portrait is a small framed chibi (works, but a softer painted bust would match the
+dialogue panel); heart scenes 8 / 10 and other visitors later (data only). Numbers are first guesses.
+For Astra: optional Gojo dialogue portrait (round bust, painted to match the card art), 256 px.
+Art needed: optional Gojo dialogue portrait bust (256 px).
+
 ## 2026-12-20 · Claude · Owner feedback: tap-to-dig, Play on Lara, softer crack
 Did: (owner asked) 1) Digging is now in the world (`scenes/digAction.js`, numbers in `data/loot.js` DIG_ACTION): Daddy keeps tapping;
 each tap Lara scoops (pounce / sniff), clods fly, a soil heap grows, dirt splats hit the screen and slide down (`.splat` in style.css),

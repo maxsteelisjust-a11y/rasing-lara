@@ -35,6 +35,7 @@ export const dig = {
     let next = d.spot;
     if (spots.length > 1) while (next === d.spot) next = Math.floor(Math.random() * spots.length);
     state.digs[zone] = { spot: next, at: now() + DIG_SPOTS.respawnMin };
+    state.stats.digs = (state.stats.digs || 0) + 1;
     const out = [];
     if (!state.cards.starter) {
       state.cards.starter = true;

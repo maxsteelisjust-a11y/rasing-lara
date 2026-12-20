@@ -34,7 +34,7 @@ try {
   };
 
   const s = await boot(v11);
-  assert.equal(s.version, 14, 'save upgraded to v14');
+  assert.equal(s.version, 15, 'save upgraded to v15');
   assert.equal(s.daddy.coins, 321, 'coins kept');
   assert.equal(s.cooked.pancakes, 3, 'cooking stars kept');
   assert.equal(s.place, 'kitchen', 'place kept');
@@ -43,17 +43,20 @@ try {
   assert.deepEqual(s.cards, { owned: {}, seen: [], pity: 0, starter: false }, 'no cards yet, starter chest waiting');
   assert.deepEqual(s.bag.finds, {}, 'empty finds bag');
   assert.equal(s.lara.favToy, null, 'no favourite toy picked yet');
+  assert.deepEqual(s.friends, {}, 'no friends met yet');
+  assert.equal(s.stats.digs, 0, 'dig counter starts at 0');
   assert.deepEqual(s.lara.toyLove, { ball: 6 }, 'toy love kept');
 
   // A v12 save (skills, no cards) gets the card fields and the new Dig skill.
   const v12 = await boot({ ...v11, version: 12, skills: { jump: { level: 2, xp: 4 } } });
-  assert.equal(v12.version, 14, 'v12 upgraded');
+  assert.equal(v12.version, 15, 'v12 upgraded');
   assert.deepEqual(v12.skills.jump, { level: 2, xp: 4 }, 'skill progress kept');
   assert.deepEqual(v12.skills.dig, { level: 0, xp: 0 }, 'Dig skill added');
   assert.equal(v12.cards.starter, false, 'card fields added');
 
-  const bad = await boot({ ...v11, version: 14, lara: { ...v11.lara, favToy: 'nope' }, skills: { jump: { level: 99, xp: -4 }, come: { level: 'x', xp: 5 }, ghost: { level: 2, xp: 1 } },
-    cards: { owned: { meadow_bunny: 2, nope: 1, gojo: 0 }, seen: ['nope', 'meadow_bunny'], pity: 'x', starter: true }, bag: { finds: { seed_sprout: 2, junk: 3 } } });
+  const bad = await boot({ ...v11, version: 15, lara: { ...v11.lara, favToy: 'nope' }, skills: { jump: { level: 99, xp: -4 }, come: { level: 'x', xp: 5 }, ghost: { level: 2, xp: 1 } },
+    cards: { owned: { meadow_bunny: 2, nope: 1, gojo: 0 }, seen: ['nope', 'meadow_bunny'], pity: 'x', starter: true }, bag: { finds: { seed_sprout: 2, junk: 3 } },
+    friends: { gojo: { points: -5, met: true, quest: 'x', scenes: 'no', given: [] }, nobody: { points: 3 } } });
   assert.deepEqual(bad.skills.jump, { level: 3, xp: 0 }, 'level capped, xp repaired');
   assert.deepEqual(bad.skills.come, { level: 0, xp: 5 }, 'bad level reset');
   assert.ok(!bad.skills.ghost && bad.skills.manners, 'unknown skill dropped, missing skill added');
@@ -62,6 +65,10 @@ try {
   assert.equal(bad.cards.pity, 0, 'bad pity reset');
   assert.deepEqual(bad.bag.finds, { seed_sprout: 2 }, 'unknown finds dropped');
   assert.equal(bad.lara.favToy, null, 'unknown favourite toy dropped');
+  assert.ok(!bad.friends.nobody, 'unknown visitor dropped');
+  assert.equal(bad.friends.gojo.points, 0, 'bad friendship points reset');
+  assert.equal(bad.friends.gojo.quest, 0, 'bad quest step reset');
+  assert.ok(bad.friends.gojo.met, 'met kept');
 
   assert.deepEqual(errors, [], 'no console errors');
   console.log('Save migration test passed');

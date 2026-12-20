@@ -28,7 +28,7 @@ export const ZONES = {
     wider: 0.1,
     ambient: { day: 'petals', night: 'fireflies' },
     entries: { bedroom: { start: [360, 680], to: [360, 600] } },
-    digs: [[560, 600], [470, 360], [150, 380], [620, 540], [330, 640]],   // where a sparkle crack can appear (one at a time)
+    digs: [[560, 600], [470, 360], [320, 380], [620, 540], [330, 640]],   // where a sparkle crack can appear (one at a time)
     exits: {
       left:  { to: 'town', spot: [24, 330], label: 'Town' },
       right: { to: 'meadow', spot: [696, 335], label: 'Meadow', gate: { skill: 'track', level: 2 } },

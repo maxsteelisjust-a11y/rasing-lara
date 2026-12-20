@@ -87,7 +87,7 @@ export class DigSpots {
     digHere(this.room, this.crack, (stars, mound) => {
       const finds = dig.dig(this.room.place, this.spots, stars);
       this.dug(mound);
-      bus.emit('dig:found', finds);
+      bus.emit('finds:show', finds);
     }, () => { this.busy = false; });
   }
 

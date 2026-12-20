@@ -1,0 +1,128 @@
+// Visitors in a zone (data/visitors.js, systems/friends.js): each one whose hours it is stands at their spot, lit like
+// the zone, breathing gently, with a "!" above their head when they have a quest to give or to hand in. They come and
+// go with the clock. Tap one: Lara trots over and the talk starts (ui/visitorTalk.js). Their activity runs here too
+// (Gojo's orb fetch: he throws, she runs to it and brings it back).
+import { bus } from '../core/bus.js';
+import { ensure } from '../core/assets.js';
+import { friends } from '../systems/friends.js';
+import { VISITORS } from '../data/visitors.js';
+import { FLOOR_DEPTH } from './roomProps.js';
+
+const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are checked
+const BESIDE = 70;           // Lara stands this far beside a visitor to talk
+const ORB_REACH = [140, 260];
+
+export const visitorImages = (place) => Object.values(VISITORS).filter((v) => v.zone === place)
+  .flatMap((v) => [...Object.values(v.sprites), v.portrait]);
+
+export class Visitors {
+  constructor(room) {
+    this.room = room;
+    this.list = {};      // id → { img, mark, shadow }
+    if (!Object.values(VISITORS).some((v) => v.zone === room.place)) return;
+    this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => this.sync() });
+    const offs = [bus.on('quest:done', () => this.sync()), bus.on('friend:heart', () => this.sync())];
+    room.events.once('shutdown', () => offs.forEach((off) => off()));
+    this.sync();
+  }
+
+  heightAt(y) { return this.room.props.laraHeightAt(y); }
+
+  sync() {
+    const sc = this.room;
+    for (const [id, v] of Object.entries(VISITORS)) {
+      if (v.zone !== sc.place) continue;
+      const here = friends.here(id, sc.place), it = this.list[id];
+      if (here && !it) this.arrive(id);
+      else if (!here && it && !it.busy) this.leave(id);
+      this.mark(id);
+      if (this.list[id]) this.list[id].img.setTint(sc.props.tintColor ?? 0xffffff);
+    }
+  }
+
+  arrive(id) {
+    const v = VISITORS[id], sc = this.room, [x, y] = v.spot;
+    if (!sc.textures.exists(v.sprites.idle)) { ensure(sc, [...Object.values(v.sprites), v.portrait]).then(() => sc.sys.isActive() && this.sync()); return; }
+    const img = sc.add.image(x, y, v.sprites.idle).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y);
+    img.setScale((v.size * this.heightAt(y)) / img.height);
+    img.setInteractive({ pixelPerfect: true, alphaTolerance: 60 }).setData('tap', () => this.tap(id));
+    const shadow = sc.add.image(x, y - 2, 'contact-shadow').setDisplaySize(img.displayWidth * 0.8, img.displayWidth * 0.16).setAlpha(0.35).setDepth(FLOOR_DEPTH + y - 1);
+    const base = img.scaleY;
+    sc.tweens.add({ targets: img, scaleY: base * 1.015, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    sc.tweens.add({ targets: [img, shadow], alpha: { from: 0, to: (t) => (t === shadow ? 0.35 : 1) }, duration: 500 });
+    this.list[id] = { img, shadow, base, mark: null };
+    this.pose(id, 'wave', 1500);
+  }
+
+  leave(id) {
+    const it = this.list[id], sc = this.room;
+    delete this.list[id];
+    it.mark?.destroy();
+    sc.tweens.add({ targets: [it.img, it.shadow], alpha: 0, duration: 600, onComplete: () => { it.img.destroy(); it.shadow.destroy(); } });
+  }
+
+  /** "!" above their head while a quest waits (new or ready to hand in). */
+  mark(id) {
+    const it = this.list[id];
+    if (!it) return;
+    const st = friends.questState(id), want = (st === 'new' && friends.of(id).met) || st === 'ready' || !friends.of(id).met;
+    if (want && !it.mark) {
+      const sc = this.room;
+      it.mark = sc.add.text(it.img.x, it.img.y - it.img.displayHeight - 14, '!', { fontFamily: 'Trebuchet MS', fontSize: '34px', fontStyle: 'bold', color: '#ffffff', stroke: '#d9789f', strokeThickness: 8 })
+        .setOrigin(0.5, 1).setDepth(20000);
+      sc.tweens.add({ targets: it.mark, y: it.mark.y - 8, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    } else if (!want && it.mark) { it.mark.destroy(); it.mark = null; }
+  }
+
+  /** Show a moment picture (wave, throw, celebrate, pet) for ms, then back to standing. */
+  pose(id, name, ms = 1200) {
+    const it = this.list[id], v = VISITORS[id], key = v.sprites[name];
+    if (!it || !key || !this.room.textures.exists(key)) return;
+    it.img.setTexture(key).setScale((v.size * this.heightAt(it.img.y)) / it.img.height);
+    clearTimeout(it.back);
+    it.back = setTimeout(() => { if (it.img.active) it.img.setTexture(v.sprites.idle).setScale((v.size * this.heightAt(it.img.y)) / it.img.height); }, ms);
+  }
+
+  /** Where Lara stands to talk (on the side she is coming from). */
+  besidePoint(id) {
+    const [x, y] = VISITORS[id].spot, L = this.room.lara;
+    return this.room.clampToFloor({ x: x + (L.x < x ? -BESIDE : BESIDE), y: y + 10 });
+  }
+
+  tap(id) {
+    const sc = this.room, it = this.list[id];
+    if (!it || it.busy || sc.brain.sleeping) return;
+    it.busy = true;
+    const p = this.besidePoint(id);
+    sc.brain.setPlan([{ walk: p }, { pose: 'happy', ms: 300, call: () => {
+      sc.lara.face(it.img.x - sc.lara.x);
+      bus.emit('visitor:talk', { id, done: () => { it.busy = false; this.sync(); } });
+    } }]);
+  }
+
+  /** Gojo's orb fetch: he throws, she runs to it, brings it back; resolves when she is back beside him. */
+  playOrb(id) {
+    const sc = this.room, it = this.list[id], L = sc.lara;
+    if (!it) return Promise.resolve();
+    return new Promise((done) => {
+      const f = sc.room.floor, from = { x: it.img.x, y: it.img.y - it.img.displayHeight * 0.6 };
+      const dir = it.img.x > (f.left + f.right) / 2 ? -1 : 1;
+      const to = sc.clampToFloor({ x: it.img.x + dir * Phaser.Math.Between(...ORB_REACH), y: it.img.y + Phaser.Math.Between(40, 160) });
+      this.pose(id, 'throw', 900);
+      const orb = sc.add.image(from.x, from.y, 'glow').setTint(0x9fc8ff).setScale(0.5).setDepth(20000).setBlendMode(Phaser.BlendModes.ADD);
+      sc.tweens.add({ targets: orb, x: to.x, duration: 700, ease: 'Sine.easeOut' });
+      sc.tweens.add({ targets: orb, y: { from: from.y, to: to.y - 8 }, duration: 700, ease: 'Quad.easeIn' });
+      const back = this.besidePoint(id);
+      sc.brain.setPlan([
+        { pose: 'bow', ms: 400 },
+        { walk: to, run: true },
+        { pose: 'happy', ms: 500, call: () => { orb.destroy(); sc.fx('magic_twinkle', to, 0.7); L.hop(20); } },
+        { walk: back, run: true },
+        { pose: 'happy', ms: 700, call: () => { L.face(it.img.x - L.x); this.pose(id, 'celebrate', 1400); sc.fx('happy_bounce', L); done(); } },
+        { pose: 'idle', ms: 3000 },
+      ]);
+    });
+  }
+
+  destroy() { this.timer?.remove(); }
+}

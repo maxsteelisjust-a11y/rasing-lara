@@ -3,7 +3,6 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Park Stage E4: first visitor (Gojo chain), dialogue panel, friendship hearts, first quest — docs/PARK_PLAN.md
 - [x] [Astra] C2c visitor Legendary art + Daddy's Warm Hug — source staged in `assets/incoming/card_visitors/`; for E4, not E3
 - [x] [Astra] C2a wave-1 card art and Lara hero — source PNGs staged for E3 in `assets/incoming/card_wave1/`
 - [x] [Astra] C3 card extras — source staged in `assets/incoming/park_dock_card_extras/`
@@ -30,13 +29,13 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] Lounge as the collection area: plush display (2 styles), sofa, TV and the moon card binder are in (Session D); the binder opens when cards exist — DESIGN §4.8, §8
 - [x] [Claude] Card design session (20 Dec 2026): rarity, 32-card first set, battle rules, odds, art list — DESIGN §8, `docs/CARDS.md`
 - [ ] Card game build (design is final, see `docs/CARDS.md` §10): E3 collection + 12 wave-1 cards (park plan), then B1 duel engine, B2 AI + practice + deck screen, B3 packs + shop, B4 wild duels + cups
-- [ ] Park + first visitor (Gojo chain), dialogue panel — DESIGN §6, §7
 - [ ] Garden (+ garden minigames; cooking is done) — DESIGN §9
 - [ ] Town: shops, decorating, jobs, competitions — DESIGN §6.1, §10
 - [ ] Trails, card finds, card duels — DESIGN §6.2, §8
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done
+- [x] [Claude] Park Stage E4 (20 Dec 2026): Gojo visits the park (9–19h), dialogue panel, hearts 0–10 (chat / gift / orb fetch daily, quests), heart scenes with cards (2 Cheeky Fox, 4 Gojo, 6 Starlight Stag), 3-quest chain → Gojo plush, Friends page, save v15
 - [x] [Claude] Owner feedback (20 Dec 2026): tap-to-dig with dirt splats + proud turn, softer crack, Play on the tap-Lara ring with her favourite toy (picked in the house toy sheet), park basket removed, save v14
 - [x] [Claude] Park Stage E3 (20 Dec 2026): owner's card frames, `data/cards.js` (12 W1 + 6 visitor Legendaries locked), loot table, dig crack in the park + Dig skill/lesson + dig minigame, reveal (starter chest, card flip, finds), Cards page = lounge binder, spares → coins, park dock icons, save v13
 - [x] [Claude] Park Stage E2 (20 Dec 2026): P2 training props processed; `data/skills.js` (Sit/Wait/Paw, Come, Jump; Track listed as soon) with XP + levels capped at 3; training mat + hurdle + cones in the park; Train dock button + mat open a skill picker; 3 training minigames that grow harder per level; skills on the Journal profile + Skills page; meadow gate reads the skill data; save v12 + `tools/test_save_migration.mjs`

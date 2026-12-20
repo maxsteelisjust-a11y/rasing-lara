@@ -99,3 +99,4 @@ shading than the warm painted bedroom set); they fit the lilac lounge/bathroom, 
 - [ ] Lounge dock icon "Cards" (a card binder / fanned cards), same style as the other dock icons, 1 image (dock shows 🃏 for now)
 - [x] C2c visitor card art (Mahito, Vox, Pomni, Jax, Pierrot, Daddy's Warm Hug) — PROCESSED early in E3: `assets/cards/art_*.webp`, locked in the binder until E4
 - [ ] Optional: dirt splat sprites for tap-to-dig (3 soft brown blobs with specks, 256 px, 1 image) to replace the CSS splats
+- [ ] Optional: Gojo dialogue portrait, a round head-and-shoulders bust painted like his card art, 256 px (the panel uses the small framed chibi `friend58_gojo` for now) — E4

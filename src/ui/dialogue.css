@@ -1,0 +1,33 @@
+/* Dialogue panel (ui/dialogue.js): cream card with a plum double frame, portrait + name tab, lilac speech bubble. */
+.dialogue{position:absolute;inset:0;z-index:26;display:flex;align-items:flex-end;justify-content:center;animation:fadein .2s ease-out}
+.dialogue.out{opacity:0;transition:opacity .2s}
+.dialogue .panel{width:calc(100% - 20px);max-width:520px;margin-bottom:calc(var(--dock-h) + 8px);background:#fff8f3;border:3px solid #8e4a6f;
+  box-shadow:0 0 0 3px #f6dbe8 inset,0 8px 24px #6b2f5555;border-radius:20px;padding:10px 12px 12px}
+.dialogue .head{display:flex;align-items:center;gap:8px;margin:-4px 0 6px}
+.dialogue .portrait{width:58px;height:58px;border-radius:50%;border:3px solid #e6c8ff;background:#fde3ee;object-fit:cover;margin-top:-30px;box-shadow:0 3px 8px #9a3e6a44}
+.dialogue .head b{font:800 18px/1 "Trebuchet MS",sans-serif;color:var(--plum)}
+.dialogue .hearts{margin-left:auto;color:#e0628f;font-size:13px;letter-spacing:1px}.dialogue .hearts s{text-decoration:none;color:#ead3df}
+.dialogue .bubble{position:relative;background:linear-gradient(#fdf0ff,#f6e6fb);border:2px solid #d9b8e8;border-radius:16px;padding:10px 14px 14px;min-height:46px}
+.dialogue .bubble::before{content:"";position:absolute;left:22px;top:-9px;border:8px solid transparent;border-bottom-color:#d9b8e8;border-top:0}
+.dialogue .bubble p{margin:0;font:600 15px/1.35 "Trebuchet MS",sans-serif;color:#5b3050}
+.dialogue .bubble p.in{animation:lineIn .22s ease-out}
+.dialogue .more{position:absolute;right:10px;bottom:2px;font-style:normal;font-size:11px;color:#b98ac8;animation:twinkle 1.2s ease-in-out infinite}
+.dialogue .choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dialogue .choices:empty{display:none}
+.dialogue .choices button{flex:1 1 30%;border:2px solid var(--pink);background:#fff;border-radius:14px;padding:7px 6px;font:700 13px/1.1 "Trebuchet MS",sans-serif;color:var(--plum);
+  display:flex;flex-direction:column;align-items:center;gap:2px}
+.dialogue .choices button small{font-size:10px;opacity:.6;font-weight:600}
+.dialogue .choices button.hot{border-color:var(--rose);background:#fde3ee}
+.dialogue .choices button.off{opacity:.5}
+.dialogue .choices.grid button{flex:0 0 calc(25% - 5px)}
+.dialogue .choices.grid button img{width:36px;height:36px;object-fit:contain}
+@keyframes lineIn{from{opacity:0;transform:translateY(4px)}}
+/* Friends page (ui/friendsPage.js) */
+.scrap.friend{display:flex;gap:10px;align-items:flex-start}
+.scrap.friend img{width:64px;height:64px;border-radius:50%;border:3px solid #e6c8ff;background:#fde3ee;object-fit:cover;flex:none}
+.scrap.friend h3{margin:0 0 2px}.scrap.friend p{margin:2px 0;font-size:12.5px}
+.scrap.friend .hearts{color:#e0628f;letter-spacing:1px}.scrap.friend .hearts s{text-decoration:none;color:#ead3df}.scrap.friend .hearts small{color:var(--plum);opacity:.6;letter-spacing:0}
+.scrap.friend .bar{display:block;height:6px;border-radius:4px;background:#f6e3ec;overflow:hidden;margin:2px 0 4px;width:70%}
+.scrap.friend .bar u{display:block;height:100%;background:#e0628f;border-radius:4px}
+.scrap.friend .quest small{opacity:.6}
+.scrap.friend.unmet img{filter:grayscale(.6) opacity(.6)}

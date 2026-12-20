@@ -34,6 +34,7 @@ const ACTS = {
   brush: () => care('brush'),
   train: openTraining,
   cards: () => openJournal('cards'),
+  visitors: () => openJournal('friends'),
 };
 
 function goHome() {

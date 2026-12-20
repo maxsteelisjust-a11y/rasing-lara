@@ -1,4 +1,5 @@
-// What a dig brought up (bus 'dig:found' from scenes/digSpots.js, finds from systems/dig.js), one at a time, tap to go on:
+// Finds shown one at a time (bus 'finds:show': what a dig brought up, systems/dig.js; a visitor's card gift, systems/friends.js),
+// tap to go on:
 // a card flips over from its back with the pack glow and a sparkle ("New card!" or the coins for a spare copy), coins and
 // finds pop up, and the very first dig opens the buried chest with the Starter Deck. Styles in ui/cards.css.
 import { bus } from '../core/bus.js';
@@ -10,7 +11,7 @@ import { cardHtml } from './cardView.js';
 const FLIP_MS = 450;   // the card waits face down this long, then turns
 
 export function initCardReveal() {
-  bus.on('dig:found', (finds) => setTimeout(() => show(finds), 300));
+  bus.on('finds:show', (finds) => setTimeout(() => show(finds), 300));
 }
 
 /** Turn the finds into screens to show in order. */
