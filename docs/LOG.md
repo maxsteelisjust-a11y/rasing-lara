@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Astra · Visitor pose kit Tier 1 Round 2
+Did: owner approved Round 2. Created three native 1254×1254 transparent six-pose sheets (Pomni solo, Jax solo, SMG4), each laugh/tease, shy/sad, surprised, liked gift, disliked gift, play. Read Claude's character notes and did brief public character research; made the individual poses more expressive. Pomni juggles, Jax sets up a harmless prank, SMG4 throws his camera-flash fetch ball. Corrected an extra hand in the first SMG4 render before staging only the corrected version. Staged three PNGs plus README in `assets/incoming/visitor_poses_round2/`. Board and wishlist updated; no game code/manifest edits.
+Tested: visually inspected six poses and cell ordering, checked native dimensions and RGBA, verified uploaded blob hashes. Not tested in game.
+For Claude: slice, check alpha edges and match scale/foot registration to Round 1. Custom crop Pomni play so highest juggling ball is not clipped by the grid; preserve Jax's top ear tip with padding. README has exact position table and research references. Gifts are illustrative only (do not change visitor food likes); SMG4 play remains the current fetch.
+Art needed: Round 3 (18 poses) only after owner approves; later tiers remain open.
+
 ## 2026-12-20 · Astra · Visitor pose kit Tier 1 Round 1
 Did: created three 1254×1254 six-pose source sheets for Pomni solo, Jax solo and SMG4 (idle, talk, wave, celebrate, sulk, give a gift). SMG4 extras: friendly portrait, filming and startled laptop poses, plush, three dialogue heads, gold Legendary clapperboard art, and two eight-frame FX sequences. Staged seven PNGs plus cell-by-cell README in `assets/incoming/visitor_poses_round1/`. Updated the board and wishlist; no game code/manifest edits.
 Tested: visually checked the source grid orders and poses; verified PNG dimensions, alpha formats and Git blob hashes. Not tested in game.
