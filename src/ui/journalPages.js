@@ -54,7 +54,7 @@ function collectionPage(el) {
     <h3>🍳 Recipes</h3>
     <div class="grid">${Object.entries(RECIPES).map(([id, r]) => {
       const best = state.cooked?.[id] || 0;
-      return `<div class="item${best ? '' : ' locked'}">${r.img ? `<img src="${url(r.img)}" alt="" loading="lazy">` : `<span class="nothing">${r.icon}</span>`}
+      return `<div class="item${best ? '' : ' locked'}"><img src="${url(r.img)}" alt="" loading="lazy">
         <small>${r.name}</small><i class="love">${best ? stars(best) : 'not cooked yet'}</i></div>`;
     }).join('')}</div>
     <h3>👗 Accessories <span class="hint">${acc.length} of ${Object.keys(ACCESSORIES).length}</span></h3>
