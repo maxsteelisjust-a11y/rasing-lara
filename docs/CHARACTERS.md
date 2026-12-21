@@ -195,7 +195,7 @@ spot is visible from the first meeting. Flaw: bitter and lonely, insists he want
 **In Lara's world:** the grump who "borrows" the Christmas tree and gifts, and always gives them back. After the season he is a regular visitor who complains
 about everything cheerful while staying for tea. The "stealing" is a game: nothing is ever really taken, nobody is hurt, Max is never mistreated.
 **Voice:** grand, grumbling, dramatic sighs, exaggeration ("the worst idea in the history of ideas"), insults aimed at cheer and noise (bells, singing, tinsel),
-then a flustered kind line he pretends he did not say. Mild swearing only ("blasted", "rotten", "stinking"). Pet name for Lara: **pup**. Never cruel to Lara.
+then a flustered kind line he pretends he did not say. Swearing allowed in his grumbles, sparingly ("damn", "hell", "what the hell", "blasted", "stinking"); the cheerier the moment, the grumpier the word, but never at Lara or Max. Pet name for Lara: **pup**. Never cruel to Lara.
 **Likes** (my guesses; Code picks the food ids): stew, pancakes eaten alone, bone biscuits "for Max", quiet evenings, a perfect scheme. **Dislikes:** bells (a gift of
 Jingle Bell is a funny "disliked"), singing, bright decorations, surprise parties.
 **Relationships:** **Max** (his best friend, see section 9). **Pierrot**: approves of the silent one. **Vox**: "turn it down." **Jax**: a contest of who is meaner,

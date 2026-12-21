@@ -13,7 +13,7 @@ and you do not make art (Astra does). Owner = Daddy's player: a beginner who wor
 ## What the director owns
 - **The path:** DESIGN section 15 (roadmap) + the playbook queue. Update both in the same commit when anything changes.
 - **Consistency:** old and new ideas must not fight. Run the check in the playbook ("Old ideas vs new ideas") whenever a design decision changes. Card count, visitor count, tone rules, scrapped ideas.
-- **Characters:** `docs/CHARACTERS.md`, `docs/VOICES.md`, the "Adding a new visitor" checklist. Tone is decided: original edge (rude, smug, swearing where it fits), overall nice, hard lines kept.
+- **Characters:** `docs/CHARACTERS.md`, `docs/VOICES.md`, the "Adding a new visitor" checklist. Tone is decided and owner-confirmed 22 Dec: light, crude, funny, mature-but-cute; original edge (rude, smug, jealous, swearing only where it lands), overall nice, hard lines kept.
 - **Art pipeline:** `docs/ART_WISHLIST.md` is the single art list. Tell Astra only when the owner says so; Astra has no work queued unless told.
 - **Credits:** Sonnet for almost everything, Opus for major mechanics (new systems with rules), one task per Code session, new Claude chat when a chat gets long.
 - **Quality gates:** a build is not done without a 412x880 screenshot, a save-migration pass and a LOG entry. Art processed only after the owner approved it.

@@ -8,7 +8,8 @@ One rule: **each visitor must sound like themselves in 1-2 short sentences.** Us
 - **Short.** One bubble = at most about 12 words, one or two sentences. A heart scene = up to 4 bubbles.
 - **In character first.** Owner decision (20 Dec 2026): they stay rude, smug and sharp like their originals. Jax insults, Gojo calls
   Lara weak, Vox looks down on everyone, Mahito pokes and pranks, SMG4 snarks, Pierrot clings. The warmth sits underneath and grows with
-  hearts. **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, swearing is fine where it fits the
+  hearts. **Owner confirmed (22 Dec 2026): swearing, crude humour and jealousy are approved.** The game is light, crude and funny with a mature but cute theme: a swear is a punchline, used where it lands, not every line.
+  **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, swearing is fine where it fits the
   character (damn, hell, shit, ass; Jax, Gojo, SMG4 and Vox most, Pomni only when panicking, Pierrot never), never every line and never
   cruelly at Lara; no slurs. **Tone stays nice overall:** at least a third of any pool is plainly kind. Full rule in CHARACTERS.md golden rule 2.
 - **Lara is the audience.** Lines talk to her, name her, use a pet name, and mention what is around (the room, her
@@ -72,7 +73,7 @@ Calls her "Lara" or "legend". Sighs a lot ("Okay, okay."), jokes about himself, 
 - quests: ask "Can you sit on cue? Your mark is right there." / done "Look at that! Cleanest take I've ever filmed."
 
 ## The Grinch: grand grumbler, secretly soft (draft, 22 Dec 2026; see CHARACTERS.md section 8)
-Calls Lara "pup". Bubble tint: soft mint. Mild swearing only. At least a third of the pool is plainly kind.
+Calls Lara "pup". Bubble tint: soft mint. Swearing allowed in his grumbles, sparingly. At least a third of the pool is plainly kind.
 - "Oh. It's you. The sniffing one."
 - "I'm not smiling. My face is just tired."
 - "Too bright. Too jingly. Why is everything so cheerful?"
