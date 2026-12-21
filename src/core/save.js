@@ -8,7 +8,8 @@ import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
-import { SKILLS, CAP } from '../data/skills.js';
+import { SKILLS } from '../data/skills.js';
+import { CUPS, skillCap } from '../data/cups.js';
 import { CARDS } from '../data/cards.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
@@ -138,6 +139,12 @@ const MIGRATIONS = {
     d.version = 16;
     return d;
   },
+  // v17: dog-show cups (Park Stage E5): no cups tried yet, every skill is capped at its tier top until its Cup is won.
+  16: (d) => {
+    d.cups = {};
+    d.version = 17;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -179,9 +186,19 @@ function sanitize() {
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];
   if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
   if (!Number.isFinite(state.settings.zoom)) state.settings.zoom = ZOOM.default;
+  if (!isObj(state.cups)) state.cups = {};
+  for (const [id, rec] of Object.entries(state.cups)) {
+    if (!SKILLS[id] || !isObj(rec)) { delete state.cups[id]; continue; }
+    for (const [cup, r] of Object.entries(rec)) {
+      if (!CUPS[cup] || !isObj(r)) { delete rec[cup]; continue; }
+      r.best = Number.isFinite(r.best) ? Math.min(3, Math.max(0, Math.floor(r.best))) : 0;
+      r.runs = Number.isFinite(r.runs) ? Math.max(0, Math.floor(r.runs)) : 0;
+      r.prize = r.prize === true;
+    }
+  }
   for (const [id, s] of Object.entries(state.skills)) {
     if (!SKILLS[id] || !isObj(s)) { delete state.skills[id]; continue; }
-    s.level = Number.isFinite(s.level) ? Math.min(CAP, Math.max(0, Math.floor(s.level))) : 0;
+    s.level = Number.isFinite(s.level) ? Math.min(skillCap(state.cups[id]), Math.max(0, Math.floor(s.level))) : 0;
     s.xp = Number.isFinite(s.xp) && s.xp > 0 ? s.xp : 0;
   }
   for (const id of Object.keys(SKILLS)) state.skills[id] ||= { level: 0, xp: 0 };

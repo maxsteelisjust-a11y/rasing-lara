@@ -190,6 +190,9 @@ staged show on a park stage (crowd, judge, scoreboard): 3 rounds of the skill's 
 training. Results: 1–3 rosettes → coins, decorations and accessories (prizes in `src/data/cups.js`). **Win a
 cup to lift the skill's level cap to the next tier.** Replays give smaller prizes. Each cup is harder than
 the last, same layout as the cups in the owner's original game.
+Built (E5, Dec 2026): a round earns a rosette at 2+ stars (gold at 3); 2 rosettes win. Entry gates = skill level (Puppy 3,
+Garden 6, Moon 8, Star 10); Puppy lifts the cap to 6, Garden to 10. Prize item at the first 3-rosette show; the first Moon Cup
+win also gives the Moon Sprite card. Numbers in `ECONOMY.cups`.
 
 ### 5.3 Skill gates in exploring (examples, edit in `src/data/zones.js`)
 - Log across the path → **Jump 2** · swinging branch / rolling rock → **Agility 3** · dense flowers →

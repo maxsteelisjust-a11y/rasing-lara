@@ -3,7 +3,7 @@
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
-import { SKILLS, CAP } from '../data/skills.js';
+import { SKILLS } from '../data/skills.js';
 import { skills } from '../systems/skills.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
@@ -30,10 +30,10 @@ export function openTraining() {
   openSheet({
     id: 'training', title: '🏅 Training', compact: true,
     build(body, close) {
-      body.innerHTML = `<p class="hint">Pick a lesson. Stars give bonus XP. Lessons stop at level ${CAP} until the Cups open 🏆</p>
+      body.innerHTML = `<p class="hint">Pick a lesson. Stars give bonus XP. A lesson stops at the top of its tier until Lara wins that skill's Cup 🏆</p>
         <div class="grid rooms">${Object.entries(SKILLS).map(([id, d]) => {
           const lv = skills.level(id);
-          const sub = d.soon ? 'Soon' : skills.atCap(id) ? `Lv ${lv} · top for now` : lv ? `Lv ${lv} · ${skills.of(id).xp}/${skills.need(id)} XP` : 'New lesson';
+          const sub = d.soon ? 'Soon' : skills.atCap(id) ? `Lv ${lv} · win the Cup 🏆` : lv ? `Lv ${lv} · ${skills.of(id).xp}/${skills.need(id)} XP` : 'New lesson';
           return `<button class="item room${d.soon ? ' soon' : ''}" data-skill="${id}"><span class="big">${d.icon}</span><small>${d.name}</small><i>${sub}</i></button>`;
         }).join('')}</div>`;
       body.querySelector('.grid').addEventListener('click', (e) => {

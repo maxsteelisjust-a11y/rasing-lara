@@ -12,6 +12,25 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude · Park Stage E5: dog-show cups
+Did: `src/data/cups.js` = the cup ladder for every trainable skill (Puppy → Garden → Moon → Star): entry gate = skill level (3 / 6 / 8 / 10),
+`tier` = what a win unlocks (Puppy → cap 6, Garden → cap 10), minigame levels for the 3 rounds (harder than training), per-skill prize
+(accessory or decoration), Moon Cup = Moon Sprite card (docs/CARDS.md), skill trophies (`ui/champ55_*`) and all the judge's words (`SHOW`).
+Numbers in `ECONOMY.cups` (rosette at 2 stars, 2 rosettes win, coins 100/200/350/500 × share by rosettes, replay 25%, energy). `systems/cups.js`:
+lock text ("Lara needs Jump 3" / "Win the Puppy Cup first"), playRound (the skill's own minigame with a round title), finish (record, coins,
+first 3-rosette prize, card, needs, cap lift). The global `CAP` is gone: `skills.cap(id)` = `skillCap(state.cups[id])` (data/cups.js), used by
+training and the save. UI: Cups on the park dock → `ui/cups.js` (skill tabs, 4 cup rows with lock / best rosettes / prize) → Lara goes to the
+park → `ui/cupShow.js` stage (CSS curtains + spotlight + rug, Lara's poses, Judge Biscuit 🐰, bobbing critter crowd, 3-rosette scoreboard
+using the real rosette / "Cup won" art, results with prizes; the prize card flips after the stage closes). Cup-prize furniture now says
+"Cup prize" (`unlock: { cup: true }`). Training + Journal texts explain the tiers. Save v17 (`state.cups`, migration + sanitize).
+Tested: 412x880 headless: park dock → Cups sheet (locked rows), Jump Puppy Cup start to end (gold, silver, gold → Cup won, +100, Pink Bell Bow,
+cap 6), a 0-rosette show (Good try, +10), replay pays 25%, Moon Cup gives Moon Sprite, tired and locked toasts, save migration test (v11/v12/v15/v16
+→ v17, broken cup records repaired), esbuild bundle builds, no console errors.
+Open: all furniture is still owned for testing, so decoration prizes turn into 40 coins for now. The stage is CSS + emoji until the art comes.
+Card-duel cups (docs/CARDS.md) are separate and come with the duels.
+For Astra: dog-show stage backdrop, judge (2 poses) and crowd strip are on the wishlist ("Dog-show cups (E5)").
+Art needed: stage backdrop 1254x1254, bunny judge ×2 poses, critter crowd strip; optional cup-level trophies and a park stage prop.
+
 ## 2026-12-21 · Astra · E4b meeting art (goose, Prank Burrow, Vox TV)
 Did: owner requested a grumpy-but-cute goose for Pierrot's meeting (two poses, honking left and waddling right, 1774×887 sheet), the park Prank Burrow (1254×1254 root hollow with lantern and stitched flag), plus optional fuzzy Vox-on-screen state (1199×1312 source based on original pink 389×426 TV). Staged three transparent PNGs and README in `assets/incoming/e4b_meetings/`. Updated board and wishlist; no game code/manifest changes.
 Tested: visually inspected source art, checked PNG dimensions/RGBA and verified uploaded Git blob hashes. Not tested in game.

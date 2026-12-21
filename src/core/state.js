@@ -7,7 +7,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 16;
+export const SAVE_VERSION = 17;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -33,6 +33,7 @@ export function freshState() {
     fridge: asMap({ ...ECONOMY.starterFridge }),  // food in stock: { egg: 2, biscuit: 1 } (data/food.js ids)
     bowls: { food_bowl: 0, water_bowl: 0 }, // game time each bowl is full again (0 = full now)
     skills: Object.fromEntries(Object.keys(SKILLS).map((id) => [id, { level: 0, xp: 0 }])), // data/skills.js; level 0 = not learned
+    cups: asMap(),                         // dog-show results: { jump: { puppy: { best: 2, runs: 3, prize: false } } } (data/cups.js, systems/cups.js)
     cards: { owned: asMap(), seen: [], pity: 0, starter: false }, // data/cards.js: copies owned, looked at, digs since a card, starter chest found
     digs: asMap(),
     friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)

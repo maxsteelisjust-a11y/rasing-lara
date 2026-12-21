@@ -45,7 +45,7 @@ src/core/             state, save, clock (day/night), event bus, asset loader, s
 src/systems/          needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
                       spares → coins), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
-                      (meeting triggers + results); later: aging, skills, garden, quests, shop…
+                      (meeting triggers + results), cups (dog-show gates, rounds, rosettes, prizes, cap lifts); later: aging, garden, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
@@ -62,7 +62,7 @@ src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, J
                       (picture-or-emoji for buttons),
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
-                      prompt, training = skill picker), cardView + cards.css (one card in HTML), cardsPage (binder),
+                      prompt, training = skill picker, cups = cup picker), cupShow + cups.css (the stage show), cardView + cards.css (one card in HTML), cardsPage (binder),
                       cardReveal (finds), dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, full screen
 src/data/             all content tables (zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
                       minigames, praise, economy = every price/reward number, camera, sky, speech…)
@@ -148,5 +148,9 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   by kind of line (`MOMENTS` in data/visitors.js). **SMG4 added as data**: visitor, "park buffers" meeting (day 6 + 2 digs), Edit Bay home, Legendary card, plush (basket). Tier 2 sheets still to process.
 - Tier 2 + heads + E4b art (21 Dec 2026, Claude): Gojo/Mahito/Vox/Pierrot got their 6 extra poses each, all seven visitors the `surprised` + `shy` heads (`[surprised]`/`[shy]`/`[sad]` tags);
   real goose (`ACTORS` in data/meetings.js) replaces the placeholder, Prank Burrow = park slot `burrow`, Vox's face shows on the lounge TV during his meeting (`{ prop, state }` step).
-- Next (owner priority): park Stage E5 (cups) in `docs/PARK_PLAN.md`. Other care tasks remain on the board.
+- Park E5 (21 Dec 2026, Claude): **dog-show cups.** `data/cups.js` (Puppy/Garden/Moon/Star per skill, prizes, judge words), numbers in
+  `ECONOMY.cups`, `systems/cups.js`, Cups on the park dock (`ui/cups.js`) → stage show (`ui/cupShow.js`: curtains, judge, crowd, 3 rounds
+  of the skill's minigame at the cup's level, rosette scoreboard, results). 2 rosettes win and lift the skill's cap (3 → 6 → 10, `skills.cap`);
+  gates = skill level; prize at 3 rosettes; Moon Cup gives Moon Sprite. Stage/judge/crowd are CSS + emoji until art comes. Save v17.
+- Next: the park plan is done (E1–E5). Owner picks the next step (Moonlit Circus, card duels, garden, town…). Care tasks remain on the board.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

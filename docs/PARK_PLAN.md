@@ -47,8 +47,10 @@ how much strategy a beginner/cosy audience wants), and the list of card art stil
   and a **stand-in Pierrot goose scene** at the park gate. Pomni and Jax and the Moonlit Circus zone come after E5 and the circus art.
 - Done when: each triggers once at its condition, never twice, survives save/load, and visitors unlocked this way show in the Friends page.
 
-## Stage E5: cups (needs E2 + E4)
+## Stage E5: cups (needs E2 + E4) — DONE 21 Dec 2026 (see LOG)
 - Park stage show, 3 rounds, rosettes, prizes, tier gates. DESIGN §5.2.
+- Built: `data/cups.js` (Puppy / Garden / Moon / Star for every trainable skill, prizes per skill, the show's words), numbers in
+  `ECONOMY.cups`, `systems/cups.js`, `ui/cups.js` (Cups on the park dock) + `ui/cupShow.js` (the stage). Save v17 (`state.cups`).
 
 ## Art needed (add to docs/ART_WISHLIST.md "Park pack"; owner gets ChatGPT/Astra to make it)
 Real size from the start (lesson from the house): scenes 1254x1254, other pieces see tiers.

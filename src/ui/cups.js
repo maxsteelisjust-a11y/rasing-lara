@@ -1,0 +1,63 @@
+// Cups (Cups on the park dock): pick a skill, see its ladder of four cups (Puppy → Star) with what each needs, her best
+// rosettes and the prize, and enter one. Entering takes Lara to the park, then the stage show (ui/cupShow.js) opens.
+import { state } from '../core/state.js';
+import { scenes } from '../core/scenes.js';
+import { url } from '../core/assets.js';
+import { SKILLS } from '../data/skills.js';
+import { CUPS, TROPHY } from '../data/cups.js';
+import { ECONOMY } from '../data/economy.js';
+import { cups } from '../systems/cups.js';
+import { skills } from '../systems/skills.js';
+import { openSheet } from './sheet.js';
+import { openCupShow } from './cupShow.js';
+import { toast } from './toast.js';
+
+const PARK = 'park';
+let skill = 'manners';
+
+export function openCups() {
+  openSheet({
+    id: 'cups', title: '🏆 Dog-show cups', compact: true,
+    build(body, close) {
+      render(body);
+      body.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-skill]');
+        if (t) { skill = t.dataset.skill; render(body); return; }
+        const c = e.target.closest('[data-cup]');
+        if (c) enter(c.dataset.cup, close);
+      });
+    },
+  });
+}
+
+function render(body) {
+  const ids = cups.skills();
+  body.innerHTML = `<p class="hint">Three rounds on the park stage, harder than training. 2 rosettes win the cup and lift her level cap 🌟</p>
+    <nav class="tabs cuptabs">${ids.map((id) => `<button data-skill="${id}" class="${id === skill ? 'on' : ''}">
+      <img src="${url(TROPHY[id])}" alt=""><span>${SKILLS[id].short}</span><small>Lv ${skills.level(id)}</small></button>`).join('')}</nav>
+    <div class="cuplist">${Object.entries(CUPS).map(([id, c]) => cupRow(id, c)).join('')}</div>`;
+}
+
+function cupRow(id, c) {
+  const rec = cups.record(skill, id), lock = cups.lock(skill, id), won = cups.won(skill, id);
+  const rosettes = [0, 1, 2].map((i) => `<img class="${i < rec.best ? 'on' : ''}" src="${url('ui/award_rosette_gold')}" alt="">`).join('');
+  const prize = cups.prizeText(skill, id);
+  const note = lock ? `🔒 ${lock}` : won ? 'Won! A replay pays a little' : rec.runs ? 'Not won yet, try again' : 'Ready to enter';
+  return `<button class="cuprow${lock ? ' locked' : ''}${won ? ' won' : ''}" data-cup="${id}">
+    <img class="tr" src="${url(TROPHY[skill])}" alt=""><div class="mid"><b>${c.name}</b><small>${note}</small>
+    <small class="pz">🪙 ${ECONOMY.cups.coins[id]}${prize && !rec.prize ? ` · ${prize}` : ''}${c.card && !won ? ` · 🃏` : ''}</small></div>
+    <div class="ros">${rosettes}</div></button>`;
+}
+
+/** Take Lara to the park, then open the stage show. */
+function enter(cup, close) {
+  const lock = cups.lock(skill, cup);
+  if (lock) { toast(lock, 2400); return; }
+  if (cups.tired()) { toast('Lara is too tired for a show… 💤 Let her rest first', 2600); return; }
+  close();
+  scenes.goThen(PARK, () => {
+    const room = scenes.room();
+    if (room?.brain.sleeping) { toast('Shh… Lara is sleeping 💤 The show can wait', 2400); return; }
+    if (state.place === PARK) openCupShow(skill, cup);
+  });
+}

@@ -1,10 +1,11 @@
-// Skills (data/skills.js): each skill's level and XP in the save, XP from training (capped at the tier top until
-// cups exist), skill gates ({ skill, level } in data/zones.js) and starting a training session at the park mat.
+// Skills (data/skills.js): each skill's level and XP in the save, XP from training (capped at the tier top until the
+// skill's Cup is won, data/cups.js), skill gates ({ skill, level } in data/zones.js) and starting a training session at the park mat.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { needs } from './needs.js';
 import { startMinigame } from '../minigames/engine.js';
-import { SKILLS, XP, CAP, TRAIN } from '../data/skills.js';
+import { SKILLS, XP, TRAIN } from '../data/skills.js';
+import { skillCap } from '../data/cups.js';
 import { NEEDS } from '../data/needs.js';
 
 const words = (gain) => Object.entries(gain).filter(([, v]) => v > 0).map(([k, v]) => `+${v} ${NEEDS[k]?.label || k}`).join(' · ');
@@ -12,17 +13,20 @@ const words = (gain) => Object.entries(gain).filter(([, v]) => v > 0).map(([k, v
 export const skills = {
   of(id) { return state.skills[id] || { level: 0, xp: 0 }; },
   level(id) { return this.of(id).level; },
+  /** The top level she can reach now: the tier top, lifted by each Cup won (systems/cups.js). */
+  cap(id) { return skillCap(state.cups[id]); },
   /** XP still needed for the next level (null at the cap). */
-  need(id) { const s = this.of(id); return s.level >= CAP ? null : XP.need[s.level]; },
-  atCap(id) { return this.level(id) >= CAP; },
+  need(id) { const s = this.of(id); return s.level >= this.cap(id) ? null : XP.need[s.level]; },
+  atCap(id) { return this.level(id) >= this.cap(id); },
 
   /** Add XP; returns the levels gained. */
   addXp(id, xp) {
     const s = (state.skills[id] ||= { level: 0, xp: 0 });
     let ups = 0;
+    const cap = this.cap(id);
     s.xp += xp;
-    while (s.level < CAP && s.xp >= XP.need[s.level]) { s.xp -= XP.need[s.level]; s.level++; ups++; }
-    if (s.level >= CAP) s.xp = 0;
+    while (s.level < cap && s.xp >= XP.need[s.level]) { s.xp -= XP.need[s.level]; s.level++; ups++; }
+    if (s.level >= cap) s.xp = 0;
     if (ups) bus.emit('skill:up', { id, level: s.level });
     return ups;
   },

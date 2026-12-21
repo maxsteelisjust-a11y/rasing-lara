@@ -15,6 +15,7 @@ import { openCare, care } from './care.js';
 import { openFridge, openFoodMenu } from './kitchen.js';
 import { openJournal } from './journal.js';
 import { openTraining } from './training.js';
+import { openCups } from './cups.js';
 import { toast } from './toast.js';
 import { iconHtml } from './icon.js';
 
@@ -33,6 +34,7 @@ const ACTS = {
   bath: () => care('bath'),
   brush: () => care('brush'),
   train: openTraining,
+  cups: openCups,
   cards: () => openJournal('cards'),
   visitors: () => openJournal('friends'),
 };

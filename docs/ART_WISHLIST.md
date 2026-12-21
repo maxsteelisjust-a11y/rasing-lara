@@ -112,7 +112,7 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 ## Later (park, zones, combat: don't make these before the house art is done)
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built; Train/Cups/Visitors SOURCE STAGED (Astra, 20 Dec) in `assets/incoming/park_dock_card_extras/`. Other later icons remain open.
 - [x] Park scene DAY + NIGHT with paths to town and meadow — done (P1)
-- [ ] Park training area props (hurdle, tunnel, cones, mat) + dog-show stage with crowd, judge table, scoreboard, rosettes (1st/2nd/3rd), trophies, cup banners
+- [ ] Park training area props (hurdle, tunnel, cones, mat) + dog-show stage with crowd, judge table, scoreboard, rosettes (1st/2nd/3rd), trophies, cup banners — training props DONE (P2); rosettes, 4 skill trophies and the "Cup won" ribbon already existed and are used by the cups (E5, 21 Dec). The stage itself is still open, see "Dog-show cups (E5)" below.
 - [ ] Zone backgrounds in order: Meadow (dense flowers), Woods, Deep woods, Lake, Hills. Each with an entrance and exit path, day and night if possible
 - [ ] Obstacle props: fallen log, dense flower thicket, stream with stepping stones, swinging branch, rolling rock, loose-soil patch, gate, cliff step
 - [ ] Dig-spot sparkle fx, treasure items, seed packets
@@ -134,3 +134,16 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [x] E4b meetings: a grumpy but cute goose (white with orange beak, 2 poses: honking with wings up, waddling away), about 0.75× Lara's height, 1 image (the game draws a plain placeholder goose for now) — **source staged** (21 Dec 2026, `assets/incoming/e4b_meetings/`); Claude to process. — **processed 21 Dec 2026, in the game.**
 - [x] E4b meetings: Prank Burrow, a cosy hollow under a tree root with a little stitched flag (Mahito's home in the park), about 1.2× Lara's height, 1 image — **source staged** (21 Dec 2026, `assets/incoming/e4b_meetings/`); Claude to process. — **processed 21 Dec 2026, in the game.**
 - [x] Optional: lounge TV "glitch" screen state (static + Vox's grin on the screen), same size as `furniture/lounge_tv`, 1 image — **source staged** (21 Dec 2026, `assets/incoming/e4b_meetings/`); Claude to process. — **processed 21 Dec 2026, in the game.**
+
+## Dog-show cups (Park Stage E5, Claude 21 Dec 2026). The cups work now with CSS placeholders; this art makes them pretty
+- [ ] **Dog-show stage backdrop**, 1 image, 1254x1254, ONE lighting (warm afternoon with lanterns): a small outdoor stage in the
+  pastel park style, lilac-pink curtains at both sides, round cream rug in the middle where Lara stands, warm spotlight, bunting
+  and a hanging cup banner at the top, empty floor in the middle (Lara is about 1/3 of the image's height). Replaces the CSS stage in `ui/cupShow.js`.
+- [ ] **Judge** at a little judge table: a cute bunny judge ("Judge Biscuit") with a rosette pin and a clipboard, 2 poses (neutral, clapping),
+  about 0.8x Lara's height, transparent, same pixel scale for both. The stage shows a 🐰 emoji for now.
+- [ ] **Crowd row**: 6–7 small critter spectators seen from behind/side (bunny, fox, hedgehog, duckling, mouse, squirrel), one transparent
+  strip about 1254x300, so it can bob as one piece (two frames: normal, cheering with paws up). Emoji for now.
+- [ ] Optional: **trophy per cup level** (Puppy, Garden, Moon, Star) in the style of `ui/champ55_*`, 256 px, 4 on one image. Today each skill
+  has one trophy picture for all four cups.
+- [ ] Optional: a **park stage prop** (small wooden stage with a cup banner, ~2x Lara wide) to stand in the park as the place you tap to enter, like the training mat.
+

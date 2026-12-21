@@ -1,4 +1,4 @@
-// Save migration test: loads an old (v11, before skills and cards) save in headless Chrome and checks it upgrades cleanly.
+// Save migration test: loads old saves (v11 before skills and cards … v16 before cups) in headless Chrome and checks it upgrades cleanly.
 // Run from the repo root with a static server on :8123 (python3 -m http.server 8123): node tools/test_save_migration.mjs
 // (global Playwright: PW_MODULE=$(npm root -g)/playwright/index.js node tools/test_save_migration.mjs)
 // Checks: the game boots with no console errors, the save becomes the current version, old progress is kept, every skill
@@ -34,7 +34,8 @@ try {
   };
 
   const s = await boot(v11);
-  assert.equal(s.version, 16, 'save upgraded to v16');
+  assert.equal(s.version, 17, 'save upgraded to v17');
+  assert.deepEqual(s.cups, {}, 'no cups tried yet');
   assert.equal(s.daddy.coins, 321, 'coins kept');
   assert.equal(s.cooked.pancakes, 3, 'cooking stars kept');
   assert.equal(s.place, 'kitchen', 'place kept');
@@ -50,23 +51,25 @@ try {
 
   // A v15 save where Gojo was already met (he used to just be in the park): he stays met, his meeting counts as done.
   const v15 = await boot({ ...v11, version: 15, friends: { gojo: { points: 23, met: true, quest: 1, questOn: false, questDigs: 0, talkDay: 1, giftDay: 0, playDay: 0, scenes: [2], given: {} } } });
-  assert.equal(v15.version, 16, 'v15 upgraded');
+  assert.equal(v15.version, 17, 'v15 upgraded');
   assert.deepEqual(v15.meetings.done, ['gojo'], 'Gojo meeting counted as done');
   assert.equal(v15.friends.gojo.points, 23, 'Gojo friendship kept');
   assert.equal(v15.friends.gojo.from, 0, 'Gojo visits at once');
 
   // A v12 save (skills, no cards) gets the card fields and the new Dig skill.
   const v12 = await boot({ ...v11, version: 12, skills: { jump: { level: 2, xp: 4 } } });
-  assert.equal(v12.version, 16, 'v12 upgraded');
+  assert.equal(v12.version, 17, 'v12 upgraded');
   assert.deepEqual(v12.skills.jump, { level: 2, xp: 4 }, 'skill progress kept');
   assert.deepEqual(v12.skills.dig, { level: 0, xp: 0 }, 'Dig skill added');
   assert.equal(v12.cards.starter, false, 'card fields added');
 
-  const bad = await boot({ ...v11, version: 16, lara: { ...v11.lara, favToy: 'nope' }, skills: { jump: { level: 99, xp: -4 }, come: { level: 'x', xp: 5 }, ghost: { level: 2, xp: 1 } },
+  const bad = await boot({ ...v11, version: 17, lara: { ...v11.lara, favToy: 'nope' }, skills: { jump: { level: 99, xp: -4 }, come: { level: 'x', xp: 5 }, ghost: { level: 2, xp: 1 } },
     cards: { owned: { meadow_bunny: 2, nope: 1, gojo: 0 }, seen: ['nope', 'meadow_bunny'], pity: 'x', starter: true }, bag: { finds: { seed_sprout: 2, junk: 3 } },
     friends: { gojo: { points: -5, met: true, quest: 'x', scenes: 'no', given: [] }, nobody: { points: 3 } },
-    meetings: { done: ['vox', 'nope', 'vox'] } });
-  assert.deepEqual(bad.skills.jump, { level: 3, xp: 0 }, 'level capped, xp repaired');
+    meetings: { done: ['vox', 'nope', 'vox'] },
+    cups: { jump: { puppy: { best: 9, runs: -2, prize: 'yes' }, nope: { best: 1 } }, ghost: { puppy: { best: 2 } } } });
+  assert.deepEqual(bad.cups, { jump: { puppy: { best: 3, runs: 0, prize: false } } }, 'cup records cleaned');
+  assert.deepEqual(bad.skills.jump, { level: 6, xp: 0 }, 'level capped at the tier its Puppy Cup win opened, xp repaired');
   assert.deepEqual(bad.skills.come, { level: 0, xp: 5 }, 'bad level reset');
   assert.ok(!bad.skills.ghost && bad.skills.manners, 'unknown skill dropped, missing skill added');
   assert.deepEqual(bad.cards.owned, { meadow_bunny: 2 }, 'unknown and empty cards dropped');
@@ -79,6 +82,12 @@ try {
   assert.equal(bad.friends.gojo.quest, 0, 'bad quest step reset');
   assert.ok(bad.friends.gojo.met, 'met kept');
   assert.deepEqual(bad.meetings.done, ['vox'], 'unknown and repeated meetings cleaned');
+
+  // A v16 save at Jump 3 (the old cap) keeps its level; cups start empty so the cap stays 3 until the Puppy Cup.
+  const v16 = await boot({ ...v11, version: 16, skills: { jump: { level: 3, xp: 0 } } });
+  assert.equal(v16.version, 17, 'v16 upgraded');
+  assert.deepEqual(v16.cups, {}, 'v16 gets empty cups');
+  assert.deepEqual(v16.skills.jump, { level: 3, xp: 0 }, 'v16 skill kept');
 
   assert.deepEqual(errors, [], 'no console errors');
   console.log('Save migration test passed');
