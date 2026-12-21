@@ -214,8 +214,8 @@ den, decorating basics), then the **park** (owner's chosen pixel park in assets/
 and training, then **garden**, then **town**, then **trails**. Home stays the heart: everything outside
 earns things that come back home. Outside places may be pixel style but must follow ART_GUIDE.md.
 
-**Locations art available:** bedroom, living, kitchen, bathroom, 2 gardens, park meadow/fountain/
-woodland/grove/lake, town artisan/market/royal streets, lane.
+**Locations art available:** the house rooms, the park, the Moonlit Circus (gate + stage), 2 gardens, town artisan/market/royal streets, lane.
+(The early park meadow/fountain/woodland/grove/lake sketches were removed in the Dec 2026 cleanup; git history keeps them.)
 
 ### 6.1 Town
 - **Shops** sell food, furniture, accessories, toys, seeds, medicine. Stock rotates daily.

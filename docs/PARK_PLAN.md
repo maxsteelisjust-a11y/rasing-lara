@@ -8,8 +8,8 @@ session (Sonnet Medium unless noted). Read DESIGN §5, §6, §8 first. No stage 
   bedroom opens it (replaces "Park opens soon"). Exit toward the town = "Town opens soon"; toward the meadow = locked
   ("Lara needs Track 2").
 - Map sheet gets a Park pin; Home button works from the park. Zone dock for the park is already in `zoneDocks.js`.
-- Art: park scene art exists but small (720 px; `rooms/park_meadow_day/night`, `park_fountain_*`, `park_woodland_*`).
-  Use `park_meadow_day/night` as a placeholder now. Final art = wishlist "Park pack" below.
+- Art: the real park (`rooms/park_day/night`) is in the game since E1. The small 720 px early sketches (`park_meadow_*`, `park_fountain_*`,
+  `park_woodland_*`, `park_grove_night`, `park_lake_night`) were removed in the cleanup (21 Dec 2026; git history keeps them). Final art = wishlist "Park pack" below.
 - Done when: bedroom door → park → back works, day/night, Lara walks, fetch works there.
 
 ## Stage E2: training (3 skills first) — DONE 20 Dec 2026 (see LOG)
