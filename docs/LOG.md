@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Wave 10 phone noted (docs only)
+Did: second target phone = a friend's Blackview Wave 10 (720x1640, 20.5:9, 6.88 in, 120 Hz, entry-level chip). CLAUDE rule 8 also tests 360x820; "Screen fill + exits" must look right on both; playbook points to the 1080x2400 art size already in ART_GUIDE.
+Art needed: none now
+
 ## 2026-12-21 · Claude (chat) · Screen fill + exits planned (docs only)
 Did: owner screenshots show empty bands above and below the square room art on tall phones. Added the board task "Screen fill + exits" (code-only fix, no art) and a wishlist entry for portrait 1080x1920 room art later (park first, not requested yet). Nothing built.
 Art needed: none now
