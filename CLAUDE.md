@@ -119,7 +119,7 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   nozzle, foam/empty tub, cooking pot, cake tin, steam fx in bath/cooking; food + dish pictures in Market/menu; picture
   icons in dock + tap ring (`ui/icon.js`); Journal cover + paper. New props' outlines softened to the bedroom look. Save v11.
 - Astra (20 Dec 2026): P1 park day/night and C1 seven card-frame designs staged in `assets/incoming/park_priority/`; source-only, see README for sizes and card transparency cleanup. Owner prioritised these two tiers only.
-- Cards (Dec 2026, Claude): **card game designed, not built** (DESIGN §8, docs/CARDS.md): 32-card first set, 4 rarities, lane duels, packs, art list.
+- Cards (Dec 2026, Claude): **card game designed, not built** (DESIGN §8, docs/CARDS.md): 33-card first set (incl. SMG4), 4 rarities, lane duels, packs, art list.
 - Park E1 (20 Dec 2026, Claude): **the park is open.** P1 art processed (`rooms/park_day/night`); `data/zones.js` (park = a room-shaped zone merged into ROOMS); bedroom door ↔ park by fade (`entries`), "Home" sign at the bottom, Map pin, town "soon", meadow locked ("Lara needs Track 2"); wider view outside; picnic basket for fetch. Save unchanged.
 - Astra (20 Dec 2026): P2 training props + optional open home gate and P3 dig/loot (including 8 sparkle frames) staged in `assets/incoming/park_training_dig/` with slice/placement notes. Source-only; alpha cleanup pending.
 - Park E2 (20 Dec 2026, Claude): **training.** `data/skills.js` + `systems/skills.js` (Sit/Wait/Paw, Come, Jump; Track = soon; XP, levels
@@ -152,5 +152,5 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   `ECONOMY.cups`, `systems/cups.js`, Cups on the park dock (`ui/cups.js`) → stage show (`ui/cupShow.js`: curtains, judge, crowd, 3 rounds
   of the skill's minigame at the cup's level, rosette scoreboard, results). 2 rosettes win and lift the skill's cap (3 → 6 → 10, `skills.cap`);
   gates = skill level; prize at 3 rosettes; Moon Cup gives Moon Sprite. Stage/judge/crowd are CSS + emoji until art comes. Save v17.
-- Next: the park plan is done (E1–E5). Owner picks the next step (Moonlit Circus, card duels, garden, town…). Care tasks remain on the board.
+- Next (roadmap, DESIGN §15): the Moonlit Circus (Tent Gate + Stage art staged), Pomni + Jax meeting, circus cups; see docs/OWNER_PLAYBOOK.md.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

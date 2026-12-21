@@ -295,7 +295,7 @@ enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (
 ---
 
 ## 8. Card collecting & card battles (owner decision, Dec 2026: replaces companion hatching)
-Hatching companions and egg incubators are **scrapped**. Fighting is a **collectible card game** with the gentleness of a
+Hatching companions and egg incubators are **scrapped** (Lara's own egg hatch at the start of the game stays, §3.3). Fighting is a **collectible card game** with the gentleness of a
 cosy game: short duels, no gore, nothing is ever lost. **Full design: `docs/CARDS.md`** (card list, numbers, rules, odds,
 art list). Decisions (design session, 20 Dec 2026):
 - **No elements.** Cards have **rarity**: **Common, Rare, Epic, Legendary**. **Legendary = the seven visitors** (Gojo, Mahito,
@@ -439,17 +439,20 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 
 ---
 
-## 15. Roadmap
-| Step | Scope | Done when |
+## 15. Roadmap (status as of 21 Dec 2026; the order we are actually following)
+| Step | Scope | Status |
 |---|---|---|
-| **1 Foundation** ✔ | state, save, clock + day/night, scene manager, asset loader, Lara rig (idle/blink/breathe, poses), accessories anchoring, HUD v2, bedroom | Lara lives in the bedroom, needs drain, time passes smoothly, save works |
-| **2 Care loop** | feeding, water, bath scene, brush, potty, sleep, petting zones, sickness, egg hatch, ages | all care feels juicy and needs matter |
-| **3 Skills** | training framework + 3 skills, level scaling | skills level up and gate something |
-| **4 Park & first visitor** | map, park scenes, fetch, visitor system + Gojo chain | first visitor story playable |
-| **5 Garden & cooking** | crops, tools, recipes | food grown → cooked → fed |
-| **6 Town** | shops, decorating mode, jobs, competitions | economy loop works |
-| **7 Trails** | exploring, forage, cards, card battles | first trail region complete |
-| **8 Polish & APK** | sound, haptics, notifications, Capacitor build | APK installs on Samsung |
+| **1 Foundation** | state, save, clock + day/night, scene manager, asset loader, Lara rig, accessories, HUD, bedroom | ✔ done |
+| **2 Care loop** | feeding, bowls, bath, brushing, kitchen + cooking, rooms and decorating | ✔ done. **Still to do:** potty, sleep via the lamp, petting zones, sickness/conditions, egg hatch + ages, daily wish |
+| **3 Skills** | training framework, Sit/Wait/Paw, Come, Jump | ✔ done (Track, Agility, Dig levels, Swim, Performance later) |
+| **4 Park & visitors** | park, dig spots + card collecting, visitor system, meeting events, seven visitors with poses and head icons | ✔ done, incl. E5 dog-show cups (Pomni + Jax wait for the circus) |
+| **4b Moonlit Circus** | small zone (Tent Gate + Stage), Pomni + Jax meeting, circus minigames and cups, Pierrot's story | **next** (art staged) |
+| **5 Card duels** | B1 duel engine, B2 AI + practice with Gojo, wild duels and cups (B3 packs need the town) | after the circus |
+| **6 Garden & cooking** | crops, tools, recipes | planned |
+| **7 Town** | shops (Market, Furniture, Atelier, Toys), jobs, packs, Vox's TV purchase meeting | planned |
+| **8 Trails** | exploring, forage, deeper zones, more visitors by data | planned |
+| **9 Polish & APK** | sound, haptics, notifications, Capacitor build | APK installs on Samsung |
+**Rule for any change of plan:** update this table and `docs/OWNER_PLAYBOOK.md` in the same commit.
 
 ---
 
@@ -469,4 +472,4 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - Card game: rules and the first 33 cards are decided (§8, docs/CARDS.md); still open: playtest numbers, 3 vs 4 lanes, pack price, final card art.
 - Exact order of zone art and which visitor lives in which zone.
 - Does Daddy appear on screen (hand only like `hand62`, or a character)?
-- Additional visitors to add later.
+- Additional visitors to add later: use the checklist in `docs/CHARACTERS.md` ("Adding a new visitor"). SMG4 was the first one added that way.

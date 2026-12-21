@@ -31,6 +31,18 @@ Card-duel cups (docs/CARDS.md) are separate and come with the duels.
 For Astra: dog-show stage backdrop, judge (2 poses) and crowd strip are on the wishlist ("Dog-show cups (E5)").
 Art needed: stage backdrop 1254x1254, bunny judge ×2 poses, critter crowd strip; optional cup-level trophies and a park stage prop.
 
+## 2026-12-21 · Claude (chat) · Cleanup audit plan (docs only, nothing deleted)
+Did: read-only audit of sizes, unreferenced images, legacy markers, duplicates and staged sources; wrote `docs/CLEANUP_PLAN.md` (what looks dead, what to keep, the careful method) and board + playbook items.
+Tested: n/a. Open: owner approves the two-session plan. Art needed: none.
+
+## 2026-12-21 · Claude (chat) · Docs consistency pass (docs only)
+Did: audited for conflicts between old and new ideas. Fixed: DESIGN roadmap now matches what is built and the real order (cups, circus, duels, care, garden, town, trails, APK), Lara's egg hatch clarified vs scrapped companion hatching, stale placeholder-frame note in PARK_PLAN, "32-card" in CLAUDE.md Status, added "Adding a new visitor" checklist, and "How we talk" + "Path" + "Old vs new" sections to the playbook.
+Tested: n/a. Open: owner questions listed in the playbook. Art needed: none.
+
+## 2026-12-21 · Claude (chat) · Owner playbook brought up to date (docs only)
+Did: queue statuses, current prompts, owner decisions (tone, cards, credits, handoff style), open questions and a fresh-chat starter now live in `docs/OWNER_PLAYBOOK.md`.
+Tested: n/a. Open: owner decisions under "Open questions". Art needed: none.
+
 ## 2026-12-21 · Astra · E4b meeting art (goose, Prank Burrow, Vox TV)
 Did: owner requested a grumpy-but-cute goose for Pierrot's meeting (two poses, honking left and waddling right, 1774×887 sheet), the park Prank Burrow (1254×1254 root hollow with lantern and stitched flag), plus optional fuzzy Vox-on-screen state (1199×1312 source based on original pink 389×426 TV). Staged three transparent PNGs and README in `assets/incoming/e4b_meetings/`. Updated board and wishlist; no game code/manifest changes.
 Tested: visually inspected source art, checked PNG dimensions/RGBA and verified uploaded Git blob hashes. Not tested in game.
