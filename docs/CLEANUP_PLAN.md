@@ -17,6 +17,8 @@ Rule: **delete nothing until a run of the real game proves it is never loaded.**
 - Code: no "legacy / replaced by / deprecated" markers, every system file is under 400 lines, three CSS files. Nothing obviously bloated.
 - UI: not audited yet (needs screenshots of every screen on a phone-size window).
 
+**Step 1 done (21 Dec 2026):** findings in `docs/CLEANUP_REPORT.md` (they correct a few numbers above: 12 dark collars, not 21; the D copies are only half unused).
+
 ## Plan (two small Code sessions, Sonnet Medium, only AFTER E5 is finished so they don't collide)
 1. **Audit session (deletes nothing):** write `tools/trace_assets.mjs` (headless Chrome at 412x880 walks every room and zone day and night, opens every Journal page, dock sheet, dialogue, card binder,
    cups, minigame and records which image keys the loader fetches), then writes `docs/CLEANUP_REPORT.md` listing: never-loaded images, grouped as above; screens with clutter or

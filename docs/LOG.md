@@ -12,6 +12,21 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude · Cleanup audit (deletes nothing)
+Did: new `tools/trace_assets.mjs`: headless Chrome at 412x880 with a "finished" save walks every room and zone by day and night, every dock sheet, Decorate tab and
+furniture style, all Journal pages, all 7 visitor talks, all 11 minigames, both cup shows, a full card reveal and all 6 meetings, recording every image fetched
+(111 screenshots). Wrote `docs/CLEANUP_REPORT.md`: 379 of 672 images (14.8 of 29.9 MB) load. The other 293 are sorted into A1 very likely dead (28, 4.2 MB: dark collars
+0-11, 9 old room paintings, raw `fx/effects`, `lara/blink`, unused copies), A2 old first-batch pixel art (75, 3.3 MB, owner picks), F decor stock never placed (38),
+B planned (118), built names (20), mid-play effects/rare finds (14). Picture sheets for the owner in `docs/cleanup_shots/` (unused_A1/A2/F/B + 3 UI sheets).
+Inbox: 5 README-only folders ready to go, `park_priority/` (old card frames, 7.7 MB) after the owner's OK, `moonlit_circus_approaches/` stays. UI: 10 notes (park
+bands and visitors overlapping = already in "Screen fill + exits"; visitors stay during meetings, bubble over signs, edge exit signs cut off, stale Quests tab,
+8 Journal tabs too wide, test rows in Settings, gauge over Lara in 2 minigames, meadow hint names an untrainable skill). Code: a few one-line helper copies; CSS all used; no dead data.
+Tested: the trace ran end to end at 412x880 (0 404s, 0 game errors; only headless GPU warnings), plus a shorter 360x820 pass of the main screens (new rule 8; 0 errors).
+Checked by hand that the dock can't be tapped during a meeting trail. Nothing in `src/` or `assets/` changed.
+Open: the clean session (CLEANUP_PLAN step 2) waits for the owner's 5 answers at the end of the report.
+For Astra: nothing to do; the art inbox folders listed in the report can be cleared in the clean session.
+Art needed: none new (the portrait room art and the lounge "Cards" dock icon are already on the wishlist).
+
 ## 2026-12-21 · Claude · Moonlit Circus (small): Tent Gate, Stage, Pomni + Jax, circus cups
 Did: **Art:** Astra's Tent Gate + Stage → `rooms/circus_tent_gate` / `circus_stage` (1024 webp), inbox folder removed, manifest rebuilt. **Zones:** `circus_gate` + `circus_stage` in `data/zones.js` (one fixed
 lighting via a new `sky` field instead of the clock; `map: false`; entries by fade). They **open when Pierrot has 2 hearts** (`opens`, new `systems/places.js`): a "🎪 Circus" sign appears in the park (toast when it

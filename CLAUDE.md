@@ -69,6 +69,8 @@ src/data/             all content tables (zones = places outside the house, pose
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
+tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
+                      Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
 assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, particles, ui, cards
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
@@ -155,5 +157,8 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
 - Moonlit Circus small (21 Dec 2026, Claude): **the circus is open.** Tent Gate + Stage art processed (`rooms/circus_tent_gate`, `circus_stage`), two zones in `data/zones.js` with one fixed lighting (`sky`) and
   `opens` (Pierrot 2 hearts → `systems/places.js`; park sign "🎪 Circus", Map pin "Later" until then). Pomni + Jax meeting at the gate (moon trail + Jax off the roof), both now real visitors (lines, hearts 2/4 + cards, a quest each,
   duo plush). Circus cups = `data/circusCups.js` (Ticket / Big Top / Gala, 3 acts of Sit / Come / Jump, Pierrot judges) on the existing cup system + show. Save stays v17 (circus records under `state.cups.circus`).
+- Cleanup audit (21 Dec 2026, Claude): **nothing deleted.** `tools/trace_assets.mjs` walks every screen at 412x880: 379 of 672 images load, 0 404s, 0 game errors.
+  `docs/CLEANUP_REPORT.md` sorts the other 293 (A1 very likely dead 28, A2 old pixel art 75, F decor stock 38, B planned 118, built names 20, mid-play 14), lists
+  inbox folders ready to go (5 README-only + `park_priority/` after OK) and 10 UI notes (edge signs cut off, stale Quests tab…; bands + visitor overlap are in "Screen fill + exits"). Clean session waits for the owner.
 - Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels; circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.
