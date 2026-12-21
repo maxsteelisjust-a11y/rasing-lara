@@ -31,6 +31,7 @@ export const SLOT_TYPES = {
   tub:        { label: 'Bathtub',    icon: '🛁' },
   train_mat:  { label: 'Training mat', icon: '🏅', flat: true },
   training:   { label: 'Training kit', icon: '🚧' },
+  burrow:     { label: 'Prank Burrow', icon: '🕳️' },
 };
 
 export const FURNITURE = {
@@ -72,7 +73,8 @@ export const FURNITURE = {
 
   // Lounge sofa and TV (just for looks for now).
   sofa_lilac: { name: 'Paw cushion sofa', slot: 'sofa', img: 'furniture/lounge_sofa', size: 1.0, unlock: { start: true } },
-  tv_rose:    { name: 'Bow TV',           slot: 'tv',   img: 'furniture/lounge_tv',   size: 0.95, unlock: { start: true } },
+  tv_rose:    { name: 'Bow TV',           slot: 'tv',   img: 'furniture/lounge_tv',   states: { vox: 'furniture/lounge_tv_vox' }, size: 0.95, unlock: { start: true } },   // vox = Vox on screen (his meeting)
+  burrow_prank: { name: 'Prank Burrow', slot: 'burrow', img: 'furniture/prank_burrow', size: 1.2, unlock: { start: true } },   // Mahito's home in the park
 
   // Card binder (leans on the sofa): opens when the card game exists (§8).
   binder_moon: { name: 'Moon card binder', slot: 'card_binder', img: 'furniture/card_binder', size: 0.5, unlock: { start: true } },

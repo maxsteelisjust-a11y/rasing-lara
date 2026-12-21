@@ -24,6 +24,20 @@ Tested: visually checked all 14 faces, expressions and layout, verified native R
 For Claude: crop and downsample each to 128×128, register face positions against the existing three moods; preserve Pomni's bells, Jax's variable ear silhouette and the other visitors' hat/antenna. Sheet A's raw hidden RGB appears gradient in preview but alpha is zero in background samples; clean faint alpha fringes. Use existing MOODS convention; one shy/sad icon can serve both aliases. SMG4's original three are in his Round 1 folder and can be integrated together with these two when his data lands.
 Art needed: Tier 3 heart-scene special poses only once the story chains are written; later card-duel/seasonal art remains separate. No other art started.
 
+## 2026-12-21 · Claude · Tier 2 poses, 14 extra heads and E4b meeting art processed
+Did: Tier 2 (24 poses, same one-scale rule as Tier 1): Gojo / Mahito / Pierrot `_sulk _shy _surprised _liked _disliked _sit`, Vox `_talk _shy _surprised _liked _disliked _sit`;
+all four now list them in `sprites`. Heads: `head_<id>_surprised` + `head_<id>_shy` for all seven (registered to each visitor's existing neutral head); the dialogue panel
+accepts `[surprised]`, `[shy]` and `[sad]` (sad = shy picture); `MOODS`: hungry → surprised, giftAgain → shy; surprised tags on SMG4's, Pierrot's, Mahito's and Vox's meeting openers.
+`MOMENT_FALLBACK` gained talk → wave (Gojo wave, Mahito laugh, Pierrot bow) and sleepy → sit.
+E4b: real goose (`visitors/goose_honk`, `goose_waddle`, both 315 px tall so they never jump in size; waddle is mirrored to face left like every actor) replaces the code-drawn placeholder
+(its drawing code is gone); scene extras now live in `ACTORS` (data/meetings.js). Bark step takes `turn: false` (the goose keeps facing Pierrot); the goose switches to waddle before it leaves.
+Prank Burrow = park slot `burrow` (zones.js, x 628 y 336, 1.2× Lara) + furniture `burrow_prank`. Vox TV: `lounge_tv_vox` is the original TV with only the new screen composited in (same 389×426);
+meeting steps `{ prop: 'tv', state: 'vox' }` … `{ prop: 'tv', state: null }` (also reset if a scene is cut short). Sources deleted, manifest 670 images.
+Tested: 412x880 headless: Pierrot meeting (real goose honks, shooed, waddles off), Mahito meeting (burrow under the cherry tree, he steps out in front), Vox meeting (Vox grin on the TV, back to normal after),
+Vox talk (liked / "one gift a day" shy / bye poses, panel heads), every picture key exists, save migration test passes, no console errors.
+Open: the burrow sits at the right edge, so the camera cuts it until Lara walks right. Tier 2 poses for the four are unused by mechanics beyond liked / disliked / shy / sleepy / talk (surprised, sit, sulk are waiting for events).
+Art needed: none new (6th plush pad on the lounge shelf is still open).
+
 ## 2026-12-21 · Claude · Visitor poses Tier 1 processed + SMG4 added (data only)
 Did: sliced Astra's 9 pose sheets (Rounds 1-3) + SMG4 extras into `assets/visitors/`: every pose of a character uses one pixel scale (idle = 315 px tall), so seated /
 crouching ones stay shorter; stray specks and fringes cleaned; sources deleted; manifest rebuilt (628 images). Names: `<id>` (idle), `<id>_<talk|wave|celebrate|sulk|gift|laugh|shy|surprised|liked|disliked|play|pet|sit|sleepy|bye>`,

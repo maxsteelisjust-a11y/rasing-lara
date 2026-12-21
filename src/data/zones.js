@@ -20,6 +20,7 @@ export const ZONES = {
       train_mat:  { x: 258, y: 498, w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
       training:   { x: 420, y: 452, default: 'train_hurdle' },
       training2:  { type: 'training', x: 572, y: 420, default: 'train_cones' },
+      burrow:     { x: 628, y: 336, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), under the right cherry tree
     },
     lanterns: [{ x: 78, y: 120, r: 70 }, { x: 636, y: 120, r: 70 }],
     floor: { left: 24, right: 696, top: 305, bottom: 690 },

@@ -146,5 +146,7 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   steps take `mood`; neutral fallback, then the portrait. Friends page shows the heads (locked visitors as a dark silhouette).
 - Visitor poses (21 Dec 2026, Claude): Astra's Tier 1 sheets processed (Pomni, Jax, SMG4: 18 poses each, one pixel scale, `standScale`), poses shown
   by kind of line (`MOMENTS` in data/visitors.js). **SMG4 added as data**: visitor, "park buffers" meeting (day 6 + 2 digs), Edit Bay home, Legendary card, plush (basket). Tier 2 sheets still to process.
+- Tier 2 + heads + E4b art (21 Dec 2026, Claude): Gojo/Mahito/Vox/Pierrot got their 6 extra poses each, all seven visitors the `surprised` + `shy` heads (`[surprised]`/`[shy]`/`[sad]` tags);
+  real goose (`ACTORS` in data/meetings.js) replaces the placeholder, Prank Burrow = park slot `burrow`, Vox's face shows on the lounge TV during his meeting (`{ prop, state }` step).
 - Next (owner priority): park Stage E5 (cups) in `docs/PARK_PLAN.md`. Other care tasks remain on the board.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

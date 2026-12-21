@@ -6,7 +6,7 @@ import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { meetings } from '../systems/meetings.js';
 import { friends } from '../systems/friends.js';
-import { MEETINGS, TV_SHOWS } from '../data/meetings.js';
+import { MEETINGS, ACTORS, TV_SHOWS } from '../data/meetings.js';
 import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 import { standScale } from './visitors.js';
@@ -15,23 +15,7 @@ import { toast } from '../ui/toast.js';
 
 const CHECK_MS = 3000;
 const HOLD = { meeting: true };
-const GOOSE = 'goose-placeholder';
-const GOOSE_SIZE = 0.75;          // next to Lara's height
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-/** A plain code-drawn goose until real art exists (art wishlist). Faces left. */
-function gooseTexture(sc) {
-  if (sc.textures.exists(GOOSE)) return;
-  const g = sc.make.graphics({ x: 0, y: 0, add: false });
-  g.fillStyle(0xf4a340).fillRect(52, 92, 5, 16).fillRect(66, 92, 5, 16).fillRect(46, 106, 14, 4).fillRect(60, 106, 14, 4);
-  g.fillStyle(0xfdfbf7).lineStyle(3, 0xbdb3c8).fillEllipse(68, 74, 76, 44).strokeEllipse(68, 74, 76, 44);
-  g.fillStyle(0xe9e3ee).fillEllipse(80, 70, 40, 20);
-  g.fillStyle(0xfdfbf7).fillRoundedRect(26, 18, 14, 58, 7).fillCircle(32, 18, 13).lineStyle(3, 0xbdb3c8).strokeCircle(32, 18, 13);
-  g.fillStyle(0xf4a340).fillTriangle(8, 20, 22, 14, 22, 26);
-  g.fillStyle(0x3a2a3a).fillCircle(28, 15, 2.6);
-  g.generateTexture(GOOSE, 112, 112);
-  g.destroy();
-}
 
 export class MeetingScenes {
   constructor(room) {
@@ -74,6 +58,7 @@ export class MeetingScenes {
   imagesOf(m) {
     const keys = [];
     for (const s of m.steps) if (s.actor && VISITORS[s.actor]) keys.push(...Object.values(VISITORS[s.actor].sprites), VISITORS[s.actor].portrait);
+    for (const s of m.steps) if (s.actor && ACTORS[s.actor]) keys.push(...Object.values(ACTORS[s.actor].sprites));
     for (const s of m.steps) if (s.fx) keys.push(`fx/${s.fx}`);
     return keys;
   }
@@ -96,6 +81,7 @@ export class MeetingScenes {
     } finally {
       this.layer?.remove(); this.layer = null;
       closePanel();
+      for (const s of m.steps) if (s.prop) sc.props.setState(s.prop, null);
       for (const [key, a] of Object.entries(this.actors)) { delete this.actors[key]; sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() }); }
       if (sc.brain.busyWith(HOLD)) sc.brain.setPlan([{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 2000 }]);
       this.running = null;
@@ -104,16 +90,15 @@ export class MeetingScenes {
     }
   }
 
-  spriteKey(actor, name) { return name === 'goose' ? GOOSE : VISITORS[actor]?.sprites[name] || VISITORS[actor]?.sprites.idle; }
+  spriteKey(actor, name) { const sp = (VISITORS[actor] || ACTORS[actor])?.sprites; return sp?.[name] || sp?.idle; }
 
-  /** Visitors keep the standing scale for every picture (seated ones stay shorter); the goose scales by its own picture. */
+  /** Visitors keep the standing scale for every picture (seated ones stay shorter); extras like the goose scale by their own picture (all their pictures are the same height). */
   scaleOf(actor, size, img, y) { return VISITORS[actor] ? standScale(this.room, actor, size, y) : (size * this.room.props.laraHeightAt(y)) / img.height; }
-  sizeOf(actor, s) { return s.size ?? (actor === 'goose' ? GOOSE_SIZE : VISITORS[actor]?.size ?? 1); }
+  sizeOf(actor, s) { return s.size ?? (VISITORS[actor] || ACTORS[actor])?.size ?? 1; }
 
   async step(s) {
     const sc = this.room, L = sc.lara;
     if (s.actor) {
-      if (s.sprite === 'goose') gooseTexture(sc);
       const [x, y] = s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
       img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), img, y)).setTint(sc.props.tintColor ?? 0xffffff);
       img.setData('size', this.sizeOf(s.actor, s));
@@ -133,6 +118,9 @@ export class MeetingScenes {
       if (s.to) a.setFlipX(s.to[0] > a.x);
       sc.tweens.add({ targets: a, x: s.to?.[0] ?? a.x, y: s.to?.[1] ?? a.y, alpha: 0, duration: s.to ? 1300 : 500, onComplete: () => a.destroy() });
       await wait(s.to ? 900 : 500);
+    } else if (s.prop) {
+      sc.props.setState(s.prop, s.state);
+      await wait(200);
     } else if (s.say) {
       const v = VISITORS[s.say];
       openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(s.say), max: FRIENDSHIP.max });
@@ -221,7 +209,7 @@ export class MeetingScenes {
         navigator.vibrate?.(10);
         if (target) {
           const away = Math.sign(target.x - L.x) || 1;
-          target.setFlipX(away > 0);
+          if (s.turn !== false) target.setFlipX(away > 0);
           sc.tweens.add({ targets: target, x: target.x + away * 26, y: target.y - 2, duration: 220, ease: 'Quad.easeOut' });
           if (n < s.bark) sc.fx('surprise_bubble', { x: target.x, y: target.y - target.displayHeight }, 0.8);
         }

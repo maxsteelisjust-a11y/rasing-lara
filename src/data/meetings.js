@@ -8,17 +8,19 @@
 //     and tapping it starts the scene), gate (Lara was stopped at the exit to this place), prop (Daddy tapped this
 //     furniture action, e.g. 'tv'), friend ({ id, hearts }: another visitor's friendship).
 //   steps = the little scene, in order:
-//     { actor, sprite, at, fx }   someone appears (sprite = a visitors.js sprite name, or 'goose' = placeholder goose)
+//     { prop, state }             a furniture piece shows one of its states (data/furniture.js `states`; state null = normal again)
+//     { actor, sprite, at, fx }   someone appears (sprite = a visitors.js sprite name; the goose = ACTORS below)
 //     { sprite: { actor, name } } an actor changes picture        { leave: actor, to }   an actor walks off and fades
 //     { say: actor, lines, mood }  dialogue panel (mood = head for the lines, default neutral; '[happy] …' tags one line)                  { lara: pose, ms, line }   Lara poses (and speaks)
 //     { walk: [x, y] }            Lara trots somewhere             { fx, at }   an effect ('lara' = over her)
 //     { trail: [[x, y], ...], tip }   tiny minigame: tap each paw print in turn, Lara sniffs along the trail
-//     { bark: n, at: actor, tip }     tiny minigame: tap n times, Lara barks and the actor hops back
+//     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her)
 //     { wait: ms }
 //   result = { unlock (visitor), from: 'today' | 'tomorrow' (when they start visiting), points (a first heart), coins,
 //     home (a HOMES id: their place, pinned on the Map), note (diary line) }.
 // HOMES: each visitor's home zone. zone = the place it is in (null = not built yet: the Map shows it as "soon"),
 //   spot = where Lara arrives when Daddy jumps there from the Map.
+// ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left.
 // TV_SHOWS: what the lounge TV shows when nothing special happens.
 export const HOMES = {
   gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: null, note: 'deep in the woods, later' },
@@ -26,6 +28,10 @@ export const HOMES = {
   lara_live:      { name: 'Lara Live studio', icon: '📺', zone: null, note: 'a TV-set place, later' },
   glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: null, note: 'a studio of glowing screens, later' },
   moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: null, note: 'found from the park, later' },
+};
+
+export const ACTORS = {
+  goose: { size: 0.75, sprites: { honk: 'visitors/goose_honk', waddle: 'visitors/goose_waddle' } },
 };
 
 export const TV_SHOWS = ['📺 A cooking show. Lara drools a little.', '📺 Cartoon puppies! Lara tilts her head.', '📺 The weather: sunny, with a chance of treats.',
@@ -54,7 +60,7 @@ export const MEETINGS = {
       { trail: [[300, 600], [440, 560], [540, 480], [600, 430]], tip: 'Follow the paw prints! Tap each one 🐾' },
       { fx: 'mahito_smoke', at: [660, 360] },
       { actor: 'mahito', sprite: 'wave', at: [660, 392] },
-      { say: 'mahito', lines: ['Hee hee! You found me, little one. Slowly.', 'I only borrowed your toy. A tiny bit.', 'I made it bouncier. See? Much better.', 'I\'m Mahito. You\'re fun. Can I poke you?'] },
+      { say: 'mahito', lines: ['[surprised] Oh! You found me, little one. Slowly.', 'I only borrowed your toy. A tiny bit.', 'I made it bouncier. See? Much better.', 'I\'m Mahito. You\'re fun. Can I poke you?'] },
       { sprite: { actor: 'mahito', name: 'gift' } },
       { lara: 'happy', ms: 700, line: 'My toy!' },
       { say: 'mahito', mood: 'happy', lines: ['Come play again. I live in that burrow. Hee hee.'] },
@@ -66,13 +72,16 @@ export const MEETINGS = {
     who: 'vox', kind: 'arrives', hint: 'The lounge TV has been fuzzy lately…', at: [258, 400],
     trigger: { prop: 'tv', day: 4 },
     steps: [
+      { prop: 'tv', state: 'vox' },
+      { wait: 700 },
       { fx: 'vox_glitch', at: [258, 400] },
       { actor: 'vox', sprite: 'glitch', at: [258, 446], size: 1.1 },
       { lara: 'tilt', ms: 800, line: '?!' },
-      { say: 'vox', lines: ['Bzzt! Testing, testing… ah, there you are, darling.', 'You, my dear, have star quality. Barely.', 'I\'m Vox. And you are going to be on Lara Live!', 'Meet me in the park tomorrow. Bring your best smile.'] },
+      { say: 'vox', lines: ['[surprised] Bzzt! Testing, testing… ah, there you are, darling.', 'You, my dear, have star quality. Barely.', 'I\'m Vox. And you are going to be on Lara Live!', 'Meet me in the park tomorrow. Bring your best smile.'] },
       { sprite: { actor: 'vox', name: 'idle' } },
       { lara: 'happy', ms: 600, line: 'Woof woof!' },
       { leave: 'vox', fx: 'vox_glitch' },
+      { prop: 'tv', state: null },
     ],
     result: { unlock: 'vox', from: 'tomorrow', points: 10, coins: 15, home: 'lara_live', note: 'Vox appeared on the lounge TV! He will be in the park from tomorrow.' },
   },
@@ -83,11 +92,12 @@ export const MEETINGS = {
     trigger: { zone: 'park', day: 3 },
     steps: [
       { actor: 'pierrot', sprite: 'idle', at: [520, 336] },
-      { actor: 'goose', sprite: 'goose', at: [596, 352] },
+      { actor: 'goose', sprite: 'honk', at: [596, 352] },
       { lara: 'tilt', ms: 700, line: 'HONK?' },
-      { say: 'pierrot', lines: ['*holds his hat, the goose honks at him* 💦', '*looks at you, hopeful, never blinking* …Help?'] },
+      { say: 'pierrot', lines: ['[surprised] *holds his hat, the goose honks at him* 💦', '*looks at you, hopeful, never blinking* …Help?'] },
       { walk: [470, 388] },
-      { bark: 4, at: 'goose', tip: 'Tap to bark! Shoo the grumpy goose 🐶' },
+      { bark: 4, at: 'goose', turn: false, tip: 'Tap to bark! Shoo the grumpy goose 🐶' },
+      { sprite: { actor: 'goose', name: 'waddle' } },
       { leave: 'goose', to: [780, 330] },
       { sprite: { actor: 'pierrot', name: 'wave' } },
       { say: 'pierrot', mood: 'happy', lines: ['*a deep, grateful bow* ✨', '*offers a pretend flower* 🌸 …Thank you, little star.', '*grips your paw gently and will not let go* …Stay?', '*mimes a tent and a moon* 🎪 🌙 …Someday.'] },
@@ -105,12 +115,12 @@ export const MEETINGS = {
       { actor: 'smg4', sprite: 'startled', at: [470, 470] },
       { fx: 'smg4_buffer', at: [470, 420] },
       { lara: 'tilt', ms: 800, line: '?!' },
-      { say: 'smg4', mood: 'annoyed', lines: ['Whoa, whoa, nobody touch the park! It\'s buffering.', 'Come on, come on… damn it, why now?'] },
+      { say: 'smg4', mood: 'surprised', lines: ['Whoa, whoa, nobody touch the park! It\'s buffering.', 'Come on, come on… damn it, why now?'] },
       { walk: [390, 520] },
       { bark: 3, at: 'smg4', tip: 'Tap to bark! Wake the park back up 🐶' },
       { fx: 'smg4_flash', at: [470, 420] },
       { sprite: { actor: 'smg4', name: 'surprised' } },
-      { say: 'smg4', lines: ['…Oh. Hi. A dog. A very fluffy dog.', 'You fixed it? With a bark?! Okay, you\'re in the video.'] },
+      { say: 'smg4', lines: ['[surprised] …Oh. Hi. A dog. A very fluffy dog.', 'You fixed it? With a bark?! Okay, you\'re in the video.'] },
       { sprite: { actor: 'smg4', name: 'wave' } },
       { lara: 'happy', ms: 600, line: 'Woof!' },
       { say: 'smg4', mood: 'happy', lines: ['I\'m SMG4. I make videos. Mostly of friends being idiots.', 'Mario\'s off eating spaghetti. Be right back. Actually, don\'t wait.', 'Find me in the park in the afternoon. Bring snacks!'] },

@@ -1,15 +1,17 @@
 // Dialogue panel (DESIGN §7, look of docs/reference/visitor_speech_bubbles.jpg): a framed cream panel at the bottom
 // with the visitor's portrait, name and hearts, a pastel speech bubble (tap to go on) and choice buttons. A clear layer
 // behind it keeps taps off the room while it is open. Promise based: await say(lines, mood), await choose(options).
-// Head: the visitor's pixel head shows the mood of each line (head_<id>_neutral / _happy / _annoyed); a line can carry
+// Head: the visitor's pixel head shows the mood of each line (head_<id>_neutral / _happy / _annoyed / _surprised / _shy); a line can carry
 // its own mood tag ('[annoyed] Ugh…'); a missing mood falls back to neutral, then to the portrait.
 import { url, info } from '../core/assets.js';
 
-const TAG = /^\[(neutral|happy|annoyed)\]\s*/;
+const TAG = /^\[(neutral|happy|annoyed|surprised|shy|sad)\]\s*/;
+const ALIAS = { sad: 'shy' };   // one shy / sad picture serves both
 let el = null, head = null, portrait = null;
 
 /** Show the head for a mood (neutral if that mood has no picture, the portrait if there is no head at all). */
 function setMood(mood) {
+  mood = ALIAS[mood] || mood;
   const img = el?.querySelector('.portrait');
   if (!img) return;
   const key = [head && `${head}_${mood}`, head && `${head}_neutral`].find((k) => k && info(k));

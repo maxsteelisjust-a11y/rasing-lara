@@ -13,14 +13,14 @@
 //   any of the standard moments: idle talk wave celebrate sulk gift laugh shy surprised liked disliked play pet sit sleepy bye
 //   (+ their own signatures). A moment a visitor has no picture for falls back along MOMENT_FALLBACK, then stays standing.
 // MOODS: which dialogue head (head_<id>_<mood>, ui/dialogue.js) each kind of line shows. A single line can pick its own
-// mood with a tag at its start: '[annoyed] Ugh, the signal…' (neutral when a mood has no picture).
-export const MOODS = { greet: 'happy', chat: 'neutral', again: 'neutral', hungry: 'neutral', sleepy: 'neutral', liked: 'happy', ok: 'neutral',
-  disliked: 'annoyed', giftAgain: 'neutral', playStart: 'happy', playDone: 'happy', playAgain: 'neutral', bye: 'happy', away: 'neutral',
+// mood with a tag at its start: '[annoyed] Ugh, the signal…'. Moods: neutral happy annoyed surprised shy (= sad); neutral when a mood has no picture.
+export const MOODS = { greet: 'happy', chat: 'neutral', again: 'neutral', hungry: 'surprised', sleepy: 'neutral', liked: 'happy', ok: 'neutral',
+  disliked: 'annoyed', giftAgain: 'shy', playStart: 'happy', playDone: 'happy', playAgain: 'neutral', bye: 'happy', away: 'neutral',
   ask: 'neutral', hint: 'neutral', done: 'happy', heart: 'happy' };
 
 export const MOMENTS = { greet: 'wave', chat: 'talk', again: 'shy', giftAgain: 'shy', sleepy: 'sleepy', hungry: 'surprised',
   liked: 'liked', disliked: 'disliked', playDone: 'laugh', bye: 'bye', done: 'celebrate', heart: 'celebrate' };
-export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'sulk'], laugh: ['celebrate'], bye: ['wave'], play: ['throw'] };
+export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'sulk'], laugh: ['celebrate'], bye: ['wave'], play: ['throw'], talk: ['wave'], sleepy: ['sit'] };
 
 export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
 
@@ -28,7 +28,7 @@ export const VISITORS = {
   gojo: {
     name: 'Gojo', zone: 'park', hours: [9 * 60, 19 * 60], spot: [140, 444], size: 1.9,
     portrait: 'visitors/friend58_gojo', head: 'visitors/head_gojo', bubble: '#e6f2ff',
-    sprites: { idle: 'visitors/gojo', wave: 'visitors/gojo_wave', throw: 'visitors/gojo_throw_orb', celebrate: 'visitors/gojo_celebrate', pet: 'visitors/gojo_crouch_pet' },
+    sprites: { idle: 'visitors/gojo', sulk: 'visitors/gojo_sulk', shy: 'visitors/gojo_shy', surprised: 'visitors/gojo_surprised', liked: 'visitors/gojo_liked', disliked: 'visitors/gojo_disliked', sit: 'visitors/gojo_sit', wave: 'visitors/gojo_wave', throw: 'visitors/gojo_throw_orb', celebrate: 'visitors/gojo_celebrate', pet: 'visitors/gojo_crouch_pet' },
     play: { kind: 'orb', label: 'Orb fetch' },
     likes: ['treats', 'honey', 'biscuit'], dislikes: ['carrot', 'chicken'],
     lines: {
@@ -75,7 +75,7 @@ export const VISITORS = {
   mahito: {
     name: 'Mahito', zone: 'park', hours: [14 * 60, 21 * 60], spot: [648, 392], size: 1.9,
     portrait: 'visitors/friend58_mahito', head: 'visitors/head_mahito', bubble: '#e9f5e6',
-    sprites: { idle: 'visitors/mahito_smirk', wave: 'visitors/mahito_laugh', celebrate: 'visitors/mahito_laugh', gift: 'visitors/mahito_offer_gift', plush: 'visitors/mahito_hold_plush' },
+    sprites: { idle: 'visitors/mahito_smirk', sulk: 'visitors/mahito_sulk', shy: 'visitors/mahito_shy', surprised: 'visitors/mahito_surprised', liked: 'visitors/mahito_liked', disliked: 'visitors/mahito_disliked', sit: 'visitors/mahito_sit', wave: 'visitors/mahito_laugh', celebrate: 'visitors/mahito_laugh', gift: 'visitors/mahito_offer_gift', plush: 'visitors/mahito_hold_plush' },
     likes: ['berries', 'pumpkin', 'bone'], dislikes: ['rice', 'water'],
     lines: {
       greet: ['Hee hee. Oh, it\'s you. I was getting bored.', 'Little one! I moved a pebble. You\'ll never find it.', 'Ooh, a fluffy thing. Hold still. I just want to look.'],
@@ -97,7 +97,7 @@ export const VISITORS = {
   vox: {
     name: 'Vox', zone: 'park', hours: [10 * 60, 17 * 60], spot: [500, 580], size: 2.0,
     portrait: 'visitors/friend58_vox', head: 'visitors/head_vox', bubble: '#fff1dc',
-    sprites: { idle: 'visitors/vox_smug', wave: 'visitors/vox_smug', celebrate: 'visitors/vox_shop', glitch: 'visitors/vox_glitch', annoyed: 'visitors/vox_angry' },
+    sprites: { idle: 'visitors/vox_smug', talk: 'visitors/vox_talk', shy: 'visitors/vox_shy', surprised: 'visitors/vox_surprised', liked: 'visitors/vox_liked', disliked: 'visitors/vox_disliked', sit: 'visitors/vox_sit', wave: 'visitors/vox_smug', celebrate: 'visitors/vox_shop', glitch: 'visitors/vox_glitch', annoyed: 'visitors/vox_angry' },
     likes: ['honey', 'pupmilk', 'treats'], dislikes: ['flour', 'egg'],
     lines: {
       greet: ['Darling! My favourite guest star has arrived. Late, but fine.', 'Lara Live starts in five! Smile, darling. Look expensive.', 'You, my dear, have star quality. Barely. I\'m working on it.'],
@@ -119,7 +119,7 @@ export const VISITORS = {
   pierrot: {
     name: 'Pierrot', zone: 'park', hours: [17 * 60, 22 * 60], spot: [500, 350], size: 1.9,
     portrait: 'visitors/friend58_pierrot', head: 'visitors/head_pierrot', bubble: '#ffe8ee',
-    sprites: { idle: 'visitors/pierrot', wave: 'visitors/pierrot_bow', celebrate: 'visitors/pierrot_juggle', gift: 'visitors/pierrot_offer_gift', bye: 'visitors/pierrot_farewell' },
+    sprites: { idle: 'visitors/pierrot', sulk: 'visitors/pierrot_sulk', shy: 'visitors/pierrot_shy', surprised: 'visitors/pierrot_surprised', liked: 'visitors/pierrot_liked', disliked: 'visitors/pierrot_disliked', sit: 'visitors/pierrot_sit', wave: 'visitors/pierrot_bow', celebrate: 'visitors/pierrot_juggle', gift: 'visitors/pierrot_offer_gift', bye: 'visitors/pierrot_farewell' },
     likes: ['berries', 'biscuit', 'honey'], dislikes: ['chicken', 'carrot'],
     lines: {
       greet: ['*appears right behind you, tips his hat* …Hello, little star.', '*a deep bow, never looking away* 🌸 ♥', '*waves both hands, grinning a little too wide* ✨'],

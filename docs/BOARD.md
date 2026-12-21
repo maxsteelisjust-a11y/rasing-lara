@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Process Tier 2 poses, extra heads and E4b meeting art — wire poses/heads, real goose, Prank Burrow, Vox TV state (21 Dec)
+- [x] [Claude] Process Tier 2 poses, extra heads and E4b meeting art — wired (21 Dec)
 - [x] [Astra] E4b meeting art: grumpy goose (2 poses), Prank Burrow and optional Vox TV glitch state — source staged in `assets/incoming/e4b_meetings/` (21 Dec); Claude to process
 - [x] [Astra] 14 additional visitor dialogue heads (7 visitors × surprised/shy-sad) — source staged in `assets/incoming/visitor_dialogue_heads_extra/` (21 Dec); Claude to slice/register and connect moods
 - [x] [Astra] Visitor pose kit Tier 1: Pomni solo + Jax solo + SMG4 — 54 standard pose sources across all 9 sheets staged in `assets/incoming/visitor_poses_round1/`, `visitor_poses_round2/` and `visitor_poses_round3/`; Claude to slice/process (21 Dec)
