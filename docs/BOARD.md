@@ -10,7 +10,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Approved extras (owner yes 21 Dec 2026), each its own task, after the circus. Spec in DESIGN section 18, art in the wishlist. Do not start a block until its art is processed: Christmas present (18.5) · park animals (18.2) · visitor costumes (18.4) + decorations (18.3) · group events (18.6) · house upgrades (18.1)
 - [x] [Claude] Park Stage E5: cups (stage show, 3 rounds, rosettes, prizes, tier gates) — done 21 Dec 2026, save v17; stage/judge/crowd art on the wishlist
 - [x] [Claude] Cleanup audit (deletes nothing): asset-usage trace + UI screenshot review → `docs/CLEANUP_REPORT.md` — done 21 Dec 2026, `tools/trace_assets.mjs`; plan in `docs/CLEANUP_PLAN.md`
-- [ ] [Claude] Cleanup removal (claimed 21 Dec 2026, owner approved A1, A2 except items/, park_priority, 5 README-only inbox folders; Quests tab dropped later in Small UI fixes) — was: Clean session (CLEANUP_PLAN step 2): **waits for the owner's answers** at the end of `docs/CLEANUP_REPORT.md` (A1, A2 picks, F, park_priority, Quests tab)
+- [x] [Claude] Cleanup removal — done 21 Dec 2026: 4 commits (5 inbox folders, `park_priority/`, group A1, group A2 without `items/`), manifest 672 → 609; the Quests tab goes in "Small UI fixes"
 - [x] [Claude] Process Tier 2 poses, extra heads and E4b meeting art — wired (21 Dec)
 - [x] [Astra] E4b meeting art: grumpy goose (2 poses), Prank Burrow and optional Vox TV glitch state — source staged in `assets/incoming/e4b_meetings/` (21 Dec); Claude to process
 - [x] [Astra] 14 additional visitor dialogue heads (7 visitors × surprised/shy-sad) — source staged in `assets/incoming/visitor_dialogue_heads_extra/` (21 Dec); Claude to slice/register and connect moods

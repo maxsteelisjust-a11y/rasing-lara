@@ -12,6 +12,16 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude · Cleanup removal (owner approved the audit)
+Did: four commits, each with its list written into `docs/CLEANUP_PLAN.md` first. (1) removed the 5 README-only inbox folders and fixed two stale inbox README lines; (2) removed
+`assets/incoming/park_priority/`; (3) removed group A1 (28 files: 12 dark collars, 9 old room paintings, raw `fx/effects`, `lara/blink`, 5 unused copies) and fixed two code comments + the
+CLAUDE.md collar line; (4) removed group A2 **except `assets/items/`** (35 files: old pixel furniture, early park sketches, six old need icons, old Vox/Mahito sprites) and updated the park-plan
+and DESIGN art notes. Manifest rebuilt each time: 672 -> 609 images. Kept as the owner said: all `items/`, F, B, `moonlit_circus_approaches/`. Git history was not touched.
+Tested: after every commit the manifest rebuild and `tools/test_save_migration.mjs` (pass). After 2 and 3, all 7 places by day and night at 360x820 and 412x880 (0 errors). After 3 and 4 the full
+`tools/trace_assets.mjs --check`: the same 379 images load as before the removal, 0 404s, no game errors. `tools/test_play_build.mjs` was not run (esbuild is not installed in this sandbox).
+Open: Quests tab + the other UI notes are in the "Small UI fixes" board task. Lara's size stays unlocked until after the screen fix.
+Art needed: none.
+
 ## 2026-12-21 · Claude · Trim CLAUDE status (docs only)
 Did: moved the 21 oldest Status entries from CLAUDE.md into new `docs/STATUS_HISTORY.md`, word for word, oldest first. CLAUDE.md keeps the newest 6 entries, a pointer line above them, and the two pinned lines (Next, Playable build) unchanged at the end. Rule 9 reworded (add your entry above the pinned lines; past 8 entries, move the oldest to the history file).
 Tested: counted entries: 27 originally = 21 in history + 6 kept. No code touched.

@@ -107,5 +107,8 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Cleanup audit (21 Dec 2026, Claude): **nothing deleted.** `tools/trace_assets.mjs` walks every screen at 412x880: 379 of 672 images load, 0 404s, 0 game errors.
   `docs/CLEANUP_REPORT.md` sorts the other 293 (A1 very likely dead 28, A2 old pixel art 75, F decor stock 38, B planned 118, built names 20, mid-play 14), lists
   inbox folders ready to go (5 README-only + `park_priority/` after OK) and 10 UI notes (edge signs cut off, stale Quests tab…; bands + visitor overlap are in "Screen fill + exits"). Clean session waits for the owner.
+- Cleanup removal (21 Dec 2026, Claude): owner approved, so **63 images + 6 inbox folders are gone** (git history keeps them): 5 processed inbox folders, `park_priority/`,
+  A1 (28: dark collars, old room paintings…) and A2 without `items/` (35: old pixel furniture, early park sketches, old need icons, old Vox/Mahito sprites). Kept: all `items/`
+  pictures (future toys/foods), F (decor stock), B (later stages), `moonlit_circus_approaches/`. Manifest 672 → 609 images; trace: same 379 images load, 0 404s, no errors.
 - Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels; circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

@@ -1,4 +1,5 @@
 # Cleanup audit report (21 Dec 2026, Claude): nothing was deleted
+> **Update, same day:** the owner approved this report and the removal was done (see `docs/CLEANUP_PLAN.md`, "Removal session"): inbox folders, A1, and A2 except `items/` are gone; F, B, `items/` stay. The lists below describe the state **before** the removal.
 Follows `docs/CLEANUP_PLAN.md` step 1. **Nothing was removed or changed in the game.** This report lists what looks unused, so the owner
 can say yes or no before the clean session (step 2).
 
