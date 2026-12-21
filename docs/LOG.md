@@ -27,6 +27,18 @@ Open: the clean session (CLEANUP_PLAN step 2) waits for the owner's 5 answers at
 For Astra: nothing to do; the art inbox folders listed in the report can be cleared in the clean session.
 Art needed: none new (the portrait room art and the lounge "Cards" dock icon are already on the wishlist).
 
+## 2026-12-21 · Claude (chat) · Main phone = Wave 10 (docs only)
+Did: owner clarified the Wave 10 is the player's phone and the main target; the owner's Samsung S26 Ultra is second. CLAUDE rule 8, the playbook and the board task now say: test 360x820 first, then 412x880, Wave 10 wins on conflict, keep effects light.
+Art needed: none now
+
+## 2026-12-21 · Claude (chat) · Wave 10 phone noted (docs only)
+Did: second target phone = a friend's Blackview Wave 10 (720x1640, 20.5:9, 6.88 in, 120 Hz, entry-level chip). CLAUDE rule 8 also tests 360x820; "Screen fill + exits" must look right on both; playbook points to the 1080x2400 art size already in ART_GUIDE.
+Art needed: none now
+
+## 2026-12-21 · Claude (chat) · Screen fill + exits planned (docs only)
+Did: owner screenshots show empty bands above and below the square room art on tall phones. Added the board task "Screen fill + exits" (code-only fix, no art) and a wishlist entry for portrait 1080x1920 room art later (park first, not requested yet). Nothing built.
+Art needed: none now
+
 ## 2026-12-21 · Claude · Moonlit Circus (small): Tent Gate, Stage, Pomni + Jax, circus cups
 Did: **Art:** Astra's Tent Gate + Stage → `rooms/circus_tent_gate` / `circus_stage` (1024 webp), inbox folder removed, manifest rebuilt. **Zones:** `circus_gate` + `circus_stage` in `data/zones.js` (one fixed
 lighting via a new `sky` field instead of the clock; `map: false`; entries by fade). They **open when Pierrot has 2 hearts** (`opens`, new `systems/places.js`): a "🎪 Circus" sign appears in the park (toast when it

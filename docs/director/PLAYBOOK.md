@@ -26,7 +26,7 @@ The owner's other things (decisions, questions) go before or after, kept short. 
 - Owner decisions beat earlier docs. When something changes, update the docs the same turn.
 
 ## The path we are moving towards (full table: DESIGN section 15)
-Cups (done) > Moonlit Circus + Pomni and Jax (now) > card duels (engine, AI, practice with Gojo) > remaining care features (potty, sleep, petting, sickness, egg hatch, ages)
+Cups and Moonlit Circus small (done 21 Dec) > cleanup audit + screen fill and exits (now) > approved extras (art first) > card duels (engine, AI, practice with Gojo) > remaining care features (potty, sleep, petting, sickness, egg hatch, ages)
 > garden and cooking > town (shops, jobs, packs) > trails and more visitors > polish and the Android APK. Home stays the heart: everything outside earns things that come back home.
 
 ## Old ideas vs new ideas (checked 21 Dec 2026, nothing conflicts any more)
@@ -42,7 +42,7 @@ Cups (done) > Moonlit Circus + Pomni and Jax (now) > card duels (engine, AI, pra
 
 ## Every Code prompt starts the same way
 "Read CLAUDE.md, docs/TEAM.md, pull, read the newest LOG. Claim <task> on the board." and ends with
-"Test at 412x880 with screenshots, commit to main, update Status + LOG + wishlist, end with Art needed."
+"Test with screenshots (sizes per CLAUDE.md rule 8: 360x820 first, then 412x880), commit to main, update Status + LOG + wishlist, end with Art needed."
 
 ## Which model for which job (owner confirmed 21 Dec 2026: Opus stays for major mechanics)
 | Job | Model + effort |
@@ -60,8 +60,8 @@ Note: park Stage E5 (cups) was started on Sonnet; if it turns out buggy, the fix
 DONE: park E1-E4b (park, training, dig + cards, Gojo, meeting events) · dialogue head icons · visitor pose kit Tier 1 and Tier 2 processed ·
 SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art processed.
 - [x] **Done 21 Dec, Code:** park Stage E5, the dog-show cups (see LOG; stage, judge and crowd art are on the wishlist).
-- [ ] **Next, Code, Sonnet High:** the Moonlit Circus (small zone = Tent Gate + Stage; art is staged in `assets/incoming/moonlit_circus_*`), the
-  Pomni + Jax meeting and circus cups. Process the circus art first. Pomni and Jax already have all their poses.
+- [x] **Done 21 Dec, Code:** Moonlit Circus small (Tent Gate + Stage, Pomni + Jax meeting, circus cups). Lantern Lane and Willow Bridge art is staged for later growth.
+- [ ] **Next, Code, Sonnet Medium:** Screen fill + exits (board task; no art). Can run beside the cleanup audit.
 - [ ] **Christmas present (owner wants it small, ideally by 25 Dec; waiting for the owner's go):** art list in docs/ART_WISHLIST.md "Christmas present", scope in DESIGN 18.5. Astra art first, then Code (Sonnet Medium). If there is no time, ship it as a New Year surprise.
 - [ ] **Approved extras (DESIGN 18), in this order, each its own Code session:** park animals as friends (Sonnet High) > visitor costumes + visitor decorations, per visitor as hearts allow (Sonnet High) > group events (Sonnet High) > house upgrades (Sonnet High; the balcony needs the garden). Art for each is in the wishlist; give Astra one block at a time, only when the owner says.
 - [ ] **Cleanup audit, Code, Sonnet Medium (after E5, deletes nothing):** see `docs/CLEANUP_PLAN.md`; then a second small session removes only what you approve.
@@ -78,6 +78,7 @@ SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art pr
 > Read CLAUDE.md, docs/TEAM.md, pull, read the newest LOG. Claim "Park Stage E5: cups" on the board. Do ONLY stage E5 in docs/PARK_PLAN.md (cups, DESIGN 5.2): stage show, 3 rounds, rosettes, prizes, tier gates on skill levels. Put numbers in `src/data/economy.js` and content as data. Test at 412x880 with screenshots, commit to main, update Status + LOG + wishlist, end with "Art needed".
 
 ## Decisions the owner has made (so no helper asks again)
+- **Screen size (21 Dec):** square room art leaves empty bands on tall phones (about 9:16). Stretching is never used (blurs the art). Now: fill bands + easier exits + smaller visitors in code (board task, Sonnet Medium, no art). Phones: MAIN = the player's Blackview Wave 10 (720x1640, 20.5:9, entry-level chip: keep effects light, test 360x820 first), second = owner's Samsung S26 Ultra (about 19.5:9, test 412x880). When they conflict the Wave 10 wins (CLAUDE rule 8). Later: portrait 1080x2400 room art (ART_GUIDE) from Astra, one room at a time, park first (ART_WISHLIST). Open: after playing the code fix, decide if Lara and props should also shrink a bit.
 - Cards: **no elements**; rarity Common / Rare / Epic / Legendary; Legendary = the seven visitors plus Moon Sprite and Daddy's Warm Hug (docs/CARDS.md).
 - Visitors are met through **events** (DESIGN 7.1), not just by turning up; the Moonlit Circus (DESIGN 7.2) can be built small first.
 - **Tone (20 Dec):** characters keep their original edge: rude, smug, sarcastic, crude humour and in-character swearing are fine; Pierrot is
