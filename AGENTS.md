@@ -3,6 +3,8 @@ Start with `docs/TEAM.md` (vision, how we work together), then `CLAUDE.md` (rule
 apply to every helper), then `docs/BOARD.md` (claim a task before starting) and the newest entries
 in `docs/LOG.md`. Add a log entry when you finish a session.
 
+Skip `docs/director/`: private notes for the Claude chat, not for helpers.
+
 ## Extra notes for ChatGPT / Codex helpers (Astra)
 - **Your usage is separate from Claude's.** Each helper draws on its own plan. Keep sessions short and
   focused: one task from `docs/BOARD.md`, then stop. Don't re-read the whole repo; read only the files

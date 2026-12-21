@@ -12,8 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Approved extras recorded; planning notes made private (docs only)
+Did: owner said yes to house upgrades, park animals as friends, visitor decorations, visitor costumes, a small Christmas present event and group events: written up as DESIGN section 18, roadmap rows 4c and 6, and an "Approved extras" block in `docs/ART_WISHLIST.md`. Claude-chat planning notes moved into `docs/director/` (helpers skip that folder; CLAUDE.md and AGENTS.md say so).
+Tested: n/a. Open: nothing is claimed yet; art for each block waits for the owner's go. Art needed: see the wishlist block.
+
 ## 2026-12-21 · Claude (chat) · Director brief + brainstorm (docs only)
-Did: wrote `docs/DIRECTOR_BRIEF.md` (the director role, first-five-minutes checklist, what it owns, red lines, where things are, current focus) and a "Director brainstorm" section in `docs/IDEAS.md` (must-have practical items, engagement ideas, things not to add). CLAUDE.md map line added.
+Did: wrote a private planning note (the director role, first-five-minutes checklist, what it owns, red lines, where things are, current focus) and a brainstorm list (now in the private notes) (must-have practical items, engagement ideas, things not to add). CLAUDE.md map line added.
 Tested: n/a. Open: owner picks which ideas to approve. Art needed: none yet.
 
 ## 2026-12-21 · Claude · Park Stage E5: dog-show cups
@@ -44,7 +48,7 @@ Did: audited for conflicts between old and new ideas. Fixed: DESIGN roadmap now 
 Tested: n/a. Open: owner questions listed in the playbook. Art needed: none.
 
 ## 2026-12-21 · Claude (chat) · Owner playbook brought up to date (docs only)
-Did: queue statuses, current prompts, owner decisions (tone, cards, credits, handoff style), open questions and a fresh-chat starter now live in `docs/OWNER_PLAYBOOK.md`.
+Did: queue statuses, current prompts, owner decisions (tone, cards, credits, handoff style), open questions and a fresh-chat starter now live in a private planning note.
 Tested: n/a. Open: owner decisions under "Open questions". Art needed: none.
 
 ## 2026-12-21 · Astra · E4b meeting art (goose, Prank Burrow, Vox TV)

@@ -76,8 +76,7 @@ docs/reference/       reference images (pose sheets, minigame + dialogue style);
 docs/MINIGAMES.md     minigame engine, mechanics, rating, feedback kit (read before building any minigame)
 docs/CARDS.md         the card game: cards, rarity, duel rules, odds, art list (read before any card work)
 docs/CHARACTERS.md    the seven visitors: personality, likes, never-lists, heart ladders; docs/VOICES.md = line standard (read before ANY visitor text)
-docs/DIRECTOR_BRIEF.md Claude chat's role, first-five-minutes checklist, red lines (read first in any new chat)
-docs/OWNER_PLAYBOOK.md the owner's queue of next steps + paste-ready prompts for Astra and Code
+docs/director/       private planning notes for the Claude chat. Code, Astra and other helpers: skip this folder
 docs/TEAM.md          how helpers work together; docs/BOARD.md tasks, docs/LOG.md diary, docs/IDEAS.md ideas
 ART_GUIDE.md          look, palette, character-vs-world rule, how new art is made and processed
 ```
@@ -153,5 +152,5 @@ Accessories: only pastel pieces that match Light Lara (dark collars collar0–11
   `ECONOMY.cups`, `systems/cups.js`, Cups on the park dock (`ui/cups.js`) → stage show (`ui/cupShow.js`: curtains, judge, crowd, 3 rounds
   of the skill's minigame at the cup's level, rosette scoreboard, results). 2 rosettes win and lift the skill's cap (3 → 6 → 10, `skills.cap`);
   gates = skill level; prize at 3 rosettes; Moon Cup gives Moon Sprite. Stage/judge/crowd are CSS + emoji until art comes. Save v17.
-- Next (roadmap, DESIGN §15): the Moonlit Circus (Tent Gate + Stage art staged), Pomni + Jax meeting, circus cups; see docs/OWNER_PLAYBOOK.md.
+- Next (roadmap, DESIGN §15): the Moonlit Circus (Tent Gate + Stage art staged), Pomni + Jax meeting, circus cups; then the approved extras in DESIGN §18 (see §15).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

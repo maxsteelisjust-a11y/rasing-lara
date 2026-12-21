@@ -447,12 +447,13 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 | **3 Skills** | training framework, Sit/Wait/Paw, Come, Jump | ✔ done (Track, Agility, Dig levels, Swim, Performance later) |
 | **4 Park & visitors** | park, dig spots + card collecting, visitor system, meeting events, seven visitors with poses and head icons | ✔ done, incl. E5 dog-show cups (Pomni + Jax wait for the circus) |
 | **4b Moonlit Circus** | small zone (Tent Gate + Stage), Pomni + Jax meeting, circus minigames and cups, Pierrot's story | **next** (art staged) |
+| **4c Living world** | park animals as friends, visitor costumes + decorations, group events (DESIGN 18) | approved, after the circus |
 | **5 Card duels** | B1 duel engine, B2 AI + practice with Gojo, wild duels and cups (B3 packs need the town) | after the circus |
-| **6 Garden & cooking** | crops, tools, recipes | planned |
+| **6 Garden & cooking** | crops, tools, recipes; house upgrades (attic, library nook, balcony garden, DESIGN 18.1) | planned |
 | **7 Town** | shops (Market, Furniture, Atelier, Toys), jobs, packs, Vox's TV purchase meeting | planned |
 | **8 Trails** | exploring, forage, deeper zones, more visitors by data | planned |
 | **9 Polish & APK** | sound, haptics, notifications, Capacitor build | APK installs on Samsung |
-**Rule for any change of plan:** update this table and `docs/OWNER_PLAYBOOK.md` in the same commit.
+**Rule for any change of plan:** update this table in the same commit.
 
 ---
 
@@ -473,3 +474,34 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - Exact order of zone art and which visitor lives in which zone.
 - Does Daddy appear on screen (hand only like `hand62`, or a character)?
 - Additional visitors to add later: use the checklist in `docs/CHARACTERS.md` ("Adding a new visitor"). SMG4 was the first one added that way.
+
+---
+
+## 18. Approved extras (owner said yes, 21 Dec 2026). All are content on existing systems: data first, no new engine
+Order and models: see the roadmap rows 4c and 6. Art for each is listed in `docs/ART_WISHLIST.md`. Never add the data before its art exists (the binder and Friends page show everything).
+
+### 18.1 House upgrades (long goals for coins and friendship)
+Four rooms Daddy can add: **attic nursery**, **library nook**, **balcony garden** (needs the garden), **bigger kitchen** (a restyle of the existing kitchen shell).
+Each is a room in `data/rooms.js` plus a new `data/houseUpgrades.js` table: `{ id, room, price, needs: { hearts?, skill?, item? }, unlocks }`. A "Home upgrades" tab on the Map or Decorate sheet shows what can be built, price, and what is missing.
+Built rooms join the home map and use the shell + slots rule (day/night pair, furniture sized as a share of Lara's height). Start with the nursery and the library nook; they need only coins.
+
+### 18.2 Park animals as friends
+The card animals (bunny, hedgehog, duckling, fox, owl, stag) live in the park as small actors, so the park feels busy. Data: `data/critters.js` `{ id, hours, spots, likes, hearts, card }`.
+They wander and nap, keep their distance, and come closer if Lara is calm and Daddy offers their favourite treat. Three trust steps (watching, sniffing, friend). Becoming friends gives that animal's card once. No fighting, no fleeing forever, nothing is hurt.
+Uses the visitors' actor code (idle, walk, sleep, a heart pop). Critters never talk in the dialogue panel; they use an emoji bubble.
+
+### 18.3 Visitor decorations (friendship rewards for the house)
+One furniture piece per visitor, earned at a heart level (4 by default) and placed through Decorate like any other style: Pierrot's circus corner, SMG4's director's chair, Vox's mini TV studio, Mahito's patchwork cushion, Gojo's star lantern, Pomni's juggling-ball bowl, Jax's carrot-and-prank crate. Data only: add to `data/furniture.js` with `unlock: { visitor, hearts }`.
+
+### 18.4 Visitor costumes for Lara
+One dress-up piece per visitor, earned at a heart level (6 by default): Pomni's jester hat, Jax's bunny ears, Gojo's blindfold-style ribbon, Mahito's patch bow, Vox's TV-glow headset, Pierrot's star hat, SMG4's blue cap. Data only: add to `data/accessories.js` with `unlock: { visitor, hearts }`, pinned on the head anchor for every pose like other accessories. Pastel and cute, matching Light Lara.
+
+### 18.5 Christmas present (small, a surprise gift for the owner)
+Active 20 Dec to 6 Jan from the real date (data: `data/seasons.js` `{ id, from, to, ... }`, so it is the first of many seasonal events). Contents, kept small:
+a decorated tree with a gift pile in the lounge (a furniture slot), soft snowfall over the park (particles), three festive dress-up pieces (hat, scarf, antlers), and one gift for Lara and Daddy on 24 or 25 Dec with a short card that says Merry Christmas (the line is in Lara's voice, one per visitor is optional).
+Nothing is lost if the player misses it; the pieces stay in the wardrobe.
+
+### 18.6 Group events
+Visitors can gather for a short scene when enough of them are friends. They are meetings (`data/meetings.js`) with several actors and a condition like "three visitors at heart 4". First ones:
+**movie night** in the lounge (everyone sits, SMG4's film, Vox on the TV), **picnic** in the park, a small **circus show** (after the circus). Rewards: hearts for everyone, coins, one card or costume.
+Uses the existing visitor `sit`, `happy`, `laugh` poses; the only new art is props (blanket, popcorn bowl). Quarrels between visitors are playful teasing only (duo dynamics in docs/CHARACTERS.md).

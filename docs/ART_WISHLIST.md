@@ -147,3 +147,11 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
   has one trophy picture for all four cups.
 - [ ] Optional: a **park stage prop** (small wooden stage with a cup banner, ~2x Lara wide) to stand in the park as the place you tap to enter, like the training mat.
 
+## Approved extras (owner yes 21 Dec 2026, see DESIGN section 18). NOT started: Astra waits for the owner to say which block. Same style, sizes as a share of Lara's height
+**Christmas present (first, small):** 1 decorated tree with gift pile (furniture, about Lara's height x1.6), 3 dress-up pieces (santa hat, scarf, reindeer antlers, same format as other accessories), 1 wrapped gift box (item) + open version, snow overlay (soft flakes, tileable), optional string lights on the lounge wall.
+**Visitor costumes (7 pieces, one per visitor):** jester hat, bunny ears, ribbon, patch bow, TV-glow headset, star hat, blue cap. Same format and head anchor as existing accessories.
+**Visitor decorations (7 furniture pieces):** circus corner, director's chair, mini TV studio, patchwork cushion, star lantern, juggling-ball bowl, prank crate. Furniture format with one style each.
+**Park animals (6 critters):** bunny, hedgehog, duckling, fox, owl, stag. Each: idle, walk or hop (2 frames), sleep, plus one tiny heart-pop fx shared by all. Small (about 0.5 to 0.8 of Lara).
+**House upgrades:** attic nursery and library nook first (day + night shell each, 4 images), then balcony garden (2 images); the bigger kitchen is a shell restyle (2 images). Furniture for each room later, via the normal slot list.
+**Group events:** only props: picnic blanket, popcorn bowl, a cosy movie-night blanket. The visitors' existing poses do the rest.
+

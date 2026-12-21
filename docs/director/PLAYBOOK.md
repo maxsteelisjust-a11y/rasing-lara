@@ -1,3 +1,6 @@
+# DIRECTOR ONLY. Code, Astra and any other helper: do not read or act on files in docs/director/.
+(Private notes for the Claude chat that directs the project. Anything you are meant to build is in DESIGN.md, docs/BOARD.md and docs/ART_WISHLIST.md.)
+
 # Owner playbook: who to tell what, in what order (written 20 Dec 2026 by Claude chat; ask Claude chat to update it)
 You run three helpers. **One task per session, then stop.** Cheap sessions, clear results.
 - **Astra (ChatGPT)** makes art and stages it in `assets/incoming/`. Never touches game code.
@@ -49,6 +52,8 @@ SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art pr
 - [x] **Done 21 Dec, Code:** park Stage E5, the dog-show cups (see LOG; stage, judge and crowd art are on the wishlist).
 - [ ] **Next, Code, Sonnet High:** the Moonlit Circus (small zone = Tent Gate + Stage; art is staged in `assets/incoming/moonlit_circus_*`), the
   Pomni + Jax meeting and circus cups. Process the circus art first. Pomni and Jax already have all their poses.
+- [ ] **Christmas present (owner wants it small, ideally by 25 Dec; waiting for the owner's go):** art list in docs/ART_WISHLIST.md "Christmas present", scope in DESIGN 18.5. Astra art first, then Code (Sonnet Medium). If there is no time, ship it as a New Year surprise.
+- [ ] **Approved extras (DESIGN 18), in this order, each its own Code session:** park animals as friends (Sonnet High) > visitor costumes + visitor decorations, per visitor as hearts allow (Sonnet High) > group events (Sonnet High) > house upgrades (Sonnet High; the balcony needs the garden). Art for each is in the wishlist; give Astra one block at a time, only when the owner says.
 - [ ] **Cleanup audit, Code, Sonnet Medium (after E5, deletes nothing):** see `docs/CLEANUP_PLAN.md`; then a second small session removes only what you approve.
 - [ ] **Then, Code, Opus High:** card duel engine B1 (docs/CARDS.md section 10). Only after you have seen the cards on your phone.
 - [ ] **Then, Code, Sonnet Medium:** small care features one at a time (potty, sleep via lamp, petting zones; list in docs/BOARD.md).
@@ -81,7 +86,7 @@ SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art pr
 - Wave-1 card art is "a little lame": optional redo with more variety.
 
 ## Starting a fresh Claude chat
-Paste: "Raising Lara. Attach the repo `maxsteelisjust-a11y/rasing-lara`. Read CLAUDE.md and docs/OWNER_PLAYBOOK.md, review git, and tell me the next step."
+Paste: "Raising Lara. Attach the repo `maxsteelisjust-a11y/rasing-lara`. Read CLAUDE.md, docs/director/BRIEF.md and docs/director/PLAYBOOK.md, review git, and tell me the next step."
 
 ## Handy things to say to Claude chat
 "review git" · "plan the next step" · "give me the prompt for step N" · "this felt wrong: ..." · "add <character or idea>" · "what art is still missing?"
