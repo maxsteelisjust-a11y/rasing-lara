@@ -4,6 +4,25 @@ You run three helpers. **One task per session, then stop.** Cheap sessions, clea
 - **Code (Claude Code tab)** processes art and builds. Opus = big new systems, Sonnet = art processing and smaller work.
 - **Claude chat (here)** plans, reviews git, writes docs and prompts. Say "review git", "plan next" or "prompt for X".
 
+## How we talk (owner preferences, for any Claude chat reading this)
+- Plain words, short, phone-sized; the owner is a beginner and works only from a Samsung phone. No jargon, no commands for the owner to run.
+- Answer first. Tables and lists only when they help scanning.
+- **Handing over a prompt = one plain, paste-ready prompt per step, in order, with the model (Sonnet or Opus) and effort, no extra options or explanation.**
+- End any reply that needs art with **Art needed** (what, how many, size vs Lara, which phase).
+- Be honest about uncertainty (research confidence, what was or was not tested). Flag a concern once, then follow the owner's call.
+- Owner decisions beat earlier docs. When something changes, update the docs the same turn.
+
+## The path we are moving towards (full table: DESIGN section 15)
+Cups (now) > Moonlit Circus + Pomni and Jax > card duels (engine, AI, practice with Gojo) > remaining care features (potty, sleep, petting, sickness, egg hatch, ages)
+> garden and cooking > town (shops, jobs, packs) > trails and more visitors > polish and the Android APK. Home stays the heart: everything outside earns things that come back home.
+
+## Old ideas vs new ideas (checked 21 Dec 2026, nothing conflicts any more)
+- Card elements: scrapped, rarity only. Companion hatching and incubators: scrapped; Lara's own egg hatch stays.
+- Dark Lara: removed; Light Lara only. The circus art is wine red and gold on purpose (owner-approved) but is a separate place.
+- Visitors: seven (Gojo, Mahito, Vox, Pomni, Jax, Pierrot, SMG4); 33 cards (9 Legendary). Old "six" and "32" wording was fixed.
+- Tone: sharp and rude characters, nice overall (see decisions below). Old "soft edges" rule is replaced.
+- The build order in DESIGN section 6 still holds: house, park, garden, town, trails. The circus and card duels slot in after the park.
+
 ## The loop for anything new
 1. Claude chat writes the plan and the art list. 2. Astra makes the art. 3. You look at it and say "good" or "fix X".
 4. Code processes the art and builds. 5. You play it on your phone and tell Claude chat what felt wrong.

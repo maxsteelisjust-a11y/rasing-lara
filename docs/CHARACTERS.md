@@ -224,6 +224,13 @@ rainy or sleepy days, birthdays, daily wish ("can we see Gojo?"), more quest typ
 visitor homes, card duels (thinking, play, win, lose) and the circus minigames. The heart-scene special poses (6, 8, 10) are drawn
 only after the quest writing exists.
 
+## Adding a new visitor (checklist; SMG4 was done this way)
+1. Research the character (public wiki, TV Tropes, the source) and say how confident we are. 2. Write the sheet here: canon core, in Lara's world,
+voice, likes (food ids), relationships, edge allowed, never, 5-step heart ladder, 3 quests, confidence. 3. Line pools in `docs/VOICES.md`.
+4. How they are met (DESIGN 7.1) and their home zone. 5. A Legendary card in `docs/CARDS.md` (budget 2 x cost + 1 + 3). 6. Art list in `docs/ART_WISHLIST.md`:
+portrait, the standard poses ("Visitor pose kit"), 5 head icons, card art, effects, plush. 7. Owner approves, Astra makes the art, Code processes it and
+adds the data (`visitors.js`, `meetings.js`, `HOMES`, `cards.js`, `toys.js`). Never add the data before the art exists.
+
 ## Sources and confidence
 Researched 20 Dec 2026 from Wikipedia pages for Satoru Gojo, Vox (Hazbin Hotel), *The Amazing Digital Circus* and the
 *Jujutsu Kaisen* character list, plus fan reference pages (pixiv encyclopedia, TV Tropes, itch.io for *The Freak Circus*).

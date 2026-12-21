@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Docs consistency pass (docs only)
+Did: audited for conflicts between old and new ideas. Fixed: DESIGN roadmap now matches what is built and the real order (cups, circus, duels, care, garden, town, trails, APK), Lara's egg hatch clarified vs scrapped companion hatching, stale placeholder-frame note in PARK_PLAN, "32-card" in CLAUDE.md Status, added "Adding a new visitor" checklist, and "How we talk" + "Path" + "Old vs new" sections to the playbook.
+Tested: n/a. Open: owner questions listed in the playbook. Art needed: none.
+
 ## 2026-12-21 · Claude (chat) · Owner playbook brought up to date (docs only)
 Did: queue statuses, current prompts, owner decisions (tone, cards, credits, handoff style), open questions and a fresh-chat starter now live in `docs/OWNER_PLAYBOOK.md`.
 Tested: n/a. Open: owner decisions under "Open questions". Art needed: none.
