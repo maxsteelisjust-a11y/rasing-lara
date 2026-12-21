@@ -26,7 +26,7 @@ The owner's other things (decisions, questions) go before or after, kept short. 
 - Owner decisions beat earlier docs. When something changes, update the docs the same turn.
 
 ## The path we are moving towards (full table: DESIGN section 15)
-Cups (done) > Moonlit Circus + Pomni and Jax (now) > card duels (engine, AI, practice with Gojo) > remaining care features (potty, sleep, petting, sickness, egg hatch, ages)
+Cups and Moonlit Circus small (done 21 Dec) > cleanup audit + screen fill and exits (now) > approved extras (art first) > card duels (engine, AI, practice with Gojo) > remaining care features (potty, sleep, petting, sickness, egg hatch, ages)
 > garden and cooking > town (shops, jobs, packs) > trails and more visitors > polish and the Android APK. Home stays the heart: everything outside earns things that come back home.
 
 ## Old ideas vs new ideas (checked 21 Dec 2026, nothing conflicts any more)
@@ -60,8 +60,7 @@ Note: park Stage E5 (cups) was started on Sonnet; if it turns out buggy, the fix
 DONE: park E1-E4b (park, training, dig + cards, Gojo, meeting events) · dialogue head icons · visitor pose kit Tier 1 and Tier 2 processed ·
 SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art processed.
 - [x] **Done 21 Dec, Code:** park Stage E5, the dog-show cups (see LOG; stage, judge and crowd art are on the wishlist).
-- [ ] **Next, Code, Sonnet High:** the Moonlit Circus (small zone = Tent Gate + Stage; art is staged in `assets/incoming/moonlit_circus_*`), the
-  Pomni + Jax meeting and circus cups. Process the circus art first. Pomni and Jax already have all their poses.
+- [x] **Done 21 Dec, Code:** Moonlit Circus small (Tent Gate + Stage, Pomni + Jax meeting, circus cups). Lantern Lane and Willow Bridge art is staged for later growth.
 - [ ] **Next, Code, Sonnet Medium:** Screen fill + exits (board task; no art). Can run beside the cleanup audit.
 - [ ] **Christmas present (owner wants it small, ideally by 25 Dec; waiting for the owner's go):** art list in docs/ART_WISHLIST.md "Christmas present", scope in DESIGN 18.5. Astra art first, then Code (Sonnet Medium). If there is no time, ship it as a New Year surprise.
 - [ ] **Approved extras (DESIGN 18), in this order, each its own Code session:** park animals as friends (Sonnet High) > visitor costumes + visitor decorations, per visitor as hearts allow (Sonnet High) > group events (Sonnet High) > house upgrades (Sonnet High; the balcony needs the garden). Art for each is in the wishlist; give Astra one block at a time, only when the owner says.

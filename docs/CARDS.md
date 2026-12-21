@@ -214,7 +214,7 @@ Don't build B1 before the owner has seen the card frames and the 12 W1 pictures 
 Sizes follow the house lesson: real size from the start.
 | Tier | What | Size | Count |
 |---|---|---|---|
-| **C1 Card frames** | 4 rarity frames (Common sage, Rare sky, Epic plum+moon, Legendary gold star) + card back. Staged element frames work as placeholders (grass = Common, water = Rare, dark = Epic, star = Legendary); regenerate only if they should look more distinct per rarity. Empty art window and empty stat banners, no text | 700×980 | 5 |
+| **C1 Card frames** | 4 rarity frames (Common sage, Rare sky, Epic plum+moon, Legendary gold star) + card back. DONE: the owner supplied the final four rarity frames; the old staged element frames were placeholders and are replaced. Empty art window and empty stat banners, no text | 700×980 | 5 |
 | **C2a W1 card art** | square picture for the art window: Meadow Bunny, Fluttery Butterfly, Little Hedgehog, Pond Duckling, Garden Mouse, Happy Hop, Cosy Bow, Cheeky Fox, Wise Owl, Starlight Stag, Gojo (orb), Moon Sprite, **+ Lara hero (not a card)** | 512 px | 13 (3 images of 4–5) |
 | **C2b W2 card art** | Busy Bee, Snuggly Squirrel, Sleepy Snail, Warm Cuddle, Jingle Bell, Meadow Fawn, Rainy Frog, Moonlit Cat, Honey Bear, Tickle Time, Golden Collar, Giant Teddy, Rose Fairy, Wishing Star, Mahito, Vox, **Pomni (alone)**, **Jax (alone)**, Pierrot, Daddy's Warm Hug | 512 px | 20 |
 | **C3 Card extras** | closed Friend Pack, pack-opening glow, new-card sparkle, 4 rarity gems | 256 px | 1 image |
