@@ -16,7 +16,7 @@ Full design lives in DESIGN.md — read only the section you need.
 5. **One system per file, under ~400 lines.** Split when it grows.
 6. **Light Lara only.** Dark Lara was removed. No theme switching.
 7. **Keep the art style:** soft pastel pink/lilac pixel art, warm lantern light, roses, moons, bows.
-8. Test in headless Chrome at 412x880 (phone) and look at a screenshot before saying it's done.
+8. Test in headless Chrome at 412x880 (phone) and look at a screenshot before saying it's done. Also check 360x820 (owner's second phone, Blackview Wave 10: 720x1640, about 9:20, 6.88 in, 120 Hz, entry-level chip, so keep effects light). Real phones are 9:16 to 9:20.5; never design for one shape only.
 9. At the end of a session, update the "Status" section below in 3–6 lines.
 10. **Commit straight to `main`** with a clear message (solo project, no pull requests needed).
     Owner works from a phone: never ask them to run commands; do it yourself.
