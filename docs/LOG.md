@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Screenshot budget (docs only)
+Did: CLAUDE rule 8 now caps screenshots (only what changed, at most 4 per phone size, one scaled contact sheet, no re-shooting unchanged screens) to save tokens. Still tested Wave 10 first.
+Art needed: none
+
 ## 2026-12-21 · Claude · Cleanup removal (owner approved the audit)
 Did: four commits, each with its list written into `docs/CLEANUP_PLAN.md` first. (1) removed the 5 README-only inbox folders and fixed two stale inbox README lines; (2) removed
 `assets/incoming/park_priority/`; (3) removed group A1 (28 files: 12 dark collars, 9 old room paintings, raw `fx/effects`, `lara/blink`, 5 unused copies) and fixed two code comments + the
