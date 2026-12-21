@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Audit reviewed (docs only)
+Did: read CLEANUP_REPORT. Added U4 + U10 to the Screen fill + exits board task and a new "Small UI fixes" board task (U3, U5, U6, U7, U8, U9, Cards icon). Removal list goes to Code once the owner has approved it.
+Art needed: none now
+
 ## 2026-12-21 · Claude · Cleanup audit (deletes nothing)
 Did: new `tools/trace_assets.mjs`: headless Chrome at 412x880 with a "finished" save walks every room and zone by day and night, every dock sheet, Decorate tab and
 furniture style, all Journal pages, all 7 visitor talks, all 11 minigames, both cup shows, a full card reveal and all 6 meetings, recording every image fetched
