@@ -1,6 +1,6 @@
 # Moonlit Circus approaches — Astra, 20 December 2026
 
-Two native 1254×1254 RGB source-only backgrounds, scenes 1 and 2. They match the owner-approved wine-red, antique gold, cool blue-violet moonlight and warm amber lantern lighting of the remade Tent Gate/Stage in `assets/incoming/moonlit_circus_small/`. One fixed lighting; no night/day pair.
+Two native 1254×1254 RGB source-only backgrounds, scenes 1 and 2. They match the owner-approved wine-red, antique gold, cool blue-violet moonlight and warm amber lantern lighting of the remade Tent Gate/Stage (now `rooms/circus_tent_gate` and `rooms/circus_stage`). One fixed lighting; no night/day pair.
 
 | File | Dimensions | Scene / use |
 |---|---|---|

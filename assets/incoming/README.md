@@ -5,7 +5,7 @@ resize, convert to webp, name, file under assets/<group>/, add to manifest.js, c
 ART_GUIDE.md, then delete the source from this folder. Use what helps the game; skip what doesn't.
 Never use the DARK versions on any sheet (Light Lara only).
 
-**Waiting (Astra, 20 Dec):** `park_training_dig/` holds P2 training props + optional walk-home gate (E2) and P3 dig/loot + eight FX (E3), two native 1254×1254 sheets; see its README for alpha cleanup, sprite order and sizes. C1 card-frame sheets remain in `park_priority/` for E3 (plan now uses rarity, not elements). P1 backgrounds were processed in E1; C2a/C3 deferred until needed.
+**Waiting:** only `moonlit_circus_approaches/` (Lantern Lane + Willow Bridge, for the medium / full circus). Everything else that was staged here is processed and its folder is removed (git history keeps the sources).
 
 ### Processed (Moonlit Circus small, 21 Dec 2026, Claude)
 Tent Gate + Stage (1254 → 1024 webp) → `rooms/circus_tent_gate`, `rooms/circus_stage` (one lighting each, so day and night are the same picture);
