@@ -31,6 +31,18 @@ Cups (now) > Moonlit Circus + Pomni and Jax > card duels (engine, AI, practice w
 "Read CLAUDE.md, docs/TEAM.md, pull, read the newest LOG. Claim <task> on the board." and ends with
 "Test at 412x880 with screenshots, commit to main, update Status + LOG + wishlist, end with Art needed."
 
+## Which model for which job (owner confirmed 21 Dec 2026: Opus stays for major mechanics)
+| Job | Model + effort |
+|---|---|
+| **Major mechanic = a new system with rules** (card duel engine, card AI, garden growth, town shops and economy, trails and exploring, aging and sickness) | **Opus, High** |
+| Design chats with Claude (town, trails, garden plans, new characters) | Opus, Medium |
+| New content on systems that exist (a zone, the circus, visitors, quests, recipes) | Sonnet, High |
+| Small features (potty, sleep via lamp, petting zones, a new Journal page) | Sonnet, Medium |
+| Processing Astra's art, cleanup, tweaks, docs | Sonnet, Medium or Low |
+| A bug that Sonnet failed to fix twice | Opus, Medium |
+Rules: one task per session. Never Extra high or Max. Opus only when the job really invents new rules or logic.
+Note: park Stage E5 (cups) was started on Sonnet; if it turns out buggy, the fix session can be Opus Medium.
+
 ## The queue (status as of 21 Dec 2026, 01:10)
 DONE: park E1-E4b (park, training, dig + cards, Gojo, meeting events) · dialogue head icons · visitor pose kit Tier 1 and Tier 2 processed ·
 SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art processed.
@@ -41,6 +53,7 @@ SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art pr
 - [ ] **Then, Code, Opus High:** card duel engine B1 (docs/CARDS.md section 10). Only after you have seen the cards on your phone.
 - [ ] **Then, Code, Sonnet Medium:** small care features one at a time (potty, sleep via lamp, petting zones; list in docs/BOARD.md).
 - [ ] **Then, Code, Opus High:** card AI + practice duel with Gojo (B2).
+- [ ] **Later, Code, Opus High each (major mechanics):** garden and cooking growth system, town shops and economy, trails and exploring, aging and sickness. Plan each with Claude chat first (Opus Medium).
 - [ ] Later design chats (Opus Medium, chat only): town, trails, garden.
 - Astra: **caught up, no work queued.** Do not give it anything until you decide (candidates: Tier 3 heart-scene poses after the quests are written, a
   6th plush shelf pad, wave-1 card art with more variety, duel table and UI pieces, Lantern Lane props, Edit Bay).
