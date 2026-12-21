@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude · Trim CLAUDE status (docs only)
+Did: moved the 21 oldest Status entries from CLAUDE.md into new `docs/STATUS_HISTORY.md`, word for word, oldest first. CLAUDE.md keeps the newest 6 entries, a pointer line above them, and the two pinned lines (Next, Playable build) unchanged at the end. Rule 9 reworded (add your entry above the pinned lines; past 8 entries, move the oldest to the history file).
+Tested: counted entries: 27 originally = 21 in history + 6 kept. No code touched.
+Open: my local `main` was an old unrelated clone, so I reset it to origin/main (old commits kept on local branch `backup-old-main`, not pushed).
+Art needed: none
+
 ## 2026-12-21 · Claude (chat) · Audit reviewed (docs only)
 Did: read CLEANUP_REPORT. Added U4 + U10 to the Screen fill + exits board task and a new "Small UI fixes" board task (U3, U5, U6, U7, U8, U9, Cards icon). Removal list goes to Code once the owner has approved it.
 Art needed: none now
