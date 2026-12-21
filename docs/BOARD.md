@@ -3,6 +3,8 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [ ] Grinch + Max as visitors + the Christmas scene (owner 22 Dec 2026, Code, Sonnet High, after Astra's art is processed): CHARACTERS 8 and 9, DESIGN 18.5, CARDS (Legendary Duo pair), line pools in VOICES. Data only after the art exists.
+- [ ] [ ] Card roster swap (owner 22 Dec 2026, Code, Sonnet High, in batches as card art arrives): replace the animal cards with characters per the mapping table in docs/CARDS.md section 5; keep stats; add a save migration (old ids to new ids, owned counts kept); update `data/cards.js`, `data/loot.js`, the binder and the starter deck. Do not add a card before its art exists.
 - [x] [Astra] Portrait backgrounds for all seven playable places — 14 owner-approved day/night WebP sources (1080×2400) staged in `assets/incoming/portrait_rooms/` with placement README (22 Dec 2026); cottagecore lounge selected, no active art changed.
 - [ ] [ ] Integrate portrait backgrounds (Code) — process `assets/incoming/portrait_rooms/` using README and ROOM_LAYOUT, re-place furniture, exits, floor/depth, entries, digs, visitors and ambient glows; regenerate manifest, verify day/night and transitions at 360×820 first and 412×880 second. Circus fixed evening remains until director decides clock lighting.
 - [x] [Claude] Trim CLAUDE status — 21 older entries moved to docs/STATUS_HISTORY.md, 6 kept, rule 9 updated (21 Dec 2026)

@@ -71,6 +71,20 @@ Calls her "Lara" or "legend". Sighs a lot ("Okay, okay."), jokes about himself, 
 - swears (use sparingly): "Damn it, the footage glitched again." / "Mario ate the camera. Of course he did, the idiot." / "What the hell is that noise? Oh, that's you. Cute."
 - quests: ask "Can you sit on cue? Your mark is right there." / done "Look at that! Cleanest take I've ever filmed."
 
+## The Grinch: grand grumbler, secretly soft (draft, 22 Dec 2026; see CHARACTERS.md section 8)
+Calls Lara "pup". Bubble tint: soft mint. Mild swearing only. At least a third of the pool is plainly kind.
+- "Oh. It's you. The sniffing one."
+- "I'm not smiling. My face is just tired."
+- "Too bright. Too jingly. Why is everything so cheerful?"
+- "Max likes you. Max has terrible taste. Stay anyway."
+- Gift liked: "A gift? ...Don't watch while I open it."
+- Gift disliked: "Bells. You brought me bells. Do you hate me?"
+- Warm: "Fine. Sit here. Quietly. Like a good pup."
+- Rain: "Rain. Finally, weather that understands me."
+
+## Max: no words, only barks and emotes (22 Dec 2026; see CHARACTERS.md section 9)
+Bubble tint: warm cream. His lines are emote tags the dialogue panel shows with his head icon: "Woof!", "[wag]", "[sigh]", "[head tilt]", "*sniff sniff*", "[roll eyes at the Grinch]". Lara's replies stay normal.
+
 ## Art needed for dialogue (also in ART_WISHLIST.md)
 Pixel head icons, 128 px, transparent, 3 expressions each (neutral, happy, annoyed) for Gojo, Mahito, Vox, Pomni,
 Jax, Pierrot: 18 icons (SMG4 adds 3 more, see ART_WISHLIST), 3 per row on 1 or 2 sheets. Match the sample (Pomni's jester hat, Jax's purple bunny ears).

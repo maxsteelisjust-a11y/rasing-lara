@@ -20,7 +20,7 @@ session (Sonnet Medium unless noted). Read DESIGN §5, §6, §8 first. No stage 
 
 ## Stage E3: dig spots + CARD groundwork (the owner's card idea starts here) — DONE 20 Dec 2026 (see LOG)
 - `src/data/cards.js`: the **12 wave-1 cards** of `docs/CARDS.md` §5 as data only: id, name, rarity (common/rare/epic/legendary;
-  legendary = visitors + specials), type (friend/move/gift), cost, power, heart, keywords/effects, text, art. No elements (owner scrapped them). Cards are friends, critters and skills. NO battle rules yet.
+  legendary = visitors + specials), type (friend/move/gift), cost, power, heart, keywords/effects, text, art. No elements (owner scrapped them). Cards are friends (characters from the fandoms, owner 22 Dec 2026; no longer animals), moves and gifts. NO battle rules yet.
 - Collection: the card binder in the lounge opens a Collection page in the Journal (grid, locked = silhouette,
   count "7/12", new-card "!" badge). Save stores owned cards + counts; duplicates give coins.
 - Dig spots in the park: sparkle crack appears; tap Lara near it, Dig minigame (needs Dig skill 1, so add Dig to

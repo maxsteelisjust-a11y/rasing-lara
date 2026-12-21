@@ -306,17 +306,17 @@ enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (
 Hatching companions and egg incubators are **scrapped** (Lara's own egg hatch at the start of the game stays, §3.3). Fighting is a **collectible card game** with the gentleness of a
 cosy game: short duels, no gore, nothing is ever lost. **Full design: `docs/CARDS.md`** (card list, numbers, rules, odds,
 art list). Decisions (design session, 20 Dec 2026):
-- **No elements.** Cards have **rarity**: **Common, Rare, Epic, Legendary**. **Legendary = the seven visitors** (Gojo, Mahito,
-  Vox, Pomni, Jax, Pierrot, SMG4, each given at **friendship 4 hearts**, never random) **plus two special things**: **Moon Sprite**
+- **No elements.** Cards have **rarity**: **Common, Rare, Epic, Legendary**. **Legendary = the nine visitors** (Gojo, Mahito,
+  Vox, Pomni, Jax, Pierrot, SMG4, the Grinch, Max, each given at **friendship 4 hearts**, never random) **plus two special things**: **Moon Sprite**
   (win the Moon Cup) and **Daddy's Warm Hug** (a 7-day care streak). Legendaries never come from digs or packs.
 - **Three card types:** **Friend** (Power + Heart, stands in a lane), **Move** (a one-off trick), **Gift** (a bow or bell that
   stays on a friend). Cost in **Stars ★** (1–6). Effects come from a short word list (Zoomies, Fluffy, Heal, Boost, Draw,
   Sleepy, Swap, start-of-turn, Duo), all written as data.
 - **Stat scale:** budget = 2 × cost + 1 + rarity bonus (Common 0, Rare 1, Epic 2, Legendary 3). Rarer cards win by what
   they *do*, not by huge numbers.
-- **First set "Park Friends": 33 cards** (12 Common, 8 Rare, 4 Epic, 9 Legendary). The first 12 (wave 1: bunny, butterfly,
-  hedgehog, duckling, mouse, Happy Hop, Cosy Bow, fox, owl, Starlight Stag, Gojo, Moon Sprite) arrive with digging; the
-  other 21 with the duels and visitors. The first dig finds a **Starter Deck** of 10 Commons.
+- **Common, Rare and Epic friends are characters from the fandoms we have, not animals** (owner, 22 Dec 2026: Jujutsu Kaisen, Hazbin Hotel, The Amazing Digital Circus, SMG4; the old animal cards hand their stats to characters, mapping in docs/CARDS.md section 5). More fandoms and characters can join in later waves.
+- **First set "Park Friends": 35 cards** (12 Common, 8 Rare, 4 Epic, 11 Legendary). The first 12 (wave 1: Tari, Niffty, Gangle, Luigi, Megumi, Happy Hop, Cosy Bow, Meggy, Toge, Alastor, Gojo, Moon Sprite; today's build still has the animal versions until the new art is processed) arrive with digging; the
+  other 23 with the duels and visitors. The first dig finds a **Starter Deck** of 10 Commons.
 - **Lara is the hero:** 15 Hearts (18 young, 20 grown). Hero power **Cuddle** (1★, heal 2) from the start; **Moon Energy**
   (2★, a friend gets +1/+1 for good) **taught by Gojo** (friendship 6 hearts).
 - **Duel (about 3–5 min):** deck of 10, 3 lanes per side, hand limit 5, Stars grow 1 → 5 a turn. Play friends into lanes,
@@ -453,7 +453,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 | **1 Foundation** | state, save, clock + day/night, scene manager, asset loader, Lara rig, accessories, HUD, bedroom | ✔ done |
 | **2 Care loop** | feeding, bowls, bath, brushing, kitchen + cooking, rooms and decorating | ✔ done. **Still to do:** potty, sleep via the lamp, petting zones, sickness/conditions, egg hatch + ages, daily wish |
 | **3 Skills** | training framework, Sit/Wait/Paw, Come, Jump | ✔ done (Track, Agility, Dig levels, Swim, Performance later) |
-| **4 Park & visitors** | park, dig spots + card collecting, visitor system, meeting events, seven visitors with poses and head icons | ✔ done, incl. E5 dog-show cups (Pomni + Jax wait for the circus) |
+| **4 Park & visitors** | park, dig spots + card collecting, visitor system, meeting events, seven visitors with poses and head icons (the Grinch and Max join later, so nine) | ✔ done, incl. E5 dog-show cups (Pomni + Jax wait for the circus) |
 | **4b Moonlit Circus** | small zone (Tent Gate + Stage), Pomni + Jax meeting, circus cups ✔ built (21 Dec 2026); circus minigames with Pomni + Jax, Pierrot's story, Lantern Lane + Willow Bridge later | small ✔ done, rest later |
 | **4c Living world** | park animals as friends, visitor costumes + decorations, group events (DESIGN 18) | approved, after the circus |
 | **5 Card duels** | B1 duel engine, B2 AI + practice with Gojo, wild duels and cups (B3 packs need the town) | after the circus |
@@ -478,7 +478,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - **Achievements** wall with badge art (exists).
 
 ## 17. Open questions
-- Card game: rules and the first 33 cards are decided (§8, docs/CARDS.md); still open: playtest numbers, 3 vs 4 lanes, pack price, final card art.
+- Card game: rules and the first 35 cards are decided (§8, docs/CARDS.md); still open: playtest numbers, 3 vs 4 lanes, pack price, final card art.
 - Exact order of zone art and which visitor lives in which zone.
 - Does Daddy appear on screen (hand only like `hand62`, or a character)?
 - Additional visitors to add later: use the checklist in `docs/CHARACTERS.md` ("Adding a new visitor"). SMG4 was the first one added that way.
@@ -494,8 +494,8 @@ Each is a room in `data/rooms.js` plus a new `data/houseUpgrades.js` table: `{ i
 Built rooms join the home map and use the shell + slots rule (day/night pair, furniture sized as a share of Lara's height). Start with the nursery and the library nook; they need only coins.
 
 ### 18.2 Park animals as friends
-The card animals (bunny, hedgehog, duckling, fox, owl, stag) live in the park as small actors, so the park feels busy. Data: `data/critters.js` `{ id, hours, spots, likes, hearts, card }`.
-They wander and nap, keep their distance, and come closer if Lara is calm and Daddy offers their favourite treat. Three trust steps (watching, sniffing, friend). Becoming friends gives that animal's card once. No fighting, no fleeing forever, nothing is hurt.
+The six park animals (bunny, hedgehog, duckling, fox, owl, stag) live in the park as small actors, so the park feels busy. They are no longer cards (22 Dec: cards are characters now). Data: `data/critters.js` `{ id, hours, spots, likes, hearts, card }`.
+They wander and nap, keep their distance, and come closer if Lara is calm and Daddy offers their favourite treat. Three trust steps (watching, sniffing, friend). Becoming friends gives that animal's **Move or Gift card** once (my suggestion, six animals for the six non-character cards: bunny = Happy Hop, hedgehog = Cosy Bow, duckling = Jingle Bell, fox = Tickle Time, owl = Wishing Star, stag = Golden Collar; owner can change it). No fighting, no fleeing forever, nothing is hurt.
 Uses the visitors' actor code (idle, walk, sleep, a heart pop). Critters never talk in the dialogue panel; they use an emoji bubble.
 
 ### 18.3 Visitor decorations (friendship rewards for the house)
@@ -504,10 +504,12 @@ One furniture piece per visitor, earned at a heart level (4 by default) and plac
 ### 18.4 Visitor costumes for Lara
 One dress-up piece per visitor, earned at a heart level (6 by default): Pomni's jester hat, Jax's bunny ears, Gojo's blindfold-style ribbon, Mahito's patch bow, Vox's TV-glow headset, Pierrot's star hat, SMG4's blue cap. Data only: add to `data/accessories.js` with `unlock: { visitor, hearts }`, pinned on the head anchor for every pose like other accessories. Pastel and cute, matching Light Lara.
 
-### 18.5 Christmas present (small, a surprise gift for the owner)
-Active 20 Dec to 6 Jan from the real date (data: `data/seasons.js` `{ id, from, to, ... }`, so it is the first of many seasonal events). Contents, kept small:
-a decorated tree with a gift pile in the lounge (a furniture slot), soft snowfall over the park (particles), three festive dress-up pieces (hat, scarf, antlers), and one gift for Lara and Daddy on 24 or 25 Dec with a short card that says Merry Christmas (the line is in Lara's voice, one per visitor is optional).
-Nothing is lost if the player misses it; the pieces stay in the wardrobe.
+### 18.5 Christmas present (small, a surprise gift for the owner; the Grinch plays Santa, owner decision 22 Dec 2026)
+Active 20 Dec to 6 Jan from the real date (data: `data/seasons.js` `{ id, from, to, ... }`, so it is the first of many seasonal events). Santa is replaced by **the Grinch** (with Max), who fits the game's humour. Contents, kept small:
+a decorated tree with a gift pile in the lounge (a furniture slot), soft snowfall over the park (particles), three festive dress-up pieces (a Santa hat the Grinch "disguised himself" in, a scarf, reindeer antlers: Max wears antlers in his scenes), and one gift on 24 or 25 Dec.
+**The scene (a meeting, `data/meetings.js`):** on Christmas Eve the lounge tree and gifts are gone; a trail of green fur leads Lara to the park, where Max is pulling the tree on a sled and the Grinch, in a lopsided Santa coat, is pretending it is all very serious. Lara wins Max over (he trots to her), the Grinch caves, grumbles, and hands everything back with a badly wrapped gift for Lara and Daddy and a short card in his own grumpy voice. First heart for both, coins, the Santa hat. After that they are regular visitors (CHARACTERS.md sections 8 and 9, Duo card pair).
+If the player misses the season the scene waits, and later plays as a short park meeting instead (he sulks on a bench with a sack of someone's decorations). Nothing is lost if the player misses it; the pieces stay in the wardrobe.
+Art: see ART_WISHLIST "Grinch + Max" (half pose pass for him, small set for Max) and the Christmas block.
 
 ### 18.6 Group events
 Visitors can gather for a short scene when enough of them are friends. They are meetings (`data/meetings.js`) with several actors and a condition like "three visitors at heart 4". First ones:

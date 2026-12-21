@@ -4,7 +4,7 @@ other special things**. Everything else below is my proposal. Rule of thumb for 
 beginner-friendly**. If a rule needs a paragraph to explain, it is too hard. DESIGN §8 has the short version.
 
 ## 1. The idea in one minute
-Lara collects **friend cards** (critters, visitors, little tricks and gifts). Daddy builds a small **deck** of 10.
+Lara collects **friend cards** (characters from the visitors' worlds, the visitors themselves, little tricks and gifts). Daddy builds a small **deck** of 10.
 In a **duel** the two sides take turns putting friends in 3 lanes; at the end of your turn your friends push on whoever
 stands across from them. First side to run out of **Hearts** gets sleepy. **Nobody ever loses a card, a coin or a
 friend by losing.** A duel lasts about 3–5 minutes.
@@ -12,7 +12,7 @@ friend by losing.** A duel lasts about 3–5 minutes.
 ## 2. Card types (only three)
 | Type | What it is | On the table |
 |---|---|---|
-| **Friend** | a critter or visitor with **Power** (how hard it pushes) and **Heart** (how much it can take) | stands in a lane until it naps |
+| **Friend** | a character (a visitor, or a friend from the same shows and stories) with **Power** (how hard it pushes) and **Heart** (how much it can take) | stands in a lane until it naps |
 | **Move** | a little trick, used once | does its thing, then goes to the discard pile |
 | **Gift** | a bow, a bell, a collar | sits on one friend and stays until that friend naps |
 
@@ -48,13 +48,46 @@ special because of what it *does*, not because its numbers are huge.
 | **Sleepy** | an enemy friend skips its next playtime (it is napping for one turn) |
 | **Swap** | swap two friends' lanes (Mahito's prank) |
 | **Start of your turn: …** | does something every turn (Starlight Stag, Pierrot, Rose Fairy) |
-| **Duo** | Pomni and Jax: both in play = each +1 Power |
+| **Duo** | Pomni and Jax, or the Grinch and Max: both in play = each +1 Power |
 A card's effect is written as data (`when: onPlay | startTurn`, `kind`, `amount`, `target`), so new cards need no new code.
 
-## 5. The first set: "Park Friends", 33 cards
-Counts: **12 Common, 8 Rare, 4 Epic, 9 Legendary** (7 visitors + 2 specials). Wave 1 (marked **W1**) is the first 12:
+## 5. The first set: "Park Friends", 35 cards
+Counts: **12 Common, 8 Rare, 4 Epic, 11 Legendary** (9 visitors incl. the Grinch and Max + 2 specials). Wave 1 (marked **W1**) is the first 12:
 enough for digging, the binder and a first small deck; the rest (W2) arrives with the duels and visitors.
 Numbers are P/H = Power/Heart.
+
+### Owner decision (22 Dec 2026): Common, Rare and Epic friends are characters, not animals
+Commons, Rares and Epics are **characters from the fandoms we already have** (Jujutsu Kaisen, Hazbin Hotel, The Amazing Digital Circus, SMG4). **Legendary stays the visitors**
+(now nine with the Grinch and Max) plus the two specials. Moves and Gifts stay as they are. **Numbers and effects do not change**: each old animal card hands its stats to a character
+with a similar feel, so the balance work stays valid. Old card ids are mapped to the new ones in a save migration (owned cards keep their count). **Swap in batches only when the new card art exists**
+(rule: no card data before its art); until a card's art arrives, the old animal card stays in the game.
+
+| Old card (rarity, W1?) | New character (fandom) | ★ | P/H | Text |
+|---|---|---|---|---|
+| Meadow Bunny (C, W1) | **Tari** (SMG4) | 1 | 1/2 | Shy gamer. |
+| Fluttery Butterfly (C, W1) | **Niffty** (Hazbin Hotel) | 1 | 2/1 | Tiny and quick. |
+| Little Hedgehog (C, W1) | **Gangle** (Digital Circus) | 2 | 1/3 | **Fluffy.** |
+| Busy Bee (C) | **Yuji Itadori** (Jujutsu Kaisen) | 2 | 3/2 | Never stops moving. |
+| Pond Duckling (C, W1) | **Luigi** (SMG4) | 2 | 2/3 | Kind and easily fooled. |
+| Garden Mouse (C, W1) | **Megumi Fushiguro** (Jujutsu Kaisen) | 3 | 3/4 | Calls his shadow friends. |
+| Snuggly Squirrel (C) | **Ragatha** (Digital Circus) | 3 | 2/3 | When played: **heal 2** to Lara. |
+| Sleepy Snail (C) | **Kinger** (Digital Circus) | 3 | 1/6 | Sturdy, nervous, wrapped in blankets. |
+| Cheeky Fox (R, W1) | **Meggy** (SMG4) | 3 | 3/3 | **Zoomies.** |
+| Wise Owl (R, W1) | **Toge Inumaki** (Jujutsu Kaisen) | 3 | 2/4 | When played: an enemy friend is **Sleepy** (a whispered word). |
+| Meadow Fawn (R) | **Charlie Morningstar** (Hazbin Hotel) | 2 | 2/2 | When played: **heal 2** to a friend. |
+| Rainy Frog (R) | **Zooble** (Digital Circus) | 3 | 2/4 | When played: **draw 1** (swaps parts). |
+| Moonlit Cat (R) | **Husk** (Hazbin Hotel) | 4 | 4/5 | **Fluffy** (all feathers and grumbling). |
+| Honey Bear (R) | **Panda** (Jujutsu Kaisen) | 4 | 3/4 | When played: **heal 2** to every friend you have. |
+| Starlight Stag (E, W1) | **Alastor** (Hazbin Hotel) | 4 | 4/5 | Start of your turn: **heal 1** to every friend (a cheery radio tune). |
+| Giant Teddy (E) | **Caine** (Digital Circus) | 5 | 5/7 | **Fluffy** (a huge, bouncy ringmaster). |
+| Rose Fairy (E) | **Vaggie** (Hazbin Hotel) | 3 | 2/3 | Start of your turn: a friend gets **+1 Heart**. |
+Spread: Jujutsu Kaisen 4, Hazbin Hotel 5, Digital Circus 5, SMG4 3. The tables below show the **old animal names** (kept until the swap); read them with this mapping.
+
+### Roster pool for later waves (not decided; pick as the decks grow)
+- **Jujutsu Kaisen:** Nobara Kugisaki, Kento Nanami, Maki Zenin, Yuta Okkotsu. **Hazbin Hotel:** Sir Pentious, Lucifer (rubber-duck fan), Rosie, Cherri Bomb. **Digital Circus:** Bubble, Queenie, Ribbit.
+  **SMG4:** Bob, Saiko, Fishy Boopkins, Melony, SMG3; Mario only as a running gag ("busy with spaghetti"). **New fandoms** when the owner wants (the Grinch's town, more shows).
+- **Held back for now (too adult or too dark for a cosy game):** Angel Dust (adult-industry canon), Valentino, Sukuna, Geto, anything from the explicit parts of an 18+ original. The sexual-content red line cannot be overruled; the "too dark" ones can, if the owner wants a gentle chibi take.
+- Pierrot's source stays unconfirmed, so no extra cards from it.
 
 ### Common (12)
 | Card | Type | ★ | P/H | Text | |
@@ -92,7 +125,7 @@ Numbers are P/H = Power/Heart.
 | Rose Fairy | Friend | 3 | 2/3 | Start of your turn: a friend gets **+1 Heart**. | |
 | Wishing Star | Move | 4 | – | **Draw 3.** | |
 
-### Legendary (9): the visitors and two special things
+### Legendary (11): the visitors and two special things
 | Card | Type | ★ | P/H | Text | How you get it | |
 |---|---|---|---|---|---|---|
 | **Gojo** | Friend | 5 | 6/6 | **Zoomies.** "Throws a sparkly orb right away." | friendship 4 hearts | W1 |
@@ -103,10 +136,13 @@ Numbers are P/H = Power/Heart.
 | **Jax** | Friend | 3 | 4/3 | When played: an enemy friend is **Sleepy**. **Duo.** | friendship 4 hearts | |
 | **Pierrot** | Friend | 4 | 4/5 | Start of your turn: a friend gets **+1 Heart**. | friendship 4 hearts | |
 | **SMG4** | Friend | 3 | 2/4 | When played: **draw 1**, and a friend gets **+2 Power** this turn. "Take two!" | friendship 4 hearts (added 20 Dec) | |
+| **The Grinch** | Friend | 4 | 4/4 | When played: an enemy friend is **Sleepy**, and **draw 1**. "Not in the mood." **Duo** with Max. | friendship 4 hearts (22 Dec) | |
+| **Max** | Friend | 2 | 2/3 | **Zoomies.** **Fluffy.** **Duo** with the Grinch. (Barks, never talks.) | friendship 4 hearts (22 Dec) | |
 | **Daddy's Warm Hug** | Move | 5 | – | **Heal 4** to Lara and every friend you have. | special quest: a 7-day care streak | |
 
 Visitor cards come at **4 hearts** (heart scene 4, DESIGN §7) because that is reachable in the first week or two and
 a cosy game should hand out its stars generously.
+*Grinch budget check: cost 4 gives 2x4+1+3 = 12; stats 4+4 = 8, effect worth 4 (Sleepy 2 + draw 1 about 2). Max: cost 2 gives 8; stats 5, Zoomies 2, Fluffy 1. Both are data only until their art exists.*
 *SMG4's budget check: cost 3 gives 2×3+1+3 = 10; stats 2+4 = 6, so the effect is worth 4 (draw 1 about 2, +2 Power this turn about 2). Same shape as Vox (draw 2).* Data (when his art exists): `smg4: { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. "Take two!"', wave: 2, source: 'SMG4’s friendship (4 hearts)', effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] }`. Added 21 Dec 2026 (art exists). Never add a card before its `cards/art_<id>` exists: the binder would show a broken picture. The plush toys keep their existing quest rewards.
 
 ## 6. Lara, the hero
@@ -215,8 +251,8 @@ Sizes follow the house lesson: real size from the start.
 | Tier | What | Size | Count |
 |---|---|---|---|
 | **C1 Card frames** | 4 rarity frames (Common sage, Rare sky, Epic plum+moon, Legendary gold star) + card back. DONE: the owner supplied the final four rarity frames; the old staged element frames were placeholders and are replaced. Empty art window and empty stat banners, no text | 700×980 | 5 |
-| **C2a W1 card art** | square picture for the art window: Meadow Bunny, Fluttery Butterfly, Little Hedgehog, Pond Duckling, Garden Mouse, Happy Hop, Cosy Bow, Cheeky Fox, Wise Owl, Starlight Stag, Gojo (orb), Moon Sprite, **+ Lara hero (not a card)** | 512 px | 13 (3 images of 4–5) |
-| **C2b W2 card art** | Busy Bee, Snuggly Squirrel, Sleepy Snail, Warm Cuddle, Jingle Bell, Meadow Fawn, Rainy Frog, Moonlit Cat, Honey Bear, Tickle Time, Golden Collar, Giant Teddy, Rose Fairy, Wishing Star, Mahito, Vox, **Pomni (alone)**, **Jax (alone)**, Pierrot, Daddy's Warm Hug | 512 px | 20 |
+| **C2a W1 card art** (22 Dec: the animal pictures are replaced by characters) | square picture for the art window: **Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor** (new), Happy Hop, Cosy Bow, Gojo (orb), Moon Sprite (the animal art stays until each swap), **+ Lara hero (not a card)** | 512 px | 13 (3 images of 4–5) |
+| **C2b W2 card art** | **Yuji, Ragatha, Kinger, Charlie, Zooble, Husk, Panda, Caine, Vaggie** (new), Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar, Wishing Star, Mahito, Vox, **Pomni (alone)**, **Jax (alone)**, Pierrot, **the Grinch**, **Max**, Daddy's Warm Hug | 512 px | 22 |
 | **C3 Card extras** | closed Friend Pack, pack-opening glow, new-card sparkle, 4 rarity gems | 256 px | 1 image |
 | **C4 Duel table** | board backdrop: a cosy picnic blanket / lounge rug with three soft lane slots per side, day look (night optional later) | 1254×1254 | 1 |
 | **C5 Duel UI pieces** | Power icon (small paw or sparkle), Heart icon, Star ★ gem (full / empty), Cuddle icon, Moon Energy icon, End-turn button, Hint icon, lane glow, nap "Zzz" (exists as `fx/sleep_zs`) | 256 px | 1 image, 4×4 |

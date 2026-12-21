@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude (chat) · Card roster to characters + the Grinch and Max (docs only)
+Did: owner decisions recorded. (1) Common, Rare, Epic friends are fandom characters, not animals: mapping table of 17 characters in docs/CARDS.md section 5 (stats unchanged), roster pool for later waves, held-back list; Legendary stays the visitors. (2) The Grinch (Santa's replacement) + Max as a Duo visitor pair: CHARACTERS 8 and 9, VOICES samples, Legendary cards (35 cards total, 11 Legendary), DESIGN 18.5 Christmas scene, art wishlist (half pose pass: 9 standard + 3 event poses for him, 6 for Max, 8 heads). Park animals now give Move and Gift cards (DESIGN 18.2). Board tasks added: Grinch + Max visitors, card roster swap (batches, with a save migration).
+For Claude (Code): nothing to build until art lands. Today's next Code job is "Integrate portrait backgrounds".
+Art needed: Grinch + Max set and the card art batches are on the wishlist, not requested from Astra yet
+
 ## 2026-12-22 · Astra · All seven portrait room background pairs
 Did: Owner chose cottagecore lounge (open left bedroom and right kitchen arches, no front door). Completed matching day/night bedroom, lounge, kitchen, bathroom, park, circus gate and circus stage, preserving each room's identity. Staged 14 exact 1080×2400 high-quality WebP sources and layout README in assets/incoming/portrait_rooms/. Updated task board, wishlist and art inbox. Superseded drafts not uploaded. No active art, manifest, gameplay or save files changed.
 Tested: Checked against original room art and layout guide, inspected all seven final day/night pairs together, checked file format/dimensions and verified the Git blob hashes against local exports. Proportional upscale; 819×1920 bathroom/park/gate pairs trimmed identically at top. No live in-game integration/phone test yet.

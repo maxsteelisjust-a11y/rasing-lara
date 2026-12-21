@@ -186,10 +186,46 @@ the broad personality (sarcastic, exasperated "only sane man", loyal to Mario, m
 exact catchphrases, hat emblem and outfit details are not confirmed. The owner should check the look against the reference
 screenshots when attaching them for Astra.
 
+## 8. The Grinch (Dr. Seuss; the 1966 special, the 2000 film, the 2018 film): the grump with a soft spot
+*Added 22 Dec 2026 at the owner's request. He takes Santa's place in the Christmas event (DESIGN 18.5) and is a duo with Max (section 9).*
+**Canon core:** a green, furry, pot-bellied, cat-faced cynic who lives in a cave above a cheerful town, hates noise, crowds and festive cheer, and
+treats every small annoyance like a personal insult. His humour is deadpan self-pity, grand petty schemes, and sarcastic asides. His only real company
+is his dog Max. The 2018 film is kinder to Max than the older versions (he treats him like a real friend and helper); we follow that one, so the soft
+spot is visible from the first meeting. Flaw: bitter and lonely, insists he wants to be alone and sulks when he is left out.
+**In Lara's world:** the grump who "borrows" the Christmas tree and gifts, and always gives them back. After the season he is a regular visitor who complains
+about everything cheerful while staying for tea. The "stealing" is a game: nothing is ever really taken, nobody is hurt, Max is never mistreated.
+**Voice:** grand, grumbling, dramatic sighs, exaggeration ("the worst idea in the history of ideas"), insults aimed at cheer and noise (bells, singing, tinsel),
+then a flustered kind line he pretends he did not say. Mild swearing only ("blasted", "rotten", "stinking"). Pet name for Lara: **pup**. Never cruel to Lara.
+**Likes** (my guesses; Code picks the food ids): stew, pancakes eaten alone, bone biscuits "for Max", quiet evenings, a perfect scheme. **Dislikes:** bells (a gift of
+Jingle Bell is a funny "disliked"), singing, bright decorations, surprise parties.
+**Relationships:** **Max** (his best friend, see section 9). **Pierrot**: approves of the silent one. **Vox**: "turn it down." **Jax**: a contest of who is meaner,
+which Jax wins, and Grinch sulks. **Pomni**: he finds her worry oddly relatable ("welcome to my cave"). **SMG4**: the director keeps offering him the villain role;
+Grinch complains about the script. **Gojo**: "show-off."
+**Never:** really stealing or destroying anything; cruelty to Max or Lara; the plot or ending of any version (the heart-warming turn is only the slow
+heart ladder, never a re-telling); anything scary or adult.
+**Heart ladder:** **2** he stops pretending he is not interested (grudging chat, "don't touch the sack"). **4** Legendary card + a scene: he admits Max likes Lara
+more than him. **6** quest chain done: the Grinch and Max plush; he lets her into his secret decorating corner. **8** he gives her a badly wrapped gift he made.
+**10** he sits through a whole cosy evening in the lounge and only complains a little.
+**Quests (3):** "Quiet, please" (Wait skill 2: Lara stays still while he naps), "Something shiny" (bring a moonstone for Max's collar), "Max's treat" (a bone biscuit) → reward:
+the Grinch and Max plush.
+**Confidence:** high on the personality (three adaptations agree), medium on exact jokes (I wrote original lines; none are copied from the films).
+
+## 9. Max (the Grinch's dog): the loyal one
+*Added 22 Dec 2026. Duo with the Grinch; Lara's first dog friend among the visitors.*
+**Canon core:** a small, scruffy, endlessly loyal dog with a very expressive face. He does not speak: he communicates with barks, whines and eyebrows. In the older versions he is
+dragged into schemes (for example dressed as a reindeer) and looks long-suffering; in the 2018 version he is happier and treated as a friend. He is often called the heart
+of the story.
+**In Lara's world:** Max does not talk. His lines are bark and emote bubbles ("Woof!", tail wag, a sigh, a head tilt) shown with his head icons, and Lara can "talk dog" back.
+He and Lara play fetch and sniff each other, and he rolls his eyes at the Grinch's grumbling. He wears the reindeer antlers without complaint when asked.
+**Likes:** bone biscuits, belly rubs, fetch, Lara. **Dislikes:** being left behind, thunder. **Flaw:** worries about the Grinch's moods.
+**Heart ladder (own meter, grows with the Grinch's):** 2 first game of fetch; 4 Legendary card; 6 sleeps curled next to Lara; 8 teaches her a new trick idea (flavour only); 10 pulls Lara in the sleigh.
+**Never:** the Grinch mistreating him; any danger to him.
+**Duo:** the Grinch and Max are a Duo card pair (CARDS.md): both in play = each +1 Power.
+
 ## How each one is met (summary; full table in DESIGN §7.1)
 Gojo: appears when the meadow gate stops her. Mahito: missing-toy clue trail. Vox: the lounge TV switches on. Pierrot: Lara
 shoos a grumpy goose off a lonely clown (replaces canon's "defending him in town"; his devotion starts here). Pomni and
-Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" after day 6 and two digs; Lara barks it back to life. Meeting scenes use the same voice rules as everything else.
+Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" after day 6 and two digs; Lara barks it back to life. The Grinch (and Max): met in the Christmas event, DESIGN 18.5 (the lounge tree goes missing on Christmas Eve, Lara follows the green fur trail, Max is pulling it on a sled, Lara wins Max over, the Grinch caves). If the event is missed, a short park meeting plays later (he sulks on a bench with a sack of someone's decorations). Meeting scenes use the same voice rules as everything else.
 
 ## Duo and group dynamics (for the Visitors screen and group events)
 | Pair | Dynamic |
@@ -202,6 +238,9 @@ Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" 
 | **SMG4 + Vox** | Rival show makers: a TV host against a video director. Friendly digs about whose show is better. |
 | **SMG4 + Pierrot** | The director has found his dream actor: silent, no ad-libs. Pierrot bows at every "action". |
 | **SMG4 + Gojo** | Gojo photobombs every shot; SMG4 sighs, "you make everything look like a trailer". |
+| **Grinch + Max** | He grumbles, Max wags. Max is the only one he is soft with. Max is Lara's first dog friend. |
+| **Grinch + Jax** | Meanest-person contest; Jax wins, Grinch sulks. |
+| **Grinch + Vox / Pierrot** | Vox is too loud ("turn it down"); Pierrot is the quiet one he approves of. |
 | **SMG4 + Pomni / Jax** | Pomni and he swap worry stories; Jax is "my friends, but worse". They star in circus "bloopers". |
 
 ## Writing checklist (run it on every line)
@@ -232,6 +271,7 @@ portrait, the standard poses ("Visitor pose kit"), 5 head icons, card art, effec
 adds the data (`visitors.js`, `meetings.js`, `HOMES`, `cards.js`, `toys.js`). Never add the data before the art exists.
 
 ## Sources and confidence
+Grinch and Max added 22 Dec 2026 from the Wikipedia Grinch page, TV Tropes pages for the 2018 film and the Grinch franchise, and fan analysis of Max (barks and expressions only). The 2018 Grinch is the template for Max's treatment. Confidence: high on personality, medium on exact humour (all lines are original).
 Researched 20 Dec 2026 from Wikipedia pages for Satoru Gojo, Vox (Hazbin Hotel), *The Amazing Digital Circus* and the
 *Jujutsu Kaisen* character list, plus fan reference pages (pixiv encyclopedia, TV Tropes, itch.io for *The Freak Circus*).
 These pages are sparse on speech habits, so **voice details are my own adaptation** and are for the owner to tweak.

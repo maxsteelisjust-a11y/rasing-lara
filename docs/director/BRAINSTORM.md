@@ -18,7 +18,7 @@ a small Christmas present event (winter, kept small), group events.
 - **Seasons and real-date events:** it is December: a winter/Christmas event (snow in the park, a gift tree, festive outfits and decorations), later Valentine's, spring, Halloween, **Lara's birthday**. Data-only events keyed to the date.
 - **Moon phases tied to the real calendar:** the real moon phase boosts **Moon Energy** (stronger at full moon), night stargazing, fireflies. Fits the moon theme and the Gojo mentor story.
 - **Visitor group events:** movie night with every friend (SMG4's "Lara: The Movie", heart 10), picnic, circus show, a Vox vs SMG4 "who is the better show-maker" contest. Cheap with the pose kit.
-- **Critter friends:** the card animals (bunny, hedgehog, duckling, fox, owl, stag) also live in the park. Befriend them with treats and patience to earn their card, so cards come from the world, not just digging.
+- **Critter friends:** the park animals (bunny, hedgehog, duckling, fox, owl, stag; no longer cards, they give Move and Gift cards) also live in the park. Befriend them with treats and patience to earn their card, so cards come from the world, not just digging.
 - **Visitor costumes for Lara:** earn Pomni's jester hat, Jax's bunny ears, Gojo's blindfold-style ribbon, Pierrot's star hat, SMG4's cap as dress-up at hearts. Cheap, cute, collectible.
 - **Visitor-themed home decor** as friendship rewards: Pierrot's circus corner, SMG4's director's chair, Vox's mini TV studio set, Mahito's patchwork cushion.
 - **Cooking for friends:** each visitor has a favourite recipe; cooking it raises hearts faster. Ties kitchen, garden and visitors together.

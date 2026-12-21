@@ -115,6 +115,18 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [ ] Separate props: vendor cart (so it can be a shop spot), lantern post, circus drum x2, red carpet, hanging bunting, balloon bunch; and a closed-eye-free Pierrot pantomime set later.
 - [x] Meeting event art: a grumpy goose (cute, not scary), a missing-toy clue (paw prints), TV static face frame for Vox. Goose and Vox TV source staged in the E4b meeting folder; paw-print clue not redrawn in this batch. — **processed 21 Dec 2026, in the game.**
 
+## Grinch + Max (owner request 22 Dec 2026; duo visitors, the Grinch plays Santa; NOT requested from Astra yet, wait for the owner; see docs/CHARACTERS.md 8 and 9)
+Half a pose pass for the Grinch (the owner does not want the full 18). Same pixel-art style, scale, outline and sheet format as the other visitors (1254x1254 transparent PNG, 3 columns x 2 rows, one pose per cell, same ground line, no text).
+- **Grinch standard poses (9):** idle, talk, happy (smug grin), angry, laugh (a nasty little chuckle), give a gift, gift LIKED (grudging), gift DISLIKED (scoff), sit and sulk. **Event poses (3), only for the Christmas scene:** sneaking with a sack, idle in a lopsided Santa coat and hat, give a gift in the Santa coat. 12 poses = 2 sheets.
+- **Max (6 poses, 1 sheet):** sit, happy tail wag, droopy and sad, head tilt, trot or run, curled asleep. Plus reindeer antlers on the sit pose (event version). Max is small, scruffy, very expressive; he never talks.
+- **Head icons (128 px, 1 atlas, 8 heads):** Grinch neutral, happy, annoyed, surprised, soft (a small warm smile); Max neutral, happy, sad.
+- **Portraits and duo:** 1 portrait each plus 1 duo picture of both together (for the Friends page and card art), 512 px card art for each.
+- Later, when the story exists: heart-scene poses, the Grinch and Max plush (duo).
+
+## Card art swap: characters instead of animals (owner 22 Dec 2026; NOT requested yet)
+Pastel, cute, Light-Lara style, one subject on a soft background, 512 px square, keeping each character's signature look; the owner attaches reference screenshots (official looks change). First batch (wave 1, 8): Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor.
+Second batch (9): Yuji, Ragatha, Kinger, Charlie, Zooble, Husk, Panda, Caine, Vaggie. Full mapping and the held-back list: docs/CARDS.md section 5. Card art for the Grinch and Max is in the Grinch + Max block.
+
 ## Potty (owner approved 21 Dec 2026; Code builds it with placeholders)
 Lara sitting on the toilet (`furniture/toilet` already exists): 1 pose, same pixel/painted style as her other poses, 2 optional frames of a happy little wiggle, plus an optional tiny flush sparkle (8 frames of 96x96). Not requested from Astra yet; wait for the owner.
 
