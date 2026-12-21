@@ -32,5 +32,5 @@ Plan and decisions: `docs/director/PLAYBOOK.md` · design: `DESIGN.md` (numbered
 park and stages: `docs/PARK_PLAN.md` · art: `docs/ART_WISHLIST.md` · tasks: `docs/BOARD.md` · diary: `docs/LOG.md` · ideas: `docs/IDEAS.md` · cleanup: `docs/CLEANUP_PLAN.md`.
 
 ## Current focus (21 Dec 2026)
-E5 cups in progress (Code, Sonnet High) > cleanup audit (Sonnet Medium) > Moonlit Circus > card duels (Opus High). Astra caught up, no work queued.
+E5 cups done (21 Dec). Now: Moonlit Circus small (Code, Sonnet High) > cleanup audit (Sonnet Medium, after the circus so the trace sees the new art) > card duels (Opus High). Astra caught up, no work queued.
 Director brainstorm of missing features: `docs/director/BRAINSTORM.md`.
