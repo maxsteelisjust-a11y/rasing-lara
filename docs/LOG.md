@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Room layout guide (docs only)
+Did: wrote docs/ROOM_LAYOUT.md (what is painted into a background vs a separate sprite, locked gates, safe area, floor band, exits, how a new place gets made) and docs/reference/room_layout_template_1080x2400.png for Astra. Pointer added in ART_GUIDE.
+For Claude (Code): when convenient, measure Lara's pixel height at the front and back of the floor and write it in the open question at the bottom of docs/ROOM_LAYOUT.md.
+Art needed: none now
+
 ## 2026-12-21 · Claude · Screen fill + exits
 Did: new `src/data/bands.js` (all numbers). (1) Bands: `roomBackdrop.js` now samples the art's top and bottom edge colours column by column and carries them past the art as a soft sky above and soft floor below, plus a blend over the art's edge (no stretching, the old flat colour is gone). The lower band is floor Lara can walk on (`Room.walkBottom`: floor line + 80, never under the dock; taps, wandering and toy aim use it). (2) Visitors drawn at 70% (`standScale`), park spots respaced (Gojo 135,485 / SMG4 245,600 / Vox + Pierrot 485,600 / Mahito 615,495), park home moved to y 615 so Lara stays in front; the circus sign moved up to y 292 so no "!" sits on it. Need bubble untouched (cones are clear now). (3) Exits (`roomExits.js`): pulsing glow, drifting arrows on edge signs, sparkle on doors, tap area 132x96, edge labels pinned inside the visible edge (U10), glow turns warmer when Lara is near, signs fade when over her body or her speech bubble (U4); Map card says "📍 You are here" with a soft pulse.
 Tested: 360x820 first, then 412x880: bedroom, park (noon + evening with 4 visitors), circus gate; Lara walked into the lower band in all three; tapping the Circus sign and the Stage door walked her through; all 7 places by day and night, 0 errors; `tools/test_save_migration.mjs` passed. Save unchanged.
