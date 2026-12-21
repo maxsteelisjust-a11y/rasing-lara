@@ -42,7 +42,7 @@ Cups and Moonlit Circus small (done 21 Dec) > cleanup audit + screen fill and ex
 
 ## Every Code prompt starts the same way
 "Read CLAUDE.md, docs/TEAM.md, pull, read the newest LOG. Claim <task> on the board." and ends with
-"Test at 412x880 with screenshots, commit to main, update Status + LOG + wishlist, end with Art needed."
+"Test with screenshots (sizes per CLAUDE.md rule 8: 360x820 first, then 412x880), commit to main, update Status + LOG + wishlist, end with Art needed."
 
 ## Which model for which job (owner confirmed 21 Dec 2026: Opus stays for major mechanics)
 | Job | Model + effort |
