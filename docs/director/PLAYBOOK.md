@@ -7,6 +7,16 @@ You run three helpers. **One task per session, then stop.** Cheap sessions, clea
 - **Code (Claude Code tab)** processes art and builds. Opus = big new systems, Sonnet = art processing and smaller work.
 - **Claude chat (here)** plans, reviews git, writes docs and prompts. Say "review git", "plan next" or "prompt for X".
 
+## Handoff format (fixed by the owner, 21 Dec 2026; follow it exactly)
+Every prompt for Code or Astra is shown like this and nothing else around it, except one short line of context before it:
+
+**Send to Claude Code, new session. Model: Sonnet, effort: High:**
+
+> the full prompt, in one quoted block, ready to paste
+
+(For Astra: **Send to Astra:** then the quoted block.) One prompt per step, in order. Always the model and effort in that bold line. Never offer options, never explain inside the prompt block.
+The owner's other things (decisions, questions) go before or after, kept short. Do not rewrite the format in your own words.
+
 ## How we talk (owner preferences, for any Claude chat reading this)
 - Plain words, short, phone-sized; the owner is a beginner and works only from a Samsung phone. No jargon, no commands for the owner to run.
 - Answer first. Tables and lists only when they help scanning.
