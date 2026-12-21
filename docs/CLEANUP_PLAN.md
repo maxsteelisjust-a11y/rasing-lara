@@ -1,0 +1,26 @@
+# Careful cleanup plan (owner request 21 Dec 2026; audit by Claude chat, nothing deleted yet)
+Rule: **delete nothing until a run of the real game proves it is never loaded.** Name searches are not enough: many pictures are loaded by built names
+(`head_<id>_<mood>`, `cards/art_<id>`, `rooms/<zone>_day|night`). Deleting is a single reversible commit (git keeps every file). Do not rewrite git history.
+
+## What the audit found (21 Dec 2026)
+- Size: the game's own images are 48 MB (this is what an APK would carry); `.git` history is 229 MB (harmless, never touch); `docs/reference/art_sources` 28 MB
+  and `assets/incoming` 19 MB are working files, not part of the game.
+- 670 images in the manifest; **322 are not named literally in code.** Many of those are fine (built names, or saved for later). Sorted by my confidence:
+  - **A. Very likely dead (remove after the trace confirms):** dark collars `collar0-11` and the other unreferenced `collar*` (21 files, 1.6 MB; accessories.js says the
+    dark art is not used); old room backgrounds replaced by the shell system (`bedroom_full_night`, `bedroom_night`, `bedroom_pixel_day`, `kitchen_day/night/empty/painted`,
+    `park_pixel_night`, old `park_*` variants: about 7 MB); staged sources already processed: `assets/incoming/park_priority/*.png` (7.7 MB).
+  - **B. Keep, planned for later:** `town_*`, `garden*`, `lane` rooms (town and garden stages); `px_*` particles; award/champ/rosette UI (cups, E5); `bath_foam`, `hatch_glimmer`,
+    `dream_swirl`, `rain_window`, `door_knock` fx; `bowl_royal_*` and other shop variants; `badge*` (achievements); duo pictures (`duo*`, `friend58_duo`) for duo scenes.
+  - **C. Used by built names (not dead):** all `head_*`, `cards/art_*`, visitor poses.
+  - **D. Identical copies (placeholders):** `ear_starlets = happy_bounce = pierrot_stars`, `agility_dust = landing_poof = sniff_puff`, `food0 = water0`. Keep until real art replaces them.
+  - **E. Do not touch yet:** `assets/incoming/moonlit_circus_*` (not processed, needed for the circus).
+- Code: no "legacy / replaced by / deprecated" markers, every system file is under 400 lines, three CSS files. Nothing obviously bloated.
+- UI: not audited yet (needs screenshots of every screen on a phone-size window).
+
+## Plan (two small Code sessions, Sonnet Medium, only AFTER E5 is finished so they don't collide)
+1. **Audit session (deletes nothing):** write `tools/trace_assets.mjs` (headless Chrome at 412x880 walks every room and zone day and night, opens every Journal page, dock sheet, dialogue, card binder,
+   cups, minigame and records which image keys the loader fetches), then writes `docs/CLEANUP_REPORT.md` listing: never-loaded images, grouped as above; screens with clutter or
+   overlaps (screenshot of each); duplicate code/CSS; dead data entries. Also a screenshot review of every screen for UI problems (overlaps, unused buttons, "soon" labels that are no longer true).
+2. **Clean session (after the owner approves the report):** one commit per category, `git rm` only the approved files, rebuild the manifest, run `tools/test_save_migration.mjs`,
+   `tools/test_play_build.mjs` and the trace again (nothing must 404), then screenshots of every room. If anything looks wrong, `git revert`.
+Anything in group B stays. Anything the owner is unsure about stays.

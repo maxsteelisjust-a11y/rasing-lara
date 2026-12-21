@@ -37,6 +37,7 @@ SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art pr
 - [ ] **NOW, Code, Sonnet High:** park Stage E5, the dog-show cups (claimed on the board; if the session died, start a new one with the prompt below).
 - [ ] **Next, Code, Sonnet High:** the Moonlit Circus (small zone = Tent Gate + Stage; art is staged in `assets/incoming/moonlit_circus_*`), the
   Pomni + Jax meeting and circus cups. Process the circus art first. Pomni and Jax already have all their poses.
+- [ ] **Cleanup audit, Code, Sonnet Medium (after E5, deletes nothing):** see `docs/CLEANUP_PLAN.md`; then a second small session removes only what you approve.
 - [ ] **Then, Code, Opus High:** card duel engine B1 (docs/CARDS.md section 10). Only after you have seen the cards on your phone.
 - [ ] **Then, Code, Sonnet Medium:** small care features one at a time (potty, sleep via lamp, petting zones; list in docs/BOARD.md).
 - [ ] **Then, Code, Opus High:** card AI + practice duel with Gojo (B2).
