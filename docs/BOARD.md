@@ -6,7 +6,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Claude] Moonlit Circus (small): Tent Gate + Stage processed, zone with 2 places (opens at Pierrot 2 hearts), Pomni + Jax meeting + visitors, circus cups — done 21 Dec 2026, DESIGN 7.2; Lantern Lane / Willow Bridge, circus minigames and Pierrot's stories are later
 - [ ] [ ] Approved extras (owner yes 21 Dec 2026), each its own task, after the circus. Spec in DESIGN section 18, art in the wishlist. Do not start a block until its art is processed: Christmas present (18.5) · park animals (18.2) · visitor costumes (18.4) + decorations (18.3) · group events (18.6) · house upgrades (18.1)
 - [x] [Claude] Park Stage E5: cups (stage show, 3 rounds, rosettes, prizes, tier gates) — done 21 Dec 2026, save v17; stage/judge/crowd art on the wishlist
-- [ ] [Code, Sonnet Medium] Cleanup audit (deletes nothing): asset-usage trace + UI screenshot review → `docs/CLEANUP_REPORT.md`; plan in `docs/CLEANUP_PLAN.md`. After E5.
+- [ ] [Claude] Cleanup audit (claimed 21 Dec 2026) (deletes nothing): asset-usage trace + UI screenshot review → `docs/CLEANUP_REPORT.md`; plan in `docs/CLEANUP_PLAN.md`. After E5.
 - [x] [Claude] Process Tier 2 poses, extra heads and E4b meeting art — wired (21 Dec)
 - [x] [Astra] E4b meeting art: grumpy goose (2 poses), Prank Burrow and optional Vox TV glitch state — source staged in `assets/incoming/e4b_meetings/` (21 Dec); Claude to process
 - [x] [Astra] 14 additional visitor dialogue heads (7 visitors × surprised/shy-sad) — source staged in `assets/incoming/visitor_dialogue_heads_extra/` (21 Dec); Claude to slice/register and connect moods
