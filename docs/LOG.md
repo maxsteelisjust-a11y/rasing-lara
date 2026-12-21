@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Director brief + brainstorm (docs only)
+Did: wrote `docs/DIRECTOR_BRIEF.md` (the director role, first-five-minutes checklist, what it owns, red lines, where things are, current focus) and a "Director brainstorm" section in `docs/IDEAS.md` (must-have practical items, engagement ideas, things not to add). CLAUDE.md map line added.
+Tested: n/a. Open: owner picks which ideas to approve. Art needed: none yet.
+
 ## 2026-12-21 · Claude · Park Stage E5: dog-show cups
 Did: `src/data/cups.js` = the cup ladder for every trainable skill (Puppy → Garden → Moon → Star): entry gate = skill level (3 / 6 / 8 / 10),
 `tier` = what a win unlocks (Puppy → cap 6, Garden → cap 10), minigame levels for the 3 rounds (harder than training), per-skill prize
