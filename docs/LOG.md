@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · All seven portrait room background pairs
+Did: Owner chose cottagecore lounge (open left bedroom and right kitchen arches, no front door). Completed matching day/night bedroom, lounge, kitchen, bathroom, park, circus gate and circus stage, preserving each room's identity. Staged 14 exact 1080×2400 high-quality WebP sources and layout README in assets/incoming/portrait_rooms/. Updated task board, wishlist and art inbox. Superseded drafts not uploaded. No active art, manifest, gameplay or save files changed.
+Tested: Checked against original room art and layout guide, inspected all seven final day/night pairs together, checked file format/dimensions and verified the Git blob hashes against local exports. Proportional upscale; 819×1920 bathroom/park/gate pairs trimmed identically at top. No live in-game integration/phone test yet.
+Open: Lounge floor horizon is lower than the template ideal; some side exits need data fitted to actual art; all floor/slot/exit positions and day/night transitions need Code verification. The existing circus fixed-evening rule remains unchanged; optional day versions supplied at owner's request.
+For Claude: read assets/incoming/portrait_rooms/README.md. Integrate the new backgrounds one room at a time; update position/depth/entry/exit/visitor/dig/lighting data, manifest and tests. Preserve separate interactive assets and the latest game features, and keep source art until verified.
+Art needed: none for the seven existing portrait places; future locations after their briefs.
+
 ## 2026-12-21 · Claude (chat) · Room layout guide (docs only)
 Did: wrote docs/ROOM_LAYOUT.md (what is painted into a background vs a separate sprite, locked gates, safe area, floor band, exits, how a new place gets made) and docs/reference/room_layout_template_1080x2400.png for Astra. Pointer added in ART_GUIDE.
 For Claude (Code): when convenient, measure Lara's pixel height at the front and back of the floor and write it in the open question at the bottom of docs/ROOM_LAYOUT.md.

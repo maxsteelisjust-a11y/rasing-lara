@@ -118,10 +118,12 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 ## Potty (owner approved 21 Dec 2026; Code builds it with placeholders)
 Lara sitting on the toilet (`furniture/toilet` already exists): 1 pose, same pixel/painted style as her other poses, 2 optional frames of a happy little wiggle, plus an optional tiny flush sparkle (8 frames of 96x96). Not requested from Astra yet; wait for the owner.
 
-## Portrait room art (owner decision 21 Dec 2026; NOT requested from Astra yet, wait for the owner)
+## Portrait room art (owner decision 21 Dec 2026; source staged 22 Dec 2026)
 Current rooms are square (1024x1024) and phones are tall (owner's Samsung about 19.5:9, friend's Blackview Wave 10 20.5:9), so the screen has empty bands. Plan: remake rooms as portrait pictures,
 **1080x2400**, one room at a time, park first (size rule: ART_GUIDE.md "Screen size for new backgrounds", supersedes the earlier 1080x1920 plan). Keep everything you tap (furniture slots, doors, gates, dig spots) inside the central 1080x1920 safe area; leave extra sky and floor above and below that can be trimmed for taller or shorter phones.
 Same pastel style, day and night versions. Code re-places slots, digs and exits per room when each new picture arrives. Until then the "Screen fill + exits" board task covers the gap in code.
+- [x] **SOURCE STAGED (Astra, 22 Dec):** 14 exact 1080×2400 WebP backgrounds for all seven playable locations: bedroom, cottagecore lounge (owner-selected, open archways on both sides, no front door), kitchen, bathroom, park, circus gate, circus stage. See `assets/incoming/portrait_rooms/README.md` for placement and integration notes. No active art replaced.
+- [ ] **Code integration:** place art/geometry in game, regenerate manifest, test both phone sizes, day/night and exits. Existing fixed-evening circus rule is unchanged. Future places require their own briefs.
 
 ## Later (park, zones, combat: don't make these before the house art is done)
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built; Train/Cups/Visitors SOURCE STAGED (Astra, 20 Dec) in `assets/incoming/park_dock_card_extras/`. Other later icons remain open.
