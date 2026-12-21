@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Owner playbook brought up to date (docs only)
+Did: queue statuses, current prompts, owner decisions (tone, cards, credits, handoff style), open questions and a fresh-chat starter now live in `docs/OWNER_PLAYBOOK.md`.
+Tested: n/a. Open: owner decisions under "Open questions". Art needed: none.
+
 ## 2026-12-21 · Astra · E4b meeting art (goose, Prank Burrow, Vox TV)
 Did: owner requested a grumpy-but-cute goose for Pierrot's meeting (two poses, honking left and waddling right, 1774×887 sheet), the park Prank Burrow (1254×1254 root hollow with lantern and stitched flag), plus optional fuzzy Vox-on-screen state (1199×1312 source based on original pink 389×426 TV). Staged three transparent PNGs and README in `assets/incoming/e4b_meetings/`. Updated board and wishlist; no game code/manifest changes.
 Tested: visually inspected source art, checked PNG dimensions/RGBA and verified uploaded Git blob hashes. Not tested in game.
