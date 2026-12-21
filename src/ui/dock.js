@@ -34,7 +34,8 @@ const ACTS = {
   bath: () => care('bath'),
   brush: () => care('brush'),
   train: openTraining,
-  cups: openCups,
+  cups: () => openCups(),
+  circusCups: () => openCups('circus'),
   cards: () => openJournal('cards'),
   visitors: () => openJournal('friends'),
 };

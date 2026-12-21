@@ -123,8 +123,9 @@ const HOUSE_ROOMS = {
 
 export const ROOMS = { ...HOUSE_ROOMS, ...ZONES };
 
-// The places outside the house the Map lists (in order).
-export const OUTSIDE = Object.keys(ZONES);
+// The places outside the house the Map lists as cards (in order). Zones with `map: false` (the circus) are reached from a
+// Friends' place pin or their own way in.
+export const OUTSIDE = Object.keys(ZONES).filter((id) => ZONES[id].map !== false);
 
 // Places that are not built yet: what the way there says.
 export const SOON = { town: 'The town opens soon 🛍️', meadow: 'The meadow opens soon 🌼' };

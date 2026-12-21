@@ -55,3 +55,18 @@
 @keyframes cspop{from{transform:scale(.2) rotate(-30deg);opacity:0}}
 @keyframes cspulse{50%{transform:scale(1.12)}}
 @media (max-height:760px){.cs-stage{min-height:150px}}
+
+/* The circus cups (data/circusCups.js): the real Stage picture behind Lara, wine-red and antique gold instead of lilac. */
+.cs-judge .face{width:62px;height:62px;object-fit:contain;image-rendering:pixelated;margin:0 auto;display:block}
+.cs-crowd .face{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}
+.cupshow.circus .cs-bg{background:linear-gradient(#1d0a24,#3d1233 55%,#17081c)}
+.cupshow.circus .cs-stage{background-color:#2a0e22;background-size:cover;background-position:50% 86%;border-color:#d9a84a;box-shadow:0 0 0 3px #5a1230 inset}
+.cupshow.circus .cs-curtain,.cupshow.circus .cs-rug{display:none}
+.cupshow.circus .cs-spot{background:radial-gradient(ellipse at 50% 0,#ffe9b366,#ffe9b300 70%)}
+.cupshow.circus .cs-judge small{background:#5a1230;color:#f6d98a}
+.cupshow.circus header h2{text-shadow:0 2px 0 #5a1230;color:#f6d98a}
+.cupshow.circus .cs-panel{background:#2c1030;border-color:#d9a84a;box-shadow:0 0 0 3px #5a1230 inset,0 8px 24px #0008}
+.cupshow.circus .cs-say,.cupshow.circus .cs-result h3,.cupshow.circus .cs-result ul{color:#ffe9c8}
+.cupshow.circus .cs-slot small{color:#e8c9a0;opacity:.85}.cupshow.circus .cs-slot.got small{color:#f6d98a}
+.cupshow.circus .cs-slot .ring{border-color:#8d5a52;background:#3d1a3a}
+.cupshow.circus .cs-go{background:#b0304f;box-shadow:0 3px 0 #6e1830}

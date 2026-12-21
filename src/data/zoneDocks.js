@@ -2,7 +2,7 @@
 // Daddy is in. ZONE_OF = which zone each place belongs to. Each middle slot: img = its picture (icon = emoji used
 // until a picture exists), label (tiny, under the icon), act = what it opens (the actions live in ui/dock.js), or
 // soon = what it says until that part of the game exists (later-zone pictures come when those areas are built).
-export const ZONE_OF = { bedroom: 'home', lounge: 'lounge', kitchen: 'kitchen', bathroom: 'bathroom', park: 'park', town: 'town', trails: 'trails' };
+export const ZONE_OF = { bedroom: 'home', lounge: 'lounge', kitchen: 'kitchen', bathroom: 'bathroom', park: 'park', town: 'town', trails: 'trails', circus_gate: 'circus', circus_stage: 'circus' };
 
 export const DOCK_ENDS = {
   home: { img: 'ui/icon_home', label: 'Home' },
@@ -34,6 +34,11 @@ export const ZONE_DOCKS = {
     { img: 'ui/icon_train', label: 'Train',    act: 'train' },
     { img: 'ui/icon_cups', label: 'Cups',     act: 'cups' },
     { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
+  ],
+  circus: [
+    { img: 'ui/icon_cups', label: 'Cups',     act: 'circusCups' },
+    { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
+    { icon: '🤹', label: 'Acts',  soon: 'Circus games with Pomni and Jax come later 🤹' },
   ],
   town: [
     { icon: '🛍️', label: 'Shops', soon: 'The town opens later 🛍️' },

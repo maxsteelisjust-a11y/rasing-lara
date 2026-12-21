@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Moonlit Circus (small): process Tent Gate + Stage art, zone with 2 places, Pomni + Jax meeting, circus cups — DESIGN 7.2 (claimed 21 Dec 2026)
+- [x] [Claude] Moonlit Circus (small): Tent Gate + Stage processed, zone with 2 places (opens at Pierrot 2 hearts), Pomni + Jax meeting + visitors, circus cups — done 21 Dec 2026, DESIGN 7.2; Lantern Lane / Willow Bridge, circus minigames and Pierrot's stories are later
 - [ ] [ ] Approved extras (owner yes 21 Dec 2026), each its own task, after the circus. Spec in DESIGN section 18, art in the wishlist. Do not start a block until its art is processed: Christmas present (18.5) · park animals (18.2) · visitor costumes (18.4) + decorations (18.3) · group events (18.6) · house upgrades (18.1)
 - [x] [Claude] Park Stage E5: cups (stage show, 3 rounds, rosettes, prizes, tier gates) — done 21 Dec 2026, save v17; stage/judge/crowd art on the wishlist
 - [ ] [Code, Sonnet Medium] Cleanup audit (deletes nothing): asset-usage trace + UI screenshot review → `docs/CLEANUP_REPORT.md`; plan in `docs/CLEANUP_PLAN.md`. After E5.
@@ -15,7 +15,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Astra] SMG4 art set (portrait + 5 poses, 3 head icons, Legendary card art, buffering ring + flash fx, plush) — source art staged in `assets/incoming/visitor_poses_round1/`; Claude to process
 - [x] [Claude] Add SMG4 (done 21 Dec 2026; art processed too): `visitors.js` entry + `meetings.js` meeting + `HOMES.glitch_studio` + `cards.js` card, all specified in `docs/CHARACTERS.md` section 7, VOICES.md and CARDS.md
 - [x] [Astra] Moonlit Circus owner-approved wine/gold lighting revision + Lantern Lane and Willow Bridge — all four sources staged in the two Circus inbox folders
-- [x] [Astra] Moonlit Circus small zone art — Tent Gate + Stage source staged in `assets/incoming/moonlit_circus_small/`; after E5
+- [x] [Astra] Moonlit Circus small zone art — Tent Gate + Stage staged, processed by Claude (21 Dec 2026)
 - [x] [Astra] 18 visitor dialogue head icons (6 visitors × neutral/happy/annoyed) — source staged in `assets/incoming/visitor_dialogue_heads/`
 - [x] [Astra] C2c visitor Legendary art + Daddy's Warm Hug — source staged in `assets/incoming/card_visitors/`; for E4, not E3
 - [x] [Astra] C2a wave-1 card art and Lara hero — source PNGs staged for E3 in `assets/incoming/card_wave1/`

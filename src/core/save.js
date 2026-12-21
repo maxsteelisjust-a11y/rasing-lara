@@ -10,6 +10,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 import { CUPS, skillCap } from '../data/cups.js';
+import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
@@ -188,9 +189,9 @@ function sanitize() {
   if (!Number.isFinite(state.settings.zoom)) state.settings.zoom = ZOOM.default;
   if (!isObj(state.cups)) state.cups = {};
   for (const [id, rec] of Object.entries(state.cups)) {
-    if (!SKILLS[id] || !isObj(rec)) { delete state.cups[id]; continue; }
+    if ((!SKILLS[id] && id !== CIRCUS_ID) || !isObj(rec)) { delete state.cups[id]; continue; }   // a skill's dog-show cups, or the circus ladder
     for (const [cup, r] of Object.entries(rec)) {
-      if (!CUPS[cup] || !isObj(r)) { delete rec[cup]; continue; }
+      if (!(id === CIRCUS_ID ? CIRCUS_CUPS : CUPS)[cup] || !isObj(r)) { delete rec[cup]; continue; }
       r.best = Number.isFinite(r.best) ? Math.min(3, Math.max(0, Math.floor(r.best))) : 0;
       r.runs = Number.isFinite(r.runs) ? Math.max(0, Math.floor(r.runs)) : 0;
       r.prize = r.prize === true;

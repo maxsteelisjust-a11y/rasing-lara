@@ -31,7 +31,7 @@ export const ECONOMY = {
   // by themselves after `refillMins` game minutes (12 real minutes at normal speed). Free.
   bowls: { upTo: 50, refillMins: 120 },
 
-  // Dog-show cups (DESIGN §5.2, data/cups.js): a show = 3 rounds of the skill's minigame, harder than training.
+  // Dog-show cups (DESIGN §5.2, data/cups.js) and circus cups (data/circusCups.js, three acts): a show = 3 rounds of the skill's minigame, harder than training.
   // A round earns a rosette at `rosetteStars` stars (silver at 2, gold at 3); `winRosettes` rosettes win the cup, and the first win
   // lifts that skill's level cap. Coins = the cup's number × share[rosettes]; a replay of a cup already won pays `replay` of that.
   // The first 3-rosette win of a cup + skill also gives that pair's prize (accessory, decoration or card); a decoration she already
@@ -41,7 +41,7 @@ export const ECONOMY = {
     gain: { fun: 12, affection: 6, energy: -18 },
     rosetteStars: 2,
     winRosettes: 2,
-    coins: { puppy: 100, garden: 200, moon: 350, star: 500 },
+    coins: { puppy: 100, garden: 200, moon: 350, star: 500, ticket: 120, bigtop: 240, gala: 420 },   // the last three = the circus cups (data/circusCups.js)
     share: { 0: 0.1, 1: 0.3, 2: 0.7, 3: 1 },
     replay: 0.25,
     decoCoins: 40,

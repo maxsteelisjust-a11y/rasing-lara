@@ -276,7 +276,7 @@ scene where Lara helps). After meeting, each gets a **home zone** that is telepo
 | **Vox** | Arrives | first time Lara turns on the lounge TV after day 4 (later: buying a TV in town) | the screen fuzzes and his face appears and invites her to "Lara Live"; next day he is in the park | the Lara Live studio (a TV-set zone) |
 | **Pierrot** | Event | about day 3, in town (stand-in before the town exists: the park gate) | a big grumpy goose is honking at a lonely clown, Lara barks it away; he bows, silently adores her, and later invites her to the circus | the Moonlit Circus (below) |
 | **SMG4** | Event | park, after day 6 and 2 digs | the park freezes with a spinning blue "buffering" ring; Lara barks it back to life; he pops up from behind a laptop, "Nobody touch the park!" and asks to film her | SMG4's Edit Bay (a studio of screens, later) |
-| **Pomni + Jax** | Found | after Pierrot reaches 2 hearts, "a circus tent has appeared" | Pomni hides behind the tent and needs a quiet minigame to coax her out; Jax is caught pranking on the roof | the circus caravan |
+| **Pomni + Jax** | Found (BUILT) | after Pierrot reaches 2 hearts, "a circus tent has appeared" | Pomni hides behind the tent and needs a quiet minigame to coax her out; Jax is caught pranking on the roof | the circus caravan |
 Rules: events are **never missable** (they wait until the trigger is met, then show a "!"); **no fear or danger** (the goose is
 silly); every meeting gives a small reward and a first heart; the first meeting is a short scene (4-8 bubbles) plus at most one tiny minigame.
 
@@ -290,6 +290,10 @@ warm amber lantern pools, focused stage spotlights, and rich pixel-storybook det
 this is a cosy theatrical night setting, not a dark/gothic theme. The scenes flow into one another (owner's numbering 1 to 4), so the zone can **grow in three sizes**: **small = 3 + 4** (Tent Gate and Stage;
 enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (adds Lantern Lane and its shop cart), **full = 1 + 2 + 3 + 4**
 (adds the Willow Bridge approach with its skill gate). Build small first. Phase: after E5 (cups) and once Pierrot's meeting is built.
+**Built (small, 21 Dec 2026):** `circus_gate` + `circus_stage` in `data/zones.js` (fixed warm lighting `sky`, no day/night pair, `map: false`). It **opens when Pierrot has 2 hearts**
+(`opens` in the zone data, `systems/places.js`): a "🎪 Circus" sign appears in the park, the Map pin says what is missing until then. Pomni + Jax are met at the Tent Gate
+(`pomni_jax` in `data/meetings.js`: a quiet moon trail to coax Pomni out, Jax dropping off the tent roof) and visit it 17-22h. The Stage hosts the **circus cups**
+(`data/circusCups.js`, Circus cups on the circus dock): Ticket / Big Top / Starlit Gala, each three acts = the Sit, Come and Jump minigames, gated by those skills at 3 / 6 / 8 and by winning the cup before; Pierrot judges in pantomime.
 
 
 ---
@@ -446,7 +450,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 | **2 Care loop** | feeding, bowls, bath, brushing, kitchen + cooking, rooms and decorating | ✔ done. **Still to do:** potty, sleep via the lamp, petting zones, sickness/conditions, egg hatch + ages, daily wish |
 | **3 Skills** | training framework, Sit/Wait/Paw, Come, Jump | ✔ done (Track, Agility, Dig levels, Swim, Performance later) |
 | **4 Park & visitors** | park, dig spots + card collecting, visitor system, meeting events, seven visitors with poses and head icons | ✔ done, incl. E5 dog-show cups (Pomni + Jax wait for the circus) |
-| **4b Moonlit Circus** | small zone (Tent Gate + Stage), Pomni + Jax meeting, circus minigames and cups, Pierrot's story | **next** (art staged) |
+| **4b Moonlit Circus** | small zone (Tent Gate + Stage), Pomni + Jax meeting, circus cups ✔ built (21 Dec 2026); circus minigames with Pomni + Jax, Pierrot's story, Lantern Lane + Willow Bridge later | small ✔ done, rest later |
 | **4c Living world** | park animals as friends, visitor costumes + decorations, group events (DESIGN 18) | approved, after the circus |
 | **5 Card duels** | B1 duel engine, B2 AI + practice with Gojo, wild duels and cups (B3 packs need the town) | after the circus |
 | **6 Garden & cooking** | crops, tools, recipes; house upgrades (attic, library nook, balcony garden, DESIGN 18.1) | planned |

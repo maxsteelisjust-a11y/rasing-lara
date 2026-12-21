@@ -7,13 +7,15 @@
 //     day (from this game day), digs (dug at least this many times), zone (Daddy is in this place: a "!" marks `at`
 //     and tapping it starts the scene), gate (Lara was stopped at the exit to this place), prop (Daddy tapped this
 //     furniture action, e.g. 'tv'), friend ({ id, hearts }: another visitor's friendship).
+//   (the Moonlit Circus is a place that opens: data/zones.js `opens`, systems/places.js; its pin shows what to do until then)
 //   steps = the little scene, in order:
 //     { prop, state }             a furniture piece shows one of its states (data/furniture.js `states`; state null = normal again)
 //     { actor, sprite, at, fx }   someone appears (sprite = a visitors.js sprite name; the goose = ACTORS below)
 //     { sprite: { actor, name } } an actor changes picture        { leave: actor, to }   an actor walks off and fades
 //     { say: actor, lines, mood }  dialogue panel (mood = head for the lines, default neutral; '[happy] …' tags one line)                  { lara: pose, ms, line }   Lara poses (and speaks)
 //     { walk: [x, y] }            Lara trots somewhere             { fx, at }   an effect ('lara' = over her)
-//     { trail: [[x, y], ...], tip }   tiny minigame: tap each paw print in turn, Lara sniffs along the trail
+//     { trail: [[x, y], ...], tip, icon }   tiny minigame: tap each mark (icon, default a paw print) in turn, Lara sniffs along the trail
+//     { move: actor, to: [x, y], ms }   an actor hops / walks to a spot
 //     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her)
 //     { wait: ms }
 //   result = { unlock (visitor), from: 'today' | 'tomorrow' (when they start visiting), points (a first heart), coins,
@@ -27,7 +29,7 @@ export const HOMES = {
   prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [600, 420] },   // under the right cherry tree
   lara_live:      { name: 'Lara Live studio', icon: '📺', zone: null, note: 'a TV-set place, later' },
   glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: null, note: 'a studio of glowing screens, later' },
-  moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: null, note: 'found from the park, later' },
+  moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: 'circus_gate', spot: [360, 560] },   // opens with Pierrot's 2nd heart (data/zones.js `opens`)
 };
 
 export const ACTORS = {
@@ -128,10 +130,33 @@ export const MEETINGS = {
     result: { unlock: 'smg4', from: 'today', points: 10, coins: 15, home: 'glitch_studio', note: 'The park froze and Lara barked it back to life. A director named SMG4 wants her in his video!' },
   },
 
-  // Locked until the Moonlit Circus is built (after E5 and the circus art).
+  // Pomni + Jax (DESIGN §7.1, §7.2): at the Moonlit Circus Tent Gate once Pierrot is a friend (the circus opens then). Pomni is
+  // shy behind the flowers and Lara creeps up on her quietly (the moon trail); Jax is caught on the tent roof with a prank. One
+  // scene, two friends: `also` is met together, each gets a first heart. Pierrot's result already pins the circus on the Map.
   pomni_jax: {
-    who: 'pomni', also: 'jax', kind: 'found', locked: true, hint: 'Found at the Moonlit Circus, once Pierrot trusts Lara (later).',
-    trigger: { friend: { id: 'pierrot', hearts: 2 } },
-    steps: [], result: { unlock: 'pomni', also: 'jax', from: 'today', points: 10, home: 'moonlit_circus' },
+    who: 'pomni', also: 'jax', kind: 'found', hint: 'A striped tent appears once Pierrot trusts Lara…', at: [150, 520],
+    trigger: { zone: 'circus_gate', friend: { id: 'pierrot', hearts: 2 } },
+    steps: [
+      { lara: 'sniff', ms: 900, line: 'Sniff… sniff?' },
+      { actor: 'pomni', sprite: 'shy', at: [92, 478], fx: 'magic_twinkle' },
+      { lara: 'tilt', ms: 700, line: '…?' },
+      { trail: [[270, 600], [216, 560], [168, 522], [128, 494]], icon: '🌙', tip: 'Shh… creep closer. Tap each moon softly 🌙' },
+      { sprite: { actor: 'pomni', name: 'surprised' } },
+      { say: 'pomni', mood: 'surprised', lines: ['Eep! Oh. Oh, you didn\'t make a single sound.', '[shy] Um… sorry. I\'m Pomni. I\'m not good with tents. Or crowds. Or people.', 'Pierrot said a gentle puppy would come. He mimed it. For an hour. Are you… Lara?'] },
+      { lara: 'happy', ms: 600, line: 'Woof!' },
+      { sprite: { actor: 'pomni', name: 'wave' } },
+      { say: 'pomni', mood: 'happy', lines: ['[happy] You are! Oh, that\'s… that\'s actually really nice.'] },
+      { actor: 'jax', sprite: 'prank', at: [360, 252], fx: 'surprise_bubble' },
+      { say: 'jax', lines: ['Heh. Aww. A bush, a dog and a nervous wreck. Cute.', 'Relax, Pomni. I\'m great with puppies. Puppies love me. Usually.'] },
+      { sprite: { actor: 'pomni', name: 'panic' } },
+      { say: 'pomni', mood: 'surprised', lines: ['JAX! What did you put on the roof? WHAT DID YOU PUT ON THE ROOF?!'] },
+      { move: 'jax', to: [490, 540], ms: 800 },
+      { sprite: { actor: 'jax', name: 'jarswap' } },
+      { fx: 'landing_poof', at: [490, 540] },
+      { say: 'jax', lines: ['Nothing. Probably. I\'m Jax, fluffball. Don\'t get used to me.', '[happy] Fine. You\'re okay. For a dog.'] },
+      { sprite: { actor: 'pomni', name: 'bow' } },
+      { say: 'pomni', mood: 'happy', lines: ['Please come to the stage with us sometime. I\'ll be right here. Probably.', 'Thank you for staying, Lara.'] },
+    ],
+    result: { unlock: 'pomni', also: 'jax', from: 'today', points: 10, coins: 20, note: 'Lara crept up on shy Pomni at the circus, and Jax dropped in off the tent roof. Pomni and Jax visit the circus in the evening.' },
   },
 };

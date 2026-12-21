@@ -189,10 +189,11 @@ export const VISITORS = {
     ],
   },
 
-  // Locked until the Moonlit Circus exists (DESIGN §7.1, §7.2): data only, never in a zone yet.
+  // Met at the Moonlit Circus Tent Gate (data/meetings.js pomni_jax), who visit it in the evening. Voices: docs/VOICES.md + CHARACTERS.md §4–5.
+  // Hearts 2 / 4: small scenes, the Legendary cards at 4 (docs/CARDS.md "Duo"); a quest each, Jax's ends with the Pomni & Jax plush.
   pomni: {
-    name: 'Pomni', zone: 'circus', locked: true, hours: [17 * 60, 22 * 60], spot: [300, 500], size: 1.7,
-    portrait: 'visitors/friend58_pomni', head: 'visitors/head_pomni', bubble: '#ffeef0', 
+    name: 'Pomni', zone: 'circus_gate', hours: [17 * 60, 22 * 60], spot: [226, 566], size: 1.7,
+    portrait: 'visitors/friend58_pomni', head: 'visitors/head_pomni', bubble: '#ffeef0',
     sprites: {
       idle: 'visitors/pomni', talk: 'visitors/pomni_talk', wave: 'visitors/pomni_wave', celebrate: 'visitors/pomni_celebrate',
       sulk: 'visitors/pomni_sulk', gift: 'visitors/pomni_gift', laugh: 'visitors/pomni_laugh', shy: 'visitors/pomni_shy',
@@ -200,12 +201,34 @@ export const VISITORS = {
       pet: 'visitors/pomni_pet', sit: 'visitors/pomni_sit', sleepy: 'visitors/pomni_sleepy', bye: 'visitors/pomni_bye',
       panic: 'visitors/pomni_panic', bow: 'visitors/pomni_bow' },
     likes: ['treats', 'pupmilk'], dislikes: ['bone'],
-    lines: { greet: ['Um… hi, Lara. You\'re not going to judge me, right?'], chat: ['Could we just sit here for a minute?', 'Oh my god, I can\'t do this. Okay. I can do this.'], bye: ['Bye, Lara! Um, thanks for staying.'] },
-    hearts: {}, quests: [],
+    lines: {
+      greet: ['Um… hi, Lara. You\'re not going to judge me, right?', 'Oh! Lara! You came back. Sorry. I mean, thank you!', 'Hi! I only panicked a little today. Progress!'],
+      chat: ['Could we just sit here for a minute?', 'Oh my god, I can\'t do this. Okay. I can do this.', 'The tent is a lot bigger on the inside. I checked. Twice.', 'Pierrot never says a word and somehow I understand everything. Is that weird?', 'Jax says I worry too much. Jax is wrong. …Probably.', 'You\'re really good at staying calm. Can you teach me? Sorry, no, that\'s a lot.'],
+      hungry: ['Lara, your tummy just growled. Do you want a snack? I have… nothing. Sorry!'],
+      sleepy: ['You look sleepy, Lara. Maybe a little nap? I\'ll be quiet. Super quiet.'],
+      again: ['We talked already today! I\'m not complaining! Just… maybe tomorrow, so I can recover.'],
+      liked: ['For me? Oh. That\'s… actually really sweet. Thank you!', 'Treats! Oh, I love those. Don\'t tell Jax. He\'ll steal them.'],
+      ok: ['Oh! Thank you. I\'ll… keep this somewhere safe. Very safe.', 'That\'s so kind. I don\'t know what to say. Thank you!'],
+      disliked: ['Um… that\'s a bone. I\'m not a… I\'m sorry. Thank you? I think?', 'Oh no, I\'ve made your gift weird by looking at it weird. Sorry!'],
+      giftAgain: ['You already gave me something today! Oh, I feel spoiled. Is that okay?'],
+      bye: ['Bye, Lara! Um, thanks for staying.', 'See you soon? Sorry. I mean, see you soon!'],
+      away: ['Pomni comes to the circus in the evening.'],
+    },
+    hearts: {
+      2: { lines: ['Can I tell you something? I\'m a little less scared of the tent now.', 'It\'s mostly your fault. Sorry! The good kind of fault.'] },
+      4: { lines: ['I made you something. Um… it\'s me. On a card. I\'m so sorry.', 'Jax said it looks nothing like me. It looks exactly like me.'], reward: { card: 'pomni' } },
+    },
+    quests: [
+      { id: 'pomni_calm', title: 'A calm paw',
+        ask: ['Um… could you show me how to stay calm? Really calm?', 'Learn Sit / Wait / Paw to level 2. Maybe I\'ll learn something too.'],
+        need: { skill: 'manners', level: 2 }, hint: 'Train Sit / Wait / Paw on the park mat to level 2, then talk to Pomni.',
+        done: ['You stayed so calm. I felt calm just watching! Is that allowed?', 'Here. A little thank-you. Please don\'t tell Jax I cried a bit.'],
+        reward: { points: 10, coins: 25 } },
+    ],
   },
   jax: {
-    name: 'Jax', zone: 'circus', locked: true, hours: [17 * 60, 22 * 60], spot: [420, 500], size: 2.0,
-    portrait: 'visitors/friend58_jax', head: 'visitors/head_jax', bubble: '#efe6fb', 
+    name: 'Jax', zone: 'circus_gate', hours: [17 * 60, 22 * 60], spot: [476, 566], size: 2.0,
+    portrait: 'visitors/friend58_jax', head: 'visitors/head_jax', bubble: '#efe6fb',
     sprites: {
       idle: 'visitors/jax', talk: 'visitors/jax_talk', wave: 'visitors/jax_wave', celebrate: 'visitors/jax_celebrate',
       sulk: 'visitors/jax_sulk', gift: 'visitors/jax_gift', laugh: 'visitors/jax_laugh', shy: 'visitors/jax_shy',
@@ -213,7 +236,29 @@ export const VISITORS = {
       pet: 'visitors/jax_pet', sit: 'visitors/jax_sit', sleepy: 'visitors/jax_sleepy', bye: 'visitors/jax_bye',
       prank: 'visitors/jax_prank', jarswap: 'visitors/jax_jarswap' },
     likes: ['bone', 'treats'], dislikes: ['milk'],
-    lines: { greet: ['What\'s up, fluffball? Fetch something weird.'], chat: ['Heh. Nice room. I\'m not touching anything. Probably.', 'Relax, fluffball. I\'m a pain in the ass, not a monster.', 'Pomni\'s panicking again. Hell, it\'s funny every time.'], bye: ['Later, fluffball. Don\'t miss me. Or do.'] },
-    hearts: {}, quests: [],
+    lines: {
+      greet: ['What\'s up, fluffball? Fetch something weird.', 'Oh. It\'s you. Heh. I wasn\'t waiting. Probably.', 'Fluffball. Perfect timing. I need a witness. For nothing.'],
+      chat: ['Heh. Nice fur. I\'m not touching it. Probably.', 'Relax, fluffball. I\'m a pain in the ass, not a monster.', 'Pomni\'s panicking again. Hell, it\'s funny every time.', 'I swapped the treat jars. Don\'t look at the carrot one. Just trust me.', 'Pierrot stares at me. All the time. I can feel it. Rude.', 'The roof\'s the best seat in the house. Nobody ever looks up. Idiots.'],
+      hungry: ['Your stomach sounds like a dying trumpet, fluffball. Go eat.'],
+      sleepy: ['You look like a sleepy dumpling. Nap. Nobody\'s stopping you.'],
+      again: ['We talked. That counts as a full day of me. Go away. Come back tomorrow.'],
+      liked: ['A bone biscuit. Not bad, fluffball. Don\'t look so proud.', 'Heh. You actually listened. Weird. Thanks. Don\'t make it weird.'],
+      ok: ['Meh. Fine. I\'ll eat it. I\'m not thanking you. …Thanks.', 'Free food. I\'ll allow it.'],
+      disliked: ['Milk? What am I, a kitten? Pass. Hell, I\'ll still take it.', 'Seriously? You\'re lucky you\'re cute, fluffball.'],
+      giftAgain: ['One gift a day, dummy. Fine, you\'re keen. I respect that. Tomorrow.'],
+      bye: ['Later, fluffball. Don\'t miss me. Or do.', 'Yeah, yeah, bye. Close the tent flap. Not that I care.'],
+      away: ['Jax hangs around the circus in the evening.'],
+    },
+    hearts: {
+      2: { lines: ['Stop sniffing my shoes, fluffball.', '…They\'re new. Fine. One sniff. One.'] },
+      4: { lines: ['Here. A card. It\'s me. Obviously the cool one.', 'Don\'t make it weird. Pomni drew the little hat on it. Not me.'], reward: { card: 'jax' } },
+    },
+    quests: [
+      { id: 'jax_snack', title: 'Snack run',
+        ask: ['Fluffball. Fetch me a bone biscuit. Don\'t ask why.', 'The fridge Market. Chop chop. …Please. I said please. Don\'t make it weird.'],
+        need: { give: 'bone' }, hint: 'Bring Jax a bone (buy one at the fridge Market).',
+        done: ['Heh. Not bad. This one\'s mine. Don\'t touch.', 'And this is a plush of me and Pomni. She made it. I\'m only holding it for her.'],
+        reward: { points: 10, toy: 'plush_duo' } },
+    ],
   },
 };

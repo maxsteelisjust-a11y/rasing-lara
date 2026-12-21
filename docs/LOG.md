@@ -12,6 +12,21 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude · Moonlit Circus (small): Tent Gate, Stage, Pomni + Jax, circus cups
+Did: **Art:** Astra's Tent Gate + Stage → `rooms/circus_tent_gate` / `circus_stage` (1024 webp), inbox folder removed, manifest rebuilt. **Zones:** `circus_gate` + `circus_stage` in `data/zones.js` (one fixed
+lighting via a new `sky` field instead of the clock; `map: false`; entries by fade). They **open when Pierrot has 2 hearts** (`opens`, new `systems/places.js`): a "🎪 Circus" sign appears in the park (toast when it
+does), the Map pin (Pierrot's `moonlit_circus` home) says what is missing until then. `roomExits.js` now handles named tap-only exits (doorway "Stage", signs) and hidden-until-open ways; the old `LATER_ZONES` is gone.
+**Pomni + Jax:** `pomni_jax` meeting at the Tent Gate (Lara creeps along a moon trail to shy Pomni; Jax drops off the roof; two new tiny steps in `meetingScene.js`: `{ move }` and a trail `icon`), both are real
+visitors there 17-22h (full line pools, hearts 2 / 4 with their Legendary cards, a quest each: Pomni "A calm paw" = Sit 2, Jax "Snack run" = a bone → the Pomni & Jax plush). **Circus cups:** `data/circusCups.js`
+(Ticket / Big Top / Starlit Gala: three acts of Sit, Come and Jump minigames, gates = those skills at 3 / 6 / 8 + the cup before, Pierrot judges in pantomime), coins in `ECONOMY.cups.coins`; `systems/cups.js`, `ui/cups.js`
+and `ui/cupShow.js` take either ladder (the show uses the real Stage picture, wine/gold CSS). Circus dock: Cups, Visitors, Acts (soon). Save stays v17: circus records live in `state.cups.circus`, save.js keeps and cleans them.
+Tested: 412x880 headless: park sign hidden at 1 heart and shown at 2 (+ toast), Map pin locked/open, walk-out to the gate, the whole Pomni + Jax scene end to end (trail, 11 bubbles, Jax drop, both met, +20 coins), their
+talk panel + quest, Circus cups sheet (locked rows, "Win the Ticket Cup first"), a Ticket Cup show start to end with forced minigame results (gold, silver, gold → Cup won, +120, Swept Ruff), save migration test extended with
+circus records (passes), no console errors. The offline single-file build was not run here (esbuild is not installed in this sandbox); the GitHub Action builds it.
+Open: Pomni and Jax only show 17-22h (their data hours); the two "Acts" circus minigames, Pierrot's puppet stories, Lantern Lane and Willow Bridge are later. Prize items are mostly already owned in test mode (turn into 40 coins).
+For Astra: see "Circus small" under the circus block in the wishlist (park marker, 3 trophies, Pierrot judge poses, gate props).
+Art needed: park circus marker (tent), 3 circus cup trophies, Pierrot judge poses + crowd strip, gate/stage props as separate sprites (all optional).
+
 ## 2026-12-21 · Claude (chat) · Approved extras recorded; planning notes made private (docs only)
 Did: owner said yes to house upgrades, park animals as friends, visitor decorations, visitor costumes, a small Christmas present event and group events: written up as DESIGN section 18, roadmap rows 4c and 6, and an "Approved extras" block in `docs/ART_WISHLIST.md`. Claude-chat planning notes moved into `docs/director/` (helpers skip that folder; CLAUDE.md and AGENTS.md say so).
 Tested: n/a. Open: nothing is claimed yet; art for each block waits for the owner's go. Art needed: see the wishlist block.

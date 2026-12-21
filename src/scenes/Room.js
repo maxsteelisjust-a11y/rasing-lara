@@ -193,7 +193,7 @@ export class RoomScene extends Phaser.Scene {
   }
 
   applySky() {
-    const { night, tint } = clock.sky();
+    const { night, tint } = this.room.sky || clock.sky();   // a zone with one fixed lighting (the circus) skips the clock
     this.backdrop.applySky(night, tint);
     this.props.tint(tint);
     this.plush.tint(tint);

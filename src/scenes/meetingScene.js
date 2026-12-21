@@ -76,8 +76,8 @@ export class MeetingScenes {
       await ensure(sc, this.imagesOf(m));
       for (const step of m.steps) { if (!sc.sys.isActive()) return; await this.step(step); }
       const r = meetings.finish(id);
-      const v = VISITORS[m.who];
-      toast(`💗 Lara met ${v.name}! First heart${r.coins ? ` · +${r.coins} 🪙` : ''}`, 2800);
+      const names = [m.who, m.also].filter(Boolean).map((id) => VISITORS[id].name).join(' and ');
+      toast(`💗 Lara met ${names}! First heart${r.coins ? ` · +${r.coins} 🪙` : ''}`, 2800);
     } finally {
       this.layer?.remove(); this.layer = null;
       closePanel();
@@ -110,6 +110,13 @@ export class MeetingScenes {
       const a = this.actors[s.sprite.actor];
       if (a) { a.setTexture(this.spriteKey(s.sprite.actor, s.sprite.name)); a.setScale(this.scaleOf(s.sprite.actor, a.getData('size'), a, a.y)); }
       await wait(300);
+    } else if (s.move) {
+      const a = this.actors[s.move];
+      if (!a) return;
+      const [x, y] = s.to, size = a.getData('size'), ms = s.ms ?? 900;
+      a.setFlipX(x > a.x);
+      sc.tweens.add({ targets: a, x, y, duration: ms, ease: 'Quad.easeIn', onUpdate: () => { a.setDepth(FLOOR_DEPTH + a.y); a.setScale(this.scaleOf(s.move, size, a, a.y)); } });
+      await wait(ms + 80);
     } else if (s.leave) {
       const a = this.actors[s.leave];
       if (!a) return;
@@ -167,7 +174,7 @@ export class MeetingScenes {
       let i = 0;
       const btn = document.createElement('button');
       btn.className = 'pawmark';
-      btn.textContent = '🐾';
+      btn.textContent = s.icon || '🐾';
       this.layer.appendChild(btn);
       let raf;
       const place = () => {

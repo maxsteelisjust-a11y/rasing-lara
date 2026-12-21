@@ -1,4 +1,4 @@
-// Save migration test: loads old saves (v11 before skills and cards … v16 before cups) in headless Chrome and checks it upgrades cleanly.
+// Save migration test: loads old saves (v11 before skills and cards … v16 before cups; circus cup records are kept and cleaned too) in headless Chrome and checks it upgrades cleanly.
 // Run from the repo root with a static server on :8123 (python3 -m http.server 8123): node tools/test_save_migration.mjs
 // (global Playwright: PW_MODULE=$(npm root -g)/playwright/index.js node tools/test_save_migration.mjs)
 // Checks: the game boots with no console errors, the save becomes the current version, old progress is kept, every skill
@@ -67,8 +67,9 @@ try {
     cards: { owned: { meadow_bunny: 2, nope: 1, gojo: 0 }, seen: ['nope', 'meadow_bunny'], pity: 'x', starter: true }, bag: { finds: { seed_sprout: 2, junk: 3 } },
     friends: { gojo: { points: -5, met: true, quest: 'x', scenes: 'no', given: [] }, nobody: { points: 3 } },
     meetings: { done: ['vox', 'nope', 'vox'] },
-    cups: { jump: { puppy: { best: 9, runs: -2, prize: 'yes' }, nope: { best: 1 } }, ghost: { puppy: { best: 2 } } } });
-  assert.deepEqual(bad.cups, { jump: { puppy: { best: 3, runs: 0, prize: false } } }, 'cup records cleaned');
+    cups: { jump: { puppy: { best: 9, runs: -2, prize: 'yes' }, nope: { best: 1 } }, ghost: { puppy: { best: 2 } },
+      circus: { ticket: { best: 2, runs: 1, prize: false }, gala: { best: 7, runs: 'x', prize: true }, puppy: { best: 3 } } } });
+  assert.deepEqual(bad.cups, { jump: { puppy: { best: 3, runs: 0, prize: false } }, circus: { ticket: { best: 2, runs: 1, prize: false }, gala: { best: 3, runs: 0, prize: true } } }, 'cup records cleaned (the circus ladder keeps its own three cups)');
   assert.deepEqual(bad.skills.jump, { level: 6, xp: 0 }, 'level capped at the tier its Puppy Cup win opened, xp repaired');
   assert.deepEqual(bad.skills.come, { level: 0, xp: 5 }, 'bad level reset');
   assert.ok(!bad.skills.ghost && bad.skills.manners, 'unknown skill dropped, missing skill added');

@@ -7,6 +7,10 @@ Never use the DARK versions on any sheet (Light Lara only).
 
 **Waiting (Astra, 20 Dec):** `park_training_dig/` holds P2 training props + optional walk-home gate (E2) and P3 dig/loot + eight FX (E3), two native 1254×1254 sheets; see its README for alpha cleanup, sprite order and sizes. C1 card-frame sheets remain in `park_priority/` for E3 (plan now uses rarity, not elements). P1 backgrounds were processed in E1; C2a/C3 deferred until needed.
 
+### Processed (Moonlit Circus small, 21 Dec 2026, Claude)
+Tent Gate + Stage (1254 → 1024 webp) → `rooms/circus_tent_gate`, `rooms/circus_stage` (one lighting each, so day and night are the same picture);
+the sources were removed. `moonlit_circus_approaches/` (Lantern Lane, Willow Bridge) still waits for the medium / full circus.
+
 ### Processed (Session D, Dec 2026, Claude)
 Astra's approved Session C sources (`session_c_art/`, 11 PNGs) are in the game and the sources were removed (git history
 keeps them). Shells (887 → 1024) → `rooms/bathroom_shell_day/night`, `rooms/lounge_shell_day/night`. Lounge sheet →
