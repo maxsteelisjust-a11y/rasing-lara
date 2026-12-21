@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Main phone = Wave 10 (docs only)
+Did: owner clarified the Wave 10 is the player's phone and the main target; the owner's Samsung S26 Ultra is second. CLAUDE rule 8, the playbook and the board task now say: test 360x820 first, then 412x880, Wave 10 wins on conflict, keep effects light.
+Art needed: none now
+
 ## 2026-12-21 · Claude (chat) · Wave 10 phone noted (docs only)
 Did: second target phone = a friend's Blackview Wave 10 (720x1640, 20.5:9, 6.88 in, 120 Hz, entry-level chip). CLAUDE rule 8 also tests 360x820; "Screen fill + exits" must look right on both; playbook points to the 1080x2400 art size already in ART_GUIDE.
 Art needed: none now

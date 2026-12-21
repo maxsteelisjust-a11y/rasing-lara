@@ -16,7 +16,7 @@ Full design lives in DESIGN.md — read only the section you need.
 5. **One system per file, under ~400 lines.** Split when it grows.
 6. **Light Lara only.** Dark Lara was removed. No theme switching.
 7. **Keep the art style:** soft pastel pink/lilac pixel art, warm lantern light, roses, moons, bows.
-8. Test in headless Chrome at 412x880 (phone) and look at a screenshot before saying it's done. Also check 360x820 (the other phone it must work on, a friend's Blackview Wave 10: 720x1640, about 9:20, 6.88 in, 120 Hz, entry-level chip, so keep effects light). Real phones are 9:16 to 9:20.5; never design for one shape only.
+8. Test in headless Chrome and look at a screenshot before saying it's done. **Main target phone = the player's Blackview Wave 10** (720x1640, 20.5:9, 6.88 in, 120 Hz, entry-level chip): test at 360x820 FIRST and keep effects light. Owner's Samsung S26 Ultra (about 19.5:9) is the second target: also check 412x880. Both must look right; when they conflict, the Wave 10 wins. Never design for one shape only.
 9. At the end of a session, update the "Status" section below in 3–6 lines.
 10. **Commit straight to `main`** with a clear message (solo project, no pull requests needed).
     Owner works from a phone: never ask them to run commands; do it yourself.
