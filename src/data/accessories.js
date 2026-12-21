@@ -4,7 +4,7 @@
 // cut    = share of the picture's top to hide (collars: hides the back of the band behind her chin).
 // layer  = draw order on Lara (higher = in front). price = coins in the Town shop (later).
 // withCollar = different fit used while a collar is worn (charms hang from the collar).
-// Only pastel pieces that match Light Lara belong here (the dark collar art in assets is not used).
+// Only pastel pieces that match Light Lara belong here (the dark collars were removed from assets).
 
 export const SLOTS = {
   neck:  { label: 'Collars', icon: '🎀', anchor: 'neck', layer: 2 },

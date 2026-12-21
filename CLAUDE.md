@@ -86,7 +86,7 @@ Rooms = an empty shell pair (`<room>_shell_day` / `_night`) + furniture slots fi
 as a share of Lara's height, never baked into the room. fx sheets are 8 frames of 96×96.
 Full-screen layout: the canvas is as tall as the screen; the camera shows ~70% of the room (Zoom slider in
 Journal → Settings, 50–100%) and only glides when Lara nears a screen edge. Hold a piece of furniture = Decorate.
-Accessories: only pastel pieces that match Light Lara (dark collars collar0–11 stay out of the game).
+Accessories: only pastel pieces that match Light Lara (the dark collars collar0–11 were removed from the assets).
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).

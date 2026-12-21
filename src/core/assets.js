@@ -5,7 +5,7 @@ import manifest from '../../assets/manifest.js';
 const loading = (scene, id) => scene.sys.game.scene.scenes.some((sc) =>
   [sc.load?.list, sc.load?.inflight].some((set) => set?.entries?.some((f) => f.key === id)));
 
-/** Queue images in a scene's preload. keys like 'rooms/bedroom_day' or 'lara/*'. Returns how many were queued. */
+/** Queue images in a scene's preload. keys like 'rooms/bedroom_shell_day' or 'lara/*'. Returns how many were queued. */
 export function queue(scene, keys) {
   let queued = 0;
   for (const key of keys) {
