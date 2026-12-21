@@ -22,6 +22,10 @@ Tested: after every commit the manifest rebuild and `tools/test_save_migration.m
 Open: Quests tab + the other UI notes are in the "Small UI fixes" board task. Lara's size stays unlocked until after the screen fix.
 Art needed: none.
 
+## 2026-12-21 · Claude (chat) · Potty approved + new-location art rule (docs only)
+Did: wrote the potty/toilet spec into DESIGN 4.4, replaced the old board line with a real task, added the sitting pose to the wishlist (placeholder until then). Recorded that Astra makes the backgrounds for every new location (portrait 1080x2400, day + night).
+Art needed: Lara sitting on the toilet (1 pose, optional wiggle frames and flush sparkle), not requested yet
+
 ## 2026-12-21 · Claude · Trim CLAUDE status (docs only)
 Did: moved the 21 oldest Status entries from CLAUDE.md into new `docs/STATUS_HISTORY.md`, word for word, oldest first. CLAUDE.md keeps the newest 6 entries, a pointer line above them, and the two pinned lines (Next, Playable build) unchanged at the end. Rule 9 reworded (add your entry above the pinned lines; past 8 entries, move the oldest to the history file).
 Tested: counted entries: 27 originally = 21 in history + 6 kept. No code touched.
