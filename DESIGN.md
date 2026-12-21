@@ -118,6 +118,10 @@ Brush follows finger along her fur; strokes in the right direction give glints a
 
 ### 4.4 Potty
 Toilet in bathroom/garden. When bladder high she does a little dance; carry her there in time.
+**Owner decision 21 Dec 2026 (built as a small feature):** the bathroom gets a toilet (`furniture/toilet`, a slot). Tap the toilet or the dock's Potty button: Lara walks over, hops up and sits. Daddy coaches her in speech bubbles, sometimes
+"Hold it, hold it… Go!" then "Good girl!" (several variations in `data/speech.js`, plain and sweet, so it does not repeat every time). Optional tiny hold minigame (existing `hold` mechanic, never fails, stars = small bonus). She then hops down with a happy sparkle and a flush
+sound/sparkle; bladder refills, small love and coin bonus (numbers in `data/economy.js`). Nothing is ever shown beyond her sitting on the toilet: keep it cute and clean. If the need hits 0 she has an "oops" (hygiene + mood hit, Daddy tidies up with a sparkle, no shaming).
+Art: a Lara-sitting-on-toilet pose (placeholder: her sit pose on the seat) and an optional tiny flush sparkle.
 
 ### 4.5 Sleep
 Tap the lamp → room dims, crossfade to night tint, dream bubbles show what she dreams about

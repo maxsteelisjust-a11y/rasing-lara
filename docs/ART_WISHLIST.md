@@ -115,6 +115,9 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [ ] Separate props: vendor cart (so it can be a shop spot), lantern post, circus drum x2, red carpet, hanging bunting, balloon bunch; and a closed-eye-free Pierrot pantomime set later.
 - [x] Meeting event art: a grumpy goose (cute, not scary), a missing-toy clue (paw prints), TV static face frame for Vox. Goose and Vox TV source staged in the E4b meeting folder; paw-print clue not redrawn in this batch. — **processed 21 Dec 2026, in the game.**
 
+## Potty (owner approved 21 Dec 2026; Code builds it with placeholders)
+Lara sitting on the toilet (`furniture/toilet` already exists): 1 pose, same pixel/painted style as her other poses, 2 optional frames of a happy little wiggle, plus an optional tiny flush sparkle (8 frames of 96x96). Not requested from Astra yet; wait for the owner.
+
 ## Portrait room art (owner decision 21 Dec 2026; NOT requested from Astra yet, wait for the owner)
 Current rooms are square (1024x1024) and phones are tall (owner's Samsung about 19.5:9, friend's Blackview Wave 10 20.5:9), so the screen has empty bands. Plan: remake rooms as portrait pictures,
 **1080x2400**, one room at a time, park first (size rule: ART_GUIDE.md "Screen size for new backgrounds", supersedes the earlier 1080x1920 plan). Keep everything you tap (furniture slots, doors, gates, dig spots) inside the central 1080x1920 safe area; leave extra sky and floor above and below that can be trimmed for taller or shorter phones.

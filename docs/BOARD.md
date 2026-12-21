@@ -31,7 +31,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 ## Next (roadmap step 2: care loop, house)
 - [ ] [ ] Quests that give the plush rewards (data is `quest:` in `toys.js`; everything owned for testing) — DESIGN §4.8
 - [ ] [ ] Unlocks for decor: shop / friendship / quest / explore (data is in `furniture.js` `unlock`; everything owned for testing now) — DESIGN §4.8
-- [ ] [ ] Potty (Care menu shows it as "soon"; could use the toilet art `furniture/toilet` in the bathroom) — DESIGN §4.4
+- [ ] [ ] Potty / toilet mechanic (owner approved 21 Dec 2026, Code, Sonnet Medium): toilet slot in the bathroom (`furniture/toilet`), tap it or the Potty dock button, Lara sits, Daddy says "Hold it, hold it… Go!" and "Good girl!" (several variations), bladder refills, small bonus, oops if the need hits 0. Full spec DESIGN §4.4. Art for the sitting pose is on the wishlist (placeholder until then)
 - [ ] [ ] Sleep via lamp + dream bubbles, cuddle bonus — DESIGN §4.5
 - [ ] [ ] Petting zones (head, ears, chin, belly, tail) — DESIGN §3.4, §4.7
 - [ ] [ ] Sickness + conditions with effects — DESIGN §3.2
