@@ -8,6 +8,7 @@ import { ROOMS, SOON } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
 import { skills } from '../systems/skills.js';
 import { places } from '../systems/places.js';
+import { EXITS } from '../data/bands.js';
 import { FONT } from '../minigames/feedback.js';
 
 const SIDES = { left: -1, right: 1 };   // any other exit (`down`, a tent door…) is tap only: a sign or doorway, no edge push
@@ -15,7 +16,6 @@ const sideOf = (name) => SIDES[name] || 0;
 const nameOf = (side) => (side < 0 ? 'left' : side > 0 ? 'right' : 'down');
 const EDGE = 8;           // how close to the floor edge counts as "at the edge" (places that are not open yet)
 const ZONE = 80;          // open rooms: pointing this far in from the floor edge (and being that near it) is a way out
-const TAP_MIN = [120, 84]; // a sign's tap area is at least this big (width, height)
 const DOOR_PAD = 36;      // doorways can be tapped this far outside the painted door
 const STEP_IN = 110;      // how far she walks into a room after coming in
 
@@ -63,16 +63,29 @@ export class RoomExits {
     const t = sc.add.text(0, 0, label, { fontFamily: FONT, fontSize: '19px', fontStyle: 'bold', color: '#7a3b66' }).setOrigin(0.5);
     const bg = sc.add.graphics().fillStyle(0xfff7fb, 0.88).fillRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17)
       .lineStyle(2, 0xe8b8d2, 1).strokeRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17);
-    const sign = sc.add.container(at.x, at.y, [bg, t]).setDepth(2600).setAlpha(0.85).setSize(t.width + 24, 34);
+    // A soft pulsing glow behind the label, and for edge exits a chevron that drifts toward the way out.
+    const glow = sc.add.image(0, 0, 'glow-big').setTint(0xffd6ec).setBlendMode(Phaser.BlendModes.ADD).setScale((t.width + 60) / 128, 0.45).setAlpha(0.45);
+    sc.tweens.add({ targets: glow, scaleX: glow.scaleX * EXITS.pulse[1], scaleY: glow.scaleY * EXITS.pulse[1], alpha: 0.85, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    const parts = [glow, bg, t];
+    if (side) {
+      const arrow = sc.add.text(side * (t.width / 2 + 34), 0, side < 0 ? '‹‹' : '››', { fontFamily: FONT, fontSize: '30px', fontStyle: 'bold', color: '#ffffff', stroke: '#d9789f', strokeThickness: 6 }).setOrigin(0.5);
+      sc.tweens.add({ targets: arrow, x: arrow.x + side * 9, alpha: { from: 1, to: 0.35 }, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      parts.push(arrow);
+    }
+    const sign = sc.add.container(at.x, at.y, parts).setDepth(2600).setAlpha(0.9).setSize(t.width + 24, 34);
+    sign.setData('glow', glow).setData('baseY', at.y);
     sc.tweens.add({ targets: sign, y: at.y - 6, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     const go = () => this.walkOut(name);
-    sign.setSize(Math.max(t.width + 24, TAP_MIN[0]), TAP_MIN[1]).setInteractive().setData('tap', go);
+    sign.setSize(Math.max(t.width + 24, EXITS.tap[0]), EXITS.tap[1]).setInteractive().setData('tap', go);
     const objs = [sign];
     if (ex.door) {
       const d = ex.door;
+      const spark = sc.add.image(d.x, d.y + d.h * 0.25, 'glow-big').setTint(0xfff0b8).setBlendMode(Phaser.BlendModes.ADD).setDepth(49).setScale(d.w / 90, d.h / 90).setAlpha(0.35);
+      sc.tweens.add({ targets: spark, alpha: 0.75, scaleX: spark.scaleX * 1.15, scaleY: spark.scaleY * 1.15, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      objs.push(spark);
       objs.push(sc.add.zone(d.x, d.y, d.w + DOOR_PAD * 2, d.h + DOOR_PAD).setDepth(50).setInteractive().setData('tap', go));
     }
-    this.signs.push({ name, objs });
+    this.signs.push({ name, objs, sign, side, at, w: t.width + 24 + (side ? 56 : 0) });
   }
 
   /** Daddy tapped a sign or doorway: she trots there and through. */
@@ -109,8 +122,25 @@ export class RoomExits {
     return { start: { x: side < 0 ? f.left - 150 : f.right + 150, y }, to: { x: side < 0 ? f.left + STEP_IN : f.right - STEP_IN, y } };
   }
 
+  /** Every frame: edge labels stay inside the visible edge (never cut off), glow brighter when Lara is near, step aside for her speech bubble. */
+  decorate() {
+    const sc = this.room, L = sc.lara, cam = sc.cam, half = cam.half();
+    for (const s of this.signs) {
+      const sign = s.sign;
+      if (!sign.visible) continue;
+      if (s.side) sign.x = Phaser.Math.Clamp(s.at.x, cam.x - half + EXITS.inset + s.w / 2, cam.x + half - EXITS.inset - s.w / 2);
+      const p = this.spotFor(s.name), near = Math.hypot(L.x - p.x, (L.y - p.y) * 1.6) < EXITS.near;
+      sign.getData('glow').setTint(near ? 0xfff2a0 : 0xffd6ec);
+      const head = L.bubble && L.headPoint();
+      const body = L.y - 40 * sc.scaleAt(L.y), over = Math.abs(L.x - sign.x) < EXITS.overLara[0] && Math.abs(body - s.at.y) < EXITS.overLara[1];
+      const hide = over || (head && Math.hypot(head.x - sign.x, head.y - sign.y) < EXITS.hideNearBubble);
+      sign.alpha += ((hide ? 0.18 : near ? 1 : 0.9) - sign.alpha) * 0.2;
+    }
+  }
+
   update() {
     const sc = this.room, L = sc.lara, b = sc.brain;
+    if (sc.cam) this.decorate();
     if (sc.leaving || b.sleeping || sc.time.now < this.quietUntil) return;
     if (this.pending) {
       const p = this.pending.p;

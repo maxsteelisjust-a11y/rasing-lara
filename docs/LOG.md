@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude · Screen fill + exits
+Did: new `src/data/bands.js` (all numbers). (1) Bands: `roomBackdrop.js` now samples the art's top and bottom edge colours column by column and carries them past the art as a soft sky above and soft floor below, plus a blend over the art's edge (no stretching, the old flat colour is gone). The lower band is floor Lara can walk on (`Room.walkBottom`: floor line + 80, never under the dock; taps, wandering and toy aim use it). (2) Visitors drawn at 70% (`standScale`), park spots respaced (Gojo 135,485 / SMG4 245,600 / Vox + Pierrot 485,600 / Mahito 615,495), park home moved to y 615 so Lara stays in front; the circus sign moved up to y 292 so no "!" sits on it. Need bubble untouched (cones are clear now). (3) Exits (`roomExits.js`): pulsing glow, drifting arrows on edge signs, sparkle on doors, tap area 132x96, edge labels pinned inside the visible edge (U10), glow turns warmer when Lara is near, signs fade when over her body or her speech bubble (U4); Map card says "📍 You are here" with a soft pulse.
+Tested: 360x820 first, then 412x880: bedroom, park (noon + evening with 4 visitors), circus gate; Lara walked into the lower band in all three; tapping the Circus sign and the Stage door walked her through; all 7 places by day and night, 0 errors; `tools/test_save_migration.mjs` passed. Save unchanged.
+Open: the bands are colour only (no texture) because portrait room art will replace the pictures. Several visitors at once still overlap a little at noon at 360 (that is a crowded phone, not a bug). Next task on the board: "Small UI fixes".
+For Astra: nothing; portrait 1080x2400 backgrounds will make the bands disappear.
+Art needed: none new (portrait room art for every place is already on the wishlist).
+
 ## 2026-12-21 · Claude · Cleanup removal (owner approved the audit)
 Did: four commits, each with its list written into `docs/CLEANUP_PLAN.md` first. (1) removed the 5 README-only inbox folders and fixed two stale inbox README lines; (2) removed
 `assets/incoming/park_priority/`; (3) removed group A1 (28 files: 12 dark collars, 9 old room paintings, raw `fx/effects`, `lara/blink`, 5 unused copies) and fixed two code comments + the

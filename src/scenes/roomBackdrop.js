@@ -5,6 +5,7 @@
 // its night picture at night, which is already darker, so its light is the tint divided by how much darker
 // the night art is (measured once per room). That way walls, floor, rugs and props always match.
 const ROOM = 720;
+import { SKY, GROUND } from '../data/bands.js';
 const GRID = 14;                       // samples per side when measuring the art
 
 export class RoomBackdrop {
@@ -43,27 +44,50 @@ export class RoomBackdrop {
     return d.map((v, i) => Phaser.Math.Clamp(nt[i] / Math.max(1, v), 0.25, 1.2));
   }
 
-  /** Wall and floor colours continue past the art so a tall screen never shows empty edges. */
+  /** The art's own top and bottom edge colours carry on past it, column by column, so a tall screen shows sky above and soft floor
+   *  below that match the picture (no stretching of the art itself). Two small canvases, scaled smooth; seams blend the art's edge in. */
   makeEdges(key, isNight) {
-    const sc = this.scene;
-    const src = sc.textures.get(key).getSourceImage();
-    const k = src.width / ROOM;
-    const avg = (y) => {
-      let r = 0, g = 0, b = 0, n = 0;
-      for (let x = 150; x < 570; x += 30) { const c = sc.textures.getPixel(Math.round(x * k), Math.round(y * k), key); if (!c) continue; r += c.red; g += c.green; b += c.blue; n++; }
-      return n ? Phaser.Display.Color.GetColor(r / n, g / n, b / n) : 0xf3c9d8;
-    };
-    const top = avg(2), floor = avg(716);
-    const shade = (c, f) => Phaser.Display.Color.ValueToColor(c).darken(f).color;
+    const sc = this.scene, src = sc.textures.get(key).getSourceImage(), k = src.width / ROOM;
     const z = isNight ? 0.5 : 0;
-    const out = sc.add.graphics().setDepth(-1 + z)
-      .fillGradientStyle(shade(top, 22), shade(top, 22), top, top, 1).fillRect(0, -1200, ROOM, 1202)
-      .fillGradientStyle(floor, floor, shade(floor, 14), shade(floor, 14), 1).fillRect(0, ROOM - 2, ROOM, 1200);
-    // Soft seams over the art's top and bottom edges.
-    const seam = sc.add.graphics().setDepth(1 + z)
-      .fillGradientStyle(top, top, top, top, 1, 1, 0, 0).fillRect(0, 0, ROOM, 28)
-      .fillGradientStyle(floor, floor, floor, floor, 0, 0, 1, 1).fillRect(0, ROOM - 40, ROOM, 40);
-    return [out, seam];
+    const strip = (y, cols) => {
+      const out = [];
+      for (let i = 0; i < cols; i++) {
+        let r = 0, g = 0, b = 0, n = 0;
+        const x0 = (i / cols) * ROOM, x1 = ((i + 1) / cols) * ROOM;
+        for (let x = x0 + 4; x < x1; x += Math.max(4, (x1 - x0) / 3)) for (const dy of [0, 10, 20, 30, 40]) {
+          const c = sc.textures.getPixel(Math.min(src.width - 1, Math.round(x * k)), Math.round(Phaser.Math.Clamp(y + dy * (y < 100 ? 1 : -1), 0, ROOM - 1) * k), key);
+          if (!c) continue; r += c.red; g += c.green; b += c.blue; n++;
+        }
+        out.push(n ? [r / n, g / n, b / n] : [243, 201, 216]);
+      }
+      // blur the columns (twice) so the band is soft across, not stripy
+      const soft = (a) => a.map((c, i) => c.map((_, ch) => (a[Math.max(0, i - 2)][ch] + a[Math.max(0, i - 1)][ch] * 2 + c[ch] * 3 + a[Math.min(a.length - 1, i + 1)][ch] * 2 + a[Math.min(a.length - 1, i + 2)][ch]) / 9));
+      return soft(soft(out));
+    };
+    // seam = the edge colour fading to clear (laid over the art's own edge); otherwise the band fading from the edge colour to a deeper one.
+    const band = (id, cols, y, deepen, up, seam) => {
+      if (sc.textures.exists(id)) return id;   // same art, same bands (a room's day and night can share one picture)
+      const H = 64, cv = sc.textures.createCanvas(id, cols, H), ctx = cv.getContext('2d');
+      const cs = strip(y, cols), mean = [0, 1, 2].map((ch) => cs.reduce((t, c) => t + c[ch], 0) / cs.length);
+      cs.forEach((c, i) => {
+        const grad = ctx.createLinearGradient(0, 0, 0, H), rgb = (v, a = 1) => `rgba(${v.map(Math.round)},${a})`;
+        const far = c.map((v, ch) => Math.max(0, (v * 0.5 + mean[ch] * 0.5) * (1 - deepen / 100)));
+        if (seam) { grad.addColorStop(up ? 0 : 1, rgb(c, 1)); grad.addColorStop(up ? 1 : 0, rgb(c, 0)); }
+        else { grad.addColorStop(up ? 0 : 1, rgb(far)); grad.addColorStop(up ? 1 : 0, rgb(c)); }
+        ctx.fillStyle = grad; ctx.fillRect(i, 0, 1, H);
+      });
+      cv.refresh();
+      sc.textures.get(id).setFilter(Phaser.Textures.FilterMode.LINEAR);
+      return id;
+    };
+    const id = (n) => `band-${n}:${key}`;
+    band(id('top'), SKY.columns, 2, SKY.deepen, true); band(id('bot'), GROUND.columns, ROOM - 3, GROUND.deepen, false);
+    band(id('seamtop'), SKY.columns, 2, 0, true, true); band(id('seambot'), GROUND.columns, ROOM - 3, 0, false, true);
+    const place = (n, y, h, oy, d) => sc.add.image(0, y, id(n)).setOrigin(0, oy).setDisplaySize(ROOM, h).setDepth(d + z);
+    return [
+      place('top', 0, 1300, 1, -1), place('bot', ROOM - 1, 1300, 0, -1),
+      place('seamtop', 0, SKY.seam, 0, 1), place('seambot', ROOM - GROUND.seam, GROUND.seam, 0, 1),
+    ];
   }
 
   /** Ambient life from the room data: drifting petals by day, fireflies by night. */

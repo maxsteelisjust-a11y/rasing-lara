@@ -6,6 +6,7 @@ import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { friends } from '../systems/friends.js';
 import { VISITORS, MOMENTS, MOMENT_FALLBACK } from '../data/visitors.js';
+import { VISITORS as FIT } from '../data/bands.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 
 const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are checked
@@ -18,7 +19,7 @@ export const visitorImages = (place) => Object.values(VISITORS).filter((v) => v.
 /** Scale that makes a visitor's standing picture `size` × Lara's height at y. Every moment picture uses this same scale, so
  *  seated and crouching pictures stay shorter than standing ones instead of being stretched to full height. */
 export function standScale(scene, id, size, y) {
-  return (size * scene.props.laraHeightAt(y)) / scene.textures.get(VISITORS[id].sprites.idle).getSourceImage().height;
+  return (size * FIT.scale * scene.props.laraHeightAt(y)) / scene.textures.get(VISITORS[id].sprites.idle).getSourceImage().height;
 }
 
 export class Visitors {

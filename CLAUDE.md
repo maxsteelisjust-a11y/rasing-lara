@@ -65,7 +65,7 @@ src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, J
                       prompt, training = skill picker, cups = cup picker, dog-show or circus), cupShow + cups.css (the stage show), cardView + cards.css (one card in HTML), cardsPage (binder),
                       cardReveal (finds), dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, full screen
 src/data/             all content tables (zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
-                      minigames, praise, economy = every price/reward number, camera, sky, speech…)
+                      minigames, praise, economy = every price/reward number, camera, bands = screen fill + exit numbers, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
@@ -110,5 +110,8 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Cleanup removal (21 Dec 2026, Claude): owner approved, so **63 images + 6 inbox folders are gone** (git history keeps them): 5 processed inbox folders, `park_priority/`,
   A1 (28: dark collars, old room paintings…) and A2 without `items/` (35: old pixel furniture, early park sketches, old need icons, old Vox/Mahito sprites). Kept: all `items/`
   pictures (future toys/foods), F (decor stock), B (later stages), `moonlit_circus_approaches/`. Manifest 672 → 609 images; trace: same 379 images load, 0 404s, no errors.
+- Screen fill + exits (21 Dec 2026, Claude): **tall-phone bands filled, exits easier.** Numbers in `data/bands.js`. Sky above / soft floor below now follow the art's own edge colours
+  (`roomBackdrop.js`, no stretching); the lower band is walkable floor (`Room.walkBottom`, never under the dock). Visitors drawn at 70%, park spots respaced, park home moved down so Lara stays visible.
+  Exits: pulsing glow + drifting arrows, door sparkle, 132x96 tap area, edge labels pinned inside the screen edge, brighter when she is near, fade when over her or her bubble; Map shows "📍 You are here". Tested 360x820 + 412x880.
 - Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels; circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

@@ -27,6 +27,7 @@ import { Brain } from '../actors/brain.js';
 import { ToyPlay } from '../actors/toyPlay.js';
 import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
+import { WALK } from '../data/bands.js';
 import { RoomBackdrop } from './roomBackdrop.js';
 import { RoomProps, propImages, FLOOR_DEPTH } from './roomProps.js';
 
@@ -132,7 +133,7 @@ export class RoomScene extends Phaser.Scene {
     const f = this.room.floor;
     let p;
     for (let i = 0; i < 10; i++) {
-      p = { x: Phaser.Math.Between(f.left, f.right), y: Phaser.Math.Between(f.top, f.bottom) };
+      p = { x: Phaser.Math.Between(f.left, f.right), y: Phaser.Math.Between(f.top, this.walkBottom()) };
       if (!this.props.blocks(p)) break;
     }
     return p;
@@ -148,7 +149,13 @@ export class RoomScene extends Phaser.Scene {
   /** Nearest walkable point (taps on the wall send her to the floor below). */
   clampToFloor({ x, y }) {
     const f = this.room.floor;
-    return { x: Phaser.Math.Clamp(x, f.left, f.right), y: Phaser.Math.Clamp(y, f.top, f.bottom) };
+    return { x: Phaser.Math.Clamp(x, f.left, f.right), y: Phaser.Math.Clamp(y, f.top, this.walkBottom()) };
+  }
+
+  /** The lowest she may stand: the art's floor line plus the filled band below it (data/bands.js WALK), never under the dock. */
+  walkBottom() {
+    const f = this.room.floor;
+    return Math.max(f.bottom, Math.min(f.bottom + WALK.below, this.cam ? this.cam.worldBottom() - WALK.dockGap : f.bottom));
   }
 
   /** Where a room point shows on the page (CSS px from the app's top-left), for HTML pieces that follow Lara. */

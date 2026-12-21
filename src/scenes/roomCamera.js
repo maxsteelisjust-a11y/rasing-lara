@@ -45,6 +45,9 @@ export class RoomCamera {
     this.cy = (H / 2 - (roomBottom - ROOM * z)) / z;
   }
 
+  /** The room y shown just above the dock (the lowest point she can be seen standing at). */
+  worldBottom() { return this.cy + (this.bottom - this.scene.scale.height / 2) / this.zoom; }
+
   /** Half the visible room width, in room units. */
   half() { return this.scene.scale.width / 2 / this.zoom; }
 

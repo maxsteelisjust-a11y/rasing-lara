@@ -201,3 +201,4 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 @keyframes splatIn{from{transform:rotate(var(--r)) scale(.2)}to{transform:rotate(var(--r)) scale(1)}}
 @keyframes splatSlide{to{transform:rotate(var(--r)) translateY(170px) scaleY(1.25);opacity:0}}
 @keyframes digpulse{50%{transform:translateX(-50%) scale(1.06)}}
+.item.room.on{box-shadow:0 0 0 2px #f2a9c8,0 0 14px #ffd6ec}.item.room.on i{opacity:1;font-weight:700;animation:herepulse 1.6s ease-in-out infinite}@keyframes herepulse{50%{transform:scale(1.08)}}

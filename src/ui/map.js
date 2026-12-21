@@ -19,7 +19,7 @@ export function openMap() {
     id: 'map', title: '🗺️ Where to?', compact: true,
     build(body, close) {
       const card = (id) => { const r = ROOMS[id]; const here = id === state.place;
-        return `<button class="item room${here ? ' on' : ''}" data-go="${id}"><span class="big">${r.icon || '🏠'}</span><small>${r.name}</small><i>${here ? 'You are here' : 'Go'}</i></button>`; };
+        return `<button class="item room${here ? ' on' : ''}" data-go="${id}"><span class="big">${r.icon || '🏠'}</span><small>${r.name}</small><i>${here ? '📍 You are here' : 'Go'}</i></button>`; };
       const homes = meetings.homes();
       const shut = (h) => !h.zone || !places.open(h.zone);   // not built yet, or not earned yet (data/zones.js `opens`)
       const pin = (h) => `<button class="item room${shut(h) ? ' soon' : ''}" data-home="${h.id}"><span class="big">${h.icon}</span><small>${h.name}</small><i>${shut(h) ? 'Later' : 'Go'}</i></button>`;

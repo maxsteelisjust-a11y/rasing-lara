@@ -187,7 +187,7 @@ export class ToyPlay {
   aimMove(p) {
     if (!this.aiming()) return;
     const f = this.room.room.floor;
-    const at = this.room.clampToFloor({ x: p.x, y: Phaser.Math.Clamp(p.y, f.top, f.bottom) });
+    const at = this.room.clampToFloor({ x: p.x, y: Phaser.Math.Clamp(p.y, f.top, this.room.walkBottom()) });
     for (let i = 0; i < 6 && this.room.props.blocks(at); i++) at.y += 22;   // not inside the bed
     this.aim.at = this.room.clampToFloor(at);
     this.lara.face(at.x - this.lara.x);

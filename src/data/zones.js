@@ -30,7 +30,7 @@ export const ZONES = {
     lanterns: [{ x: 78, y: 120, r: 70 }, { x: 636, y: 120, r: 70 }],
     floor: { left: 24, right: 696, top: 305, bottom: 690 },
     depth: { top: 270, topScale: 0.6, bottom: 710, bottomScale: 1 },
-    home: { x: 360, y: 560 },
+    home: { x: 360, y: 615 },
     wider: 0.1,
     ambient: { day: 'petals', night: 'fireflies' },
     entries: { bedroom: { start: [360, 680], to: [360, 600] }, circus_gate: { start: [212, 346], to: [240, 420] } },
@@ -39,7 +39,7 @@ export const ZONES = {
       left:  { to: 'town', spot: [24, 330], label: 'Town' },
       right: { to: 'meadow', spot: [696, 335], label: 'Meadow', gate: { skill: 'track', level: 2 } },
       down:  { to: 'bedroom', sign: [360, 662], spot: [360, 690], label: '⌂ Home' },
-      circus: { to: 'circus_gate', sign: [212, 322], spot: [212, 352], label: '🎪 Circus' },   // appears once Pierrot is a friend (circus_gate `opens`)
+      circus: { to: 'circus_gate', sign: [212, 292], spot: [212, 352], label: '🎪 Circus' },   // appears once Pierrot is a friend (circus_gate `opens`)
     },
   },
 
