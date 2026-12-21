@@ -62,6 +62,7 @@ SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art pr
 - [x] **Done 21 Dec, Code:** park Stage E5, the dog-show cups (see LOG; stage, judge and crowd art are on the wishlist).
 - [ ] **Next, Code, Sonnet High:** the Moonlit Circus (small zone = Tent Gate + Stage; art is staged in `assets/incoming/moonlit_circus_*`), the
   Pomni + Jax meeting and circus cups. Process the circus art first. Pomni and Jax already have all their poses.
+- [ ] **Next, Code, Sonnet Medium:** Screen fill + exits (board task; no art). Can run beside the cleanup audit.
 - [ ] **Christmas present (owner wants it small, ideally by 25 Dec; waiting for the owner's go):** art list in docs/ART_WISHLIST.md "Christmas present", scope in DESIGN 18.5. Astra art first, then Code (Sonnet Medium). If there is no time, ship it as a New Year surprise.
 - [ ] **Approved extras (DESIGN 18), in this order, each its own Code session:** park animals as friends (Sonnet High) > visitor costumes + visitor decorations, per visitor as hearts allow (Sonnet High) > group events (Sonnet High) > house upgrades (Sonnet High; the balcony needs the garden). Art for each is in the wishlist; give Astra one block at a time, only when the owner says.
 - [ ] **Cleanup audit, Code, Sonnet Medium (after E5, deletes nothing):** see `docs/CLEANUP_PLAN.md`; then a second small session removes only what you approve.
@@ -78,6 +79,7 @@ SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art pr
 > Read CLAUDE.md, docs/TEAM.md, pull, read the newest LOG. Claim "Park Stage E5: cups" on the board. Do ONLY stage E5 in docs/PARK_PLAN.md (cups, DESIGN 5.2): stage show, 3 rounds, rosettes, prizes, tier gates on skill levels. Put numbers in `src/data/economy.js` and content as data. Test at 412x880 with screenshots, commit to main, update Status + LOG + wishlist, end with "Art needed".
 
 ## Decisions the owner has made (so no helper asks again)
+- **Screen size (21 Dec):** square room art leaves empty bands on tall phones (about 9:16). Stretching is never used (blurs the art). Now: fill bands + easier exits + smaller visitors in code (board task, Sonnet Medium, no art). Later: portrait 1080x1920 room art from Astra, one room at a time, park first (ART_WISHLIST). Open: after playing the code fix, decide if Lara and props should also shrink a bit.
 - Cards: **no elements**; rarity Common / Rare / Epic / Legendary; Legendary = the seven visitors plus Moon Sprite and Daddy's Warm Hug (docs/CARDS.md).
 - Visitors are met through **events** (DESIGN 7.1), not just by turning up; the Moonlit Circus (DESIGN 7.2) can be built small first.
 - **Tone (20 Dec):** characters keep their original edge: rude, smug, sarcastic, crude humour and in-character swearing are fine; Pierrot is

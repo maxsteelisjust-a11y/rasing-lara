@@ -115,6 +115,11 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [ ] Separate props: vendor cart (so it can be a shop spot), lantern post, circus drum x2, red carpet, hanging bunting, balloon bunch; and a closed-eye-free Pierrot pantomime set later.
 - [x] Meeting event art: a grumpy goose (cute, not scary), a missing-toy clue (paw prints), TV static face frame for Vox. Goose and Vox TV source staged in the E4b meeting folder; paw-print clue not redrawn in this batch. — **processed 21 Dec 2026, in the game.**
 
+## Portrait room art (owner decision 21 Dec 2026; NOT requested from Astra yet, wait for the owner)
+Current rooms are square (1024x1024) and phones are tall (owner's phone about 1078x1947, other phone 1080x1796, both about 9:16), so the screen has empty bands. Plan: remake rooms as portrait pictures,
+1080x1920 (9:16), one room at a time, park first. Keep everything you tap (furniture slots, doors, gates, dig spots) inside the central 9:16 area; leave extra sky and floor above and below that can be trimmed for taller or shorter phones.
+Same pastel style, day and night versions. Code re-places slots, digs and exits per room when each new picture arrives. Until then the "Screen fill + exits" board task covers the gap in code.
+
 ## Later (park, zones, combat: don't make these before the house art is done)
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built; Train/Cups/Visitors SOURCE STAGED (Astra, 20 Dec) in `assets/incoming/park_dock_card_extras/`. Other later icons remain open.
 - [x] Park scene DAY + NIGHT with paths to town and meadow — done (P1)

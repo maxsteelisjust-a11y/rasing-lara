@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-21 · Claude (chat) · Screen fill + exits planned (docs only)
+Did: owner screenshots show empty bands above and below the square room art on tall phones. Added the board task "Screen fill + exits" (code-only fix, no art) and a wishlist entry for portrait 1080x1920 room art later (park first, not requested yet). Nothing built.
+Art needed: none now
+
 ## 2026-12-21 · Claude · Moonlit Circus (small): Tent Gate, Stage, Pomni + Jax, circus cups
 Did: **Art:** Astra's Tent Gate + Stage → `rooms/circus_tent_gate` / `circus_stage` (1024 webp), inbox folder removed, manifest rebuilt. **Zones:** `circus_gate` + `circus_stage` in `data/zones.js` (one fixed
 lighting via a new `sky` field instead of the clock; `map: false`; entries by fade). They **open when Pierrot has 2 hearts** (`opens`, new `systems/places.js`): a "🎪 Circus" sign appears in the park (toast when it
