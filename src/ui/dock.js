@@ -18,6 +18,8 @@ import { openTraining } from './training.js';
 import { openCups } from './cups.js';
 import { toast } from './toast.js';
 import { potty } from '../systems/potty.js';
+import { openJobs } from './bakerySheet.js';
+import { startShift } from './shift.js';
 import { iconHtml } from './icon.js';
 
 // What each dock `act` opens.
@@ -40,6 +42,8 @@ const ACTS = {
   circusCups: () => openCups('circus'),
   cards: () => openJournal('cards'),
   visitors: () => openJournal('friends'),
+  jobs: openJobs,
+  shift: () => startShift(),
 };
 
 function goHome() {

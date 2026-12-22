@@ -28,19 +28,26 @@ export class RoomExits {
     this.signs = [];
     for (const [name, ex] of Object.entries(room.room.exits || {})) this.build(name, ex);
     this.refresh();
-    const off = bus.on('friend:heart', () => this.refresh());
-    room.events.once('shutdown', off);
+    const offs = ['friend:heart', 'meeting:done'].map((e) => bus.on(e, () => this.refresh()));
+    room.events.once('shutdown', () => offs.forEach((off) => off()));
   }
 
   /** An exit by name ('left', 'down', 'stage'…) or by side (-1 / 1 / 0). */
   exit(key) { return this.room.room.exits?.[typeof key === 'string' ? key : nameOf(key)]; }
 
-  /** Ways into secret places stay hidden until they are open (the circus tent appears once Pierrot is a friend). */
+  /** Ways into secret places stay hidden until they are open (the circus tent appears once Pierrot is a friend, the bakery door after his scene in town). */
   refresh() {
+    if (this.hushed) return;
     for (const { name, objs } of this.signs) {
       const show = !places.hidden(this.exit(name).to);
       objs.forEach((o) => { o.setVisible(show); if (o.input) o.input.enabled = show; });
     }
+  }
+
+  /** No signs over the shop while a shift runs. */
+  hush(on) {
+    this.hushed = on;
+    if (on) for (const { objs } of this.signs) objs.forEach((o) => o.setVisible(false)); else this.refresh();
   }
 
   /** How far in from the floor edge counts as the way out: a wide strip for open rooms, the bare edge otherwise. */

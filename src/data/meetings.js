@@ -21,11 +21,10 @@
 //     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her)
 //     { wait: ms }
 //     { mime: actor, show, ms }   a picture bubble over someone who doesn't talk      { shout: word, sub, ms }  big lettering
-//     { hold: actor, item }       they hold a lost thing (data/questItems.js) out; { drop: actor } puts it away
-//     { hand: actor, item }       it floats over to Lara                               { papers: [x, y], n }     flyers scatter
+//     { hand: actor, item }       a lost thing (data/questItems.js) floats over to Lara                          { papers: [x, y], n }     flyers scatter
 //     { sting: actor }            a sore red finger and stars                          { bonk: actor }           walks into something
-//     { post: [x, y] }            a lamp post to walk into (drawn here until its art exists)
-//     { offer: actor, icon, tip } Daddy taps once to give them something
+//     { post: [x, y] }            a lamp post to walk into
+//     { offer: actor, img, tip } Daddy taps once to give them something
 //     { leave, ..., carry: item } takes one along                                      backwards: true           faces away from the way they go
 //   result = { unlock (visitor), acc (an accessory id given with it), from: 'today' | 'tomorrow' (when they start visiting), points (a first heart), coins,
 //     home (a HOMES id: their place, pinned on the Map), quest (true = their first quest starts at once), note (diary line) }.
@@ -48,7 +47,7 @@ export const HOMES = {
 
 export const ACTORS = {
   tree:  { size: 1.5, sprites: { idle: 'furniture/planter67_light2' } },   // the stolen Christmas tree: PLACEHOLDER picture until Christmas art exists
-  goose: { size: 0.75, sprites: { honk: 'visitors/goose_honk', waddle: 'visitors/goose_waddle' } },
+  goose: { size: 0.75, sprites: { honk: 'visitors/goose_honk', waddle: 'visitors/goose_waddle', charge: 'visitors/goose_charge', steal: 'visitors/goose_steal', caught: 'visitors/goose_caught', pay: 'visitors/goose_pay' } },
 };
 
 export const QUEST_SCENES = {
@@ -57,7 +56,7 @@ export const QUEST_SCENES = {
     steps: [
       { actor: 'pierrot', sprite: 'surprised', at: 'beside', fx: 'magic_twinkle' },
       { lara: 'tilt', ms: 600, line: '?' },
-      { sprite: { actor: 'pierrot', name: 'gift' } },
+      { sprite: { actor: 'pierrot', name: 'flyers' } },
       { mime: 'pierrot', show: '📄 1', ms: 650 },
       { mime: 'pierrot', show: '📄 2', ms: 650 },
       { mime: 'pierrot', show: '📄 3', ms: 650 },
@@ -128,15 +127,13 @@ export const MEETINGS = {
     trigger: { zone: 'town' },
     steps: [
       { post: [660, 936] },
-      { actor: 'pierrot', sprite: 'gift', at: [330, 860] },
-      { hold: 'pierrot', item: 'flyer' },
+      { actor: 'pierrot', sprite: 'flyers', at: [330, 860] },
       { mime: 'pierrot', show: '🎪 🌙 ❓', ms: 1500 },
-      { drop: 'pierrot' },
-      { sprite: { actor: 'pierrot', name: 'wave' } },
       { lara: 'look', ms: 1500, line: '…?' },
-      { actor: 'goose', sprite: 'honk', at: [60, 880] },
+      { actor: 'goose', sprite: 'charge', at: [60, 880] },
       { move: 'goose', to: [225, 880], ms: 450 },
       { papers: [300, 790], n: 7 },
+      { sprite: { actor: 'goose', name: 'honk' } },
       { shout: 'HONK.', sub: '[extremely rude]', ms: 1700 },
       { sprite: { actor: 'pierrot', name: 'shy' } },
       { mime: 'pierrot', show: '👀 🐶', ms: 1800 },
@@ -148,8 +145,8 @@ export const MEETINGS = {
       { sprite: { actor: 'pierrot', name: 'sulk' } },
       { mime: 'pierrot', show: '☝️ 💫', ms: 1400 },
       { walk: [450, 892] },
-      { offer: 'pierrot', icon: '🩹', tip: 'Give him a plaster 🩹' },
-      { sprite: { actor: 'pierrot', name: 'surprised' } },
+      { offer: 'pierrot', img: 'items/plaster', tip: 'Give him a plaster 🩹' },
+      { sprite: { actor: 'pierrot', name: 'plaster' } },
       { mime: 'pierrot', show: '🩹 …', ms: 2200 },
       { mime: 'pierrot', show: '🩹 ♥', ms: 1600 },
       { sprite: { actor: 'pierrot', name: 'wave' } },

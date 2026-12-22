@@ -11,7 +11,7 @@ import { EXITS, VISITORS as FIT, SAFE } from '../data/roomFit.js';
 
 const DIG = { size: 0.62, flat: 0.72, originY: 0.7 };   // scenes/digSpots.js
 const DOOR_PAD = 36;                                    // scenes/roomExits.js
-const FIND = { tap: 76, tall: 68 / 52 };                   // scenes/questItems.js (the drawn flyer's shape)
+const FIND = { tap: 76, tall: 1 };                         // scenes/questItems.js (tall = used when the picture's size is unknown)
 const GAME_W = 720;                                     // the canvas is always 720 wide; its height follows the phone's shape
 
 /** Lara's standing height at depth y in this room. */
@@ -90,7 +90,7 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
     out.push({ kind: 'dig', id: `dig${i}@${x},${y}`, box: { x0: x - w / 2, x1: x + w / 2, y0: y - h * DIG.originY, y1: y + h * (1 - DIG.originY) }, tap: true, at: [x, y] });
   });
   for (const [item, spots] of Object.entries(room.finds || {})) spots.forEach(([x, y], i) => {
-    const w = Math.max(QUEST_ITEMS[item].size * laraH(room, y), FIND.tap), h = Math.max(QUEST_ITEMS[item].size * laraH(room, y) * FIND.tall, FIND.tap);
+    const m = dims(manifest, QUEST_ITEMS[item].img), size = QUEST_ITEMS[item].size * laraH(room, y), w = Math.max(size, FIND.tap), h = Math.max(size * (m ? m.h / m.w : FIND.tall), FIND.tap);
     out.push({ kind: 'find', id: `${item}${i}@${x},${y}`, box: { x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 }, tap: true, at: [x, y] });
   });
   for (const [vid, v] of Object.entries(VISITORS)) {

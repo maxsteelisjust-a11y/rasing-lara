@@ -13,8 +13,8 @@ import { FLOOR_DEPTH } from './roomProps.js';
 import { standScale } from './visitors.js';
 import { openPanel, closePanel, say } from '../ui/dialogue.js';
 import { handIn } from '../ui/visitorTalk.js';
-import { sceneProps } from './sceneProps.js';
-import { itemTexture } from './questItems.js';
+import { sceneProps, LAMP_POST } from './sceneProps.js';
+import { QUEST_ITEMS } from '../data/questItems.js';
 import { toast } from '../ui/toast.js';
 
 const CHECK_MS = 3000;
@@ -70,7 +70,7 @@ export class MeetingScenes {
     const keys = [];
     for (const s of m.steps) if (s.actor && VISITORS[s.actor]) keys.push(...Object.values(VISITORS[s.actor].sprites), VISITORS[s.actor].portrait);
     for (const s of m.steps) if (s.actor && ACTORS[s.actor]) keys.push(...Object.values(ACTORS[s.actor].sprites));
-    for (const s of m.steps) if (s.fx) keys.push(`fx/${s.fx}`);
+    for (const s of m.steps) { if (s.fx) keys.push(`fx/${s.fx}`); if (s.item || s.carry) keys.push(QUEST_ITEMS[s.item || s.carry].img); if (s.papers) keys.push(QUEST_ITEMS.flyer.img); if (s.post) keys.push(LAMP_POST); }
     return keys;
   }
 
@@ -118,7 +118,7 @@ export class MeetingScenes {
       this.clearLayer();
       closePanel();
       for (const s of scene.steps) if (s.prop) sc.props.setState(s.prop, null);
-      for (const [name, a] of Object.entries(this.actors)) { delete this.actors[name]; a.getData('held')?.destroy(); sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() }); }
+      for (const [name, a] of Object.entries(this.actors)) { delete this.actors[name]; sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() }); }
       if (sc.brain.busyWith(HOLD)) sc.brain.setPlan([{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 2000 }]);
       this.running = null;
       sc.visitors?.hush(false);
@@ -129,8 +129,11 @@ export class MeetingScenes {
 
   spriteKey(actor, name) { const sp = (VISITORS[actor] || ACTORS[actor])?.sprites; return sp?.[name] || sp?.idle; }
 
-  /** Visitors keep the standing scale for every picture (seated ones stay shorter); extras like the goose scale by their own picture (all their pictures are the same height). */
-  scaleOf(actor, size, img, y) { return VISITORS[actor] ? standScale(this.room, actor, size, y) : (size * this.room.props.laraHeightAt(y)) / img.height; }
+  /** Visitors keep the standing scale for every picture (seated ones stay shorter); extras like the goose scale by their first picture. */
+  scaleOf(actor, size, y) {
+    if (VISITORS[actor]) return standScale(this.room, actor, size, y);
+    return (size * this.room.props.laraHeightAt(y)) / this.room.textures.get(Object.values(ACTORS[actor].sprites)[0]).getSourceImage().height;
+  }
   sizeOf(actor, s) { return s.size ?? (VISITORS[actor] || ACTORS[actor])?.size ?? 1; }
 
   async step(s) {
@@ -140,7 +143,7 @@ export class MeetingScenes {
       await sceneProps[act](this, s);
     } else if (s.actor) {
       const [x, y] = s.at === 'beside' ? this.besideLara() : s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
-      img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), img, y)).setTint(sc.props.tintColor ?? 0xffffff);
+      img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), y)).setTint(sc.props.tintColor ?? 0xffffff);
       img.setData('size', this.sizeOf(s.actor, s));
       this.actors[s.actor] = img;
       if (s.fx) sc.fx(s.fx, { x, y: y - img.displayHeight * 0.5 }, 1.4);
@@ -148,14 +151,14 @@ export class MeetingScenes {
       await wait(550);
     } else if (s.sprite) {
       const a = this.actors[s.sprite.actor];
-      if (a) { a.setTexture(this.spriteKey(s.sprite.actor, s.sprite.name)); a.setScale(this.scaleOf(s.sprite.actor, a.getData('size'), a, a.y)); }
+      if (a) { a.setTexture(this.spriteKey(s.sprite.actor, s.sprite.name)); a.setScale(this.scaleOf(s.sprite.actor, a.getData('size'), a.y)); }
       await wait(300);
     } else if (s.move) {
       const a = this.actors[s.move];
       if (!a) return;
       const [x, y] = s.to, size = a.getData('size'), ms = s.ms ?? 900;
       a.setFlipX(s.backwards ? x < a.x : x > a.x);
-      sc.tweens.add({ targets: a, x, y, duration: ms, ease: 'Quad.easeIn', onUpdate: () => { a.setDepth(FLOOR_DEPTH + a.y); a.setScale(this.scaleOf(s.move, size, a, a.y)); } });
+      sc.tweens.add({ targets: a, x, y, duration: ms, ease: 'Quad.easeIn', onUpdate: () => { a.setDepth(FLOOR_DEPTH + a.y); a.setScale(this.scaleOf(s.move, size, a.y)); } });
       await wait(ms + 80);
     } else if (s.leave) {
       const a = this.actors[s.leave];
@@ -164,7 +167,7 @@ export class MeetingScenes {
       if (s.fx) sc.fx(s.fx, { x: a.x, y: a.y - a.displayHeight * 0.5 }, 1.4);
       if (s.to) a.setFlipX(s.backwards ? s.to[0] < a.x : s.to[0] > a.x);
       if (s.carry) {   // takes one along, out of spite
-        const item = sc.add.image(a.x, a.y - a.displayHeight * 0.55, itemTexture(sc, s.carry)).setDepth(a.depth + 1).setAngle(20);
+        const item = sc.add.image(a.x, a.y - a.displayHeight * 0.55, QUEST_ITEMS[s.carry].img).setDepth(a.depth + 1).setAngle(20);
         item.setScale((a.displayHeight * 0.34) / item.width);
         sc.tweens.add({ targets: item, x: item.x + (s.to[0] - a.x), y: item.y + (s.to[1] - a.y), alpha: 0, duration: 1300, onComplete: () => item.destroy() });
       }

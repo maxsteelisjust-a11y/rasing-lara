@@ -1,43 +1,25 @@
 // The acting bits a meeting scene can use besides talking (data/meetings.js steps, played by scenes/meetingScene.js): picture
-// bubbles for someone who doesn't speak, big comic lettering, a thing held out or handed over, flyers scattering, a pecked finger,
+// bubbles for someone who doesn't speak, big comic lettering, a thing handed over, flyers scattering, a pecked finger,
 // walking into a lamp, and the one tap that gives someone a plaster. `ms` is the MeetingScenes (its room, actors and tap layer).
-import { itemTexture } from './questItems.js';
+import { QUEST_ITEMS } from '../data/questItems.js';
+import { url } from '../core/assets.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 
 const wait = (t) => new Promise((r) => setTimeout(r, t));
 const FONT = 'Trebuchet MS, sans-serif';
 const TOP = 21000;          // above every standing thing
+export const LAMP_POST = 'items/lamp_post';
 const handOf = (a) => ({ x: a.x - a.displayWidth * 0.26, y: a.y - a.displayHeight * 0.42 });
 
 function sizedItem(sc, item, at, width) {
-  const img = sc.add.image(at.x, at.y, itemTexture(sc, item)).setDepth(TOP - 1);
+  const img = sc.add.image(at.x, at.y, QUEST_ITEMS[item].img).setDepth(TOP - 1);
   return img.setScale(width / img.width);
-}
-
-/** A little street lamp, drawn here until its art exists. */
-function postTexture(sc) {
-  const key = 'lamp-post';
-  if (sc.textures.exists(key)) return key;
-  const cv = document.createElement('canvas');
-  cv.width = 70; cv.height = 250;
-  const g = cv.getContext('2d');
-  const box = (color, x, y, w, h, r) => { g.fillStyle = color; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.strokeStyle = '#7a4a5e'; g.lineWidth = 2; g.stroke(); };
-  box('#d9a86c', 30, 66, 10, 172, 4);                       // pole
-  box('#e8bd7e', 20, 232, 30, 14, 6);                       // foot
-  box('#e8bd7e', 24, 214, 22, 10, 5);
-  box('#ffe9a8', 19, 28, 32, 38, 8);                        // lantern glass
-  box('#e8bd7e', 13, 18, 44, 14, 7);                        // cap
-  box('#e8bd7e', 22, 64, 26, 8, 4);
-  box('#e8bd7e', 30, 6, 10, 12, 5);
-  box('#f29ac0', 22, 84, 26, 10, 5);                        // bow
-  sc.textures.addCanvas(key, cv);
-  return key;
 }
 
 export const sceneProps = {
   async post(ms, { post: [x, y] }) {
     const sc = ms.room;
-    const img = sc.add.image(x, y, postTexture(sc)).setOrigin(0.5, 0.98).setDepth(FLOOR_DEPTH + y).setAlpha(0).setTint(sc.props.tintColor ?? 0xffffff);
+    const img = sc.add.image(x, y, LAMP_POST).setOrigin(0.5, 0.98).setDepth(FLOOR_DEPTH + y).setAlpha(0).setTint(sc.props.tintColor ?? 0xffffff);
     img.setScale((sc.props.laraHeightAt(y) * 1.7) / img.height);
     sc.tweens.add({ targets: img, alpha: 1, duration: 400 });
     ms.actors.post = img;   // cleared away with the actors
@@ -71,19 +53,6 @@ export const sceneProps = {
     navigator.vibrate?.(40);
     await wait(t);
     el.remove();
-  },
-
-  async hold(ms, { hold, item }) {
-    const a = ms.actors[hold];
-    if (!a) return;
-    a.setData('held', sizedItem(ms.room, item, handOf(a), a.displayHeight * 0.2).setAngle(-10));
-    await wait(200);
-  },
-
-  async drop(ms, { drop }) {
-    const a = ms.actors[drop];
-    a?.getData('held')?.destroy();
-    a?.setData('held', null);
   },
 
   /** It floats from them to Lara. */
@@ -139,7 +108,7 @@ export const sceneProps = {
   },
 
   /** One tap: Daddy gives them the thing (a button on their hand). */
-  offer(ms, { offer, icon, tip }) {
+  offer(ms, { offer, img, tip }) {
     const sc = ms.room, a = ms.actors[offer];
     if (!a) return Promise.resolve();
     const hint = document.createElement('p');
@@ -147,7 +116,7 @@ export const sceneProps = {
     hint.textContent = tip;
     const btn = document.createElement('button');
     btn.className = 'pawmark';
-    btn.textContent = icon;
+    btn.innerHTML = `<img src="${url(img)}" alt="">`;
     ms.layer.append(hint, btn);
     let raf;
     const place = () => { const p = sc.screenPoint(handOf(a)); btn.style.left = `${p.x}px`; btn.style.top = `${p.y}px`; raf = requestAnimationFrame(place); };

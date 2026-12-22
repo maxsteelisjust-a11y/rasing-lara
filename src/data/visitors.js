@@ -130,7 +130,7 @@ export const VISITORS = {
     name: 'Pierrot', silent: true, zone: 'park',   // silent: actions and picture symbols only until quest 2 (docs/VOICES.md)
     hours: [17 * 60, 22 * 60], spot: [474, 1220], size: 1.9,
     portrait: 'visitors/friend58_pierrot', head: 'visitors/head_pierrot', bubble: '#ffe8ee',
-    sprites: { idle: 'visitors/pierrot', sulk: 'visitors/pierrot_sulk', shy: 'visitors/pierrot_shy', surprised: 'visitors/pierrot_surprised', liked: 'visitors/pierrot_liked', disliked: 'visitors/pierrot_disliked', sit: 'visitors/pierrot_sit', wave: 'visitors/pierrot_bow', celebrate: 'visitors/pierrot_juggle', gift: 'visitors/pierrot_offer_gift', bye: 'visitors/pierrot_farewell' },
+    sprites: { idle: 'visitors/pierrot', sulk: 'visitors/pierrot_sulk', shy: 'visitors/pierrot_shy', surprised: 'visitors/pierrot_surprised', liked: 'visitors/pierrot_liked', disliked: 'visitors/pierrot_disliked', sit: 'visitors/pierrot_sit', wave: 'visitors/pierrot_bow', celebrate: 'visitors/pierrot_juggle', gift: 'visitors/pierrot_offer_gift', bye: 'visitors/pierrot_farewell', flyers: 'visitors/pierrot_flyers', plaster: 'visitors/pierrot_plaster' },
     likes: ['berries', 'biscuit', 'honey'], dislikes: ['chicken', 'carrot'],
     lines: {
       greet: ['*appears behind you without a sound, tips his hat* 🎩 ⭐', '*bows very low, never once looking away* 🌸 ♥', '*counts your paws, relieved all four came back* ✨'],

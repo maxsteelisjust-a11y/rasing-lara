@@ -233,7 +233,12 @@ the **Curio Shop** gives dig finds a use. Later updates are new recipes, stock a
 - **Customers** are parody townsfolk: the card characters who are not visitors, not animals (TOWN_PLAN "Parody town").
 - **Built (T1):** the street (bakery, Bow Shop, the shuttered third shop, the park path on the right), Pierrot's scene, his quest 1
   (find 4 flyers), the guest rule. The shops cannot be tapped yet.
-- **Next:** T2 the bakery job, stars, the Help wanted sign and money; T3 Bow Shop + Curio Shop; T4 regulars' twists, quests,
+- **Built (T2):** **Lara's Bakery**. A Help wanted paper hangs in the window after Pierrot's scene ("Must like bread. Must not be the goose."); the owner,
+  B., is always napping. A shift = 3 to 5 customers: picture order → fill the tray (tap the pieces) → one short touch (stir, hold, ring or trace) → bell →
+  Lara carries it over. No timer, no game over, always paid. 3 shifts a day, 12 energy each, open 8 to 21, a daily special with double tips (a Wild berry makes a second one).
+  Eight parody customers, each with a running gag; visitors only through the guest rule. Surprises: the goose robs the counter, the power goes out.
+  Five bakery stars (points + Come 1, Sit 3, a Puppy Cup, a Garden Cup) open new bakes, a longer queue and at last her name on the sign.
+- **Next:** T3 Bow Shop + Curio Shop; T4 regulars' twists, quests,
   recipes; T5 the Noodle Bar. The town Arena is dropped (cups already live in the park and the circus).
 
 ### 6.1b Moving between places (owner: same logic as the original game)
@@ -414,6 +419,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
   | Bathroom | Bath, Brush, Potty |
   | Park | Train, Cups, Visitors |
   | Town | Shops, Jobs, Visitors |
+  | Bakery | Shift, Stars, Visitors |
   | Trails | Bag, Skills, Camp |
 - **Actions live in the world:** tap bowls (food/water), toy basket (play), bed (sleep), mirror or wardrobe (dress),
   tub (bath), the diary book on the shelf (Journal), shop fronts in Town. **Tap Lara** = a small ring of actions
@@ -431,6 +437,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 ## 13. Rewards & economy
 - **Coins** from training (tiny), cups, jobs, quests, selling crops. **Hearts** (earned only) for rare items.
 - XP → Daddy level unlocks shop tiers & places. Skill XP raises skill levels (capped by cups, §5).
+- Morning coins: 40 a game day, 20 once Lara has finished her first bakery shift (never before).
 - Daily: login gift, Lara's wish, visitor gift. Collections: sticker album, trophies, plush shelf.
 - **Tuning rule (keep gains slow):** all numbers live in `src/data/economy.js` so they can be tuned after
   playtests. Starting values:
@@ -439,7 +446,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
   - **Diminishing returns:** after 3 sessions of the same skill in a day XP halves, she gets bored.
   - Cups: coins 100 / 200 / 350 / 500 by cup, plus a decoration or accessory for 3 rosettes.
   - Prices: snack 10, meal ingredients 20–60, decor 80–600, accessory 150–800. A first decor item
-    should take about 2 days of normal play. Jobs 30 coins per shift with a cooldown.
+    should take about 2 days of normal play. The bakery job: about 25 coins a shift at 1 star, 65 at 5 stars, 3 shifts a day (`ECONOMY.bakery`).
   - Never reward more than about 1/3 of the next purchase per day, so there is always something to save for.
 
 ---
@@ -468,7 +475,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 | **4c Living world** | park animals as friends, visitor costumes + decorations, group events (DESIGN 18) | approved, after the circus |
 | **5 Card duels** | B1 duel engine, B2 AI + practice with Gojo, wild duels and cups (B3 packs need the town) | after the circus |
 | **6 Garden & cooking** | crops, tools, recipes; house upgrades (attic, library nook, balcony garden, DESIGN 18.1) | planned |
-| **7 Town** | docs/TOWN_PLAN.md §13: T1 street, opening rules, Pierrot's scene + quest 1, guest rule ✔ built (22 Dec 2026); T2 bakery job, T3 Bow + Curio shops, T4 regulars + quests, T5 Noodle Bar | T1 ✔ done, T2 next (needs art batches B + C) |
+| **7 Town** | docs/TOWN_PLAN.md §13: T1 street, opening rules, Pierrot's scene + quest 1, guest rule ✔ built (22 Dec 2026); T2 bakery job, stars, money ✔ built (22 Dec 2026); T3 Bow + Curio shops, T4 regulars + quests, T5 Noodle Bar | T1 + T2 ✔ done, T3 next (needs art batch D) |
 | **8 Trails** | exploring, forage, deeper zones, more visitors by data | planned |
 | **9 Polish & APK** | sound, haptics, notifications, Capacitor build | APK installs on Samsung |
 **Rule for any change of plan:** update this table in the same commit.

@@ -14,33 +14,6 @@ const SCENE_MS = 700;       // a breath between the last pick-up and the scene
 
 export const itemImages = (def) => Object.keys(def.finds || {}).map((id) => QUEST_ITEMS[id]?.img).filter(Boolean);
 
-/** The item's picture; until its art exists, a small flyer drawn here (a tent and a star, no words). */
-export function itemTexture(sc, id) {
-  const img = QUEST_ITEMS[id].img;
-  if (img && sc.textures.exists(img)) return img;
-  const key = `lost-${id}`;
-  if (sc.textures.exists(key)) return key;
-  const cv = document.createElement('canvas');
-  cv.width = 52; cv.height = 68;
-  const g = cv.getContext('2d');
-  const poly = (color, pts) => { g.fillStyle = color; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
-  g.shadowColor = 'rgba(90,30,70,.4)'; g.shadowBlur = 5; g.shadowOffsetY = 2;
-  poly('#fff6e6', [[5, 4], [47, 4], [47, 52], [37, 63], [5, 63]]);
-  g.shadowColor = 'transparent';
-  g.strokeStyle = '#c2557f'; g.lineWidth = 2.5; g.stroke();
-  poly('#f1d9c4', [[47, 52], [37, 52], [37, 63]]);
-  poly('#c2415f', [[26, 13], [42, 30], [10, 30]]);
-  poly('#c2415f', [[13, 30], [39, 30], [39, 46], [13, 46]]);
-  poly('#fff6e6', [[26, 14], [31, 30], [21, 30]]);
-  poly('#fff6e6', [[21, 30], [31, 30], [31, 46], [21, 46]]);
-  poly('#6b2b52', [[26, 35], [30, 46], [22, 46]]);
-  poly('#f2b931', [[26, 6], [28, 10], [32, 11], [29, 14], [30, 18], [26, 15], [22, 18], [23, 14], [20, 11], [24, 10]]);
-  g.strokeStyle = '#d79ab4'; g.lineWidth = 2.5;
-  for (const [y, x0, x1] of [[52, 12, 32], [57, 16, 30]]) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); }
-  sc.textures.addCanvas(key, cv);
-  return key;
-}
-
 export class QuestItems {
   constructor(room) {
     this.room = room;
@@ -68,8 +41,7 @@ export class QuestItems {
   }
 
   make(key, { item, at: [x, y], spot }) {
-    const sc = this.room, tex = itemTexture(sc, item);
-    const img = sc.add.image(x, y, tex).setDepth(FLOOR_DEPTH + y - 2).setAngle([-14, 11, -8, 16][spot % 4]);
+    const sc = this.room, img = sc.add.image(x, y, QUEST_ITEMS[item].img).setDepth(FLOOR_DEPTH + y - 2).setAngle([-14, 11, -8, 16][spot % 4]);
     const k = (QUEST_ITEMS[item].size * sc.props.laraHeightAt(y)) / img.width, pad = TAP / k;
     img.setScale(k).setTint(sc.props.tintColor ?? 0xffffff);
     const w = Math.max(img.width, pad), h = Math.max(img.height, pad);

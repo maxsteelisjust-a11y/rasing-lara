@@ -17,6 +17,8 @@ import { FOES, STEPS } from '../data/duelFoes.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
 import { MEETINGS } from '../data/meetings.js';
+import { PIECES, STARS } from '../data/bakery.js';
+import { FOLK } from '../data/townsfolk.js';
 import { DREAMS, MEMORY_KEEP } from '../data/bedtime.js';
 
 const KEY = 'raisingLara.save';
@@ -212,6 +214,8 @@ const MIGRATIONS = {
     d.version = 24;
     return d;
   },
+  // v25: the bakery job. Only new fields (freshState fills them in): nobody has worked yet, so the morning coins stay as they were.
+  24: (d) => { d.version = 25; return d; },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -291,6 +295,14 @@ function sanitize() {
     for (const k of ['best', 'wins', 'losses', 'winDay', 'loseDay']) f[k] = Number.isFinite(f[k]) ? Math.max(0, Math.floor(f[k])) : 0;
     f.best = Math.min(f.best, STEPS.length);
   }
+  const b = state.bakery;
+  for (const k of ['shifts', 'points', 'stars', 'day', 'today']) b[k] = Number.isFinite(b[k]) ? Math.max(0, Math.floor(b[k])) : 0;
+  b.stars = Math.min(b.stars, STARS.length);
+  b.last = (Array.isArray(b.last) ? b.last : []).filter((id) => FOLK[id]);
+  if (!isObj(b.served)) b.served = {};
+  for (const [id, day] of Object.entries(b.served)) if (!VISITORS[id] || !Number.isFinite(day)) delete b.served[id];
+  if (!PIECES[b.special.id]) b.special = { day: 0, id: null, berry: false };
+  if (!Number.isFinite(b.sign.day)) b.sign.day = 0;
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
 }
 

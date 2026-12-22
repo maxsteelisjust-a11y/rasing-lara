@@ -9,9 +9,10 @@
 //     she stands). `gate` = { skill, level, later } from data/skills.js: shut until Lara has it ("Lara needs Track 2"; `later` is said instead while that skill cannot be trained yet);
 //     a place not built yet uses SOON in rooms.js.
 //   opens = a place that is shut until Daddy has earned it (systems/places.js): any of friend: { id, hearts }, day (from this game
-//     day), skill: { skill, level }; text = what the way there and the Map say while it is shut (early = said instead when only the
+//     day), skill: { skill, level }, meeting: id (that scene has played); text = what the way there and the Map say while it is shut (early = said instead when only the
 //     day is missing), secret = the way in stays hidden until then, appear = said when a friend's hearts open it.
 //   finds = where a quest's lost things lie, per item (data/questItems.js): { flyer: [[x, y], ...] } (scenes/questItems.js).
+//   signs = the bakery's things on the town street; counter / work / duck = the bakery itself (both explained where they stand).
 //   map: false = not listed as a card on the Map (a Friends' place pin goes there).
 //   sky = { night, tint }: one fixed lighting instead of the day/night clock (the Moonlit Circus art is already lit; night only
 //     decides how much the lantern glows show).   exits other than left / right / down are tap-only: sign = where it floats,
@@ -53,8 +54,8 @@ export const ZONES = {
     },
   },
 
-  // The town street (docs/TOWN_PLAN.md). The shops are painted: nothing on them can be tapped yet (the bakery job and the
-  // shops come in T2 and T3; the third shop stays shut until the first dig find).
+  // The town street (docs/TOWN_PLAN.md). The bakery is open for work (its signs = `signs`, scenes/townSigns.js); the two shops are only
+  // painted until T3 (the third one stays shut until the first dig find).
   town: {
     name: 'Town', icon: '🏘️',
     day: 'rooms/town_day',
@@ -74,9 +75,41 @@ export const ZONES = {
       { x: 360, y: 1120, poses: ['idle', 'happy'] },        // the open cobbles
       { x: 120, y: 1350, poses: ['sniff'] },                // the flowers
     ],
+    // on the bakery's front: the Help wanted paper in the window, the open / closed plaque on the door, stars or her name on the blank signboard, her cups in the window
+    signs: { paper: { x: 217, y: 590, w: 84, sniff: [217, 785] }, plaque: { x: 105, y: 572, w: 50 }, board: { x: 173, y: 423, star: 30, gap: 36 }, cups: { x: 184, y: 636, w: 36, gap: 34 } },
+    entries: { bakery: { start: [128, 762], to: [190, 850] } },
     finds: { flyer: [[130, 830], [468, 905], [215, 1195], [590, 1085]] },
     exits: {
+      bakery: { to: 'bakery', door: { x: 105, y: 617, w: 66, h: 200 }, spot: [130, 775], sign: [105, 700], label: '🥐 Bakery' },
       right: { to: 'park', door: { x: 668, y: 515, w: 84, h: 130 }, spot: [690, 790], sign: [650, 672], label: 'Park' },   // tap the moon arch or the sign
+    },
+  },
+
+  // Lara's Bakery (docs/TOWN_PLAN.md §5), seen from behind the counter: she waits on the shop floor, customers come in by the street door and stand at
+  // the counter, whose front is drawn over them (`counter`, scenes/bakeryRoom.js). The way in shows once Pierrot's scene in town has played.
+  bakery: {
+    name: 'The Bakery', icon: '🥐', map: false,
+    day: 'rooms/bakery_day', night: 'rooms/bakery_night',
+    light: 0xfff2e6,
+    opens: { meeting: 'pierrot', secret: true, text: 'The bakery is shut. Something is honking outside.' },
+    slots: {},
+    lanterns: [{ x: 127, y: 235, r: 44 }, { x: 363, y: 235, r: 44 }, { x: 597, y: 235, r: 44 }, { x: 141, y: 433, r: 46 }, { x: 595, y: 433, r: 46 }, { x: 683, y: 600, r: 70, soft: true }],
+    floor: { left: 130, right: 600, top: 760, bottom: 895 },
+    depth: { top: 740, topScale: 0.62, bottom: 935, bottomScale: 0.92 },
+    home: { x: 180, y: 880 },
+    wider: 0.5,             // always the whole shop on screen
+    ambient: { day: 'motes' },
+    favourites: [
+      { x: 200, y: 800, poses: ['sniff', 'happy'] },        // the little table with the roses
+      { x: 560, y: 830, poses: ['look', 'tilt'] },          // the oven
+      { x: 300, y: 870, poses: ['idle', 'happy'] },
+    ],
+    counter: { top: 918, bottom: 1250, trayY: 1000 },       // the counter's picture (drawn over whoever stands behind it) and where the tray lies
+    work: { wait: [178, 885], pick: [345, 890], serve: [395, 890], from: [497, 765], at: [510, 935] },   // Lara waits, fetches the tray, hands it over; a customer comes in and stands
+    duck: { x: 85, y: 700, h: 46 },                         // the little duck on the shelf
+    entries: { town: { start: [497, 750], to: [400, 850] } },
+    exits: {
+      door: { to: 'town', door: { x: 497, y: 570, w: 110, h: 290 }, spot: [497, 760], sign: [497, 610], label: '⌂ Town' },
     },
   },
 

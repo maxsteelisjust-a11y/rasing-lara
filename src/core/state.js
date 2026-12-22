@@ -8,7 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 24;
+export const SAVE_VERSION = 25;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -39,6 +39,9 @@ export function freshState() {
     cards: { owned: asMap(), seen: [], pity: 0, starter: false, // data/cards.js: copies owned, looked at, digs since a card, starter chest found
       decks: [0, 1, 2].map(() => ({ auto: true, cards: [] })), deck: 0, hero: 'cuddle', packs: { day: 0, today: 0, opened: 0 } }, // 3 decks (auto = filled from the owned cards), the one in use, hero power (systems/decks.js); Friend Packs opened (systems/packs.js)
     duels: { lesson: false, foes: asMap() }, // systems/battles.js: Gojo's lesson done; per visitor { best: highest step beaten, wins, losses, winDay, loseDay }
+    bakery: { shifts: 0, points: 0, stars: 0, day: 0, today: 0,   // Lara's job (systems/bakery.js): finished shifts, star points, stars; shifts done on game day `day`
+      special: { day: 0, id: null, berry: false }, last: [], served: asMap(), // the day's special (berry = a wild berry made a second one), the last shift's customers, per visitor the day they were last served
+      sign: { day: 0, sniffed: false, noted: false } },                       // the Help wanted sign: day it was first seen, Lara sniffed it, B.'s first note was read
     digs: asMap(),
     friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)
     meetings: { done: [], again: [] },     // meeting events played (data/meetings.js, systems/meetings.js); again = ones to see once more (their visitor is already known)

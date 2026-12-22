@@ -71,6 +71,12 @@ export async function handIn(id, before) {
   return scenesOf(id, r.scenes, before);
 }
 
+/** Heart scenes earned away from a talk (serving them at the bakery): the panel opens, they play, it closes. */
+export async function heartScenes(id, list) {
+  panelFor(id);
+  if (!await scenesOf(id, list)) closePanel();
+}
+
 // ---- card battles (ui/duelMenu.js) ----
 const isLesson = (id) => id === 'lesson' || (id === LESSON.who && !battles.lessonDone());
 const battle = (id) => (isLesson(id) ? openLesson() : openBattle(id));

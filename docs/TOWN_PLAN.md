@@ -83,6 +83,12 @@ Stars: right tray = 2, plus a good touch = 3, wrong tray = 1. Always paid, never
 **Daily special:** one item a day tips double. If she has a Wild berry from digging, it can be used for a second special.
 **Limits:** 3 paid shifts per game day, 12 energy each, open 8 to 21. After the third: "Sold out. Go home. —B."
 
+**As built (T2, 22 Dec 2026), small choices the plan left open:** sprinkles open at 3 stars and pumpkin at 4 · from 3 stars an order may want a second topping · Husk's warm milk
+lies on the shelf only when he is in the queue, and he leaves 2 coins extra · closing early pays who was served and gives fewer points; an app killed mid-shift counts for nothing · surprises
+in T2 are the goose and the power cut (the visitors' ones come with their twists in T4), from the second shift on, in about 1 of 3 · at 5 stars the goose leaves buttons (3 coins) instead of robbing:
+he is never a customer in the queue (owner: no animals) · the baker's cap waits for Batch D · visitors order plainly, their twists are T4 · no Noodle Bar sign at 4 stars yet (T5) · lines = docs/BAKERY_LINES.md
+(live in `data/townsfolk.js`) plus a few more per moment; the townsfolk's swears were softened, because this plan wants them kid-safe, and Jax no longer calls Lara an idiot.
+
 ### Every regular changes the round
 | Customer | Twist |
 |---|---|

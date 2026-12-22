@@ -1,6 +1,7 @@
 // Minigame engine (docs/MINIGAMES.md): a scene laid over the room that runs a minigame from data/minigames.js (or a
 // recipe's steps) one step at a time: tip card with a ghost hand, "Ready? Go!", the step's mechanic, praise + combo
 // for every hit, Skip and Retry buttons, then the results banner with 1–3 stars. There is no game over.
+// A `quick: true` game (one touch at the bakery) has a shorter tip card and no results banner: whoever started it says how it went.
 // startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }) }).
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
@@ -12,6 +13,7 @@ import { windows, scoreOf, mean, starsFor, tierFor } from './rating.js';
 import { makeMinigameTextures, ghostHand } from './stage.js';
 import { MECHANICS } from './mechanics/index.js';
 
+const TIP_MS = 3500, QUICK_TIP_MS = 1900;
 let game = null;
 export function initMinigames(g) { game = g; }
 export const minigameOpen = () => !!game?.scene.isActive('Minigame');
@@ -182,7 +184,7 @@ export class MinigameScene extends Phaser.Scene {
     parts.push(text(this, a.x, a.y + 110, 'Tap to start', 24, { color: '#a0789a', strokeThickness: 0 }));
     parts.push(...ghostHand(this, step.mechanic, { x: a.x, y: a.y + 15 }));
     parts.forEach((o) => o.setDepth(30));
-    this.tip = { parts, timer: this.time.delayedCall(3500, () => this.closeTip()) };
+    this.tip = { parts, timer: this.time.delayedCall(this.def.quick ? QUICK_TIP_MS : TIP_MS, () => this.closeTip()) };
   }
 
   closeTip() {
@@ -281,6 +283,7 @@ export class MinigameScene extends Phaser.Scene {
     this.fb.combo(0);
     this.progress(1);
     (this.kept || []).forEach((o) => o.destroy());
+    if (this.def.quick) { this.close(); return; }
     const lines = this.opts.rewards?.(stars, score) || [];
     this.fb.results({ stars, tier, title: this.def.title, ribbon: this.def.ribbon, lines, onDone: () => this.close() });
   }

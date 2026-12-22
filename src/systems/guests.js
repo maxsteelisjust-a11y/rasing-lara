@@ -10,8 +10,8 @@ import { GUESTS, GUESTS_PER_SHIFT } from '../data/guests.js';
 export const speakable = (lines) => lines.filter((l) => !l.needs || state.friends[l.needs]?.met).map((l) => l.text ?? l);
 
 export const guests = {
-  /** The bakery's stars. No bakery yet: none (T2 fills this in). */
-  stars() { return 0; },
+  /** The bakery's stars (systems/bakery.js). */
+  stars() { return state.bakery.stars; },
 
   may(id) {
     const rule = GUESTS[id], v = VISITORS[id], f = state.friends[id], m = state.clock.minutes;

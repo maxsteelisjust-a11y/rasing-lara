@@ -26,6 +26,8 @@ import { initTraining } from './ui/training.js';
 import { initCardReveal } from './ui/cardReveal.js';
 import { initVisitorTalk } from './ui/visitorTalk.js';
 import { initWallet } from './systems/wallet.js';
+import { initBakery } from './systems/bakeryShift.js';
+import { initBakerySheet } from './ui/bakerySheet.js';
 import { initMemories } from './systems/memories.js';
 
 const away = loadGame();
@@ -46,6 +48,8 @@ initTraining();
 initCardReveal();
 initVisitorTalk();
 initWallet();
+initBakerySheet();
+initBakery();
 initMemories();
 startAutosave();
 

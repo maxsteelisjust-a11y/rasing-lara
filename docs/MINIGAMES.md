@@ -105,6 +105,8 @@ every minigame's steps; the fields each mechanic reads are listed at its top), `
 Built so far: practice, 4 cooking games (pancakes, porridge, stew, cake), bath, brushing. Care games start through
 `src/systems/rewards.js` `play()` (pays the stars, and a game that closes without a result still counts: no game
 over). Any step can set the stage Lara's `pose`; rub can show a `tool` under the finger; hold's `gauge` can move.
+A game with `quick: true` (the bakery's one touch, `TOUCHES` in data/bakery.js) has one step, a shorter tip card and no results banner.
+The bakery's **tray** (tap the pieces of an order) is not an engine mechanic: it lives on the shift screen, `src/ui/shift.js`.
 A mechanic reports a judged action with `mg.hit(tier)` (no position: the engine places the praise) and lists its
 targets in `avoid()`.
 Settings → Test helpers → Practice tries every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there

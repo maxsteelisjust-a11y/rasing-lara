@@ -3,7 +3,7 @@
 export const ECONOMY = {
   startCoins: 25,
 
-  // Coins found each new game morning (2.4 real hours at normal speed), until jobs, training and cups pay.
+  // Coins found each new game morning (2.4 real hours at normal speed). Once she has finished her first bakery shift it is `bakery.morning` instead.
   dailyGift: 40,
 
   // Market prices in coins (ids from data/food.js). Snacks about 10; one recipe's ingredients 20–60 in all.
@@ -61,4 +61,15 @@ export const ECONOMY = {
   // `winAgain`. firstTime = once, for each step beaten for the first time. lose = the soft treat, once a day per visitor, then `loseAgain`.
   // lesson = winning Gojo's lesson the first time. gain = what a battle does for her needs. care = extra Hearts when none of her needs is low.
   duels: { win: [8, 12, 16], winAgain: 3, firstTime: 15, points: 2, lose: 5, loseAgain: 1, lesson: 20, gain: { win: { fun: 8, affection: 3 }, lose: { affection: 6 } }, care: 2 },
+
+  // Lara's Bakery (systems/bakery.js, docs/TOWN_PLAN.md §5 and §7; `node tools/test_bakery.mjs` plays it out). perDay = paid shifts a game day, energy = what one costs
+  // her (energyMin to start). Lists are by bakery stars (1 to 5): pay = coins per customer, customers = how many per shift. tip = coins for a 1, 2 or 3 star customer
+  // (double for a special of the day). points = needed for each star. stars = what a customer gives: wrong tray, right tray, right tray + a good touch (from
+  // `goodTouch` score). friend = friendship for serving a visitor, once a day each. morning = the morning coins once she has a job. huskTip / buttons = small extras.
+  bakery: {
+    perDay: 3, energy: 12, energyMin: 15, gain: { fun: 6, affection: 3 },
+    pay: [6, 7, 8, 9, 10], customers: [3, 3, 4, 4, 5], tip: { 1: 0, 2: 2, 3: 4 },
+    points: [0, 10, 28, 58, 100], stars: { wrong: 1, right: 2, great: 3 }, goodTouch: 0.74,
+    friend: 2, morning: 20, huskTip: 2, buttons: 3,
+  },
 };

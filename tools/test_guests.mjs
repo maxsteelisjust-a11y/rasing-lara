@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { guests, speakable } from '../src/systems/guests.js';
 import { GUESTS, GUESTS_PER_SHIFT } from '../src/data/guests.js';
 import { VISITORS, FRIENDSHIP } from '../src/data/visitors.js';
+import { bakery } from '../src/systems/bakery.js';
+import { FOLK } from '../src/data/townsfolk.js';
 import { state, freshState, replaceState } from '../src/core/state.js';
 
 const ids = Object.keys(VISITORS);
@@ -20,7 +22,13 @@ for (const stars of [realStars(), 5]) {
   assert.deepEqual(guests.forShift(), [], 'no visitor in a shift');
   assert.deepEqual(Object.keys(state.friends), [], 'asking changes nothing in the save');
 }
-assert.equal(realStars(), 0, 'no bakery yet: no stars');
+assert.equal(realStars(), 0, 'nobody has worked yet: no stars');
+// …and in her first shifts at any hour, only the townsfolk come (never a visitor, never a visitor's line).
+for (let h = 0; h < 24; h += 0.5) for (let i = 0; i < 20; i++) {
+  at(h);
+  const { customers } = bakery.plan();
+  assert.ok(customers.length && customers.every((c) => FOLK[c.who] && !c.guest), `fresh shift at ${h}h: ${customers.map((c) => c.who)}`);
+}
 
 // 2. Each rule row: in only when met, with the hearts, the stars and the hour.
 for (const [id, g] of Object.entries(GUESTS)) {

@@ -3,7 +3,7 @@
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
 // Checks: ids exist · duel decks legal, every visitor has a battle deck and banter, every card effect and word known to the duel engine, table mats + duel icons · every friend card has an effect and lines of its own, every rarity a reveal, Friend Packs keep their promises (2000 are rolled) · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
-// town guests (docs/TOWN_PLAN.md §4): a fresh save lets nobody in, town hours never meet park / circus hours, no line names a friend Lara may not have met ·
+// the bakery: pictures, reachable stars, short kid-safe lines, no visitor without a guest rule · town guests (docs/TOWN_PLAN.md §4): a fresh save lets nobody in, town hours never meet park / circus hours, no line names a friend Lara may not have met ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -23,6 +23,8 @@ const { BANTER, BANTER_RULES } = await load('src/data/banter.js');
 const { MOMENTS, LINE_MAX, BLOCK_MOMENT } = await load('src/data/cardMoments.js');
 const { REVEAL, PACK } = await load('src/data/reveals.js');
 const { packs } = await load('src/systems/packs.js');
+const { PIECES, STARS, TOUCHES, BERRY } = await load('src/data/bakery.js');
+const { FOLK, GUEST_LINES } = await load('src/data/townsfolk.js');
 const { VISITORS } = await load('src/data/visitors.js');
 const { MEETINGS, QUEST_SCENES } = await load('src/data/meetings.js');
 const { GUESTS, GUESTS_PER_SHIFT } = await load('src/data/guests.js');
@@ -180,7 +182,7 @@ for (const [id, item] of Object.entries(QUEST_ITEMS)) if (item.img) art(`quest i
 for (const [id, s] of Object.entries(QUEST_SCENES)) point(`quest scene ${id}`, 'visitor', VISITORS, s.who);
 
 // ---- 6b. town guests: nobody before they are earned ------------------------------------------------------------
-const TOWN = ['town'];
+const TOWN = ['town', 'bakery'];
 for (const [id, v] of Object.entries(VISITORS)) if (TOWN.includes(v.zone)) err(`visitor ${id} stands in the town by zone: town visitors only come through data/guests.js`);
 for (const [id, g] of Object.entries(GUESTS)) {
   const v = VISITORS[id];
@@ -307,6 +309,34 @@ for (let i = 0; i < 2000; i++) {
     : rar.includes('legendary') ? 'holds a Legendary' : rar.every((x) => x === 'common') ? 'has nothing better than a Common' : i % 2 === 0 && !rar.includes('epic') ? 'should have its sure Epic' : null;
   if (bad) { err(`Friend Pack ${bad}: ${ids.join(', ')}`); break; }
 }
+
+// ---- the bakery (docs/TOWN_PLAN.md §5): pictures, stars that can be had, customers with short clean lines, a visitor only with a guest rule -------
+for (const [id, p] of Object.entries(PIECES)) { art(`bakery piece ${id}`, p.img); if (!['base', 'topping', 'extra'].includes(p.kind) || !(p.star >= 1 && p.star <= STARS.length)) err(`bakery piece ${id}: kind or star is wrong`); }
+for (const [n, s] of STARS.entries()) {
+  if (s.need.skill && !SKILLS[s.need.skill.skill]) err(`bakery star ${n + 1}: unknown skill`);
+  if (s.need.cup && !CUPS[s.need.cup]) err(`bakery star ${n + 1}: unknown cup`);
+}
+for (const k of ['pay', 'customers', 'points']) if (ECONOMY.bakery[k].length !== STARS.length) err(`ECONOMY.bakery.${k} needs ${STARS.length} numbers`);
+for (const kind of ['base', 'topping']) if (Object.values(PIECES).filter((p) => p.kind === kind && p.star === 1).length < 2) err(`the first shift needs two of kind ${kind}`);
+if (!FINDS[BERRY]?.uses?.includes('cook')) err(`the wild berry (${BERRY}) can not be cooked with`);
+if (new Set(TOUCHES.map((t) => t.step.mechanic)).size < 2) err('the bakery needs two different touches');
+const SWEAR = /\b(damn|hell|shit|idiot|shut up|crap|ass|bastard|bloody)\b/i;
+for (const [who, f] of [...Object.entries(FOLK), ...Object.entries(GUEST_LINES)]) {
+  const lines = ['order', 'happy', 'wrong', ...(FOLK[who] ? ['hello'] : [])].flatMap((k) => { if (!f[k]?.length) err(`bakery customer ${who} has no "${k}" line`); return f[k] || []; });
+  if (f.joke) { lines.push(f.joke); if (!['in', 'out'].includes(f.jokeAt)) err(`bakery customer ${who}: the joke needs jokeAt 'in' or 'out'`); }
+  for (const l of lines.map((x) => x.text ?? x)) {
+    if (wordCount(l) > 12) err(`bakery customer ${who}: line is over 12 words: "${l}"`);
+    if (FOLK[who] && SWEAR.test(l)) err(`bakery customer ${who}: not kid-safe: "${l}"`);
+  }
+  if (FOLK[who]) {
+    if (VISITORS[who]) err(`townsfolk ${who} is a visitor: visitors only come through data/guests.js`);
+    for (const m of ['waiting', 'happy', 'grumpy']) art(`townsfolk ${who} ${m}`, `townsfolk/${who}_${m}`);
+    if (f.extra && PIECES[f.extra]?.kind !== 'extra') err(`townsfolk ${who}: unknown extra ${f.extra}`);
+  } else if (!GUESTS[who] || !VISITORS[who]) err(`bakery lines for ${who}, who has no guest rule`);
+  if (VISITORS[who]?.silent) for (const l of lines) if (/\p{L}/u.test(l.replace(/\*[^*]*\*/g, ''))) err(`silent visitor ${who} speaks in the bakery: "${l}"`);
+  leaks(`bakery customer ${who}`, who, lines);
+}
+for (const who of Object.keys(GUESTS)) if (!GUEST_LINES[who]) err(`${who} may come to the bakery but has no lines there`);
 
 // ---- 9. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------
 const { layoutProblems, decorateOptions } = await load('src/core/layout.js');

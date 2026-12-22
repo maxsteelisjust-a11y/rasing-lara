@@ -1,5 +1,5 @@
 // Places that must be earned (data/zones.js `opens`): the town needs a few days and a Sit, the Moonlit Circus opens once
-// Pierrot is a good friend. One answer for the way in (scenes/roomExits.js), the Map card and pin and the Friends' places:
+// Pierrot is a good friend, the bakery hires after the goose scene. One answer for the way in (scenes/roomExits.js), the Map card and pin and the Friends' places:
 // is it open, and what does it say while it is shut.
 import { ROOMS } from '../data/rooms.js';
 import { state } from '../core/state.js';
@@ -10,6 +10,7 @@ const has = {
   friend: (f) => friends.hearts(f.id) >= f.hearts,
   day: (d) => state.clock.day >= d,
   skill: (s) => skills.meets(s),
+  meeting: (id) => state.meetings.done.includes(id) && !state.meetings.again.includes(id),   // a scene that has played and is not owed again
 };
 const missing = (o) => Object.keys(has).filter((k) => o[k] && !has[k](o[k]));
 

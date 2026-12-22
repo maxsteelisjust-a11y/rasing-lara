@@ -1,0 +1,274 @@
+// One bakery shift on screen (docs/TOWN_PLAN.md §5): for each customer an order bubble, the shelf to fill the tray from, one short touch (a single minigame step), the
+// bell, and how it went. No timer, never a game over, always paid. The shop floor acts along (scenes/bakeryRoom.js), rules = systems/bakery.js, pay = bakeryShift.js.
+import { state } from '../core/state.js';
+import { bus } from '../core/bus.js';
+import { scenes } from '../core/scenes.js';
+import { url } from '../core/assets.js';
+import { B, PIECES, TOUCHES, SURPRISES, GOOSE_PAYS } from '../data/bakery.js';
+import { ECONOMY } from '../data/economy.js';
+import { FOLK, GUEST_LINES, DADDY, JOKE_CHANCE } from '../data/townsfolk.js';
+import { bakery } from '../systems/bakery.js';
+import { settle } from '../systems/bakeryShift.js';
+import { speakable } from '../systems/guests.js';
+import { startMinigame } from '../minigames/engine.js';
+import { toast } from './toast.js';
+import { shiftEnd } from './shiftEnd.js';
+
+const CLOSED = Symbol('closed early');
+const HELLO_MS = 1300, REACT_MS = 1900, JOKE_MS = 1500, CHEER_CHANCE = 0.35;
+const pic = (id, cls = '') => `<img class="${cls}" src="${url(id)}" alt="" draggable="false">`;
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let shift = null;
+
+/** Start a shift, if the bakery is open and she can work. */
+export function startShift() {
+  const room = scenes.room(), why = bakery.blocked();
+  if (shift || !room?.bakery.def) return;
+  if (why) { toast(B[why], 3000); return; }
+  shift = new Shift(room);
+  shift.run().finally(() => { shift = null; });
+}
+
+class Shift {
+  constructor(room) {
+    this.room = room;
+    this.world = room.bakery;
+    this.plan = bakery.plan();
+    this.served = [];
+    this.extra = 0;               // coins on top (the goose's buttons)
+    this.lastTouch = null;
+    this.quit = new Promise((_, no) => { this.stop = () => no(CLOSED); });
+    this.quit.catch(() => {});
+    room.events.once('shutdown', this.stop);
+  }
+
+  /** Wait for something, unless Daddy closes early. */
+  until(p) { return Promise.race([p, this.quit]); }
+  $(q) { return this.el.querySelector(q); }
+
+  open() {
+    const milk = this.plan.customers.some((c) => c.want.includes('milk'));
+    const shelf = (kinds) => kinds.flatMap((k) => bakery.pieces(k)).filter((id) => id !== 'milk' || milk)
+      .map((id) => `<button data-piece="${id}" aria-label="${PIECES[id].name}">${pic(PIECES[id].img)}</button>`).join('');
+    this.el = document.createElement('div');
+    this.el.className = 'shift';
+    this.el.innerHTML = `<header><div class="queue">${this.plan.customers.map(() => '<i></i>').join('')}</div><b class="till">🪙 <span>0</span></b><button class="x" aria-label="Close early">✕</button></header>
+      <button class="order" hidden></button><button class="ticket" hidden aria-label="Look at the order again">🧾</button><p class="line" hidden></p>
+      <section class="shelf"><div class="row">${shelf(['base'])}</div><div class="row">${shelf(['topping', 'extra'])}</div><div class="acts"><button class="touch" disabled>…</button><button class="bell" disabled>${pic('items/service_bell')}</button></div></section>
+      <div class="night" hidden></div>`;
+    document.getElementById('app').append(this.el);
+    document.body.classList.add('shift-on');
+    this.$('.x').addEventListener('click', () => this.askClose());
+    this.$('.order').addEventListener('click', () => this.fold(true));
+    this.$('.ticket').addEventListener('click', () => this.fold(false));
+    this.$('.shelf').addEventListener('click', (e) => { const id = e.target.closest('[data-piece]')?.dataset.piece; if (id) this.take(id); });
+    this.el.addEventListener('pointerdown', (e) => this.light(e));
+    this.el.addEventListener('pointermove', (e) => this.light(e));
+    this.lock();
+  }
+
+  /** The room itself takes no taps during a shift (the engine switches them back on after each touch). */
+  lock() { if (this.room.input) this.room.input.enabled = false; }
+
+  async run() {
+    this.open();
+    try {
+      this.daddy(DADDY.start);
+      await this.until(this.world.ready());
+      for (const [i, c] of this.plan.customers.entries()) await this.customer(c, i);
+    } catch (e) {
+      if (e !== CLOSED) { this.close(); throw e; }
+    }
+    if (!this.room.sys.isActive()) { this.close(); return; }   // left the shop: nothing is counted
+    const result = settle(this.served, this.plan.customers.length, this.extra);
+    this.world.clear();
+    this.close();
+    if (result && await shiftEnd(result)) setTimeout(startShift, 60);
+  }
+
+  close() {
+    this.el.remove();
+    this.room.events.off('shutdown', this.stop);
+    document.body.classList.remove('shift-on');
+    if (this.room.input) this.room.input.enabled = true;
+    bus.emit('shift:closed');
+  }
+
+  askClose() {
+    if (this.$('.leave')) return;
+    const box = document.createElement('div');
+    box.className = 'leave';
+    box.innerHTML = `<p>${this.served.length ? 'Close early? Everyone served so far still pays.' : 'Close already? Nobody has been served, so no shift is used up.'}</p><button data-yes>Close the shop</button><button class="hot">Keep baking</button>`;
+    box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; box.remove(); if ('yes' in b.dataset) this.stop(); });
+    this.el.append(box);
+  }
+
+  // ---- one customer --------------------------------------------------------------------------
+  async customer(c, i) {
+    const lines = c.guest ? GUEST_LINES[c.who] : FOLK[c.who], dot = this.el.querySelectorAll('.queue i')[i];
+    const joke = lines.joke && Math.random() < JOKE_CHANCE ? lines.jokeAt : null, surprise = this.plan.surprise?.at === i ? this.plan.surprise.id : null;
+    dot.className = 'now';
+    this.tray = [];
+    this.world.tray([]);
+    this.marks();
+    await this.until(this.world.arrive(c));
+    if (surprise === 'dark') await this.lightsOut();
+    this.want = c.want;
+    const hello = joke === 'in' ? lines.joke : lines.hello && pick(speakable(lines.hello));
+    if (hello) { this.say(hello); await this.until(wait(HELLO_MS)); this.say(null); }
+    this.show(c, pick(speakable(lines.order)));
+    const score = await this.until(this.bake());
+    if (surprise === 'goose') await this.goose();
+    await this.until(this.bell());
+    this.hide();
+    await this.until(this.world.serve());
+    this.dark(false);
+    const r = bakery.judge(c, this.tray, score);
+    this.served.push({ who: c.who, guest: c.guest, ...r });
+    dot.className = `s${r.stars}`;
+    this.till();
+    this.say(pick(speakable(r.right ? lines.happy : lines.wrong)), r);
+    await this.until(Promise.all([this.world.react(r.stars), wait(REACT_MS)]));
+    if (joke === 'out' && r.right) { this.say(lines.joke); await this.until(wait(JOKE_MS)); }
+    this.say(null);
+    if (!r.right || Math.random() < CHEER_CHANCE) this.daddy(r.right ? DADDY.good : DADDY.wrong);   // once the customer's bubble is gone
+    await this.until(this.world.leave());
+  }
+
+  daddy(lines) { this.room.lara.say(pick(lines), 1700, true); }
+  till() { this.$('.till span').textContent = this.served.reduce((t, s) => t + s.coins + s.tip, this.extra); }
+
+  // ---- the order -----------------------------------------------------------------------------
+  show(c, line) {
+    const o = this.$('.order'), two = bakery.isSpecial(c.want);
+    o.innerHTML = `<span class="wants">${c.want.map((id) => pic(PIECES[id].img)).join('<i>+</i>')}</span><small>${line}</small>${two ? '<em>special · double tip</em>' : ''}`;
+    this.fold(false);
+  }
+  /** The bubble folds into a small ticket; tap it to look again, as often as Daddy likes. */
+  fold(small) {
+    this.$('.order').hidden = small;
+    this.$('.ticket').hidden = !small;
+    if (!small) this.place(this.$('.order'));
+  }
+  hide() { this.$('.order').hidden = this.$('.ticket').hidden = true; }
+
+  say(text, r = null) {
+    const p = this.$('.line');
+    p.hidden = !text;
+    if (!text) return;
+    p.innerHTML = `${text}${r ? `<span>${'★'.repeat(r.stars)}<u>${'★'.repeat(3 - r.stars)}</u> +${r.coins + r.tip} 🪙</span>` : ''}`;
+    this.place(p);
+  }
+
+  /** Stand a bubble over the customer's head, kept inside the screen. */
+  place(el) {
+    const p = this.room.screenPoint(this.world.head()), w = this.el.clientWidth, half = el.offsetWidth / 2 + 8, x = Math.min(w - half, Math.max(half, p.x));
+    el.style.left = `${x}px`;
+    el.style.top = `${Math.max(el.offsetHeight + 60, p.y - 6)}px`;
+    el.style.setProperty('--tail', `${p.x - x}px`);
+  }
+
+  // ---- the tray ------------------------------------------------------------------------------
+  /** Tap a piece = on the tray, tap again = off. One base at a time. */
+  take(id) {
+    if (!this.want || this.ready) return;
+    const has = this.tray.includes(id), base = PIECES[id].kind === 'base';
+    this.tray = this.tray.filter((t) => t !== id && !(base && PIECES[t].kind === 'base'));
+    if (!has) this.tray.push(id);
+    if (!this.$('.order').hidden) this.fold(true);
+    navigator.vibrate?.(6);
+    this.world.tray(this.tray);
+    this.marks();
+  }
+  marks() {
+    for (const b of this.el.querySelectorAll('[data-piece]')) b.classList.toggle('on', this.tray.includes(b.dataset.piece));
+    this.$('.touch').disabled = !this.tray.some((id) => PIECES[id].kind === 'base');
+  }
+
+  /** Fill the tray, then the one short touch. Resolves with its score. */
+  async bake() {
+    const touch = pick(TOUCHES.filter((t) => t.id !== this.lastTouch)), btn = this.$('.touch');
+    this.lastTouch = touch.id;
+    btn.textContent = touch.label;
+    this.ready = false;
+    this.marks();
+    await new Promise((done) => { btn.onclick = done; });
+    btn.onclick = null;
+    btn.disabled = true;
+    this.ready = true;                       // the tray is made up now
+    const base = PIECES[this.tray.find((id) => PIECES[id].kind === 'base')].img, step = { ...touch.step, title: touch.title, tip: touch.tip };
+    if (step.img === 'base') step.img = base;
+    return new Promise((done) => startMinigame({ title: touch.title, quick: true, stage: { bg: 0xfff6ec }, steps: [step] }, { level: bakery.rank(), onDone: ({ score }) => { this.lock(); done(score); } }));
+  }
+
+  async bell() {
+    const b = this.$('.bell');
+    b.disabled = false;
+    await new Promise((done) => { b.onclick = done; });
+    b.onclick = null;
+    b.disabled = true;
+    this.want = null;
+    this.$('.touch').textContent = '…';
+    navigator.vibrate?.(20);
+  }
+
+  // ---- surprises -----------------------------------------------------------------------------
+  shout({ shout, sub }) {
+    const el = document.createElement('div');
+    el.className = 'shout';
+    el.innerHTML = `<b>${shout}</b><small>${sub}</small>`;
+    this.el.append(el);
+    this.room.cameras.main.shake(220, 0.005);
+    navigator.vibrate?.(40);
+    setTimeout(() => el.remove(), 1500);
+  }
+
+  /** He wants the tray. Bark him off it (as slowly as Daddy likes); at five stars he pays instead. */
+  async goose() {
+    const s = SURPRISES.goose, w = this.world, honest = bakery.stars() >= 5;
+    this.hide();
+    await this.until(w.gooseIn(honest ? 'pay' : 'charge'));
+    this.shout(honest ? GOOSE_PAYS : s);
+    if (honest) {
+      await this.until(wait(1600));
+      this.extra += ECONOMY.bakery.buttons;
+      this.till();
+      toast(GOOSE_PAYS.done, 2600);
+    } else {
+      w.gooseSprite('steal');
+      const tip = document.createElement('button');
+      tip.className = 'barkzone';
+      tip.innerHTML = `<span>${s.tip}</span>`;
+      this.el.append(tip);
+      try {
+        await this.until(new Promise((done) => { let n = 0; tip.addEventListener('pointerdown', () => { w.bark(); if (++n >= s.barks) done(); }); }));
+      } finally { tip.remove(); }
+      w.gooseSprite('caught');
+      await this.until(wait(900));
+      toast(s.done, 2200);
+      w.pose('idle');
+    }
+    await this.until(w.gooseOut());
+    this.fold(true);
+  }
+
+  async lightsOut() {
+    this.shout(SURPRISES.dark);
+    this.dark(true);
+    await this.until(wait(900));
+    toast(SURPRISES.dark.tip, 3000);
+  }
+  dark(on) {
+    const n = this.$('.night');
+    if (!on && !n.hidden) toast(SURPRISES.dark.done, 2400);
+    n.hidden = !on;
+  }
+  light(e) {
+    const n = this.$('.night');
+    if (n.hidden) return;
+    const r = this.el.getBoundingClientRect();
+    n.style.setProperty('--x', `${e.clientX - r.left}px`);
+    n.style.setProperty('--y', `${e.clientY - r.top}px`);
+  }
+}

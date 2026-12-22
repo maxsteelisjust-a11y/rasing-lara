@@ -37,6 +37,7 @@
 .cutscene{position:absolute;inset:0;z-index:22}
 .cutscene .pawmark{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #fff;background:#d9789fcc;font-size:26px;line-height:1;
   box-shadow:0 0 0 6px #fff6,0 4px 12px #9a3e6a66;animation:pawpulse 1s ease-in-out infinite;padding:0}
+.cutscene .pawmark img{width:38px;height:38px;object-fit:contain;display:block;margin:auto}
 @keyframes pawpulse{50%{transform:scale(1.12)}}
 .cutscene .pawmark.found{opacity:.35;animation:none}
 .cutscene .cuetip{position:absolute;left:50%;top:22%;transform:translateX(-50%);margin:0;background:#fff7fbee;border:2px solid var(--pink);border-radius:18px;
