@@ -16,6 +16,7 @@
 //     { sprite: { actor, name } } an actor changes picture        { leave: actor, to }   an actor walks off and fades
 //     { say: actor, lines, mood }  dialogue panel (mood = head for the lines, default neutral; '[happy] …' tags one line)                  { lara: pose, ms, line }   Lara poses (and speaks)
 //     { walk: [x, y] }            Lara trots somewhere             { fx, at }   an effect ('lara' = over her)
+//     { look: [x, y] }            the camera looks up at something high (a roof); { look: null } = back to Lara
 //     { trail: [[x, y], ...], tip, icon }   tiny minigame: tap each mark (icon, default a paw print) in turn, Lara sniffs along the trail
 //     { move: actor, to: [x, y], ms }   an actor hops / walks to a spot
 //     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her)
@@ -129,7 +130,7 @@ export const MEETINGS = {
     trigger: { zone: 'town' },
     steps: [
       { post: [660, 936] },
-      { walk: [200, 900] },
+      { walk: [170, 900] },
       { actor: 'pierrot', sprite: 'flyers', at: [420, 860] },
       { mime: 'pierrot', show: '🎪 🌙 ❓', ms: 1500 },
       { lara: 'look', ms: 1500, line: '…?' },
@@ -140,14 +141,14 @@ export const MEETINGS = {
       { shout: 'HONK.', sub: '[extremely rude]', ms: 1700 },
       { sprite: { actor: 'pierrot', name: 'shy' } },
       { mime: 'pierrot', show: '👀 🐶', ms: 1800 },
-      { walk: [230, 900] },
+      { walk: [200, 900] },
       { bark: 4, at: 'goose', turn: false, tip: 'Tap to bark! Shoo the grumpy goose 🐶' },
       { sprite: { actor: 'goose', name: 'waddle' } },
       { leave: 'goose', to: [810, 900], carry: 'flyer' },
       { sting: 'pierrot' },
       { sprite: { actor: 'pierrot', name: 'sulk' } },
       { mime: 'pierrot', show: '☝️ 💫', ms: 1400 },
-      { walk: [255, 892] },
+      { walk: [225, 892] },
       { offer: 'pierrot', img: 'items/plaster', tip: 'Give him a plaster 🩹' },
       { sprite: { actor: 'pierrot', name: 'plaster' } },
       { mime: 'pierrot', show: '🩹 …', ms: 2200 },
@@ -195,25 +196,27 @@ export const MEETINGS = {
   // shy behind the flowers and Lara creeps up on her quietly (the moon trail); Jax is caught on the tent roof with a prank. One
   // scene, two friends: `also` is met together, each gets a first heart. Pierrot's result already pins the circus on the Map.
   pomni_jax: {
-    who: 'pomni', also: 'jax', kind: 'found', hint: 'A striped tent appears once Pierrot trusts Lara…', at: [150, 1000],
+    who: 'pomni', also: 'jax', kind: 'found', hint: 'A striped tent appears once Pierrot trusts Lara…', at: [355, 1020],
     trigger: { zone: 'circus_gate', friend: { id: 'pierrot', hearts: 2 } },
     steps: [
       { lara: 'sniff', ms: 900, line: 'Sniff… sniff?' },
-      { actor: 'pomni', sprite: 'shy', at: [140, 920], fx: 'magic_twinkle' },
+      { actor: 'pomni', sprite: 'shy', at: [165, 1070], fx: 'magic_twinkle' },
       { lara: 'tilt', ms: 700, line: '…?' },
-      { trail: [[440, 1180], [400, 1090], [360, 1010], [330, 940]], icon: '🌙', tip: 'Shh… creep closer. Tap each moon softly 🌙' },
+      { trail: [[420, 1330], [405, 1240], [390, 1160], [370, 1085]], icon: '🌙', tip: 'Shh… creep closer. Tap each moon softly 🌙' },
       { sprite: { actor: 'pomni', name: 'surprised' } },
       { say: 'pomni', mood: 'surprised', lines: ['Eep! Oh god, you made zero sound. Zero!', '[shy] Um… sorry. I’m Pomni. Bad with tents, crowds, people, hellos.', 'Pierrot mimed you’d come. For an hour. Are you… Lara?'] },
       { lara: 'happy', ms: 600, line: 'Woof!' },
       { sprite: { actor: 'pomni', name: 'wave' } },
       { say: 'pomni', mood: 'happy', lines: ['[happy] You are! Oh, that\'s… that\'s actually really nice.'] },
-      { actor: 'jax', sprite: 'prank', at: [360, 440], fx: 'surprise_bubble' },
+      { look: [360, 0] },
+      { actor: 'jax', sprite: 'prank', at: [360, 545], fx: 'surprise_bubble' },
       { say: 'jax', lines: ['Aww. A bush, a dog and a nervous wreck. Adorable.', 'Relax, Pomni. Puppies love me. Most of them. One did.'] },
       { sprite: { actor: 'pomni', name: 'panic' } },
       { say: 'pomni', mood: 'surprised', lines: ['JAX! What’s on the roof? What the hell did you do?!'] },
-      { move: 'jax', to: [510, 960], ms: 800 },
+      { move: 'jax', to: [545, 1070], ms: 800 },
       { sprite: { actor: 'jax', name: 'jarswap' } },
-      { fx: 'landing_poof', at: [510, 960] },
+      { fx: 'landing_poof', at: [545, 1070] },
+      { look: null },
       { say: 'jax', lines: ['Nothing. Probably. I’m Jax, fluffball. Don’t get used to me.', '[happy] Fine. You’re okay. For a dog.'] },
       { sprite: { actor: 'pomni', name: 'bow' } },
       { say: 'pomni', mood: 'happy', lines: ['Come to the stage sometime? I’ll be here. Probably. Definitely.', 'Thank you for staying, Lara.'] },

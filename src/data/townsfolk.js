@@ -125,3 +125,11 @@ export const DADDY = {
   wrong: ['Oops. No worries, sweetheart. Next one.'],
   end: 'All done. So damn proud of you.',
 };
+
+// Customers out for a walk (scenes/strollers.js): only dressing, never tappable. place = where, after = the meeting that must have
+// played first, lanes = heights (room y) they walk along, max = how many at once, first / every = seconds (random between) until the
+// first one and between them, speed = room units a second at full size, pause = how often one stops to look in a window, and where (x, on the first lane), how long.
+export const STROLL = {
+  place: 'town', after: 'pierrot', lanes: [815, 990], max: 2, first: [3, 8], every: [14, 34], speed: 85,
+  pause: { chance: 0.5, at: [250, 420], ms: [1800, 3600] },
+};

@@ -12,6 +12,7 @@
 //     day), skill: { skill, level }, meeting: id (that scene has played); text = what the way there and the Map say while it is shut (early = said instead when only the
 //     day is missing), secret = the way in stays hidden until then, appear = said when a friend's hearts open it.
 //   finds = where a quest's lost things lie, per item (data/questItems.js): { flyer: [[x, y], ...] } (scenes/questItems.js).
+//   scenery = props that fill the sides and middle ground, as in rooms.js (never tappable; keep the middle lane free, docs/ROOM_LAYOUT.md).
 //   signs = the bakery's things on the town street; counter / work / duck = the bakery itself (both explained where they stand).
 //   map: false = not listed as a card on the Map (a Friends' place pin goes there).
 //   sky = { night, tint }: one fixed lighting instead of the day/night clock (the Moonlit Circus art is already lit; night only
@@ -65,24 +66,33 @@ export const ZONES = {
     slots: {},
     lanterns: [{ x: 48, y: 555, r: 46 }, { x: 301, y: 549, r: 46 }, { x: 498, y: 562, r: 40 }, { x: 632, y: 566, r: 34 }, { x: 140, y: 570, r: 60, soft: true }],
     floor: { left: 24, right: 696, top: 770, bottom: 1430 },
-    depth: { top: 720, topScale: 0.5, bottom: 1430, bottomScale: 1.05 },
+    depth: { top: 720, topScale: 0.66, bottom: 1430, bottomScale: 1.05 },
     home: { x: 360, y: 1150 },
-    wider: 0.15,
+    wider: 0.04,
     ambient: { day: 'petals', night: 'fireflies', seasonal: { christmas: 'snow' } },
+    scenery: [
+      { img: 'scenery/town_lamp_moon', x: 52, y: 1010, size: 1.31 },
+      { img: 'scenery/town_flower_tub_rose', x: 668, y: 868, size: 0.52 },
+      { img: 'scenery/town_lamp_star', x: 672, y: 1150, size: 1.14 },
+      { img: 'scenery/town_fountain', x: 118, y: 1180, size: 0.83 },
+      { img: 'scenery/town_bench', x: 575, y: 1250, size: 0.58 },
+      { img: 'scenery/town_flower_tub_lilac', x: 112, y: 1365, size: 0.40 },
+      { img: 'scenery/town_cafe_set', x: 558, y: 1395, size: 0.62 },
+    ],
     favourites: [
       { x: 250, y: 790, poses: ['sniff', 'look'] },         // the bakery window
       { x: 420, y: 790, poses: ['look', 'tilt'] },          // the Bow Shop window
       { x: 360, y: 1120, poses: ['idle', 'happy'] },        // the open cobbles
-      { x: 120, y: 1350, poses: ['sniff'] },                // the flowers
+      { x: 205, y: 1360, poses: ['sniff'] },                // the flower tub
     ],
     // on the bakery's front: the Help wanted paper in the window, the open / closed plaque on the door, stars or her name on the blank signboard, her cups in the window
     signs: { paper: { x: 217, y: 590, w: 84, sniff: [217, 785] }, plaque: { x: 105, y: 572, w: 50 }, board: { x: 173, y: 423, star: 30, gap: 36 }, cups: { x: 184, y: 636, w: 36, gap: 34 } },
     // the two shop fronts (scenes/townShops.js): tap box round the window / the third shutter, and where Lara stands to sniff
     shops: { bow: { x: 395, y: 595, w: 116, h: 150, spot: [420, 790] }, curio: { x: 545, y: 562, w: 80, h: 102, spot: [548, 790] } },
     entries: { bakery: { start: [128, 762], to: [190, 850] } },
-    finds: { flyer: [[130, 830], [468, 905], [215, 1195], [590, 1085]] },
+    finds: { flyer: [[130, 830], [468, 905], [285, 1235], [505, 1050]] },
     exits: {
-      bakery: { to: 'bakery', door: { x: 105, y: 617, w: 66, h: 200 }, spot: [130, 775], sign: [105, 700], label: '🥐 Bakery' },
+      bakery: { to: 'bakery', door: { x: 105, y: 617, w: 66, h: 200 }, spot: [130, 775], sign: [118, 700], label: '🥐 Bakery' },
       right: { to: 'park', door: { x: 668, y: 515, w: 84, h: 130 }, spot: [690, 790], sign: [650, 672], label: 'Park' },   // tap the moon arch or the sign
     },
   },
@@ -127,14 +137,22 @@ export const ZONES = {
     slots: {},
     lanterns: [{ x: 234, y: 470, r: 64 }, { x: 486, y: 470, r: 64 }, { x: 360, y: 560, r: 70, soft: true }],
     floor: { left: 40, right: 680, top: 730, bottom: 1400 },
-    depth: { top: 700, topScale: 0.55, bottom: 1400, bottomScale: 1 },
+    depth: { top: 700, topScale: 0.68, bottom: 1400, bottomScale: 1 },
     home: { x: 360, y: 1180 },
-    wider: 0.1,
+    wider: 0.03,
     ambient: { night: 'fireflies' },
+    scenery: [
+      { img: 'scenery/gate_ticket_booth', x: 115, y: 930, size: 1.16 },
+      { img: 'scenery/gate_balloon_stand', x: 615, y: 915, size: 1.25 },
+      { img: 'scenery/gate_barrel_short', x: 64, y: 1185, size: 0.47 },
+      { img: 'scenery/gate_popcorn_cart', x: 638, y: 1260, size: 0.81 },
+      { img: 'scenery/gate_barrel_tall', x: 115, y: 1300, size: 0.58 },
+      { img: 'scenery/gate_string_light_post', x: 615, y: 1405, size: 0.96 },
+    ],
     favourites: [
       { x: 370, y: 780, poses: ['look', 'tilt'] },          // the red carpet
-      { x: 120, y: 790, poses: ['sniff'] },                 // the flower bed
-      { x: 560, y: 1000, poses: ['idle', 'happy'] },
+      { x: 245, y: 780, poses: ['sniff'] },                 // the flower bed
+      { x: 360, y: 1000, poses: ['idle', 'happy'] },
     ],
     entries: {
       park:         { start: [360, 1480], to: [360, 1280] },
@@ -153,10 +171,16 @@ export const ZONES = {
     slots: {},
     lanterns: [{ x: 160, y: 430, r: 60, soft: true }, { x: 560, y: 430, r: 60, soft: true }],
     floor: { left: 60, right: 660, top: 700, bottom: 1400 },
-    depth: { top: 680, topScale: 0.58, bottom: 1400, bottomScale: 1 },
+    depth: { top: 680, topScale: 0.7, bottom: 1400, bottomScale: 1 },
     home: { x: 360, y: 1150 },
-    wider: 0.1,
+    wider: 0.03,
     ambient: {},
+    scenery: [
+      { img: 'scenery/stage_juggling_trunk', x: 120, y: 960, size: 0.82 },
+      { img: 'scenery/stage_balance_ball', x: 600, y: 990, size: 0.66 },
+      { img: 'scenery/stage_spotlight', x: 615, y: 1230, size: 0.90 },
+      { img: 'scenery/stage_audience_seats', x: 140, y: 1345, size: 0.57 },
+    ],
     favourites: [
       { x: 360, y: 810, poses: ['bow', 'happy'] },          // the round rug
       { x: 210, y: 1050, poses: ['idle', 'look'] },

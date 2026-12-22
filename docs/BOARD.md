@@ -3,10 +3,10 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Full town + circus (owner 22 Dec 2026): place `town_props` art, faster walk/run, closer camera, bigger far depth, strolling customers, perspective + fill rule in ROOM_LAYOUT.
+- [x] [Claude] Full town + circus (owner 22 Dec 2026, done): place `town_props` art, faster walk/run, closer camera, bigger far depth, strolling customers, perspective + fill rule in ROOM_LAYOUT.
 - [x] [Claude] Visitors 35% bigger (owner 22 Dec 2026): all seven, every visitor scene replayed, spots moved so nothing covers or cuts off — DONE 22 Dec 2026.
 - [x] [Astra] New background perspective guide (owner approved 22 Dec 2026) — docs/ART_PERSPECTIVE.md and docs/reference/art_perspective_1080x2400.png; rough layout with Lara and one visitor must be approved before painting.
-- [x] [Astra] Town street, circus gate and circus stage floor props — OWNER APPROVED + SOURCE STAGED 22 Dec 2026 in `assets/incoming/town_props/` (17 individual transparent sprites: 7 town, 6 gate, 4 stage). Mocked up with Lara; README gives placement and scale suggestions. Claude to process.
+- [x] [Astra] Town street, circus gate and circus stage floor props — OWNER APPROVED + SOURCE STAGED 22 Dec 2026 in `assets/incoming/town_props/` (17 individual transparent sprites: 7 town, 6 gate, 4 stage). Mocked up with Lara; README gives placement and scale suggestions. PROCESSED (Claude, 22 Dec 2026).
 - [x] [Astra] Bakery customer art, owner-approved (replaces ordinary animal townsfolk in Batch C): 8 card-character parody customers × 3 moods — SOURCE STAGED 22 Dec in `assets/incoming/bakery_customers/` (24 poses); Claude to process. Separate goose/Pierrot event art not part of this task.
 - [x] [Claude] New TOWN_PLAN (parody customers) + Pierrot silent until quest 2 (done 22 Dec 2026): words saved in docs/VOICES.md for T4.
 - [x] [Claude] Town T1 (done 22 Dec 2026): town street, opening rules, Pierrot's scene + quest 1 (find need), guest rule + checks, line leaks, CHARACTERS fixes — docs/TOWN_PLAN.md §13.

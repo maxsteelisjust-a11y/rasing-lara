@@ -53,7 +53,7 @@ src/scenes/           Boot (loading), Room (every home room, from data/rooms.js;
                       roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBedtime (lights out) + dreamBubble, roomBowls, roomPotty (potty trip + oops),
                       roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara),
                       digSpots (sparkle crack outside), digAction (tap-to-dig), visitors (friends in a zone),
-                      meetingScene + sceneProps (meeting and quest scenes), questItems (lost things to find), bakeryRoom + bakeryGags (counter, customers, goose), townSigns (Help wanted, stars on the street), townShops (the two shop windows + markers); the Moonlit Circus (Tent Gate + Stage)
+                      meetingScene + sceneProps (meeting and quest scenes), questItems (lost things to find), bakeryRoom + bakeryGags (counter, customers, goose), townSigns (Help wanted, stars on the street), townShops (the two shop windows + markers), strollers (customers walking past in town); the Moonlit Circus (Tent Gate + Stage)
                       the Town street and the bakery are room-shaped zones in data/zones.js; Trails… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
                       hold, trace) — see docs/MINIGAMES.md
@@ -78,7 +78,7 @@ tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node,
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
                       Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
-assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, townsfolk, fx, particles, ui, cards, mats (duel tables), bare (bow patches, made by tools/make_bare.py)
+assets/<group>/       webp images: lara, rooms, scenery (outdoor props), items, furniture, accessories, visitors, townsfolk, fx, particles, ui, cards, mats (duel tables), bare (bow patches, made by tools/make_bare.py)
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
 docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art
@@ -98,8 +98,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Sharper lines + battle words (22 Dec 2026, Claude): every visitor rewritten sharper, Mahito = smiling puppet master; duels are a normal card battle (Sudden Death, Stunned, Tough, Good Girl!, That’s My Girl!),
-  Daddy cheers Lara on big moments (`CHEER` in data/duels.js), Duo + Gift icons in. Words only, no rule or id change.
 - Card battles in the real game (22 Dec 2026, Claude): Journal → Cards = Binder / Decks / Battle (also a Battle button on the Visitors page and in a visitor's talk). Gojo's lesson first, then every visitor with 2 hearts, own world deck, 3 steps (Gentle, Clever, Tricky).
   Data `data/duelFoes.js` + `data/banter.js`, rewards `ECONOMY.duels`, systems `decks.js` + `battles.js`. Care bonus +2 Hearts, mats are won, bigger hand cards. Save **v21**. Details CARDS §13. Tested 360x820, 412x880.
   Before `CHRISTMAS_OFF` is flipped: Grinch + Max need a deck and banter (the checker says so).
@@ -120,5 +118,7 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   patched out (`assets/bare/`, `tools/make_bare.py`); after any anchor or fit change run `python3 tools/check_fit.py`. Save **v26**. Tested 360x820 + 412x880, not yet on the real phone.
 - Visitors 35% bigger (22 Dec 2026, Claude): all seven (Grinch + Max unchanged). Park re-laid for them (spots, training corner, dig spots), meeting scenes re-blocked so Lara stands beside, never in front;
   talk and play distances now come from the picture's width (`besideGap` in scenes/visitors.js); the talk panel moves to the top when the visitor stands low. Grinch + Max now come 22:00–24:00. Tested 360x820 + 412x880, not yet on the real phone.
+- Full town and circus (22 Dec 2026, Claude): 17 floor props (`assets/scenery/`, `scenery` in data/zones.js), camera closer and far end bigger in the town and circus, Lara walks + runs 30% faster,
+  parody customers stroll in town (`scenes/strollers.js`, `STROLL` in data/townsfolk.js, not tappable). New meeting step `look` (camera looks up, used for Jax on the roof). Fill rule in docs/ROOM_LAYOUT.md. Tested 360x820 + 412x880, not yet on the real phone.
 - Next: Town T4 (TOWN_PLAN §13: regulars' twists, quests, the Goose Attack card); the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

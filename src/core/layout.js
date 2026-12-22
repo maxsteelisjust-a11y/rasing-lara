@@ -161,14 +161,17 @@ export function layoutProblems(manifest, placeId, pick = {}, envelope = false) {
   return bad;
 }
 
-/** Every pair that clashes: two tappable things; a crack under a standing piece or a sign; a sign on a standing piece or on scenery; a visitor in front of a standing piece (hold = Decorate). Visitors only
+/** Every pair that clashes: two tappable things; a dressing prop in front of a visitor, a lost thing, a shop or a doorway; a crack under a standing piece or a sign; a sign on a standing piece or on scenery; a visitor in front of a standing piece (hold = Decorate). Visitors only
  *  clash while both are there (their hours meet); a doorway and its own sign belong together; a plain carpet lies under everything. Returns [{ a, b, depth }]. */
 export function clashes(items, v0, gap = SAFE.gap) {
   const boxes = items.map((it) => ({ it, b: it.kind === 'exit' ? signSweep(it, v0) : it.box })), out = [];
   const hoursMeet = (a, b) => a.hours[0] < b.hours[1] && b.hours[0] < a.hours[1];
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const a = boxes[i], c = boxes[j], kinds = [a.it.kind, c.it.kind], has = (k) => kinds.includes(k);
-    const pairOK = (a.it.tap && c.it.tap) || (has('exit') && (has('prop') || has('scenery'))) || (has('dig') && (has('prop') || has('scenery'))) || (has('visitor') && has('prop'));
+    // a dressing prop may stand behind someone, never in front: of a visitor, a lost thing, a shop window or a doorway
+    const dress = a.it.kind === 'scenery' ? a : c.it.kind === 'scenery' ? c : null, other = dress === a ? c : a;
+    const hides = !!dress && ['visitor', 'find', 'shop', 'door'].includes(other.it.kind) && dress.b.y1 > other.b.y1;
+    const pairOK = hides || (a.it.tap && c.it.tap) || (has('exit') && (has('prop') || has('scenery'))) || (has('dig') && (has('prop') || has('scenery'))) || (has('visitor') && has('prop'));
     if (!pairOK) continue;
     if (kinds[0] === 'visitor' && kinds[1] === 'visitor' && !hoursMeet(a.it, c.it)) continue;
     if ((a.it.kind === 'flat' && !a.it.tap) || (c.it.kind === 'flat' && !c.it.tap)) continue;

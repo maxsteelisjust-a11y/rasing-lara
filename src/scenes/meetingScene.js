@@ -121,6 +121,7 @@ export class MeetingScenes {
     } finally {
       this.clearLayer();
       closePanel();
+      sc.cam.setFocus(null);
       for (const s of scene.steps) if (s.prop) sc.props.setState(s.prop, null);
       for (const [name, a] of Object.entries(this.actors)) { delete this.actors[name]; sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() }); }
       if (sc.brain.busyWith(HOLD)) sc.brain.setPlan([{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 2000 }]);
@@ -193,6 +194,9 @@ export class MeetingScenes {
     } else if (s.walk) {
       await this.walk({ x: s.walk[0], y: s.walk[1] });
       this.lookAt(scene.who);
+    } else if ('look' in s) {       // the camera looks up at something high (null = back to Lara)
+      sc.cam.setFocus(s.look && { x: s.look[0], y: s.look[1] });
+      await wait(s.ms ?? 500);
     } else if (s.fx) {
       sc.fx(s.fx, s.at === 'lara' ? L : { x: s.at[0], y: s.at[1] }, 1.2);
       await wait(400);
