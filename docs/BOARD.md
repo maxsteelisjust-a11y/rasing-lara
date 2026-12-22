@@ -53,8 +53,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Quests that give the plush rewards (data is `quest:` in `toys.js`; everything owned for testing) — DESIGN §4.8
 - [ ] [ ] Unlocks for decor: shop / friendship / quest / explore (data is in `furniture.js` `unlock`; everything owned for testing now) — DESIGN §4.8
 - [x] [Claude] Potty / toilet mechanic (done 22 Dec 2026) (owner approved 21 Dec 2026, Code, Sonnet Medium, AFTER "Integrate portrait backgrounds", so the toilet goes into the new bathroom): toilet slot in the bathroom (`furniture/toilet`), tap it or the Potty dock button, Lara sits, Daddy says "Hold it, hold it… Go!" and "Good girl!" (several variations), bladder refills, small bonus, oops if the need hits 0. Full spec DESIGN §4.4. Art for the sitting pose is on the wishlist (placeholder until then)
-- [ ] [ ] Sleep via lamp + dream bubbles, cuddle bonus — DESIGN §4.5
-- [ ] [ ] Petting zones (head, ears, chin, belly, tail) — DESIGN §3.4, §4.7
+- [ ] [Claude] Petting and bedtime (claimed 22 Dec 2026): petting zones (head, ears, chin, belly, tail) with own reactions, Daddy's praise, lamp bedtime + dream bubbles + cuddle bonus — DESIGN §3.4, §4.5, §4.7
 - [ ] [ ] Sickness + conditions with effects — DESIGN §3.2
 - [ ] [ ] Egg hatch + ages (puppy → young → grown) — DESIGN §3.3
 - [ ] [ ] Content: more foods + recipes (tables exist: `food.js`, `recipes.js`), more speech lines, daily wish — DESIGN §3.4, §4.1
