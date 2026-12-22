@@ -5,7 +5,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 ## Now (owner decisions waiting to be built on top of step 1)
 - [ ] [ ] Duel art in + table mats (Code, Sonnet High, after Astra stages C4 to C7): process the pictures, switch on the 5 Move/Gift cards, add the mat picker (CARDS.md §13).
 - [ ] [ ] Card duels B2: into the real game (deck screen + Auto-fill, guided practice with Gojo, visitors as opponents, small rewards, care bonus) — docs/CARDS.md §9, §13.
-- [ ] [ ] Duel art: C4 pillow-fight table, C5 icons, C6 five Move and Gift pictures — docs/ART_WISHLIST.md.
+- [ ] [Astra] Duel art: C4 pillow-fight table, C7 four themed mats, C6 five Move and Gift pictures, C5 icons — docs/ART_WISHLIST.md; owner reviewing each batch in this order.
 - [x] [Claude] Card duels: final rules + challenge (done 22 Dec 2026; the owner handed over the decisions): moonlight pillow fight, 5 or 6 turns each, 3 opponent levels, Hint — docs/CARDS.md §7.
 - [x] [Claude] Card duels B1 (done 22 Dec 2026) (owner 22 Dec 2026): duel rules engine + stand-in opponent (no real AI, no new art, no rewards, no save change), "Try a duel (test)" button in Settings, plain-Node rules test — docs/CARDS.md §4, §6, §7, §10.
 - [x] [Astra] Character card art batch 2 (6) + two Batch 1 refinements — SOURCE STAGED 22 Dec in `assets/incoming/card_characters2/` and revised Alastor and Luigi in `assets/incoming/card_characters1/`; all 17 source tiles available, owner review pending; switches OFF.
