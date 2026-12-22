@@ -207,11 +207,11 @@ Made by Astra, PROCESSED and in the game (Claude, 22 Dec 2026).
 
 ## Town (docs/TOWN_PLAN.md §12; heights are next to Lara = 1)
 - [x] Batch A, places: town street + bakery inside, day and night — SOURCE STAGED (Astra); street PROCESSED (Claude, T1, 22 Dec 2026), bakery waits for T2.
-- [ ] Batch B, things that change (for T2): Help wanted paper (no words, about 0.5) · open/closed plaque · 5-star plaque + empty and filled star · service bell · tray · bases: bun, tart, mochi, pizza bread, moon cake · toppings: berry, cream, honey, star sprinkles, pumpkin · 7 signature treats · tomato, cheese, noodles · pizza, spaghetti, ramen dishes.
-- [ ] Batch B, already used by T1 (drawn placeholders now): **flyer** (a little circus flyer with a tent, no words, about 0.4 wide) and **plaster** (about 0.25).
-- [ ] Lamp post for the town street (pastel gold, lantern on top, pink bow, about 1.7 tall): Pierrot walks backwards into it. A drawn placeholder stands in. (Not in the plan's list; small.)
+- [x] Batch B, things that change (for T2): Help wanted paper (no words, about 0.5) · open/closed plaque · 5-star plaque + empty and filled star · service bell · tray · bases: bun, tart, mochi, pizza bread, moon cake · toppings: berry, cream, honey, star sprinkles, pumpkin · 7 signature treats · tomato, cheese, noodles · pizza, spaghetti, ramen dishes. — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/bakery_items/`; Claude to process.
+- [x] Batch B, already used by T1 (drawn placeholders now): **flyer** (a little circus flyer with a tent, no words, about 0.4 wide) and **plaster** (about 0.25). — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/bakery_items/`; Claude to process.
+- [x] Lamp post for the town street (pastel gold, lantern on top, pink bow, about 1.7 tall): Pierrot walks backwards into it. A drawn placeholder stands in. (Not in the plan's list; small.) — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/bakery_items/`; Claude to process.
 - [x] Batch C, parody customers wave 1 (for T2): Yuji, Panda, Gangle, Kinger, Niffty, Husk, Luigi, Tari; waiting, happy, grumpy (24), about 1 tall like the visitors — SOURCE STAGED (Astra, owner approved the waiting sheet) in `assets/incoming/bakery_customers/`; Claude to process in T2. No animal customers (owner, 22 Dec 2026).
-- [ ] Batch C, the rest (for T2): goose charging, stealing bread, caught, paying (4); Pierrot holding flyers, admiring his plaster (2). T1 uses his "offer a gift" and "surprised" poses and the old goose pictures.
+- [x] Batch C, the rest (for T2): goose charging, stealing bread, caught, paying (4); Pierrot holding flyers, admiring his plaster (2). T1 uses his "offer a gift" and "surprised" poses and the old goose pictures. — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/bakery_items/`; Claude to process.
 - [ ] Parody customers wave 2 (later, after T2): Megumi, Toge, Ragatha, Zooble, Caine, Charlie, Vaggie, Alastor, Meggy; same three moods each (27).
 - [ ] Batch D, stock (for T3): the 13 clothes, 4 toys and 3 home pieces in TOWN_PLAN §6, the Premium Bow, the baker's cap, the Goose Attack card picture.
 

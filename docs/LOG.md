@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Bakery items, event poses and lamp post
+Did: staged all 33 Batch B pieces, four goose event poses, two Pierrot event poses and the gold/pink street lamp post in `assets/incoming/bakery_items/`. Owner approved the first three sheets and asked to finish the remainder.
+Tested: visually inspected six atlases and the lamp on pale pink; verified lossless WebP transparency, fully clear grid cut lines, 40 sprites total and matching Git blob hashes. Art only, no in-game test.
+Open: tune visible-size/ground anchors against the old goose and Pierrot sprites; lamp should be about 1.7× Lara's height. Plaques are wordless, with runtime text if needed.
+For Claude: README maps exact cell sizes, reading order, filenames and T1/T2 usage. Source art only; no active artwork, game code, or manifest changed.
+Art needed: none for Batch B, Batch C remainder or lamp post. Wave 2 and Batch D remain separate tasks.
+
 ## 2026-12-22 · Claude · Parody customers in the plan, Pierrot goes silent
 Did: replaced `docs/TOWN_PLAN.md` with the owner's new one (customers are parody townsfolk, no animals; new "Parody town" section). ART_WISHLIST batch C and DESIGN 6.1 match; DESIGN had no animal townsfolk, and the park animals of 18.2 are a separate idea, left as they are. Pierrot now says no word anywhere before quest 2: park talk, hearts, card battles, circus stage and their card are *actions* + symbols. `silent: true` in data/visitors.js, and the checker fails on a spoken word. No bakery work.
 Tested: content checker, guest test, duel test, old-save test; talked to Pierrot in the park and opened a battle at 360x820 and 412x880, 0 errors (battle, stage and card lines checked by the checker, not watched).
