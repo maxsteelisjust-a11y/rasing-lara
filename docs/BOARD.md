@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] Park path correction (owner 22 Dec): revise portrait park day/night only; curve bottom path to the left of the middle lawn, connect to loop, leave clear central/right grass; stage `assets/incoming/park_path/` for Claude.
 - [x] [Astra] Grinch + Max source art (12 Grinch poses, 6 Max poses + antler event sit, 8 heads, 2 portraits, duo and 2 card tiles) — SOURCE STAGED 22 Dec in `assets/incoming/grinch_max/`; README lists cell order and cleanup; Claude to process.
 - [ ] [ ] Grinch + Max as visitors + the Christmas scene (owner 22 Dec 2026, Code, Sonnet High, art is staged in `assets/incoming/grinch_max/`, process it first; the scene also needs the small Christmas art block, use placeholders if it is missing): CHARACTERS 8 and 9, DESIGN 18.5, CARDS (Legendary Duo pair), line pools in VOICES. Data only after the art exists.
 - [ ] [ ] Content safety: "ready but off" + item uses + checker (owner 22 Dec 2026, Code, Sonnet High, AFTER "Integrate portrait backgrounds"): build docs/CONTENT_RULES.md sections 1 to 3, fix the label slip in section 4, then add the 17 character cards as `off: true`. The game must look and play exactly the same afterwards.
