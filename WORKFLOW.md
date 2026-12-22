@@ -18,6 +18,7 @@ Default is **Sonnet**. Opus High only for big mechanics. Every prompt the direct
 | Bigger features and anything touching many files (room backgrounds, card swap, new minigame) | Sonnet | High |
 | New engines (card duel + AI, garden, town, trails, aging) | Opus | High |
 | A bug that Sonnet failed to fix twice | Opus | Medium |
+| Only when the game really demands it (owner OK, 22 Dec): an engine or bug that Opus High could not solve | Opus | Max |
 
 ## Saving usage
 - Never paste or attach the whole project; the repo already has it.

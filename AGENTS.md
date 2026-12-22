@@ -20,6 +20,7 @@ Skip `docs/director/`: private notes for the Claude chat, not for helpers.
   rewrite history; never commit `.zip` files or secrets.
 - **Tone:** the game is light, crude and funny with a mature but cute theme; visitors may swear where it lands (owner-approved, rules in `docs/VOICES.md`). Hard lines: nothing sexual, no slurs, no cruelty to Lara.
 - **Art only on request:** make only the art the owner asked for in this chat, from `docs/ART_WISHLIST.md`; stage it in `assets/incoming/<name>/` with a README. New location backgrounds: 1080x2400 portrait (`docs/ROOM_LAYOUT.md`).
+- **Adding cards, items, quests or visitors:** follow `docs/CONTENT_RULES.md` (new content waits switched off).
 - **Light Lara only**, pastel style (see `ART_GUIDE.md`). Don't generate or add dark/gothic art.
 - The owner is a beginner who works only from a phone: explain results in plain, short words, and never
   ask them to run commands.

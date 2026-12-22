@@ -60,7 +60,7 @@ Numbers are P/H = Power/Heart.
 Commons, Rares and Epics are **characters from the fandoms we already have** (Jujutsu Kaisen, Hazbin Hotel, The Amazing Digital Circus, SMG4). **Legendary stays the visitors**
 (now nine with the Grinch and Max) plus the two specials. Moves and Gifts stay as they are. **Numbers and effects do not change**: each old animal card hands its stats to a character
 with a similar feel, so the balance work stays valid. Old card ids are mapped to the new ones in a save migration (owned cards keep their count). **Swap in batches only when the new card art exists**
-(rule: no card data before its art); until a card's art arrives, the old animal card stays in the game.
+(the data may wait in the game as `off: true`, see docs/CONTENT_RULES.md; nothing is switched on without the owner's go); until then the old animal card stays in the game.
 
 | Old card (rarity, W1?) | New character (fandom) | ★ | P/H | Text |
 |---|---|---|---|---|
@@ -157,7 +157,7 @@ Gifts at 4 hearts are the visitor's own Legendary card and stay as they are. (Si
 Visitor cards come at **4 hearts** (heart scene 4, DESIGN §7) because that is reachable in the first week or two and
 a cosy game should hand out its stars generously.
 *Grinch budget check: cost 4 gives 2x4+1+3 = 12; stats 4+4 = 8, effect worth 4 (Sleepy 2 + draw 1 about 2). Max: cost 2 gives 8; stats 5, Zoomies 2, Fluffy 1. Both are data only until their art exists.*
-*SMG4's budget check: cost 3 gives 2×3+1+3 = 10; stats 2+4 = 6, so the effect is worth 4 (draw 1 about 2, +2 Power this turn about 2). Same shape as Vox (draw 2).* Data (when his art exists): `smg4: { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. "Take two!"', wave: 2, source: 'SMG4’s friendship (4 hearts)', effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] }`. Added 21 Dec 2026 (art exists). Never add a card before its `cards/art_<id>` exists: the binder would show a broken picture. The plush toys keep their existing quest rewards.
+*SMG4's budget check: cost 3 gives 2×3+1+3 = 10; stats 2+4 = 6, so the effect is worth 4 (draw 1 about 2, +2 Power this turn about 2). Same shape as Vox (draw 2).* Data (when his art exists): `smg4: { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. "Take two!"', wave: 2, source: 'SMG4’s friendship (4 hearts)', effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] }`. Added 21 Dec 2026 (art exists). Never switch a card on before its `cards/art_<id>` exists (`off: true` is fine): the binder would show a broken picture. The plush toys keep their existing quest rewards.
 
 ## 6. Lara, the hero
 - **Lara is the hero card** (not collectible: always yours). She has **Hearts**: 15 as a puppy, 18 young, 20 grown

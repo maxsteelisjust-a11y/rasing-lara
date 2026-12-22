@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude (chat) · Content rules: ready but off (docs only)
+Did: checked every quest need, gift, reward, card and item picture in src/data: no broken links, one harmless plush label. Wrote docs/CONTENT_RULES.md (off switch, item uses, checker, waiting list). The card swap now waits for the owner's go. Opus Max allowed only when really needed.
+For Claude (Code): new task "Content safety", after the backgrounds.
+Art needed: none
+
 ## 2026-12-22 · Claude (chat) · Second review, corrections (docs only)
 Did: save-migration test passes; `tools/trace_assets.mjs --check` hit a time limit (no result), game code is unchanged since the last tested build. Corrected my earlier voice check: gift lines that name the wrong food, Jax's quest asks for the wrong bone, 14 lines too long (list in VOICES.md, new board task). Card swap batch 1 is now 11 characters so visitor gifts never point at a missing card. Grinch gifts and quests use real food ids. WORKFLOW no longer suggests Opus Max. Director queue rewritten.
 For Claude (Code): new small task "Visitor line fixes".

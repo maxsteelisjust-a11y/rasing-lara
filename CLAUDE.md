@@ -10,7 +10,7 @@ Full design lives in DESIGN.md — read only the section you need.
 2. **Read only the files the task touches.** Every file starts with a one-line comment saying
    what it does — use `grep -n "^// " src -r` to find the right file instead of reading everything.
 3. **Content is data, not code.** New items, foods, accessories, visitors, quests, skills, rooms
-   go in `src/data/*.js`. Systems read the data. Adding content should never need new logic.
+   go in `src/data/*.js`. Systems read the data. Rules for new content (ready but off, item uses, checker): `docs/CONTENT_RULES.md`. Adding content should never need new logic.
 4. **No patching on top of old code.** Replace the old version. Never leave "legacy", "replaced by"
    or duplicate systems behind.
 5. **One system per file, under ~400 lines.** Split when it grows.

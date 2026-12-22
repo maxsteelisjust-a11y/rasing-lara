@@ -53,12 +53,12 @@ Cups, circus small, cleanup, screen fill (done 21 Dec) > portrait backgrounds (n
 | Small features (potty, sleep via lamp, petting zones, a new Journal page) | Sonnet, Medium |
 | Processing Astra's art, cleanup, tweaks, docs | Sonnet, Medium or Low |
 | A bug that Sonnet failed to fix twice | Opus, Medium |
-Rules: one task per session. Never Extra high or Max. Opus only when the job really invents new rules or logic.
+Rules: one task per session. Max is allowed only when the game really demands it (owner, 22 Dec), and the director says why in the prompt. Opus only when the job really invents new rules or logic.
 Note: park Stage E5 (cups) was started on Sonnet; if it turns out buggy, the fix session can be Opus Medium.
 
 ## The queue (status as of 22 Dec 2026, 01:15; BOARD.md wins if they differ)
 In progress: **Code** integrates the portrait backgrounds (claimed 01:00). **Astra** finished the Grinch + Max art (staged 01:19 in `assets/incoming/grinch_max/`, checked by the director: complete, good).
-1. Code, Sonnet Low: visitor line fixes. 2. Code, Sonnet Medium: potty (after the backgrounds). 3. Code, Sonnet High: Grinch + Max + Christmas scene (art is ready to process; late = New Year surprise). It also needs the small Christmas art block (tree, 3 dress-up pieces, gift box, snow), **not requested from Astra yet**.
+0. Code, Sonnet High: content safety (docs/CONTENT_RULES.md), straight after the backgrounds. 1. Code, Sonnet Low: visitor line fixes. 2. Code, Sonnet Medium: potty (after the backgrounds). 3. Code, Sonnet High: Grinch + Max + Christmas scene (art is ready to process; late = New Year surprise). It also needs the small Christmas art block (tree, 3 dress-up pieces, gift box, snow), **not requested from Astra yet**.
 4. Code, Sonnet Medium: small UI fixes. 5. Astra: card art batch 1 (11), then Code, Sonnet High: card swap batch 1; then batch 2 (6).
 6. Code, Opus High: card duel engine, after the owner has seen the new cards on a phone; then card AI + practice duel with Gojo (Opus High).
 7. Approved extras (DESIGN 18), one per session, Sonnet High, art first: park animals > costumes + decorations > group events > house upgrades. Small care features (sleep via lamp, petting zones), Sonnet Medium, in between.
@@ -66,6 +66,7 @@ In progress: **Code** integrates the portrait backgrounds (claimed 01:00). **Ast
 Done up to 22 Dec: park E1 to E5, circus small, SMG4, all pose sheets and heads, cleanup audit + removal, screen fill + exits (details in LOG).
 
 ## Decisions the owner has made (so no helper asks again)
+- **Prepare, don't switch on (22 Dec):** new cards and items are made ready in the data but stay off until the owner says go. Nothing may give, ask for or use an item it was not meant for (docs/CONTENT_RULES.md). Animal cards and today's visitor gifts stay live.
 - **Fewer screenshots (21 Dec):** Code looks at only what changed, at most 4 views per phone size, joined into one scaled contact sheet (CLAUDE rule 8). The quality gate stays: Wave 10 first, then Samsung.
 - **New locations (21 Dec):** Astra makes the backgrounds for every new place going forward, portrait 1080x2400 with day and night versions (ART_GUIDE size rule). Code builds the zone only after the art is processed, or with a placeholder if the owner says so. Do not ask Code to invent backgrounds.
 - **Potty (21 Dec):** approved as a small feature (DESIGN 4.4, board task, Sonnet Medium). Daddy's lines "Hold it, hold it. Go" and "Good girl". Cute and clean, nothing shown beyond sitting on the toilet.
