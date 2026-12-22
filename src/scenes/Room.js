@@ -22,6 +22,7 @@ import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
 import { LOOK } from '../data/lara.js';
 import { TOYS } from '../data/toys.js';
+import { isOn } from '../core/content.js';
 import { Lara } from '../actors/Lara.js';
 import { Brain } from '../actors/brain.js';
 import { ToyPlay } from '../actors/toyPlay.js';
@@ -48,7 +49,7 @@ export class RoomScene extends Phaser.Scene {
   }
 
   preload() {
-    const toys = state.bag.toys.map((id) => TOYS[id]?.img).filter(Boolean);
+    const toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null)).filter(Boolean);
     queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place)]);
   }
 

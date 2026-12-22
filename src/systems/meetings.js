@@ -7,13 +7,15 @@ import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
 import { friends } from './friends.js';
 import { MEETINGS, HOMES } from '../data/meetings.js';
+import { VISITORS } from '../data/visitors.js';
+import { isOn, liveIds } from '../core/content.js';
 
 export const meetings = {
   isDone(id) { return state.meetings.done.includes(id); },
 
   /** Meetings that can still happen (not played, not locked, their visitor not met another way). */
   waiting() {
-    return Object.keys(MEETINGS).filter((id) => !MEETINGS[id].locked && !this.isDone(id) && !state.friends[MEETINGS[id].who]?.met);
+    return liveIds(MEETINGS).filter((id) => !MEETINGS[id].locked && isOn(VISITORS[MEETINGS[id].who]) && !this.isDone(id) && !state.friends[MEETINGS[id].who]?.met);
   },
 
   /** True when every condition of the trigger holds. ctx = { place, gate, prop } for the moment being checked. */

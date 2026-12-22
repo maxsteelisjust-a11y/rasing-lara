@@ -9,6 +9,7 @@ import { cards } from './cards.js';
 import { VISITORS, FRIENDSHIP as F } from '../data/visitors.js';
 import { TOYS } from '../data/toys.js';
 import { FOODS } from '../data/food.js';
+import { canUse, isOn } from '../core/content.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
@@ -23,7 +24,7 @@ export const friends = {
   /** Is the visitor in their zone right now? Only once met (data/meetings.js) and from the day they start visiting. */
   here(id, place = state.place) {
     const v = VISITORS[id], m = state.clock.minutes, f = state.friends[id];
-    return !!v && !v.locked && !!f?.met && state.clock.day >= (f.from || 0) && v.zone === place && m >= v.hours[0] && m < v.hours[1];
+    return isOn(v) && !v.locked && !!f?.met && state.clock.day >= (f.from || 0) && v.zone === place && m >= v.hours[0] && m < v.hours[1];
   },
 
   line(id, pool) { return pick(VISITORS[id].lines[pool] || ['…']); },
@@ -60,7 +61,7 @@ export const friends = {
   taste(id, food) { const v = VISITORS[id]; return v.likes.includes(food) ? 'liked' : v.dislikes.includes(food) ? 'disliked' : 'ok'; },
   /** Give one food from the fridge. Returns { lines, scenes } (or null if it can't be given). */
   gift(id, food) {
-    if (!this.canGift(id) || !fridge.count(food)) return null;
+    if (!this.canGift(id) || !fridge.count(food) || !canUse(FOODS[food], 'gift')) return null;
     fridge.take({ [food]: 1 });
     const f = this.of(id), kind = this.taste(id, food);
     f.giftDay = state.clock.day;
@@ -72,7 +73,7 @@ export const friends = {
   played(id) { this.of(id).playDay = state.clock.day; return this.addPoints(id, F.play); },
 
   // ---- quests ------------------------------------------------------------------------------
-  quest(id) { const q = VISITORS[id].quests?.[this.of(id).quest]; return q || null; },
+  quest(id) { const q = VISITORS[id].quests?.[this.of(id).quest]; return isOn(q) ? q : null; },   // an `off` quest ends the chain until it is switched on
   /** 'new' (not asked yet) | 'active' | 'ready' (can be handed in) | null (chain finished). */
   questState(id) {
     const q = this.quest(id), f = this.of(id);

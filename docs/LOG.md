@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Content safety
+Did: `src/core/content.js` (the `off` switch + `canUse`) wired into binder, digs, Friends page, visitors, meetings, quests, fridge/Market/recipes, gifts, toys, plush shelf, cups, map. `uses` on foods, finds, toys (today's behaviour); screens that offer an item check it. The 17 character cards sit in `src/data/characterCards.js`, all off, in two batches. `tools/check_content.mjs` (plain Node) passes. Label slip fixed (`plush_duo` quest is `jax_snack`); 3 plushes + Daddy's Hug marked `pending`. Odd uses: docs/CONTENT_RULES.md section 5.
+Tested: game plays the same (binder 0 of 19, fridge Give/for cooking, gifts, off card can't be added, 0 errors), checker fails when a batch is switched on without art, save migration test passed.
+Open: Jax's quest wording shows as a LINE CHECK note (fixed next, Visitor line fixes). Card swap, visitor gift swaps and migration stay off.
+Art needed: none new (17 character card pictures already on the wishlist).
+
 ## 2026-12-22 · Claude · Backgrounds polish
 Did: `scenery` in `data/rooms.js` (non-tappable decor from existing art: planters, chest, basket, treat jar; `roomProps.buildScenery`, wandering keeps off it) dresses the lounge, kitchen and bathroom corners; the bedroom is untouched (benchmark). The fridge moved right so the Lounge arch is clear. The bedroom's Lounge archway now has a glowing arch outline (`door.mark`). Lara has `favourites` per room (rug, window, sunbeam, flowers, fountain, carpet…) and a new `favspot` behaviour walks her there to rest in 1 to 2 existing poses. Ambience (all cheap): lantern flames breathe, soft sunbeams by day (`beams`), a few drifting dust motes (`day: 'motes'`), existing petals and fireflies kept. No park_path art exists yet (Astra's task is open), so the park is unchanged.
 Tested: 360x820 then 412x880, whole-room view (zoom 100%) of the four house rooms, favourites inside the floor and not blocked, arch visible, 0 errors, migration test passed.

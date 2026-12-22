@@ -9,6 +9,7 @@ import { fridge } from './fridge.js';
 import { play } from './rewards.js';
 import { RECIPES } from '../data/recipes.js';
 import { FOODS } from '../data/food.js';
+import { canUse } from '../core/content.js';
 import { ECONOMY } from '../data/economy.js';
 
 /** Cook a recipe whose ingredients are in the fridge. Returns false if they are not (or a game is running). */
@@ -32,7 +33,7 @@ export function cook(id) {
 /** Give Lara a snack or a drink from the fridge. */
 export function give(id) {
   const f = FOODS[id];
-  if (!['snack', 'drink'].includes(f?.kind) || !fridge.take({ [id]: 1 })) return false;
+  if (!canUse(f, 'feed') || !fridge.take({ [id]: 1 })) return false;
   for (const [k, v] of Object.entries(f.gain || {})) {
     const room = k === 'hunger' ? Math.max(0, ECONOMY.snackUpTo - state.lara.needs.hunger) : v;
     if (room > 0) needs.add(k, Math.min(v, room));

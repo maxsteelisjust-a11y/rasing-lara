@@ -8,6 +8,7 @@ import { fridge } from '../systems/fridge.js';
 import { friends } from '../systems/friends.js';
 import { VISITORS, FRIENDSHIP, MOODS } from '../data/visitors.js';
 import { FOODS } from '../data/food.js';
+import { canUse, liveIds } from '../core/content.js';
 import { openPanel, closePanel, say, choose, setHearts } from './dialogue.js';
 import { addNote } from './notes.js';
 import { toast } from './toast.js';
@@ -74,7 +75,7 @@ async function talk(id) {
       }
       if (pick === 'gift') {
         if (!friends.canGift(id)) { room?.visitors.pose(id, 'giftAgain', 2200); await say([friends.line(id, 'giftAgain')], MOODS.giftAgain); continue; }
-        const foods = Object.keys(FOODS).filter((f) => fridge.count(f) > 0);
+        const foods = liveIds(FOODS).filter((f) => canUse(FOODS[f], 'gift') && fridge.count(f) > 0);
         if (!foods.length) { await say(['(The fridge is empty. Buy something at the Market first!)']); continue; }
         const gifts = [...foods.map((f) => ({ id: f, label: FOODS[f].name, img: FOODS[f].img, note: `×${fridge.count(f)}${friends.of(id).given[f] === 'liked' ? ' ♥' : ''}` })), { id: 'back', label: '↩ Back' }];
         const food = await choose(gifts, { grid: true, prompt: `Pick a gift for ${v.name} (♥ = loves it)` });

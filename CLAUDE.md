@@ -41,7 +41,7 @@ Full design lives in DESIGN.md — read only the section you need.
 ```
 index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
-src/core/             state, save, clock (day/night), event bus, asset loader, scene manager
+src/core/             state, save, clock (day/night), event bus, asset loader, scene manager, content (the `off` switch + item `uses`, see docs/CONTENT_RULES.md)
 src/systems/          needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
                       spares → coins), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
@@ -68,6 +68,7 @@ src/data/             all content tables (zones = places outside the house, pose
                       minigames, praise, economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
+tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests): `node tools/check_content.mjs`, run after any data change
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
                       Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
@@ -114,5 +115,7 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   `data/rooms.js`, `zones.js`, `visitors.js`, `meetings.js`. Lounge/kitchen/bedroom edges are open arches (edge slide + a sign); bathroom keeps its left door; the park circus sign is at the open back arch.
   The circus keeps its fixed evening light (`sky`). Lara is 216 units tall at the front, 119 at the back (docs/ROOM_LAYOUT.md). Tested 360x820 + 412x880, save v17 unchanged.
 - Backgrounds polish (22 Dec 2026, Claude): `scenery` (corner decor), `favourites` (Lara rests at rug / window / sunbeam / flowers, behaviour `favspot`), `beams` + dust motes + breathing lanterns, bedroom Lounge arch marker (`door.mark`); fridge moved off the Lounge arch.
+- Content safety (22 Dec 2026, Claude): `core/content.js` = the one `off` switch + `canUse(item, use)`; `uses` on foods, finds, toys (recorded as the game behaves today); the 17 character cards are in `data/characterCards.js`, all off (batches);
+  `tools/check_content.mjs` passes. The game plays the same (binder still 19 cards). Odd uses listed in docs/CONTENT_RULES.md §5. Card swap + new gifts stay off.
 - Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels; circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

@@ -3,6 +3,7 @@ import { NEEDS } from '../data/needs.js';
 import { STARTER_ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
+import { liveIds } from './content.js';
 import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
@@ -29,7 +30,7 @@ export function freshState() {
     },
     daddy: { coins: ECONOMY.startCoins, level: 1, xp: 0, giftDay: 1 }, // giftDay = last game day the morning coins came
     // furniture + toys: everything starts owned while we test (later: only unlock.start ones).
-    bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE), toys: Object.keys(TOYS), finds: asMap() }, // finds = seeds + forage (data/loot.js)
+    bag: { accessories: [...STARTER_ACCESSORIES], furniture: Object.keys(FURNITURE), toys: liveIds(TOYS), finds: asMap() }, // finds = seeds + forage (data/loot.js)
     fridge: asMap({ ...ECONOMY.starterFridge }),  // food in stock: { egg: 2, biscuit: 1 } (data/food.js ids)
     bowls: { food_bowl: 0, water_bowl: 0 }, // game time each bowl is full again (0 = full now)
     skills: Object.fromEntries(Object.keys(SKILLS).map((id) => [id, { level: 0, xp: 0 }])), // data/skills.js; level 0 = not learned

@@ -1,0 +1,152 @@
+// Content checker (docs/CONTENT_RULES.md section 3): plain Node, no browser, a few seconds. `node tools/check_content.mjs`
+// Exit 1 + a plain list when something is wrong; NOTES (waiting things, odd uses) never fail it.
+// Checks: ids exist · live content never points at off content · items are used only where their `uses` allow · live art exists ·
+// one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared.
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const load = async (p) => import(pathToFileURL(path.join(root, p)).href);
+const { default: manifest } = await load('assets/manifest.js');
+const { isOn, liveEntries } = await load('src/core/content.js');
+const { FOODS } = await load('src/data/food.js');
+const { RECIPES } = await load('src/data/recipes.js');
+const { TOYS } = await load('src/data/toys.js');
+const { FINDS, DIG_LOOT } = await load('src/data/loot.js');
+const { CARDS, STARTER } = await load('src/data/cards.js');
+const { VISITORS } = await load('src/data/visitors.js');
+const { MEETINGS } = await load('src/data/meetings.js');
+const { ZONES } = await load('src/data/zones.js');
+const { CUPS } = await load('src/data/cups.js');
+const { CIRCUS_CUPS } = await load('src/data/circusCups.js');
+const { ACCESSORIES } = await load('src/data/accessories.js');
+const { FURNITURE } = await load('src/data/furniture.js');
+const { SKILLS, TIERS } = await load('src/data/skills.js');
+const { ECONOMY } = await load('src/data/economy.js');
+const { TREATS } = await load('src/data/ring.js');
+
+const errors = [], notes = [];
+const err = (m) => errors.push(m), note = (m) => notes.push(m);
+const USES = ['feed', 'gift', 'cook', 'quest', 'plant', 'sell', 'craft', 'wear', 'place', 'play'];
+const has = (table, id) => !!table[id];
+const live = (table, id) => isOn(table[id]);
+/** A live thing pointing at `id` in `table`: it must exist and must not be off. */
+function point(from, kind, table, id) {
+  if (!has(table, id)) err(`${from} points at ${kind} "${id}", which does not exist`);
+  else if (!live(table, id)) err(`${from} (live) points at ${kind} "${id}", which is off`);
+}
+const quests = [];   // [{ visitor, q }]
+for (const [vid, v] of liveEntries(VISITORS)) for (const q of v.quests || []) if (isOn(q)) quests.push({ vid, q });
+
+// ---- 1 + 2. ids exist, live never points at off -----------------------------------------------------------------
+for (const [vid, v] of liveEntries(VISITORS)) {
+  point(`visitor ${vid}`, 'zone', ZONES, v.zone);
+  for (const f of [...(v.likes || []), ...(v.dislikes || [])]) point(`visitor ${vid} likes/dislikes`, 'food', FOODS, f);
+  for (const [h, sc] of Object.entries(v.hearts || {})) {
+    if (sc.reward?.card) point(`visitor ${vid} heart ${h}`, 'card', CARDS, sc.reward.card);
+    if (sc.reward?.toy) point(`visitor ${vid} heart ${h}`, 'toy', TOYS, sc.reward.toy);
+  }
+}
+for (const { vid, q } of quests) {
+  if (q.need?.give) point(`quest ${q.id}`, 'food', FOODS, q.need.give);
+  if (q.need?.skill) { if (!SKILLS[q.need.skill]) err(`quest ${q.id} needs skill "${q.need.skill}", which does not exist`); else if (q.need.level > TIERS[TIERS.length - 1]) err(`quest ${q.id} needs ${q.need.skill} level ${q.need.level}: the top level is ${TIERS[TIERS.length - 1]}`); }
+  if (q.reward?.toy) point(`quest ${q.id}`, 'toy', TOYS, q.reward.toy);
+  if (q.reward?.card) point(`quest ${q.id}`, 'card', CARDS, q.reward.card);
+}
+for (const [id, m] of liveEntries(MEETINGS)) for (const w of [m.who, m.also].filter(Boolean)) point(`meeting ${id}`, 'visitor', VISITORS, w);
+for (const [id, r] of liveEntries(RECIPES)) for (const f of Object.keys(r.needs)) point(`recipe ${id}`, 'food', FOODS, f);
+for (const f of TREATS) point('ring TREATS', 'food', FOODS, f);
+for (const id of STARTER) point('Starter Deck', 'card', CARDS, id);
+for (const [zone, L] of Object.entries(DIG_LOOT)) for (const f of [...(L.seeds || []), ...(L.forage || [])]) point(`dig loot (${zone})`, 'find', FINDS, f);
+for (const [id, c] of Object.entries(CARDS)) if (c.replaces) { if (!has(CARDS, c.replaces)) err(`card ${id} replaces "${c.replaces}", which does not exist`); }
+const cupTables = { CUPS, CIRCUS_CUPS };
+for (const [tname, T] of Object.entries(cupTables)) for (const [id, c] of liveEntries(T)) {
+  if (c.card) point(`${tname}.${id}`, 'card', CARDS, c.card);
+  for (const p of c.prize ? (c.prize.acc || c.prize.deco ? [c.prize] : Object.values(c.prize)) : []) {
+    if (p.acc) point(`${tname}.${id} prize`, 'accessory', ACCESSORIES, p.acc);
+    if (p.deco) point(`${tname}.${id} prize`, 'furniture', FURNITURE, p.deco);
+  }
+}
+
+// ---- 3. items only where their `uses` allow ---------------------------------------------------------------------
+const needUses = { FOODS, FINDS, TOYS };
+for (const [tname, T] of Object.entries(needUses)) for (const [id, it] of liveEntries(T)) {
+  if (!Array.isArray(it.uses) || !it.uses.length) err(`${tname}.${id} has no \`uses\``);
+  else for (const u of it.uses) if (!USES.includes(u)) err(`${tname}.${id} lists an unknown use "${u}"`);
+}
+const mustUse = (from, table, id, use) => { if (has(table, id) && !(table[id].uses || []).includes(use)) err(`${from} uses "${id}" for "${use}", but its uses are [${(table[id].uses || []).join(', ')}]`); };
+for (const { q } of quests) if (q.need?.give) mustUse(`quest ${q.id}`, FOODS, q.need.give, 'quest');
+for (const [vid, v] of liveEntries(VISITORS)) for (const f of [...(v.likes || []), ...(v.dislikes || [])]) mustUse(`visitor ${vid} gift taste`, FOODS, f, 'gift');
+for (const f of TREATS) mustUse('ring Treat button', FOODS, f, 'feed');
+for (const [id, r] of liveEntries(RECIPES)) for (const f of Object.keys(r.needs)) mustUse(`recipe ${id}`, FOODS, f, 'cook');
+for (const [id, t] of liveEntries(TOYS)) if (t.plush) mustUse('plush shelf', TOYS, id, 'place');
+// A line that names a food must name the one the quest really needs (e.g. not "bone biscuit" for the Chew bone).
+for (const { q } of quests) if (q.need?.give) {
+  const want = FOODS[q.need.give]?.name.toLowerCase();
+  const text = [...(q.ask || []), ...(q.done || []), q.hint || ''].join(' ').toLowerCase();
+  for (const [fid, f] of liveEntries(FOODS)) {
+    const n = f.name.toLowerCase();
+    if (fid !== q.need.give && n !== want && text.includes(n) && !want.includes(n)) note(`LINE CHECK quest ${q.id}: the text says "${f.name}" but the quest needs "${FOODS[q.need.give].name}"`);
+  }
+}
+
+// ---- 4. live art exists -----------------------------------------------------------------------------------------
+const hasImg = (key) => { const [g, ...r] = String(key).split('/'); return !!manifest[g]?.[r.join('/')]; };
+const art = (from, key) => { if (key && !hasImg(key)) err(`${from}: picture "${key}" is missing (fine only while it is off)`); };
+for (const [tname, T] of Object.entries({ FOODS, RECIPES, TOYS, FINDS })) for (const [id, it] of liveEntries(T)) art(`${tname}.${id}`, it.img);
+for (const [id, c] of liveEntries(CARDS)) art(`card ${id}`, c.art);
+for (const [id, v] of liveEntries(VISITORS)) { art(`visitor ${id} portrait`, v.portrait); for (const [k, s] of Object.entries(v.sprites || {})) art(`visitor ${id} sprite ${k}`, s); }
+for (const [id, z] of liveEntries(ZONES)) { art(`zone ${id} day`, z.day); art(`zone ${id} night`, z.night); }
+for (const [id, a] of liveEntries(ACCESSORIES)) art(`accessory ${id}`, a.img);
+for (const [id, f] of liveEntries(FURNITURE)) art(`furniture ${id}`, f.img);
+const noArt = Object.entries(CARDS).filter(([, c]) => !isOn(c) && !hasImg(c.art)).map(([id]) => id);
+if (noArt.length) note(`${noArt.length} off cards have no art yet (allowed while off): ${noArt.join(', ')}`);
+
+// ---- 5. one-owner rewards: exactly one source -------------------------------------------------------------------
+const sources = {};   // 'toy:plush_gojo' -> ['quest gojo_friend', ...]
+const add = (key, from) => (sources[key] ||= []).push(from);
+for (const [vid, v] of liveEntries(VISITORS)) for (const [h, sc] of Object.entries(v.hearts || {})) {
+  if (sc.reward?.card) add(`card:${sc.reward.card}`, `${vid} heart ${h}`);
+  if (sc.reward?.toy) add(`toy:${sc.reward.toy}`, `${vid} heart ${h}`);
+}
+for (const { q } of quests) { if (q.reward?.toy) add(`toy:${q.reward.toy}`, `quest ${q.id}`); if (q.reward?.card) add(`card:${q.reward.card}`, `quest ${q.id}`); }
+for (const [tname, T] of Object.entries(cupTables)) for (const [id, c] of liveEntries(T)) {
+  if (c.card) add(`card:${c.card}`, `${tname}.${id} first win`);
+  for (const p of c.prize ? (c.prize.acc || c.prize.deco ? [c.prize] : Object.values(c.prize)) : []) { if (p.acc) add(`acc:${p.acc}`, `${tname}.${id}`); if (p.deco) add(`deco:${p.deco}`, `${tname}.${id}`); }
+}
+const owned = [
+  ...liveEntries(TOYS).filter(([, t]) => t.plush || t.quest).map(([id, t]) => ['toy', id, t]),
+  ...liveEntries(CARDS).filter(([, c]) => c.rarity === 'legendary').map(([id, c]) => ['card', id, c]),
+];
+for (const [kind, id, it] of owned) {
+  const s = sources[`${kind}:${id}`] || [];
+  if (s.length > 1) err(`${kind} "${id}" is a one-owner reward but has ${s.length} sources: ${s.join(', ')}`);
+  else if (s.length === 0 && !it.pending) err(`${kind} "${id}" has no source (add one, or mark it \`pending: 'why'\` while it is waiting)`);
+  else if (s.length === 0) note(`WAITING ${kind} "${id}" has no source yet: ${it.pending}`);
+  else if (it.pending) err(`${kind} "${id}" still says pending but now has a source (${s[0]}): remove \`pending\``);
+}
+for (const [key, s] of Object.entries(sources)) if ((key.startsWith('acc:') || key.startsWith('deco:')) && s.length > 1) err(`cup prize ${key} is given by ${s.length} cups: ${s.join(', ')}`);
+for (const [id, t] of liveEntries(TOYS)) if (t.quest && !t.pending) {
+  const q = quests.find((x) => x.q.id === t.quest);
+  if (!q) err(`toy ${id} says it comes from quest "${t.quest}", which does not exist`);
+  else if (q.q.reward?.toy !== id) err(`toy ${id} says it comes from quest "${t.quest}", but that quest gives ${q.q.reward?.toy || 'no toy'}`);
+}
+
+// ---- 6. quests ask only for what can be had ---------------------------------------------------------------------
+for (const { q } of quests) if (q.need?.give && !ECONOMY.prices[q.need.give]) err(`quest ${q.id} asks for "${q.need.give}", which the Market does not sell`);
+for (const [id, v] of liveEntries(VISITORS)) for (const f of [...(v.likes || [])]) if (FOODS[f] && !ECONOMY.prices[f]) err(`visitor ${id} likes "${f}", which the Market does not sell`);
+
+// ---- 7. no shared ids -------------------------------------------------------------------------------------------
+const seen = {};
+for (const [tname, T] of Object.entries({ FOODS, RECIPES, TOYS, FINDS, ACCESSORIES, FURNITURE })) for (const id of Object.keys(T)) { (seen[id] ||= []).push(tname); }
+for (const [id, t] of Object.entries(seen)) if (t.length > 1) err(`id "${id}" is used by more than one item table: ${t.join(', ')}`);
+const qs = {}; for (const [vid, v] of Object.entries(VISITORS)) for (const q of v.quests || []) (qs[q.id] ||= []).push(vid);
+for (const [id, v] of Object.entries(qs)) if (v.length > 1) err(`quest id "${id}" appears ${v.length} times (${v.join(', ')})`);
+const names = {}; for (const [id, c] of Object.entries(CARDS)) (names[c.name] ||= []).push(id);
+for (const [n, ids] of Object.entries(names)) if (ids.length > 1) err(`card name "${n}" is on more than one card: ${ids.join(', ')}`);
+const replaced = {}; for (const [id, c] of Object.entries(CARDS)) if (c.replaces) (replaced[c.replaces] ||= []).push(id);
+for (const [old, ids] of Object.entries(replaced)) if (ids.length > 1) err(`card "${old}" is replaced by more than one card: ${ids.join(', ')}`);
+
+const off = [CARDS, VISITORS, FOODS, TOYS, RECIPES, FINDS].map((T) => Object.values(T).filter((x) => x.off).length).reduce((a, b) => a + b, 0);
+for (const n of notes) console.log('note:', n);
+if (errors.length) { console.log(`\n${errors.length} problem${errors.length === 1 ? '' : 's'}:`); for (const e of errors) console.log(' ✗', e); process.exit(1); }
+console.log(`Content check passed (${off} things are off and waiting; ${notes.length} notes).`);

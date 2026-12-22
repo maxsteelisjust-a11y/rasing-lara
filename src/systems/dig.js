@@ -7,6 +7,7 @@ import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
 import { cards } from './cards.js';
 import { DIG_SPOTS, DIG_LOOT, FINDS } from '../data/loot.js';
+import { isOn, liveIds } from '../core/content.js';
 import { CARDS, STARTER } from '../data/cards.js';
 import { DAY } from '../core/clock.js';
 
@@ -54,12 +55,12 @@ export const dig = {
     if (kind === 'card') {
       state.cards.pity = 0;
       const rarity = weighted(L.cardOdds);
-      const pool = Object.keys(CARDS).filter((id) => CARDS[id].rarity === rarity && CARDS[id].wave === 1);
+      const pool = liveIds(CARDS).filter((id) => CARDS[id].rarity === rarity && CARDS[id].wave === 1);
       return { kind: 'card', ...cards.add(rnd(pool)) };
     }
     state.cards.pity++;
     if (kind === 'coins') { const amount = between(L.coins); wallet.earn(amount); return { kind: 'coins', amount }; }
-    const id = rnd(kind === 'seed' ? L.seeds : L.forage);
+    const id = rnd((kind === 'seed' ? L.seeds : L.forage).filter((f) => isOn(FINDS[f])));
     state.bag.finds[id] = (state.bag.finds[id] || 0) + 1;
     return { kind: 'find', id, name: FINDS[id].name };
   },

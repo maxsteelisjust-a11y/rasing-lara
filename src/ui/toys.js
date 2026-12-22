@@ -5,6 +5,7 @@ import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
 import { TOYS } from '../data/toys.js';
+import { isOn } from '../core/content.js';
 import { toyLove, favouriteToy } from '../actors/toyPlay.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
@@ -17,7 +18,7 @@ export function initToys() {
 }
 
 export function openToys() {
-  const owned = state.bag.toys.filter((id) => TOYS[id]);
+  const owned = state.bag.toys.filter((id) => isOn(TOYS[id]));
   if (!owned.length) { toast('The toy basket is empty 🧺'); return; }
   const fav = favouriteToy();
   openSheet({

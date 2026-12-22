@@ -1,26 +1,28 @@
 // Toys in the toy basket: picture, which games each is good for, and how play changes Lara.
 // size  = share of Lara's height when she carries it or it lies on the floor.
 // play  = games offered in the toy sheet ('fetch' = Daddy throws, she brings it back; 'tug' = swipe to pull).
+// pending = a reward that has no source yet (the quest is not written): the checker lists it as waiting instead of failing; remove it when the source exists.
 // plush = lives on a plush pad instead of in the basket; spot = which pad; quest = the quest reward that unlocks it.
+// uses  = 'play' (basket games) and 'place' (a plush on its shelf pad). off: true = finished but invisible (docs/CONTENT_RULES.md).
 // love  = how fond she is of it at the start; her favourite is the toy she loves most, and it changes
 //         slowly as she plays (PLAY.*.love is added each game). squeak = squeaks when she pounces on it.
 export const TOYS = {
-  ball:  { name: 'Moon ball',    img: 'items/toy_ball',  size: 0.2,  play: ['fetch'],        love: 6 },
-  rope:  { name: 'Rope',         img: 'items/toy_rope',  size: 0.34, play: ['tug', 'fetch'], love: 4 },
-  bunny: { name: 'Bunny',        img: 'items/toy_bunny', size: 0.27, play: ['fetch', 'tug'], love: 5 },
-  duck:  { name: 'Squeaky duck', img: 'items/toy_duck',  size: 0.24, play: ['fetch'],        love: 3, squeak: true },
-  star:  { name: 'Star pillow',  img: 'items/toy_star',  size: 0.26, play: ['fetch', 'tug'], love: 2 },
-  bear:  { name: 'Teddy',        img: 'items/toy_bear',  size: 0.28, play: ['tug'],          love: 2 },
+  ball:  { name: 'Moon ball',    img: 'items/toy_ball',  size: 0.2,  uses: ['play'], play: ['fetch'],        love: 6 },
+  rope:  { name: 'Rope',         img: 'items/toy_rope',  size: 0.34, uses: ['play'], play: ['tug', 'fetch'], love: 4 },
+  bunny: { name: 'Bunny',        img: 'items/toy_bunny', size: 0.27, uses: ['play'], play: ['fetch', 'tug'], love: 5 },
+  duck:  { name: 'Squeaky duck', img: 'items/toy_duck',  size: 0.24, uses: ['play'], play: ['fetch'],        love: 3, squeak: true },
+  star:  { name: 'Star pillow',  img: 'items/toy_star',  size: 0.26, uses: ['play'], play: ['fetch', 'tug'], love: 2 },
+  bear:  { name: 'Teddy',        img: 'items/toy_bear',  size: 0.28, uses: ['play'], play: ['tug'],          love: 2 },
 
   // Plushies sit on their pads of the lounge plush display (furniture.js pads[spot]) and are quest rewards:
   // `quest` = the quest that gives it (everything starts owned while we test, see state.js).
-  plush_gojo:    { name: 'Gojo plush',    img: 'visitors/gojoPlush',    size: 0.3,  play: ['fetch', 'tug'], love: 5, plush: true, spot: 0, quest: 'gojo_friend' },
-  plush_duo:     { name: 'Pomni & Jax',   img: 'visitors/duoPlush',     size: 0.3,  play: ['fetch', 'tug'], love: 4, plush: true, spot: 1, quest: 'duo_friend' },
-  plush_mahito:  { name: 'Mahito plush',  img: 'visitors/mahitoPlush',  size: 0.3,  play: ['fetch', 'tug'], love: 3, plush: true, spot: 2, quest: 'mahito_friend' },
-  plush_pierrot: { name: 'Pierrot plush', img: 'visitors/pierrotPlush', size: 0.32, play: ['fetch', 'tug'], love: 3, plush: true, spot: 3, quest: 'pierrot_friend' },
+  plush_gojo:    { name: 'Gojo plush',    img: 'visitors/gojoPlush',    size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 5, plush: true, spot: 0, quest: 'gojo_friend' },
+  plush_duo:     { name: 'Pomni & Jax',   img: 'visitors/duoPlush',     size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 4, plush: true, spot: 1, quest: 'jax_snack' },
+  plush_mahito:  { name: 'Mahito plush',  img: 'visitors/mahitoPlush',  size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 3, plush: true, spot: 2, quest: 'mahito_friend', pending: 'its quest is not written yet' },
+  plush_pierrot: { name: 'Pierrot plush', img: 'visitors/pierrotPlush', size: 0.32, uses: ['play', 'place'], play: ['fetch', 'tug'], love: 3, plush: true, spot: 3, quest: 'pierrot_friend', pending: 'its quest is not written yet' },
   // SMG4's plush has no pad yet (the shelf has five): it lives in the basket until the shelf gets a sixth pad.
-  plush_smg4:    { name: 'SMG4 plush',    img: 'visitors/smg4Plush',    size: 0.3,  play: ['fetch', 'tug'], love: 3, quest: 'smg4_props' },
-  plush_vox:     { name: 'Vox plush',     img: 'visitors/voxPlush',     size: 0.3,  play: ['fetch', 'tug'], love: 2, plush: true, spot: 4, quest: 'vox_friend' },
+  plush_smg4:    { name: 'SMG4 plush',    img: 'visitors/smg4Plush',    size: 0.3,  uses: ['play'], play: ['fetch', 'tug'], love: 3, quest: 'smg4_props' },
+  plush_vox:     { name: 'Vox plush',     img: 'visitors/voxPlush',     size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 2, plush: true, spot: 4, quest: 'vox_friend', pending: 'its quest is not written yet' },
 };
 
 // Needs gained per game and how much fonder she gets of the toy. pulls = swipes to win a tug.

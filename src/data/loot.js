@@ -4,7 +4,8 @@
 // DIG_LOOT[zone]: weights = chance of each kind of find (card / coins / seed / forage); coins = [min, max];
 //   seeds / forage = which finds can come up; cardOdds = rarity weights for a card; pity = digs in a row without a card
 //   before the next one always gives a card. The very first dig gives the Starter Deck chest instead (STARTER in cards.js).
-// FINDS: every seed and forage item: name, picture, kind (kept in the bag, shown in the Journal Collection).
+// FINDS: every seed and forage item: name, picture, kind (kept in the bag, shown in the Journal Collection), uses (today none of them can be used
+//   anywhere: they are only collected; `uses` is what they are meant for once the garden / crafting / shop exist).
 export const DIG_SPOTS = { respawnMin: 90, gate: { skill: 'dig', level: 1 } };
 
 // Tap-to-dig (scenes/digAction.js): taps needed (fewer per Dig level above 1, never below minTaps), stars by how fast
@@ -25,11 +26,11 @@ export const DIG_LOOT = {
 };
 
 export const FINDS = {
-  seed_blossom:     { name: 'Blossom seeds', img: 'items/seed_blossom', kind: 'seed' },
-  seed_sprout:      { name: 'Sprout seeds', img: 'items/seed_sprout', kind: 'seed' },
-  seed_lavender:    { name: 'Lavender seeds', img: 'items/seed_lavender', kind: 'seed' },
-  forage_berry:     { name: 'Wild berries', img: 'items/forage_berry', kind: 'forage' },
-  forage_feather:   { name: 'Soft feather', img: 'items/forage_feather', kind: 'forage' },
-  forage_moonstone: { name: 'Moonstone', img: 'items/forage_moonstone', kind: 'forage' },
-  forage_rose:      { name: 'Wild rose', img: 'items/forage_rose', kind: 'forage' },
+  seed_blossom:     { name: 'Blossom seeds', img: 'items/seed_blossom', kind: 'seed', uses: ['plant'] },
+  seed_sprout:      { name: 'Sprout seeds', img: 'items/seed_sprout', kind: 'seed', uses: ['plant'] },
+  seed_lavender:    { name: 'Lavender seeds', img: 'items/seed_lavender', kind: 'seed', uses: ['plant'] },
+  forage_berry:     { name: 'Wild berries', img: 'items/forage_berry', kind: 'forage', uses: ['cook', 'gift'] },
+  forage_feather:   { name: 'Soft feather', img: 'items/forage_feather', kind: 'forage', uses: ['craft'] },
+  forage_moonstone: { name: 'Moonstone', img: 'items/forage_moonstone', kind: 'forage', uses: ['craft'] },
+  forage_rose:      { name: 'Wild rose', img: 'items/forage_rose', kind: 'forage', uses: ['gift', 'craft'] },
 };

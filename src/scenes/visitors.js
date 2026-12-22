@@ -4,6 +4,7 @@
 // (Gojo's orb fetch: he throws, she runs to it and brings it back).
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
+import { liveEntries, liveValues } from '../core/content.js';
 import { friends } from '../systems/friends.js';
 import { VISITORS, MOMENTS, MOMENT_FALLBACK } from '../data/visitors.js';
 import { VISITORS as FIT } from '../data/roomFit.js';
@@ -13,7 +14,7 @@ const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are 
 const BESIDE = 70;           // Lara stands this far beside a visitor to talk
 const ORB_REACH = [140, 260];
 
-export const visitorImages = (place) => Object.values(VISITORS).filter((v) => v.zone === place)
+export const visitorImages = (place) => liveValues(VISITORS).filter((v) => v.zone === place)
   .flatMap((v) => [...Object.values(v.sprites), v.portrait]);
 
 /** Scale that makes a visitor's standing picture `size` × Lara's height at y. Every moment picture uses this same scale, so
@@ -26,7 +27,7 @@ export class Visitors {
   constructor(room) {
     this.room = room;
     this.list = {};      // id → { img, mark, shadow }
-    if (!Object.values(VISITORS).some((v) => v.zone === room.place)) return;
+    if (!liveValues(VISITORS).some((v) => v.zone === room.place)) return;
     this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => this.sync() });
     const offs = [bus.on('quest:done', () => this.sync()), bus.on('friend:heart', () => this.sync())];
     room.events.once('shutdown', () => offs.forEach((off) => off()));
@@ -37,7 +38,7 @@ export class Visitors {
 
   sync() {
     const sc = this.room;
-    for (const [id, v] of Object.entries(VISITORS)) {
+    for (const [id, v] of liveEntries(VISITORS)) {
       if (v.zone !== sc.place) continue;
       const here = friends.here(id, sc.place), it = this.list[id];
       if (here && !it) this.arrive(id);

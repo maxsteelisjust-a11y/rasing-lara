@@ -6,8 +6,9 @@ import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { TOYS } from '../data/toys.js';
+import { liveIds } from '../core/content.js';
 
-export const plushIds = () => Object.keys(TOYS).filter((id) => TOYS[id].plush).sort((a, b) => TOYS[a].spot - TOYS[b].spot);
+export const plushIds = () => liveIds(TOYS).filter((id) => TOYS[id].plush).sort((a, b) => TOYS[a].spot - TOYS[b].spot);
 
 export class PlushShelf {
   constructor(room) {

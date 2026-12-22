@@ -19,6 +19,7 @@
 // entries (optional): where she appears when she arrives from a place by fade instead of a slide, e.g. the front door
 //   ({ park: { start: [x, y], to: [x, y], door: true } }); places outside the house live in data/zones.js.
 import { ZONES } from './zones.js';
+import { liveIds } from '../core/content.js';
 
 export const HOME_ROOM = 'bedroom';
 
@@ -167,7 +168,7 @@ export const ROOMS = { ...HOUSE_ROOMS, ...ZONES };
 
 // The places outside the house the Map lists as cards (in order). Zones with `map: false` (the circus) are reached from a
 // Friends' place pin or their own way in.
-export const OUTSIDE = Object.keys(ZONES).filter((id) => ZONES[id].map !== false);
+export const OUTSIDE = liveIds(ZONES).filter((id) => ZONES[id].map !== false);
 
 // Places that are not built yet: what the way there says.
 export const SOON = { town: 'The town opens soon 🛍️', meadow: 'The meadow opens soon 🌼' };

@@ -3,6 +3,7 @@
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
+import { liveIds, isOn } from '../core/content.js';
 import { CARDS, RARITY } from '../data/cards.js';
 
 export const cards = {
@@ -10,12 +11,12 @@ export const cards = {
   owns(id) { return this.count(id) > 0; },
   isNew(id) { return this.owns(id) && !state.cards.seen.includes(id); },
   unseen() { return Object.keys(state.cards.owned).filter((id) => this.isNew(id)); },
-  ownedKinds() { return Object.keys(CARDS).filter((id) => this.owns(id)).length; },
+  ownedKinds() { return liveIds(CARDS).filter((id) => this.owns(id)).length; },
 
   /** Add one copy. Returns { id, isNew, spare } (spare = coins when the copy was over the deck limit). */
   add(id) {
     const c = CARDS[id];
-    if (!c) return null;
+    if (!isOn(c)) return null;
     const isNew = !this.owns(id);
     const limit = RARITY[c.rarity].limit;
     let spare = 0;

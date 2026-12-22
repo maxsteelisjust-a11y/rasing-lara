@@ -8,6 +8,8 @@
 // STARTER = the Starter Deck in the buried chest of the very first dig.
 // LAYOUT = where things sit on the frame pictures (all four are aligned on one 487×694 canvas), in % of the card. The
 //   picture is drawn over the frame's (cream-painted) window.
+import { CHARACTER_CARDS } from './characterCards.js';
+
 export const RARITY = {
   common:    { label: 'Common',    frame: 'cards/frame_common',    gem: 'cards/gem_common',    limit: 2, spare: 3,  dig: true },
   rare:      { label: 'Rare',      frame: 'cards/frame_rare',      gem: 'cards/gem_rare',      limit: 2, spare: 8,  dig: true },
@@ -30,7 +32,7 @@ export const STARTER = ['meadow_bunny', 'meadow_bunny', 'fluttery_butterfly', 'f
   'little_hedgehog', 'pond_duckling', 'garden_mouse', 'happy_hop', 'cosy_bow'];
 
 const DIG = 'Dig spots';
-export const CARDS = {
+const ANIMALS_AND_VISITORS = {
   // Common (wave 1)
   meadow_bunny:       { name: 'Meadow Bunny', rarity: 'common', type: 'friend', cost: 1, power: 1, heart: 2, text: 'Soft and shy.', wave: 1, source: DIG },
   fluttery_butterfly: { name: 'Fluttery Butterfly', rarity: 'common', type: 'friend', cost: 1, power: 2, heart: 1, text: 'Quick but delicate.', wave: 1, source: DIG },
@@ -63,7 +65,9 @@ export const CARDS = {
     effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] },
   pierrot:            { name: 'Pierrot', rarity: 'legendary', type: 'friend', cost: 4, power: 4, heart: 5, text: 'Start of your turn: a friend gets +1 Heart.', wave: 2, source: 'Pierrot’s friendship (4 hearts)',
     effects: [{ when: 'startTurn', kind: 'boost', heart: 1, target: 'friend' }] },
-  daddys_hug:         { name: 'Daddy’s Warm Hug', rarity: 'legendary', type: 'move', cost: 5, text: 'Heal 4 to Lara and every friend you have.', wave: 2, source: 'Care for Lara 7 days in a row',
+  daddys_hug:         { name: 'Daddy’s Warm Hug', rarity: 'legendary', type: 'move', cost: 5, text: 'Heal 4 to Lara and every friend you have.', wave: 2, source: 'Care for Lara 7 days in a row', pending: 'the 7-day care streak quest is not built yet',
     effects: [{ when: 'onPlay', kind: 'heal', amount: 4, target: 'laraAndFriends' }] },
 };
+// The 17 character cards wait in data/characterCards.js, all `off` (invisible everywhere) until the owner says go.
+export const CARDS = { ...ANIMALS_AND_VISITORS, ...CHARACTER_CARDS };
 for (const [id, c] of Object.entries(CARDS)) c.art ||= `cards/art_${id}`;

@@ -2,11 +2,12 @@
 // every card by rarity, locked ones as soft silhouettes with where they come from, "7/18", copies (×2) and a "!" on
 // cards Daddy hasn't looked at yet. Tap a card to see it big. Opening the page counts as looking at the new ones.
 import { CARDS, RARITY } from '../data/cards.js';
+import { liveIds } from '../core/content.js';
 import { cards } from '../systems/cards.js';
 import { cardHtml, openCard } from './cardView.js';
 
 export function cardsPage(el) {
-  const all = Object.keys(CARDS);
+  const all = liveIds(CARDS);
   const fresh = new Set(cards.unseen());
   const cell = (id) => {
     const own = cards.owns(id), n = cards.count(id);

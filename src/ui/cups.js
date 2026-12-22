@@ -4,6 +4,7 @@
 import { state } from '../core/state.js';
 import { scenes } from '../core/scenes.js';
 import { url } from '../core/assets.js';
+import { liveEntries } from '../core/content.js';
 import { SKILLS } from '../data/skills.js';
 import { CUPS, TROPHY } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
@@ -36,14 +37,14 @@ export function openCups(ladder = 'dog') {
 function render(body) {
   if (skill === CIRCUS_ID) {
     body.innerHTML = `<p class="hint">Three acts on the circus stage, each one a different trick: Sit, Come and Jump. 2 rosettes win the cup. Pierrot judges 🎪</p>
-      <div class="cuplist">${Object.entries(CIRCUS_CUPS).map(([id, c]) => cupRow(id, c)).join('')}</div>`;
+      <div class="cuplist">${liveEntries(CIRCUS_CUPS).map(([id, c]) => cupRow(id, c)).join('')}</div>`;
     return;
   }
   const ids = cups.skills();
   body.innerHTML = `<p class="hint">Three rounds on the park stage, harder than training. 2 rosettes win the cup and lift her level cap 🌟</p>
     <nav class="tabs cuptabs">${ids.map((id) => `<button data-skill="${id}" class="${id === skill ? 'on' : ''}">
       <img src="${url(TROPHY[id])}" alt=""><span>${SKILLS[id].short}</span><small>Lv ${skills.level(id)}</small></button>`).join('')}</nav>
-    <div class="cuplist">${Object.entries(CUPS).map(([id, c]) => cupRow(id, c)).join('')}</div>`;
+    <div class="cuplist">${liveEntries(CUPS).map(([id, c]) => cupRow(id, c)).join('')}</div>`;
 }
 
 function cupRow(id, c) {

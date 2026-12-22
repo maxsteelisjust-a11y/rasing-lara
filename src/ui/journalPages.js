@@ -6,6 +6,7 @@ import { needs } from '../systems/needs.js';
 import { NEEDS } from '../data/needs.js';
 import { POSES } from '../data/lara.js';
 import { TOYS } from '../data/toys.js';
+import { liveEntries, liveIds } from '../core/content.js';
 import { RECIPES } from '../data/recipes.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { diaryPage } from './notes.js';
@@ -53,8 +54,8 @@ function skillsPage(el) {
 
 function collectionPage(el) {
   const owned = (id) => state.bag.toys.includes(id);
-  const plush = Object.keys(TOYS).filter((id) => TOYS[id].plush).sort((a, b) => TOYS[a].spot - TOYS[b].spot);
-  const toys = Object.keys(TOYS).filter((id) => !TOYS[id].plush && owned(id));
+  const plush = liveIds(TOYS).filter((id) => TOYS[id].plush).sort((a, b) => TOYS[a].spot - TOYS[b].spot);
+  const toys = liveIds(TOYS).filter((id) => !TOYS[id].plush && owned(id));
   const acc = state.bag.accessories.filter((id) => ACCESSORIES[id]);
   const finds = Object.keys(FINDS).filter((id) => state.bag.finds?.[id] > 0);
   const card = (img, name, note = '', locked = false) =>
@@ -65,7 +66,7 @@ function collectionPage(el) {
     <h3>🎾 Toys</h3>
     <div class="grid">${toys.map((id) => card(TOYS[id].img, TOYS[id].name)).join('')}</div>
     <h3>🍳 Recipes</h3>
-    <div class="grid">${Object.entries(RECIPES).map(([id, r]) => {
+    <div class="grid">${liveEntries(RECIPES).map(([id, r]) => {
       const best = state.cooked?.[id] || 0;
       return `<div class="item${best ? '' : ' locked'}"><img src="${url(r.img)}" alt="" loading="lazy">
         <small>${r.name}</small><i class="love">${best ? stars(best) : 'not cooked yet'}</i></div>`;

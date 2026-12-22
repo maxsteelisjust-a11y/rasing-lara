@@ -2,6 +2,7 @@
 // they come, gifts Lara found they love, and their current quest with how far it is. Not-met visitors show as a hint.
 import { url, info } from '../core/assets.js';
 import { state } from '../core/state.js';
+import { liveEntries } from '../core/content.js';
 import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { ROOMS } from '../data/rooms.js';
 import { FOODS } from '../data/food.js';
@@ -12,7 +13,7 @@ const face = (v, mood) => (v.head && info(`${v.head}_${mood}`) ? `${v.head}_${mo
 const time = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 export function friendsPage(el) {
-  el.innerHTML = `<h3>💌 Lara’s friends</h3>${Object.entries(VISITORS).map(([id, v]) => {
+  el.innerHTML = `<h3>💌 Lara’s friends</h3>${liveEntries(VISITORS).map(([id, v]) => {
     const f = friends.of(id), h = friends.hearts(id), q = friends.quest(id), qs = friends.questState(id);
     const where = `${ROOMS[v.zone]?.name || v.zone} · ${time(v.hours[0])}–${time(v.hours[1])}`;
     const starts = f.met && f.from > state.clock.day ? '<p>Visits from tomorrow ✨</p>' : '';

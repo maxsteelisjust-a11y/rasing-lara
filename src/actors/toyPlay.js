@@ -8,6 +8,7 @@ import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { needs } from '../systems/needs.js';
 import { TOYS, PLAY } from '../data/toys.js';
+import { isOn } from '../core/content.js';
 import { SPEECH } from '../data/speech.js';
 import { STEER } from '../data/behaviours.js';
 import { POSES, SIZE } from '../data/lara.js';
@@ -24,7 +25,7 @@ export const toyLove = (id) => (TOYS[id]?.love ?? 0) + (state.lara.toyLove?.[id]
 /** Her favourite: the toy Daddy picked in the house toy sheet, else the one she loves most. It is the toy she takes
  *  along (Play on the tap-Lara ring, anywhere) and fetches on her own. */
 export function favouriteToy() {
-  const owned = state.bag.toys.filter((id) => TOYS[id]);
+  const owned = state.bag.toys.filter((id) => isOn(TOYS[id]));
   if (owned.includes(state.lara.favToy)) return state.lara.favToy;
   return owned.sort((a, b) => toyLove(b) - toyLove(a))[0] || null;
 }
