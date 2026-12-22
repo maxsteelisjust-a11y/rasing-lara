@@ -3,7 +3,7 @@
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
 // Checks: ids exist · duel decks legal, every visitor has a battle deck and banter, every card effect and word known to the duel engine, table mats + duel icons · every friend card has an effect and lines of its own, every rarity a reveal, Friend Packs keep their promises (2000 are rolled) · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
-// the bakery: pictures, reachable stars, short kid-safe lines, no visitor without a guest rule · town guests (docs/TOWN_PLAN.md §4): a fresh save lets nobody in, town hours never meet park / circus hours, no line names a friend Lara may not have met ·
+// the bakery: pictures, reachable stars, short lines, no visitor without a guest rule · town guests (docs/TOWN_PLAN.md §4): a fresh save lets nobody in, town hours never meet park / circus hours, no line names a friend Lara may not have met ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -310,7 +310,7 @@ for (let i = 0; i < 2000; i++) {
   if (bad) { err(`Friend Pack ${bad}: ${ids.join(', ')}`); break; }
 }
 
-// ---- the bakery (docs/TOWN_PLAN.md §5): pictures, stars that can be had, customers with short clean lines, a visitor only with a guest rule -------
+// ---- the bakery (docs/TOWN_PLAN.md §5): pictures, stars that can be had, customers with short lines, a visitor only with a guest rule -------
 for (const [id, p] of Object.entries(PIECES)) { art(`bakery piece ${id}`, p.img); if (!['base', 'topping', 'extra'].includes(p.kind) || !(p.star >= 1 && p.star <= STARS.length)) err(`bakery piece ${id}: kind or star is wrong`); }
 for (const [n, s] of STARS.entries()) {
   if (s.need.skill && !SKILLS[s.need.skill.skill]) err(`bakery star ${n + 1}: unknown skill`);
@@ -320,13 +320,11 @@ for (const k of ['pay', 'customers', 'points']) if (ECONOMY.bakery[k].length !==
 for (const kind of ['base', 'topping']) if (Object.values(PIECES).filter((p) => p.kind === kind && p.star === 1).length < 2) err(`the first shift needs two of kind ${kind}`);
 if (!FINDS[BERRY]?.uses?.includes('cook')) err(`the wild berry (${BERRY}) can not be cooked with`);
 if (new Set(TOUCHES.map((t) => t.step.mechanic)).size < 2) err('the bakery needs two different touches');
-const SWEAR = /\b(damn|hell|shit|idiot|shut up|crap|ass|bastard|bloody)\b/i;
 for (const [who, f] of [...Object.entries(FOLK), ...Object.entries(GUEST_LINES)]) {
   const lines = ['order', 'happy', 'wrong', ...(FOLK[who] ? ['hello'] : [])].flatMap((k) => { if (!f[k]?.length) err(`bakery customer ${who} has no "${k}" line`); return f[k] || []; });
   if (f.joke) { lines.push(f.joke); if (!['in', 'out'].includes(f.jokeAt)) err(`bakery customer ${who}: the joke needs jokeAt 'in' or 'out'`); }
   for (const l of lines.map((x) => x.text ?? x)) {
     if (wordCount(l) > 12) err(`bakery customer ${who}: line is over 12 words: "${l}"`);
-    if (FOLK[who] && SWEAR.test(l)) err(`bakery customer ${who}: not kid-safe: "${l}"`);
   }
   if (FOLK[who]) {
     if (VISITORS[who]) err(`townsfolk ${who} is a visitor: visitors only come through data/guests.js`);

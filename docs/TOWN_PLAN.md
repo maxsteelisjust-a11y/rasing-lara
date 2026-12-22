@@ -87,7 +87,7 @@ Stars: right tray = 2, plus a good touch = 3, wrong tray = 1. Always paid, never
 lies on the shelf only when he is in the queue, and he leaves 2 coins extra · closing early pays who was served and gives fewer points; an app killed mid-shift counts for nothing · surprises
 in T2 are the goose and the power cut (the visitors' ones come with their twists in T4), from the second shift on, in about 1 of 3 · at 5 stars the goose leaves buttons (3 coins) instead of robbing:
 he is never a customer in the queue (owner: no animals) · the baker's cap waits for Batch D · visitors order plainly, their twists are T4 · no Noodle Bar sign at 4 stars yet (T5) · lines = docs/BAKERY_LINES.md
-(live in `data/townsfolk.js`) plus a few more per moment; the townsfolk's swears were softened, because this plan wants them kid-safe, and Jax no longer calls Lara an idiot.
+(live in `data/townsfolk.js`) plus a few more per moment; townsfolk may swear mildly and be crude, as in the docs/VOICES.md house rules (owner 22 Dec 2026).
 
 ### Every regular changes the round
 | Customer | Twist |
@@ -251,7 +251,7 @@ Each step is playable on its own. New content stays `off` until its art and its 
 Pierrot: The Freak Circus fan wikis, TV Tropes and walkthroughs (high on the first meeting, the plaster and the silence). Gojo: official fanbook facts repeated by several sites (high). Mahito: fan profile citing the fanbook (medium to high). Pomni and Jax: episode 4, "Fast Food Masquerade", listings and a recap (high on the shift, medium on the jokes). Vox: Wikipedia and fan wiki (high on personality). SMG4: IMDb episode list, TV Tropes, a fan encyclopedia (medium). All sample lines are original.
 
 ## Parody town (owner, 22 Dec 2026)
-The town is a heavy, affectionate parody of the fandoms, seen through Lara's cosy world. Customers, signs, orders and gags should all wink at their source, in original short lines (never quoted from the shows), kid-safe, and true to each personality.
+The town is a heavy, affectionate parody of the fandoms, seen through Lara's cosy world. Customers, signs, orders and gags should all wink at their source, in original short lines (never quoted from the shows), with mild swearing and crude humour as in the docs/VOICES.md house rules, and true to each personality.
 
 | Wave | Customer | Bakery gag |
 | --- | --- | --- |

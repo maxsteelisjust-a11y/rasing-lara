@@ -1,8 +1,8 @@
 // The bakery's customers (docs/TOWN_PLAN.md "Parody town"; lines: docs/BAKERY_LINES.md). FOLK = the townsfolk: affectionate parodies of characters from Lara's card binder,
-// never visitors (no hearts, no quests; the owner's rule: no animal townsfolk) and always kid-safe. Every line is original, at most 12 words, and nobody is named on screen.
+// never visitors (no hearts, no quests; the owner's rule: no animal townsfolk) mild swearing and crude humour welcome as in the docs/VOICES.md house rules (owner 22 Dec 2026). Every line is original, at most 12 words, and nobody is named on screen.
 // Each: gag = the running joke (scenes/bakeryGags.js acts it out), greedy = always wants another topping, extra = a piece only they order, size = height next to Lara, lines:
 // hello (walking in), order (with the picture bubble), happy (2 or 3 stars), wrong (1 star), and rarely `joke`, said instead of hello (jokeAt 'in') or on the way out ('out').
-// GUEST_LINES = the visitors as plain customers, let in by systems/guests.js only (their own swearing rules: docs/VOICES.md); a line that names another visitor is
+// GUEST_LINES = the visitors as plain customers, let in by systems/guests.js only (same house rules); a line that names another visitor is
 // { text, needs: id }. Pierrot is silent, so his "lines" are gestures. Pictures: townsfolk/<id>_waiting, _happy, _grumpy.
 export const JOKE_CHANCE = 0.3;
 
@@ -19,7 +19,7 @@ export const FOLK = {
     size: 1.55, gag: 'normal',
     hello: ['Yes, I’m a panda. Yes, I pay.', 'Hey, fluffball in an apron. Looking sharp.', 'Hello. I am a perfectly normal customer.'],
     order: ['This. Skip the bamboo joke, I’ve heard it.', 'One human bread, please. For a human. Me.'],
-    happy: ['Wow, that’s good. You’re the favourite employee now.', 'Excellent. I will eat this normally. With hands.', 'Not one bamboo joke. I respect that.'],
+    happy: ['Damn, that’s good. You’re the favourite employee now.', 'Excellent. I will eat this normally. With hands.', 'Not one bamboo joke. I respect that.'],
     wrong: ['That’s not mine. I’m telling your dad. Kidding.', 'A normal customer would complain. So. Hmph.'],
     joke: '*poses* Admire me while you wrap it. Free.', jokeAt: 'in',
   },
@@ -45,15 +45,15 @@ export const FOLK = {
     order: ['That one! On the cleanest plate you’ve ever licked!', 'I’ll wait! I’ll wipe! Waiting is wiping!'],
     happy: ['Yummy yummy! And only fourteen crumbs! I counted!', 'So neat! So tidy! I could polish it!'],
     wrong: ['Wrong! That’s okay! I love fixing messes! Heehee!', 'Messy! Messy order! …Can I clean it up?'],
-    joke: '*pokes a crumb with a toothpick* Got him.', jokeAt: 'out',
+    joke: '*stabs a crumb with a toothpick* Got him.', jokeAt: 'out',
   },
   husk: {
     size: 1.55, gag: 'tip', extra: 'milk',
     hello: ['Great. A cheerful employee.', 'Don’t wag at me. I haven’t had coffee.'],
-    order: ['This. And warm milk. Tell anyone, I’ll deny it.', 'Long night. Warm milk. No small talk.'],
-    happy: ['…Huh. That’s actually good. Don’t get smug.', 'Good milk. I never said that.'],
+    order: ['This. And warm milk. Tell anyone, you’re dead to me.', 'Long night. Warm milk. No small talk.'],
+    happy: ['…Damn. That’s actually good. Don’t get smug.', 'Good milk. I never said that.'],
     wrong: ['Yeah, that’s about my luck. Gimme.', 'Not it. I’ve had worse luck today, though.'],
-    joke: '*slides a fat tip over* Buy a toy. Never happened.', jokeAt: 'out',
+    joke: '*slides a fat tip over* Buy a toy. Shut up.', jokeAt: 'out',
   },
   luigi: {
     size: 1.5, gag: 'shiver',
@@ -107,7 +107,7 @@ export const GUEST_LINES = {
   jax: {
     order: ['This one, fluffball. Don’t screw it up. Or do.', 'I’d like to speak to the dog in charge.'],
     happy: ['Huh. Edible. I’m honestly kinda disappointed.', 'Terrible service. Same time tomorrow.'],
-    wrong: ['HA! So wrong. Do that again, that was beautiful.', 'Wow. Wrong. You’re my favourite employee.'],
+    wrong: ['HA! You idiot. Do that again, that was beautiful.', 'Wow. Wrong. You’re my favourite employee.'],
     joke: '*swaps the salt and sugar labels* I saw nothing.', jokeAt: 'out',
   },
   smg4: {

@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Bakery lines back to full strength
+Did: the owner approved mild swearing and crude humour in the bakery (docs/VOICES.md house rules). The six softened lines (Panda 1, Husk 3, Niffty 1, Jax 1) are back as written in docs/BAKERY_LINES.md. "Kid-safe" replaced by that rule in TOWN_PLAN (two places) and data/townsfolk.js; the content checker no longer rejects townsfolk swears. No goose or animal-customer choice changed.
+Tested: content checker, guest test, bakery test pass. Text only, no screenshots.
+Open: none.
+Art needed: none.
+
 ## 2026-12-22 · Claude · Town T2: Lara's Bakery
 Did: the bakery job. Help wanted paper in the window (Lara sniffs at it once if it hangs for a day), the shop itself (`bakery` zone, customers stand behind the counter), shifts of 3 to 5 customers: order bubble, tray, one short touch, bell. Eight parody customers with their gags, visitors only through the guest rule (+2 friendship once a day), goose robbery and power cut, daily special + wild berry, 5 bakery stars, open / closed plaque, stars / her name on the sign, her cups in the window. Morning coins 40 → 20 after the first shift. All T2 art processed; the drawn flyer, plaster and lamp post are gone, Pierrot and the goose use their new poses. Save v25. The director's `docs/BAKERY_LINES.md` is in (hello, order, happy, oops, rare gag, Daddy's cheers), plus extra lines so they repeat less. DESIGN 6.1 / 12 / 13 / 15 updated.
 Tested: new `tools/test_bakery.mjs` (rules + the money table: every number within 20% of TOWN_PLAN §7, mostly a little above), guest test (a fresh save's shifts never hold a visitor), content checker with a bakery part, duel test, old-save test (v24 → v25). Whole shifts played in headless Chrome at 360x820 and 412x880, also closing early, a visitor served up to a new heart, Pierrot's scene, in and out by the door. 0 errors. Not tried on a real phone.
