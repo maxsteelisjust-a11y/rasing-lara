@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Claude] Card duels B1 (owner 22 Dec 2026): duel rules engine + stand-in opponent (no real AI, no new art, no rewards, no save change), "Try a duel (test)" button in Settings, plain-Node rules test — docs/CARDS.md §4, §6, §7, §10.
 - [x] [Astra] Character card art batch 2 (6) + two Batch 1 refinements — SOURCE STAGED 22 Dec in `assets/incoming/card_characters2/` and revised Alastor and Luigi in `assets/incoming/card_characters1/`; all 17 source tiles available, owner review pending; switches OFF.
 - [x] [Astra] Character card art swap batch 1 — 11 source tiles staged in `assets/incoming/card_characters1/`; owner-requested Alastor expression and more recognisable original green gardener (Luigi slot) refinements staged 22 Dec; review before active use. Keep switches OFF.
 - [x] [Claude] Room safe zone (owner 22 Dec 2026): every tappable prop, exit sign, dig spot and visitor fully on screen at 85% zoom, none overlapping (tap areas too), clear of the top bar and dock; fix park dig vs Home sign, Meadow sign vs Mahito's burrow, lounge plush shelf + bathroom tub cut off, bedroom Lounge sign on the crate; overlap check in tools/check_content.mjs; rule in docs/ROOM_LAYOUT.md; every decorate option fits — DONE 22 Dec: `core/layout.js` + checker rules, ROOM_LAYOUT 'Safe zone'; house + park fixed with data only.
