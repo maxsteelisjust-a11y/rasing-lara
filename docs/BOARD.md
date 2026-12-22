@@ -4,6 +4,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Claude] Full town + circus (owner 22 Dec 2026, done): place `town_props` art, faster walk/run, closer camera, bigger far depth, strolling customers, perspective + fill rule in ROOM_LAYOUT.
+- [ ] [Claude] Visitor size: 15% over original by default + test slider in Settings (owner 22 Dec 2026)
 - [x] [Claude] Visitors 35% bigger (owner 22 Dec 2026): all seven, every visitor scene replayed, spots moved so nothing covers or cuts off — DONE 22 Dec 2026.
 - [x] [Astra] New background perspective guide (owner approved 22 Dec 2026) — docs/ART_PERSPECTIVE.md and docs/reference/art_perspective_1080x2400.png; rough layout with Lara and one visitor must be approved before painting.
 - [x] [Astra] Town street, circus gate and circus stage floor props — OWNER APPROVED + SOURCE STAGED 22 Dec 2026 in `assets/incoming/town_props/` (17 individual transparent sprites: 7 town, 6 gate, 4 stage). Mocked up with Lara; README gives placement and scale suggestions. PROCESSED (Claude, 22 Dec 2026).
