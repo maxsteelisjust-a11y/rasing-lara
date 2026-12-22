@@ -1,0 +1,79 @@
+// Card battles with the visitors (docs/CARDS.md §13, data/duelFoes.js): who can be battled, the three steps per visitor, Lara's Hearts with the care bonus, the
+// table mats won so far, and what a battle gives (economy.js `duels`). Saved in state.duels. The screens are ui/duelMenu.js + ui/battlePage.js.
+import { state } from '../core/state.js';
+import { bus } from '../core/bus.js';
+import { isOn, liveIds } from '../core/content.js';
+import { needs } from './needs.js';
+import { wallet } from './wallet.js';
+import { friends } from './friends.js';
+import { VISITORS } from '../data/visitors.js';
+import { FOES, STEPS, FOE_HEARTS } from '../data/duelFoes.js';
+import { LARA_HEARTS, MATS, POWERS } from '../data/duels.js';
+import { ECONOMY } from '../data/economy.js';
+
+const PAY = ECONOMY.duels;
+
+export const battles = {
+  CARE: PAY.care,
+  of(id) { return (state.duels.foes[id] ||= { best: 0, wins: 0, losses: 0, winDay: 0, loseDay: 0 }); },
+  ids() { return liveIds(VISITORS).filter((id) => FOES[id]); },
+  met(id) { return !!state.friends[id]?.met; },
+  lessonDone() { return state.duels.lesson; },
+  /** Why this visitor can't be battled yet: 'meet' | 'lesson' | 'hearts', or null when they can. */
+  blocked(id) {
+    if (!isOn(VISITORS[id]) || !FOES[id] || !this.met(id)) return 'meet';
+    return !this.lessonDone() ? 'lesson' : friends.hearts(id) < FOE_HEARTS ? 'hearts' : null;
+  },
+  /** The three steps: open = may be picked, beaten = done already. */
+  steps(id) { const { best } = this.of(id); return STEPS.map((s, i) => ({ ...s, i, open: i <= best, beaten: i < best })); },
+
+  /** Lara's Hearts: her age, plus the care bonus when none of her needs is low (never a penalty). */
+  care() { const low = needs.lowest(); return { low, bonus: low ? 0 : PAY.care }; },
+  hearts() { return LARA_HEARTS[state.lara.age] || LARA_HEARTS.puppy; },
+
+  /** Lara's hero powers: [{ id, learned, ...POWERS[id] }]. */
+  powers() { return Object.entries(POWERS).map(([id, p]) => ({ id, ...p, learned: !p.learn || friends.hearts(p.learn.friend) >= p.learn.hearts })); },
+  hero() { return this.powers().find((p) => p.id === state.cards.hero && p.learned)?.id || 'cuddle'; },
+  setHero(id) { if (this.powers().find((p) => p.id === id)?.learned) { state.cards.hero = id; bus.emit('save:now'); } },
+
+  // ---- table mats ----
+  matWon(id) { const m = MATS[id]; return !!m.free || (m.win || []).some((v) => state.duels.foes[v]?.wins > 0); },
+  /** The mat on the table: Daddy's pick, or the free one while that is not won yet (the test duel may show them all). */
+  mat() { return this.matWon(state.settings.duelMat) ? state.settings.duelMat : 'quilt'; },
+  setMat(id) { state.settings.duelMat = id; bus.emit('save:now'); },
+  /** The mat a win over this visitor gives (or gave). */
+  prize(id) { return Object.keys(MATS).find((m) => MATS[m].win?.includes(id)) || null; },
+
+  /** A battle is over: pay it out at once. Returns { coins, points, step (first time beaten), mat (newly won), scenes (heart scenes reached) }. */
+  finish(id, step, won) {
+    const f = this.of(id), day = state.clock.day, prize = this.prize(id), had = prize && this.matWon(prize);
+    const out = { coins: 0, points: 0, step: false, mat: null, scenes: [] };
+    if (won) {
+      const today = f.winDay !== day;
+      out.step = step >= f.best;
+      out.coins = (today ? PAY.win[step] : PAY.winAgain) + (out.step ? PAY.firstTime : 0);
+      out.points = today ? PAY.points : 0;
+      Object.assign(f, { wins: f.wins + 1, winDay: day, best: Math.max(f.best, step + 1) });
+      if (prize && !had) out.mat = prize;
+      if (out.points) out.scenes = friends.addPoints(id, out.points);
+    } else {
+      out.coins = f.loseDay !== day ? PAY.lose : PAY.loseAgain;
+      Object.assign(f, { losses: f.losses + 1, loseDay: day });
+    }
+    this.pay(out.coins, won);
+    return out;
+  },
+  /** Gojo's lesson: finishing it (or skipping it) opens the battles; winning it the first time pays a little. */
+  finishLesson(won) {
+    const coins = won && !state.duels.lesson ? PAY.lesson : 0;
+    state.duels.lesson = true;
+    this.pay(coins, won);
+    return { coins, points: 0, step: false, mat: null, scenes: [] };
+  },
+  skipLesson() { state.duels.lesson = true; bus.emit('save:now'); },
+  pay(coins, won) {
+    wallet.earn(coins);
+    for (const [k, v] of Object.entries(PAY.gain[won ? 'win' : 'lose'])) needs.add(k, v);
+    bus.emit('save:now');
+  },
+};

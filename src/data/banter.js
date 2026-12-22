@@ -1,0 +1,106 @@
+// Battle banter (docs/CARDS.md §13, docs/VOICES.md, docs/CHARACTERS.md): what each visitor says while battling Lara, in their own voice and not softened.
+// One pool per moment; one line is picked at random. At most 12 words a line (tools/check_content.mjs checks that, and that every pool is there).
+// ui/duelTalk.js shows them as a bubble over the visitor's side: gone by itself, never in the way of a tap, never waited for.
+//   start = on the battle's first page · win / lose = on its last page (win = THEY won)
+//   hit = they hit Lara hard · ko = they knock out her friend · ouch = they are hit hard · lost = their friend is knocked out
+//   low = they are nearly beaten · ahead = Lara is nearly beaten · self = they play their own card · mirror = Lara plays their card against them
+// BANTER_RULES: gap = rounds of quiet after a line (the `once` moments may always speak, one time each); wait = a short breath, so Daddy's cheer comes first;
+//   ms = how long a line stays; near = "nearly beaten" from this many Hearts. mood = the visitor's face with it.
+export const BANTER_RULES = {
+  gap: 2, wait: 450, ms: 2800, near: 5, once: ['low', 'ahead', 'self', 'mirror'],
+  mood: { start: 'happy', win: 'happy', lose: 'annoyed', hit: 'happy', ko: 'happy', ouch: 'surprised', lost: 'annoyed', low: 'surprised', ahead: 'happy', self: 'happy', mirror: 'surprised' },
+};
+
+export const BANTER = {
+  gojo: {
+    start: ['You versus me? Adorable. I’ll use one finger.', 'Go ahead, kiddo. Hit me. Oh wait, nobody can.', 'I’d wish you luck, but luck’s scared of me.'],
+    hit: ['Too slow! Class dismissed.', 'Did that sting? I barely sneezed.', 'That was my weak one. Seriously.', 'Damn, I look good winning.'],
+    ko: ['Next! Send one that can stand.', 'Your friend needs a nap. And a better career.', 'Gone. I wasn’t even looking. Blindfold, remember?', 'Was that your best card? Oh. Oh no.'],
+    ouch: ['Hey! Who taught you that? Me. Damn.', 'I let that through. For science.', 'Ow? Is this “ow”? Fascinating.', 'Okay, weakling, that one counted.'],
+    lost: ['That one was on loan anyway.', 'My student’s getting extra homework for that.', 'Rude. I liked that one.', 'One down. I still have me.'],
+    low: ['Hold on. Am I… losing? Is that legal?', 'Nobody tell the others about this.'],
+    ahead: ['Wobbly already, kiddo? I haven’t stretched yet.', 'Say “Gojo’s the strongest” and I’ll go easy. Liar’s promise.'],
+    self: ['And now, the main event. Me.', 'Best card in the deck. Look at that jawline.'],
+    mirror: ['You’re hitting me… with me? Hell yes.', 'Finally, a worthy opponent. Handsome, too.'],
+    win: ['The strongest wins. Alert absolutely nobody.', 'Cry about it, kiddo. Then train. Then lose again.', 'Good fight. For you. I was planning lunch.'],
+    lose: ['You beat me?! Best two out of nine hundred.', 'I slipped. On my own greatness. Rematch.', 'What the hell, kiddo. …I’m a brilliant teacher.'],
+  },
+  mahito: {
+    start: ['Ooh, let’s see which of your friends bends first.', 'You brought me dolls! I’ll put them back differently.', 'Hee hee. Your soul’s already shaking. Shall we?'],
+    hit: ['There! I felt your soul crease.', 'Your Daddy flinched. I love that part.', 'Hee hee. You make such a nice sound.', 'Hold still, little one. I’m shaping.'],
+    ko: ['Folded! Like a napkin. Hee hee.', 'Snip. No more strings on that one.', 'Aww. Your doll stopped dancing.', 'So brave. So squishy. So gone.'],
+    ouch: ['Ooh! Do that again. Slower.', 'Hee hee, it tickles where I’d keep feelings.', 'You dented me. I’ll just wear it differently.', 'So there’s a bite in that fluff.'],
+    lost: ['Oh well. I’ll make another one.', 'You broke my toy. Now I’m interested.', 'Only clay with a name.', 'Rude little paws. I was playing with that.'],
+    low: ['I’m coming apart. How exciting. Don’t stop.', 'Is this losing? What an ugly little shape.'],
+    ahead: ['One more tug and you’ll come undone.', 'Shh. Your strings are almost out, little one.'],
+    self: ['Now I’ll play with them myself.', 'Make room. The puppeteer wants a turn.'],
+    mirror: ['You put strings on me? Oh, I adore you.', 'A little me, on your side. Traitor. Hee hee.'],
+    win: ['All your dolls, all in a heap. Pretty.', 'You lost so nicely. I’ll remember the shape.', 'Don’t pout. Broken is just a new shape.'],
+    lose: ['You won. My soul went “pop”. What was that?', 'Boo. You bent me, little one. Nobody bends me.', 'Hee hee… no, really, how? Let me see that soul again.'],
+  },
+  vox: {
+    start: ['Tonight, live: a puppy gets cancelled. Smile, darling.', 'Lara versus me. I’ve already sold the replay.', 'Welcome to the show, darling. I wrote the ending.'],
+    hit: ['And the crowd goes wild! For me!', 'Oh, that’s going in the trailer.', 'Bad reviews hurt, don’t they, darling?', 'Damn, what a shot. Replay it. Twice.'],
+    ko: ['Your co-star’s been written out.', 'Cancelled after one episode. Brutal.', 'Security, remove that amateur from my stage.', 'And we cut to… nobody. How sad.'],
+    ouch: ['Bzzt! My screen! That’s premium glass!', 'Who the hell approved that stunt?', 'Ahem. Technical difficulties. Stay tuned.', 'Not the face! It’s the entire head!'],
+    lost: ['Fine. Only ever an extra.', 'That contract had no nap clause.', 'Somebody get me a new sidekick. Cheaper.', 'We’ll recast. Nobody will notice.'],
+    low: ['Cut the feed. Cut the damn feed!', 'Bzzt, my ratings! Nobody look at the score!'],
+    ahead: ['Final episode, darling. Any last sponsors?', 'You’re trending, darling. Under “disasters”.'],
+    self: ['Enter: the star. Hold your applause. Actually, don’t.', 'You’re welcome. It’s me, in high definition.'],
+    mirror: ['You can’t afford me! Who sold you that?!', 'My own card, on a rival channel? Lawsuit.'],
+    win: ['Aaand that’s the finale. The puppy loses. Goodnight, everybody!', 'I win, in prime time. Do like and subscribe.', 'Don’t cry on camera, darling. Actually, do.'],
+    lose: ['This never aired. Delete it. DELETE it.', 'Rigged! The puppy has better lighting!', 'Ahem. As I was not losing… oh, shut up.'],
+  },
+  pomni: {
+    start: ['We’re fighting? On purpose? Okay. Okay okay okay.', 'Sorry in advance! For hitting you! Or for losing!', 'I practised being scary. Grr. Was that too much?'],
+    hit: ['I’m so sorry! …Wait, that was amazing.', 'Did I do that? I did that!', 'Take that! Um. If you want it.', 'Oh no, I’m good at this. Oh no.'],
+    ko: ['Are they okay?! They’re okay. I win that bit!', 'Sorry! Sorry! Not sorry! No, sorry!', 'They fell over. I think I’m the villain.', 'One down! Why does that feel great?'],
+    ouch: ['Aah! Why is everything always at my face?', 'Oh my god, the fluffy one has teeth!', 'This is fine. This is fine, right? Right?', 'Ow! I knew it. I knew sitting was safer.'],
+    lost: ['No! Not that one! That one had feelings!', 'Come back! Don’t leave me out here!', 'That’s it, I’m panicking. In a fighting way.', 'Damn it, damn it, that was my calm one!'],
+    low: ['Where’s the exit? There’s never a damn exit!', 'I can hear my own bells shaking.'],
+    ahead: ['Wait. I’m winning? What do people do when winning?', 'You look worried. That’s usually my job!'],
+    self: ['I’m going in! Why am I going in?!', 'It’s me. Hi. Please don’t hit me first.'],
+    mirror: ['Why is there another me? Which one’s me?!', 'You brought me to fight me? That’s so mean!'],
+    win: ['I won? I never win. Is this a trick?', 'I beat you! I’m awful! I’m… great, actually!', 'Yes! Ha! Sorry. Was that gloating? One more: ha!'],
+    lose: ['I lost. Good. Familiar. I know how this goes.', 'You were terrifying. Really. Your ears did nothing to help.', 'Okay, but I only screamed twice. Personal best!'],
+  },
+  jax: {
+    start: ['Oh good, something fluffy to throw cards at.', 'Loser gets my chores. I don’t do chores. Still.', 'I already looked at your hand. Kidding. Probably.'],
+    hit: ['Heh. Did your fur just say “oof”?', 'Oops. No, wait. The other thing. Ha.', 'Go cry to Daddy. He picked the cards.', 'That’s gonna leave a dent in your pride, fluffball.'],
+    ko: ['Aaand that’s furniture now.', 'Timber! Somebody sweep that up.', 'Was that one important? Looked cheap.', 'Bye, dummy. Mind the exit. There isn’t one.'],
+    ouch: ['Hey! Not the overalls, you idiot.', 'Okay, ow. Who gave the marshmallow a fist?', 'Lucky shot. Don’t wag about it.', 'Son of a… nice hit. Shut up.'],
+    lost: ['Whatever. I was bored of that one.', 'Owed me money anyway.', 'Great. Now I have to do things myself.', 'You broke it, you bought it, fluffball.'],
+    low: ['I’m not losing. I’m being ironic.', 'Pomni, if you’re watching this, no you’re not.'],
+    ahead: ['You’re one sneeze from the floor, fluffball.', 'Want a tissue? I’ve got one. It’s a prank tissue.'],
+    self: ['Fine, I’ll do it myself. Watch and weep.', 'Make way for the only good card here.'],
+    mirror: ['Hey, that guy’s gorgeous. Wait. Traitor.', 'You’re using me? I’m a pain in the ass. Enjoy.'],
+    win: ['Get wrecked, fluffball. Affectionately. No, not affectionately.', 'I’d say good game, but I was there.', 'Aww, sad ears. That’s going on my wall.'],
+    lose: ['You cheated. I know, because I cheated harder.', 'I let you win. Ask anyone. Don’t ask Pomni.', 'Shit. Beaten by a slipper with legs.'],
+  },
+  pierrot: {
+    start: ['*bows, deals the cards, never blinks* …Only us.', '*places one flower on your side of the table* 🌸 …Now, war.', 'If I win, little star, you stay. Yes?'],
+    hit: ['*winces for you, smiling far too widely* …Again?', '*mimes your heart cracking, pockets the pieces* 💔', '…It hurts me more. *it does not*', '*counts your Hearts aloud, tenderly* …Fewer now. ♥'],
+    ko: ['*tucks your friend in, very neatly* …Stood too close to you.', '*waves goodbye to your friend. Much too happily* 👋', 'Now there is more room beside you.', '*mimes a curtain falling* …Finished. 🎭'],
+    ouch: ['*staggers, hand on heart, delighted* …You noticed me!', '*catches the hit like a bouquet* 🌸 …Thank you.', '*grin stays. One juggling ball drops* …Oh.', 'From you? …I will treasure this bruise.'],
+    lost: ['*takes off his hat. Holds a very small funeral* 🎩', '*looks at the empty place. Looks at you. Keeps looking*', '…Not needed. Only I am needed.', '*sweeps the loser behind the curtain with one foot*'],
+    low: ['*trembling, still smiling* …Do not let it end.', '…If I fall, will you look at me?'],
+    ahead: ['*opens his arms to catch you* …Fall, little star.', 'Nearly mine. *covers his mouth, too late*'],
+    self: ['*steps onto the table and bows* …For you.', '*steps out from behind his own card* ✨ …Surprise.'],
+    mirror: ['*sees his card in your paws. Weeps* …You kept me.', '…I would stand on your side. Always. *does*'],
+    win: ['*a deep bow, holding your paw too long* …Stay.', 'I won. So you stay. …No? …Then again tomorrow. 🌙', '*throws you a rose. Catches it himself. Throws again* 🌹'],
+    lose: ['*falls beautifully, one eye open to see you watching* ♥', '…I lost to you. I will tell everyone. Everyone.', '*applauds until his gloves smoke* 👏 …Again?'],
+  },
+  smg4: {
+    start: ['Fight scene, take one! Try to lose dramatically, legend.', 'I storyboarded this. You trip in act two.', 'Okay, rolling. Nobody eat the cards. Looking at you, Mario.'],
+    hit: ['And… impact! Beautiful. Slow-mo that.', 'That’s the thumbnail. Your face. Right there.', 'Sorry, legend. The script said “ouch”.', 'Damn, that’s cinema.'],
+    ko: ['And cut! Somebody’s off the call sheet.', 'Comic relief. Always goes first.', 'Dead weight. Edited out.', 'That’s one less name in the credits.'],
+    ouch: ['What the hell! That wasn’t in rehearsal!', 'Not the camera! Hit me, not the camera!', 'Okay, okay. Fine. That looked great. Ow.', 'Who gave the actor a budget?'],
+    lost: ['Come on, that one had one line!', 'Great. Now I have to reshoot everything.', 'That’s the third one today. Worst crew ever.', 'Missed the mark. They always miss the damn mark.'],
+    low: ['Cut. Cut! Why is nobody cutting?!', 'I should’ve hired Mario. That’s how bad this is.'],
+    ahead: ['Sad music, please. The puppy’s nearly out.', 'Final scene, legend. Got a last line? Bark counts.'],
+    self: ['Director’s cameo. Every hack does one.', 'Fine, I’ll do my own damn stunts.'],
+    mirror: ['Is that me? I never signed for that!', 'You cast me against me? …Good twist, actually.'],
+    win: ['That’s a wrap! You lose. Roll credits.', 'Blooper reel’s going to be ninety minutes. All you.', 'I won? I actually won? Somebody was filming, right?'],
+    lose: ['Beaten by a dog. My comments will be hell.', 'Okay, okay. We’re calling that one the prank ending.', 'I lost. On camera. Mario’s laughing. I can feel it.'],
+  },
+};

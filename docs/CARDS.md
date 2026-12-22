@@ -205,9 +205,11 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | Practice Bear (test duel) | 15 | Commons | **gentle**: often just plays something | almost always |
 | Vox (test duel) | 15 | friends from Hazbin Hotel + Vox | **clever**: good plays, now and then a slip | about 7 in 10 |
 | Mahito (test duel) | 14 | friends from Jujutsu Kaisen + Mahito's swap | **tricky**: plans the whole turn, never slips | about 4 in 10 |
-| Gojo's practice (B2) | 10 | 6 to 10 Commons | gentle, with tips | |
+| Gojo's lesson | 10 | 8 cheap cards; Lara gets a lent deck | gentle, with tips | nearly always (96%) |
+| Visitors, step 1 **Gentle** | 10 | their own world + their Legendary | gentle | 70 to 88% with only the Starter Deck |
+| Visitors, step 2 **Clever** | 15 | the same | clever | about 6 in 10 with Auto-fill after 12 finds, 3 in 4 after 45 |
+| Visitors, step 3 **Tricky** | 17 | the same | tricky | about 4 in 10 after 12 finds |
 | Wild critter (trails) | 8 | Commons and Rares | gentle | |
-| Visitors (B2) | 14 to 18 | their own world + their Legendary | clever or tricky | |
 | Cups (Puppy → Star) | 12, 14, 16, 18 | grows by cup | clever, the last cup tricky | |
 
 ## 8. Collecting (where cards come from)
@@ -235,10 +237,11 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 ## 9. Where it lives in the game
 - **Lounge = collection area.** Tap the **card binder** or the lounge dock's **Cards** button: the **Collection page** in
   the Journal (grid by rarity, locked cards are soft silhouettes, "7/33", a "!" for new cards, long-press to read).
-- **Deck screen** (same page, a tab): 3 deck slots, Auto-fill, Lara's hero power picker.
-- **Duels:** from the Visitors dock (park), wild encounters on trails (DESIGN §6.2: the swirl "Lara sniffed out danger!"),
+- **Deck screen** (BUILT, tab **Decks** next to the binder): 3 deck slots, Auto-fill, Lara's hero power. A deck fills itself (and picks up new cards) until it is changed by hand.
+- **Battle** (BUILT, third tab): every visitor with their step, mat and rewards. The same battle opens from the Visitors page and from talking to a visitor.
+- **Later duels:** wild encounters on trails (DESIGN §6.2: the swirl "Lara sniffed out danger!"),
   cups in the Arena. Never random while she is on the way home or hungry; Track skill lowers the chance (DESIGN §6.2).
-- **Save:** `cards: { owned: { id: count }, seen: [ids], decks: [[ids] × 3], hero: 'cuddle' | 'moon', pity: { dig: 0, pack: 0 }, packsToday }`.
+- **Save (v21):** `cards.decks` = 3 × `{ auto, cards }`, `cards.deck` = the open one, `cards.hero`; `duels: { lesson, foes: { id: { best, wins, losses, winDay, loseDay } } }`.
   A migration adds it. Data: `src/data/cards.js` (id, name, rarity, type, cost, power, heart, keywords, effects, art, text,
   source, wave), opponents in `src/data/duels.js`, odds in `src/data/loot.js` (E3) and prices in `economy.js`.
 
@@ -246,7 +249,7 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 1. **E3** (already planned): `cards.js` for the **12 W1 cards**, binder/Collection page, dig loot, the Starter Deck chest.
 2. **B1 Duel engine (BUILT 22 Dec 2026, section 13):** rules in code, 2-player on one screen with a fake opponent, no AI, no art beyond placeholders.
 3. **Final rules + opponents + Hint (BUILT 22 Dec 2026, sections 7 and 13).**
-   **B2 Into the real game:** deck screen + Auto-fill, first duel = guided practice with Gojo, visitors invite Lara to a pillow fight, small rewards, the care bonus (section 13); more W2 cards as their art arrives.
+   **B2 Into the real game (BUILT 22 Dec 2026, section 13):** deck screen + Auto-fill, first duel = guided practice with Gojo, visitors invite Lara to a pillow fight, small rewards, the care bonus (section 13); more W2 cards as their art arrives.
 4. **B3 Packs + coin shop, trade spares** (needs the Town).
 5. **B4 Wild duels** on trails (needs E-trails) and **cups** (needs E5).
 Don't build B1 before the owner has seen the card frames and the 12 W1 pictures on a phone.
@@ -274,7 +277,16 @@ Engine `src/systems/duel.js` (pure rules), opponents + Hint `src/systems/duelAI.
 A new card or opponent is only data; a new *kind* of effect is one entry in `KINDS`, a new target one entry in `TARGETS`. While a duel is open the room behind it rests (`scenes.rest`): no drawing, game time stands still.
 **Small print:** "a friend" on a card being played = *another* friend; with nobody to help, the friend still arrives. Sleepy only skips the next pillow fight. A Move, Gift or hero power that would do nothing can't be played.
 Swap needs two enemy friends. Any number of Gifts on one friend; they leave with it. Moon Sprite makes Cuddle free. Duo needs both on the same side.
-**Decided for B2 (one theme with the rest of the game), not built:**
+**B2 as built (22 Dec 2026):** `data/duelFoes.js` = `FOE_HEARTS`, the three `STEPS`, every visitor's deck and Gojo's `LESSON`; `data/banter.js` = trash talk and when it is said; `systems/decks.js` = decks + Auto-fill;
+`systems/battles.js` = who can be battled, steps, mats, care bonus, payouts; screens `ui/deckPage.js`, `battlePage.js`, `duelMenu.js` (before / after), `duelTalk.js` (bubbles + tips), `duel.js` (only the table).
+- **Steps:** beating one opens the next; an easier one may always be picked again. **Rewards** (`ECONOMY.duels`): first win of the day against a visitor 8 / 12 / 16 coins + 2 friendship, more wins that day 3; first time beaten +15;
+  first loss of the day 5, then 1; the lesson 20. The first win also gives the mat of that world.
+- **Hero power** Moon Energy is learned at 6 hearts with Gojo. **Empty deck places** are filled with lent Starter cards, so she can always battle.
+- **Auto-fill** wants three friends for 1 or 2 Stars, then the biggest cards, at most 3 Moves and Gifts. Picking cheap or rare cards first was far weaker, and worse the more cards she owned; the duel test now guards that.
+- **Banter:** big moments only, at most 12 words, two quiet rounds between taunts, bubbles never block a tap or a turn.
+- **A new visitor** needs one entry in `FOES` and one in `BANTER` (the checker fails without). **Grinch and Max still need both before Christmas is switched on.**
+
+**What was decided for B2 (all built):**
 - **Care helps:** if none of Lara's needs is low she starts a duel with **+2 Hearts** ("cosy and well looked after"). Never a penalty.
 - **Friends are the opponents:** a visitor with 2 hearts or more can be invited to a pillow fight, playing cards from their own world. The first ever duel is the guided practice with Gojo.
 - **Rewards stay small and kind:** a win = coins + a little friendship with that visitor, a loss = the soft treat; card prizes stay where section 8 puts them.
@@ -285,7 +297,7 @@ Swap needs two enemy friends. Any number of Gifts on one friend; they leave with
   Only names and text change: ids, numbers, rules and art stay. **Built 22 Dec 2026:** all player text is in `TALK`, `CHEER`, `WORDS`, `POWERS` (ids unchanged); foes show the hero power as "a pep talk"; Daddy’s Warm Hug became Daddy’s Got You.
 
 **Table mats and duel art (BUILT 22 Dec 2026):** `MATS` in `data/duels.js` = five mats: the free pillow quilt, and Blossom yard (Gojo or Mahito), Hotel lounge (Vox), Big top (Pomni or Jax), Edit studio (SMG4). The pick is saved (`settings.duelMat`, save v20) and changes looks only, never rules. `win` is data only: the test duel offers all five.
-**B2 must add:** remember which visitors Lara has beaten, lock the other mats until then, and tell the player when one is won. The 12 duel pictures are `ICONS` + `MARKS` (a sign written in a duel line is drawn as its picture). Duo and Gift marks are still emoji (no picture yet).
+In the real game a mat is locked until one of its visitors is beaten (the test duel still offers all five). The 12 duel pictures are `ICONS` + `MARKS` (a sign written in a duel line is drawn as its picture).
 The five Move and Gift cards are **live** and come out of dig spots (Warm Cuddle, Jingle Bell common; Tickle Time, Golden Collar rare; Wishing Star epic). The two test decks were not changed.
 - **Card fun must stay (owner 22 Dec 2026):** collecting (binder, new "!", copies), big picture cards, hold any card to see it big (also mid-battle), and
-  battling. Every card change or new screen keeps all four. B2 also makes the cards in Lara's hand bigger (they look small on 360x820).
+  battling. Every card change or new screen keeps all four. The cards in Lara's hand are bigger since B2 (105 px wide on 360x820, they were about 63).

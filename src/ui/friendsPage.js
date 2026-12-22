@@ -1,5 +1,5 @@
 // The Friends page of the Journal (also the park dock's Visitors button): every visitor with their hearts, when and where
-// they come, gifts Lara found they love, and their current quest with how far it is. Not-met visitors show as a hint.
+// they come, gifts Lara found they love, their current quest with how far it is, and a Battle button once they can be battled. Not-met visitors show as a hint.
 import { url, info } from '../core/assets.js';
 import { state } from '../core/state.js';
 import { liveEntries } from '../core/content.js';
@@ -8,6 +8,8 @@ import { ROOMS } from '../data/rooms.js';
 import { FOODS } from '../data/food.js';
 import { friends } from '../systems/friends.js';
 import { meetings } from '../systems/meetings.js';
+import { battles } from '../systems/battles.js';
+import { battleButton, battleTaps } from './battlePage.js';
 
 const face = (v, mood) => (v.head && info(`${v.head}_${mood}`) ? `${v.head}_${mood}` : v.portrait);   // dialogue head, else the portrait
 const time = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -26,7 +28,9 @@ export function friendsPage(el) {
         <p>${where}</p>${starts}
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
         ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>` : '<p class="quest">📜 All quests done for now ✨</p>'}
+        ${battles.blocked(id) ? '' : battleButton(id, '⚔️ Card battle')}
       </div></div>`;
   }).join('')}
   <p class="hint">Hearts grow when Lara chats, plays and gets gifts (once a day each) and with quests. More friends visit later.</p>`;
+  battleTaps(el, 'friends');
 }

@@ -12,7 +12,7 @@ import { ACCESSORIES } from '../data/accessories.js';
 import { liveIds } from '../core/content.js';
 import { closeSheet } from './sheet.js';
 import { startMinigame } from '../minigames/engine.js';
-import { openTestDuel } from './duel.js';
+import { openTestDuel } from './duelMenu.js';
 import { toast } from './toast.js';
 import { fullscreen } from './fullscreen.js';
 

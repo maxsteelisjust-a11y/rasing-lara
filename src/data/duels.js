@@ -19,7 +19,7 @@ export const RULES = {
 };
 
 // Table mats: the picture under a duel. Looks only, never rules; the choice is saved (settings.duelMat).
-// free = always Lara's; win = beating any one of these visitors (the mat's world) wins it. Until real duels exist, the test duel offers them all.
+// free = always Lara's; win = beating any one of these visitors (the mat's world) wins it. The test duel offers them all; a real battle only the ones won (systems/battles.js).
 export const MATS = {
   quilt:   { name: 'Cosy quilt', img: 'mats/quilt', thumb: 'mats/quilt_thumb', free: true },
   blossom: { name: 'Blossom yard', img: 'mats/blossom', thumb: 'mats/blossom_thumb', world: 'Jujutsu Kaisen', win: ['gojo', 'mahito'] },
@@ -46,7 +46,7 @@ export const WORDS = {
 
 export const POWERS = {
   cuddle: { name: 'Good Girl!', foeName: 'a pep talk', img: 'ui/icon_cuddle', cost: 1, text: 'Heal 2 to a friend or Lara.', effects: [{ when: 'onPlay', kind: 'heal', amount: 2, target: 'friendOrLara' }] },
-  moon: { name: 'Moon Energy', img: 'ui/duel_moon', cost: 2, text: 'A friend gets +1 Power and +1 Heart.', effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 1, target: 'friend' }] },
+  moon: { name: 'Moon Energy', learn: { friend: 'gojo', hearts: 6 }, img: 'ui/duel_moon', cost: 2, text: 'A friend gets +1 Power and +1 Heart.', effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 1, target: 'friend' }] },
 };
 
 export const LARA_HEARTS = { egg: 15, puppy: 15, young: 16, grown: 18, awakened: 18 };
@@ -95,15 +95,38 @@ export const TALK = {
   pick: { heal: 'Who gets the hearts?', boost: 'Which friend gets stronger?', sleepy: 'Which friend gets Stunned?', swap: 'Pick two friends to swap.' },
   hintEnd: 'Hint: end your turn now.', hint: 'Hint: try the glowing one!',
   mat: 'Table mat', matFree: 'free', matTest: 'All open in this test. Later you win them from their world.',
-  win: ['Lara wins!', 'Good girl! What a clever little fighter!'],
-  lose: ['Knocked out!', 'Still my good girl. Nothing is lost, sweetheart.'],
+  win: 'Lara wins!', lose: 'Knocked out!',
+  leave: 'Tap ✕ again to run along home. Nothing is lost.',
+};
+
+/** The pages around a battle (ui/duelMenu.js, ui/battlePage.js). */
+export const MENU = {
+  level: 'How hard?', stepLocked: 'win the step before',
+  deck: 'Lara’s deck', deckNote: (n, auto, lent) => (lent ? `${n} cards + ${lent} lent` : auto ? '✨ auto' : `${n} cards`),
+  mat: 'Table mat', matHow: (names) => `beat ${names}`,
+  care: (n) => `Lara is well looked after: +${n} 💗 to start`, careLow: (need, n) => `${need} is low. Look after her first for +${n} 💗`,
+  start: 'Battle!', again: 'Rematch', retry: 'Try again', change: 'Change deck or level', done: 'Done', lesson: 'Start the lesson', skip: 'I know this, skip it',
+  coins: (n) => `+${n} 🪙`, friend: (name) => `💗 Closer to ${name}`, step: (label) => `${label} beaten!`, next: (label) => `Next step: ${label}!`,
+  matWon: (name) => `New table mat: ${name}!`, useMat: 'Put it on the table', matUsed: 'On the table ✓',
+  lessonDone: 'Lesson done! Friends with 2 hearts can be battled now.',
+  blocked: {
+    meet: 'Not met yet', lesson: 'After Gojo’s lesson', hearts: (now, need) => `Needs ${need} ♥ (now ${now})`,
+    lessonLine: '(Gojo teaches card battles first. Find him in the park, or in the Journal: Cards, Battle.)', heartsLine: (need) => `(Card battles open at ${need} hearts. Chat, play and bring gifts!)`,
+  },
+  noGojo: 'Gojo teaches card battles, but Lara hasn’t met him yet. Someone keeps an eye on the meadow gate in the park…',
 };
 
 // Daddy cheers Lara on her big moments: a small bubble that never holds the duel up, at most one a turn.
 //   ko = she knocks out an enemy friend · hit = a hit of `bigHit` or more on the other hero · legend = she plays a Legendary card
+//   low = her turn starts with `near` Hearts or fewer · brave = her turn starts after a big hit (low + brave: once a battle each)
+//   win / lose = on the last page
 export const CHEER = {
-  who: 'Daddy', bigHit: 3, ms: 1700,
-  ko: ['Good girl!', 'Look at you go!', 'Best girl!'],
+  who: 'Daddy', bigHit: 3, near: 5, ms: 1700,
+  ko: ['Good girl!', 'Look at you go!', 'Best girl!', 'Got ’em! Good girl!'],
   hit: ['Big hit! Good girl!', 'That’s my girl!', 'Wow, Lara!'],
   legend: ['Ooh, clever girl!', 'Great pick, Lara!'],
+  low: ['You’ve got this, sweetheart!', 'Don’t give up, my brave girl!', 'I believe in you, Lara!'],
+  brave: ['Shake it off, sweetheart!', 'Ignore them. Show them!', 'Chin up, good girl!'],
+  win: ['That’s my girl! I’m so proud of you.', 'Good girl! Who’s the best? You are!', 'You did it! What a clever little fighter.'],
+  lose: ['Still my good girl. Nothing is lost, sweetheart.', 'You were so brave. Come here, cuddle first.', 'Doesn’t matter one bit. I’m proud of you.'],
 };

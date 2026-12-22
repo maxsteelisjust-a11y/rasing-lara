@@ -12,7 +12,8 @@ import { SKILLS } from '../data/skills.js';
 import { CUPS, skillCap } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
-import { MATS } from '../data/duels.js';
+import { MATS, POWERS } from '../data/duels.js';
+import { FOES, STEPS } from '../data/duelFoes.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
 import { MEETINGS } from '../data/meetings.js';
@@ -182,6 +183,12 @@ const MIGRATIONS = {
     d.version = 20;
     return d;
   },
+  // v21: card battles in the real game: three auto decks, no battles yet, Gojo's lesson waiting.
+  20: (d) => {
+    d.duels = { lesson: false, foes: {} };
+    d.version = 21;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -244,6 +251,17 @@ function sanitize() {
   for (const [id, n] of Object.entries(c.owned)) if (!CARDS[id] || !(n > 0)) delete c.owned[id];
   c.seen = (Array.isArray(c.seen) ? c.seen : []).filter((id) => CARDS[id]);
   if (!Number.isFinite(c.pity)) c.pity = 0;
+  const decks = Array.isArray(c.decks) ? c.decks : [];                     // which cards may be in a deck is checked when it is used (systems/decks.js)
+  c.decks = freshState().cards.decks.map((d, i) => (isObj(decks[i]) && Array.isArray(decks[i].cards) ? { auto: decks[i].auto !== false, cards: decks[i].cards.filter((id) => CARDS[id]) } : d));
+  if (!c.decks[c.deck]) c.deck = 0;
+  if (!Object.hasOwn(POWERS, c.hero)) c.hero = 'cuddle';
+  state.duels.lesson = state.duels.lesson === true;
+  if (!isObj(state.duels.foes)) state.duels.foes = {};
+  for (const [id, f] of Object.entries(state.duels.foes)) {
+    if (!FOES[id] || !isObj(f)) { delete state.duels.foes[id]; continue; }
+    for (const k of ['best', 'wins', 'losses', 'winDay', 'loseDay']) f[k] = Number.isFinite(f[k]) ? Math.max(0, Math.floor(f[k])) : 0;
+    f.best = Math.min(f.best, STEPS.length);
+  }
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
 }
 

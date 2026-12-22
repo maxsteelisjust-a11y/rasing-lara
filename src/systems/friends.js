@@ -29,7 +29,8 @@ export const friends = {
 
   line(id, pool) { return pick(VISITORS[id].lines[pool] || ['…']); },
 
-  /** Add points. Returns the heart scenes newly reached ([{ hearts, lines, reward }]) for the talk to play. */
+  /** Add points. Returns the heart scenes newly reached ([{ hearts, lines, finds }]) for the talk to play; their gift is Lara's at once,
+   *  finds only shows it (ui/cardReveal.js), so nothing is lost when the game closes in between. */
   addPoints(id, n) {
     const f = this.of(id), before = this.hearts(id);
     f.points = Math.min(F.max * F.perHeart, f.points + n);
@@ -37,17 +38,13 @@ export const friends = {
     if (after > before) bus.emit('friend:heart', { id, hearts: after });
     const out = [];
     for (const [h, scene] of Object.entries(VISITORS[id].hearts || {})) {
-      if (+h <= after && !f.scenes.includes(+h)) { f.scenes.push(+h); out.push({ hearts: +h, ...scene }); }
+      if (+h <= after && !f.scenes.includes(+h)) { f.scenes.push(+h); out.push({ hearts: +h, lines: scene.lines, finds: this.rewardScene(scene) }); }
     }
     bus.emit('save:now');
     return out;
   },
 
-  /** A heart scene's reward: returns finds for ui/cardReveal.js. */
-  rewardScene(scene) {
-    const r = scene.reward || {};
-    return r.card ? [{ kind: 'card', ...cards.add(r.card) }] : [];
-  },
+  rewardScene(scene) { return scene.reward?.card ? [{ kind: 'card', ...cards.add(scene.reward.card) }] : []; },
 
   /** Today's chat (the first meeting is a scene of its own, systems/meetings.js). Returns { lines, scenes }. */
   chat(id) {

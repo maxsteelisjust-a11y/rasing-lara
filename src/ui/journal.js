@@ -30,7 +30,7 @@ export function openJournal(start = null) {
         for (const b of body.querySelectorAll('.tabs button')) b.classList.toggle('on', b.dataset.page === def.id);
         if (def.id === 'cards') body.querySelector('[data-page="cards"] .dot')?.remove();
         body.querySelector('.tabs .on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
-        body.scrollTop = 0;
+        body.scrollTop = body.scrollLeft = 0;
         const el = body.querySelector('.page');
         cleanup = PAGES[def.id](el) || null;
       };

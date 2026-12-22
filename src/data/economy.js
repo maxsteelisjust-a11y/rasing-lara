@@ -51,4 +51,10 @@ export const ECONOMY = {
     replay: 0.25,
     decoCoins: 40,
   },
+
+  // Card battles with visitors (systems/battles.js). Small on purpose: the fun is the battle, the cards come from digs and friendship.
+  // win = coins per step (gentle, clever, tricky) for the first win of the day against that visitor, plus `points` of friendship; later wins that day pay
+  // `winAgain`. firstTime = once, for each step beaten for the first time. lose = the soft treat, once a day per visitor, then `loseAgain`.
+  // lesson = winning Gojo's lesson the first time. gain = what a battle does for her needs. care = extra Hearts when none of her needs is low.
+  duels: { win: [8, 12, 16], winAgain: 3, firstTime: 15, points: 2, lose: 5, loseAgain: 1, lesson: 20, gain: { win: { fun: 8, affection: 3 }, lose: { affection: 6 } }, care: 2 },
 };

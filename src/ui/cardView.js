@@ -1,10 +1,11 @@
 // One card drawn in HTML (data/cards.js): the rarity frame, the picture in its window, name, cost star, text and the
 // Power / Heart numbers in the two hearts. now = { power, heart } shows a friend's numbers right now (duels). mini = binder size (no text box); locked = a soft silhouette with "?".
-// Also openCard(id): the card big in the middle of the screen (tap to close). Styles in ui/cards.css.
+// Also openCard(id): the card big in the middle of the screen (tap to close), and holdToSee(): hold any card in a screen to open it big. Styles in ui/cards.css.
 import { url } from '../core/assets.js';
 import { CARDS, RARITY, TYPES, LAYOUT } from '../data/cards.js';
-import { WORDS } from '../data/duels.js';
+import { WORDS, ICONS } from '../data/duels.js';
 
+const HOLD = 420;       // ms to hold a card before it opens big
 const LONG = 13;        // names longer than this get a smaller font so they fit the ribbon
 const LONG_TEXT = 34;   // card text longer than this (keywords included) gets a smaller font so it fits the box
 const pct = (o) => Object.entries(o).filter(([k]) => k !== 'radius').map(([k, v]) => `${k}:${v}%`).join(';');
@@ -32,4 +33,26 @@ export function openCard(id, opts = {}) {
   el.innerHTML = `<div class="holder">${cardHtml(id, opts)}</div>`;
   el.addEventListener('click', () => { el.classList.add('out'); setTimeout(() => el.remove(), 220); });
   document.getElementById('app').appendChild(el);
+}
+
+const PIP = ['power', 'heart', 'star', 'hint', 'scoot'];      // icons the stylesheet draws behind numbers and on glowing spots (--ic-<id>)
+/** Small cards inside el show their numbers big, on the duel icons (class .bignum, ui/cards.css). */
+export function bigNumbers(el) {
+  el.classList.add('bignum');
+  for (const id of PIP) el.style.setProperty(`--ic-${id}`, `url("${new URL(url(ICONS[id]), document.baseURI).href}")`);
+}
+
+/** Hold a card anywhere inside root = see it big. Returns wasHeld(): true when the tap that just ended was such a hold (so it does nothing else). */
+export function holdToSee(root, signal) {
+  let timer = 0, held = false;
+  const on = (type, fn) => root.addEventListener(type, fn, { signal });
+  on('pointerdown', (e) => {
+    held = false;
+    clearTimeout(timer);
+    const id = e.target.closest('.card:not(.locked)')?.dataset.card;
+    if (id) timer = setTimeout(() => { held = true; openCard(id); }, HOLD);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) on(type, () => clearTimeout(timer));
+  on('contextmenu', (e) => e.preventDefault());
+  return () => { const was = held; held = false; return was; };
 }

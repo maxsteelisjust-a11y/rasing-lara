@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Card battles are in the real game (B2)
+Did: Journal → Cards has three tabs: Binder, Decks (3 decks, Auto-fill, hero power), Battle. Gojo's guided lesson comes first (can be skipped), then every visitor with 2 hearts can be battled with a deck of their own world, in three steps (Gentle, Clever, Tricky). Also from the Visitors page and from talking to a visitor. Small coins + friendship, soft treat for a loss, +2 Hearts when no need is low, mats won by beating that world's visitor. Every visitor trash-talks in their own voice, Daddy cheers. Hand cards much bigger; hold any card to see it, also mid-battle. Save v21. A visitor's card from a heart scene is now handed over at once.
+Tested: duel test (now plays the lesson + every visitor at every step), content checker (now checks decks, banter, lesson), save migration (v20, v21, broken saves); whole battles at 360x820 and 412x880, hand check at 360x640; 0 errors.
+Open: Gojo, Mahito and Pierrot on Tricky are really hard (8 to 21% with a small collection). On very short phones the taunt bubble covers part of the foe's lanes for 3 seconds. Not tried on a real phone.
+For Claude: Grinch + Max need a deck in `data/duelFoes.js` and lines in `data/banter.js` before `CHRISTMAS_OFF` is flipped (the checker will say so).
+Art needed: none.
+
 ## 2026-12-22 · Claude · Sharper visitor lines + battle words
 Did: every visitor's lines rewritten sharper (meetings and quests too); Mahito is now the smiling puppet master who shapes souls. Duels read as a normal card battle: attack, hit, knocked out, Sudden Death, Stunned, Tough; hero power Good Girl!, Warm Cuddle = That's My Girl!, Daddy's Warm Hug = Daddy's Got You, the free mat = Cosy quilt. Daddy cheers in a small bubble on a knockout, a big hit and a Legendary (once a turn, words = `CHEER` in `data/duels.js`). C8 Duo + Gift icons in. Names and words only: no rule, number, id or save change. Christmas stays off (its lines were touched up).
 Tested: duel test, content checker, meeting lines under 13 words; three practice duels each at 360x820 and 412x880; every visitor line fits the talk panel; 0 errors.

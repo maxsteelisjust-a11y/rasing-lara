@@ -1,7 +1,8 @@
 // Card duel rules test: plain Node, no browser, about a second. `node tools/test_duel.mjs`
 // Part 1 checks every rule of docs/CARDS.md §4 + §7 with made-up cards (so the engine is proven to know no real card by name).
 // Part 2 plays the real test decks, and random decks from every live card, against the real opponents: nothing breaks, no
-// duel drags on, and the three opponents are easy, fair and hard. Change a number in data/duels.js or a card? Read what this prints.
+// duel drags on, and the three opponents are easy, fair and hard. Part 3 does the same for Gojo's lesson and every visitor (data/duelFoes.js), with the
+// Starter Deck and with Auto-fill decks. Change a number in data/duels.js, a deck or a card? Read what this prints.
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -10,7 +11,9 @@ const load = async (p) => import(pathToFileURL(path.join(root, p)).href);
 const { Duel, HERO } = await load('src/systems/duel.js');
 const { chooseMove } = await load('src/systems/duelAI.js');
 const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL } = await load('src/data/duels.js');
-const { CARDS, RARITY } = await load('src/data/cards.js');
+const { CARDS, RARITY, STARTER } = await load('src/data/cards.js');
+const { FOES, STEPS, LESSON } = await load('src/data/duelFoes.js');
+const { autoFill, clean } = await load('src/systems/decks.js');
 const { liveIds } = await load('src/core/content.js');
 
 const on = (kind, target, more = {}) => ({ when: 'onPlay', kind, target, ...more });
@@ -41,6 +44,7 @@ function table({ mine = 'a', yours = 'a', hearts = [15, 15], rules = {}, power =
 function put(d, id, lane, picks) { const s = d.sides[d.active]; s.hand = [id, ...s.hand.slice(0, 3)]; s.stars = 9; return d.play(0, { lane, picks }); }
 const lane = (d, side, i) => d.sides[side].lanes[i];
 const types = (log) => log.map((e) => e.type);
+const live = liveIds(CARDS);
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
@@ -285,25 +289,42 @@ test('a good opponent takes the win when it is there', () => {
 });
 test('a deck can not hold a card that is off or unknown', () => { assert.throws(() => table({ mine: 'gone' }), /off/); assert.throws(() => table({ mine: 'nobody' }), /not exist/); });
 
+const tally = (list) => list.reduce((o, id) => ({ ...o, [id]: (o[id] || 0) + 1 }), {});
+test('Auto-fill: only owned cards, within the limits, enough early friends, the same Starter Deck back', () => {
+  assert.deepEqual(autoFill({}), []);
+  assert.deepEqual(autoFill(tally(STARTER)).sort(), [...STARTER].sort());
+  for (let i = 1; i < 40; i++) {
+    const rng = seeded(i), owned = tally(STARTER);
+    for (let k = 0; k < i; k++) { const id = live[Math.floor(rng() * live.length)]; owned[id] = Math.min(RARITY[CARDS[id].rarity].limit, (owned[id] || 0) + 1); }
+    const deck = autoFill(owned), n = tally(deck);
+    assert.equal(deck.length, RULES.deck);
+    for (const id in n) assert.ok(n[id] <= owned[id] && n[id] <= RARITY[CARDS[id].rarity].limit, `${id} x${n[id]}`);
+    assert.ok(deck.filter((id) => CARDS[id].type === 'friend' && CARDS[id].cost <= 2).length >= 3, 'something to play early');
+    assert.ok(deck.filter((id) => CARDS[id].type !== 'friend').length <= 3, 'mostly friends');
+  }
+});
+test('a saved deck keeps only cards that are owned, live and within the limits', () => {
+  assert.deepEqual(clean(['tari', 'tari', 'tari', 'gojo', 'husk', 'nobody', 'grinch'], { tari: 5, gojo: 1, grinch: 1 }), ['tari', 'tari', 'gojo', ...(live.includes('grinch') ? ['grinch'] : [])]);
+});
+
 for (const [name, fn] of tests) { try { fn(); } catch (e) { console.log(`✗ ${name}`); throw e; } }
 console.log(`${tests.length} rule checks passed.`);
 
 // ---- Part 2: whole duels with the real cards --------------------------------------------------------------------
-const live = liveIds(CARDS);
 function randomDeck(rng) {
   const deck = [];
   while (deck.length < RULES.deck) { const id = live[Math.floor(rng() * live.length)]; if (deck.filter((x) => x === id).length < RARITY[CARDS[id].rarity].limit) deck.push(id); }
   return deck;
 }
-function playOut(mine, foe, level, rng) {
-  const d = new Duel({ cards: CARDS, words: WORDS, powers: POWERS, rules: RULES, rng, sides: [{ name: 'Lara', hearts: 15, power: 'cuddle', cards: mine }, { ...foe }] });
+function playOut(mine, foe, level, rng, hearts = 15) {
+  const d = new Duel({ cards: CARDS, words: WORDS, powers: POWERS, rules: RULES, rng, sides: [{ name: 'Lara', hearts, power: 'cuddle', cards: mine }, { ...foe }] });
   d.start();
   for (let steps = 0; !d.over; steps++) {
     assert.ok(steps < 200, 'a duel must end');
     d.apply(chooseMove(d, d.active ? LEVELS[foe.level] : level, rng));
     for (const s of d.sides) {
       const onTable = s.lanes.filter(Boolean);
-      assert.equal(s.deck.length + s.hand.length + s.discard.length + onTable.length + onTable.reduce((n, f) => n + f.gifts.length, 0), RULES.deck, 'no card is lost or copied');
+      assert.equal(s.deck.length + s.hand.length + s.discard.length + onTable.length + onTable.reduce((n, f) => n + f.gifts.length, 0), s === d.sides[1] ? foe.cards.length : mine.length, 'no card is lost or copied');
       assert.ok(s.stars >= 0 && s.hand.length <= RULES.hand && s.heart >= 0 && s.heart <= s.max);
       for (const f of onTable) assert.ok(f.heart > 0 && f.heart <= f.max);
     }
@@ -325,4 +346,28 @@ const wins = {};
 for (const [fid, foe] of Object.entries(TEST_DUEL.foes)) wins[fid] = Object.values(TEST_DUEL.decks).map((deck) => report(`${deck.name} vs ${foe.name} (${foe.level})`, () => [deck.cards, foe]));
 report('Random decks, equal players', (rng) => [randomDeck(rng), { name: 'Foe', hearts: 15, power: 'cuddle', level: 'clever', cards: randomDeck(rng) }]);
 for (const i of [0, 1]) assert.ok(wins.bear[i] > wins.vox[i] && wins.vox[i] > wins.mahito[i], 'the opponents must get harder: Bear, Vox, Mahito');
+
+// ---- Part 3: Gojo's lesson and the visitors ----------------------------------------------------------------------
+const M = 80;
+const share = (mine, foe, hearts, salt = 0) => { let w = 0; for (let i = 0; i < M; i++) { const rng = seeded(i * 7919 + salt); w += playOut(mine(rng), foe, LEVELS.clever, rng, hearts).over.winner === 0; } return Math.round((w / M) * 100); };
+const lesson = share(() => LESSON.deck, { name: 'Gojo', ...LESSON }, 15);
+console.log(`Gojo's lesson: won ${lesson}%`);
+assert.ok(lesson >= 85, 'the lesson must be nearly impossible to lose');
+const digs = live.filter((id) => CARDS[id].source === 'Dig spots');
+const collector = (n) => (rng) => { const owned = tally(STARTER); for (let k = 0; k < n; k++) { const id = digs[Math.floor(rng() * digs.length)]; owned[id] = Math.min(RARITY[CARDS[id].rarity].limit, (owned[id] || 0) + 1); } return autoFill(owned); };
+const mean = (a) => Math.round(a.reduce((x, y) => x + y, 0) / a.length);
+const grown = STEPS.map(() => []);
+for (const [id, foe] of Object.entries(FOES)) {
+  const at = (i) => ({ name: id, ...foe, ...STEPS[i] });
+  const first = share(() => STARTER, at(0), 17), later = STEPS.map((_, i) => share(collector(12), at(i), 17, 3));
+  later.forEach((x, i) => grown[i].push(x));
+  console.log(`${id.padEnd(8)} Starter Deck, step 1: ${first}%   Auto-fill after 12 finds, steps 1 to 3: ${later.join('% ')}%`);
+  assert.ok(first >= 55, `${id}: step 1 must be fair with the Starter Deck`);
+  assert.ok(later[0] >= later[1] && later[1] >= later[2] - 5, `${id}: the steps must get harder`);
+}
+const rich = mean(Object.entries(FOES).map(([id, foe]) => share(collector(45), { name: id, ...foe, ...STEPS[1] }, 17, 3)));
+console.log(`Step 2 with Auto-fill: ${mean(grown[1])}% after 12 finds, ${rich}% after 45`);
+assert.ok(rich > mean(grown[1]), 'more cards must make Auto-fill better, never worse');
+console.log(`All visitors together, steps 1 to 3: ${grown.map(mean).join('% ')}%`);
+assert.ok(mean(grown[2]) >= 25 && mean(grown[2]) <= 75, 'step 3 must be a real challenge, but winnable');
 console.log('Duel test passed.');

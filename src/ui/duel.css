@@ -14,7 +14,7 @@
 .duel header .x{margin-left:0}
 .duel header,.du-me{flex:none;display:flex;align-items:center;gap:8px}
 .du-me{gap:6px}
-.duel .x{flex:none;margin-left:auto;width:40px;height:40px;border:0;border-radius:50%;background:var(--cream);font-size:17px;box-shadow:0 2px 8px #b0507a26}
+.duel .x{flex:none;margin-left:auto;padding:0;width:40px;height:40px;border:0;border-radius:50%;background:var(--cream);font-size:17px;box-shadow:0 2px 8px #b0507a26}
 .duel>.x{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:9}
 .du-foe{background:var(--du-paper);border-radius:14px;padding:3px 11px;line-height:1.25}
 .du-foe b{display:block;font-size:15px}.du-foe small{display:block;font-size:12px}
@@ -23,9 +23,17 @@
 .du-hero>b{position:absolute;right:-8px;bottom:-6px;background:#fff;border:2px solid var(--rose);border-radius:12px;font-size:14px;line-height:1;padding:3px 5px;white-space:nowrap}
 .du-hero i{font-style:normal;font-size:12px}
 .du-me{position:relative;background:var(--du-paper);border-radius:20px;padding:3px 5px 3px 3px}
-/* Daddy's cheer: a lilac bubble just above Lara's row, gone by itself */
-.du-cheer{position:absolute;z-index:7;left:2px;bottom:calc(100% - 4px);margin:0;padding:6px 12px;border:2px solid #b497e6;border-radius:16px 16px 16px 4px;background:#efe6fb;font-weight:800;font-size:14px;line-height:1.2;white-space:nowrap;box-shadow:0 3px 10px #5b3a8a33;pointer-events:none;animation:ducheer 1.7s ease-out forwards}
-.du-cheer b{display:block;font-size:10.5px;color:#6a47a8}
+/* Speech bubbles, gone by themselves and never in the way of a tap: Daddy's (lilac) just above Lara's row, the visitor's above their row, in the empty strip of the mat
+   (short phones have no strip: there it hangs below their row) */
+.du-say{position:absolute;z-index:7;margin:0;padding:6px 12px;border:2px solid #b497e6;font-weight:800;font-size:14px;line-height:1.2;box-shadow:0 3px 10px #5b3a8a33;pointer-events:none;animation:ducheer 1.7s ease-out forwards}
+.du-say b{display:block;font-size:10.5px;color:#6a47a8}
+.du-cheer{left:2px;bottom:calc(100% - 4px);border-radius:16px 16px 16px 4px;background:#efe6fb;white-space:nowrap}
+.duel header{position:relative}
+.du-taunt{left:4px;bottom:calc(100% + 2px);max-width:calc(100% - 20px);border-color:#e0a36c;border-radius:16px 16px 16px 4px;background:#fff3df}
+.du-taunt b{color:#96551b}
+@media (max-height:779px){.du-taunt{bottom:auto;top:calc(100% + 2px);border-radius:4px 16px 16px 16px}}
+.du-tip{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;text-align:left;font-weight:700}
+.du-tip>img{width:44px;height:44px;object-fit:contain;flex:none}
 
 .du-board{flex:1;min-height:0;display:flex;flex-direction:column;padding:2px}
 .du-row{flex:1;min-height:0;display:flex;gap:8px}
@@ -37,18 +45,12 @@
 .du-friend .chips i{display:grid;place-items:center;font-style:normal;font-size:13px;width:22px;height:22px;background:#fffe;border-radius:50%}
 .du-friend .chips .du-ic{width:19px;height:19px}
 .du-friend.sleepy .card{filter:saturate(.45) brightness(1.06)}
-/* numbers big enough to read on a small card: Power on its badge, Hearts on a heart, the cost on a star */
-.duel .card .pw,.duel .card .ht,.duel .card .cost{display:grid;place-items:center;width:31cqw;height:31cqw;padding:0;border:0;border-radius:0;clip-path:none;z-index:2;background:var(--ic-power) center/contain no-repeat;
-  font-size:19cqw;color:#3f1650;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
-.duel .card .ht{background-image:var(--ic-heart);color:#7c0f3c}
 .du-friend.up .pw{color:#0f6b35}.du-friend.hurt .ht{color:#d4002f}
 .du-friend.up .pw,.du-friend.hurt .ht{filter:drop-shadow(0 0 3px #ffe46b)}
-.duel .card .cost{background-image:var(--ic-star);color:#5c3600;font-size:17cqw;padding-top:2cqw;left:14%!important;top:10%!important}
-.du-lane .card .cost{display:none}
-.duel .card .name{font-size:8cqw;line-height:1.3;left:20%;right:20%}.duel .card .name.long{font-size:6.4cqw}
+.duel .du-lane .card.mini .cost{display:none}
 
 .du-board .glow[data-spot],.glow[data-spot]{border:2px solid #e59a1c;box-shadow:0 0 0 3px #ffe08acc;background:#fff3c8d9}
-.hinted[data-spot]::after{content:'';position:absolute;z-index:5;left:calc(50% - 19px);top:4%;width:38px;height:38px;background:var(--ic-hint) center/contain no-repeat;animation:twinkle 1.2s ease-in-out infinite}
+.hinted[data-spot]::after,.du-card.hinted::after{content:'';position:absolute;z-index:5;left:calc(50% - 19px);top:4%;width:38px;height:38px;background:var(--ic-hint) center/contain no-repeat;animation:twinkle 1.2s ease-in-out infinite}
 .du-board.scooting .glow[data-spot]::before{content:'';position:absolute;z-index:4;left:calc(50% - 18px);bottom:6%;width:36px;height:36px;background:var(--ic-scoot) center/contain no-repeat}
 .chosen[data-spot]{border-color:var(--rose);box-shadow:0 0 0 4px #f7a8c8}
 .du-stars{display:grid;grid-template-columns:repeat(3,20px);margin-left:8px}
@@ -61,10 +63,15 @@
 .du-info{flex:none;margin:0;height:57px;box-sizing:border-box;padding:3px 10px;border-radius:16px;background:var(--du-paper);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;line-height:17px;text-align:center}
 .du-info:empty{visibility:hidden}
 .du-info em{font-style:normal;font-weight:800;color:#a3305f}
-.du-hand{flex:none;height:112px;box-sizing:border-box;padding:0 4px 4px;border-radius:18px;background:#fff9f4b0;display:flex;justify-content:center;align-items:flex-end;gap:5px}
-.du-card{width:calc((100% - 20px)/5);max-width:74px;transition:transform .16s}
-.du-card.off{filter:grayscale(.65) brightness(.93)}.du-card.sel{transform:translateY(-10px) scale(1.06);filter:none}
+/* the hand: big cards (--h high). From four on they overlap like a fan and the Hearts move beside the Power, so every number still shows; the picked one comes on top */
+.du-hand{--h:clamp(112px,19dvh,160px);--w:calc((var(--h) - 6px)*.7017);flex:none;height:var(--h);box-sizing:border-box;padding:0 4px 4px;border-radius:18px;background:#fff9f4b0;display:flex;justify-content:center;align-items:flex-end}
+.du-card{position:relative;flex:none;width:var(--w);transition:transform .16s}
+.du-card+.du-card{margin-left:min(6px,calc((100% - var(--n)*var(--w))/(var(--n) - 1)))}
+.du-hand.fan .du-card:not(:last-child):not(.sel) .ht{left:46.5%!important}
+.du-card.off{filter:grayscale(.65) brightness(.93)}.du-card.sel{z-index:3;transform:translateY(-12px) scale(1.06);filter:none}
 .du-card.sel .card{filter:drop-shadow(0 0 5px #f2b84b)}
+.du-card.hinted::after{top:-22px}
+.du-card.hinted .card{filter:drop-shadow(0 0 6px #f2b84b)}
 
 .du-float{position:absolute;z-index:6;left:50%;top:30%;transform:translate(-50%,0);font:900 22px/1 "Trebuchet MS",sans-serif;white-space:nowrap;color:var(--plum);text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 3px #fff;pointer-events:none;animation:dufloat .9s ease-out forwards}
 .du-float.minus{color:#c2436e}.du-float.plus{color:#3d8a5c;font-size:18px}
@@ -92,6 +99,28 @@
 .du-panel .mats img{width:100%;aspect-ratio:3/2;border-radius:7px}
 .du-panel .mats small{font-size:10px}
 .du-panel .matnote{margin:5px 0 8px;font-size:11.5px;opacity:.85}
-.du-panel button{display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:16px;background:#fde3ee;font-weight:800;font-size:15px}
-.du-panel button small{display:block;font-weight:600;opacity:.8}.du-panel .pickdeck{padding:9px}
-.du-panel section button.go{font-size:15px;background:#c25584;color:#fff}
+.du-panel button{display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:16px;background:#fde3ee;font-weight:800;font-size:15px;color:var(--plum)}
+.du-panel button small{display:block;font-weight:600;opacity:.85}
+.du-panel section button.go{background:#c25584;color:#fff;font-size:16px;box-shadow:0 3px 0 #94395f}
+.du-panel section button.slim{min-height:40px;margin-top:4px;font-size:13.5px}
+.du-panel .goline{position:sticky;z-index:6;bottom:-18px;margin:8px -18px -18px;padding:2px 18px 14px;background:linear-gradient(#fff7fb00,var(--cream) 25%)}
+.du-panel .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.du-panel .steps button{margin:0;padding:5px 2px;border:2px solid transparent;font-size:14px;line-height:1.25;color:#a86a12}.du-panel .steps button b{display:block;color:var(--plum)}
+.du-panel .steps button small{color:var(--plum);font-size:11.5px}
+.du-panel section .steps button.on{border-color:var(--rose);background:#fff0c4}
+.du-panel section .locked{opacity:.6;filter:grayscale(.4)}
+.du-panel .fan10{display:flex;padding:8px 0 2px}
+.du-panel .fan10 :is(.pw,.ht,.cost,.name){display:none!important}
+.du-panel .fan10>div{flex:none;width:19%}.du-panel .fan10>div+div{margin-left:-10%}
+.du-panel .care{margin:8px 0 0;padding:6px 10px;border-radius:12px;background:#f4eef4;font-size:13px;font-weight:700}.du-panel .care.good{background:#ffe9ef}
+.du-foecard{display:flex;align-items:center;gap:10px;margin:0 34px 6px 0;text-align:left}
+.du-foecard>img{width:64px;height:64px;object-fit:contain;flex:none}
+.du-panel .du-foecard p{margin:0;padding:7px 11px;border:2px solid #e0a36c;border-radius:4px 16px 16px 16px;background:#fff3df;font-weight:700}
+.du-foecard b{display:block;font-size:11.5px;color:#96551b}
+.du-panel .du-foecard~.score{margin-top:10px}
+.du-panel .hero~.du-foecard{margin-right:0}
+.du-panel .dad{color:#6a47a8}
+.du-panel .gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.du-panel .gifts span{padding:4px 11px;border-radius:14px;background:#fff0c4;font-weight:800}
+.du-panel .matwon{display:grid;justify-items:center;padding:8px;border-radius:16px;background:#f3e6fb;animation:cardpop .5s ease-out}
+.du-panel .matwon img{width:120px;aspect-ratio:3/2;border-radius:10px}.du-panel .matwon p{margin:5px 0 0}
+.du-panel .note{font-weight:700}

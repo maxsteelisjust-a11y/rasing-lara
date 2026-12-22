@@ -1,7 +1,7 @@
 // Content checker (docs/CONTENT_RULES.md section 3): plain Node, no browser, a few seconds. `node tools/check_content.mjs`
 // Exit 1 + a plain list when something is wrong; NOTES (waiting things, off cards without art) never fail it.
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
-// Checks: ids exist · duel decks legal, every card effect and word known to the duel engine, table mats + duel icons · live content never points at off content · items are used only where their `uses` allow · live art exists ·
+// Checks: ids exist · duel decks legal, every visitor has a battle deck and banter, every card effect and word known to the duel engine, table mats + duel icons · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
 import { pathToFileURL } from 'node:url';
@@ -17,6 +17,8 @@ const { FINDS, DIG_LOOT } = await load('src/data/loot.js');
 const { CARDS, STARTER, RARITY } = await load('src/data/cards.js');
 const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL, MATS, ICONS, MARKS } = await load('src/data/duels.js');
 const { KINDS, TARGETS } = await load('src/systems/duel.js');
+const { FOES, STEPS, LESSON } = await load('src/data/duelFoes.js');
+const { BANTER, BANTER_RULES } = await load('src/data/banter.js');
 const { VISITORS } = await load('src/data/visitors.js');
 const { MEETINGS } = await load('src/data/meetings.js');
 const { ZONES } = await load('src/data/zones.js');
@@ -180,6 +182,22 @@ for (const [id, m] of Object.entries(MATS)) {
 }
 for (const [id, key] of Object.entries(ICONS)) art(`duel icon ${id}`, key);
 for (const [mark, id] of Object.entries(MARKS)) if (!ICONS[id]) err(`duel mark ${mark} points at icon "${id}", which does not exist`);
+// the visitors as opponents: every live one has a deck and all their banter, and nobody talks too long for a bubble
+const legal = (from, list, size) => {
+  if (list.length !== size) err(`${from} has ${list.length} cards, not ${size}`);
+  for (const id of new Set(list)) { point(from, 'card', CARDS, id); if (CARDS[id] && list.filter((x) => x === id).length > RARITY[CARDS[id].rarity].limit) err(`${from} has too many "${id}"`); }
+};
+for (const [id] of liveEntries(VISITORS)) { if (!FOES[id]) err(`visitor ${id} has no deck in data/duelFoes.js`); if (!BANTER[id]) err(`visitor ${id} has no lines in data/banter.js`); }
+for (const [id, f] of Object.entries(FOES)) { point('data/duelFoes.js', 'visitor', VISITORS, id); legal(`${id}'s battle deck`, f.cards, RULES.deck); if (!POWERS[f.power]) err(`${id}'s battle deck has unknown hero power "${f.power}"`); if (CARDS[id] && !f.cards.includes(id)) err(`${id}'s battle deck lacks their own card`); }
+for (const s of [...STEPS, LESSON]) if (!LEVELS[s.level]) err(`battle step has unknown level "${s.level}"`);
+legal('the lesson deck lent to Lara', LESSON.deck, RULES.deck); legal('Gojo’s lesson deck', LESSON.cards, LESSON.cards.length);
+for (const t of ['start', 'picked', 'placed', 'hurt', 'late', ...LESSON.order]) if (!LESSON.tips[t]) err(`Gojo's lesson has no tip "${t}"`);
+const wordsIn = (line) => line.split(/[\s*]+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+for (const [id, pools] of Object.entries(BANTER)) for (const moment of Object.keys(BANTER_RULES.mood)) {
+  const min = BANTER_RULES.once.includes(moment) ? 2 : 3;
+  if (!(pools[moment]?.length >= min)) err(`banter ${id}.${moment} needs at least ${min} lines`);
+  for (const line of pools[moment] || []) if (wordsIn(line) > 12) err(`banter ${id}.${moment} is ${wordsIn(line)} words, 12 is the most: "${line}"`);
+}
 const checkEffects = (from, effects = []) => { for (const e of effects) {
   const k = KINDS[e.kind];
   if (!k) err(`${from}: the duel engine does not know the effect "${e.kind}"`);

@@ -1,0 +1,50 @@
+// The visitors as card-battle opponents (docs/CARDS.md §7, §13): data only. A visitor can be battled from FOE_HEARTS friendship hearts (systems/battles.js).
+// Each foe: power (their hero power), cards = ten cards from their own world, their Legendary among them. Everybody has the same three STEPS: beating one
+// opens the next, and Daddy may always pick an easier one again (a Starter Deck manages step 1, the later ones ask for better cards).
+// What they say in a battle is in data/banter.js, what a win gives in economy.js `duels`, which table mat it wins in data/duels.js MATS.
+// A new visitor needs one entry here and one in banter.js. tools/test_duel.mjs plays them all and prints how hard each one is.
+// LESSON = the guided first battle with Gojo: lent cards, few Hearts, and a tip the first time each moment comes (ui/duelTalk.js):
+//   start picked placed = Lara's first turn · hurt late = when it happens · then `order`, one a turn.
+export const FOE_HEARTS = 2;
+
+export const STEPS = [
+  { level: 'gentle', hearts: 10 },
+  { level: 'clever', hearts: 15 },
+  { level: 'tricky', hearts: 17 },
+];
+
+export const FOES = {
+  // Jujutsu Kaisen
+  gojo:    { power: 'moon', cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'panda', 'panda', 'gojo', 'happy_hop', 'cosy_bow'] },
+  mahito:  { power: 'cuddle', cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'toge', 'panda', 'mahito', 'happy_hop', 'cosy_bow'] },
+  // Hazbin Hotel
+  vox:     { power: 'cuddle', cards: ['niffty', 'niffty', 'charlie', 'vaggie', 'husk', 'husk', 'alastor', 'vox', 'cosy_bow', 'cosy_bow'] },
+  // The Amazing Digital Circus. Pierrot has no cards of his own world, so he borrows the ringmaster and hands out presents.
+  pomni:   { power: 'cuddle', cards: ['gangle', 'gangle', 'ragatha', 'ragatha', 'kinger', 'kinger', 'pomni', 'jax', 'warm_cuddle', 'cosy_bow'] },
+  jax:     { power: 'cuddle', cards: ['gangle', 'gangle', 'zooble', 'zooble', 'ragatha', 'jax', 'pomni', 'tickle_time', 'tickle_time', 'happy_hop'] },
+  pierrot: { power: 'cuddle', cards: ['gangle', 'gangle', 'ragatha', 'kinger', 'zooble', 'caine', 'pierrot', 'cosy_bow', 'cosy_bow', 'jingle_bell'] },
+  // SMG4
+  smg4:    { power: 'cuddle', cards: ['tari', 'tari', 'luigi', 'luigi', 'meggy', 'meggy', 'smg4', 'happy_hop', 'happy_hop', 'jingle_bell'] },
+};
+
+export const LESSON = {
+  who: 'gojo', level: 'gentle', hearts: 10, power: 'cuddle',
+  cards: ['tari', 'niffty', 'gangle', 'gangle', 'luigi', 'luigi', 'kinger', 'cosy_bow'],
+  deck: ['tari', 'tari', 'niffty', 'niffty', 'luigi', 'luigi', 'yuji', 'megumi', 'happy_hop', 'cosy_bow'],      // lent to Lara, so the tips always fit
+  title: 'Lesson with Gojo',
+  intro: 'Card battles, kiddo. I’m unbeatable, so I’ll hold back. A lot.',
+  note: 'Gojo lends Lara a deck. After this lesson, friends with 2 hearts can be battled.',
+  tips: {
+    start: 'Tap the glowing card, kiddo. The ★ on it is the price.',
+    picked: 'Now tap a glowing lane. That’s where it stands and fights.',
+    placed: 'Look at you! Press End turn: your friends attack straight across.',
+    hurt: 'You took a hit. Good Girl! heals 2 for one ★. Use it.',
+    late: 'Sudden Death is next. Everybody starts losing 💗. So finish me. Try.',
+    lanes: 'Empty lane across? The hit lands on the hero. Block mine. Hit me.',
+    scoot: 'Once a turn a friend can scoot. Tap it, then another lane.',
+    hold: 'Hold any card to see it big. Stuck? 💡 Hint knows things.',
+  },
+  order: ['lanes', 'scoot', 'hold'],
+  won: 'You beat me. Me! I was holding back. Obviously. …Good girl.',
+  lost: 'I won. Shocking, I know. Lesson passed anyway. Go bother the others.',
+};

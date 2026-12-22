@@ -1,15 +1,21 @@
 // Talking with a visitor (bus 'visitor:talk' from scenes/visitors.js): the dialogue panel with Chat, Gift, their
 // activity, their quest and Bye; heart scenes play when a new heart is reached (their card gift is revealed by
 // ui/cardReveal.js). Lara waits beside them while they talk. Logic in systems/friends.js, words in data/visitors.js.
+// Card battles start here too: "Card battle" in the talk, or bus 'battle:open' { id, back } from the Journal (then a heart scene may follow, or it opens the Journal again).
 import { bus } from '../core/bus.js';
 import { state } from '../core/state.js';
 import { scenes } from '../core/scenes.js';
 import { fridge } from '../systems/fridge.js';
 import { friends } from '../systems/friends.js';
+import { battles } from '../systems/battles.js';
 import { VISITORS, FRIENDSHIP, MOODS } from '../data/visitors.js';
+import { LESSON, FOE_HEARTS } from '../data/duelFoes.js';
+import { MENU } from '../data/duels.js';
 import { FOODS } from '../data/food.js';
 import { canUse, liveIds } from '../core/content.js';
 import { openPanel, closePanel, say, choose, setHearts } from './dialogue.js';
+import { openBattle, openLesson } from './duelMenu.js';
+import { openJournal } from './journal.js';
 import { addNote } from './notes.js';
 import { toast } from './toast.js';
 
@@ -17,6 +23,7 @@ const HOLD = { talk: true };   // brain plan owner while talking
 
 export function initVisitorTalk() {
   bus.on('visitor:talk', ({ id, done }) => talk(id).finally(done));
+  bus.on('battle:open', fromJournal);
   bus.on('meeting:done', ({ note }) => { if (note) addNote('✨', note); });
   bus.on('friend:heart', ({ id, hearts }) => addNote('💗', `${VISITORS[id].name} and Lara: ${hearts} heart${hearts === 1 ? '' : 's'} of friendship!`));
 }
@@ -36,7 +43,7 @@ async function scenesOf(id, list) {
   for (const s of list) {
     await say(s.lines, MOODS.heart);
     setHearts(friends.hearts(id), FRIENDSHIP.max);
-    finds.push(...friends.rewardScene(s));
+    finds.push(...s.finds);
   }
   if (!finds.length) return false;
   closePanel();
@@ -44,10 +51,31 @@ async function scenesOf(id, list) {
   return true;
 }
 
+function panelFor(id) {
+  const v = VISITORS[id];
+  openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max });
+}
+
+// ---- card battles (ui/duelMenu.js) ----
+const isLesson = (id) => id === 'lesson' || (id === LESSON.who && !battles.lessonDone());
+const battle = (id) => (isLesson(id) ? openLesson() : openBattle(id));
+/** The battle button in the talk: always there, so Daddy sees what comes with more hearts. */
+function battleOption(id) {
+  if (isLesson(id)) return { id: 'battle', label: '🃏 Learn card battles', note: 'New!', hot: true };
+  const why = battles.blocked(id);
+  return { id: 'battle', label: '⚔️ Card battle', off: !!why, note: why === 'hearts' ? `${FOE_HEARTS} ♥` : why === 'lesson' ? MENU.blocked.lesson : '' };
+}
+async function fromJournal({ id, back }) {
+  const reached = await battle(id);
+  if (!reached.length) return openJournal(back);
+  panelFor(id);
+  if (!await scenesOf(id, reached)) closePanel();
+}
+
 async function talk(id) {
   const v = VISITORS[id];
   hold(true);
-  openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max });
+  panelFor(id);
   const room = scenes.room();
   try {
     room?.visitors.pose(id, 'wave', 1500);
@@ -61,6 +89,7 @@ async function talk(id) {
         { id: 'chat', label: '💬 Chat', off: friends.of(id).talkDay === state.clock.day },
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
         v.play && { id: 'play', label: `🔮 ${v.play.label}`, off: !friends.canPlay(id) },
+        battles.ids().includes(id) && battleOption(id),
         q && { id: 'quest', label: `📜 ${q.title}`, note: qs === 'new' ? 'New!' : qs === 'ready' ? 'Done!' : 'In progress', hot: qs !== 'active' },
         { id: 'bye', label: '👋 Bye' },
       ].filter(Boolean);
@@ -95,10 +124,19 @@ async function talk(id) {
         await room?.visitors.playOrb(id);
         const s = friends.played(id);
         hold(true);
-        openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max });
+        panelFor(id);
         room?.visitors.pose(id, 'playDone', 2400);
         await say([friends.line(id, 'playDone')], MOODS.playDone);
         if (await scenesOf(id, s)) return;
+      }
+      if (pick === 'battle') {
+        const why = isLesson(id) ? null : battles.blocked(id);
+        if (why) { await say([why === 'hearts' ? MENU.blocked.heartsLine(FOE_HEARTS) : MENU.blocked.lessonLine]); continue; }
+        closePanel();
+        const reached = await battle(id);
+        hold(true);
+        panelFor(id);
+        if (await scenesOf(id, reached)) return;
       }
       if (pick === 'quest') {
         if (qs === 'new') {
