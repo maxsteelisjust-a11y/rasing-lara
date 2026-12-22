@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · World Gift cards and Friend Pack art
+Did: staged four Gift card pictures (Gojo's blindfold, Alastor's vintage microphone, Gangle's comedy mask, SMG4's blue cap), plus a matching closed and torn-open Friend Pack with linked hearts, in `assets/incoming/card_addons/`.
+Tested: inspected both source sheets and verified all four 512x512 illustrations and two transparent 256x256 wrappers. Wrapper size matches existing pack. Art only; not tested in-game.
+For Claude: README maps each file for CARDS §14. Tick the two Card add-ons wishlist items after processing. No active content, game code or manifest changed.
+Art needed: none for the Card add-ons block.
+
 ## 2026-12-22 · Claude · Card battles are in the real game (B2)
 Did: Journal → Cards has three tabs: Binder, Decks (3 decks, Auto-fill, hero power), Battle. Gojo's guided lesson comes first (can be skipped), then every visitor with 2 hearts can be battled with a deck of their own world, in three steps (Gentle, Clever, Tricky). Also from the Visitors page and from talking to a visitor. Small coins + friendship, soft treat for a loss, +2 Hearts when no need is low, mats won by beating that world's visitor. Every visitor trash-talks in their own voice, Daddy cheers. Hand cards much bigger; hold any card to see it, also mid-battle. Save v21. A visitor's card from a heart scene is now handed over at once.
 Tested: duel test (now plays the lesson + every visitor at every step), content checker (now checks decks, banter, lesson), save migration (v20, v21, broken saves); whole battles at 360x820 and 412x880, hand check at 360x640; 0 errors.

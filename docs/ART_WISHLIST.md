@@ -193,5 +193,5 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 
 
 ## Card add-ons (owner yes 22 Dec 2026, CARDS.md §14)
-- [ ] 4 Gift card pictures, 512x512, same style as `art_jingle_bell`: Gojo's blindfold, Alastor's vintage microphone, Gangle's comedy mask, SMG4's blue cap.
-- [ ] 1 Friend Pack wrapper (closed + torn open), pastel, for the card pack reveal.
+- [ ] 4 Gift card pictures, 512x512, same style as `art_jingle_bell`: Gojo's blindfold, Alastor's vintage microphone, Gangle's comedy mask, SMG4's blue cap. — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/card_addons/`; Claude to process.
+- [ ] 1 Friend Pack wrapper (closed + torn open), pastel, for the card pack reveal. — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/card_addons/`; Claude to process.
