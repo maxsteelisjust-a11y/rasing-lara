@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Grinch + Max visitor source art
+Did: Owner chose the How the Grinch Stole Christmas movie look. Made a soft Light-Lara adaptation (original cosy sweater/scarf for regular Grinch, red Santa outfit for Christmas only). Staged six PNGs in assets/incoming/grinch_max/: three 1254×1254 pose sheets (12 Grinch, 6 Max); 1774×887 eight-head atlas; 1254×1254 portraits/duo/Max antler sit atlas; 1774×887 two-square Legendary card art sheet. README maps every cell. Board and wishlist updated. No game code, active artwork or manifest changed.
+Tested: Counted and checked source poses visually, verified PNG dimensions, alpha channel presence and matching Git blob hashes. No in-game testing, as sources are not integrated.
+Open: First Grinch render was rejected by the image tool; the staged fully clothed winter adaptation is the supplied look. Source sheets need alpha-fringe/speck cleanup, careful crops around hair, sack and Max's running tail, and pose registration. Later heart scenes/plush not requested.
+For Claude: Read assets/incoming/grinch_max/README.md. Slice and process the art, resize heads to 128×128 and cards to 512×512, then integrate per CHARACTER/DESIGN/CARDS rules and board order. Keep Santa costume and Max's antler sit event-only. Do not treat source art as already live.
+Art needed: none for this requested source batch.
+
 ## 2026-12-22 · Claude (chat) · Whole-repo consistency audit (docs only)
 Did: checked counts, phone sizes, tone, model advice, card references and task order across all docs. Fixed: test order now 360x820 first everywhere (AGENTS, TEAM, PARK_PLAN); "friend's" Wave 10 wording; helpers told the tone and art-on-request rules (AGENTS); WORKFLOW model table now matches the director rule (Sonnet default, Opus High only for engines); starter deck and old art list notes point to the character swap; board order set: integrate backgrounds, then potty, then small UI fixes.
 For Claude (Code): follow the board order. For Astra: read AGENTS.md again, it has two new lines.

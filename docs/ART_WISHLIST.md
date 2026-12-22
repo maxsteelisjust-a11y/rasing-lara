@@ -115,7 +115,8 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [ ] Separate props: vendor cart (so it can be a shop spot), lantern post, circus drum x2, red carpet, hanging bunting, balloon bunch; and a closed-eye-free Pierrot pantomime set later.
 - [x] Meeting event art: a grumpy goose (cute, not scary), a missing-toy clue (paw prints), TV static face frame for Vox. Goose and Vox TV source staged in the E4b meeting folder; paw-print clue not redrawn in this batch. — **processed 21 Dec 2026, in the game.**
 
-## Grinch + Max (owner request 22 Dec 2026; duo visitors, the Grinch plays Santa; NOT requested from Astra yet, wait for the owner; see docs/CHARACTERS.md 8 and 9)
+## Grinch + Max (owner request 22 Dec 2026; duo visitors, the Grinch plays Santa; source staged 22 Dec; see docs/CHARACTERS.md 8 and 9)
+- [x] **SOURCE STAGED (Astra, 22 Dec):** all 12 Grinch poses, 6 Max poses plus antler sit, 8 heads, solo portraits, duo and two Legendary card tiles in `assets/incoming/grinch_max/`. See README for cell order, alpha cleanup and 128/512 px export sizes. Claude to process; later heart scenes and plush remain open.
 Half a pose pass for the Grinch (the owner does not want the full 18). Same pixel-art style, scale, outline and sheet format as the other visitors (1254x1254 transparent PNG, 3 columns x 2 rows, one pose per cell, same ground line, no text).
 - **Grinch standard poses (9):** idle, talk, happy (smug grin), angry, laugh (a nasty little chuckle), give a gift, gift LIKED (grudging), gift DISLIKED (scoff), sit and sulk. **Event poses (3), only for the Christmas scene:** sneaking with a sack, idle in a lopsided Santa coat and hat, give a gift in the Santa coat. 12 poses = 2 sheets.
 - **Max (6 poses, 1 sheet):** sit, happy tail wag, droopy and sad, head tilt, trot or run, curled asleep. Plus reindeer antlers on the sit pose (event version). Max is small, scruffy, very expressive; he never talks.
