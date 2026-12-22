@@ -95,15 +95,15 @@ export class RoomBackdrop {
     return Phaser.Display.Color.GetColor(...ch);
   }
 
-  /** night 0..1 and the day/night tint colour from the clock. */
-  applySky(night, tint) {
-    if (night === this.night && tint === this.tintColor) return;
-    this.night = night; this.tintColor = tint;
+  /** night 0..1 and the day/night tint colour from the clock; hush = how much of the lantern glow is put out (bedtime). */
+  applySky(night, tint, hush = 0) {
+    if (night === this.night && tint === this.tintColor && hush === this.hush) return;
+    this.night = night; this.tintColor = tint; this.hush = hush;
     this.nightBg.setAlpha(night);
     for (const g of this.edges[1]) g.setAlpha(night);
     this.tint.setFillStyle(this.shellLight(night, tint), 1);
     // Lanterns sit on the walls, under furniture and Lara, so their glow never haloes a prop.
-    for (const g of this.glows) g.setAlpha(Math.max(0, night - 0.15) * (g.getData('soft') ? 0.45 : 0.85));
+    for (const g of this.glows) g.setAlpha(Math.max(0, night - 0.15) * (g.getData('soft') ? 0.45 : 0.85) * (1 - hush));
     for (const b of this.beams) b.setAlpha(Math.max(0, 1 - night * 1.6) * b.getData('a'));
     if (this.motes) this.motes.frequency = night > 0.6 ? -1 : 800;
     if (this.petals) this.petals.frequency = night > 0.6 ? -1 : 900;

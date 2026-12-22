@@ -50,6 +50,7 @@ export const skills = {
       const ups = this.addXp(id, xpFor(stars));
       for (const [k, v] of Object.entries(TRAIN.gain)) needs.add(k, v);
       onEnd?.({ stars, ups, level: this.level(id) });
+      bus.emit('train:done', { id });
       bus.emit('save:now');
     };
     const started = startMinigame(def.game, {

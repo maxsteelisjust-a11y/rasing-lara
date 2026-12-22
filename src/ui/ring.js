@@ -1,5 +1,5 @@
 // Tap Lara: a small arc of round buttons over her head (data/ring.js): Pet (a happy hop, or Wake while she
-// sleeps), Cuddle, Treat (the first snack from TREATS in the fridge, else the Market) and Talk (the talk box).
+// sleeps), Cuddle, Praise (Daddy says good girl, actors/petting.js), Treat (the first snack from TREATS in the fridge, else the Market) and Talk (the talk box).
 // She stops and tilts her head while it is open; the ring follows her, and closes after a pick, on a tap
 // anywhere else, when a sheet opens or by itself.
 import { bus } from '../core/bus.js';
@@ -16,8 +16,8 @@ import { favouriteToy } from '../actors/toyPlay.js';
 import { toast } from './toast.js';
 import { iconHtml } from './icon.js';
 
-const RADIUS = 100;                      // CSS px from the middle of the arc
-const ARC = [-165, -15];                 // degrees the buttons spread over, 0 = right, -90 = straight up
+const RADIUS = 108;                      // CSS px from the middle of the arc
+const ARC = [-180, 0];                   // degrees the buttons spread over, 0 = right, -90 = straight up
 const EDGE = 34;                         // keep buttons this far inside the screen
 
 let el = null, timer = null, raf = null;
@@ -58,7 +58,8 @@ function place() {
   if (!el || !room?.lara) return;
   const L = room.lara, head = room.screenPoint(L.headPoint());
   const w = el.parentElement.clientWidth, h = el.parentElement.clientHeight;
-  const cx = head.x, cy = head.y + RADIUS * 0.55;
+  const side = Math.min(w / 2, RADIUS + EDGE);                     // the whole arc stays on screen, so buttons never pile up
+  const cx = Math.min(w - side, Math.max(side, head.x)), cy = head.y + RADIUS * 0.55;
   el.querySelectorAll('button').forEach((b, i) => {
     const n = RING.length, deg = ARC[0] + ((ARC[1] - ARC[0]) * i) / Math.max(1, n - 1);
     const a = (deg * Math.PI) / 180;
@@ -80,6 +81,7 @@ function act(id, room) {
   const { brain } = room;
   if (id === 'pet') brain.onTap();
   else if (id === 'cuddle') brain.cuddle();
+  else if (id === 'praise') room.petting.praise();
   else if (id === 'talk') openTalk();
   else if (id === 'play') {
     const toy = favouriteToy();

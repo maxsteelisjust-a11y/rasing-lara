@@ -2,7 +2,7 @@
 // (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
-// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js; meeting events in meetingScene.js; ways out to the next room in roomExits.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
+// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js; meeting events in meetingScene.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -10,6 +10,8 @@ import { bus } from '../core/bus.js';
 import { hear } from '../actors/listen.js';
 import { PlushShelf } from './plushShelf.js';
 import { RoomLamp } from './roomLamp.js';
+import { RoomBedtime } from './roomBedtime.js';
+import { DreamBubble } from './dreamBubble.js';
 import { RoomExits } from './roomExits.js';
 import { RoomCare } from './roomCare.js';
 import { RoomPotty } from './roomPotty.js';
@@ -27,6 +29,7 @@ import { isOn } from '../core/content.js';
 import { Lara } from '../actors/Lara.js';
 import { Brain } from '../actors/brain.js';
 import { ToyPlay } from '../actors/toyPlay.js';
+import { Petting } from '../actors/petting.js';
 import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
 import { RoomBackdrop } from './roomBackdrop.js';
@@ -73,6 +76,9 @@ export class RoomScene extends Phaser.Scene {
     this.lara.setWear(state.lara.wear);
     this.lara.setLaraSize(state.settings.laraSize);
     this.brain = new Brain(this, this.lara, this);
+    this.petting = new Petting(this);
+    this.bedtime = new RoomBedtime(this);
+    this.dreams = new DreamBubble(this);
     this.touch = new RoomInput(this);
     this.play = new ToyPlay(this);
     this.care = new RoomCare(this);
@@ -196,11 +202,12 @@ export class RoomScene extends Phaser.Scene {
   }
 
   applySky() {
-    const { night, tint } = this.room.sky || clock.sky();   // a zone with one fixed lighting (the circus) skips the clock
-    this.backdrop.applySky(night, tint);
+    const sky = this.room.sky || clock.sky();   // a zone with one fixed lighting (the circus) skips the clock
+    const { night, tint, hush } = this.bedtime.light(sky);   // lights out in the bedroom
+    this.backdrop.applySky(night, tint, hush);
     this.props.tint(tint);
     this.plush.tint(tint);
-    this.lamp.update(night);
+    this.lamp.update(sky.night);
     // Lara gets part of the room's light (LOOK.roomTint) times the room's own colour, plus a warm rim.
     const lit = mix(0xffffff, tint, LOOK.roomTint);
     const rim = LOOK.rim.day + (LOOK.rim.night - LOOK.rim.day) * night;
@@ -209,10 +216,13 @@ export class RoomScene extends Phaser.Scene {
 
   update(_t, dt) {
     if (this.leaving) return;
+    this.bedtime.update(dt);
     this.applySky();
     this.touch.update();
     this.exits.update();
     this.brain.update(dt);
+    this.petting.update(dt);
+    this.dreams.update(dt);
     this.play.update();
     this.bowls.update(dt);
     this.needBubble.update(_t);

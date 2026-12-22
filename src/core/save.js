@@ -17,6 +17,7 @@ import { FOES, STEPS } from '../data/duelFoes.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
 import { MEETINGS } from '../data/meetings.js';
+import { DREAMS, MEMORY_KEEP } from '../data/bedtime.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
@@ -195,6 +196,13 @@ const MIGRATIONS = {
     d.version = 22;
     return d;
   },
+  // v23: bedtime with the lamp and dreams: lights on, nothing remembered yet.
+  22: (d) => {
+    if (d.lara) d.lara.lightsOut = false;
+    d.memories = [];
+    d.version = 23;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -232,6 +240,8 @@ function sanitize() {
   if (!Number.isFinite(state.stats.digs)) state.stats.digs = 0;
   state.meetings.done = [...new Set((Array.isArray(state.meetings.done) ? state.meetings.done : []).filter((id) => MEETINGS[id]))];
   for (const [id, v] of Object.entries(state.lara.toyLove)) if (!TOYS[id] || !Number.isFinite(v)) delete state.lara.toyLove[id];
+  state.lara.lightsOut = state.lara.lightsOut === true;
+  state.memories = (Array.isArray(state.memories) ? state.memories : []).filter((m) => isObj(m) && DREAMS[m.id] && Number.isFinite(m.day)).slice(0, MEMORY_KEEP);
   if (!isObj(state.home)) state.home = {};
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];
   if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
@@ -304,6 +314,7 @@ export function catchUp(realMinutes) {
     left -= step;
   }
   state.lara.activity = clock.isBedtime() ? 'sleeping' : 'awake';
+  if (state.lara.activity === 'awake') state.lara.lightsOut = false;
   return { awayMin: realMinutes, newDays: state.clock.day - startDay };
 }
 

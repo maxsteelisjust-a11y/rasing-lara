@@ -26,6 +26,7 @@ import { initTraining } from './ui/training.js';
 import { initCardReveal } from './ui/cardReveal.js';
 import { initVisitorTalk } from './ui/visitorTalk.js';
 import { initWallet } from './systems/wallet.js';
+import { initMemories } from './systems/memories.js';
 
 const away = loadGame();
 initHud();
@@ -45,6 +46,7 @@ initTraining();
 initCardReveal();
 initVisitorTalk();
 initWallet();
+initMemories();
 startAutosave();
 
 // The canvas has the same shape as the screen (720 wide, as tall as needed) so the room fills it.

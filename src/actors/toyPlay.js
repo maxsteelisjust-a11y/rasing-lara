@@ -150,6 +150,7 @@ export class ToyPlay {
   finish(tok, cfg, share = 1) {
     if (!this.live(tok)) return;
     for (const [k, v] of Object.entries(cfg.gain)) needs.add(k, v * share);
+    bus.emit('toy:played', this.id);
     (state.lara.toyLove ||= {})[this.id] = (state.lara.toyLove[this.id] || 0) + cfg.love * share;
     this.mode = null;
     this.token = null;

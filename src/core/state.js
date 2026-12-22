@@ -8,7 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 22;
+export const SAVE_VERSION = 23;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -23,6 +23,7 @@ export function freshState() {
       age: 'puppy',                 // egg | puppy | young | grown | awakened
       needs: Object.fromEntries(Object.entries(NEEDS).map(([k, n]) => [k, n.start])),
       activity: 'awake',            // awake | sleeping
+      lightsOut: false,             // Daddy put the lamp out for bedtime (scenes/roomBedtime.js)
       x: 360, y: 640, facing: 1,    // where she was in the room
       wear: { fur: null, neck: 'collar12', charm: null, head: null },
       toyLove: {},                  // fondness each toy gained from play
@@ -48,6 +49,7 @@ export function freshState() {
     // on first tap; zoom = share of the room's width on screen (data/camera.js); laraSize = test slider (null = SIZE.base)
     place: 'bedroom',
     unlocked: { rooms: ['bedroom'] },
+    memories: [],                       // what happened lately, for her dreams: { id, key, day } (systems/memories.js)
     notes: [],                          // bell notifications, newest first
     notesSeen: 0,                       // time Daddy last opened the bell
     stats: { pets: 0, taps: 0, digs: 0, started: Date.now() },

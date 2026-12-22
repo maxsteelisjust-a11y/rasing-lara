@@ -84,3 +84,7 @@
   `tools/check_content.mjs` passes. The game plays the same (binder still 19 cards). Odd uses listed in docs/CONTENT_RULES.md §5. Card swap + new gifts stay off.
 - Potty (22 Dec 2026, Claude): toilet in the bathroom, `systems/potty.js` + `scenes/roomPotty.js`; tap the toilet / dock Potty / Care sheet; Daddy coaches (lilac bubbles), refill + small bonus, gentle oops at 0. Placeholder pose (idle on the seat). Numbers `ECONOMY.potty`.
 - Small UI fixes (22 Dec 2026, Claude): visitors fade out during a meeting, Journal 7 tabs (open tab shows its name), no Fast-forward row, minigame gauge clear of Lara's corner picture, meadow sign "opens later", Cards dock uses the binder picture.
+- Grinch + Max + Christmas, built but **OFF** (22 Dec 2026, Claude): Astra's art processed (`visitors/grinch*` 12 poses, `max*` 7, heads, portraits, duo, `cards/art_grinch|max`). One switch `CHRISTMAS_OFF` in `data/seasons.js`
+  hides all of it: visitors grinch + max (quests, hearts, plush), the 2 Legendary Duo cards, 3 dress-up pieces, the lounge tree slot (`season: 'christmas'`), park snow, and 2 meetings (`grinch_christmas` from 24 Dec to 6 Jan,
+  `grinch_bench` the rest of the year). `systems/seasons.js` = today's season; meetings take `season` / `offSeason`, results `acc`. Tree, scarf, hat, antlers, plush use placeholder pictures. Checker now also reads off visitors.
+  Game plays the same with it off (binder 19, toys 12). To go live: flip `CHRISTMAS_OFF`, owner says go.

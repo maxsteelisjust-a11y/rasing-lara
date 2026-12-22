@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Petting and bedtime
+Did: stroking now knows where Daddy's finger is: head pats, ear scratches, chin lift, belly rub (she rolls over) and tail (she jumps and looks round; a tap on the tail too). Daddy praises her after a good petting, from a new Praise button in the tap ring, or when you type "good girl". The bedroom lamp is now bedtime: tap it, the room dims, Daddy says good night, she goes to bed, and thought clouds show things from her day. Holding a finger on her while she sleeps fills a little ring = cuddle bonus. Tap the lamp again to wake her. The lamp no longer works as a plain on/off switch by day. Save v23.
+Tested: content checker, duel test, save migration (new v23 cases), the single-file phone build. Played through at 360x820 and 412x880 with real finger strokes and taps; petting spots checked over every pose picture.
+Open: not tried on a real phone. If furniture stands in front of her tail (the lamp can), a tap there goes to the furniture. Some dreams still use an emoji for their picture.
+For Claude: a new pose needs a row in `ZONE_SHAPES` (`data/petting.js`, else it counts as sitting); a new kind of dream = a row in `data/bedtime.js` + a line in `systems/memories.js`.
+Art needed: one Praise button icon; optional startled, ear-scratch and happy-sleeping poses (ART_WISHLIST "Petting and bedtime").
+
 ## 2026-12-22 · Claude · Cards feel special
 Did: the four world Gift cards are live (digs, packs, and in the visitors' own decks). Every friend card lands in its own way, with its own little effect and a short own-voice line. Card reveals grow with rarity: a Legendary waits, trembles, spins and rains stars. Friend Packs in the binder (60 coins, 3 a day, always a Rare or better, every 10th a sure Epic). Copies above the deck limit are now kept as spares and traded in the binder, one card or all at once (before, they became coins by themselves). Clever and Tricky eased with fewer Hearts for Gojo, Mahito and Pierrot. On short phones a taunt now sits beside the visitor's face. Save v22.
 Tested: duel test, content checker (now also checks effects, lines, reveals, and rolls 2000 packs), save migration (v21, v22 and a broken pack counter). At 360x820 and 412x880: packs, trading and reveals tapped through and a whole battle each; one more battle at 360x640. Taunts covered no lane; 0 errors. With a small collection (12 finds, a computer playing Lara) Clever / Tricky are won: Gojo 67 / 44%, Mahito 61 / 28%, Pierrot 57 / 37%, the others 66 to 90 / 39 to 61%.

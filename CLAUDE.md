@@ -45,12 +45,12 @@ src/core/             state, save, clock (day/night), event bus, asset loader, s
 src/systems/          seasons (today's season, data/seasons.js: the one Christmas switch), needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
                       spares, trading), packs (Friend Packs), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
-                      (meeting triggers + results), potty (trip, reward, oops), duel (card duel rules, pure) + duelAI (opponents, Hint), decks (3 decks, Auto-fill), battles (who can be battled, steps, mats, payouts), cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`); later: aging, garden, shop…
+                      (meeting triggers + results), potty (trip, reward, oops), memories (today, for her dreams), duel (card duel rules, pure) + duelAI (opponents, Hint), decks (3 decks, Auto-fill), battles (who can be battled, steps, mats, payouts), cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`); later: aging, garden, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
-                      outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
+                      outline + rim light + shadow, brain.js = her behaviour, petting.js = petting spots, praise, sleeping cuddle, toyPlay.js = toy games
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
                       next room slides in) + roomCamera, roomInput (touch), roomProps (furniture in slots),
-                      roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBowls, roomPotty (potty trip + oops),
+                      roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBedtime (lights out) + dreamBubble, roomBowls, roomPotty (potty trip + oops),
                       roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara),
                       digSpots (sparkle crack outside), digAction (tap-to-dig), visitors (friends in a zone),
                       meetingScene (first-meeting scenes); the Moonlit Circus (Tent Gate + Stage) are room-shaped zones in data/zones.js;
@@ -92,10 +92,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Grinch + Max + Christmas, built but **OFF** (22 Dec 2026, Claude): Astra's art processed (`visitors/grinch*` 12 poses, `max*` 7, heads, portraits, duo, `cards/art_grinch|max`). One switch `CHRISTMAS_OFF` in `data/seasons.js`
-  hides all of it: visitors grinch + max (quests, hearts, plush), the 2 Legendary Duo cards, 3 dress-up pieces, the lounge tree slot (`season: 'christmas'`), park snow, and 2 meetings (`grinch_christmas` from 24 Dec to 6 Jan,
-  `grinch_bench` the rest of the year). `systems/seasons.js` = today's season; meetings take `season` / `offSeason`, results `acc`. Tree, scarf, hat, antlers, plush use placeholder pictures. Checker now also reads off visitors.
-  Game plays the same with it off (binder 19, toys 12). To go live: flip `CHRISTMAS_OFF`, owner says go.
 - Room safe zone (22 Dec 2026, Claude): rule in docs/ROOM_LAYOUT.md, checked by `tools/check_content.mjs` through `core/layout.js` (numbers `SAFE` in data/roomFit.js; manifest now stores each picture's `ink` box): everything tappable fully on screen (camera centred + at home), no tappable overlaps (signs swept over the camera, any dig spot, visitors by hours), clear of bar + dock, every Decorate option tried.
   Fixed by data only: bedroom bed/lamp/basket + Lounge sign (up beside the arch), lounge plush shelf + edge signs, kitchen signs, bathroom tub; park re-laid (5 dig spots, 7 visitor spots, burrow smaller + moved, kit moved, Town/Meadow signs up; Mahito's meeting follows the burrow); a few Decorate pieces made smaller (burrow, tunnel, poles, signpost, crate den).
 - Card swap (22 Dec 2026, Claude): owner's go. **17 character cards are live** (Jujutsu Kaisen, Hazbin, Digital Circus, SMG4), the 8 animal cards are gone; save **v18** moves owned copies (counts kept), **v19** hands out the new gift card for every visitor gift already claimed. Visitor gifts: Gojo Panda + Alastor (for now), Mahito Toge, Vox Husk, SMG4 Meggy, Pierrot Caine.
@@ -112,5 +108,8 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Cards feel special (22 Dec 2026, Claude): 4 world Gift cards live (Blindfold with the new word **Infinity**, Microphone, Comedy Mask, Blue Cap; binder 37, in the visitors' decks too). Every friend has an own effect + line when played
   (`data/cardMoments.js`, `ui/cardMoment.js`), reveals grow with rarity (`data/reveals.js`, `ui/cardReveal.js`), **Friend Packs** in the binder (`systems/packs.js`, `ECONOMY.packs`: 60 coins, 3 a day), spare copies are kept and
   traded in the binder. Clever + Tricky eased (`hearts` per visitor in `data/duelFoes.js`; the duel test now demands about half / 1 in 4 with a small collection). Taunts never cover a lane. Save **v22**. Tested 360x820, 412x880, 360x640.
+- Petting and bedtime (22 Dec 2026, Claude): stroke her head, ears, chin, belly (she rolls over) or tail (startled); spots per pose in `data/petting.js`, behaviour `actors/petting.js`. Daddy praises her (after a good petting,
+  the new Praise ring button, or "good girl" in Talk). Bedroom lamp = lights out: room dims, she goes to bed, dream bubbles show today (`systems/memories.js`, `data/bedtime.js`), hold a finger on her = cuddle bonus. Save **v23**.
+  Christmas still off (flip `CHRISTMAS_OFF` when the owner says). Tested 360x820 + 412x880 in headless Chrome, not yet on the real phone.
 - Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

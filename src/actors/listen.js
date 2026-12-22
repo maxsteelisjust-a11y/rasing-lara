@@ -9,6 +9,7 @@ export function hear(room, text) {
   const { brain, lara } = room;
   const cmd = understand(text);
   if (!cmd) { lara.say(pick(brain.sleeping ? ASLEEP : UNKNOWN)); return; }
+  if (brain.sleeping && cmd.id === 'praise') { room.petting.praise(); return; }   // Daddy whispers it
   if (brain.sleeping && cmd.id !== 'wake') { lara.say(pick(ASLEEP), 1600); return; }
   const reply = pick(cmd.reply);
   switch (cmd.id) {
@@ -22,6 +23,6 @@ export function hear(room, text) {
       break;
     }
     case 'sit': lara.say(reply); brain.setPlan([{ pose: 'idle', ms: 7000 }]); break;
-    case 'praise': lara.say(reply); lara.hop(30); room.fx('belly_hearts', lara); navigator.vibrate?.(12); break;
+    case 'praise': room.petting.praise({ reply }); break;
   }
 }

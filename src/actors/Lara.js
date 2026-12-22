@@ -167,7 +167,7 @@ export class Lara extends Phaser.GameObjects.Container {
   /** A squash-and-stretch hop. */
   hop(height = 40) {
     this.scene.tweens.killTweensOf(this.hopper);
-    this.hopper.setPosition(0, 0).setScale(1);
+    this.hopper.setPosition(0, 0).setScale(1).setAngle(0);
     this.scene.tweens.chain({ targets: this.hopper, tweens: [
       { scaleX: 1.12, scaleY: 0.88, duration: 90, ease: 'Quad.easeOut' },
       { scaleX: 0.94, scaleY: 1.08, y: -height, duration: 170, ease: 'Quad.easeOut' },
@@ -175,6 +175,19 @@ export class Lara extends Phaser.GameObjects.Container {
     ] });
     const s = this.shadow.scaleX;
     this.scene.tweens.add({ targets: this.shadow, scaleX: s * 0.75, scaleY: s * 0.75, duration: 260, yoyo: true, ease: 'Quad.easeOut' });
+  }
+
+  /** A little tilt of her whole body and back (an ear or chin scratch, a belly wiggle). */
+  lean(deg) {
+    if (this.scene.tweens.isTweening(this.hopper)) return;
+    this.scene.tweens.add({ targets: this.hopper, angle: deg, duration: 150, yoyo: true, ease: 'Sine.easeInOut' });
+  }
+
+  /** Flop over onto her back for a belly rub. */
+  roll() {
+    this.scene.tweens.killTweensOf(this.hopper);
+    this.hopper.setPosition(0, -26).setScale(0.9, 1.1).setAngle(-24);
+    this.scene.tweens.add({ targets: this.hopper, y: 0, scaleX: 1, scaleY: 1, angle: 0, duration: 420, ease: 'Back.easeOut' });
   }
 
   /** Tiny squish, used while being stroked. */

@@ -1,5 +1,6 @@
 // Room touch: tap the floor = Lara walks there, hold the floor = she follows Daddy's finger (the dock fades while
-// steering: bus 'steer'), tap Lara = her action ring (ui/ring.js), stroke Lara = petting, tap a prop with an action
+// steering: bus 'steer'), tap Lara = her action ring (ui/ring.js; on her tail = startled), stroke Lara = petting the spot the
+// stroke started on (actors/petting.js), hold on her while she sleeps = cuddle, tap a prop with an action
 // (e.g. the toy basket) = that action, press and hold a piece of furniture still = its Decorate tab. Pointing past
 // the floor's left or right edge tells the exits (roomExits.js) Daddy wants to walk into the next room.
 // During a tug game every swipe anywhere is a pull; while she waits to fetch, holding the floor aims the
@@ -8,6 +9,7 @@
 import { STEER } from '../data/behaviours.js';
 import { toast } from '../ui/toast.js';
 import { bus } from '../core/bus.js';
+import { SLEEP_CUDDLE } from '../data/petting.js';
 
 const TAP_TRAVEL = 22;   // finger travel (canvas px) still counted as a tap
 const TAP_MS = 320;      // a press shorter than this is a tap
@@ -17,7 +19,7 @@ const TUG_STEP = 50;     // finger travel in one direction that counts as a tug 
 export class RoomInput {
   constructor(room) {
     this.room = room;
-    this.mode = null;      // 'lara' | 'floor' | 'prop' | 'follow' | 'tug'
+    this.mode = null;      // 'lara' | 'cuddle' | 'floor' | 'prop' | 'follow' | 'tug' | 'aim'
     this.pointer = null;
     this.hushAt = 0;
     const inp = room.input;
@@ -34,11 +36,12 @@ export class RoomInput {
     this.pointer = p;
     this.downAt = this.room.time.now;
     this.travelled = 0;
+    this.stroked = false;
     this.last = { x: p.x, y: p.y };
     const { lara, play } = this.room;
     if (play.capturing()) { this.mode = 'tug'; this.tugDir = 0; return; }
     if (play.aiming()) { this.mode = 'aim'; play.aimDown(this.world(p)); return; }
-    if (over.includes(lara.img)) { this.mode = 'lara'; return; }
+    if (over.includes(lara.img)) { this.mode = 'lara'; this.zone = this.room.petting.zoneAt(this.world(p)); return; }
     this.prop = over.find((o) => o.getData?.('tap')) || null;
     this.slot = over.find((o) => o.getData?.('slot'))?.getData('slot') || null;   // furniture under the finger
     this.mode = this.prop ? 'prop' : 'floor';
@@ -52,8 +55,8 @@ export class RoomInput {
     if (this.mode === 'tug') this.tugMove(dx, dy);
     else if (this.mode === 'aim') this.room.play.aimMove(this.world(p));
     else if (this.mode === 'lara') {
-      if (this.travelled > STROKE_STEP) { this.travelled = 0; this.room.brain.onStroke(p.worldX, p.worldY); }
-    } else if (this.mode !== 'follow' && this.travelled > TAP_TRAVEL) this.startFollow();
+      if (this.travelled > STROKE_STEP) { this.travelled = 0; this.stroked = true; this.room.petting.stroke(this.zone, p.worldX, p.worldY); }
+    } else if (this.mode !== 'follow' && this.mode !== 'cuddle' && this.travelled > TAP_TRAVEL) this.startFollow();
   }
 
   up(p) {
@@ -62,7 +65,8 @@ export class RoomInput {
     const { brain } = this.room;
     if (mode === 'aim') this.room.play.aimRelease();
     else if (mode === 'follow') { brain.endFollow(); bus.emit('steer', false); }
-    else if (mode === 'lara' && quick) bus.emit('lara:tapped');
+    else if (mode === 'cuddle') this.room.petting.holdEnd();
+    else if (mode === 'lara' && quick && !this.stroked) { if (this.zone === 'tail') this.room.petting.tail(); else bus.emit('lara:tapped'); }
     else if (mode === 'prop' && quick) this.room.tapProp(this.prop);
     else if (mode === 'floor' && quick) {
       this.room.exits.aim(this.world(p));
@@ -96,6 +100,7 @@ export class RoomInput {
   update() {
     if (!this.mode || !this.pointer?.isDown) return;
     const held = this.room.time.now - this.downAt;
+    if (this.mode === 'lara' && !this.stroked && held > SLEEP_CUDDLE.startMs && this.room.petting.holdStart()) this.mode = 'cuddle';
     if (this.mode === 'floor' || this.mode === 'prop') {
       // On furniture a still press opens its Decorate tab (moving the finger still steers); elsewhere it steers.
       if (!this.slot) { if (held > STEER.holdMs) this.startFollow(); }

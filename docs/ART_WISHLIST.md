@@ -196,3 +196,10 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 - [x] 4 Gift card pictures, 512x512, same style as `art_jingle_bell`: Gojo's blindfold, Alastor's vintage microphone, Gangle's comedy mask, SMG4's blue cap. — SOURCE STAGED (Astra, 22 Dec 2026) — PROCESSED (Claude, 22 Dec 2026): `cards/art_<id>`, `cards/friend_pack`, `cards/friend_pack_open`.
 - [x] 1 Friend Pack wrapper (closed + torn open), pastel, for the card pack reveal. — SOURCE STAGED (Astra, 22 Dec 2026) — PROCESSED (Claude, 22 Dec 2026): `cards/art_<id>`, `cards/friend_pack`, `cards/friend_pack_open`.
 - [ ] 1 duel icon **Infinity** (Gojo's Blindfold: the next hit does nothing): soft blue-lilac loop or shield sparkle, 256x256, transparent, same finish as the other duel icons (`ui/duel_*`). A 🌀 sign stands in. Card battles, small, optional.
+
+## Petting and bedtime (22 Dec 2026)
+- [ ] 1 **Praise** button icon for the tap-Lara ring (gold star with a pink bow or a heart), 256x256, transparent, same finish as `ui/icon_pet` / `ui/icon_cuddle`. A 🌟 sign stands in.
+- [ ] Optional: Lara **startled** pose (tail touched: little jump, wide eyes, looking back at her tail), same size as her sitting pose. `lara/look` stands in.
+- [ ] Optional: Lara **ear scratch** pose (head leaning into a hand, one eye closed, blissful), sitting. `lara/tilt` stands in.
+- [ ] Optional: Lara **sleeping with a smile** (curled like `lara/sleep`, content face) for the cuddle.
+- [ ] Optional: 4 small dream pictures (about 256x256, transparent): a dirt hole with a sparkle (digging), a gold trophy with a bow (cup day), a gold star (praise), a heart hug (cuddle). Emoji stand in.

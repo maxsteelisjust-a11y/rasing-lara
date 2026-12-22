@@ -1,6 +1,6 @@
 // Lara's brain: picks what she does on her own (data/behaviours.js), walks and runs, follows Daddy's
-// taps and finger, naps, sleeps in her den at bedtime, wakes in the morning, speaks up when a need is
-// low and reacts to Daddy's touch. After a Daddy command her own ideas come back after a few seconds.
+// taps and finger, naps, sleeps in her den at bedtime (or when Daddy puts the lights out), wakes in the morning, speaks up when a
+// need is low and answers a tap or cuddle. Stroking is actors/petting.js. After a Daddy command her own ideas come back after a few seconds.
 import { state } from '../core/state.js';
 import { clock, DAY } from '../core/clock.js';
 import { needs } from '../systems/needs.js';
@@ -169,17 +169,19 @@ export class Brain {
     return clock.isBedtime() && gameNow() - this.wokenAt > SLEEP.wokenAwake;
   }
 
-  /** Off to the den. `say` = lines she says on the way (Daddy asked her to nap), else her own tired lines. */
-  goToBed(say = null) {
+  /** Off to the den. `say` = lines she says on the way (Daddy asked her to nap), else her own tired lines;
+   *  `daddy` = Daddy's good night first (he tucks her in with the lamp). */
+  goToBed(say = null, daddy = null) {
     this.nap = !clock.isBedtime();
     this.napEnds = this.nap && say ? gameNow() + SLEEP.minNap : 0;   // asked to nap: sleeps at least this long
     const den = this.room.denPoint();
     this.setPlan([
+      daddy && { pose: 'idle', ms: 1300, call: () => this.lara.say(pick(daddy), 1500, true) },
       { say: say || (this.nap ? SPEECH.low.energy : SPEECH.bedtime), pose: 'yawn', ms: 1600 },
       den && { walk: den },
       { pose: 'settle', ms: 1300 },
       { call: () => this.sleepNow() },
-    ]);
+    ], 'bed');
   }
 
   sleepNow(instant = false) {
@@ -190,6 +192,7 @@ export class Brain {
     this.sleeping = true;
     state.lara.activity = 'sleeping';
     if (instant) { const den = this.room.denPoint(); if (den) this.lara.setPosition(den.x, den.y); }
+    if (instant && state.lara.lightsOut) { this.nap = !clock.isBedtime(); this.napEnds = gameNow() + SLEEP.minNap; }   // still tucked in
     this.lara.setPose('sleep');
     this.zTimer = 800;
   }
@@ -198,7 +201,7 @@ export class Brain {
     this.zTimer -= dt;
     if (this.zTimer <= 0) {
       this.zTimer = 2600;
-      this.room.fx(Math.random() < 0.2 ? 'dream_bubbles' : 'sleep_zs', this.lara, 0.8);
+      if (!this.room.dreams?.showing) this.room.fx('sleep_zs', this.lara, 0.8);
     }
     const goal = this.nap ? SLEEP.napUntil : SLEEP.morningMin;
     if (!clock.isBedtime() && state.lara.needs.energy >= goal && gameNow() >= (this.napEnds || 0)) this.wake(false);
@@ -207,6 +210,7 @@ export class Brain {
   wake(byDaddy) {
     this.sleeping = false;
     state.lara.activity = 'awake';
+    state.lara.lightsOut = false;
     if (byDaddy && clock.isBedtime()) this.wokenAt = gameNow();
     const home = this.room.homePoint();
     this.setPlan([
@@ -232,22 +236,6 @@ export class Brain {
     ]);
   }
 
-  /** Called for every bit of finger travel while stroking her. */
-  onStroke(x, y) {
-    state.stats.pets++;
-    const r = REACTIONS.stroke;
-    this.room.fx(r.fx, { x, y: y - 20 }, 0.9);
-    needs.add(r.need, this.sleeping ? r.amount / 2 : r.amount);
-    navigator.vibrate?.(8);
-    this.lara.squish();
-    if (this.sleeping) return; // cuddles don't wake her
-    this.stopWalk();
-    if (this.lara.pose !== r.pose) this.lara.setPose(r.pose);
-    this.plan = [{ pose: 'happy', ms: 700, say: Math.random() < 0.12 ? SPEECH.pet : null }];
-    this.planOwner = null;
-    this.timer = 650;
-  }
-
   /** After the app was hidden or closed: match what the save says she is doing now. */
   sync() {
     if (state.lara.activity === 'sleeping' && !this.sleeping) { this.nap = false; this.sleepNow(true); }
@@ -255,7 +243,7 @@ export class Brain {
   }
 
   /** Daddy opened the tap ring: she stops and tilts her head ("yes, Daddy?") while he picks. */
-  listen(ms) { if (!this.sleeping) this.setPlan([{ pose: 'tilt', ms }, { pose: 'happy', ms: 600 }]); }
+  listen(ms) { if (!this.sleeping && !this.busyWith('bed')) this.setPlan([{ pose: 'tilt', ms }, { pose: 'happy', ms: 600 }]); }
 
   /** A cuddle from the tap ring: a long happy pet with hearts (half the love while she sleeps, and she stays asleep). */
   cuddle() {
@@ -263,7 +251,7 @@ export class Brain {
     for (const [k, v] of Object.entries(CUDDLE.gain)) needs.add(k, this.sleeping ? v / 2 : v);
     navigator.vibrate?.(15);
     this.lara.squish();
-    if (this.sleeping) { this.room.fx(CUDDLE.fx, this.lara); return; }
+    if (this.sleeping || this.busyWith('bed')) { this.room.fx(CUDDLE.fx, this.lara); return; }
     this.setPlan([{ pose: CUDDLE.pose, ms: CUDDLE.ms, fx: CUDDLE.fx, say: CUDDLE.say }, { pose: 'happy', ms: 900 }]);
   }
 

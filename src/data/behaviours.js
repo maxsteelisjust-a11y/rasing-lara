@@ -30,9 +30,8 @@ export const BEHAVIOURS = [
   { id: 'favtoy',   act: 'toy',      weight: 2, when: { energy: [25, 100] } },
 ];
 
-// Reactions to Daddy's touch.
+// Reactions to a tap and to waking (stroking: data/petting.js).
 export const REACTIONS = {
-  stroke: { pose: 'pet',       fx: 'affection_heart', need: 'affection', amount: 2 },
   tap:    { pose: 'celebrate', fx: 'belly_hearts',    gain: { affection: 3, fun: 2 } },
   wake:   { pose: 'wake',      fx: 'surprise_bubble' },
 };

@@ -106,6 +106,7 @@ export const cups = {
 
     const capAfter = isCircus(skill) ? 0 : skills.cap(skill);
     if (capAfter > capBefore) lines.push(`${SKILLS[skill].icon} ${SKILLS[skill].short} can now grow to level ${capAfter}!`);
+    bus.emit('cup:done');
     bus.emit('save:now');
     if (won) bus.emit('cup:won', { skill, cup, rosettes });
     return { rosettes, won, firstWin: won && !wasWon, coins: coins + extra, lines, finds, capUp: capAfter > capBefore ? capAfter : 0 };

@@ -127,6 +127,7 @@ Art: a Lara-sitting-on-toilet pose (placeholder: her sit pose on the seat) and a
 ### 4.5 Sleep
 Tap the lamp → room dims, crossfade to night tint, dream bubbles show what she dreams about
 (hints at today's memory). Holding a finger on her = cuddle bonus.
+Built 22 Dec 2026: the lamp is a lights-out switch (tap again to wake her); numbers in `data/bedtime.js` and `data/petting.js`.
 
 ### 4.6 Play & fetch
 Flick the ball; physics arc; she chases, catches mid-air if her *Agility* skill is high, returns it.
@@ -134,6 +135,7 @@ Toys: ball, rope (tug of war: hold and pull), bunny, duck (squeak).
 
 ### 4.7 Petting
 Hold and stroke — affection fills along stroke length; zone-specific reactions (see 3.4).
+Built 22 Dec 2026, with Daddy's praise (she loves praise): spots and reactions in `data/petting.js`.
 
 ---
 

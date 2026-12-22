@@ -37,6 +37,7 @@ export const dig = {
     } else {
       for (let i = 0; i < (stars >= 3 ? 2 : 1); i++) out.push(this.roll(zone));
     }
+    bus.emit('dig:done');
     bus.emit('save:now');
     return out;
   },
