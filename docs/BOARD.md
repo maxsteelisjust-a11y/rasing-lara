@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Claude] Visitors 35% bigger (owner 22 Dec 2026): all seven, then replay every visitor scene and move spots so nothing covers or cuts off.
 - [x] [Astra] Bakery customer art, owner-approved (replaces ordinary animal townsfolk in Batch C): 8 card-character parody customers × 3 moods — SOURCE STAGED 22 Dec in `assets/incoming/bakery_customers/` (24 poses); Claude to process. Separate goose/Pierrot event art not part of this task.
 - [x] [Claude] New TOWN_PLAN (parody customers) + Pierrot silent until quest 2 (done 22 Dec 2026): words saved in docs/VOICES.md for T4.
 - [x] [Claude] Town T1 (done 22 Dec 2026): town street, opening rules, Pierrot's scene + quest 1 (find need), guest rule + checks, line leaks, CHARACTERS fixes — docs/TOWN_PLAN.md §13.
