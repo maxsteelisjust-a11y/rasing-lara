@@ -98,3 +98,6 @@
 - Duel art + table mats (22 Dec 2026, Claude): 5 mats (`assets/mats/`, `MATS` in data/duels.js, picker on the test duel's first screen, saved, looks only; `win` = who must be beaten, not enforced until real duels), the 12 duel icons, and **Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar, Wishing Star are live** (digs; binder 33). Save **v20**. Tested 360x820 + 412x880.
 - Sharper lines + battle words (22 Dec 2026, Claude): every visitor rewritten sharper, Mahito = smiling puppet master; duels are a normal card battle (Sudden Death, Stunned, Tough, Good Girl!, That’s My Girl!),
   Daddy cheers Lara on big moments (`CHEER` in data/duels.js), Duo + Gift icons in. Words only, no rule or id change.
+- Card battles in the real game (22 Dec 2026, Claude): Journal → Cards = Binder / Decks / Battle (also a Battle button on the Visitors page and in a visitor's talk). Gojo's lesson first, then every visitor with 2 hearts, own world deck, 3 steps (Gentle, Clever, Tricky).
+  Data `data/duelFoes.js` + `data/banter.js`, rewards `ECONOMY.duels`, systems `decks.js` + `battles.js`. Care bonus +2 Hearts, mats are won, bigger hand cards. Save **v21**. Details CARDS §13. Tested 360x820, 412x880.
+  Before `CHRISTMAS_OFF` is flipped: Grinch + Max need a deck and banter (the checker says so).

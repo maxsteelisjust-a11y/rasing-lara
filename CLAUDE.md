@@ -98,9 +98,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Card battles in the real game (22 Dec 2026, Claude): Journal → Cards = Binder / Decks / Battle (also a Battle button on the Visitors page and in a visitor's talk). Gojo's lesson first, then every visitor with 2 hearts, own world deck, 3 steps (Gentle, Clever, Tricky).
-  Data `data/duelFoes.js` + `data/banter.js`, rewards `ECONOMY.duels`, systems `decks.js` + `battles.js`. Care bonus +2 Hearts, mats are won, bigger hand cards. Save **v21**. Details CARDS §13. Tested 360x820, 412x880.
-  Before `CHRISTMAS_OFF` is flipped: Grinch + Max need a deck and banter (the checker says so).
 - Cards feel special (22 Dec 2026, Claude): 4 world Gift cards live (Blindfold with the new word **Infinity**, Microphone, Comedy Mask, Blue Cap; binder 37, in the visitors' decks too). Every friend has an own effect + line when played
   (`data/cardMoments.js`, `ui/cardMoment.js`), reveals grow with rarity (`data/reveals.js`, `ui/cardReveal.js`), **Friend Packs** in the binder (`systems/packs.js`, `ECONOMY.packs`: 60 coins, 3 a day), spare copies are kept and
   traded in the binder. Clever + Tricky eased (`hearts` per visitor in `data/duelFoes.js`; the duel test now demands about half / 1 in 4 with a small collection). Taunts never cover a lane. Save **v22**. Tested 360x820, 412x880, 360x640.
@@ -120,5 +117,7 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   talk and play distances now come from the picture's width (`besideGap` in scenes/visitors.js); the talk panel moves to the top when the visitor stands low. Grinch + Max now come 22:00–24:00. Tested 360x820 + 412x880, not yet on the real phone.
 - Full town and circus (22 Dec 2026, Claude): 17 floor props (`assets/scenery/`, `scenery` in data/zones.js), camera closer and far end bigger in the town and circus, Lara walks + runs 30% faster,
   parody customers stroll in town (`scenes/strollers.js`, `STROLL` in data/townsfolk.js, not tappable). New meeting step `look` (camera looks up, used for Jax on the roof). Fill rule in docs/ROOM_LAYOUT.md. Tested 360x820 + 412x880, not yet on the real phone.
+- Visitor size (22 Dec 2026, Claude): the seven now stand 15% over their first size (the 35% was too big; camera, depth, speed, props kept). Journal → Settings → **Visitor size (test)**, original to +35%: `VISITORS.size` in `data/roomFit.js`,
+  data sizes are the first ones again, Grinch + Max `fixedSize`. The safe-zone check uses +35%. Save **v27**. Tested 360x820 + 412x880, not yet on the real phone. When the owner picks a number, lock it in and remove the slider.
 - Next: Town T4 (TOWN_PLAN §13: regulars' twists, quests, the Goose Attack card); the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

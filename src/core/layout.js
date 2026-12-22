@@ -97,7 +97,7 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
   for (const [vid, v] of Object.entries(VISITORS)) {
     if (v.zone !== placeId) continue;
     const m = dims(manifest, v.sprites.idle);
-    if (m) out.push({ kind: 'visitor', id: vid, box: inkBox(m, v.spot[0], v.spot[1], (v.size * FIT.scale * laraH(room, v.spot[1])) / m.h), tap: true, hours: v.hours });
+    if (m) out.push({ kind: 'visitor', id: vid, box: inkBox(m, v.spot[0], v.spot[1], (v.size * (v.fixedSize ? 1 : FIT.size.max) * FIT.scale * laraH(room, v.spot[1])) / m.h), tap: true, hours: v.hours });
   }
   for (const [i, d] of (room.scenery || []).entries()) {   // dressing only, not tappable: signs and cracks must not sit on it
     const m = dims(manifest, d.img);

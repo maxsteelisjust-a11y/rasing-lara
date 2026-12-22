@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Visitor size 15% + test slider
+Did: all seven visitors now stand 15% over their first size (were 35%); camera, depth, speed, props and spots unchanged. New Journal → Settings → "Visitor size (test)" slider, original to +35%, default +15%; it redraws whoever is standing there at once. Data sizes (data/visitors.js, Vox's small TV entrance) are the first ones again, the multiplier is `VISITORS.size` in data/roomFit.js. Grinch + Max are `fixedSize` (not touched). Safe-zone check tests the biggest setting. Save v27.
+Tested: content checker, guest, bakery, shop, duel, save-migration tests. Headless 360x820 and 412x880 at +15% and +35%: talk with every visitor in park and circus, every first meeting and the flyers quest, the bakery counter for all seven; taps at original, +15% and +35%.
+Open: not tried on the real phone. Once the owner picks a number: lock it, remove the slider.
+Art needed: none.
+
 ## 2026-12-22 · Claude · Full town and circus
 Did: placed Astra's 17 floor props (now in `assets/scenery/`, inbox removed) down the sides and middle ground of the town, circus gate and stage, middle lane kept free. Camera closer (`wider`) and far end bigger (`topScale` about 0.68) in all three; Lara walk 125→163, run 240→312 (everywhere). Parody customers stroll through town (max 2, one may stop at a window; not tappable, hidden in scenes). Pomni, Jax, flyers, sniff spots and Pierrot's walk-ups moved to suit; new `look` step tilts the camera up for Jax on the roof. Fill rule in docs/ROOM_LAYOUT.md; checker also stops a prop standing in front of a visitor, doorway, shop or lost thing.
 Tested: checks + guest, bakery, shop tests pass. 360x820: Pierrot, "goose is back", quest hand-in, Pomni/Jax meeting and talks replayed; every exit and both shops tapped. Pictures of all three places at 360x820 and 412x880.

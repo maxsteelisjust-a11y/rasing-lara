@@ -1,4 +1,4 @@
-// Settings (a page of the Journal): time speed, zoom slider, Lara size slider, full screen,
+// Settings (a page of the Journal): time speed, zoom slider, Lara and visitor size sliders, full screen,
 // save status, test helpers and start over.
 import { state, SAVE_VERSION } from '../core/state.js';
 import { bus } from '../core/bus.js';
@@ -8,6 +8,7 @@ import { needs } from '../systems/needs.js';
 import { SPEEDS } from '../data/sky.js';
 import { ZOOM } from '../data/camera.js';
 import { SIZE } from '../data/lara.js';
+import { VISITORS as GUEST } from '../data/roomFit.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { liveIds } from '../core/content.js';
 import { closeSheet } from './sheet.js';
@@ -30,6 +31,8 @@ export function settingsPage(body) {
     <div class="row-range"><input type="range" id="zoom" min="${ZOOM.min}" max="${ZOOM.max}" step="${ZOOM.step}"><b id="zoomVal"></b></div>
     <h3>Lara size <small class="hint">testing: tell Claude the number you like</small></h3>
     <div class="row-range"><input type="range" id="size" min="${SIZE.min}" max="${SIZE.max}" step="${SIZE.step}"><b id="sizeVal"></b></div>
+    <h3>Visitor size (test) <small class="hint">tell Claude the number you like</small></h3>
+    <div class="row-range"><input type="range" id="vsize" min="${GUEST.size.min}" max="${GUEST.size.max}" step="${GUEST.size.step}"><b id="vsizeVal"></b></div>
     <h3>Screen</h3>
     <div class="row-btn"><span>Full screen now</span><button id="fsNow">⛶ Full screen</button></div>
     <label class="row-toggle"><span>Go full screen on first tap <small>when the game opens</small></span><input type="checkbox" id="fsAuto"></label>
@@ -53,6 +56,9 @@ export function settingsPage(body) {
     const size = state.settings.laraSize ?? SIZE.base;
     body.querySelector('#size').value = size;
     body.querySelector('#sizeVal').textContent = `${Math.round(size * 100)}%${size === SIZE.base ? ' · default' : ''}`;
+    const vsize = state.settings.visitorSize ?? GUEST.size.base, more = Math.round((vsize - 1) * 100);
+    body.querySelector('#vsize').value = vsize;
+    body.querySelector('#vsizeVal').textContent = `${more ? `+${more}%` : 'original'}${vsize === GUEST.size.base ? ' · default' : ''}`;
     body.querySelector('#saved').textContent = `Last saved ${ago(state.lastSaved)}`;
   };
   body.querySelector('#speeds').addEventListener('click', (e) => {
@@ -69,6 +75,12 @@ export function settingsPage(body) {
     bus.emit('lara:size'); mark();
   });
   body.querySelector('#size').addEventListener('change', () => saveGame());
+  body.querySelector('#vsize').addEventListener('input', (e) => {
+    const v = +e.target.value;
+    state.settings.visitorSize = Math.abs(v - GUEST.size.base) < 0.001 ? null : v;
+    bus.emit('visitors:size'); mark();
+  });
+  body.querySelector('#vsize').addEventListener('change', () => saveGame());
   body.querySelector('#fsNow').addEventListener('click', () => fullscreen.enter());
   body.querySelector('#fsAuto').addEventListener('change', (e) => { state.settings.fullscreen = e.target.checked; saveGame(); });
   body.querySelector('#saveNow').addEventListener('click', () => { toast(saveGame() ? 'Saved 💾' : 'Could not save on this device'); mark(); });

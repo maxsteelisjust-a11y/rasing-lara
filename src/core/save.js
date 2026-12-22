@@ -220,6 +220,8 @@ const MIGRATIONS = {
   24: (d) => { d.version = 25; return d; },
   // v26: the town's shops. Only new fields: she keeps everything she already owns.
   25: (d) => { d.version = 26; return d; },
+  // v27: the Visitor size test slider. Only a new setting (null = default).
+  26: (d) => { d.version = 27; return d; },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

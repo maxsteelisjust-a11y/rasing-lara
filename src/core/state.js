@@ -8,7 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 26;
+export const SAVE_VERSION = 27;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -50,8 +50,8 @@ export function freshState() {
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight
-    settings: { speed: 10, fullscreen: true, zoom: ZOOM.default, laraSize: null, duelMat: 'quilt' }, // duelMat = the card duel's table picture (data/duels.js MATS); speed = game min per real min; fullscreen
-    // on first tap; zoom = share of the room's width on screen (data/camera.js); laraSize = test slider (null = SIZE.base)
+    settings: { speed: 10, fullscreen: true, zoom: ZOOM.default, laraSize: null, visitorSize: null, duelMat: 'quilt' }, // duelMat = the card duel's table picture (data/duels.js MATS); speed = game min per real min; fullscreen
+    // on first tap; zoom = share of the room's width on screen (data/camera.js); laraSize = test slider (null = SIZE.base); visitorSize = test slider (null = data/roomFit.js base)
     place: 'bedroom',
     unlocked: { rooms: ['bedroom'] },
     memories: [],                       // what happened lately, for her dreams: { id, key, day } (systems/memories.js)

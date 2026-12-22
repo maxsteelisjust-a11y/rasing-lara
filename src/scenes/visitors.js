@@ -6,6 +6,7 @@ import { bus } from '../core/bus.js';
 import { ensure, info } from '../core/assets.js';
 import { liveEntries, liveValues } from '../core/content.js';
 import { friends } from '../systems/friends.js';
+import { state } from '../core/state.js';
 import { VISITORS, MOMENTS, MOMENT_FALLBACK } from '../data/visitors.js';
 import { VISITORS as FIT } from '../data/roomFit.js';
 import { FLOOR_DEPTH } from './roomProps.js';
@@ -18,10 +19,11 @@ const ORB_REACH = [220, 320];
 export const visitorImages = (place) => liveValues(VISITORS).filter((v) => v.zone === place)
   .flatMap((v) => [...Object.values(v.sprites), v.portrait]);
 
-/** Scale that makes a visitor's standing picture `size` × Lara's height at y. Every moment picture uses this same scale, so
+/** Scale that makes a visitor's standing picture `size` (× the Visitor size setting) × Lara's height at y. Every moment picture uses this same scale, so
  *  seated and crouching pictures stay shorter than standing ones instead of being stretched to full height. */
 export function standScale(scene, id, size, y) {
-  return (size * FIT.scale * scene.props.laraHeightAt(y)) / scene.textures.get(VISITORS[id].sprites.idle).getSourceImage().height;
+  const mul = VISITORS[id].fixedSize ? 1 : state.settings.visitorSize ?? FIT.size.base;
+  return (size * mul * FIT.scale * scene.props.laraHeightAt(y)) / scene.textures.get(VISITORS[id].sprites.idle).getSourceImage().height;
 }
 
 /** How far apart a visitor's middle and Lara's middle are when they stand side by side at y (from the visitor's standing picture). */
@@ -36,7 +38,7 @@ export class Visitors {
     this.list = {};      // id → { img, mark, shadow }
     if (!liveValues(VISITORS).some((v) => v.zone === room.place)) return;
     this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => this.sync() });
-    const offs = [bus.on('quest:done', () => this.sync()), bus.on('friend:heart', () => this.sync())];
+    const offs = [bus.on('quest:done', () => this.sync()), bus.on('friend:heart', () => this.sync()), bus.on('visitors:size', () => this.resize())];
     room.events.once('shutdown', () => offs.forEach((off) => off()));
     this.sync();
   }
@@ -71,14 +73,33 @@ export class Visitors {
     const v = VISITORS[id], sc = this.room, [x, y] = v.spot;
     if (!sc.textures.exists(v.sprites.idle)) { ensure(sc, [...Object.values(v.sprites), v.portrait]).then(() => sc.sys.isActive() && this.sync()); return; }
     const img = sc.add.image(x, y, v.sprites.idle).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y);
-    img.setScale(standScale(sc, id, v.size, y));
     img.setInteractive({ pixelPerfect: true, alphaTolerance: 60 }).setData('tap', () => this.tap(id));
-    const shadow = sc.add.image(x, y - 2, 'contact-shadow').setDisplaySize(img.displayWidth * 0.8, img.displayWidth * 0.16).setAlpha(0.35).setDepth(FLOOR_DEPTH + y - 1);
-    const base = img.scaleY;
-    sc.tweens.add({ targets: img, scaleY: base * 1.015, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    const shadow = sc.add.image(x, y - 2, 'contact-shadow').setAlpha(0.35).setDepth(FLOOR_DEPTH + y - 1);
+    this.list[id] = { img, shadow, mark: null };
+    this.fit(id);
     sc.tweens.add({ targets: [img, shadow], alpha: { from: 0, to: (t) => (t === shadow ? 0.35 : 1) }, duration: 500 });
-    this.list[id] = { img, shadow, base, mark: null };
     this.pose(id, 'wave', 1500);
+  }
+
+  /** Standing picture at the current size, with its shadow and its breathing. */
+  fit(id) {
+    const { img, shadow } = this.list[id], v = VISITORS[id], sc = this.room;
+    img.setTexture(v.sprites.idle).setScale(standScale(sc, id, v.size, img.y));
+    shadow.setDisplaySize(img.displayWidth * 0.8, img.displayWidth * 0.16);
+    sc.tweens.add({ targets: img, scaleY: img.scaleY * 1.015, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+
+  /** The Visitor size setting moved: everyone standing here is drawn again. */
+  resize() {
+    for (const [id, it] of Object.entries(this.list)) {
+      clearTimeout(it.back);
+      this.room.tweens.killTweensOf(it.img);
+      it.img.setAlpha(this.hushed ? 0 : 1);
+      this.fit(id);
+      it.mark?.destroy();
+      it.mark = null;
+      if (!this.hushed) this.mark(id);
+    }
   }
 
   leave(id) {

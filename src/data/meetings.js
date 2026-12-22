@@ -112,7 +112,7 @@ export const MEETINGS = {
       { wait: 700 },
       { fx: 'vox_glitch', at: [150, 880] },
       { walk: [450, 1045] },
-      { actor: 'vox', sprite: 'glitch', at: [255, 1035], size: 1.485 },
+      { actor: 'vox', sprite: 'glitch', at: [255, 1035], size: 1.1 },
       { lara: 'tilt', ms: 800, line: '?!' },
       { say: 'vox', lines: ['[surprised] Bzzt! Testing, testing… oh, hello. You’re live, darling.', 'Look at that face. Do you know what that’s worth?', 'I’m Vox. Congratulations, you’re on Lara Live!', 'Park. Tomorrow. Bring your good side. All of it.'] },
       { sprite: { actor: 'vox', name: 'idle' } },
