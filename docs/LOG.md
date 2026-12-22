@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · C8 Duo and Gift duel icons
+Did: staged one transparent two-icon atlas in `assets/incoming/duel_polish/`, with cell mapping and matching pastel finish. Left linked hearts = Duo; right bow-tied present = Gift.
+Tested: verified 512x256 RGBA PNG, two 256x256 cells and fully transparent cut line; art-only, no in-game test.
+For Claude: slice atlas and integrate the two duel marks, then tick C8 in ART_WISHLIST. No code or manifest changed.
+Art needed: none for C8.
+
 ## 2026-12-22 · Claude · Duel art in + table mats
 Did: the 5 mats, 5 Move/Gift pictures and 12 duel icons are processed and in (`assets/mats/`, `cards/`, `ui/duel_*`); source folder removed. Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar and Wishing Star are live and can be dug up (binder 33). New "Table mat" picker on the test duel's first screen, saved (save v20), looks only; who wins which mat is data (`MATS` in `data/duels.js`). Text sits on cream patches so it reads on every mat; numbers sit on a pillow, a heart and a star.
 Tested: duel test, content checker (now checks mats + icons), save migration (new v19/v20 cases); 3 whole duels each at 360x820, 412x880, 360x740, 360x640 with all five new cards played: nothing off screen, 0 errors, pick kept after reload.
