@@ -125,8 +125,8 @@ Half a pose pass for the Grinch (the owner does not want the full 18). Same pixe
 - Later, when the story exists: heart-scene poses, the Grinch and Max plush (duo).
 
 ## Card art swap: characters instead of animals (owner 22 Dec 2026; NOT requested yet)
-Pastel, cute, Light-Lara style, one subject on a soft background, 512 px square, keeping each character's signature look; the owner attaches reference screenshots (official looks change). First batch (wave 1, 8): Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor.
-Second batch (9): Yuji, Ragatha, Kinger, Charlie, Zooble, Husk, Panda, Caine, Vaggie. Full mapping and the held-back list: docs/CARDS.md section 5. Card art for the Grinch and Max is in the Grinch + Max block.
+Pastel, cute, Light-Lara style, one subject on a soft background, 512 px square, keeping each character's signature look; the owner attaches reference screenshots (official looks change). First batch (11): Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor, Panda, Husk, Caine (the last three are visitor gifts, so they must come with the first swap).
+Second batch (6): Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie. Full mapping and the held-back list: docs/CARDS.md section 5. Card art for the Grinch and Max is in the Grinch + Max block.
 
 ## Potty (owner approved 21 Dec 2026; Code builds it with placeholders)
 Lara sitting on the toilet (`furniture/toilet` already exists): 1 pose, same pixel/painted style as her other poses, 2 optional frames of a happy little wiggle, plus an optional tiny flush sparkle (8 frames of 96x96). Not requested from Astra yet; wait for the owner.

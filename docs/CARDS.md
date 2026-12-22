@@ -88,11 +88,13 @@ Six visitor rewards hand over an animal card (five of them name the animal in th
 | Visitor, hearts | Old gift | New gift | New line idea |
 |---|---|---|---|
 | Gojo, 2 | Cheeky Fox (R) | **Panda** (R, his student) | "Meet my student. He's a panda. Yes, really." |
-| Gojo, 6 | Starlight Stag (E) | **Nanami** (Epic, new card, art needed) until then Toge (R) | "A tired adult. You'll get along." |
+| Gojo, 6 | Starlight Stag (E) | **OPEN, owner decides:** Nanami as a new 5th Epic (36 cards, art needed), or Alastor (the stag's direct swap, but from another show) | Nanami: "A tired adult. You'll get along." |
 | Mahito, 2 | Wise Owl (R) | **Toge Inumaki** (R) | "He only says rice-ball words. Hee hee. Keep him." |
 | Vox, 2 | Cheeky Fox (R) | **Husk** (R, same world) | "Every star needs a grumpy sidekick. Take the bartender." |
 | SMG4, 2 | Wise Owl (R) | **Meggy** (R, his show) | "My co-star. Great extra, zero ad-libs." |
-| Pierrot, 2 | Starlight Stag (E, gift of a card with a flourish) | **Vaggie** (Epic) or Caine (Epic, a ringmaster fits his circus world best) | no animal named, his line only says "a card", so only the card id changes |
+| Pierrot, 2 | Starlight Stag (E, gift of a card with a flourish) | **Caine** (Epic; a ringmaster fits the circus. Exception to the own-show rule: Pierrot's source has no cards) | no animal named, his line only says "a card", so only the card id changes |
+**What is really in the game today (checked 22 Dec):** 19 cards, of which only **8 animals** (the W1 ones). Only those 8 need an old id to new id migration; the other 9 characters are simply new cards.
+**Batch 1 must hold 11 characters:** the 8 W1 swaps plus **Panda, Husk and Caine**, because Gojo, Vox and Pierrot hand those out as soon as the fox and stag are gone. Batch 2 = Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie.
 Gifts at 4 hearts are the visitor's own Legendary card and stay as they are. (Six visitor gifts in all; the table above lists them.)
 
 ### Roster pool for later waves (not decided; pick as the decks grow)
@@ -263,8 +265,8 @@ Sizes follow the house lesson: real size from the start.
 | Tier | What | Size | Count |
 |---|---|---|---|
 | **C1 Card frames** | 4 rarity frames (Common sage, Rare sky, Epic plum+moon, Legendary gold star) + card back. DONE: the owner supplied the final four rarity frames; the old staged element frames were placeholders and are replaced. Empty art window and empty stat banners, no text | 700×980 | 5 |
-| **C2a W1 card art** (22 Dec: the animal pictures are replaced by characters) | square picture for the art window: **Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor** (new), Happy Hop, Cosy Bow, Gojo (orb), Moon Sprite (the animal art stays until each swap), **+ Lara hero (not a card)** | 512 px | 13 (3 images of 4–5) |
-| **C2b W2 card art** | **Yuji, Ragatha, Kinger, Charlie, Zooble, Husk, Panda, Caine, Vaggie** (new), Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar, Wishing Star, Mahito, Vox, **Pomni (alone)**, **Jax (alone)**, Pierrot, **the Grinch**, **Max**, Daddy's Warm Hug | 512 px | 22 |
+| **C2a W1 card art** (22 Dec: the animal pictures are replaced by characters) | square picture for the art window: **Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor, Panda, Husk, Caine** (new), Happy Hop, Cosy Bow, Gojo (orb), Moon Sprite (the animal art stays until each swap), **+ Lara hero (not a card)** | 512 px | 13 (3 images of 4–5) |
+| **C2b W2 card art** | **Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie** (new), Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar, Wishing Star, Mahito, Vox, **Pomni (alone)**, **Jax (alone)**, Pierrot, **the Grinch**, **Max**, Daddy's Warm Hug | 512 px | 22 |
 | **C3 Card extras** | closed Friend Pack, pack-opening glow, new-card sparkle, 4 rarity gems | 256 px | 1 image |
 | **C4 Duel table** | board backdrop: a cosy picnic blanket / lounge rug with three soft lane slots per side, day look (night optional later) | 1254×1254 | 1 |
 | **C5 Duel UI pieces** | Power icon (small paw or sparkle), Heart icon, Star ★ gem (full / empty), Cuddle icon, Moon Energy icon, End-turn button, Hint icon, lane glow, nap "Zzz" (exists as `fx/sleep_zs`) | 256 px | 1 image, 4×4 |
