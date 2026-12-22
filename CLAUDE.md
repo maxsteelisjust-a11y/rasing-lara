@@ -41,7 +41,7 @@ Full design lives in DESIGN.md — read only the section you need.
 ```
 index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
-src/core/             state, save, clock (day/night), event bus, asset loader, scene manager, content (the `off` switch + item `uses`, see docs/CONTENT_RULES.md)
+src/core/             state, save, clock (day/night), event bus, asset loader, scene manager, content (the `off` switch + item `uses`, see docs/CONTENT_RULES.md), layout (room safe-zone geometry for the checker, docs/ROOM_LAYOUT.md)
 src/systems/          seasons (today's season, data/seasons.js: the one Christmas switch), needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
                       spares → coins), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
@@ -68,7 +68,7 @@ src/data/             all content tables (zones = places outside the house, pose
                       minigames, praise, economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
-tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests): `node tools/check_content.mjs`, run after any data change
+tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests, room safe zone): `node tools/check_content.mjs`, run after any data change
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
                       Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
@@ -91,9 +91,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Cleanup removal (21 Dec 2026, Claude): owner approved, so **63 images + 6 inbox folders are gone** (git history keeps them): 5 processed inbox folders, `park_priority/`,
-  A1 (28: dark collars, old room paintings…) and A2 without `items/` (35: old pixel furniture, early park sketches, old need icons, old Vox/Mahito sprites). Kept: all `items/`
-  pictures (future toys/foods), F (decor stock), B (later stages), `moonlit_circus_approaches/`. Manifest 672 → 609 images; trace: same 379 images load, 0 404s, no errors.
 - Screen fill + exits (21 Dec 2026, Claude): visitors drawn at 70%, park spots respaced; exits got a pulsing glow + drifting arrows, door sparkle, 132x96 tap area, edge labels pinned inside the screen edge,
   brighter when she is near, faded when over her or her bubble; Map shows "📍 You are here". Numbers in `data/roomFit.js`. (Its sky/floor bands were replaced by the portrait art below.)
 - Portrait backgrounds (22 Dec 2026, Claude): **all seven places use Astra's 1080x2400 day/night pictures** (`rooms/<place>_day|night`, old square shells deleted). A room is now `WORLD` 720 x 1600 units (`data/camera.js`; art px x 2/3):
@@ -109,5 +106,7 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   hides all of it: visitors grinch + max (quests, hearts, plush), the 2 Legendary Duo cards, 3 dress-up pieces, the lounge tree slot (`season: 'christmas'`), park snow, and 2 meetings (`grinch_christmas` from 24 Dec to 6 Jan,
   `grinch_bench` the rest of the year). `systems/seasons.js` = today's season; meetings take `season` / `offSeason`, results `acc`. Tree, scarf, hat, antlers, plush use placeholder pictures. Checker now also reads off visitors.
   Game plays the same with it off (binder 19, toys 12). To go live: flip `CHRISTMAS_OFF`, owner says go.
+- Room safe zone (22 Dec 2026, Claude): rule in docs/ROOM_LAYOUT.md, checked by `tools/check_content.mjs` through `core/layout.js` (numbers `SAFE` in data/roomFit.js; manifest now stores each picture's `ink` box): everything tappable fully on screen (camera centred + at home), no tappable overlaps (signs swept over the camera, any dig spot, visitors by hours), clear of bar + dock, every Decorate option tried.
+  Fixed by data only: bedroom bed/lamp/basket + Lounge sign (up beside the arch), lounge plush shelf + edge signs, kitchen signs, bathroom tub; park re-laid (5 dig spots, 7 visitor spots, burrow smaller + moved, kit moved, Town/Meadow signs up; Mahito's meeting follows the burrow); a few Decorate pieces made smaller (burrow, tunnel, poles, signpost, crate den).
 - Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels; circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

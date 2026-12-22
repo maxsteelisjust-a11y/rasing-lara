@@ -2,7 +2,8 @@
 // Exit 1 + a plain list when something is wrong; NOTES (waiting things, off cards without art) never fail it.
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
 // Checks: ids exist · live content never points at off content · items are used only where their `uses` allow · live art exists ·
-// one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared.
+// one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
+// room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -165,6 +166,19 @@ const names = {}; for (const [id, c] of Object.entries(CARDS)) (names[c.name] ||
 for (const [n, ids] of Object.entries(names)) if (ids.length > 1) err(`card name "${n}" is on more than one card: ${ids.join(', ')}`);
 const replaced = {}; for (const [id, c] of Object.entries(CARDS)) if (c.replaces) (replaced[c.replaces] ||= []).push(id);
 for (const [old, ids] of Object.entries(replaced)) if (ids.length > 1) err(`card "${old}" is replaced by more than one card: ${ids.join(', ')}`);
+
+// ---- 8. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------
+const { layoutProblems, decorateOptions } = await load('src/core/layout.js');
+const { ROOMS } = await load('src/data/rooms.js');
+for (const place of Object.keys(ROOMS)) {
+  const base = layoutProblems(manifest, place);
+  for (const p of base) err(p);
+  // every Decorate option, one slot at a time: only what that option newly breaks is reported
+  for (const { slotId, pieceId } of decorateOptions(place)) {
+    if (pieceId === ROOMS[place].slots[slotId].default) continue;
+    for (const p of layoutProblems(manifest, place, { [slotId]: pieceId })) if (!base.includes(p)) err(`${p} [Decorate option ${pieceId} in slot ${slotId}]`);
+  }
+}
 
 const off = [CARDS, VISITORS, FOODS, TOYS, RECIPES, FINDS].map((T) => Object.values(T).filter((x) => x.off).length).reduce((a, b) => a + b, 0);
 for (const n of notes) console.log('note:', n);

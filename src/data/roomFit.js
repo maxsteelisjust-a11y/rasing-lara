@@ -4,3 +4,13 @@
 //   inset = room px kept between a pinned edge sign and the screen edge, tap = least tap area (w, h), pulse = glow size range, hideNearBubble = a sign this close to her speech bubble fades, overLara = [x, y] reach within which a sign fades so it never covers her body.
 export const VISITORS = { scale: 0.7 };
 export const EXITS = { near: 170, inset: 6, tap: [132, 96], pulse: [0.9, 1.25], hideNearBubble: 150, overLara: [64, 70] };
+
+// SAFE ZONE (docs/ROOM_LAYOUT.md "Safe zone"; read by core/layout.js and tools/check_content.mjs, not by the game itself).
+// Everything tappable must be fully on screen at the default zoom with the camera centred, never overlap another tappable
+// (tap areas included), and stay clear of the top bar and the dock when Lara stands beside it.
+//   inset = room units kept free at each screen edge. gap = least room units between two tappable things.
+//   topPx / bottomPx = CSS px at the top / bottom of the phone that the bar / dock cover (bar ends at 62, dock starts 72 px above the bottom, plus a margin).
+//   phones = the two test sizes (CSS px). signChar = about how wide one sign letter is (room units; real text width is only known in the browser).
+//   bob = how far a sign floats up and down. padTop = room units of free air above a prop's top that Lara's head may need (not used for signs).
+export const SAFE = { inset: 8, gap: 4, topPx: 70, bottomPx: 84, phones: [[360, 820], [412, 880]], signChar: 11.5, bob: 6 };
+

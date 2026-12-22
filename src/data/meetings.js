@@ -28,7 +28,7 @@ import { CHRISTMAS_OFF } from './seasons.js';
 
 export const HOMES = {
   gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: null, note: 'deep in the woods, later' },
-  prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [610, 840] },   // by the right cherry tree
+  prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [560, 960] },   // by the right cherry tree
   lara_live:      { name: 'Lara Live studio', icon: '📺', zone: null, note: 'a TV-set place, later' },
   glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: null, note: 'a studio of glowing screens, later' },
   grinch_cave:    { name: 'Grinch’s cave', icon: '⛰️', zone: null, note: 'a cave above the town, later' },
@@ -63,9 +63,9 @@ export const MEETINGS = {
     steps: [
       { lara: 'sniff', ms: 900, line: 'Hm? Where did my toy go?' },
       { fx: 'pawprint_trail', at: [300, 1130] },
-      { trail: [[300, 1130], [400, 1040], [490, 940], [575, 850]], tip: 'Follow the paw prints! Tap each one 🐾' },
-      { fx: 'mahito_smoke', at: [660, 760] },
-      { actor: 'mahito', sprite: 'wave', at: [660, 800] },
+      { trail: [[300, 1130], [380, 1090], [450, 1030], [500, 985]], tip: 'Follow the paw prints! Tap each one 🐾' },
+      { fx: 'mahito_smoke', at: [588, 830] },
+      { actor: 'mahito', sprite: 'wave', at: [520, 930] },
       { say: 'mahito', lines: ['[surprised] Oh! You found me, little one. Slowly.', 'I only borrowed your toy. A tiny bit.', 'I made it bouncier. See? Much better.', 'I\'m Mahito. You\'re fun. Can I poke you?'] },
       { sprite: { actor: 'mahito', name: 'gift' } },
       { lara: 'happy', ms: 700, line: 'My toy!' },

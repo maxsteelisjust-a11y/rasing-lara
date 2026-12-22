@@ -43,7 +43,7 @@ export const FURNITURE = {
   den_rose:     { name: 'Rose cage',          slot: 'bed', img: 'furniture/den_rose',      size: 1.55,  sleep: [-0.05, 0.12], unlock: { start: true } },
   den_cream:    { name: 'Cream canopy',       slot: 'bed', img: 'furniture/den_cream',     size: 1.55, sleep: [0, 0.14],     unlock: { shop: 120 } },
   den_lilac:    { name: 'Moon nest',          slot: 'bed', img: 'furniture/den_lilac',     size: 1.45, sleep: [0.02, 0.14],  unlock: { friend: 'Gojo', level: 2 } },
-  den_crate:    { name: 'Fairy floral crate', slot: 'bed', img: 'furniture/den_crate',     size: 1.3,  sleep: [-0.08, 0.16], unlock: { shop: 200 } },
+  den_crate:    { name: 'Fairy floral crate', slot: 'bed', img: 'furniture/den_crate',     size: 1.15,  sleep: [-0.08, 0.16], unlock: { shop: 200 } },
   bed_rosebud:  { name: 'Rosebud nest',       slot: 'bed', img: 'furniture/bed_rosebud',   size: 0.95, sleep: [0, 0.3],      unlock: { shop: 90 } },
   bed_cloud:    { name: 'Sweet dreams cloud', slot: 'bed', img: 'furniture/bed_cloud',     size: 1.0,  sleep: [0, 0.3],      unlock: { shop: 110 } },
   bed_bunny:    { name: 'Bunny cuddle bed',   slot: 'bed', img: 'furniture/bed_bunny',     size: 1.0,  sleep: [0, 0.3],      unlock: { friend: 'Pomni', level: 2 } },
@@ -78,7 +78,7 @@ export const FURNITURE = {
   // Lounge sofa and TV (just for looks for now).
   sofa_lilac: { name: 'Paw cushion sofa', slot: 'sofa', img: 'furniture/lounge_sofa', size: 1.0, unlock: { start: true } },
   tv_rose:    { name: 'Bow TV',           slot: 'tv',   img: 'furniture/lounge_tv',   states: { vox: 'furniture/lounge_tv_vox' }, size: 0.95, unlock: { start: true } },   // vox = Vox on screen (his meeting)
-  burrow_prank: { name: 'Prank Burrow', slot: 'burrow', img: 'furniture/prank_burrow', size: 1.2, unlock: { start: true } },   // Mahito's home in the park
+  burrow_prank: { name: 'Prank Burrow', slot: 'burrow', img: 'furniture/prank_burrow', size: 0.85, unlock: { start: true } },   // Mahito's home in the park
 
   // Card binder (leans on the sofa): opens when the card game exists (§8).
   binder_moon: { name: 'Moon card binder', slot: 'card_binder', img: 'furniture/card_binder', size: 0.5, unlock: { start: true } },
@@ -116,10 +116,10 @@ export const FURNITURE = {
   // Park training spot (Stage E2). The mat is painted already foreshortened, so it is laid flat with little taper.
   train_mat:      { name: 'Paw training mat', slot: 'train_mat', img: 'furniture/train_mat', unlock: { start: true } },
   train_hurdle:   { name: 'Bow hurdle',       slot: 'training', img: 'furniture/train_hurdle',   size: 1.0, unlock: { start: true } },
-  train_poles:    { name: 'Weave poles',      slot: 'training', img: 'furniture/train_poles',    size: 1.05, unlock: { start: true } },
-  train_tunnel:   { name: 'Lilac tunnel',     slot: 'training', img: 'furniture/train_tunnel',   size: 1.2, unlock: { start: true } },
+  train_poles:    { name: 'Weave poles',      slot: 'training', img: 'furniture/train_poles',    size: 0.95, unlock: { start: true } },
+  train_tunnel:   { name: 'Lilac tunnel',     slot: 'training', img: 'furniture/train_tunnel',   size: 0.85, unlock: { start: true } },
   train_cones:    { name: 'Paw cones',        slot: 'training', img: 'furniture/train_cones',    size: 0.45, unlock: { start: true } },
-  train_signpost: { name: 'Moon signpost',    slot: 'training', img: 'furniture/train_signpost', size: 1.6, unlock: { start: true } },
+  train_signpost: { name: 'Moon signpost',    slot: 'training', img: 'furniture/train_signpost', size: 1.3, unlock: { start: true } },
 };
 
 /** Words for the Decorate screen: how a locked piece is unlocked. */

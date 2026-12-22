@@ -35,9 +35,9 @@ const HOUSE_ROOMS = {
     slots: {
       wall_art:   { x: 330, y: 262, default: 'bedroom_art_moon' },
       carpet:     { x: 360, y: 1080, w: 470, tilt: 0.36, taper: 0.84, default: 'carpet_rose' },
-      bed:        { x: 560, y: 890, default: 'den_rose', tap: 'bed' },
-      lamp:       { x: 420, y: 810, default: 'lamp_rose', tap: 'lamp' },
-      toy_basket: { x: 110, y: 1270, default: 'basket_rose', tap: 'toys' },
+      bed:        { x: 520, y: 908, default: 'den_rose', tap: 'bed' },
+      lamp:       { x: 315, y: 810, default: 'lamp_rose', tap: 'lamp' },
+      toy_basket: { x: 170, y: 1270, default: 'basket_rose', tap: 'toys' },
       food_bowl:  { x: 500, y: 1250, default: 'food_bowl_rose', tap: 'bowl' },
       water_bowl: { x: 590, y: 1246, default: 'water_bowl_rose', tap: 'bowl' },
     },
@@ -58,7 +58,7 @@ const HOUSE_ROOMS = {
     entries: { park: { start: [120, 780], to: [250, 920], door: true } },
     exits: {
       left:  { to: 'park', door: { x: 115, y: 540, w: 150, h: 250 }, spot: [120, 780], label: 'Park' },
-      right: { to: 'lounge', door: { x: 664, y: 545, w: 84, h: 210, mark: true }, spot: [655, 780], sign: [650, 740], label: 'Lounge' },   // the glow marks the archway at the edge
+      right: { to: 'lounge', door: { x: 664, y: 545, w: 84, h: 210, mark: true }, spot: [655, 780], sign: [650, 590], label: 'Lounge' },   // the glow marks the archway at the edge
     },
   },
 
@@ -73,9 +73,9 @@ const HOUSE_ROOMS = {
     slots: {
       tv:          { x: 150, y: 940, default: 'tv_rose', tap: 'tv' },
       sofa:        { x: 420, y: 910, default: 'sofa_lilac' },
-      plush_shelf: { x: 615, y: 1010, default: 'plush_shelf_rose', tap: 'toys' },
+      plush_shelf: { x: 545, y: 1010, default: 'plush_shelf_rose', tap: 'toys' },
       card_binder: { x: 290, y: 985, default: 'binder_moon', tap: 'cards' },
-      tree:        { x: 88, y: 1215, default: 'tree_christmas', season: 'christmas' },   // only exists while the season is on (and switched on)
+      tree:        { x: 172, y: 1215, default: 'tree_christmas', season: 'christmas' },   // only exists while the season is on (and switched on)
     },
     lanterns: [{ x: 114, y: 530, r: 58 }, { x: 600, y: 530, r: 58 }],
     floor: { left: 30, right: 690, top: 840, bottom: 1340 },
@@ -95,8 +95,8 @@ const HOUSE_ROOMS = {
       { x: 545, y: 905, poses: ['sniff'] },                 // the plant
     ],
     exits: {
-      left:  { to: 'bedroom', sign: [70, 760], label: 'Bedroom' },
-      right: { to: 'kitchen', sign: [650, 760], label: 'Kitchen' },
+      left:  { to: 'bedroom', sign: [70, 640], label: 'Bedroom' },
+      right: { to: 'kitchen', sign: [650, 640], label: 'Kitchen' },
     },
   },
 
@@ -130,8 +130,8 @@ const HOUSE_ROOMS = {
       { x: 540, y: 1235, poses: ['sniff'] },                // the plant
     ],
     exits: {
-      left:  { to: 'lounge', sign: [70, 740], label: 'Lounge' },
-      right: { to: 'bathroom', sign: [650, 740], label: 'Bathroom' },
+      left:  { to: 'lounge', sign: [70, 520], label: 'Lounge' },
+      right: { to: 'bathroom', sign: [650, 520], label: 'Bathroom' },
     },
   },
 
@@ -142,7 +142,7 @@ const HOUSE_ROOMS = {
     night: 'rooms/bathroom_night',
     light: 0xf6f2ff,
     slots: {
-      tub: { x: 530, y: 960, default: 'tub_rose', tap: 'bath' },
+      tub: { x: 495, y: 960, default: 'tub_rose', tap: 'bath' },
       toilet: { x: 118, y: 1150, default: 'toilet_rose', tap: 'potty' },
     },
     lanterns: [{ x: 34, y: 520, r: 50 }, { x: 270, y: 520, r: 50 }],

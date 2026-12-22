@@ -23,9 +23,9 @@ export const ZONES = {
     slots: {
       // Training spot (E2): tap the mat = pick a lesson (ui/training.js). Kit pieces swap in Decorate.
       train_mat:  { x: 250, y: 1010, w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
-      training:   { x: 440, y: 930, default: 'train_hurdle' },
-      training2:  { type: 'training', x: 590, y: 880, default: 'train_cones' },
-      burrow:     { x: 630, y: 770, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), by the right cherry tree
+      training:   { x: 480, y: 893, default: 'train_hurdle' },
+      training2:  { type: 'training', x: 582, y: 892, default: 'train_cones' },
+      burrow:     { x: 588, y: 884, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), by the right cherry tree
     },
     lanterns: [],   // no fixed lamp posts in the portrait park; night life is the fireflies
     floor: { left: 24, right: 696, top: 690, bottom: 1430 },
@@ -40,10 +40,10 @@ export const ZONES = {
       { x: 440, y: 740, poses: ['look', 'tilt'] },          // under the open arch
     ],
     entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, circus_gate: { start: [450, 650], to: [450, 790] } },
-    digs: [[560, 1180], [480, 800], [320, 860], [620, 1020], [330, 1350]],   // where a sparkle crack can appear (one at a time)
+    digs: [[451, 1348], [315, 818], [166, 932], [482, 941], [197, 1110]],   // where a sparkle crack can appear (one at a time)
     exits: {
-      left:  { to: 'town', spot: [24, 700], sign: [64, 720], label: 'Town' },
-      right: { to: 'meadow', spot: [696, 700], sign: [656, 720], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
+      left:  { to: 'town', spot: [24, 700], sign: [64, 640], label: 'Town' },
+      right: { to: 'meadow', spot: [696, 700], sign: [656, 640], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
       down:  { to: 'bedroom', sign: [300, 1360], spot: [300, 1430], label: '⌂ Home' },
       circus: { to: 'circus_gate', sign: [450, 620], spot: [450, 700], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
     },
