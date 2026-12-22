@@ -84,7 +84,7 @@ with a similar feel, so the balance work stays valid. Old card ids are mapped to
 Spread: Jujutsu Kaisen 4, Hazbin Hotel 5, Digital Circus 5, SMG4 3. The tables below show the **old animal names** (kept until the swap); read them with this mapping.
 
 ### Visitor gift cards must follow the swap (found in the voice check, 22 Dec 2026)
-Five visitor lines hand over an animal card and name the animal ("a stag made of starlight", "a wise old owl", "here, a fox!"). When the animals become characters, a visitor must give a character from **their own show** at the **same rarity**, and the line must be rewritten to match. Suggested table (owner can change):
+Six visitor rewards hand over an animal card (five of them name the animal in the line) ("a stag made of starlight", "a wise old owl", "here, a fox!"). When the animals become characters, a visitor must give a character from **their own show** at the **same rarity**, and the line must be rewritten to match. Suggested table (owner can change):
 | Visitor, hearts | Old gift | New gift | New line idea |
 |---|---|---|---|
 | Gojo, 2 | Cheeky Fox (R) | **Panda** (R, his student) | "Meet my student. He's a panda. Yes, really." |
@@ -92,7 +92,8 @@ Five visitor lines hand over an animal card and name the animal ("a stag made of
 | Mahito, 2 | Wise Owl (R) | **Toge Inumaki** (R) | "He only says rice-ball words. Hee hee. Keep him." |
 | Vox, 2 | Cheeky Fox (R) | **Husk** (R, same world) | "Every star needs a grumpy sidekick. Take the bartender." |
 | SMG4, 2 | Wise Owl (R) | **Meggy** (R, his show) | "My co-star. Great extra, zero ad-libs." |
-Gifts at 4 hearts are the visitor's own Legendary card and stay as they are.
+| Pierrot, 2 | Starlight Stag (E, gift of a card with a flourish) | **Vaggie** (Epic) or Caine (Epic, a ringmaster fits his circus world best) | no animal named, his line only says "a card", so only the card id changes |
+Gifts at 4 hearts are the visitor's own Legendary card and stay as they are. (Six visitor gifts in all; the table above lists them.)
 
 ### Roster pool for later waves (not decided; pick as the decks grow)
 - **Jujutsu Kaisen:** Nobara Kugisaki, Kento Nanami, Maki Zenin, Yuta Okkotsu. **Hazbin Hotel:** Sir Pentious, Lucifer (rubber-duck fan), Rosie, Cherri Bomb. **Digital Circus:** Bubble, Queenie, Ribbit.
