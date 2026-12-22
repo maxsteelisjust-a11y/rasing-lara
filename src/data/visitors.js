@@ -81,7 +81,7 @@ export const VISITORS = {
     likes: ['berries', 'pumpkin', 'bone'], dislikes: ['rice', 'water'],
     lines: {
       greet: ['Hee hee. There you are. I felt your soul coming.', 'Little one! Come closer. I only want to look.', 'My favourite little puppet. Sit. …Oh, you listened!'],
-      chat: ['Souls have shapes, you know. Yours is round and bouncy.', 'I stepped on your shadow. You shivered. Hee hee.', 'People are just clay that talks too much.', 'Everyone has strings, little one. Shall I find who holds yours?', 'Why does your soul curl around your Daddy? Show me.', 'I made the burrow beetles dance. They never asked to.', 'Gojo watches me very closely. So rude. So clever.', 'I’m so damn bored. Do something interesting. Slowly.', 'I saved you a smooth stone. It’s nearly your shape.', 'You bark and your soul hops. I could watch all day.'],
+      chat: ['I wonder what shape your soul is. Fluffy, probably.', 'I stepped on your shadow. You shivered. Hee hee.', 'People are just clay that talks too much.', 'Everyone has strings, little one. Shall I find who holds yours?', 'Why does your soul curl around your Daddy? Show me.', 'I made the burrow beetles dance. They never asked to.', 'Gojo watches me very closely. So rude. So clever.', 'I’m so damn bored. Do something interesting. Slowly.', 'I saved you a smooth stone. It’s nearly your shape.', 'You bark and your soul hops. I could watch all day.'],
       hungry: ['Your soul goes all droopy when you’re hungry. Eat something.'],
       sleepy: ['Sleepy souls go soft, like warm clay. Nap. I’m watching.'],
       again: ['I’ve seen today’s shape. Bring me a new one tomorrow.'],
