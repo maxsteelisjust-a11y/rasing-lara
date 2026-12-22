@@ -72,6 +72,7 @@ export class Brain {
     const ok = BEHAVIOURS.filter((b) => {
       if (b.night !== undefined && b.night !== night) return false;
       if (b.act && !this.room.canAct?.(b.act)) return false;
+      if (b.fav && !this.room.room.favourites?.length) return false;
       return Object.entries(b.when || {}).every(([k, [lo, hi]]) => { const v = k === 'mood' ? mood : n[k]; return v >= lo && v <= hi; });
     });
     const w = (b) => (b === this.last ? b.weight * 0.3 : b.weight);
@@ -79,6 +80,12 @@ export class Brain {
     const b = ok.find((x) => (r -= w(x)) <= 0) || ok[0];
     this.last = b;
     if (b.act) { this.room.act(b.act); return; }
+    if (b.fav) {   // a favourite spot of this room (rug, window, sunbeam, flowers): walk there and rest, doing its poses in turn
+      const spots = this.room.room.favourites.filter((f) => f !== this.lastFav);
+      const f = this.lastFav = pick(spots);
+      this.setPlan([{ walk: { x: f.x, y: f.y } }, ...f.poses.map((pose) => ({ pose, ms: between(b.secs) * 1000, fx: pose === 'sniff' ? 'sniff_puff' : undefined }))]);
+      return;
+    }
     const low = needs.lowest();
     const say = b.say && this.talkCd <= 0 ? SPEECH.low[b.say]
       : low && this.talkCd <= 0 ? SPEECH.low[low]

@@ -3,11 +3,13 @@
 // walk = trots to a random spot first. when = only if needs are inside these ranges
 // (e.g. energy: [0, 40]); mood works the same way; night: true/false limits to dark/light hours.
 // say = need whose "low" lines she may say. fx = effect played above her.
+// fav = walk to one of the room's favourite spots and do that spot's poses, one after another.
 // act = a room activity instead of a pose ('toy' = fetch her favourite toy from the basket and play,
 // 'food_bowl' / 'water_bowl' = trot to that bowl and eat or drink, if it is full and still does her good).
 export const BEHAVIOURS = [
   { id: 'sit',      pose: 'idle',    secs: [5, 9],  weight: 5 },
   { id: 'wander',   pose: 'idle',    secs: [3, 6],  weight: 4, walk: true, when: { energy: [20, 100] } },
+  { id: 'favspot',  fav: true,     secs: [4, 7],  weight: 5, when: { energy: [20, 100] } },   // trots to one of the room's `favourites` (data/rooms.js) and rests there
   { id: 'look',     pose: 'look',    secs: [2, 4],  weight: 2 },
   { id: 'tilt',     pose: 'tilt',    secs: [2, 3],  weight: 2 },
   { id: 'sniff',    pose: 'sniff',   secs: [2, 4],  weight: 2, walk: true, fx: 'sniff_puff' },

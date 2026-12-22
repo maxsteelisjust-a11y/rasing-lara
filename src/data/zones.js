@@ -33,6 +33,12 @@ export const ZONES = {
     home: { x: 360, y: 1200 },
     wider: 0.1,
     ambient: { day: 'petals', night: 'fireflies' },
+    favourites: [
+      { x: 130, y: 770, poses: ['look', 'idle'] },          // by the fountain
+      { x: 100, y: 1370, poses: ['sniff'] },                // the flowers
+      { x: 470, y: 1060, poses: ['stretch', 'idle'] },      // a sunny patch of grass
+      { x: 440, y: 740, poses: ['look', 'tilt'] },          // under the open arch
+    ],
     entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, circus_gate: { start: [450, 650], to: [450, 790] } },
     digs: [[560, 1180], [480, 800], [320, 860], [620, 1020], [330, 1350]],   // where a sparkle crack can appear (one at a time)
     exits: {
@@ -58,6 +64,11 @@ export const ZONES = {
     home: { x: 360, y: 1180 },
     wider: 0.1,
     ambient: { night: 'fireflies' },
+    favourites: [
+      { x: 370, y: 780, poses: ['look', 'tilt'] },          // the red carpet
+      { x: 120, y: 790, poses: ['sniff'] },                 // the flower bed
+      { x: 560, y: 1000, poses: ['idle', 'happy'] },
+    ],
     entries: {
       park:         { start: [360, 1480], to: [360, 1280] },
       circus_stage: { start: [370, 700], to: [370, 820] },
@@ -79,6 +90,10 @@ export const ZONES = {
     home: { x: 360, y: 1150 },
     wider: 0.1,
     ambient: {},
+    favourites: [
+      { x: 360, y: 810, poses: ['bow', 'happy'] },          // the round rug
+      { x: 210, y: 1050, poses: ['idle', 'look'] },
+    ],
     entries: { circus_gate: { start: [360, 1480], to: [360, 1280] } },
     exits: {
       down: { to: 'circus_gate', sign: [360, 1330], spot: [360, 1400], label: '⌂ Gate' },

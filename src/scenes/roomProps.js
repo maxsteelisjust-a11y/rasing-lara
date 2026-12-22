@@ -15,7 +15,7 @@ const isFlat = (def) => !!SLOT_TYPES[def.slot]?.flat;   // carpets and mats lie 
 
 /** Pictures the room needs for the pieces currently chosen. */
 export function propImages(roomId, def) {
-  return Object.keys(def.slots || {}).flatMap((s) => pieceImages(FURNITURE[decor.chosen(roomId, s)]));
+  return [...Object.keys(def.slots || {}).flatMap((s) => pieceImages(FURNITURE[decor.chosen(roomId, s)])), ...(def.scenery || []).map((d) => d.img)];
 }
 
 /** Every picture one piece can show (its own, its states, its empty look). */
@@ -51,6 +51,7 @@ export class RoomProps {
     this.items = {};      // slotId -> { id, img, shadow, w, h, slot }
     this.tintColor = 0xffffff;
     for (const slotId of Object.keys(room.room.slots || {})) this.build(slotId);
+    this.scenery = (room.room.scenery || []).map((d) => this.buildScenery(d)).filter(Boolean);
     const off = bus.on('decor:changed', ({ room: r, slot, id }) => { if (r === room.place) this.swap(slot, id); });
     room.events.once('shutdown', off);
   }
@@ -87,6 +88,19 @@ export class RoomProps {
     }
     it.img.setTint(this.tintColor);
     this.items[slotId] = it;
+  }
+
+  /** Decor that only dresses the room (data/rooms.js `scenery`): { img, x, y, size, flip } stands at x, y (middle of its bottom edge), `size` times
+   *  Lara's height there. Not tappable, not in Decorate, takes the room light, and wandering keeps off it. */
+  buildScenery(d) {
+    const { room } = this;
+    if (!room.textures.exists(d.img)) return null;
+    const img = room.add.image(d.x, d.y, d.img).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + d.y).setTint(this.tintColor);
+    img.setScale((d.size * this.laraHeightAt(d.y)) / img.height);
+    if (d.flip) img.setFlipX(true);
+    const sw = img.displayWidth * 0.8;
+    const shadow = room.add.image(d.x, d.y - 2, 'contact-shadow').setDisplaySize(sw, sw * 0.2).setTint(LOOK.shadow.color).setAlpha(PROP_SHADOW).setDepth(FLOOR_DEPTH + d.y - 1);
+    return { img, shadow, x: d.x, y: d.y, w: img.displayWidth, h: img.displayHeight };
   }
 
   /** Swap a slot's piece (Decorate): load the picture, replace, then a pop + sparkle. */
@@ -145,6 +159,7 @@ export class RoomProps {
     if (color === this.tintColor) return;
     this.tintColor = color;
     for (const it of Object.values(this.items)) it.img.setTint(it.lit ?? color);
+    for (const d of this.scenery || []) d.img.setTint(color);
   }
 
   /** A piece that gives light (a lit lamp) is not darkened by the night: color = its own light, null = room light. */
@@ -171,7 +186,8 @@ export class RoomProps {
 
   /** True if a point is inside a standing piece's footprint (so wandering doesn't end inside the bed). */
   blocks({ x, y }) {
-    return Object.values(this.items).some((it) => !isFlat(it.def)
-      && Math.abs(x - it.slot.x) < it.w * 0.5 && y < it.slot.y + 12 && y > it.slot.y - Math.max(30, it.h * 0.35));
+    const piece = (cx, cy, w, h) => Math.abs(x - cx) < w * 0.5 && y < cy + 12 && y > cy - Math.max(30, h * 0.35);
+    return Object.values(this.items).some((it) => !isFlat(it.def) && piece(it.slot.x, it.slot.y, it.w, it.h))
+      || (this.scenery || []).some((d) => piece(d.x, d.y, d.w, d.h));
   }
 }

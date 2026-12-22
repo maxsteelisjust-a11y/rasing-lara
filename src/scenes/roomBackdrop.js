@@ -19,6 +19,15 @@ export class RoomBackdrop {
       .setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(2);
     this.glows = (def.lanterns || []).map((l) => scene.add.image(l.x, l.y, 'glow-big')
       .setScale((l.r * 2) / 128).setBlendMode(Phaser.BlendModes.ADD).setDepth(3).setData('soft', l.soft));
+    // A lantern's flame breathes: a slow, slightly different swell for each one (cheap: one tween each).
+    this.glows.forEach((g, i) => scene.tweens.add({ targets: g, scale: g.scale * 1.06, duration: 1700 + (i % 4) * 330, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: i * 210 }));
+    // Soft sunbeams through the windows by day (data `beams`): one big additive glow each, drifting a little.
+    this.beams = (def.beams || []).map((b, i) => {
+      const img = scene.add.image(b.x, b.y, 'glow-big').setTint(b.tint ?? 0xfff1c4).setBlendMode(Phaser.BlendModes.ADD).setDepth(2.6)
+        .setScale(b.w / 128, b.h / 128).setAngle(b.angle || 0).setData('a', b.alpha ?? 0.2).setAlpha(0);
+      scene.tweens.add({ targets: img, x: b.x + (b.drift ?? 14), scaleX: img.scaleX * 1.08, duration: 5200 + i * 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      return img;
+    });
     this.makeAmbient();
   }
 
@@ -60,6 +69,10 @@ export class RoomBackdrop {
       x: { min: -20, max: 740 }, y: { min: this.def.floor.top - 500, max: this.def.floor.bottom - 500 }, lifespan: 9000, speedY: { min: 25, max: 55 }, speedX: { min: -20, max: 25 },
       rotate: { start: 0, end: 360 }, scale: { min: 0.5, max: 1 }, alpha: { start: 0.9, end: 0.3 }, frequency: 900,
     }).setDepth(2002);
+    this.motes = amb.day === 'motes' && sc.add.particles(0, 0, 'glow', {
+      x: { min: 60, max: 660 }, y: { min: this.def.floor.top, max: this.def.floor.bottom - 150 }, lifespan: 7000, speedY: { min: -10, max: -3 }, speedX: { min: -4, max: 4 },
+      scale: { min: 0.08, max: 0.17 }, alpha: { start: 0, end: 0.7, yoyo: true }, frequency: 800, maxAliveParticles: 12, blendMode: 'ADD', tint: 0xfff0c0,
+    }).setDepth(2002);
     this.flies = amb.night === 'fireflies' && sc.add.particles(0, 0, 'glow', {
       x: { min: 40, max: 680 }, y: { min: this.def.floor.top - 150, max: this.def.floor.bottom }, lifespan: 4000, speed: { min: 4, max: 18 },
       scale: { start: 0.2, end: 0.6, ease: 'Sine.easeInOut', yoyo: true }, alpha: { start: 0, end: 1, yoyo: true },
@@ -85,6 +98,8 @@ export class RoomBackdrop {
     this.tint.setFillStyle(this.shellLight(night, tint), 1);
     // Lanterns sit on the walls, under furniture and Lara, so their glow never haloes a prop.
     for (const g of this.glows) g.setAlpha(Math.max(0, night - 0.15) * (g.getData('soft') ? 0.45 : 0.85));
+    for (const b of this.beams) b.setAlpha(Math.max(0, 1 - night * 1.6) * b.getData('a'));
+    if (this.motes) this.motes.frequency = night > 0.6 ? -1 : 800;
     if (this.petals) this.petals.frequency = night > 0.6 ? -1 : 900;
     if (this.flies) this.flies.frequency = night > 0.5 ? 350 : -1;
   }
