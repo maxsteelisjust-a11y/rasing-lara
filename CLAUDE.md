@@ -41,10 +41,10 @@ Full design lives in DESIGN.md — read only the section you need.
 ```
 index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
-src/core/             state, save, clock (day/night), event bus, asset loader, scene manager, content (the `off` switch + item `uses`, see docs/CONTENT_RULES.md), layout (room safe-zone geometry for the checker, docs/ROOM_LAYOUT.md)
+src/core/             state, save, clock (day/night), event bus, asset loader, scene manager, content (the `off` switch + item `uses`, see docs/CONTENT_RULES.md), layout (room safe-zone geometry for the checker, docs/ROOM_LAYOUT.md), random (weighted luck)
 src/systems/          seasons (today's season, data/seasons.js: the one Christmas switch), needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
-                      spares → coins), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
+                      spares, trading), packs (Friend Packs), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
                       (meeting triggers + results), potty (trip, reward, oops), duel (card duel rules, pure) + duelAI (opponents, Hint), decks (3 decks, Auto-fill), battles (who can be battled, steps, mats, payouts), cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`); later: aging, garden, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
@@ -63,13 +63,13 @@ src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, J
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
                       prompt, training = skill picker, cups = cup picker, dog-show or circus), cupShow + cups.css (the stage show), cardView + cards.css (one card in HTML), cardsPage (binder),
-                      cardReveal (finds), duel + duel.css (the card table), duelMenu (before/after a battle), duelTalk (taunts, cheers, tips), deckPage, battlePage, dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, full screen
+                      cardReveal + reveal.css (finds, packs), cardMoment + cardMoments.css (a played card's effect + line), duel + duel.css (the card table), duelMenu (before/after a battle), duelTalk (taunts, cheers, tips), deckPage, battlePage, dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, full screen
 src/data/             all content tables (zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
-                      minigames, praise, duels (duel rules, words, hero powers, test decks, texts), duelFoes (visitor decks, steps, Gojo's lesson), banter (trash talk), economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
+                      minigames, praise, duels (duel rules, words, hero powers, test decks, texts), duelFoes (visitor decks, steps, Gojo's lesson), banter (trash talk), cardMoments (effect + lines per card), reveals (reveal per rarity, pack + spare texts), economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests, room safe zone): `node tools/check_content.mjs`, run after any data change
-tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node, about 5 seconds: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
+tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node, about 10 seconds: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
                       Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
@@ -92,7 +92,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Small UI fixes (22 Dec 2026, Claude): visitors fade out during a meeting, Journal 7 tabs (open tab shows its name), no Fast-forward row, minigame gauge clear of Lara's corner picture, meadow sign "opens later", Cards dock uses the binder picture.
 - Grinch + Max + Christmas, built but **OFF** (22 Dec 2026, Claude): Astra's art processed (`visitors/grinch*` 12 poses, `max*` 7, heads, portraits, duo, `cards/art_grinch|max`). One switch `CHRISTMAS_OFF` in `data/seasons.js`
   hides all of it: visitors grinch + max (quests, hearts, plush), the 2 Legendary Duo cards, 3 dress-up pieces, the lounge tree slot (`season: 'christmas'`), park snow, and 2 meetings (`grinch_christmas` from 24 Dec to 6 Jan,
   `grinch_bench` the rest of the year). `systems/seasons.js` = today's season; meetings take `season` / `offSeason`, results `acc`. Tree, scarf, hat, antlers, plush use placeholder pictures. Checker now also reads off visitors.
@@ -110,5 +109,8 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Card battles in the real game (22 Dec 2026, Claude): Journal → Cards = Binder / Decks / Battle (also a Battle button on the Visitors page and in a visitor's talk). Gojo's lesson first, then every visitor with 2 hearts, own world deck, 3 steps (Gentle, Clever, Tricky).
   Data `data/duelFoes.js` + `data/banter.js`, rewards `ECONOMY.duels`, systems `decks.js` + `battles.js`. Care bonus +2 Hearts, mats are won, bigger hand cards. Save **v21**. Details CARDS §13. Tested 360x820, 412x880.
   Before `CHRISTMAS_OFF` is flipped: Grinch + Max need a deck and banter (the checker says so).
-- Next (roadmap, DESIGN §15): "cards feel special" (CARDS §14: signature effects, reveals, packs, trade spares), the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
+- Cards feel special (22 Dec 2026, Claude): 4 world Gift cards live (Blindfold with the new word **Infinity**, Microphone, Comedy Mask, Blue Cap; binder 37, in the visitors' decks too). Every friend has an own effect + line when played
+  (`data/cardMoments.js`, `ui/cardMoment.js`), reveals grow with rarity (`data/reveals.js`, `ui/cardReveal.js`), **Friend Packs** in the binder (`systems/packs.js`, `ECONOMY.packs`: 60 coins, 3 a day), spare copies are kept and
+  traded in the binder. Clever + Tricky eased (`hearts` per visitor in `data/duelFoes.js`; the duel test now demands about half / 1 in 4 with a small collection). Taunts never cover a lane. Save **v22**. Tested 360x820, 412x880, 360x640.
+- Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

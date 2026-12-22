@@ -3,12 +3,12 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [x] [Astra] Card add-ons art: four world Gifts + closed/open Friend Pack — SOURCE STAGED 22 Dec in `assets/incoming/card_addons/`; Claude to process under CARDS §14.
+- [x] [Astra] Card add-ons art: four world Gifts + closed/open Friend Pack — processed and live 22 Dec 2026 (Claude).
 - [x] [Astra] C8 duel polish icons: Duo and Gift — SOURCE STAGED 22 Dec in `assets/incoming/duel_polish/`; Claude to process.
 - [x] [Claude] Duel art in + table mats (done 22 Dec 2026): 5 mats with a saved picker (looks only), the 5 Move/Gift cards live, 12 duel icons in, save v20 — CARDS.md §13.
 - [x] [Claude] Sharpen visitor lines + battle words (Code, Sonnet High): Mahito as the puppet master, others sharper (docs/VOICES.md, docs/CHARACTERS.md); duel wording goes normal with praise for Lara (CARDS.md §13).
 - [x] [Claude] Card duels B2 (done 22 Dec 2026): into the real game (deck screen + Auto-fill, guided practice with Gojo, visitors as opponents, small rewards, care bonus) — docs/CARDS.md §9, §13.
-- [ ] [Claude] Cards feel special (after B2): world item Gift cards, signature effects, reveals, packs, trade spares — docs/CARDS.md §14.
+- [x] [Claude] Cards feel special (done 22 Dec 2026): world item Gift cards, signature effects, reveals, packs, trade spares — docs/CARDS.md §14.
 - [x] [Astra] Duel art C4, C7, C6, C5 — SOURCE STAGED 22 Dec in `assets/incoming/duel_art/`: five portrait mats (including owner-approved themed revisions), five card pictures and one 12-icon atlas; Claude to process and integrate.
 - [x] [Claude] Card duels: final rules + challenge (done 22 Dec 2026; the owner handed over the decisions): moonlight pillow fight, 5 or 6 turns each, 3 opponent levels, Hint — docs/CARDS.md §7.
 - [x] [Claude] Card duels B1 (done 22 Dec 2026) (owner 22 Dec 2026): duel rules engine + stand-in opponent (no real AI, no new art, no rewards, no save change), "Try a duel (test)" button in Settings, plain-Node rules test — docs/CARDS.md §4, §6, §7, §10.

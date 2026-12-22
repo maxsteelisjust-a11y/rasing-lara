@@ -24,14 +24,14 @@
 .du-hero i{font-style:normal;font-size:12px}
 .du-me{position:relative;background:var(--du-paper);border-radius:20px;padding:3px 5px 3px 3px}
 /* Speech bubbles, gone by themselves and never in the way of a tap: Daddy's (lilac) just above Lara's row, the visitor's above their row, in the empty strip of the mat
-   (short phones have no strip: there it hangs below their row) */
+   (short phones have no strip: there it takes the place of their name and the Hint button, beside their face, so it never covers a lane) */
 .du-say{position:absolute;z-index:7;margin:0;padding:6px 12px;border:2px solid #b497e6;font-weight:800;font-size:14px;line-height:1.2;box-shadow:0 3px 10px #5b3a8a33;pointer-events:none;animation:ducheer 1.7s ease-out forwards}
 .du-say b{display:block;font-size:10.5px;color:#6a47a8}
 .du-cheer{left:2px;bottom:calc(100% - 4px);border-radius:16px 16px 16px 4px;background:#efe6fb;white-space:nowrap}
 .duel header{position:relative}
 .du-taunt{left:4px;bottom:calc(100% + 2px);max-width:calc(100% - 20px);border-color:#e0a36c;border-radius:16px 16px 16px 4px;background:#fff3df}
 .du-taunt b{color:#96551b}
-@media (max-height:779px){.du-taunt{bottom:auto;top:calc(100% + 2px);border-radius:4px 16px 16px 16px}}
+@media (max-height:779px){.du-taunt{left:66px;right:46px;top:50%;bottom:auto;max-width:none;max-height:64px;padding:4px 9px;border-radius:4px 16px 16px 16px;font-size:13px;line-height:1.15;translate:0 -50%}.du-taunt b{display:none}}
 .du-tip{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;text-align:left;font-weight:700}
 .du-tip>img{width:44px;height:44px;object-fit:contain;flex:none}
 
@@ -40,6 +40,7 @@
 .du-mid{flex:none;align-self:center;margin:3px 0;padding:2px 12px;border-radius:12px;background:var(--du-paper);text-align:center;font-size:12px;font-weight:700;line-height:17px}
 .du-lane{position:relative;flex:1;min-width:0;display:grid;place-items:center;border:2px dashed #a85c8899;border-radius:16px;background:#fffafc85;container-type:size}
 .s1 .du-lane{border-color:#7a62ad99}
+.du-in{width:100%;height:100%;display:grid;place-items:center}
 .du-friend{position:relative;width:min(100cqw,calc(100cqh*487/694))}
 .du-friend .chips{position:absolute;z-index:3;top:1%;right:3%;display:flex;flex-direction:column;gap:1px}
 .du-friend .chips i{display:grid;place-items:center;font-style:normal;font-size:13px;width:22px;height:22px;background:#fffe;border-radius:50%}

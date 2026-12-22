@@ -1,7 +1,7 @@
 // Content checker (docs/CONTENT_RULES.md section 3): plain Node, no browser, a few seconds. `node tools/check_content.mjs`
 // Exit 1 + a plain list when something is wrong; NOTES (waiting things, off cards without art) never fail it.
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
-// Checks: ids exist · duel decks legal, every visitor has a battle deck and banter, every card effect and word known to the duel engine, table mats + duel icons · live content never points at off content · items are used only where their `uses` allow · live art exists ·
+// Checks: ids exist · duel decks legal, every visitor has a battle deck and banter, every card effect and word known to the duel engine, table mats + duel icons · every friend card has an effect and lines of its own, every rarity a reveal, Friend Packs keep their promises (2000 are rolled) · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
 import { pathToFileURL } from 'node:url';
@@ -19,6 +19,9 @@ const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL, MATS, ICONS, MARKS } = await lo
 const { KINDS, TARGETS } = await load('src/systems/duel.js');
 const { FOES, STEPS, LESSON } = await load('src/data/duelFoes.js');
 const { BANTER, BANTER_RULES } = await load('src/data/banter.js');
+const { MOMENTS, LINE_MAX, BLOCK_MOMENT } = await load('src/data/cardMoments.js');
+const { REVEAL, PACK } = await load('src/data/reveals.js');
+const { packs } = await load('src/systems/packs.js');
 const { VISITORS } = await load('src/data/visitors.js');
 const { MEETINGS } = await load('src/data/meetings.js');
 const { ZONES } = await load('src/data/zones.js');
@@ -211,6 +214,32 @@ for (const [id, c] of Object.entries(CARDS)) {
   if (isOn(c) && c.cost > RULES.stars) err(`card ${id} costs ${c.cost} Stars, but nobody ever has more than ${RULES.stars}`);
   if (c.keywords?.includes('Duo') && CARDS[c.duo]?.duo !== id) err(`card ${id} is a Duo, but its partner "${c.duo}" does not point back`);
   if (c.type !== 'friend' && !c.effects?.length) err(`card ${id} is a ${c.type} without an effect`);
+}
+
+// ---- 8b. card moments, reveals and Friend Packs -------------------------------------------------------------------
+const looks = {};
+const bitArt = (from, m) => { if (m.sheet) art(from, `fx/${m.sheet}`); for (const b of [m.bits, m.fall, ...(m.bursts || [])].filter(Boolean)) { for (const p of b[0]) if (p.includes('/')) art(from, p); } };
+for (const [id, c] of Object.entries(CARDS)) {
+  const m = MOMENTS[id], from = `card moment ${id}`;
+  if (!m) { if (c.type !== 'move') err(`${from}: every friend and gift needs an entry in data/cardMoments.js`); continue; }
+  bitArt(from, m);
+  if ((m.bits?.[1] || 0) > 8) err(`${from}: at most 8 flying things (light for the Wave 10)`);
+  if (c.type !== 'friend') continue;
+  if (!m.enter || !(m.lines?.length >= 2)) err(`${from} needs \`enter\` and at least 2 lines`);
+  for (const l of m.lines || []) if (l.length > LINE_MAX) err(`${from}: line is ${l.length} letters, ${LINE_MAX} is the most: "${l}"`);
+  (looks[JSON.stringify([m.enter, m.sheet, m.bits?.[0], m.bits?.[2]])] ||= []).push(id);
+}
+for (const ids of Object.values(looks)) if (ids.length > 1) err(`these friends have the same effect: ${ids.join(', ')}`);
+for (const id of Object.keys(MOMENTS)) if (!CARDS[id]) err(`card moment "${id}" belongs to no card`);
+bitArt('blocked hit', BLOCK_MOMENT);
+for (const r of Object.keys(RARITY)) { if (!REVEAL[r]) err(`rarity ${r} has no reveal in data/reveals.js`); else bitArt(`reveal ${r}`, { bursts: REVEAL[r].bits, fall: REVEAL[r].fall }); }
+art('Friend Pack', PACK.closed); art('Friend Pack', PACK.open);
+for (const r of Object.keys(ECONOMY.packs.odds)) if (!RARITY[r] || r === 'legendary') err(`Friend Packs can not hold "${r}"`);
+for (let i = 0; i < 2000; i++) {
+  const ids = packs.roll(i % 2 === 0), rar = ids.map((id) => CARDS[id]?.rarity);
+  const bad = ids.length !== ECONOMY.packs.cards || new Set(ids).size !== ids.length ? 'must hold three different cards' : ids.some((id) => !live(CARDS, id)) ? 'holds a card that is off'
+    : rar.includes('legendary') ? 'holds a Legendary' : rar.every((x) => x === 'common') ? 'has nothing better than a Common' : i % 2 === 0 && !rar.includes('epic') ? 'should have its sure Epic' : null;
+  if (bad) { err(`Friend Pack ${bad}: ${ids.join(', ')}`); break; }
 }
 
 // ---- 9. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------

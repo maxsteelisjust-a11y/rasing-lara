@@ -47,12 +47,13 @@ special because of what it *does*, not because its numbers are huge.
 | **Draw X** | take X cards from your deck |
 | **Sleepy** | an enemy friend skips its next playtime (it is napping for one turn) |
 | **Swap** | swap two friends' lanes (Mahito's prank) |
+| **Infinity** | the next hit on this friend does nothing (no spill either), then it is used up (Gojo's Blindfold) |
 | **Start of your turn: …** | does something every turn (Starlight Stag, Pierrot, Rose Fairy) |
 | **Duo** | Pomni and Jax, or the Grinch and Max: both in play = each +1 Power |
 A card's effect is written as data (`when: onPlay | startTurn`, `kind`, `amount`, `target`), so new cards need no new code.
 
-## 5. The first set: "Park Friends", 35 cards
-Counts: **12 Common, 8 Rare, 4 Epic, 11 Legendary** (9 visitors incl. the Grinch and Max + 2 specials). Wave 1 (marked **W1**) is the first 12:
+## 5. The first set: "Park Friends", 39 cards
+Counts: **12 Common, 12 Rare (4 of them the world items), 4 Epic, 11 Legendary** (9 visitors incl. the Grinch and Max + 2 specials). Wave 1 (marked **W1**) is the first 12:
 enough for digging, the binder and a first small deck; the rest (W2) arrives with the duels and visitors.
 Numbers are P/H = Power/Heart.
 
@@ -120,7 +121,7 @@ Gifts at 4 hearts are the visitor's own Legendary card and stay as they are. (Si
 | Cosy Bow | Gift | 1 | – | Friend gets **+1 Power, +2 Heart**. | W1 |
 | Jingle Bell | Gift | 2 | – | Friend gets **+2 Power, +2 Heart**. | |
 
-### Rare (8)
+### Rare (12)
 | Card | Type | ★ | P/H | Text | |
 |---|---|---|---|---|---|
 | Meggy | Friend | 3 | 3/3 | **Zoomies.** | W1 |
@@ -131,6 +132,10 @@ Gifts at 4 hearts are the visitor's own Legendary card and stay as they are. (Si
 | Panda | Friend | 4 | 3/4 | When played: **heal 2** to every friend you have. | |
 | Tickle Time | Move | 2 | – | An enemy friend is **Sleepy**, and **draw 1**. | |
 | Golden Collar | Gift | 3 | – | Friend gets **+3 Power, +3 Heart** and **Fluffy**. | |
+| Gojo's Blindfold | Gift | 2 | – | Friend gets **+1 Power** and **Infinity**. (World items, live since 22 Dec 2026, section 14.) | |
+| Alastor's Microphone | Gift | 2 | – | Friend gets **+1 Power, +1 Heart**; an enemy friend is **Sleepy**. | |
+| Gangle's Comedy Mask | Gift | 2 | – | Friend gets **+1 Power, +2 Heart**; **heal 2** to Lara. | |
+| SMG4's Blue Cap | Gift | 2 | – | Friend gets **+2 Power, +1 Heart**; **draw 1**. | |
 
 ### Epic (4)
 | Card | Type | ★ | P/H | Text | |
@@ -207,8 +212,13 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | Mahito (test duel) | 14 | friends from Jujutsu Kaisen + Mahito's swap | **tricky**: plans the whole turn, never slips | about 4 in 10 |
 | Gojo's lesson | 10 | 8 cheap cards; Lara gets a lent deck | gentle, with tips | nearly always (96%) |
 | Visitors, step 1 **Gentle** | 10 | their own world + their Legendary | gentle | 70 to 88% with only the Starter Deck |
-| Visitors, step 2 **Clever** | 15 | the same | clever | about 6 in 10 with Auto-fill after 12 finds, 3 in 4 after 45 |
-| Visitors, step 3 **Tricky** | 17 | the same | tricky | about 4 in 10 after 12 finds |
+| Visitors, step 2 **Clever** | 15 (Gojo and Pierrot 14, Mahito 12) | the same | clever | 57 to 90% with Auto-fill after 12 finds, about 8 in 10 after 45 |
+| Visitors, step 3 **Tricky** | 17 (Gojo and Pierrot 15, Mahito 14) | the same | tricky | 28 to 61% after 12 finds |
+
+**Goal (owner 22 Dec 2026):** with a small collection every visitor is beaten about half the time or better on Clever and 1 in 4 or better on Tricky. `tools/test_duel.mjs` fails otherwise; the lever is `hearts` per visitor in `data/duelFoes.js`.
+
+| Later | Hearts | Deck | Level | |
+|---|---|---|---|---|
 | Wild critter (trails) | 8 | Commons and Rares | gentle | |
 | Cups (Puppy → Star) | 12, 14, 16, 18 | grows by cup | clever, the last cup tricky | |
 
@@ -222,8 +232,9 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | **Visitors** | **4 hearts: their Legendary.** 2 hearts: a Rare from their favourites. 6 hearts: an Epic. Plush toys stay as in DESIGN §7 | fixed, never random |
 | **Cups** | Puppy Cup: pick 1 of 3 Rares · Garden Cup: pick 1 of 2 Epics · **Moon Cup: Moon Sprite** · Star Cup: pick any Epic. First win only; later wins give coins | fixed or choice |
 | **Special quests** | the other Legendary: **Daddy's Warm Hug** (a 7-day care streak, the "I look after her" card) | fixed |
-| **Packs (Town shop)** | **Friend Pack = 3 cards for 60 coins**, up to **3 packs a day**; every pack has **at least one Rare or better** | each card: Common 70 / Rare 24 / Epic 6, never Legendary; every 10th pack has an **Epic** |
+| **Packs (BUILT, in the binder)** | **Friend Pack = 3 cards for 60 coins**, up to **3 packs a day**; every pack has **at least one Rare or better** | each card: Common 70 / Rare 24 / Epic 6, never Legendary; every 10th pack has an **Epic** |
 
+(Built 22 Dec 2026: the three cards of a pack are always different; the pool is the one of the dig spots, so Husk, Panda and Caine still come only from their visitors.)
 (Pack price: Daddy's morning gift is 40 coins, so about one pack every day and a half. All numbers will live in
 `economy.js` and can be tuned. Odds are **never shown as a trick**: the pack shop just lists them, honest and plain.)
 
@@ -232,6 +243,7 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 - The binder shows how many spares you have. **Trade spares for coins** (button on the card): Common 3, Rare 8,
   Epic 20. **Never above the deck limit** (it only offers copies you cannot use). A Legendary can never be a duplicate:
   you get each exactly once.
+- Built 22 Dec 2026: spares are kept until Daddy trades them (before, they turned into coins by themselves). A button on the big card, or "Trade all" on top of the binder.
 - Not now: a "shiny" version for 3 copies (parked in IDEAS).
 
 ## 9. Where it lives in the game
@@ -241,7 +253,7 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 - **Battle** (BUILT, third tab): every visitor with their step, mat and rewards. The same battle opens from the Visitors page and from talking to a visitor.
 - **Later duels:** wild encounters on trails (DESIGN §6.2: the swirl "Lara sniffed out danger!"),
   cups in the Arena. Never random while she is on the way home or hungry; Track skill lowers the chance (DESIGN §6.2).
-- **Save (v21):** `cards.decks` = 3 × `{ auto, cards }`, `cards.deck` = the open one, `cards.hero`; `duels: { lesson, foes: { id: { best, wins, losses, winDay, loseDay } } }`.
+- **Save (v22):** `cards.packs` = `{ day, today, opened }`, `cards.decks` = 3 × `{ auto, cards }`, `cards.deck` = the open one, `cards.hero`; `duels: { lesson, foes: { id: { best, wins, losses, winDay, loseDay } } }`.
   A migration adds it. Data: `src/data/cards.js` (id, name, rarity, type, cost, power, heart, keywords, effects, art, text,
   source, wave), opponents in `src/data/duels.js`, odds in `src/data/loot.js` (E3) and prices in `economy.js`.
 
@@ -250,7 +262,7 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 2. **B1 Duel engine (BUILT 22 Dec 2026, section 13):** rules in code, 2-player on one screen with a fake opponent, no AI, no art beyond placeholders.
 3. **Final rules + opponents + Hint (BUILT 22 Dec 2026, sections 7 and 13).**
    **B2 Into the real game (BUILT 22 Dec 2026, section 13):** deck screen + Auto-fill, first duel = guided practice with Gojo, visitors invite Lara to a pillow fight, small rewards, the care bonus (section 13); more W2 cards as their art arrives.
-4. **B3 Packs + coin shop, trade spares** (needs the Town).
+4. **B3 Packs, trade spares (BUILT 22 Dec 2026, in the binder, section 14).**
 5. **B4 Wild duels** on trails (needs E-trails) and **cups** (needs E5).
 Don't build B1 before the owner has seen the card frames and the 12 W1 pictures on a phone.
 
@@ -302,7 +314,9 @@ The five Move and Gift cards are **live** and come out of dig spots (Warm Cuddle
 - **Card fun must stay (owner 22 Dec 2026):** collecting (binder, new "!", copies), big picture cards, hold any card to see it big (also mid-battle), and
   battling. Every card change or new screen keeps all four. The cards in Lara's hand are bigger since B2 (105 px wide on 360x820, they were about 63).
 
-## 14. Next card update, after B2: "cards feel special" (owner 22 Dec 2026)
+## 14. "Cards feel special" (owner 22 Dec 2026; BUILT the same day)
+**As built:** effects and lines per card = `data/cardMoments.js` (drawn by `ui/cardMoment.js`), reveals per rarity + pack texts = `data/reveals.js` (`ui/cardReveal.js`), packs = `systems/packs.js`, trading = `systems/cards.js`,
+numbers = `ECONOMY.packs` and `RARITY.spare`. Everything on screen moves by transform and opacity only, at most 8 flying things per card. A new friend or Gift card needs its own entry in `cardMoments.js` (the checker insists).
 - **Add-on (Gift) rule from now on:** general ones are Lara's own things (Cosy Bow, Jingle Bell, Golden Collar); each world also gets a famous item of its
   own, with its own small power: Gojo's Blindfold, Alastor's Microphone, Gangle's Comedy Mask, SMG4's Blue Cap. A new world brings its item too.
 - Cards feel unique and interactive: each character gets a signature effect on screen and a short own-voice line when played (data, light for the Wave 10).

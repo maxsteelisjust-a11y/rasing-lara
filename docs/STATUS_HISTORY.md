@@ -83,3 +83,4 @@
 - Content safety (22 Dec 2026, Claude): `core/content.js` = the one `off` switch + `canUse(item, use)`; `uses` on foods, finds, toys (recorded as the game behaves today); the 17 character cards are in `data/characterCards.js`, all off (batches);
   `tools/check_content.mjs` passes. The game plays the same (binder still 19 cards). Odd uses listed in docs/CONTENT_RULES.md §5. Card swap + new gifts stay off.
 - Potty (22 Dec 2026, Claude): toilet in the bathroom, `systems/potty.js` + `scenes/roomPotty.js`; tap the toilet / dock Potty / Care sheet; Daddy coaches (lilac bubbles), refill + small bonus, gentle oops at 0. Placeholder pose (idle on the seat). Numbers `ECONOMY.potty`.
+- Small UI fixes (22 Dec 2026, Claude): visitors fade out during a meeting, Journal 7 tabs (open tab shows its name), no Fast-forward row, minigame gauge clear of Lara's corner picture, meadow sign "opens later", Cards dock uses the binder picture.

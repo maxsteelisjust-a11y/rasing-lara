@@ -8,7 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 21;
+export const SAVE_VERSION = 22;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -36,7 +36,7 @@ export function freshState() {
     skills: Object.fromEntries(Object.keys(SKILLS).map((id) => [id, { level: 0, xp: 0 }])), // data/skills.js; level 0 = not learned
     cups: asMap(),                         // cup results: { jump: { puppy: { best: 2, runs: 3, prize: false } }, circus: { ticket: {…} } } (data/cups.js, data/circusCups.js, systems/cups.js)
     cards: { owned: asMap(), seen: [], pity: 0, starter: false, // data/cards.js: copies owned, looked at, digs since a card, starter chest found
-      decks: [0, 1, 2].map(() => ({ auto: true, cards: [] })), deck: 0, hero: 'cuddle' }, // systems/decks.js: 3 decks (auto = filled from the owned cards each time), the one in use, Lara's hero power
+      decks: [0, 1, 2].map(() => ({ auto: true, cards: [] })), deck: 0, hero: 'cuddle', packs: { day: 0, today: 0, opened: 0 } }, // 3 decks (auto = filled from the owned cards), the one in use, hero power (systems/decks.js); Friend Packs opened (systems/packs.js)
     duels: { lesson: false, foes: asMap() }, // systems/battles.js: Gojo's lesson done; per visitor { best: highest step beaten, wins, losses, winDay, loseDay }
     digs: asMap(),
     friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)

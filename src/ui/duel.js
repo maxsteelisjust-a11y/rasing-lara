@@ -2,7 +2,7 @@
 // in ui/duelMenu.js. The rules are in systems/duel.js; this file only shows them and turns taps into moves. A move's steps come back as a list and are
 // shown one by one (show). Tap a card, then a glowing spot; tap one of your friends, then another lane = scoot; tap a card on the table
 // to read it, hold any card to see it big. 💡 Hint = what the best opponent (systems/duelAI.js) would do in Lara's place.
-// Signs in duel text (MARKS) are drawn with the duel icons. Who says what during it (trash talk, Daddy, lesson tips) = ui/duelTalk.js.
+// Signs in duel text (MARKS) are drawn with the duel icons. A played card's effect and line = ui/cardMoment.js. Who says what during it (trash talk, Daddy, lesson tips) = ui/duelTalk.js.
 import { url } from '../core/assets.js';
 import { CARDS } from '../data/cards.js';
 import { RULES, WORDS, POWERS, LEVELS, TALK, ICONS, MARKS } from '../data/duels.js';
@@ -10,8 +10,10 @@ import { Duel, HERO } from '../systems/duel.js';
 import { chooseMove } from '../systems/duelAI.js';
 import { cardHtml, holdToSee } from './cardView.js';
 import { makeTalk } from './duelTalk.js';
+import { playMoment, sayLine, warmMoments } from './cardMoment.js';
+import { MOMENTS, BLOCK_MOMENT } from '../data/cardMoments.js';
 
-const STEP = { turn: 420, playtime: 320, bop: 400, nap: 280, play: 520, power: 380, heal: 360, boost: 360, sleepy: 380, swap: 420, bedtime: 900, over: 500 };   // ms each step stays on screen (the others: 0)
+const STEP = { turn: 420, playtime: 320, bop: 400, block: 420, nap: 280, play: 620, power: 380, heal: 360, boost: 360, sleepy: 380, swap: 420, bedtime: 900, over: 500 };   // ms each step stays on screen (the others: 0)
 const FAN = 4;      // from this many cards the hand overlaps: the numbers move to the part that shows
 const key = (p) => `${p.side}-${p.lane}`;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -39,9 +41,10 @@ export function playDuel(el, { me, foe, voice = null, head = null, lesson = null
   el.classList.remove('late');
   el.innerHTML = `
     <header><div class="du-hero" data-spot="1-${HERO}"></div><span class="du-foe"></span><button class="du-hint" data-hint>${pic('hint')} Hint</button><button class="x" data-x aria-label="Run along">✕</button></header>
-    <div class="du-board">${[1, 0].map((s) => `<div class="du-row s${s}">${Array.from({ length: RULES.lanes }, (_, l) => `<div class="du-lane" data-spot="${s}-${l}"></div>`).join('')}</div>`).join('<p class="du-mid"></p>')}</div>
+    <div class="du-board">${[1, 0].map((s) => `<div class="du-row s${s}">${Array.from({ length: RULES.lanes }, (_, l) => `<div class="du-lane" data-spot="${s}-${l}"><div class="du-in"></div></div>`).join('')}</div>`).join('<p class="du-mid"></p>')}</div>
     <div class="du-me"><div class="du-hero" data-spot="0-${HERO}"></div><div class="du-stars"></div><button class="du-power" data-power></button><button class="du-end" data-end>End turn</button></div>
     <p class="du-info"></p><div class="du-hand"></div>`;
+  warmMoments([...me.cards, ...foe.cards]);
 
   // ---- drawing (only what changed is redrawn, so pictures never blink) ----
   const put = (node, html) => { if (node && node._html !== html) { node._html = html; node.innerHTML = signs(html); } };
@@ -62,7 +65,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, lesson = null
     put(spotEl({ side: 0, lane: HERO }), heroHtml(me, 'cards/art_lara_hero'));
     put($('.du-foe'), `<b>${them.name}</b><small>${them.hand.length} cards in hand</small>`);
     put($('.du-mid'), `${TALK.turn(view.active === 0 ? me.name : them.name)} · ${TALK.round(Math.max(1, me.turn), RULES.bedtime)}`);
-    view.sides.forEach((s, side) => s.lanes.forEach((f, lane) => put(spotEl({ side, lane }), f ? friendHtml(f) : '')));
+    view.sides.forEach((s, side) => s.lanes.forEach((f, lane) => put(spotEl({ side, lane }).firstChild, f ? friendHtml(f) : '')));
     put($('.du-stars'), Array.from({ length: Math.max(RULES.stars, me.stars) }, (_, i) => (i < me.stars ? pic('star') : pic('starEmpty', i < me.starsMax ? '' : 'later'))).join(''));
     const p = POWERS[me.power];
     put($('.du-power'), `<img src="${url(p.img)}" alt=""><span>${p.name}<small>${me.cost} ★</small></span>`);
@@ -186,12 +189,18 @@ export function playDuel(el, { me, foe, voice = null, head = null, lesson = null
   async function show(log) {
     for (const e of log) {
       if (closed) return;
-      if (e.type === 'bop' && !e.spill) { bump(e.from, e.from.side === 0 ? 'bop-up' : 'bop-down'); await wait(130); }
+      if ((e.type === 'bop' && !e.spill) || e.type === 'block') { bump(e.from, e.from.side === 0 ? 'bop-up' : 'bop-down'); await wait(130); }
       if (closed) return;
       view = e.view;
       draw();
-      talk.happened(e);
+      const taunted = talk.happened(e);
       if (e.type === 'bop') { burst(e.to); floatText(e.to, `-${e.amount}`, 'minus'); bump(e.to, 'hit'); }
+      if (e.type === 'block') { playMoment(spotEl(e.at), BLOCK_MOMENT); floatText(e.at, TALK.blocked, 'plus'); }
+      if (e.type === 'play' && e.on) {
+        const lane = spotEl(e.on);
+        playMoment(lane, MOMENTS[e.id], CARDS[e.id].rarity);
+        if (!taunted) sayLine(lane, e.id);                       // one voice at a time: a visitor who just taunted about their own card has said enough
+      }
       if (e.type === 'bedtime') { el.classList.add('late'); for (const side of [0, 1]) floatText({ side, lane: HERO }, `-${e.amount} 🌙`, 'minus'); put($('.du-info'), `<em>${TALK.bedtime(e.amount)}</em>`); }
       if (e.type === 'heal') floatText(e.at, `+${e.amount}`, 'plus');
       if (e.type === 'boost') floatText(e.at, [e.power && `+${e.power} 🐾`, e.heart && `+${e.heart} 💗`].filter(Boolean).join(' '), 'plus');

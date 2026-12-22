@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Processed 22 Dec 2026 (Claude):** `card_addons/` → `cards/art_<id>` (4 world Gifts), `cards/friend_pack`, `cards/friend_pack_open` (as they were).
+
 **Processed 22 Dec 2026 (Claude):** `duel_polish/` → `ui/duel_duo`, `ui/duel_gift` (96 px).
 
 **Processed 22 Dec 2026 (Claude):** `duel_art/` → `mats/<id>` (810×1800) + `<id>_thumb` (the top scene), `cards/art_<id>` (5 Move/Gift pictures), `ui/duel_<name>` (12 icons, trimmed, 96 px; the burst 160 px).

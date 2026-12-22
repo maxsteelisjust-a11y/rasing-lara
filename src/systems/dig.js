@@ -7,19 +7,12 @@ import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
 import { cards } from './cards.js';
 import { DIG_SPOTS, DIG_LOOT, FINDS } from '../data/loot.js';
-import { isOn, liveIds } from '../core/content.js';
-import { CARDS, STARTER } from '../data/cards.js';
+import { isOn } from '../core/content.js';
+import { STARTER } from '../data/cards.js';
 import { DAY } from '../core/clock.js';
+import { pick, between, weighted } from '../core/random.js';
 
 const now = () => state.clock.day * DAY + state.clock.minutes;
-const rnd = (a) => a[Math.floor(Math.random() * a.length)];
-const between = ([a, b]) => a + Math.floor(Math.random() * (b - a + 1));
-function weighted(table) {
-  const entries = Object.entries(table);
-  let r = Math.random() * entries.reduce((s, [, w]) => s + w, 0);
-  for (const [k, w] of entries) { if ((r -= w) < 0) return k; }
-  return entries[0][0];
-}
 
 export const dig = {
   /** The crack showing in this zone right now: its spot index, or -1 (none yet). */
@@ -54,13 +47,11 @@ export const dig = {
     if (kind !== 'card' && state.cards.pity + 1 >= L.pity) kind = 'card';
     if (kind === 'card') {
       state.cards.pity = 0;
-      const rarity = weighted(L.cardOdds);
-      const pool = liveIds(CARDS).filter((id) => CARDS[id].rarity === rarity && CARDS[id].wave === 1);
-      return { kind: 'card', ...cards.add(rnd(pool)) };
+      return { kind: 'card', ...cards.add(pick(cards.pool(weighted(L.cardOdds)))) };
     }
     state.cards.pity++;
     if (kind === 'coins') { const amount = between(L.coins); wallet.earn(amount); return { kind: 'coins', amount }; }
-    const id = rnd((kind === 'seed' ? L.seeds : L.forage).filter((f) => isOn(FINDS[f])));
+    const id = pick((kind === 'seed' ? L.seeds : L.forage).filter((f) => isOn(FINDS[f])));
     state.bag.finds[id] = (state.bag.finds[id] || 0) + 1;
     return { kind: 'find', id, name: FINDS[id].name };
   },

@@ -52,6 +52,10 @@ export const ECONOMY = {
     decoCoins: 40,
   },
 
+  // Friend Packs in the binder (systems/packs.js): price, cards in a pack, packs a day, chances per card in % (never a Legendary). Every pack holds a Rare or
+  // better, every `epicEvery`th an Epic. What a spare copy is worth = RARITY.spare in data/cards.js.
+  packs: { price: 60, cards: 3, perDay: 3, odds: { common: 70, rare: 24, epic: 6 }, epicEvery: 10 },
+
   // Card battles with visitors (systems/battles.js). Small on purpose: the fun is the battle, the cards come from digs and friendship.
   // win = coins per step (gentle, clever, tricky) for the first win of the day against that visitor, plus `points` of friendship; later wins that day pay
   // `winAgain`. firstTime = once, for each step beaten for the first time. lose = the soft treat, once a day per visitor, then `loseAgain`.

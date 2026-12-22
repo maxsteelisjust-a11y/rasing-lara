@@ -1,10 +1,10 @@
-/* Cards (ui/cardView.js, ui/cardReveal.js, the Cards page in the Journal). Sizes use the card's own width (cqw). */
+/* Cards (ui/cardView.js, the Cards page in the Journal; finds and packs being opened = reveal.css). Sizes use the card's own width (cqw). */
 .card{position:relative;width:100%;aspect-ratio:487/694;container-type:inline-size;user-select:none}
 .card .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:contain}
 .card .art{position:absolute;z-index:1;object-fit:cover;border-radius:5cqw;box-shadow:0 0 0 .6cqw #fff8f0}   /* on top: the frame's window is painted cream */
 .card .name{position:absolute;z-index:2;left:24%;right:24%;transform:translateY(-50%);text-align:center;font:800 6.2cqw/1 "Trebuchet MS",system-ui,sans-serif;
   color:#7a3b66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
-.card .name.long{font-size:4.8cqw}
+.card .name.long{font-size:4.8cqw}.card .name.longer{font-size:4.1cqw}
 .card .cost{position:absolute;z-index:2;width:14cqw;height:14cqw;transform:translate(-50%,-50%);display:grid;place-items:center;font:900 7.4cqw/1 "Trebuchet MS",sans-serif;
   font-style:normal;color:#fff;text-shadow:0 .5cqw 0 #b97a1e;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
   background:radial-gradient(circle at 50% 40%,#ffe9a3,#f2b84b 70%);padding-top:1.5cqw}
@@ -18,14 +18,14 @@
 .card.locked .art{filter:brightness(0) opacity(.16)}
 .card.locked .frame{filter:grayscale(.7) opacity(.75)}
 .card.locked .cost{filter:grayscale(1);opacity:.5}
-.card.mini .name{font-size:7cqw}.card.mini .name.long{font-size:5.4cqw}
+.card.mini .name{font-size:7cqw}.card.mini .name.long{font-size:5.4cqw}.card.mini .name.longer{font-size:4.4cqw}
 
 /* bigNumbers(): numbers big enough to read on a small card (duels, the deck screen): Power on its badge, Hearts on a heart, the cost on a star */
 .bignum .card.mini .pw,.bignum .card.mini .ht,.bignum .card.mini .cost{display:grid;place-items:center;width:31cqw;height:31cqw;padding:0;border:0;border-radius:0;clip-path:none;z-index:2;background:var(--ic-power) center/contain no-repeat;
   font-size:19cqw;color:#3f1650;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
 .bignum .card.mini .ht{background-image:var(--ic-heart);color:#7c0f3c}
 .bignum .card.mini .cost{background-image:var(--ic-star);color:#5c3600;font-size:17cqw;padding-top:2cqw;left:14%!important;top:10%!important}
-.bignum .card.mini .name{font-size:8cqw;line-height:1.3;left:20%;right:20%}.bignum .card.mini .name.long{font-size:6.4cqw}
+.bignum .card.mini .name{font-size:8cqw;line-height:1.3;left:20%;right:20%}.bignum .card.mini .name.long{font-size:6.4cqw}.bignum .card.mini .name.longer{font-size:5.4cqw}
 
 .grid.cards{grid-template-columns:repeat(3,1fr);gap:10px 8px}
 .cardcell{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -40,21 +40,20 @@
   background:radial-gradient(circle at 50% 45%,#fff6fbee,#e9d3f0f2 70%);animation:fadein .25s ease-out}
 .card-view.out,.reveal.out{opacity:0;transition:opacity .22s}
 .card-view .holder{width:min(76vw,330px)}
-.reveal .stage{position:relative;width:min(70vw,300px);display:grid;place-items:center}
-.reveal .glow{position:absolute;width:150%;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 62%);mask-image:radial-gradient(circle,#000 30%,transparent 62%);max-width:none;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;animation:spin 9s linear infinite;opacity:.9}
-.reveal .spark{position:absolute;width:70%;right:-22%;top:-14%;pointer-events:none;animation:twinkle 1.4s ease-in-out infinite}
-.reveal .flip{position:relative;width:100%;aspect-ratio:487/694;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
-.reveal .flip>.card{position:absolute;inset:0;backface-visibility:hidden}
-.reveal .flip>.card.back{transform:rotateY(180deg)}
-.reveal .flip.down{transform:rotateY(180deg)}
-.reveal h3{margin:18px 0 4px;font:900 24px/1.1 "Trebuchet MS",sans-serif;color:#7a3b66;text-align:center;display:flex;align-items:center;gap:8px}
-.reveal h3 img{width:30px;height:30px}
-.reveal p{margin:0 16px;font-size:14px;color:#7a3b66;opacity:.85;text-align:center}
-.reveal .find{width:min(42vw,170px);filter:drop-shadow(0 6px 10px #9a3e6a33);animation:cardpop .5s ease-out}
-.reveal .coin{font-size:84px;line-height:1;animation:cardpop .5s ease-out}
-.reveal .tapnext{position:absolute;bottom:calc(var(--dock-h,96px) + 24px);font-size:13px;opacity:.6;animation:twinkle 1.6s ease-in-out infinite}
-.reveal .fan{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(90vw,380px);margin-top:10px}
+.card-view .foot{margin-top:14px;min-height:46px;border:0;border-radius:16px;background:#c25584;color:#fff;font-weight:800;font-size:15px;padding:0 18px;box-shadow:0 3px 0 #94395f}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes twinkle{50%{opacity:.35;transform:scale(.9)}}
 @keyframes cardpop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 @keyframes fadein{from{opacity:0}}
+
+/* the Friend Pack counter and the spares row on top of the binder */
+.packshop{display:flex;gap:10px;align-items:center;padding:9px;border-radius:18px;background:linear-gradient(120deg,#fbe3f1,#eadcfb);border:2px solid #f1c9da}
+.packshop>img{width:84px;height:84px;object-fit:contain;flex:none}
+.packshop>div{flex:1;min-width:0}
+.packshop b{font-size:16px}.packshop p{margin:2px 0;font-size:12.5px;line-height:1.3}
+.packshop .sure{font-weight:800;color:#7b4bb0}
+.packshop button{width:100%;min-height:46px;margin-top:4px;border:0;border-radius:14px;background:#c25584;color:#fff;font-weight:800;font-size:15px;box-shadow:0 3px 0 #94395f}
+.packshop button small{display:block;font-weight:600;font-size:11.5px}.packshop button:disabled{opacity:.55}
+.packodds{margin:5px 4px 8px!important;font-size:11.5px;line-height:1.3;opacity:.8}
+.tradeall{display:block;width:100%;min-height:44px;border:2px solid var(--pink);border-radius:14px;background:#fff0c4;font-weight:800;font-size:14px;color:var(--plum)}
+.cardcell .n.spare{background:#fff0c4;border-color:#e7b04a;color:#8a5406}

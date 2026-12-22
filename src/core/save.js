@@ -189,6 +189,12 @@ const MIGRATIONS = {
     d.version = 21;
     return d;
   },
+  // v22: Friend Packs: none opened yet.
+  21: (d) => {
+    d.cards = { ...(d.cards || {}), packs: { day: 0, today: 0, opened: 0 } };
+    d.version = 22;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -254,6 +260,8 @@ function sanitize() {
   const decks = Array.isArray(c.decks) ? c.decks : [];                     // which cards may be in a deck is checked when it is used (systems/decks.js)
   c.decks = freshState().cards.decks.map((d, i) => (isObj(decks[i]) && Array.isArray(decks[i].cards) ? { auto: decks[i].auto !== false, cards: decks[i].cards.filter((id) => CARDS[id]) } : d));
   if (!c.decks[c.deck]) c.deck = 0;
+  if (!isObj(c.packs)) c.packs = {};
+  for (const k of ['day', 'today', 'opened']) c.packs[k] = Number.isFinite(c.packs[k]) ? Math.max(0, Math.floor(c.packs[k])) : 0;
   if (!Object.hasOwn(POWERS, c.hero)) c.hero = 'cuddle';
   state.duels.lesson = state.duels.lesson === true;
   if (!isObj(state.duels.foes)) state.duels.foes = {};

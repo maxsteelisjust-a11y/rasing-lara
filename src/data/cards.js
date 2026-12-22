@@ -4,7 +4,7 @@
 //   art (cards/art_<id>), wave (1 = digging + binder now, 2 = arrives with duels/visitors), source = how it is found
 //   (shown under a locked card in the binder).
 // RARITY: frame + gem pictures, deck limit (copies a deck may hold), spare = coins for a copy above the deck limit
-//   (duplicates turn into coins straight away), dig = may come out of a dig spot, nameTop = its ribbon sits lower than LAYOUT.name.
+//   (traded in the binder, systems/cards.js), dig = may come out of a dig spot, nameTop = its ribbon sits lower than LAYOUT.name.
 // STARTER = the Starter Deck in the buried chest of the very first dig.
 // LAYOUT = where things sit on the frame pictures (all four are aligned on one 487×694 canvas), in % of the card. The
 //   picture is drawn over the frame's (cream-painted) window.
@@ -31,7 +31,7 @@ export const LAYOUT = {
 
 export const STARTER = ['tari', 'tari', 'niffty', 'niffty', 'gangle', 'gangle', 'luigi', 'megumi', 'happy_hop', 'cosy_bow'];
 
-const DIG = 'Dig spots';
+const DIG = 'Digs and packs';
 const MOVES_GIFTS_AND_VISITORS = {
   // Moves + gifts (wave 1)
   happy_hop:          { name: 'Happy Hop', rarity: 'common', type: 'move', cost: 1, text: 'Give a friend +2 Power this turn.', wave: 1, source: DIG,

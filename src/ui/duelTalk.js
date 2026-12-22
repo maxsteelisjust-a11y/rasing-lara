@@ -27,10 +27,10 @@ export function makeTalk(el, { voice = null, name = '', head = null, lesson = nu
     setTimeout(() => b.remove(), ms);
   }
 
-  /** The visitor says something from one of their pools, if it is their moment. */
+  /** The visitor says something from one of their pools, if it is their moment. True when they do. */
   function taunt(moment, view) {
     const round = view.sides[0].turn, once = B.once.includes(moment);
-    if (!pool || (once ? said.has(moment) : round - spoke < B.gap)) return;
+    if (!pool || (once ? said.has(moment) : round - spoke < B.gap)) return false;
     said.add(moment);
     spoke = round;
     setTimeout(() => {
@@ -41,6 +41,7 @@ export function makeTalk(el, { voice = null, name = '', head = null, lesson = nu
       clearTimeout(faceTimer);
       faceTimer = setTimeout(() => { talk.face = null; if (el.isConnected) redraw(); }, B.ms);
     }, B.wait);
+    return true;
   }
 
   /** Daddy praises Lara, at most once a turn. */
@@ -50,7 +51,7 @@ export function makeTalk(el, { voice = null, name = '', head = null, lesson = nu
     bubble('.du-me', 'du-cheer', CHEER.who, pickOne(CHEER[moment]), CHEER.ms);
   }
 
-  /** One step of a move was shown (see systems/duel.js for the types). */
+  /** One step of a move was shown (see systems/duel.js for the types). True when the visitor taunts about the card just played. */
   talk.happened = (e) => {
     const { view } = e, mine = view.active === 0, [me, them] = view.sides;
     if (view.over) return;
@@ -72,7 +73,7 @@ export function makeTalk(el, { voice = null, name = '', head = null, lesson = nu
     }
     if (e.type === 'play') {
       if (e.side === 0 && CARDS[e.id].rarity === 'legendary') cheer('legend', view);
-      if (e.id === voice) taunt(e.side === 0 ? 'mirror' : 'self', view);
+      if (e.id === voice) return taunt(e.side === 0 ? 'mirror' : 'self', view);
     }
     if (e.type === 'turn' && mine) {
       const moment = me.heart <= CHEER.near ? 'low' : brave ? 'brave' : null;

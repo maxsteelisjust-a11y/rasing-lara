@@ -193,5 +193,6 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 
 
 ## Card add-ons (owner yes 22 Dec 2026, CARDS.md §14)
-- [ ] 4 Gift card pictures, 512x512, same style as `art_jingle_bell`: Gojo's blindfold, Alastor's vintage microphone, Gangle's comedy mask, SMG4's blue cap. — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/card_addons/`; Claude to process.
-- [ ] 1 Friend Pack wrapper (closed + torn open), pastel, for the card pack reveal. — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/card_addons/`; Claude to process.
+- [x] 4 Gift card pictures, 512x512, same style as `art_jingle_bell`: Gojo's blindfold, Alastor's vintage microphone, Gangle's comedy mask, SMG4's blue cap. — SOURCE STAGED (Astra, 22 Dec 2026) — PROCESSED (Claude, 22 Dec 2026): `cards/art_<id>`, `cards/friend_pack`, `cards/friend_pack_open`.
+- [x] 1 Friend Pack wrapper (closed + torn open), pastel, for the card pack reveal. — SOURCE STAGED (Astra, 22 Dec 2026) — PROCESSED (Claude, 22 Dec 2026): `cards/art_<id>`, `cards/friend_pack`, `cards/friend_pack_open`.
+- [ ] 1 duel icon **Infinity** (Gojo's Blindfold: the next hit does nothing): soft blue-lilac loop or shield sparkle, 256x256, transparent, same finish as the other duel icons (`ui/duel_*`). A 🌀 sign stands in. Card battles, small, optional.

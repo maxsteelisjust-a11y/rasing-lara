@@ -84,7 +84,7 @@ export const TALK = {
   foeTurn: (name) => `${name} is thinking…`,
   foePlays: (name) => `${name} plays`, foePower: (name, power) => `${name} uses ${power}`, foeScoots: (name) => `${name}: scoot!`,
   fight: 'Battle!',
-  knockedOut: 'knocked out!',
+  knockedOut: 'knocked out!', blocked: 'Nope!',
   bedtime: (n) => `Sudden Death! Both heroes lose ${n} 💗`,
   round: (now, late) => (now >= late ? `Round ${now} · Sudden Death! 🌙` : late - now === 1 ? `Round ${now} · Sudden Death next 🌙` : `Round ${now} · Sudden Death in ${late - now} 🌙`),
   pickLane: 'Tap a glowing lane.', pickGlow: 'Tap the glowing one.', tapAgain: 'Tap it again to play it.',

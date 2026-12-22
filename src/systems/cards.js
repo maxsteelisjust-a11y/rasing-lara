@@ -1,5 +1,5 @@
 // Cards Daddy owns (data/cards.js): counts per card, which ones he has already looked at (the "!" for new cards),
-// and adding a card: a copy above its rarity's deck limit turns into coins at once (docs/CARDS.md §8, Duplicates).
+// adding a card, and trading spares for coins: a spare is a copy above its rarity's deck limit, so nothing a deck could use is ever traded (docs/CARDS.md §8, Duplicates).
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
@@ -13,17 +13,31 @@ export const cards = {
   unseen() { return Object.keys(state.cards.owned).filter((id) => this.isNew(id)); },
   ownedKinds() { return liveIds(CARDS).filter((id) => this.owns(id)).length; },
 
-  /** Add one copy. Returns { id, isNew, spare } (spare = coins when the copy was over the deck limit). */
+  /** The live cards of a rarity that digs and packs can give (wave 1; the others come from visitors and cups). */
+  pool(rarity) { return liveIds(CARDS).filter((id) => CARDS[id].rarity === rarity && CARDS[id].wave === 1); },
+
+  /** Add one copy. Returns { id, isNew, spare } (spare = the coins this copy can be traded for, when it is over the deck limit). A second Legendary is never kept. */
   add(id) {
     const c = CARDS[id];
     if (!isOn(c)) return null;
     const isNew = !this.owns(id);
-    const limit = RARITY[c.rarity].limit;
-    let spare = 0;
-    if (this.count(id) >= limit) { spare = RARITY[c.rarity].spare; if (spare) wallet.earn(spare); }
-    else state.cards.owned[id] = this.count(id) + 1;
+    const spare = this.count(id) >= RARITY[c.rarity].limit ? RARITY[c.rarity].spare : 0;
+    if (isNew || spare || this.count(id) < RARITY[c.rarity].limit) state.cards.owned[id] = this.count(id) + 1;
     bus.emit('cards:changed');
     return { id, isNew, spare };
+  },
+
+  /** Copies no deck can use. */
+  spares(id) { const r = RARITY[CARDS[id].rarity]; return r.spare ? Math.max(0, this.count(id) - r.limit) : 0; },
+  /** What the spares are worth: { copies, coins }, of these cards or of all. */
+  spareWorth(ids = liveIds(CARDS)) { return ids.reduce((o, id) => ({ copies: o.copies + this.spares(id), coins: o.coins + this.spares(id) * RARITY[CARDS[id].rarity].spare }), { copies: 0, coins: 0 }); },
+  /** Trade all spares of these cards for coins. Returns the coins. */
+  trade(ids) {
+    const { coins } = this.spareWorth(ids);
+    for (const id of ids || liveIds(CARDS)) if (this.spares(id)) state.cards.owned[id] = RARITY[CARDS[id].rarity].limit;
+    wallet.earn(coins);
+    bus.emit('cards:changed');
+    return coins;
   },
 
   /** Daddy looked at these (the binder page): no more "!" on them. */

@@ -374,7 +374,7 @@ for (const i of [0, 1]) assert.ok(wins.bear[i] > wins.vox[i] && wins.vox[i] > wi
 // ---- Part 3: Gojo's lesson and the visitors ----------------------------------------------------------------------
 const M = 200;
 const share = (mine, foe, hearts, salt = 0) => { let w = 0; for (let i = 0; i < M; i++) { const rng = seeded(i * 7919 + salt); w += playOut(mine(rng), foe, LEVELS.clever, rng, hearts).over.winner === 0; } return Math.round((w / M) * 100); };
-const digs = live.filter((id) => CARDS[id].source === 'Dig spots');
+const digs = live.filter((id) => CARDS[id].wave === 1 && RARITY[CARDS[id].rarity].dig);
 const collector = (n) => (rng) => { const owned = tally(STARTER); for (let k = 0; k < n; k++) { const id = digs[Math.floor(rng() * digs.length)]; owned[id] = Math.min(RARITY[CARDS[id].rarity].limit, (owned[id] || 0) + 1); } return autoFill(owned); };
 /** Everything about one visitor: the Starter Deck on step 1, a small collection on every step, a big one on step 2. */
 function visitorShares(id) {

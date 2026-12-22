@@ -1,7 +1,7 @@
 // The character friend cards (Common, Rare, Epic): friends from the shows we already have (docs/CARDS.md section 5). Same shape
-// as data/cards.js, which joins them into CARDS. source = 'Dig spots' cards are wave 1 (they come out of digs); the ones only a
+// as data/cards.js, which joins them into CARDS. source = 'Digs and packs' cards are wave 1 (they come out of digs and Friend Packs); the ones only a
 // visitor gives are wave 2.
-const DIG = 'Dig spots';
+const DIG = 'Digs and packs';
 const heal = (amount, target) => [{ when: 'onPlay', kind: 'heal', amount, target }];
 export const CHARACTER_CARDS = {
   // Common

@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Cards feel special
+Did: the four world Gift cards are live (digs, packs, and in the visitors' own decks). Every friend card lands in its own way, with its own little effect and a short own-voice line. Card reveals grow with rarity: a Legendary waits, trembles, spins and rains stars. Friend Packs in the binder (60 coins, 3 a day, always a Rare or better, every 10th a sure Epic). Copies above the deck limit are now kept as spares and traded in the binder, one card or all at once (before, they became coins by themselves). Clever and Tricky eased with fewer Hearts for Gojo, Mahito and Pierrot. On short phones a taunt now sits beside the visitor's face. Save v22.
+Tested: duel test, content checker (now also checks effects, lines, reveals, and rolls 2000 packs), save migration (v21, v22 and a broken pack counter). At 360x820 and 412x880: packs, trading and reveals tapped through and a whole battle each; one more battle at 360x640. Taunts covered no lane; 0 errors. With a small collection (12 finds, a computer playing Lara) Clever / Tricky are won: Gojo 67 / 44%, Mahito 61 / 28%, Pierrot 57 / 37%, the others 66 to 90 / 39 to 61%.
+Open: not tried on a real phone, so smoothness on the Wave 10 is unproven. Daddy's own cheer bubble still covers the bottom of Lara's left lane for under 2 seconds. Infinity uses a 🌀 sign. Grinch + Max have their effect and lines ready, but still need a deck and banter; Christmas stays off.
+For Claude: a new friend or Gift card needs an entry in `data/cardMoments.js` (the checker says so).
+Art needed: one Infinity duel icon (optional, ART_WISHLIST "Card add-ons").
+
 ## 2026-12-22 · Astra · World Gift cards and Friend Pack art
 Did: staged four Gift card pictures (Gojo's blindfold, Alastor's vintage microphone, Gangle's comedy mask, SMG4's blue cap), plus a matching closed and torn-open Friend Pack with linked hearts, in `assets/incoming/card_addons/`.
 Tested: inspected both source sheets and verified all four 512x512 illustrations and two transparent 256x256 wrappers. Wrapper size matches existing pack. Art only; not tested in-game.
