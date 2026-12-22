@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Bakery customer art (owner changes Batch C townsfolk to eight card-character parodies): Yuji, Panda, Gangle, Kinger, Niffty, Husk, Luigi and Tari; waiting sheet for approval first, then happy/grumpy. No art staged before approval.
+- [x] [Astra] Bakery customer art, owner-approved (replaces ordinary animal townsfolk in Batch C): 8 card-character parody customers × 3 moods — SOURCE STAGED 22 Dec in `assets/incoming/bakery_customers/` (24 poses); Claude to process. Separate goose/Pierrot event art not part of this task.
 - [x] [Claude] Town T1 (done 22 Dec 2026): town street, opening rules, Pierrot's scene + quest 1 (find need), guest rule + checks, line leaks, CHARACTERS fixes — docs/TOWN_PLAN.md §13.
 - [ ] [Astra] Town art batches B + C and street lamp post — docs/TOWN_PLAN.md §12, ART_WISHLIST "Town"; reviewing one source sheet at a time with the owner before staging.
 - [ ] Town T2: bakery job, stars, Help wanted sign, money (Code, Opus High, after batches B + C) — docs/TOWN_PLAN.md §5, §7. Bakery inside art waits in `assets/incoming/town/`.

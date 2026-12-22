@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Bakery customer character parodies
+Did: owner replaced generic animal townsfolk with eight non-visitor card-character parodies: Yuji, Panda, Gangle, Kinger, Niffty, Husk, Luigi (the existing leaf-cap gardener design), Tari. Owner approved the waiting sheet; staged all three moods, 24 sprites, in `assets/incoming/bakery_customers/`.
+Tested: inspected all pose sheets; checked 1344x672 RGBA PNGs with exact 4x2 336px cells, clean transparent cut lines and visible sprite heights around 287–322px (matching the 315px visitors). Art only, no in-game test.
+For Claude: slice by README, implement the owner’s revised customer roster instead of ordinary animal townsfolk when doing T2; align TOWN_PLAN and data with that decision. The separate goose/Pierrot event pose requests were not part of this job. No game code or manifest changed.
+Art needed: none for the eight customers.
+
 ## 2026-12-22 · Claude · Town T1: the town street
 Did: saved the owner's `docs/TOWN_PLAN.md` and built step T1. Town street from Astra's art (opens day 3 + Sit; the park sign says why it is shut; way back = the moon arch or the Park sign on the right). Pierrot's meeting is now there and silent: flyer, goose (HONK.), bark, one-tap plaster, he backs into a lamp post. Quest 1 "Lost flyers" (new `find` need) starts after the scene, he counts them on the spot, 25 coins, 2 hearts opens the circus. Guest rule + checks + test, Mahito/SMG4 name leaks fixed, three CHARACTERS fixes, DESIGN 6.1 / 7.1 / 15. Save v24.
 Tested: content checker, guest test, duel test, save migration (new v24 cases); played start to finish at 360x820 and 412x880; old-save replay, hand-in after a restart, shut Map card. 0 errors. Not tried on a real phone.
