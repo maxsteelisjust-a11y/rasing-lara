@@ -8,6 +8,7 @@ import { wallet } from './wallet.js';
 import { friends } from './friends.js';
 import { MEETINGS, HOMES } from '../data/meetings.js';
 import { VISITORS } from '../data/visitors.js';
+import { seasons } from './seasons.js';
 import { isOn, liveIds } from '../core/content.js';
 
 export const meetings = {
@@ -27,6 +28,8 @@ export const meetings = {
     if (t.zone && t.zone !== (ctx.place ?? state.place)) return false;
     if (t.gate && t.gate !== ctx.gate) return false;
     if (t.prop && t.prop !== ctx.prop) return false;
+    if (t.season && !seasons.sceneOpen(t.season)) return false;
+    if (t.offSeason && seasons.active(t.offSeason)) return false;
     return true;
   },
 
@@ -51,6 +54,7 @@ export const meetings = {
       scenes.push(...friends.addPoints(who, r.points || 0));
     }
     if (r.coins) wallet.earn(r.coins);
+    if (r.acc && !state.bag.accessories.includes(r.acc)) state.bag.accessories.push(r.acc);
     bus.emit('meeting:done', { id, note: r.note });
     bus.emit('save:now');
     return { coins: r.coins || 0, scenes };

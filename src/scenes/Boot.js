@@ -35,6 +35,7 @@ export class BootScene extends Phaser.Scene {
   makeTextures() {
     const g = this.make.graphics({ add: false });
     g.fillStyle(0xffb7d0).fillEllipse(8, 5, 16, 9).generateTexture('petal', 16, 10).clear();
+    g.fillStyle(0xffffff, 0.5).fillCircle(8, 8, 8).fillStyle(0xffffff).fillCircle(8, 8, 5).generateTexture('snow', 16, 16).clear();   // a snowflake (Christmas park)
     g.fillStyle(0xfff3a8).fillCircle(16, 16, 6).fillStyle(0xfff3a8, 0.35).fillCircle(16, 16, 14).generateTexture('glow', 32, 32);
     g.destroy();
     // Soft warm lantern light: a radial gradient.

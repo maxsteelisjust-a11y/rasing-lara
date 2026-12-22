@@ -4,6 +4,7 @@
 // its night picture at night, which is already darker, so its light is the tint divided by how much darker
 // the night art is (measured once per room). That way walls, floor, rugs and props always match.
 import { WORLD } from '../data/camera.js';
+import { seasons } from '../systems/seasons.js';
 const GRID = 14;                       // samples per side when measuring the art
 
 export class RoomBackdrop {
@@ -73,6 +74,11 @@ export class RoomBackdrop {
       x: { min: 60, max: 660 }, y: { min: this.def.floor.top, max: this.def.floor.bottom - 150 }, lifespan: 7000, speedY: { min: -10, max: -3 }, speedX: { min: -4, max: 4 },
       scale: { min: 0.08, max: 0.17 }, alpha: { start: 0, end: 0.7, yoyo: true }, frequency: 800, maxAliveParticles: 12, blendMode: 'ADD', tint: 0xfff0c0,
     }).setDepth(2002);
+    // Seasonal weather (data `ambient.seasonal`: { seasonId: 'snow' }): soft snowfall while that season is on.
+    this.snow = Object.entries(amb.seasonal || {}).some(([id, kind]) => kind === 'snow' && seasons.active(id)) && sc.add.particles(0, 0, 'snow', {
+      x: { min: -20, max: 740 }, y: { min: -40, max: 500 }, lifespan: 12000, speedY: { min: 60, max: 110 }, speedX: { min: -18, max: 12 },
+      scale: { min: 0.35, max: 0.8 }, alpha: { start: 1, end: 0.6 }, frequency: 170, maxAliveParticles: 60,
+    }).setDepth(2003);
     this.flies = amb.night === 'fireflies' && sc.add.particles(0, 0, 'glow', {
       x: { min: 40, max: 680 }, y: { min: this.def.floor.top - 150, max: this.def.floor.bottom }, lifespan: 4000, speed: { min: 4, max: 18 },
       scale: { start: 0.2, end: 0.6, ease: 'Sine.easeInOut', yoyo: true }, alpha: { start: 0, end: 1, yoyo: true },

@@ -75,6 +75,7 @@ const HOUSE_ROOMS = {
       sofa:        { x: 420, y: 910, default: 'sofa_lilac' },
       plush_shelf: { x: 615, y: 1010, default: 'plush_shelf_rose', tap: 'toys' },
       card_binder: { x: 290, y: 985, default: 'binder_moon', tap: 'cards' },
+      tree:        { x: 88, y: 1215, default: 'tree_christmas', season: 'christmas' },   // only exists while the season is on (and switched on)
     },
     lanterns: [{ x: 114, y: 530, r: 58 }, { x: 600, y: 530, r: 58 }],
     floor: { left: 30, right: 690, top: 840, bottom: 1340 },

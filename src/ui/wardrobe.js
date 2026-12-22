@@ -3,6 +3,7 @@ import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
 import { ACCESSORIES, SLOTS } from '../data/accessories.js';
+import { liveEntries } from '../core/content.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 
@@ -33,7 +34,7 @@ function render(body) {
   for (const b of body.querySelectorAll('.tabs button')) b.classList.toggle('on', b.dataset.tab === tab);
   const owned = new Set(state.bag.accessories);
   const worn = state.lara.wear[tab];
-  const items = Object.entries(ACCESSORIES).filter(([, a]) => a.slot === tab)
+  const items = liveEntries(ACCESSORIES).filter(([, a]) => a.slot === tab)
     .sort(([a], [b]) => owned.has(b) - owned.has(a));
   body.querySelector('.grid').innerHTML =
     `<button class="item none${worn ? '' : ' on'}" data-id=""><span class="nothing">∅</span><small>None</small></button>` +

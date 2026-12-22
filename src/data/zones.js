@@ -32,7 +32,7 @@ export const ZONES = {
     depth: { top: 640, topScale: 0.5, bottom: 1430, bottomScale: 1.05 },
     home: { x: 360, y: 1200 },
     wider: 0.1,
-    ambient: { day: 'petals', night: 'fireflies' },
+    ambient: { day: 'petals', night: 'fireflies', seasonal: { christmas: 'snow' } },
     favourites: [
       { x: 130, y: 770, poses: ['look', 'idle'] },          // by the fountain
       { x: 100, y: 1370, poses: ['sniff'] },                // the flowers

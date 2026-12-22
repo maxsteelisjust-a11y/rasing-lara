@@ -1,5 +1,6 @@
 // Content checker (docs/CONTENT_RULES.md section 3): plain Node, no browser, a few seconds. `node tools/check_content.mjs`
-// Exit 1 + a plain list when something is wrong; NOTES (waiting things, odd uses) never fail it.
+// Exit 1 + a plain list when something is wrong; NOTES (waiting things, off cards without art) never fail it.
+// Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
 // Checks: ids exist · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared.
 import { pathToFileURL } from 'node:url';
@@ -30,29 +31,33 @@ const USES = ['feed', 'gift', 'cook', 'quest', 'plant', 'sell', 'craft', 'wear',
 const has = (table, id) => !!table[id];
 const live = (table, id) => isOn(table[id]);
 /** A live thing pointing at `id` in `table`: it must exist and must not be off. */
-function point(from, kind, table, id) {
+function point(from, kind, table, id, on = true) {
   if (!has(table, id)) err(`${from} points at ${kind} "${id}", which does not exist`);
-  else if (!live(table, id)) err(`${from} (live) points at ${kind} "${id}", which is off`);
+  else if (on && !live(table, id)) err(`${from} (live) points at ${kind} "${id}", which is off`);
 }
-const quests = [];   // [{ visitor, q }]
-for (const [vid, v] of liveEntries(VISITORS)) for (const q of v.quests || []) if (isOn(q)) quests.push({ vid, q });
+const quests = [];   // [{ vid, q, on }]
+for (const [vid, v] of Object.entries(VISITORS)) for (const q of v.quests || []) quests.push({ vid, q, on: isOn(v) && isOn(q) });
 
 // ---- 1 + 2. ids exist, live never points at off -----------------------------------------------------------------
-for (const [vid, v] of liveEntries(VISITORS)) {
-  point(`visitor ${vid}`, 'zone', ZONES, v.zone);
-  for (const f of [...(v.likes || []), ...(v.dislikes || [])]) point(`visitor ${vid} likes/dislikes`, 'food', FOODS, f);
+for (const [vid, v] of Object.entries(VISITORS)) {
+  const on = isOn(v);
+  point(`visitor ${vid}`, 'zone', ZONES, v.zone, on);
+  for (const f of [...(v.likes || []), ...(v.dislikes || [])]) point(`visitor ${vid} likes/dislikes`, 'food', FOODS, f, on);
   for (const [h, sc] of Object.entries(v.hearts || {})) {
-    if (sc.reward?.card) point(`visitor ${vid} heart ${h}`, 'card', CARDS, sc.reward.card);
-    if (sc.reward?.toy) point(`visitor ${vid} heart ${h}`, 'toy', TOYS, sc.reward.toy);
+    if (sc.reward?.card) point(`visitor ${vid} heart ${h}`, 'card', CARDS, sc.reward.card, on);
+    if (sc.reward?.toy) point(`visitor ${vid} heart ${h}`, 'toy', TOYS, sc.reward.toy, on);
   }
 }
-for (const { vid, q } of quests) {
-  if (q.need?.give) point(`quest ${q.id}`, 'food', FOODS, q.need.give);
+for (const { vid, q, on } of quests) {
+  if (q.need?.give) point(`quest ${q.id}`, 'food', FOODS, q.need.give, on);
   if (q.need?.skill) { if (!SKILLS[q.need.skill]) err(`quest ${q.id} needs skill "${q.need.skill}", which does not exist`); else if (q.need.level > TIERS[TIERS.length - 1]) err(`quest ${q.id} needs ${q.need.skill} level ${q.need.level}: the top level is ${TIERS[TIERS.length - 1]}`); }
-  if (q.reward?.toy) point(`quest ${q.id}`, 'toy', TOYS, q.reward.toy);
-  if (q.reward?.card) point(`quest ${q.id}`, 'card', CARDS, q.reward.card);
+  if (q.reward?.toy) point(`quest ${q.id}`, 'toy', TOYS, q.reward.toy, on);
+  if (q.reward?.card) point(`quest ${q.id}`, 'card', CARDS, q.reward.card, on);
 }
-for (const [id, m] of liveEntries(MEETINGS)) for (const w of [m.who, m.also].filter(Boolean)) point(`meeting ${id}`, 'visitor', VISITORS, w);
+for (const [id, m] of Object.entries(MEETINGS)) {
+  for (const w of [m.who, m.also].filter(Boolean)) point(`meeting ${id}`, 'visitor', VISITORS, w, isOn(m));
+  if (m.result?.acc) point(`meeting ${id} result`, 'accessory', ACCESSORIES, m.result.acc, isOn(m));
+}
 for (const [id, r] of liveEntries(RECIPES)) for (const f of Object.keys(r.needs)) point(`recipe ${id}`, 'food', FOODS, f);
 for (const f of TREATS) point('ring TREATS', 'food', FOODS, f);
 for (const id of STARTER) point('Starter Deck', 'card', CARDS, id);
@@ -91,7 +96,7 @@ for (const { q } of quests) if (q.need?.give) {
 
 // A gift line may name a food only if that is true for every food in its pool (the game picks a random line). Spoken lines stay short (docs/VOICES.md).
 const wordCount = (l) => l.trim().split(/\s+/).filter((w) => w !== '/').length;
-for (const [vid, v] of liveEntries(VISITORS)) {
+for (const [vid, v] of Object.entries(VISITORS)) {
   const pools = { liked: v.likes, disliked: v.dislikes, ok: Object.keys(FOODS).filter((f) => !v.likes.includes(f) && !v.dislikes.includes(f)) };
   for (const [pool, foods] of Object.entries(pools)) for (const line of v.lines[pool] || []) for (const [fid, f] of Object.entries(FOODS)) {
     if (new RegExp(`\\b${f.name.toLowerCase()}s?\\b`).test(line.toLowerCase()) && !(foods.length === 1 && foods[0] === fid)) { err(`visitor ${vid} "${pool}" gift line names "${f.name}", but not every food in that pool is one: "${line}"`); break; }
@@ -105,17 +110,21 @@ const hasImg = (key) => { const [g, ...r] = String(key).split('/'); return !!man
 const art = (from, key) => { if (key && !hasImg(key)) err(`${from}: picture "${key}" is missing (fine only while it is off)`); };
 for (const [tname, T] of Object.entries({ FOODS, RECIPES, TOYS, FINDS })) for (const [id, it] of liveEntries(T)) art(`${tname}.${id}`, it.img);
 for (const [id, c] of liveEntries(CARDS)) art(`card ${id}`, c.art);
-for (const [id, v] of liveEntries(VISITORS)) { art(`visitor ${id} portrait`, v.portrait); for (const [k, s] of Object.entries(v.sprites || {})) art(`visitor ${id} sprite ${k}`, s); }
+// off visitors must still have their pictures (the Grinch + Max art is in); only live ones are errors for the other tables
+for (const [id, v] of Object.entries(VISITORS)) { art(`visitor ${id} portrait`, v.portrait); for (const [k, s] of Object.entries(v.sprites || {})) art(`visitor ${id} sprite ${k}`, s); }
 for (const [id, z] of liveEntries(ZONES)) { art(`zone ${id} day`, z.day); art(`zone ${id} night`, z.night); }
 for (const [id, a] of liveEntries(ACCESSORIES)) art(`accessory ${id}`, a.img);
 for (const [id, f] of liveEntries(FURNITURE)) art(`furniture ${id}`, f.img);
 const noArt = Object.entries(CARDS).filter(([, c]) => !isOn(c) && !hasImg(c.art)).map(([id]) => id);
+const offNoArt = [];   // off things whose picture is not in yet (allowed while off)
+for (const [tname, T] of Object.entries({ FOODS, RECIPES, TOYS, FINDS, ACCESSORIES, FURNITURE })) for (const [id, it] of Object.entries(T)) if (!isOn(it) && it.img && !hasImg(it.img)) offNoArt.push(`${tname}.${id}`);
+if (offNoArt.length) note(`off things with a placeholder or missing picture (allowed while off): ${offNoArt.join(', ')}`);
 if (noArt.length) note(`${noArt.length} off cards have no art yet (allowed while off): ${noArt.join(', ')}`);
 
 // ---- 5. one-owner rewards: exactly one source -------------------------------------------------------------------
 const sources = {};   // 'toy:plush_gojo' -> ['quest gojo_friend', ...]
 const add = (key, from) => (sources[key] ||= []).push(from);
-for (const [vid, v] of liveEntries(VISITORS)) for (const [h, sc] of Object.entries(v.hearts || {})) {
+for (const [vid, v] of Object.entries(VISITORS)) for (const [h, sc] of Object.entries(v.hearts || {})) {
   if (sc.reward?.card) add(`card:${sc.reward.card}`, `${vid} heart ${h}`);
   if (sc.reward?.toy) add(`toy:${sc.reward.toy}`, `${vid} heart ${h}`);
 }

@@ -22,6 +22,8 @@ export const MOMENTS = { greet: 'wave', chat: 'talk', again: 'shy', giftAgain: '
   liked: 'liked', disliked: 'disliked', playDone: 'laugh', bye: 'bye', done: 'celebrate', heart: 'celebrate' };
 export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'sulk'], laugh: ['celebrate'], bye: ['wave'], play: ['throw'], talk: ['wave'], sleepy: ['sit'] };
 
+import { CHRISTMAS_OFF } from './seasons.js';
+
 export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
 
 export const VISITORS = {
@@ -260,5 +262,78 @@ export const VISITORS = {
         done: ['Heh. Not bad. This one\'s mine. Don\'t touch.', 'And a plush of me and Pomni. She made it. Holding it.'],
         reward: { points: 10, toy: 'plush_duo' } },
     ],
+  },
+
+  // The Grinch + Max (docs/CHARACTERS.md 8 and 9; met in the Christmas scene or the park bench, data/meetings.js). All off with the Christmas batch (data/seasons.js).
+  grinch: {
+    name: 'The Grinch', zone: 'park', hours: [17 * 60, 22 * 60], spot: [600, 1180], size: 2.0, off: CHRISTMAS_OFF,
+    portrait: 'visitors/friend58_grinch', head: 'visitors/head_grinch', bubble: '#e3f5e1',
+    sprites: {
+      idle: 'visitors/grinch', talk: 'visitors/grinch_talk', celebrate: 'visitors/grinch_celebrate', annoyed: 'visitors/grinch_annoyed', laugh: 'visitors/grinch_laugh',
+      gift: 'visitors/grinch_gift', liked: 'visitors/grinch_liked', disliked: 'visitors/grinch_disliked', sulk: 'visitors/grinch_sulk',
+      sneak: 'visitors/grinch_sneak', santa: 'visitors/grinch_santa', santagift: 'visitors/grinch_santagift' },
+    likes: ['egg', 'chicken', 'biscuit'], dislikes: ['honey', 'treats'],
+    lines: {
+      greet: ['Oh. It\'s you. The sniffing one.', 'Pup. You\'re early. I\'m not ready. Ever.', 'Don\'t look so happy. It\'s unsettling.'],
+      chat: ['Too bright. Too jingly. Why is everything so cheerful?', 'I\'m not smiling. My face is just tired.', 'Max likes you. Max has terrible taste. Stay anyway.',
+        'Who hung bells here? Who the hell hung bells here?', 'Fine. Sit here. Quietly. Like a good pup.', 'Rain. Finally, weather that understands me.'],
+      hungry: ['Your tummy growls like my neighbours. Loud. Feed it, pup.'],
+      sleepy: ['You\'re drooping, pup. Nap. I\'ll glare at anyone loud.'],
+      again: ['We talked. That\'s my whole year of chatting. Tomorrow.'],
+      liked: ['Fine. This can sit next to my pancakes. High honour, pup.', 'Hmph. Not terrible. Max will want half. Typical.'],
+      ok: ['Hm. Food. I\'ll allow it. Don\'t expect a speech.', 'Fine. Thanks. Don\'t tell anyone I said that.'],
+      disliked: ['Hell no. Take it back. Take this damn bell too.', 'Ugh. Too sweet, too cheerful. What were you thinking, pup?'],
+      giftAgain: ['One gift a day, pup. I need time to be suspicious.'],
+      bye: ['Go. Shoo. …Come back, though. Quietly.', 'Bye, pup. Mind the cheerful people. They bite.'],
+      away: ['The Grinch visits the park in the evening, with Max.'],
+    },
+    hearts: {
+      2: { lines: ['Fine. I\'m interested. A little. Don\'t touch the sack.', '…What sack? There is no sack.'] },
+      4: { lines: ['Max likes you more than me. Disgusting. Fine.', 'Here. A card. It\'s me, looking grumpy. Accurate.'], reward: { card: 'grinch' } },
+    },
+    quests: [
+      { id: 'grinch_quiet', title: 'Quiet, please',
+        ask: ['Pup. I\'m napping. Nobody breathes loudly.', 'Learn Sit / Wait / Paw to level 2. Stay still.'],
+        need: { skill: 'manners', level: 2 }, hint: 'Train Sit / Wait / Paw on the park mat to level 2, then talk to the Grinch.',
+        done: ['Not a peep. Almost suspicious. Well done, pup.', 'Take this. Don\'t spend it on bells.'],
+        reward: { points: 10, coins: 30 } },
+      { id: 'grinch_shiny', title: 'Something shiny',
+        ask: ['Max\'s collar is dull. A tragedy. Find something shiny.', 'Dig up two sparkly spots, pup.'],
+        need: { dig: 2 }, hint: 'Dig up 2 sparkly cracks in the park, then talk to the Grinch.',
+        done: ['Shiny. Max will pretend not to love it.', 'Here. Don\'t tell anyone I\'m generous.'],
+        reward: { points: 10, coins: 30 } },
+      { id: 'grinch_treat', title: 'Max\'s treat',
+        ask: ['Max deserves a treat. Not me. Max.', 'Bring a bone biscuit. The fridge Market sells them.'],
+        need: { give: 'biscuit' }, hint: 'Bring the Grinch a bone biscuit (buy one at the fridge Market).',
+        done: ['A biscuit! Max, look. …Don\'t tell anyone I said "look".', 'And a plush of us. Max insisted. I\'m furious.'],
+        reward: { points: 10, toy: 'plush_grinch' } },
+    ],
+  },
+  max: {
+    name: 'Max', zone: 'park', hours: [17 * 60, 22 * 60], spot: [520, 1240], size: 1.25, off: CHRISTMAS_OFF,
+    portrait: 'visitors/friend58_max', head: 'visitors/head_max', bubble: '#fff1d6',
+    sprites: {
+      idle: 'visitors/max', celebrate: 'visitors/max_happy', liked: 'visitors/max_happy', wave: 'visitors/max_happy', bye: 'visitors/max_happy', laugh: 'visitors/max_happy',
+      talk: 'visitors/max_tilt', surprised: 'visitors/max_tilt', sulk: 'visitors/max_sad', disliked: 'visitors/max_sad', sleepy: 'visitors/max_sleep',
+      trot: 'visitors/max_trot', antlers: 'visitors/max_antlers' },
+    likes: ['bone', 'biscuit'], dislikes: [],
+    lines: {
+      greet: ['Woof! [wag]', '*trots over, tail going round and round*'],
+      chat: ['[head tilt]', '*sniff sniff*', '[roll eyes at the Grinch]', '[sigh] …Woof.'],
+      hungry: ['*tummy rumble* Woof?'],
+      sleepy: ['*yawn* …woof.'],
+      again: ['[sigh] Woof. Tomorrow?'],
+      liked: ['Woof woof! [wag]', '*spins in a circle, then bows*'],
+      ok: ['Woof. [wag]'],
+      disliked: ['[head tilt] …Woof?'],
+      giftAgain: ['*gently nudges the gift back* Woof.'],
+      bye: ['Woof! [wag]', '*one last tail wag*'],
+      away: ['Max visits the park in the evening, beside the Grinch.'],
+    },
+    hearts: {
+      2: { lines: ['Woof! [wag]', '*drops a stick at your paws*'] },
+      4: { lines: ['*curls up beside you, sighs happily*', '*nudges a card toward you* Woof.'], reward: { card: 'max' } },
+    },
+    quests: [],
   },
 };

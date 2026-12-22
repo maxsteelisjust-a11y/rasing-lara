@@ -29,7 +29,7 @@ an id does not exist · live content points at off content · an item is used so
 |---|---|---|
 | 17 character cards (CARDS.md section 5) | **in the game as data, all off** (`src/data/characterCards.js`, batch 1 = 11 cards, batch 2 = 6; `replaces` on the 8 that swap) | the owner says so and their art is in; animals stay live until then. Switching on also needs the owned-card migration in `save.js` and the gift swaps |
 | Visitor gift swaps (Gojo, Mahito, Vox, SMG4, Pierrot) | listed in CARDS.md section 5 | together with card batch 1. Today's gifts stay |
-| The Grinch + Max (visitors, cards, scene) | art staged; may be added `off: true` | the scene is built and tested |
+| The Grinch + Max + Christmas (visitors, 2 cards, plush, tree slot, 3 dress-up pieces, snow, 2 meetings) | **built, all off** with the one switch `CHRISTMAS_OFF` in `src/data/seasons.js`; tree, plush and the 3 dress-up pieces use placeholder pictures | the owner says go (flip the switch) and the Christmas art block is in |
 | Later Moves/Gifts and duel-only effects | design only | with the duel engine |
 | Seeds, forage finds, `items/` pictures | already found or stored | garden, crafting or shop exists |
 

@@ -56,3 +56,17 @@
 - Dialogue heads (21 Dec 2026, Claude): Astra's 18 pixel heads (`visitors/head_<id>_<neutral|happy|annoyed>`, 128 px, one crop per
   visitor so faces don't jump) in the talk panel: mood per kind of line (`MOODS` in data/visitors.js), per-line `[mood]` tag, meeting
   steps take `mood`; neutral fallback, then the portrait. Friends page shows the heads (locked visitors as a dark silhouette).
+- Visitor poses (21 Dec 2026, Claude): Astra's Tier 1 sheets processed (Pomni, Jax, SMG4: 18 poses each, one pixel scale, `standScale`), poses shown
+  by kind of line (`MOMENTS` in data/visitors.js). **SMG4 added as data**: visitor, "park buffers" meeting (day 6 + 2 digs), Edit Bay home, Legendary card, plush (basket). Tier 2 sheets still to process.
+- Tier 2 + heads + E4b art (21 Dec 2026, Claude): Gojo/Mahito/Vox/Pierrot got their 6 extra poses each, all seven visitors the `surprised` + `shy` heads (`[surprised]`/`[shy]`/`[sad]` tags);
+  real goose (`ACTORS` in data/meetings.js) replaces the placeholder, Prank Burrow = park slot `burrow`, Vox's face shows on the lounge TV during his meeting (`{ prop, state }` step).
+- Park E5 (21 Dec 2026, Claude): **dog-show cups.** `data/cups.js` (Puppy/Garden/Moon/Star per skill, prizes, judge words), numbers in
+  `ECONOMY.cups`, `systems/cups.js`, Cups on the park dock (`ui/cups.js`) → stage show (`ui/cupShow.js`: curtains, judge, crowd, 3 rounds
+  of the skill's minigame at the cup's level, rosette scoreboard, results). 2 rosettes win and lift the skill's cap (3 → 6 → 10, `skills.cap`);
+  gates = skill level; prize at 3 rosettes; Moon Cup gives Moon Sprite. Stage/judge/crowd are CSS + emoji until art comes. Save v17.
+- Moonlit Circus small (21 Dec 2026, Claude): **the circus is open.** Tent Gate + Stage art processed (`rooms/circus_tent_gate`, `circus_stage`), two zones in `data/zones.js` with one fixed lighting (`sky`) and
+  `opens` (Pierrot 2 hearts → `systems/places.js`; park sign "🎪 Circus", Map pin "Later" until then). Pomni + Jax meeting at the gate (moon trail + Jax off the roof), both now real visitors (lines, hearts 2/4 + cards, a quest each,
+  duo plush). Circus cups = `data/circusCups.js` (Ticket / Big Top / Gala, 3 acts of Sit / Come / Jump, Pierrot judges) on the existing cup system + show. Save stays v17 (circus records under `state.cups.circus`).
+- Cleanup audit (21 Dec 2026, Claude): **nothing deleted.** `tools/trace_assets.mjs` walks every screen at 412x880: 379 of 672 images load, 0 404s, 0 game errors.
+  `docs/CLEANUP_REPORT.md` sorts the other 293 (A1 very likely dead 28, A2 old pixel art 75, F decor stock 38, B planned 118, built names 20, mid-play 14), lists
+  inbox folders ready to go (5 README-only + `park_priority/` after OK) and 10 UI notes (edge signs cut off, stale Quests tab…; bands + visitor overlap are in "Screen fill + exits"). Clean session waits for the owner.

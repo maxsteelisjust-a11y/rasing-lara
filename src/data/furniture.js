@@ -11,6 +11,8 @@
 //          the middle of its bottom edge (y goes up). shadow = soft shadow width as a share of the picture.
 // unlock = how Daddy gets it: { start: true } | { shop: coins } | { friend: 'Gojo', level: 2 } | { cup: true } (a dog-show prize, data/cups.js) |
 //          { quest: 'id' } | { explore: 'meadow' }. For testing, every piece starts owned (state.js).
+import { CHRISTMAS_OFF } from './seasons.js';
+
 export const SLOT_TYPES = {
   bed:        { label: 'Bed',        icon: '🛏️' },
   carpet:     { label: 'Carpet',     icon: '🧶', flat: true },
@@ -30,6 +32,7 @@ export const SLOT_TYPES = {
   mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
   tub:        { label: 'Bathtub',    icon: '🛁' },
   toilet:     { label: 'Toilet',     icon: '🚽' },
+  tree:       { label: 'Christmas tree', icon: '🎄' },
   train_mat:  { label: 'Training mat', icon: '🏅', flat: true },
   training:   { label: 'Training kit', icon: '🚧' },
   burrow:     { label: 'Prank Burrow', icon: '🕳️' },
@@ -103,6 +106,9 @@ export const FURNITURE = {
 
   // Bathroom: tap the tub for a bath. It shows its foam while a bath runs (and a little after).
   tub_rose: { name: 'Bubble tub', slot: 'tub', img: 'furniture/tub_empty', states: { foam: 'furniture/tub_foam' }, size: 1.05, unlock: { start: true } },
+
+  // Christmas (data/seasons.js): the lounge tree + gift pile, only there while the season is on. PLACEHOLDER picture (a planter) until Christmas art exists.
+  tree_christmas: { name: 'Christmas tree', slot: 'tree', img: 'furniture/planter67_light2', size: 1.5, unlock: { start: true }, off: CHRISTMAS_OFF },
 
   // Bathroom: tap the toilet for a potty trip (systems/potty.js). Lara sits on its seat.
   toilet_rose: { name: 'Rose toilet', slot: 'toilet', img: 'furniture/toilet', size: 0.9, unlock: { start: true } },

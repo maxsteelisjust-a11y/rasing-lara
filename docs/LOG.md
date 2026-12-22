@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Grinch + Max + Christmas (built, OFF)
+Did: processed `assets/incoming/grinch_max/` (cleaned, one pixel scale, bottom-aligned: 12 Grinch poses, 6 Max poses + antler sit, 8 heads, 2 portraits, duo, 2 card tiles; staging folder removed, manifest 643 images). New `data/seasons.js` (`CHRISTMAS_OFF`, the ONE switch) + `systems/seasons.js`. Off behind it: visitors grinch + max (lines, 3 quests, hearts, plush `plush_grinch`), Legendary cards grinch + max, Santa hat / scarf / antlers (placeholder pictures), lounge `tree` slot (`season: 'christmas'`, placeholder picture), park snow (`ambient.seasonal`, new `snow` texture), meetings `grinch_christmas` (24 Dec to 6 Jan: green-fur trail, Santa-coat Grinch, bark x3, Max picks Lara, Santa hat) and `grinch_bench` (other days). Meetings got `season` / `offSeason` triggers + `result.acc`. Decor, wardrobe, settings, journal only count live pieces. Checker now also reads OFF visitors/meetings (lines, ids, food names, quests), and lists off things with placeholder pictures as notes.
+Tested: scenes run with the switch flipped at runtime (360x820 + 412x880): both meetings finish, friends met, hat given, 0 errors; lounge tree on/off; snow visible; with the switch OFF the game is unchanged (binder 19 cards, 12 toys, lounge identical), checker + save migration pass, all exits flow OK.
+Open: tree/sled, hat/scarf/antlers, plush pictures are placeholders; the duo picture is unused; Max pulling the tree on a sled is cut until the art exists. Do not flip `CHRISTMAS_OFF` until the owner says go.
+For Astra: art list is in ART_WISHLIST ("Christmas present").
+Art needed: Christmas block (tree + gifts, snow overlay, Santa hat, scarf, antlers, Grinch + Max plush, sled).
+
 ## 2026-12-22 · Claude · Small UI fixes
 Did: U3 other visitors fade out during a first-meeting scene and come back after (`Visitors.hush`). U5+U6 Journal Quests tab removed (`soon` page code removed too); the 7 tabs now fit 360 and 412 (only the open tab shows its name). U7 Fast-forward row removed from Settings (Lara size slider stays; `clock.fast` still works from the console). U8 the minigame gauge starts to the right of Lara's corner picture. U9 the meadow sign says "The meadow opens later 🌼" while Track cannot be trained (`gate.later`). The lounge Cards dock button uses the binder picture.
 Tested: 360x820 + 412x880 (Journal tabs, lounge dock, porridge minigame, meadow text), Mahito meeting hides then restores all visitors, 0 errors, checker + save migration pass.

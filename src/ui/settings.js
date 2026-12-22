@@ -9,6 +9,7 @@ import { SPEEDS } from '../data/sky.js';
 import { ZOOM } from '../data/camera.js';
 import { SIZE } from '../data/lara.js';
 import { ACCESSORIES } from '../data/accessories.js';
+import { liveIds } from '../core/content.js';
 import { closeSheet } from './sheet.js';
 import { startMinigame } from '../minigames/engine.js';
 import { toast } from './toast.js';
@@ -71,7 +72,7 @@ export function settingsPage(body) {
   body.querySelector('#saveNow').addEventListener('click', () => { toast(saveGame() ? 'Saved 💾' : 'Could not save on this device'); mark(); });
   body.querySelector('#fill').addEventListener('click', () => { needs.fillAll(); toast('Lara feels wonderful ✨'); });
   body.querySelector('#unlock').addEventListener('click', () => {
-    state.bag.accessories = Object.keys(ACCESSORIES); saveGame(); toast('Every accessory unlocked 🎀');
+    state.bag.accessories = liveIds(ACCESSORIES); saveGame(); toast('Every accessory unlocked 🎀');
   });
   body.querySelector('#practice').addEventListener('click', () => { closeSheet(); startMinigame('practice'); });
   const reset = body.querySelector('#reset');

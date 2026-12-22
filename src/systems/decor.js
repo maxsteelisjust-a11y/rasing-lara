@@ -3,6 +3,7 @@ import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { ROOMS } from '../data/rooms.js';
 import { FURNITURE } from '../data/furniture.js';
+import { isOn, liveIds } from '../core/content.js';
 
 export const decor = {
   /** The slot's kind (a slot key, unless the room gives it a `type`). */
@@ -13,22 +14,22 @@ export const decor = {
   /** Furniture id standing in a slot: Daddy's pick, else the room default, else the first owned that fits. */
   chosen(roomId, slotId) {
     const pick = state.home[roomId]?.[slotId];
-    if (FURNITURE[pick] && this.owns(pick)) return pick;
+    if (isOn(FURNITURE[pick]) && this.owns(pick)) return pick;
     const def = ROOMS[roomId].slots[slotId].default;
-    if (FURNITURE[def]) return def;
+    if (isOn(FURNITURE[def])) return def;
     return this.options(roomId, slotId).find((id) => this.owns(id)) || null;
   },
 
   /** Every piece that fits a slot, owned ones first. */
   options(roomId, slotId) {
     const type = this.type(roomId, slotId);
-    return Object.keys(FURNITURE).filter((id) => FURNITURE[id].slot === type)
+    return liveIds(FURNITURE).filter((id) => FURNITURE[id].slot === type)
       .sort((a, b) => this.owns(b) - this.owns(a));
   },
 
   /** Put a piece in a slot (must be owned). Emits decor:changed so the room swaps it live. */
   choose(roomId, slotId, id) {
-    if (!FURNITURE[id] || !this.owns(id)) return false;
+    if (!isOn(FURNITURE[id]) || !this.owns(id)) return false;
     (state.home[roomId] ||= {})[slotId] = id;
     bus.emit('decor:changed', { room: roomId, slot: slotId, id });
     bus.emit('save:now');

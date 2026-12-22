@@ -6,6 +6,8 @@
 // withCollar = different fit used while a collar is worn (charms hang from the collar).
 // Only pastel pieces that match Light Lara belong here (the dark collars were removed from assets).
 
+import { CHRISTMAS_OFF } from './seasons.js';
+
 export const SLOTS = {
   neck:  { label: 'Collars', icon: '🎀', anchor: 'neck', layer: 2 },
   charm: { label: 'Charms',  icon: '💎', anchor: 'neck', layer: 3 },
@@ -42,6 +44,11 @@ export const ACCESSORIES = {
   blossomClip:   { name: 'Blossom Clip',    slot: 'head', img: 'accessories/blossomClip',   fit: 0.42, dx: 0.3, dy: 0.12, r: 16, price: 35 },
   royalTiara:    { name: 'Royal Tiara',     slot: 'head', img: 'accessories/royalTiara',    fit: 0.6,  oy: 0.82, price: 120 },
   celestialHalo: { name: 'Celestial Halo',  slot: 'head', img: 'accessories/celestialHalo', fit: 0.72, dy: -0.18, price: 150 },
+
+  // Christmas (data/seasons.js, off with the whole batch). PLACEHOLDER pictures: other pieces' art until the Santa hat, scarf and antlers exist.
+  santa_hat:     { name: 'Santa Hat',       slot: 'head', img: 'accessories/ribbon',        fit: 0.5,  oy: 0.72, price: 0, off: CHRISTMAS_OFF },
+  winter_scarf:  { name: 'Winter Scarf',    slot: 'neck', img: 'accessories/collar13',      fit: 1.05, oy: 0.3, cut: 0.27, price: 0, off: CHRISTMAS_OFF },
+  reindeer_antlers: { name: 'Reindeer Antlers', slot: 'head', img: 'accessories/blossomClip', fit: 0.6, oy: 0.8, price: 0, off: CHRISTMAS_OFF },
 
   fur_front: { name: 'Fluffy Ruff',     slot: 'fur', img: 'accessories/fur_front', fit: 1.5, oy: 0.18, price: 60 },
   fur_side:  { name: 'Swept Ruff',      slot: 'fur', img: 'accessories/fur_side',  fit: 1.5, oy: 0.18, price: 60 },

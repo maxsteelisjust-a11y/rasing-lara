@@ -66,7 +66,7 @@ function collectionPage(el) {
       return `<div class="item${best ? '' : ' locked'}"><img src="${url(r.img)}" alt="" loading="lazy">
         <small>${r.name}</small><i class="love">${best ? stars(best) : 'not cooked yet'}</i></div>`;
     }).join('')}</div>
-    <h3>👗 Accessories <span class="hint">${acc.length} of ${Object.keys(ACCESSORIES).length}</span></h3>
+    <h3>👗 Accessories <span class="hint">${acc.length} of ${liveIds(ACCESSORIES).length}</span></h3>
     <div class="grid">${acc.map((id) => card(ACCESSORIES[id].img, ACCESSORIES[id].name)).join('')}</div>
     <h3>🌱 Finds <span class="hint">dug up in the park</span></h3>
     ${finds.length ? `<div class="grid">${finds.map((id) => `<div class="item"><img src="${url(FINDS[id].img)}" alt="" loading="lazy"><small>${FINDS[id].name}</small><i class="count">×${state.bag.finds[id]}</i></div>`).join('')}</div>`

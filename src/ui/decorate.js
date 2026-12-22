@@ -9,6 +9,7 @@ import { FURNITURE, SLOT_TYPES, unlockText } from '../data/furniture.js';
 import { decor } from '../systems/decor.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
+import { seasons } from '../systems/seasons.js';
 
 let tab = null;
 
@@ -18,7 +19,7 @@ export function initDecorate() {
 
 export function openDecorate(slot = null) {
   const roomId = state.place, room = ROOMS[roomId];
-  const slots = Object.keys(room?.slots || {});
+  const slots = Object.entries(room?.slots || {}).filter(([, d]) => !d.season || seasons.active(d.season)).map(([id]) => id);   // seasonal slots only while their season is on
   if (!slots.length) { toast('Nothing to decorate here yet ✨'); return; }
   if (slots.includes(slot)) tab = slot;
   if (!slots.includes(tab)) tab = slots[0];

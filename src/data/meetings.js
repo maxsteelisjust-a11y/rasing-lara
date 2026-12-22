@@ -4,7 +4,7 @@
 //   who = the visitor (data/visitors.js), kind = 'event' | 'found' | 'arrives', hint = what the Friends page says before
 //   they are met, locked = not playable yet (its place doesn't exist), at = where in the zone it happens.
 //   trigger = everything that must be true (all keys optional):
-//     day (from this game day), digs (dug at least this many times), zone (Daddy is in this place: a "!" marks `at`
+//     season (a data/seasons.js event whose scene day has come), offSeason (that event is NOT on), day (from this game day), digs (dug at least this many times), zone (Daddy is in this place: a "!" marks `at`
 //     and tapping it starts the scene), gate (Lara was stopped at the exit to this place), prop (Daddy tapped this
 //     furniture action, e.g. 'tv'), friend ({ id, hearts }: another visitor's friendship).
 //   (the Moonlit Circus is a place that opens: data/zones.js `opens`, systems/places.js; its pin shows what to do until then)
@@ -18,21 +18,25 @@
 //     { move: actor, to: [x, y], ms }   an actor hops / walks to a spot
 //     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her)
 //     { wait: ms }
-//   result = { unlock (visitor), from: 'today' | 'tomorrow' (when they start visiting), points (a first heart), coins,
+//   result = { unlock (visitor), acc (an accessory id given with it), from: 'today' | 'tomorrow' (when they start visiting), points (a first heart), coins,
 //     home (a HOMES id: their place, pinned on the Map), note (diary line) }.
 // HOMES: each visitor's home zone. zone = the place it is in (null = not built yet: the Map shows it as "soon"),
 //   spot = where Lara arrives when Daddy jumps there from the Map.
 // ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left.
 // TV_SHOWS: what the lounge TV shows when nothing special happens.
+import { CHRISTMAS_OFF } from './seasons.js';
+
 export const HOMES = {
   gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: null, note: 'deep in the woods, later' },
   prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [610, 840] },   // by the right cherry tree
   lara_live:      { name: 'Lara Live studio', icon: '📺', zone: null, note: 'a TV-set place, later' },
   glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: null, note: 'a studio of glowing screens, later' },
+  grinch_cave:    { name: 'Grinch’s cave', icon: '⛰️', zone: null, note: 'a cave above the town, later' },
   moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: 'circus_gate', spot: [360, 900] },   // opens with Pierrot's 2nd heart (data/zones.js `opens`)
 };
 
 export const ACTORS = {
+  tree:  { size: 1.5, sprites: { idle: 'furniture/planter67_light2' } },   // the stolen Christmas tree: PLACEHOLDER picture until Christmas art exists
   goose: { size: 0.75, sprites: { honk: 'visitors/goose_honk', waddle: 'visitors/goose_waddle' } },
 };
 
@@ -158,5 +162,48 @@ export const MEETINGS = {
       { say: 'pomni', mood: 'happy', lines: ['Please come to the stage with us sometime. I\'ll be right here. Probably.', 'Thank you for staying, Lara.'] },
     ],
     result: { unlock: 'pomni', also: 'jax', from: 'today', points: 10, coins: 20, note: 'Lara crept up on shy Pomni at the circus, and Jax dropped in off the tent roof. Pomni and Jax visit the circus in the evening.' },
+  },
+
+  // The Grinch + Max (DESIGN §18.5, CHARACTERS 8 and 9). Both are off with the Christmas batch (data/seasons.js); the scene is built and waits.
+  // From Christmas Eve to 6 Jan: the "stolen" tree. Outside the season: a short sulk on the park bench (no bench picture yet: he sits on the grass).
+  grinch_christmas: {
+    who: 'grinch', also: 'max', kind: 'event', off: CHRISTMAS_OFF, hint: 'Something goes missing at Christmas…', at: [250, 1250],
+    trigger: { zone: 'park', season: 'christmas' },
+    steps: [
+      { lara: 'sniff', ms: 900, line: 'Daddy! Our tree is gone!' },
+      { trail: [[250, 1250], [310, 1180], [370, 1110], [430, 1040]], tip: 'Follow the green fur! Tap each tuft 🌿', icon: '🌿' },
+      { actor: 'tree', sprite: 'idle', at: [500, 940] },
+      { actor: 'max', sprite: 'antlers', at: [440, 1135] },
+      { actor: 'grinch', sprite: 'santa', at: [525, 1010] },
+      { lara: 'tilt', ms: 700, line: '?!' },
+      { say: 'grinch', mood: 'annoyed', lines: ['Nothing to see here. Just a… hat. A Santa hat. For reasons.', 'Go away, pup. This is a very serious scheme.'] },
+      { sprite: { actor: 'max', name: 'sulk' } },
+      { say: 'max', lines: ['[sigh] Woof…'] },
+      { walk: [350, 1100] },
+      { bark: 3, at: 'grinch', turn: false, tip: 'Tap to bark! Make the Grinch give in 🐶' },
+      { sprite: { actor: 'max', name: 'celebrate' } },
+      { move: 'max', to: [425, 1130], ms: 700 },
+      { say: 'max', mood: 'happy', lines: ['[wag] Woof woof!'] },
+      { sprite: { actor: 'grinch', name: 'santagift' } },
+      { say: 'grinch', mood: 'surprised', lines: ['Max! Traitor. …Fine. FINE.', 'Take it all back. The tree. The gifts. Damn tinsel.', '[happy] And this. A gift. Badly wrapped. Don\'t open it near me.', 'I\'m the Grinch. That\'s Max. Merry whatever, pup.'] },
+    ],
+    result: { unlock: 'grinch', also: 'max', from: 'today', points: 10, coins: 20, acc: 'santa_hat', home: 'grinch_cave', note: 'Lara followed green fur and found the Grinch with the Christmas tree. Max picked her side. The Grinch grumbled, gave everything back and met Lara.' },
+  },
+  grinch_bench: {
+    who: 'grinch', also: 'max', kind: 'found', off: CHRISTMAS_OFF, hint: 'A grump with a sack sulks in the park sometimes…', at: [330, 1250],
+    trigger: { zone: 'park', offSeason: 'christmas', day: 4 },
+    steps: [
+      { actor: 'grinch', sprite: 'sulk', at: [525, 1010] },
+      { actor: 'max', sprite: 'sleepy', at: [470, 1130] },
+      { walk: [370, 1100] },
+      { lara: 'sniff', ms: 900, line: 'Sniff sniff… who\'s that?' },
+      { say: 'grinch', mood: 'annoyed', lines: ['Don\'t look in the sack. It\'s someone\'s decorations. Borrowed.', 'I\'ll give them back. Eventually. Damn it.'] },
+      { sprite: { actor: 'max', name: 'celebrate' } },
+      { move: 'max', to: [430, 1130], ms: 700 },
+      { say: 'max', mood: 'happy', lines: ['[wag] Woof!'] },
+      { sprite: { actor: 'grinch', name: 'talk' } },
+      { say: 'grinch', lines: ['Max likes you. Max has terrible taste. Fine.', 'I\'m the Grinch, pup. Come by in the evening. Quietly.'] },
+    ],
+    result: { unlock: 'grinch', also: 'max', from: 'today', points: 10, coins: 20, home: 'grinch_cave', note: 'Lara found a grumpy sulker with a sack of borrowed decorations, and his dog Max picked her side.' },
   },
 };

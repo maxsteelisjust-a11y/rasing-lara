@@ -6,6 +6,7 @@ import { ensure } from '../core/assets.js';
 import { bus } from '../core/bus.js';
 import { decor } from '../systems/decor.js';
 import { FURNITURE, SLOT_TYPES } from '../data/furniture.js';
+import { seasons } from '../systems/seasons.js';
 import { POSES, SIZE, LOOK } from '../data/lara.js';
 
 export const FLOOR_DEPTH = 100;   // standing things are drawn at FLOOR_DEPTH + their y (Lara too)
@@ -62,6 +63,7 @@ export class RoomProps {
   build(slotId) {
     const { room } = this;
     const slot = room.room.slots[slotId];
+    if (slot.season && !seasons.active(slot.season)) return;   // e.g. the Christmas tree
     const id = decor.chosen(room.place, slotId);
     const def = FURNITURE[id];
     if (!def || !room.textures.exists(def.img)) return;
