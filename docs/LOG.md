@@ -18,6 +18,11 @@ Tested: 360x820 then 412x880, whole-room view (zoom 100%) of the four house room
 Open: the park path correction waits for Astra.
 Art needed: none new.
 
+## 2026-12-22 · Astra · Park path revision cancelled
+Did: Owner disliked the cobblestone and soft dirt path drafts and asked to stop. No revised art staged or published to main, no existing park files or game code changed. Released Astra's board claim.
+For Claude: keep the current integrated park backgrounds; do not process either draft. Wait for a new owner request before revisiting.
+Art needed: none for this cancelled task.
+
 ## 2026-12-22 · Claude · Integrate portrait backgrounds
 Did: the 14 pictures are now `assets/rooms/<place>_day|night` (copied untouched; old square shells + circus pictures + the `portrait_rooms` inbox folder removed; manifest 609 -> 611). Engine: a room is `WORLD` 720 x 1600 (`data/camera.js`, art px x 2/3); `roomCamera.js` rewritten (zoom by width setting, default 85%, always covers the screen, follows Lara up and down, sheets can lift the room a little past the bottom); `roomBackdrop.js` lost the colour-band code, `walkBottom` is gone, `data/bands.js` became `data/roomFit.js` (exit + visitor numbers only). Data re-placed for all seven places: slots, floors, depth (0.55 at the back to 1.0 at the front), homes, lanterns, exits (house arches = edge slide + sign; bathroom keeps its left door; park circus sign at the open back arch; down signs at the bottom path), entries, digs, visitor spots, meeting spots (`meetings.js`). The circus keeps `sky` fixed evening. Cup show uses `circus_stage_night`.
 Tested: 360x820 then 412x880: all seven places by day (one sheet each), night at 360 (crossfades look right), park + circus gate at 19:00 with visitors; every exit tapped (house chain, park, circus gate, stage, back) and walked through; meeting trail runs; 0 page errors. `tools/test_save_migration.mjs` passed; `tools/trace_assets.mjs --check`: 381 images load, 0 404s, no game errors (its meeting auto-tap now clicks the paw mark by code, because the camera drifts and a real click never saw it as stable; Mahito + Pomni/Jax trails verified to the end).
