@@ -25,3 +25,13 @@ Template to attach when making a room: `docs/reference/room_layout_template_1080
 
 ## Open questions
 - Exact pixel height of Lara at the front and back of the floor band: ask Code to measure it from `data/zones.js` depth numbers and write it here, so Astra can keep scenery in proportion.
+
+## Room feel benchmark: the bedroom (owner, 22 Dec 2026)
+The owner loves the portrait bedroom. Match it in every room and place:
+- **Roomy:** things sit around the walls and corners, the middle stays open for Lara.
+- **Framed edges:** flowers and leaves round the perimeter and lower corners.
+- **A window with a view** that sets the mood (and changes day/night).
+- **Plants** in pots and on shelves.
+- **Soft floor:** warm planks or grass with a big soft rug or patch.
+- **Warm light:** a lamp or lanterns with a gentle glow.
+This wins over "add more furniture": if dressing a room makes it feel crowded, use less.
