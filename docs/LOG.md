@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Petting and bedtime art is in
+Did: Astra's eight pictures are in the game: the Praise button icon; a startled jump for the tail; a winking lean for ear scratches; a smiling sleep while Daddy cuddles her (she keeps smiling a few seconds after the bonus); dream pictures for digging, cup day, praise and cuddles. Collar and hat spots and petting spots set for the three new poses.
+Tested: content checker, save migration, single-file phone build; the dev rig with collar + tiara; at 360x820 ear, tail, ring and cuddle, at 412x880 the four dream clouds. 0 errors.
+Open: not tried on a real phone.
+Art needed: none.
+
 ## 2026-12-22 · Astra · Petting and bedtime art
 Did: staged eight separate transparent PNGs in `assets/incoming/petting_bedtime/`: Praise star with pink bow, startled tail-touch, ear-scratch and smiling sleep poses, and four dream pictures (dig, cup, praise, cuddle).
 Tested: inspected individual art on pale pink against original Lara and Cuddle references; confirmed five 256×256 icons, two 297×296 upright poses and one 330×202 sleep pose, all RGBA; verified eight Git blob hashes. Art only, no in-game test.

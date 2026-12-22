@@ -26,14 +26,14 @@ export const DREAMS = {
   bath:   { icon: '🛁', caption: 'bubbles…',      img: () => 'items/bath_sponge' },
   brush:  { icon: '🪮', caption: 'soft brushies…', img: () => 'items/brush' },
   toy:    { icon: '🎾', caption: 'playing…',      img: (k) => (isOn(TOYS[k]) ? TOYS[k].img : null) },
-  dig:    { icon: '🕳️', caption: 'digging…' },
+  dig:    { icon: '🕳️', caption: 'digging…',      img: () => 'ui/dream_dig' },
   friend: { icon: '💗', caption: (k) => `${VISITORS[k].name}…`, img: (k) => `${VISITORS[k].head}_happy`, ok: (k) => isOn(VISITORS[k]) },
   train:  { icon: '🎓', caption: 'my new trick…', iconOf: (k) => SKILLS[k]?.icon },
-  cup:    { icon: '🏆', caption: 'the big show…' },
+  cup:    { icon: '🏆', caption: 'the big show…', img: () => 'ui/dream_trophy' },
   pet:    { icon: '💞', caption: 'Daddy’s pats…' },
   belly:  { icon: '💗', caption: 'belly rubs…',   img: () => 'lara/belly' },
-  praise: { icon: '🌟', caption: '“good girl”…' },
-  cuddle: { icon: '🤗', caption: 'Daddy cuddles…' },
+  praise: { icon: '🌟', caption: '“good girl”…',  img: () => 'ui/dream_star' },
+  cuddle: { icon: '🤗', caption: 'Daddy cuddles…', img: () => 'ui/dream_hug' },
 };
 
 // A day with nothing to remember yet.

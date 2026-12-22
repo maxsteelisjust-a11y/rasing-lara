@@ -13,7 +13,9 @@ resize, convert to webp, name, file under assets/<group>/, add to manifest.js, c
 ART_GUIDE.md, then delete the source from this folder. Use what helps the game; skip what doesn't.
 Never use the DARK versions on any sheet (Light Lara only).
 
-**Waiting:** `petting_bedtime/` (8 separate transparent PNGs; Praise button, 3 Lara poses, 4 dream pictures; see its README). `moonlit_circus_approaches/` (Lantern Lane + Willow Bridge, for the medium / full circus). Other previously staged sources are processed/removed (git history keeps them).
+**Processed 22 Dec 2026 (Claude):** `petting_bedtime/` → `lara/startled`, `lara/ear_scratch`, `lara/sleep_smile` (trimmed, same scale), `ui/icon_praise` (160 px), `ui/dream_dig|trophy|star|hug` (192 px).
+
+**Waiting:** `moonlit_circus_approaches/` (Lantern Lane + Willow Bridge, for the medium / full circus). Other previously staged sources are processed/removed (git history keeps them).
 
 ### Processed (Portrait rooms, 22 Dec 2026, Claude)
 14 backgrounds (1080×2400 webp, copied as they were) → `rooms/<place>_day` + `rooms/<place>_night` for bedroom, lounge, kitchen, bathroom, park, circus_gate, circus_stage. The old square shells, `circus_tent_gate` and `circus_stage` pictures were removed; the source folder was deleted (git history keeps it).

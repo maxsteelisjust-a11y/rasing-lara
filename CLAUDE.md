@@ -110,6 +110,6 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   traded in the binder. Clever + Tricky eased (`hearts` per visitor in `data/duelFoes.js`; the duel test now demands about half / 1 in 4 with a small collection). Taunts never cover a lane. Save **v22**. Tested 360x820, 412x880, 360x640.
 - Petting and bedtime (22 Dec 2026, Claude): stroke her head, ears, chin, belly (she rolls over) or tail (startled); spots per pose in `data/petting.js`, behaviour `actors/petting.js`. Daddy praises her (after a good petting,
   the new Praise ring button, or "good girl" in Talk). Bedroom lamp = lights out: room dims, she goes to bed, dream bubbles show today (`systems/memories.js`, `data/bedtime.js`), hold a finger on her = cuddle bonus. Save **v23**.
-  Christmas still off (flip `CHRISTMAS_OFF` when the owner says). Tested 360x820 + 412x880 in headless Chrome, not yet on the real phone.
+  Astra's art is in (Praise icon, `lara/startled`, `ear_scratch`, `sleep_smile`, 4 dream pictures). Christmas still off (flip `CHRISTMAS_OFF` when the owner says). Tested 360x820 + 412x880 in headless Chrome, not yet on the real phone.
 - Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

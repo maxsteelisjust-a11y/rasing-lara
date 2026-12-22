@@ -37,6 +37,9 @@ export const POSES = {
   lap:       { img: 'lara/lap',       h: 250, faces: 'right',                                 head: [0.76, 0.30, 0.36, 24], mouth: [0.70, 0.86] },
   tug:       { img: 'lara/tug',       h: 222, faces: 'right', neck: [0.66, 0.66, 0.26, 0, 0.8],     head: [0.75, 0.13, 0.40, 10], mouth: [0.86, 0.40] },
   carry:     { img: 'lara/carry',     h: 260, faces: 'right', neck: [0.52, 0.50, 0.26, 0, 0.75],    head: [0.56, 0.14, 0.34, 8] },
+  startled:    { img: 'lara/startled',    h: 265, faces: 'front', neck: [0.61, 0.53, 0.38, 10],  head: [0.52, 0.16, 0.54, 8],  mouth: [0.58, 0.46] },
+  ear_scratch: { img: 'lara/ear_scratch', h: 263, faces: 'front', neck: [0.61, 0.575, 0.40, -8], head: [0.53, 0.15, 0.54, 10], mouth: [0.60, 0.46] },
+  sleep_smile: { img: 'lara/sleep_smile', h: 170, faces: 'front',                                head: [0.30, 0.19, 0.36, -16], breathe: 2600 },
 };
 
 // Where her open eyes are (0..1 of the picture) and how wide a blink lid is (share of the picture width).
@@ -44,7 +47,7 @@ export const POSES = {
 export const EYES = { idle: { at: [[0.463, 0.425], [0.70, 0.425]], w: 0.15 } };
 
 // How tall her shadow is drawn under each pose (share of the image width). Default 0.62.
-export const SHADOW = { sleep: 0.8, settle: 0.8, belly: 0.75, walk: 0.7, run: 0.7, trot: 0.7, tug: 0.72, lap: 0.6 };
+export const SHADOW = { sleep: 0.8, sleep_smile: 0.8, startled: 0.55, settle: 0.8, belly: 0.75, walk: 0.7, run: 0.7, trot: 0.7, tug: 0.72, lap: 0.6 };
 
 // Size: she is drawn at `base` × the pose heights above (0.8 = 20% smaller than the first build).
 // Settings has a test slider from min to max; once the owner picks a value, write it into `base`.

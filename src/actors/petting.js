@@ -20,6 +20,7 @@ export class Petting {
     this.gainedAt = -Infinity;
     this.cuddle = null;       // { ms, beat } while a finger rests on the sleeping Lara
     this.cuddled = false;     // the cuddle bonus of this sleep is taken
+    this.smileUntil = 0;      // she keeps smiling in her sleep until then
     this.arc = room.add.graphics().setDepth(2990);
   }
 
@@ -109,11 +110,16 @@ export class Petting {
   holdStart() {
     if (!this.brain.sleeping) return false;
     this.cuddle = { ms: SLEEP_CUDDLE.startMs, beat: SLEEP_CUDDLE.beatMs };
+    this.lara.setPose('sleep_smile');
     navigator.vibrate?.(12);
     return true;
   }
 
-  holdEnd() { this.cuddle = null; this.arc.clear(); }
+  holdEnd() {
+    this.cuddle = null;
+    this.arc.clear();
+    this.smileUntil = this.now + (this.cuddled ? SLEEP_CUDDLE.smileMs : 0);
+  }
 
   update(dt) {
     const s = this.session;
@@ -123,7 +129,10 @@ export class Petting {
     }
     if (!this.brain.sleeping) { this.cuddled = false; if (this.cuddle) this.holdEnd(); return; }
     const c = this.cuddle;
-    if (!c) return;
+    if (!c) {
+      if (this.lara.pose === 'sleep_smile' && this.now >= this.smileUntil) this.lara.setPose('sleep');
+      return;
+    }
     c.ms += dt;
     c.beat += dt;
     if (c.beat >= SLEEP_CUDDLE.beatMs) {

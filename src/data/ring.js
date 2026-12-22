@@ -7,7 +7,7 @@
 export const RING = [
   { id: 'pet',    img: 'ui/icon_pet', label: 'Pet', asleep: { img: null, icon: '☀️', label: 'Wake' } },
   { id: 'cuddle', img: 'ui/icon_cuddle', label: 'Cuddle' },
-  { id: 'praise', icon: '🌟', label: 'Praise' },
+  { id: 'praise', img: 'ui/icon_praise', label: 'Praise' },
   { id: 'treat',  img: 'ui/icon_treat', label: 'Treat' },
   { id: 'play',   img: 'ui/icon_play', label: 'Play' },
   { id: 'talk',   img: 'ui/icon_talk', label: 'Talk' },
