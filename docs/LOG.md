@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Duel art C4–C7
+Did: staged the approved pillow-fight quilt, four approved revised world mats (Jujutsu blossom courtyard, Hazbin hotel lounge, Digital Circus playroom, SMG4 editing studio), five approved Move/Gift pictures and 12 duel UI icons, with a README mapping all source files and exact atlas cells. All 5 mats have the same portrait layout with quiet centres and themed decor at the outer edges.
+Tested: inspected all source art; verified 5 portrait WebPs at 1080x2400, 5 square WebPs at 512x512, transparent RGBA PNG atlas at 1024x768 (4x3, 256 px cells), and zero alpha on grid seams. No game-code changes; not tested in-game.
+Open: Claude to process and connect the stock art, lanes, cards and mat picker in the game. Existing cards and content not changed.
+For Claude: files are in `assets/incoming/duel_art/`; see README for exact mapping, icon cuts and source-only handoff. User approved C4, revised C7 and C6; C5 shown in final batch. Maintain the existing gameplay layout. Do not edit the manifest by hand.
+Art needed: none for C4–C7.
+
 ## 2026-12-22 · Claude (chat) · Table mats (docs only)
 Did: owner likes the duels and wants swappable table mats: added ART_WISHLIST C7, CARDS §13 note, board task.
 For Astra: C4 to C7 are the next job when the owner sends it.
