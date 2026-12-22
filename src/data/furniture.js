@@ -29,6 +29,7 @@ export const SLOT_TYPES = {
   stool:      { label: 'Stool',      icon: '🪑' },
   mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
   tub:        { label: 'Bathtub',    icon: '🛁' },
+  toilet:     { label: 'Toilet',     icon: '🚽' },
   train_mat:  { label: 'Training mat', icon: '🏅', flat: true },
   training:   { label: 'Training kit', icon: '🚧' },
   burrow:     { label: 'Prank Burrow', icon: '🕳️' },
@@ -102,6 +103,9 @@ export const FURNITURE = {
 
   // Bathroom: tap the tub for a bath. It shows its foam while a bath runs (and a little after).
   tub_rose: { name: 'Bubble tub', slot: 'tub', img: 'furniture/tub_empty', states: { foam: 'furniture/tub_foam' }, size: 1.05, unlock: { start: true } },
+
+  // Bathroom: tap the toilet for a potty trip (systems/potty.js). Lara sits on its seat.
+  toilet_rose: { name: 'Rose toilet', slot: 'toilet', img: 'furniture/toilet', size: 0.9, unlock: { start: true } },
 
   // Park training spot (Stage E2). The mat is painted already foreshortened, so it is laid flat with little taper.
   train_mat:      { name: 'Paw training mat', slot: 'train_mat', img: 'furniture/train_mat', unlock: { start: true } },

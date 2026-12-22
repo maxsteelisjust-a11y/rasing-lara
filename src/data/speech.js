@@ -23,5 +23,16 @@ export const SPEECH = {
   holding:   ['Daddy, you\'re holding it too long!', 'Throw it already~ I can\'t wait!', 'Pleeease let go, Daddy!', '*bouncing* Now? Now?! NOW?!'],
   giveUp:    ['Aww… maybe later?', 'Okay… I\'ll wait for next time.'],
   tug:       ['Grrr~ mine!', 'Pull harder, Daddy!', 'Hehe, I win!'],
+  // Potty trips (systems/potty.js). `daddy` lines are what Daddy says, in a lilac bubble; the rest is Lara.
+  potty: {
+    notYet: ['Not yet, Daddy! Later?', 'I don\'t need to go yet!', '*wiggle* Nope, all good!'],
+    coax:   ['This way, Lara! Up you hop!', 'Come on, sweetie. Up you go!', 'Good puppy, up on the seat!'],
+    hold:   ['Hold it, hold it…', 'Hold it… almost there…', 'Nice and easy. Hold it, hold it…'],
+    go:     ['Go!', 'Okay… go!', 'Now! Go, Lara!'],
+    good:   ['Good girl!', 'Such a good girl, Lara!', 'Good girl! Well done!'],
+    happy:  ['All done! Yay!', 'Tada! I did it, Daddy!', 'Much better~'],
+    oops:   ['Oops… sorry, Daddy!', '*gulp* Oopsie…', 'Uh oh. I couldn\'t hold it…'],
+    tidy:   ['It\'s okay, sweetie. Accidents happen.', 'No worries, Lara. All tidy!', 'Shh, it\'s okay. Daddy cleaned it up.'],
+  },
   come:      ['Coming, Daddy!', 'Wait for me!', 'Here I come!', 'Where are we going?'],
 };

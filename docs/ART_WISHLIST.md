@@ -128,7 +128,7 @@ Half a pose pass for the Grinch (the owner does not want the full 18). Same pixe
 Pastel, cute, Light-Lara style, one subject on a soft background, 512 px square, keeping each character's signature look; the owner attaches reference screenshots (official looks change). First batch (11): Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor, Panda, Husk, Caine (the last three are visitor gifts, so they must come with the first swap).
 Second batch (6): Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie. Full mapping and the held-back list: docs/CARDS.md section 5. Card art for the Grinch and Max is in the Grinch + Max block.
 
-## Potty (owner approved 21 Dec 2026; Code builds it with placeholders)
+## Potty (owner approved 21 Dec 2026; BUILT 22 Dec with the idle pose as a placeholder on the seat)
 Lara sitting on the toilet (`furniture/toilet` already exists): 1 pose, same pixel/painted style as her other poses, 2 optional frames of a happy little wiggle, plus an optional tiny flush sparkle (8 frames of 96x96). Not requested from Astra yet; wait for the owner.
 
 ## Portrait room art (owner decision 21 Dec 2026; source staged 22 Dec 2026)

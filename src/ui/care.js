@@ -7,6 +7,7 @@ import { scenes } from '../core/scenes.js';
 import { NEEDS } from '../data/needs.js';
 import { CARE } from '../data/care.js';
 import { startCare } from '../systems/care.js';
+import { potty } from '../systems/potty.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 import { toKitchen } from './bowls.js';
@@ -16,7 +17,7 @@ const ITEMS = [
   { id: 'fridge', icon: '🧊', label: 'Snacks & drinks', need: 'thirst',  go: () => toKitchen(false) },
   { id: 'bath',  icon: '🛁', label: 'Bath',            need: 'hygiene', go: () => care('bath') },
   { id: 'brush', icon: '🪮', label: 'Brush her fur',   need: 'hygiene', go: () => care('brush') },
-  { id: 'potty', icon: '🚽', label: 'Potty',           need: 'bladder', soon: 'Potty trips come in a later update 🚽' },
+  { id: 'potty', icon: '🚽', label: 'Potty',           need: 'bladder', go: () => potty.go() },
 ];
 
 export function initCare() {

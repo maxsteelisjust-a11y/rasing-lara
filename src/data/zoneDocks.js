@@ -28,7 +28,7 @@ export const ZONE_DOCKS = {
   bathroom: [
     { img: 'ui/icon_bath', label: 'Bath',  act: 'bath' },
     { img: 'ui/icon_brush', label: 'Brush', act: 'brush' },
-    { icon: '🚽', label: 'Potty', soon: 'Potty trips come in a later update 🚽' },
+    { icon: '🚽', label: 'Potty', act: 'potty' },
   ],
   park: [
     { img: 'ui/icon_train', label: 'Train',    act: 'train' },

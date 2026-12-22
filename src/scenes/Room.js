@@ -12,6 +12,7 @@ import { PlushShelf } from './plushShelf.js';
 import { RoomLamp } from './roomLamp.js';
 import { RoomExits } from './roomExits.js';
 import { RoomCare } from './roomCare.js';
+import { RoomPotty } from './roomPotty.js';
 import { RoomBowls } from './roomBowls.js';
 import { NeedBubble } from './needBubble.js';
 import { DigSpots, DIG_IMAGES } from './digSpots.js';
@@ -75,6 +76,7 @@ export class RoomScene extends Phaser.Scene {
     this.touch = new RoomInput(this);
     this.play = new ToyPlay(this);
     this.care = new RoomCare(this);
+    this.potty = new RoomPotty(this);
     this.bowls = new RoomBowls(this);
     this.needBubble = new NeedBubble(this);
     if (way) this.brain.setPlan([{ walk: way.to }, { pose: 'idle', ms: STEER.resumeMs }]);
@@ -222,7 +224,7 @@ export class RoomScene extends Phaser.Scene {
     // In front of everything at her spot; curled up in the bed she lies on top of its cushion.
     const den = this.denPoint();
     const inDen = den && Math.abs(L.x - den.x) < 40 && Math.abs(L.y - den.y) < 30;
-    L.setDepth(inDen ? den.depth : FLOOR_DEPTH + L.y + 0.5);
+    L.setDepth(inDen ? den.depth : this.potty.seatDepth ?? FLOOR_DEPTH + L.y + 0.5);   // sitting on the toilet she is drawn in front of it
     this.cam.update(dt);
   }
 }

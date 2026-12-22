@@ -24,6 +24,11 @@ export const ECONOMY = {
     3: { coins: 6, gain: { fun: 12, affection: 8 } },
   },
 
+  // Potty trips (DESIGN §4.4, systems/potty.js). She only goes when the need is at or below `notNeeded`; a trip refills it to full
+  // and gives a little love, fun and coins. If the need hits 0 she has an oops: the need resets to `oops.reset`, hygiene, love
+  // and fun dip a little, Daddy tidies up (no shaming).
+  potty: { notNeeded: 80, gain: { affection: 6, fun: 3 }, coins: 3, oops: { reset: 35, gain: { hygiene: -20, affection: -4, fun: -8 } } },
+
   // Snacks are treats: they never fill hunger past this (meals from the kitchen fill her up).
   snackUpTo: 80,
 

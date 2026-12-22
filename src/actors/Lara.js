@@ -195,16 +195,17 @@ export class Lara extends Phaser.GameObjects.Container {
   headPoint() { return { x: this.x, y: this.y - this.dh * 0.9 * this.scaleY }; }
 
   /** Speech bubble above her head. */
-  say(text, ms = 2800) {
+  /** Speech bubble above her. `daddy` = Daddy talking (lilac bubble), otherwise Lara. */
+  say(text, ms = 2800, daddy = false) {
     this.bubble?.destroy();
     const sc = this.scene;
     const t = sc.add.text(0, 0, text, {
       fontFamily: '"Trebuchet MS", system-ui, sans-serif', fontSize: '24px', fontStyle: 'bold',
-      color: '#7a3b66', align: 'center', wordWrap: { width: 260 },
+      color: daddy ? '#4f4380' : '#7a3b66', align: 'center', wordWrap: { width: 260 },
     }).setOrigin(0.5);
     const w = t.width + 30, h = t.height + 20;
     const g = sc.add.graphics();
-    g.fillStyle(0xfff7fb, 0.97).lineStyle(3, 0xf2a9c8, 1);
+    g.fillStyle(daddy ? 0xf3efff : 0xfff7fb, 0.97).lineStyle(3, daddy ? 0xb8a6ec : 0xf2a9c8, 1);
     g.fillRoundedRect(-w / 2, -h / 2, w, h, 18).strokeRoundedRect(-w / 2, -h / 2, w, h, 18);
     g.fillTriangle(-11, h / 2 - 2, 11, h / 2 - 2, 0, h / 2 + 15);
     g.lineBetween(-11, h / 2, 0, h / 2 + 15).lineBetween(11, h / 2, 0, h / 2 + 15);

@@ -122,6 +122,7 @@ Toilet in bathroom/garden. When bladder high she does a little dance; carry her 
 "Hold it, hold it… Go!" then "Good girl!" (several variations in `data/speech.js`, plain and sweet, so it does not repeat every time). Optional tiny hold minigame (existing `hold` mechanic, never fails, stars = small bonus). She then hops down with a happy sparkle and a flush
 sound/sparkle; bladder refills, small love and coin bonus (numbers in `data/economy.js`). Nothing is ever shown beyond her sitting on the toilet: keep it cute and clean. If the need hits 0 she has an "oops" (hygiene + mood hit, Daddy tidies up with a sparkle, no shaming).
 Art: a Lara-sitting-on-toilet pose (placeholder: her sit pose on the seat) and an optional tiny flush sparkle.
+**Built 22 Dec 2026:** `systems/potty.js` (trip, reward, oops) + `scenes/roomPotty.js` (the scene); numbers in `ECONOMY.potty`, lines in `SPEECH.potty`. She only goes at 80% or lower ("Not yet, Daddy!" above that). No hold minigame (kept simple). Placeholder = her idle pose on the seat. Entry points: the toilet, the bathroom dock's Potty, the Care sheet.
 
 ### 4.5 Sleep
 Tap the lamp → room dims, crossfade to night tint, dream bubbles show what she dreams about

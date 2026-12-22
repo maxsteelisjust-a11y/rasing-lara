@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Potty / toilet mechanic
+Did: bathroom toilet slot (`toilet_rose`, left side below the Kitchen door, tap = `prop:potty`); `systems/potty.js` (go, done, oops, `initPotty`) + `scenes/roomPotty.js`. Tap the toilet, the bathroom dock's Potty or the Care sheet: Daddy and Lara go to the bathroom, she trots over, hops up (idle pose = placeholder for a sitting picture), Daddy coaches in lilac bubbles ("Hold it, hold it…" / "Go!" / "Good girl!", 3 variations each), she hops down with a splash; bladder refills, +love, +fun, +3 coins. Above 80% she says "Not yet, Daddy!". Bladder 0 = a gentle oops (need resets to 35, hygiene -20, love -4, fun -8, "Daddy tidied up"). Numbers `ECONOMY.potty`, lines `SPEECH.potty`; Lara's bubble got a `daddy` style.
+Tested: 360x820 + 412x880 bathroom trip, oops, dock button, not-yet, 0 errors, checker + save migration pass.
+Open: no hold minigame (spec said optional); sitting pose art.
+Art needed: Lara sitting on the toilet (1 pose) + optional flush sparkle, already on the wishlist.
+
 ## 2026-12-22 · Claude · Visitor line fixes
 Did: text only, `src/data/visitors.js`. Gojo / Vox / SMG4 disliked lines and Pomni / Jax liked lines no longer name one food (food-neutral, jokes and swears kept). Jax's quest now asks for a **chew bone** (line and hint) to match the item it accepts. 20 lines over 12 words trimmed (Pomni 10, Jax 6, Pierrot 2, SMG4 2); meaning and voice kept. `tools/check_content.mjs` now fails on a food named in a mixed gift pool, a quest line naming the wrong food, and a spoken line over 12 words.
 Tested: checker passes, game loads with 0 errors. Still to write later: Gojo is the only one with a 6-heart scene; Mahito, Vox, Pierrot have no quests (VOICES.md).

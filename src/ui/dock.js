@@ -17,6 +17,7 @@ import { openJournal } from './journal.js';
 import { openTraining } from './training.js';
 import { openCups } from './cups.js';
 import { toast } from './toast.js';
+import { potty } from '../systems/potty.js';
 import { iconHtml } from './icon.js';
 
 // What each dock `act` opens.
@@ -32,6 +33,7 @@ const ACTS = {
   pantry: () => openFridge('stock'),
   recipes: openFoodMenu,
   bath: () => care('bath'),
+  potty: () => potty.go(),
   brush: () => care('brush'),
   train: openTraining,
   cups: () => openCups(),

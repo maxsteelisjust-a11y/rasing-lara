@@ -142,6 +142,7 @@ const HOUSE_ROOMS = {
     light: 0xf6f2ff,
     slots: {
       tub: { x: 530, y: 960, default: 'tub_rose', tap: 'bath' },
+      toilet: { x: 118, y: 1150, default: 'toilet_rose', tap: 'potty' },
     },
     lanterns: [{ x: 34, y: 520, r: 50 }, { x: 270, y: 520, r: 50 }],
     floor: { left: 40, right: 690, top: 820, bottom: 1340 },
