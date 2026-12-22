@@ -110,5 +110,5 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Card battles in the real game (22 Dec 2026, Claude): Journal → Cards = Binder / Decks / Battle (also a Battle button on the Visitors page and in a visitor's talk). Gojo's lesson first, then every visitor with 2 hearts, own world deck, 3 steps (Gentle, Clever, Tricky).
   Data `data/duelFoes.js` + `data/banter.js`, rewards `ECONOMY.duels`, systems `decks.js` + `battles.js`. Care bonus +2 Hearts, mats are won, bigger hand cards. Save **v21**. Details CARDS §13. Tested 360x820, 412x880.
   Before `CHRISTMAS_OFF` is flipped: Grinch + Max need a deck and banter (the checker says so).
-- Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
+- Next (roadmap, DESIGN §15): "cards feel special" (CARDS §14: signature effects, reveals, packs, trade spares), the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

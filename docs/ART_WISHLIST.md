@@ -191,3 +191,7 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 **House upgrades:** attic nursery and library nook first (day + night shell each, 4 images), then balcony garden (2 images); the bigger kitchen is a shell restyle (2 images). Furniture for each room later, via the normal slot list.
 **Group events:** only props: picnic blanket, popcorn bowl, a cosy movie-night blanket. The visitors' existing poses do the rest.
 
+
+## Card add-ons (owner yes 22 Dec 2026, CARDS.md §14)
+- [ ] 4 Gift card pictures, 512x512, same style as `art_jingle_bell`: Gojo's blindfold, Alastor's vintage microphone, Gangle's comedy mask, SMG4's blue cap.
+- [ ] 1 Friend Pack wrapper (closed + torn open), pastel, for the card pack reveal.

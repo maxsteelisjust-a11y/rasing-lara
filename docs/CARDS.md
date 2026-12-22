@@ -301,3 +301,10 @@ In the real game a mat is locked until one of its visitors is beaten (the test d
 The five Move and Gift cards are **live** and come out of dig spots (Warm Cuddle, Jingle Bell common; Tickle Time, Golden Collar rare; Wishing Star epic). The two test decks were not changed.
 - **Card fun must stay (owner 22 Dec 2026):** collecting (binder, new "!", copies), big picture cards, hold any card to see it big (also mid-battle), and
   battling. Every card change or new screen keeps all four. The cards in Lara's hand are bigger since B2 (105 px wide on 360x820, they were about 63).
+
+## 14. Next card update, after B2: "cards feel special" (owner 22 Dec 2026)
+- **Add-on (Gift) rule from now on:** general ones are Lara's own things (Cosy Bow, Jingle Bell, Golden Collar); each world also gets a famous item of its
+  own, with its own small power: Gojo's Blindfold, Alastor's Microphone, Gangle's Comedy Mask, SMG4's Blue Cap. A new world brings its item too.
+- Cards feel unique and interactive: each character gets a signature effect on screen and a short own-voice line when played (data, light for the Wave 10).
+- Rewards look great: flip and sparkle reveals that grow with rarity.
+- Collection: card packs bought with coins (from the binder, not waiting for the Town shop), trade spare copies.
