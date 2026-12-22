@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Waiting (Astra, 22 Dec 2026):** `town_props/` — owner-approved town/stage/circus gate floor props, 17 separate transparent lossless WebP sprites. See the folder README for approved mockup positions and sizes; process and validate placement before using.
+
 **Processed 22 Dec 2026 (Claude):** `card_addons/` → `cards/art_<id>` (4 world Gifts), `cards/friend_pack`, `cards/friend_pack_open` (as they were).
 
 **Processed 22 Dec 2026 (Claude):** `duel_polish/` → `ui/duel_duo`, `ui/duel_gift` (96 px).

@@ -64,6 +64,8 @@ colour-match to the palette if needed → webp → name `group/thing_variant` �
 delete the source from incoming/. Report anything that couldn't be made to fit.
 
 ## Screen size for new backgrounds (owner decision, 21 Dec 2026)
+**For every new place, use [docs/ART_PERSPECTIVE.md](docs/ART_PERSPECTIVE.md) and its measured 1080×2400 template. Show the rough layout with Lara and one visitor and get owner approval before painting.** The new perspective guide takes precedence over older square-room and door-size examples.
+
 Phones are tall: the owner's Samsung is about 19.5:9, the player's Blackview Wave 10 (the main phone) is 20.5:9 (720x1640 screen). A 9:16 image leaves empty bands on both.
 - Layout, exits and what is painted versus separate: `docs/ROOM_LAYOUT.md` (+ template image in docs/reference). New room and zone backgrounds: **1080 x 2400**, portrait, one day and one night version. Keep one visual style per room (same as before).
 - **Safe area:** everything that matters (doors, gates, furniture slots, paths, props, characters' floor) stays inside the middle **1080 x 1920**. The top and bottom 240 px are only sky, ceiling, grass or shadow that can be cropped on some phones.
