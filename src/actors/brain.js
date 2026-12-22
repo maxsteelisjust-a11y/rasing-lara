@@ -82,7 +82,8 @@ export class Brain {
     if (b.act) { this.room.act(b.act); return; }
     if (b.fav) {   // a favourite spot of this room (rug, window, sunbeam, flowers): walk there and rest, doing its poses in turn
       const spots = this.room.room.favourites.filter((f) => f !== this.lastFav);
-      const f = this.lastFav = pick(spots);
+      const free = spots.filter((f) => !(this.room.visitors?.cover(f) > 0));   // rather not resting in front of a visitor
+      const f = this.lastFav = pick(free.length ? free : spots);
       this.setPlan([{ walk: { x: f.x, y: f.y } }, ...f.poses.map((pose) => ({ pose, ms: between(b.secs) * 1000, fx: pose === 'sniff' ? 'sniff_puff' : undefined }))]);
       return;
     }

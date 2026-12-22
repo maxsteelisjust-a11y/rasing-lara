@@ -27,10 +27,10 @@ export const ZONES = {
     light: 0xfffaf2,
     slots: {
       // Training spot (E2): tap the mat = pick a lesson (ui/training.js). Kit pieces swap in Decorate.
-      train_mat:  { x: 250, y: 1010, w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
-      training:   { x: 480, y: 893, default: 'train_hurdle' },
-      training2:  { type: 'training', x: 582, y: 892, default: 'train_cones' },
-      burrow:     { x: 588, y: 884, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), by the right cherry tree
+      train_mat:  { x: 500, y: 850,  w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
+      training:   { x: 485, y: 884, default: 'train_hurdle' },
+      training2:  { type: 'training', x: 586, y: 884, default: 'train_cones' },
+      burrow:     { x: 568, y: 885, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), by the right cherry tree
     },
     lanterns: [],   // no fixed lamp posts in the portrait park; night life is the fireflies
     floor: { left: 24, right: 696, top: 690, bottom: 1430 },
@@ -45,12 +45,12 @@ export const ZONES = {
       { x: 440, y: 740, poses: ['look', 'tilt'] },          // under the open arch
     ],
     entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, circus_gate: { start: [450, 650], to: [450, 790] } },
-    digs: [[451, 1348], [315, 818], [166, 932], [482, 941], [197, 1110]],   // where a sparkle crack can appear (one at a time)
+    digs: [[450, 1350], [313, 816], [272, 934], [332, 760], [286, 1086]],   // where a sparkle crack can appear (one at a time)
     exits: {
       left:  { to: 'town', spot: [24, 700], sign: [64, 640], label: 'Town' },
       right: { to: 'meadow', spot: [696, 700], sign: [656, 640], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
       down:  { to: 'bedroom', sign: [300, 1360], spot: [300, 1430], label: '⌂ Home' },
-      circus: { to: 'circus_gate', sign: [450, 620], spot: [450, 700], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
+      circus: { to: 'circus_gate', sign: [442, 614], spot: [442, 694], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
     },
   },
 
@@ -107,7 +107,7 @@ export const ZONES = {
       { x: 300, y: 870, poses: ['idle', 'happy'] },
     ],
     counter: { top: 918, bottom: 1250, trayY: 1000 },       // the counter's picture (drawn over whoever stands behind it) and where the tray lies
-    work: { wait: [178, 885], pick: [345, 890], serve: [395, 890], from: [497, 765], at: [510, 935] },   // Lara waits, fetches the tray, hands it over; a customer comes in and stands
+    work: { wait: [160, 885], pick: [315, 890], serve: [325, 890], from: [497, 765], at: [540, 935] },   // Lara waits, fetches the tray, hands it over; a customer comes in and stands
     duck: { x: 85, y: 700, h: 46 },                         // the little duck on the shelf
     entries: { town: { start: [497, 750], to: [400, 850] } },
     exits: {

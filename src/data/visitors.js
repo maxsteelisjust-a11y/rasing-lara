@@ -34,7 +34,7 @@ export const heartsOf = (points) => Math.min(FRIENDSHIP.max, Math.floor(points /
 
 export const VISITORS = {
   gojo: {
-    name: 'Gojo', zone: 'park', hours: [9 * 60, 19 * 60], spot: [153, 893], size: 1.9,
+    name: 'Gojo', zone: 'park', hours: [9 * 60, 19 * 60], spot: [137, 1021], size: 2.565,
     portrait: 'visitors/friend58_gojo', head: 'visitors/head_gojo', bubble: '#e6f2ff',
     sprites: { idle: 'visitors/gojo', sulk: 'visitors/gojo_sulk', shy: 'visitors/gojo_shy', surprised: 'visitors/gojo_surprised', liked: 'visitors/gojo_liked', disliked: 'visitors/gojo_disliked', sit: 'visitors/gojo_sit', wave: 'visitors/gojo_wave', throw: 'visitors/gojo_throw_orb', celebrate: 'visitors/gojo_celebrate', pet: 'visitors/gojo_crouch_pet' },
     play: { kind: 'orb', label: 'Orb fetch' },
@@ -81,7 +81,7 @@ export const VISITORS = {
 
   // Met through data/meetings.js (DESIGN §7.1). No quest chains yet; lines follow docs/CHARACTERS.md + docs/VOICES.md.
   mahito: {
-    name: 'Mahito', zone: 'park', hours: [14 * 60, 21 * 60], spot: [289, 780], size: 1.9,
+    name: 'Mahito', zone: 'park', hours: [14 * 60, 21 * 60], spot: [280, 720], size: 2.565,
     portrait: 'visitors/friend58_mahito', head: 'visitors/head_mahito', bubble: '#e9f5e6',
     sprites: { idle: 'visitors/mahito_smirk', sulk: 'visitors/mahito_sulk', shy: 'visitors/mahito_shy', surprised: 'visitors/mahito_surprised', liked: 'visitors/mahito_liked', disliked: 'visitors/mahito_disliked', sit: 'visitors/mahito_sit', wave: 'visitors/mahito_laugh', celebrate: 'visitors/mahito_laugh', gift: 'visitors/mahito_offer_gift', plush: 'visitors/mahito_hold_plush' },
     likes: ['berries', 'pumpkin', 'bone'], dislikes: ['rice', 'water'],
@@ -105,7 +105,7 @@ export const VISITORS = {
     quests: [],
   },
   vox: {
-    name: 'Vox', zone: 'park', hours: [10 * 60, 17 * 60], spot: [575, 1280], size: 2.0,
+    name: 'Vox', zone: 'park', hours: [10 * 60, 17 * 60], spot: [503, 1280], size: 2.7,
     portrait: 'visitors/friend58_vox', head: 'visitors/head_vox', bubble: '#fff1dc',
     sprites: { idle: 'visitors/vox_smug', talk: 'visitors/vox_talk', shy: 'visitors/vox_shy', surprised: 'visitors/vox_surprised', liked: 'visitors/vox_liked', disliked: 'visitors/vox_disliked', sit: 'visitors/vox_sit', wave: 'visitors/vox_smug', celebrate: 'visitors/vox_shop', glitch: 'visitors/vox_glitch', annoyed: 'visitors/vox_angry' },
     likes: ['honey', 'pupmilk', 'treats'], dislikes: ['flour', 'egg'],
@@ -128,7 +128,7 @@ export const VISITORS = {
   },
   pierrot: {
     name: 'Pierrot', silent: true, zone: 'park',   // silent: actions and picture symbols only until quest 2 (docs/VOICES.md)
-    hours: [17 * 60, 22 * 60], spot: [474, 1220], size: 1.9,
+    hours: [17 * 60, 22 * 60], spot: [529, 1256], size: 2.565,
     portrait: 'visitors/friend58_pierrot', head: 'visitors/head_pierrot', bubble: '#ffe8ee',
     sprites: { idle: 'visitors/pierrot', sulk: 'visitors/pierrot_sulk', shy: 'visitors/pierrot_shy', surprised: 'visitors/pierrot_surprised', liked: 'visitors/pierrot_liked', disliked: 'visitors/pierrot_disliked', sit: 'visitors/pierrot_sit', wave: 'visitors/pierrot_bow', celebrate: 'visitors/pierrot_juggle', gift: 'visitors/pierrot_offer_gift', bye: 'visitors/pierrot_farewell', flyers: 'visitors/pierrot_flyers', plaster: 'visitors/pierrot_plaster' },
     likes: ['berries', 'biscuit', 'honey'], dislikes: ['chicken', 'carrot'],
@@ -158,7 +158,7 @@ export const VISITORS = {
   },
   // Met through data/meetings.js (the park buffers, day 6 + 2 digs). Lines: docs/VOICES.md SMG4; hearts + quests: docs/CHARACTERS.md §7.
   smg4: {
-    name: 'SMG4', zone: 'park', hours: [12 * 60, 20 * 60], spot: [109, 1400], size: 1.7,
+    name: 'SMG4', zone: 'park', hours: [12 * 60, 20 * 60], spot: [130, 1406], size: 2.295,
     portrait: 'visitors/friend58_smg4', head: 'visitors/head_smg4', bubble: '#dcf6f2',
     sprites: {
       idle: 'visitors/smg4', talk: 'visitors/smg4_talk', wave: 'visitors/smg4_wave', celebrate: 'visitors/smg4_celebrate',
@@ -210,7 +210,7 @@ export const VISITORS = {
   // Met at the Moonlit Circus Tent Gate (data/meetings.js pomni_jax), who visit it in the evening. Voices: docs/VOICES.md + CHARACTERS.md §4–5.
   // Hearts 2 / 4: small scenes, the Legendary cards at 4 (docs/CARDS.md "Duo"); a quest each, Jax's ends with the Pomni & Jax plush.
   pomni: {
-    name: 'Pomni', zone: 'circus_gate', hours: [17 * 60, 22 * 60], spot: [185, 960], size: 1.7,
+    name: 'Pomni', zone: 'circus_gate', hours: [17 * 60, 22 * 60], spot: [185, 960], size: 2.295,
     portrait: 'visitors/friend58_pomni', head: 'visitors/head_pomni', bubble: '#ffeef0',
     sprites: {
       idle: 'visitors/pomni', talk: 'visitors/pomni_talk', wave: 'visitors/pomni_wave', celebrate: 'visitors/pomni_celebrate',
@@ -245,7 +245,7 @@ export const VISITORS = {
     ],
   },
   jax: {
-    name: 'Jax', zone: 'circus_gate', hours: [17 * 60, 22 * 60], spot: [525, 960], size: 2.0,
+    name: 'Jax', zone: 'circus_gate', hours: [17 * 60, 22 * 60], spot: [525, 960], size: 2.7,
     portrait: 'visitors/friend58_jax', head: 'visitors/head_jax', bubble: '#efe6fb',
     sprites: {
       idle: 'visitors/jax', talk: 'visitors/jax_talk', wave: 'visitors/jax_wave', celebrate: 'visitors/jax_celebrate',
@@ -282,7 +282,7 @@ export const VISITORS = {
 
   // The Grinch + Max (docs/CHARACTERS.md 8 and 9; met in the Christmas scene or the park bench, data/meetings.js). All off with the Christmas batch (data/seasons.js).
   grinch: {
-    name: 'The Grinch', zone: 'park', hours: [17 * 60, 22 * 60], spot: [626, 1292], size: 2.0, off: CHRISTMAS_OFF,
+    name: 'The Grinch', zone: 'park', hours: [22 * 60, 24 * 60], spot: [503, 1280], size: 2.0, off: CHRISTMAS_OFF,
     portrait: 'visitors/friend58_grinch', head: 'visitors/head_grinch', bubble: '#e3f5e1',
     sprites: {
       idle: 'visitors/grinch', talk: 'visitors/grinch_talk', celebrate: 'visitors/grinch_celebrate', annoyed: 'visitors/grinch_annoyed', laugh: 'visitors/grinch_laugh',
@@ -326,7 +326,7 @@ export const VISITORS = {
     ],
   },
   max: {
-    name: 'Max', zone: 'park', hours: [17 * 60, 22 * 60], spot: [324, 1241], size: 1.25, off: CHRISTMAS_OFF,
+    name: 'Max', zone: 'park', hours: [22 * 60, 24 * 60], spot: [384, 1288], size: 1.25, off: CHRISTMAS_OFF,
     portrait: 'visitors/friend58_max', head: 'visitors/head_max', bubble: '#fff1d6',
     sprites: {
       idle: 'visitors/max', celebrate: 'visitors/max_happy', liked: 'visitors/max_happy', wave: 'visitors/max_happy', bye: 'visitors/max_happy', laugh: 'visitors/max_happy',

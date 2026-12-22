@@ -53,8 +53,8 @@ async function scenesOf(id, list, before) {
 }
 
 function panelFor(id) {
-  const v = VISITORS[id];
-  openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max });
+  const v = VISITORS[id], room = scenes.room(), img = room?.visitors?.list[id]?.img;
+  openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max, feet: img ? room.screenPoint(img).y : 0 });
 }
 
 /** A finished quest is handed in (from the talk, or at the end of its `found` scene): thanks, reward, heart scenes.

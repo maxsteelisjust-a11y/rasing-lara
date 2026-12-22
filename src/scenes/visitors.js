@@ -3,7 +3,7 @@
 // go with the clock. Tap one: Lara trots over and the talk starts (ui/visitorTalk.js). Their activity runs here too
 // (Gojo's orb fetch: he throws, she runs to it and brings it back).
 import { bus } from '../core/bus.js';
-import { ensure } from '../core/assets.js';
+import { ensure, info } from '../core/assets.js';
 import { liveEntries, liveValues } from '../core/content.js';
 import { friends } from '../systems/friends.js';
 import { VISITORS, MOMENTS, MOMENT_FALLBACK } from '../data/visitors.js';
@@ -11,8 +11,9 @@ import { VISITORS as FIT } from '../data/roomFit.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 
 const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are checked
-const BESIDE = 70;           // Lara stands this far beside a visitor to talk
-const ORB_REACH = [140, 260];
+const LARA_HALF = 0.5;       // half of Lara's width, as a share of her height there
+const AIR = 8;               // room units between a visitor and Lara standing beside them
+const ORB_REACH = [220, 320];
 
 export const visitorImages = (place) => liveValues(VISITORS).filter((v) => v.zone === place)
   .flatMap((v) => [...Object.values(v.sprites), v.portrait]);
@@ -21,6 +22,12 @@ export const visitorImages = (place) => liveValues(VISITORS).filter((v) => v.zon
  *  seated and crouching pictures stay shorter than standing ones instead of being stretched to full height. */
 export function standScale(scene, id, size, y) {
   return (size * FIT.scale * scene.props.laraHeightAt(y)) / scene.textures.get(VISITORS[id].sprites.idle).getSourceImage().height;
+}
+
+/** How far apart a visitor's middle and Lara's middle are when they stand side by side at y (from the visitor's standing picture). */
+export function besideGap(scene, id, size, y) {
+  const m = info(VISITORS[id].sprites.idle), [left, , right] = m.ink || [0, 0, m.w];
+  return Math.max(right - m.w / 2, m.w / 2 - left) * standScale(scene, id, size, y) + scene.props.laraHeightAt(y) * LARA_HALF + AIR;
 }
 
 export class Visitors {
@@ -107,10 +114,28 @@ export class Visitors {
     it.back = setTimeout(() => { if (it.img.active) it.img.setTexture(v.sprites.idle).setScale(standScale(this.room, id, v.size, it.img.y)); }, ms);
   }
 
-  /** Where Lara stands to talk (on the side she is coming from). */
+  /** p on the floor, kept far enough from the walls that all of her stays on screen. */
+  inside(p) {
+    const sc = this.room, f = sc.room.floor, half = sc.props.laraHeightAt(p.y) * LARA_HALF + 20;
+    return sc.clampToFloor({ x: Phaser.Math.Clamp(p.x, f.left + half, f.right - half), y: p.y });
+  }
+
+  /** How much of Lara, standing at p, would be in front of or behind somebody (room units of width). */
+  cover(p) {
+    const h = this.room.props.laraHeightAt(p.y), half = h * LARA_HALF;
+    let sum = 0;
+    for (const { img } of Object.values(this.list)) {
+      const wide = img.displayWidth * 0.4;
+      if (p.y > img.y - img.displayHeight && p.y - h < img.y) sum += Math.max(0, Math.min(p.x + half, img.x + wide) - Math.max(p.x - half, img.x - wide));
+    }
+    return sum;
+  }
+
+  /** Where Lara stands to talk: beside them, on the side she is coming from unless that one covers somebody more. */
   besidePoint(id) {
-    const [x, y] = VISITORS[id].spot, L = this.room.lara;
-    return this.room.clampToFloor({ x: x + (L.x < x ? -BESIDE : BESIDE), y: y + 10 });
+    const [x, y] = VISITORS[id].spot, gap = besideGap(this.room, id, VISITORS[id].size, y), side = this.room.lara.x < x ? -1 : 1;
+    const spots = [side, -side].map((s) => this.inside({ x: x + s * gap, y: y + 10 }));
+    return this.cover(spots[1]) < this.cover(spots[0]) ? spots[1] : spots[0];
   }
 
   tap(id) {
@@ -131,7 +156,8 @@ export class Visitors {
     return new Promise((done) => {
       const f = sc.room.floor, from = { x: it.img.x, y: it.img.y - it.img.displayHeight * 0.6 };
       const dir = it.img.x > (f.left + f.right) / 2 ? -1 : 1;
-      const to = sc.clampToFloor({ x: it.img.x + dir * Phaser.Math.Between(...ORB_REACH), y: it.img.y + Phaser.Math.Between(40, 160) });
+      const landings = Array.from({ length: 12 }, () => this.inside({ x: it.img.x + dir * Phaser.Math.Between(...ORB_REACH), y: it.img.y + Phaser.Math.Between(40, 160) }));
+      const to = landings.reduce((a, b) => (this.cover(b) < this.cover(a) ? b : a));
       this.pose(id, 'throw', 900);
       const orb = sc.add.image(from.x, from.y, 'glow').setTint(0x9fc8ff).setScale(0.5).setDepth(20000).setBlendMode(Phaser.BlendModes.ADD);
       sc.tweens.add({ targets: orb, x: to.x, duration: 700, ease: 'Sine.easeOut' });

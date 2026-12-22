@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Visitors 35% bigger
+Did: all seven visitors are 1.35 × their first size (data/visitors.js; no earlier resize had been applied). Vox's small TV entrance grew the same. The park did not fit any more, so its visitor spots, training corner, dig spots and Circus sign moved. Meeting scenes re-blocked: Lara steps to her place before the visitor appears, Pierrot's goose now comes from the right so she is not between him and the lamp post, Vox stands beside the TV (he was hidden behind it). Talk, orb play and quest scenes work out the distance from the picture's width; the talk panel opens at the top when the visitor stands low (it used to hide them). She no longer picks a resting spot in front of a visitor. Bakery: customer and tray spots moved apart. Grinch + Max (still off) now come 22:00–24:00 and share the park without crowding it; their sizes are unchanged.
+Tested: content checker, guest, bakery and shop tests; every first meeting (and "The goose is back"), the flyers quest hand-in, talk + gift for all seven, orb play, the bakery counter for all seven, played in headless Chrome at 360x820 and 412x880. 0 errors. Not tried on a real phone.
+Open: Grinch + Max scenes were not replayed (switched off); check them when Christmas is switched on.
+Art needed: none.
+
 ## 2026-12-22 · Claude · Town T3: Bow Shop, Curio Shop, reshaping
 Did: Bow Shop (tap its window, small marker; opens after her first shift): 3 clothes or toys + 1 home piece a day, no repeats until all shown, hold one, tap a price twice to buy; Vox's Premium rack once Vox qualifies. Curio Shop (third shutter; opens with her first dig find): sells spare finds (seeds kept), Mahito's reshaping once Mahito qualifies (works 9:00–13:00), Friend Packs. Dock "Shops" button. Baker's cap free at 2 stars. A new game no longer starts with the 15 shop furniture pieces; old saves keep everything and get none of the new goods free. Lace flower headband replaces the bonnet. Batch D art processed. Save v26.
 Every wearable was refitted on all 29 poses (new anchors: `bib` = her painted bow, `hat` = brow line, in data/lara.js). The thin old collars could not cover the painted bow at any size, so the bow is now patched out with her own fur while she wears a collar or ruff (assets/bare). Several older pieces (ribbon, clip, tiara, halo, ruffs) had been covering an eye or ear bow in some poses; fixed.

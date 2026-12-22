@@ -10,7 +10,7 @@ import { friends } from '../systems/friends.js';
 import { MEETINGS, ACTORS, TV_SHOWS, QUEST_SCENES } from '../data/meetings.js';
 import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { FLOOR_DEPTH } from './roomProps.js';
-import { standScale } from './visitors.js';
+import { standScale, besideGap } from './visitors.js';
 import { openPanel, closePanel, say } from '../ui/dialogue.js';
 import { handIn } from '../ui/visitorTalk.js';
 import { sceneProps, LAMP_POST } from './sceneProps.js';
@@ -19,7 +19,6 @@ import { toast } from '../ui/toast.js';
 
 const CHECK_MS = 3000;
 const AUTO_MS = 1300;       // an `auto` meeting starts once she has walked in
-const BESIDE = 170;         // `at: 'beside'`: this far from Lara
 const HOLD = { meeting: true };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -93,13 +92,18 @@ export class MeetingScenes {
     const q = friends.quest(who), scene = q && QUEST_SCENES[q.found];
     if (this.running || !scene || friends.questState(who) !== 'ready' || this.room.brain.sleeping) return;
     await this.stage(q.found, scene, async () => {
-      const v = VISITORS[who];
-      openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(who), max: FRIENDSHIP.max });
+      this.openFor(who);
       await handIn(who, () => this.clearLayer());   // a card reveal needs the screen to itself
     });
   }
 
   clearLayer() { this.layer?.remove(); this.layer = null; }
+
+  /** The dialogue panel for a visitor, placed so it does not hide them. */
+  openFor(who) {
+    const v = VISITORS[who], a = this.actors[who];
+    openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(who), max: FRIENDSHIP.max, feet: a ? this.room.screenPoint(a).y : 0 });
+  }
 
   /** Play a scene's steps with the room held still, then `after`. Leaving the room in the middle drops it (it stays due). */
   async stage(key, scene, after) {
@@ -112,7 +116,7 @@ export class MeetingScenes {
     sc.brain.setPlan([{ pose: 'idle', ms: 1e9 }], HOLD);
     try {
       await ensure(sc, this.imagesOf(scene));
-      for (const step of scene.steps) { if (!sc.sys.isActive()) return; await this.step(step); }
+      for (const step of scene.steps) { if (!sc.sys.isActive()) return; await this.step(step, scene); }
       await after();
     } finally {
       this.clearLayer();
@@ -136,13 +140,13 @@ export class MeetingScenes {
   }
   sizeOf(actor, s) { return s.size ?? (VISITORS[actor] || ACTORS[actor])?.size ?? 1; }
 
-  async step(s) {
+  async step(s, scene) {
     const sc = this.room, L = sc.lara;
     const act = Object.keys(sceneProps).find((k) => k in s);
     if (act) {
       await sceneProps[act](this, s);
     } else if (s.actor) {
-      const [x, y] = s.at === 'beside' ? this.besideLara() : s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
+      const [x, y] = s.at === 'beside' ? this.besideLara(s.actor, this.sizeOf(s.actor, s)) : s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
       img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), y)).setTint(sc.props.tintColor ?? 0xffffff);
       img.setData('size', this.sizeOf(s.actor, s));
       this.actors[s.actor] = img;
@@ -177,8 +181,8 @@ export class MeetingScenes {
       sc.props.setState(s.prop, s.state);
       await wait(200);
     } else if (s.say) {
-      const v = VISITORS[s.say];
-      openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(s.say), max: FRIENDSHIP.max });
+      this.openFor(s.say);
+      this.lookAt(s.say);
       await say(s.lines, s.mood);
       closePanel();
       await wait(220);
@@ -188,6 +192,7 @@ export class MeetingScenes {
       await wait(s.ms ?? 600);
     } else if (s.walk) {
       await this.walk({ x: s.walk[0], y: s.walk[1] });
+      this.lookAt(scene.who);
     } else if (s.fx) {
       sc.fx(s.fx, s.at === 'lara' ? L : { x: s.at[0], y: s.at[1] }, 1.2);
       await wait(400);
@@ -200,9 +205,12 @@ export class MeetingScenes {
     }
   }
 
+  /** Lara turns to an actor. */
+  lookAt(name) { const a = this.actors[name], L = this.room.lara; if (a) L.face(a.x - L.x); }
+
   /** A free spot next to her, on the side with more room. */
-  besideLara() {
-    const L = this.room.lara, p = this.room.clampToFloor({ x: L.x + (L.x > 360 ? -BESIDE : BESIDE), y: L.y });
+  besideLara(actor, size) {
+    const L = this.room.lara, gap = besideGap(this.room, actor, size, L.y), p = this.room.clampToFloor({ x: L.x + (L.x > 360 ? -gap : gap), y: L.y });
     L.face(p.x - L.x);
     return [p.x, p.y];
   }
@@ -257,6 +265,7 @@ export class MeetingScenes {
   /** Tiny minigame: tap anywhere to bark; the target hops back with each bark. */
   bark(s) {
     const sc = this.room, L = sc.lara, target = this.actors[s.at];
+    this.lookAt(s.at);
     const hint = document.createElement('p');
     hint.className = 'cuetip';
     hint.textContent = s.tip;

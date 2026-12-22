@@ -25,7 +25,10 @@ export function splitMood(line, mood = 'neutral') {
   return m ? [m[1], line.slice(m[0].length)] : [mood, line];
 }
 
-export function openPanel({ name, portrait: pic, head: heads = null, hearts = 0, max = 10, bubble = null }) {
+const PANEL_SPACE = 320;   // CSS px the panel and the dock take at the bottom (the tallest panel, with its choices)
+
+/** feet = how far down the screen (CSS px) the speaker's feet are: if the panel would hide them, it opens at the top instead. */
+export function openPanel({ name, portrait: pic, head: heads = null, hearts = 0, max = 10, bubble = null, feet = 0 }) {
   closePanel();
   head = heads; portrait = pic;
   el = document.createElement('div');
@@ -36,7 +39,9 @@ export function openPanel({ name, portrait: pic, head: heads = null, hearts = 0,
       <div class="choices"></div>
     </div>`;
   if (bubble) el.style.setProperty('--bubble', bubble);
-  document.getElementById('app').appendChild(el);
+  const app = document.getElementById('app');
+  el.classList.toggle('high', feet > app.clientHeight - PANEL_SPACE);
+  app.appendChild(el);
   setHearts(hearts, max);
   setMood('neutral');
 }

@@ -1,6 +1,7 @@
 /* Dialogue panel (ui/dialogue.js): cream card with a plum double frame, portrait + name tab, lilac speech bubble. */
 .dialogue{position:absolute;inset:0;z-index:26;display:flex;align-items:flex-end;justify-content:center;animation:fadein .2s ease-out}
 .dialogue.out{opacity:0;transition:opacity .2s}
+.dialogue.high{align-items:flex-start}.dialogue.high .panel{margin:100px 0 0}   /* the speaker stands low: keep them in sight */
 .dialogue .panel{width:calc(100% - 20px);max-width:520px;margin-bottom:calc(var(--dock-h) + 8px);background:#fff8f3;border:3px solid #8e4a6f;
   box-shadow:0 0 0 3px #f6dbe8 inset,0 8px 24px #6b2f5555;border-radius:20px;padding:10px 12px 12px}
 .dialogue .head{display:flex;align-items:center;gap:8px;margin:-4px 0 6px}
