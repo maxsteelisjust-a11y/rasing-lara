@@ -58,7 +58,7 @@ export class BakeryRoom {
       tick();
     });
   }
-  async ready() { this.room.exits.hush(true); await this.walk(this.room.room.work.wait); this.room.lara.face(1); }
+  async ready() { this.closed = false; this.room.exits.hush(true); await this.walk(this.room.room.work.wait); this.room.lara.face(1); }
   release() { if (this.room.brain.busyWith(HOLD)) this.room.brain.setPlan([{ pose: 'happy', ms: 900 }, { pose: 'idle', ms: 1500 }]); }
 
   // ---- a customer ----------------------------------------------------------------------------
@@ -76,10 +76,11 @@ export class BakeryRoom {
   async arrive(customer) {
     const sc = this.room, { from, at } = sc.room.work, c = { ...customer, keys: this.keysOf(customer) };
     await ensure(sc, Object.values(c.keys));
-    if (!sc.sys.isActive()) return;
+    if (this.closed || !sc.sys.isActive()) return;
     c.img = sc.add.image(from[0], from[1], c.keys.waiting).setOrigin(0.5, 1).setAlpha(0).setTint(sc.props.tintColor ?? 0xffffff);
     this.who = c;
     await this.step(at, 1300);
+    if (this.closed) return;
     this.breathe();
     await GAGS.arrive(this, FOLK[c.who]?.gag);
   }
@@ -91,6 +92,7 @@ export class BakeryRoom {
     sc.tweens.add({ targets: c.img, alpha, duration: alpha ? 250 : ms, ease: alpha ? 'Linear' : 'Quad.easeIn' });
     return new Promise((done) => sc.tweens.addCounter({ from: 0, to: 1, duration: ms, ease: 'Sine.easeInOut',
       onUpdate: (tw) => {
+        if (!c.img.active) return;
         const t = tw.getValue(), feet = y0 + (y - y0) * t;
         c.img.setPosition(x0 + (x - x0) * t, feet - Math.abs(Math.sin(t * hops * Math.PI)) * 10).setScale(this.scaleAt(c, feet)).setDepth(FLOOR_DEPTH + feet);
       }, onComplete: done }));
@@ -113,8 +115,14 @@ export class BakeryRoom {
     const { from } = this.room.room.work, c = this.who;
     if (!c) return;
     await this.step(from, 1000, 0);
+    this.dismiss(c);
+  }
+
+  dismiss(c) {
+    c.idle?.remove();
+    c.breath?.remove();
     c.img.destroy();
-    this.who = null;
+    if (this.who === c) this.who = null;
   }
 
   /** Where the order bubble's tail points (room units): just over the customer's head. */
@@ -142,12 +150,15 @@ export class BakeryRoom {
   async serve() {
     const sc = this.room, { pick, serve } = sc.room.work, L = sc.lara, plate = this.plate;
     await this.walk(pick);
+    if (this.closed) return;
     L.hop(14);
     this.plate = null;
     sc.tweens.add({ targets: plate, x: L.x + 40, y: L.y - 90, scale: 0.35, alpha: 0, duration: 300, onComplete: () => plate.destroy() });
     await wait(260);
+    if (this.closed) return;
     L.carry(this.base, 0.34);
     await this.walk(serve);
+    if (this.closed) return;
     L.face(1);
     L.carry(null);
     const gift = sc.add.image(L.x + 60, L.y - 90, this.base).setDepth(this.depth - 1), { img } = this.who;
@@ -171,6 +182,7 @@ export class BakeryRoom {
   async gooseIn(sprite) {
     const sc = this.room, keys = Object.values(ACTORS.goose.sprites);
     await ensure(sc, keys);
+    if (this.closed) return;
     const [x] = sc.room.work.pick;
     this.goose = sc.add.image(x + 40, this.def.top + 210, ACTORS.goose.sprites[sprite]).setOrigin(0.5, 1).setDepth(this.depth - 1);
     this.goose.setScale((sc.props.laraHeightAt(880) * 0.95) / this.goose.height).setTint(sc.props.tintColor ?? 0xffffff);
@@ -197,10 +209,11 @@ export class BakeryRoom {
 
   /** Clear everything a shift put here (it ended, or Daddy closed early). */
   clear() {
+    this.closed = true;     // whatever is still being acted out stops here
     this.tray(null);
-    this.who?.img.destroy();
+    if (this.who) this.dismiss(this.who);
     this.goose?.destroy();
-    this.who = this.goose = null;
+    this.goose = null;
     this.room.lara.carry(null);
     this.room.exits.hush(false);
     this.release();

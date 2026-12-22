@@ -32,19 +32,19 @@ const ARRIVE = {
     w.who.idle = w.room.tweens.add({ targets: img, x: { from: img.x - 2, to: img.x + 2 }, duration: 55, yoyo: true, repeat: -1, repeatDelay: 20 });
   },
   /** Perfectly normal. Very straight. One slow blink of a sway. */
-  async normal(w) { await tween(w, { targets: w.who.img, angle: { from: -3, to: 3 }, duration: 420, yoyo: true, ease: 'Sine.easeInOut' }); w.who.img.setAngle(0); },
+  async normal(w) { const { img } = w.who; await tween(w, { targets: img, angle: { from: -3, to: 3 }, duration: 420, yoyo: true, ease: 'Sine.easeInOut' }); img.setAngle(0); },
   async duck(w) { GAGS.squeak(w); float(w, '💛', { x: w.who.img.x, y: w.head().y + 10 }); await wait(500); },
 };
 
 const SERVED = {
   /** One thank-you hop, and another, and one more. */
   async thanks(w) { const { img } = w.who, y = img.y; await tween(w, { targets: img, y: y - 26, duration: 150, yoyo: true, repeat: 2, ease: 'Quad.easeOut' }); img.setY(y); },
-  async normal(w, good) { if (good) { await tween(w, { targets: w.who.img, angle: { from: -7, to: 7 }, duration: 90, yoyo: true, repeat: 3 }); w.who.img.setAngle(0); } },
+  async normal(w, good) { if (good) { const { img } = w.who; await tween(w, { targets: img, angle: { from: -7, to: 7 }, duration: 90, yoyo: true, repeat: 3 }); img.setAngle(0); } },
   async mask(w, good) { if (!good) { float(w, '💧', { x: w.who.img.x + 30, y: w.head().y + 60 }); await tween(w, { targets: w.who.img, x: w.who.img.x + 4, duration: 60, yoyo: true, repeat: 4 }); } },
   async hide(w, good) { if (good) float(w, '💡', { x: w.who.img.x, y: w.head().y }); },
-  async clean(w) { for (const dx of [-60, 0, 60]) { twinkle(w, w.who.img.x + dx, w.def.top + 30); await wait(120); } },
+  async clean(w) { for (const dx of [-60, 0, 60]) { if (w.closed) return; twinkle(w, w.who.img.x + dx, w.def.top + 30); await wait(120); } },
   /** The coins he hopes nobody saw. */
-  async tip(w, good) { if (good) { await wait(700); float(w, '🪙', { x: w.who.img.x - 70, y: w.def.top + 40 }); } },
+  async tip(w, good) { if (good) { await wait(700); if (!w.closed) float(w, '🪙', { x: w.who.img.x - 70, y: w.def.top + 40 }); } },
   async duck(w) { GAGS.squeak(w); },
 };
 
