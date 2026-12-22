@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude (chat) · Voice line check (docs only)
+Did: read all visitor lines in data/visitors.js. All fit. Found five gift lines that name animal cards (will be wrong after the card swap); fix table added to CARDS.md section 5 and the card-swap board task. Missing content (hearts 6/8/10, quests for Mahito/Vox/Pierrot) noted in VOICES.md.
+For Claude (Code): do not touch lines now; do it inside the card swap.
+Art needed: none
+
 ## 2026-12-22 · Claude (chat) · Tone confirmed by the owner (docs only)
 Did: recorded that swearing, crude humour and jealousy are approved, used only where it lands (a punchline, never filler); light, crude, funny, mature-but-cute. The Grinch's "mild words only" limit removed. Hard lines unchanged.
 For Claude (Code): when writing any visitor line, use VOICES.md house rules; nothing to build.

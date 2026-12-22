@@ -22,6 +22,9 @@ One rule: **each visitor must sound like themselves in 1-2 short sentences.** Us
   `docs/reference/visitor_speech_bubbles.jpg`. Bubble tints: Pomni cream-pink, Jax lilac, Gojo ice blue, Mahito
   soft sage, Vox peach-gold, Pierrot rose, SMG4 soft aqua.
 
+## Line check (22 Dec 2026, Claude chat)
+Read every line in `src/data/visitors.js` against the character and tone rules: all fit their voices, nicknames, swearing levels (Pomni only in panic, Pierrot never) and the "a third is kind" rule. The visitors already reference each other (Vox's "that radio fella", Jax and Pomni about Pierrot, Mahito about Gojo): keep doing that. Open points: (1) five gift lines name animal cards, fix with the card swap (CARDS.md section 5); (2) Mahito, Vox and Pierrot have no hearts 6/8/10 scenes and no quest yet, and Pomni and Jax have one quest each (content to write later; follow the pools above); (3) Mahito's "Hee hee" opens about a quarter of his chat lines, thin it out when adding more; (4) a few Pomni lines run past 12 words, trim when touched.
+
 ## Pomni: anxious, sweet, apologises a lot, brightens when someone is gentle
 Calls Lara "Lara". [owner]
 - "Um... hi, Lara. You're not going to judge me, right?"

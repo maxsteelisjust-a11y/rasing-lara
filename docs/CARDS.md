@@ -83,6 +83,17 @@ with a similar feel, so the balance work stays valid. Old card ids are mapped to
 | Rose Fairy (E) | **Vaggie** (Hazbin Hotel) | 3 | 2/3 | Start of your turn: a friend gets **+1 Heart**. |
 Spread: Jujutsu Kaisen 4, Hazbin Hotel 5, Digital Circus 5, SMG4 3. The tables below show the **old animal names** (kept until the swap); read them with this mapping.
 
+### Visitor gift cards must follow the swap (found in the voice check, 22 Dec 2026)
+Five visitor lines hand over an animal card and name the animal ("a stag made of starlight", "a wise old owl", "here, a fox!"). When the animals become characters, a visitor must give a character from **their own show** at the **same rarity**, and the line must be rewritten to match. Suggested table (owner can change):
+| Visitor, hearts | Old gift | New gift | New line idea |
+|---|---|---|---|
+| Gojo, 2 | Cheeky Fox (R) | **Panda** (R, his student) | "Meet my student. He's a panda. Yes, really." |
+| Gojo, 6 | Starlight Stag (E) | **Nanami** (Epic, new card, art needed) until then Toge (R) | "A tired adult. You'll get along." |
+| Mahito, 2 | Wise Owl (R) | **Toge Inumaki** (R) | "He only says rice-ball words. Hee hee. Keep him." |
+| Vox, 2 | Cheeky Fox (R) | **Husk** (R, same world) | "Every star needs a grumpy sidekick. Take the bartender." |
+| SMG4, 2 | Wise Owl (R) | **Meggy** (R, his show) | "My co-star. Great extra, zero ad-libs." |
+Gifts at 4 hearts are the visitor's own Legendary card and stay as they are.
+
 ### Roster pool for later waves (not decided; pick as the decks grow)
 - **Jujutsu Kaisen:** Nobara Kugisaki, Kento Nanami, Maki Zenin, Yuta Okkotsu. **Hazbin Hotel:** Sir Pentious, Lucifer (rubber-duck fan), Rosie, Cherri Bomb. **Digital Circus:** Bubble, Queenie, Ribbit.
   **SMG4:** Bob, Saiko, Fishy Boopkins, Melony, SMG3; Mario only as a running gag ("busy with spaghetti"). **New fandoms** when the owner wants (the Grinch's town, more shows).
