@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Town Batch D stock art
+Did: staged all 23 owner-approved individual transparent sprites in `assets/incoming/town_stock/`: 15 wearables, four toys, three home pieces and Goose Attack (512×512). Reworked clothing to cover Lara's permanent moon bow, forehead glasses, open-front hood/veil, lace flower headband in place of lace bonnet.
+Tested: visually composited every wearable onto the real idle, happy and walk sprites (no redraw); checked transparent backgrounds, preserved face/ear bows, full neck covers and all Git blob hashes. Art only; not run in-game.
+Open: fit and tune the remaining pose anchors in the actual rig. The neck items need `cut: 0` as front overlays; approximate tested placements for three poses are in the README. Golden bell crown is worn on head.
+For Claude: process the sources for T3; the owner-approved lace flower headband replaces lace bonnet, same intended shop slot. No active artwork, game code or manifest changed.
+Art needed: none for Batch D.
+
 ## 2026-12-22 · Claude · Bakery lines back to full strength
 Did: the owner approved mild swearing and crude humour in the bakery (docs/VOICES.md house rules). The six softened lines (Panda 1, Husk 3, Niffty 1, Jax 1) are back as written in docs/BAKERY_LINES.md. "Kid-safe" replaced by that rule in TOWN_PLAN (two places) and data/townsfolk.js; the content checker no longer rejects townsfolk swears. No goose or animal-customer choice changed.
 Tested: content checker, guest test, bakery test pass. Text only, no screenshots.
