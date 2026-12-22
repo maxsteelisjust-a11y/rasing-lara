@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Town street and bakery backgrounds
+Did: staged the owner-selected first town street day/night pair, and the bakery day/night pair revised with three warm glass pendant lights and a garden view at the window, while the open doorway still looks out to the street.
+Tested: visually checked the four source drawings and verified 1080×2400 WebP dimensions and Git blob hashes. Art only; not run in-game.
+Open: original street retains the right-hand park path and the bow shop has no distinct painted entrance; use a runtime shop cue if needed. No cart or later layout tests staged.
+For Claude: `assets/incoming/town/README.md` has approximate positions and integration notes. No code, active artwork, or manifest changed.
+Art needed: none for the requested four backgrounds; other town assets are separate tasks.
+
 ## 2026-12-22 · Claude · Petting and bedtime art is in
 Did: Astra's eight pictures are in the game: the Praise button icon; a startled jump for the tail; a winking lean for ear scratches; a smiling sleep while Daddy cuddles her (she keeps smiling a few seconds after the bonus); dream pictures for digging, cup day, praise and cuddles. Collar and hat spots and petting spots set for the three new poses.
 Tested: content checker, save migration, single-file phone build; the dev rig with collar + tiara; at 360x820 ear, tail, ring and cuddle, at 412x880 the four dream clouds. 0 errors.
