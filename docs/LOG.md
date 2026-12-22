@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude (chat) · Whole-repo consistency audit (docs only)
+Did: checked counts, phone sizes, tone, model advice, card references and task order across all docs. Fixed: test order now 360x820 first everywhere (AGENTS, TEAM, PARK_PLAN); "friend's" Wave 10 wording; helpers told the tone and art-on-request rules (AGENTS); WORKFLOW model table now matches the director rule (Sonnet default, Opus High only for engines); starter deck and old art list notes point to the character swap; board order set: integrate backgrounds, then potty, then small UI fixes.
+For Claude (Code): follow the board order. For Astra: read AGENTS.md again, it has two new lines.
+Art needed: none
+
 ## 2026-12-22 · Claude (chat) · Voice line check (docs only)
 Did: read all visitor lines in data/visitors.js. All fit. Found five gift lines that name animal cards (will be wrong after the card swap); fix table added to CARDS.md section 5 and the card-swap board task. Missing content (hearts 6/8/10, quests for Mahito/Vox/Pierrot) noted in VOICES.md.
 For Claude (Code): do not touch lines now; do it inside the card swap.
