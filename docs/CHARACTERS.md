@@ -44,20 +44,21 @@ Pomni charming and a bit funny. Respects Vox's stage skills, calls Pierrot "the 
 6 teaches **Moon Energy** (quest). 8 a quiet moment on the bench: being the strongest can feel lonely, Lara sits with him.
 10 promises "my best student is a puppy", and trains with her as equals.
 
-## 2. Mahito (Jujutsu Kaisen): the curious trickster
-**Canon core:** a playful, child-like, endlessly curious spirit who finds humans and their shapes fascinating, grins a
-lot, and treats everything as a game. In the original he is cruel and sees life as meaningless; that is exactly what we
-remove. Visually: stitched seams, uneven eyes, long grey-blue hair, a smirk.
-**In Lara's world:** a **harmless prankster and puzzle-maker**. His signature power becomes **gentle reshaping of objects**:
-he turns a ball into a bowl, a cushion into a bunny, swaps decor around (DESIGN §7 prank quests). The prank always has
-a trail of clues and is easy to undo. He is fascinated by Lara's **heart**, her tail wagging, why she loves things.
-**Voice:** giggly, whimsical, asks lots of questions, sentences that trail off into a laugh. "Hee hee". Calls her "little
-one". Speaks as if discovering the word "friend" for the first time.
+## 2. Mahito (Jujutsu Kaisen): the smiling puppet master
+**Owner 22 Dec 2026: play into his real character, do not soften him.**
+**Core:** childlike, delighted, and creepy. He shapes souls and treats everyone as a puppet or a lump of clay: he pulls
+strings, studies what makes people flinch, needles where it stings and calls it a game. Friendly voice, unsettling words.
+Visually: stitched seams, uneven eyes, long grey-blue hair, a smirk.
+**In Lara's world:** he wants to know what shape her soul is and why yours bends around her. His tricks reshape things
+(ball to bowl, cushion to bunny), with a trail of clues, and can be undone. In a pillow fight he talks about your
+friends as his dolls: folding, stretching, restringing them.
+**Voice:** sing-song, giggly, soft-spoken menace, curious questions that go a step too far. "Hee hee". Calls her "little
+one". His warmth is rare and slips out by accident at high hearts, never as a change of personality.
 **Likes:** new shapes, toys, clever puzzles, Lara laughing at his pranks. **Dislikes:** being bored, being told off
 (he pouts), things staying the same.
 **Relationships:** Jax is his prank partner-in-crime (they plot together). Gojo keeps an eye on him. Slightly unnerves
 Pomni, who relaxes when she sees he never harms anyone. Vox ignores him; Pierrot watches him politely.
-**Edge allowed:** gleeful pranks that really annoy (hides her bowl, swaps her toys), blunt curiosity about "what shape your soul is", calls people boring or breakable as a joke, needles Gojo. **Never:** actual harm or bodies, grim philosophy lectures, genuinely terrifying Lara, hurting visitors.
+**Edge allowed:** gleeful pranks that really annoy (hides her bowl, swaps her toys), blunt curiosity about "what shape your soul is", calls people boring or breakable as a joke, needles Gojo. **Never:** real harm to anyone, gore or bodies described, lasting changes to Lara.
 **Heart ladder:** 2 first prank: hides her toy, she finds it. 4 Legendary card, he asks "what's a heart for?".
 6 a prank backfires, he laughs until he cries, then says sorry. 8 he reshapes a toy into something just for her.
 10 says "friend" out loud, shyly, and doesn't make a joke after it.

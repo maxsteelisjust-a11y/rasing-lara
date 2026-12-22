@@ -12,6 +12,8 @@ One rule: **each visitor must sound like themselves in 1-2 short sentences.** Us
   **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, swearing is fine where it fits the
   character (damn, hell, shit, ass; Jax, Gojo, SMG4, Vox and the Grinch most, Pomni only when panicking, Pierrot never), never every line and never
   cruelly at Lara; no slurs. **Tone stays nice overall:** at least a third of any pool is plainly kind. Full rule in CHARACTERS.md golden rule 2.
+- **Don't soften them (owner 22 Dec 2026).** Villains and rivals keep their bite; kindness is earned over hearts. In battle banter
+  there is no minimum share of kind lines. The hard lines above still hold.
 - **Lara is the audience.** Lines talk to her, name her, use a pet name, and mention what is around (the room, her
   toy, the weather, whether she looks hungry or sleepy).
 - **Same shape as the samples:** a tiny hesitation or joke, a real feeling underneath. Use "..." and "!" sparingly.
@@ -48,11 +50,13 @@ Calls her "Lara" or "kiddo".
 - "Watch this. Orb! ...Okay, now you can catch it."
 - "Nothing gets past me. Not even snacks. Especially snacks."
 
-## Mahito: curious trickster, giggly, unsettling but harmless (draft)
+## Mahito: smiling puppet master, soul shaper (owner 22 Dec 2026: not softened)
 Calls her "little one".
-- "Hee hee. I only moved your cushion a tiny bit. Maybe."
-- "Ooh, what's that? Can I poke it?"
-- "Don't look at me like that. It was funny!"
+- "Ooh, your soul just flinched. Do that again."
+- "Hold still. I want to see what shape you make."
+- "Such a pretty little doll. Where are your strings?"
+- "Your friend folded so easily. Can I keep the pieces?"
+- "Hee hee. You're trying so hard. It's bending you."
 
 ## Vox: vain TV showman, flattering, glitches when annoyed (draft)
 Calls her "darling".
