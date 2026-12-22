@@ -8,7 +8,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Claude] Town T1 (done 22 Dec 2026): town street, opening rules, Pierrot's scene + quest 1 (find need), guest rule + checks, line leaks, CHARACTERS fixes — docs/TOWN_PLAN.md §13.
 - [x] [Astra] Town art batches B + C remainder and street lamp post — SOURCE STAGED 22 Dec in `assets/incoming/bakery_items/`: 33 bakery props/food art, 4 goose poses, 2 Pierrot poses, lamp post; PROCESSED (Claude, T2).
 - [ ] [Claude] Town T3: Bow Shop, Curio Shop, reshaping (Code, Sonnet High, after art batch D) — docs/TOWN_PLAN.md §6.
-- [ ] [Astra] Town art batch D (stock, for T3): docs/ART_WISHLIST.md "Town".
+- [ ] [Astra] Town art batch D (stock, for T3): docs/ART_WISHLIST.md "Town"; reviewing clothing, toys, home and special art sheets with the owner before staging.
 - [x] [Claude] Town T2: bakery job, tray, stars, Help wanted sign, money — DONE 22 Dec 2026 (docs/TOWN_PLAN.md §5, "As built").
 - [x] [Astra] Town art — SOURCE STAGED 22 Dec in `assets/incoming/town/`: owner-selected original town street day/night and revised cosy bakery interior day/night; Claude to process.
 - [x] [Claude] Process the petting and bedtime art (done 22 Dec 2026): Praise icon, 3 Lara poses, 4 dream pictures, all in the game
