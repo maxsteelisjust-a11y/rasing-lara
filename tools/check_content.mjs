@@ -15,7 +15,7 @@ const { RECIPES } = await load('src/data/recipes.js');
 const { TOYS } = await load('src/data/toys.js');
 const { FINDS, DIG_LOOT } = await load('src/data/loot.js');
 const { CARDS, STARTER, RARITY } = await load('src/data/cards.js');
-const { RULES, WORDS, POWERS, TEST_DUEL } = await load('src/data/duels.js');
+const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL } = await load('src/data/duels.js');
 const { KINDS, TARGETS } = await load('src/systems/duel.js');
 const { VISITORS } = await load('src/data/visitors.js');
 const { MEETINGS } = await load('src/data/meetings.js');
@@ -167,7 +167,8 @@ const names = {}; for (const [id, c] of Object.entries(CARDS)) (names[c.name] ||
 for (const [n, ids] of Object.entries(names)) if (ids.length > 1) err(`card name "${n}" is on more than one card: ${ids.join(', ')}`);
 
 // ---- 8. duels: decks are legal, and the engine knows every effect, target and word -------------------------------
-for (const [name, d] of [...Object.entries(TEST_DUEL.decks), ['foe', TEST_DUEL.foe]]) {
+for (const [name, d] of [...Object.entries(TEST_DUEL.decks), ...Object.entries(TEST_DUEL.foes)]) {
+  if (d.level) { art(`duel opponent ${name}`, d.img); if (!LEVELS[d.level]) err(`duel opponent ${name} has unknown level "${d.level}"`); if (!POWERS[d.power]) err(`duel opponent ${name} has unknown hero power "${d.power}"`); }
   if (d.cards.length !== RULES.deck) err(`duel deck ${name} has ${d.cards.length} cards, not ${RULES.deck}`);
   for (const id of new Set(d.cards)) { point(`duel deck ${name}`, 'card', CARDS, id); if (CARDS[id] && d.cards.filter((x) => x === id).length > RARITY[CARDS[id].rarity].limit) err(`duel deck ${name} has too many "${id}"`); }
 }

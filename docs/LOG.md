@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Card duels: final rules, real opponents, Hint
+Did: the owner handed the duel decisions to me (fun, challenging, one theme, no dragging). Theme = a moonlight pillow fight at a sleepover. New rules picked by simulating thousands of duels: friends bop on arrival, left-over Power tumbles on to the hero, one free scoot a turn, a full lane can be taken over, Stars 2 → 6, bedtime from round 6 (replaces the 10-turn limit), Zoomies runs past everyone to the hero, 1 extra first Star for whoever goes second. `systems/duelAI.js` (3 levels, also the Hint button) replaces the random stand-in. Test duel: Practice Bear, Vox, Mahito. The room behind a duel now rests (`scenes.rest`), which made the screen fast.
+Tested: `tools/test_duel.mjs` (29 rule checks + 1400 whole duels: length and difficulty are checked too), content checker, whole duels tapped through at 360x820, 412x880, 360x740 and 360x640 by following the Hint button: all fits, 0 errors, cards + coins + bag unchanged, room wakes up again.
+Open: how it feels in real hands: difficulty numbers come from computer players. B2 = into the real game (CARDS §13).
+For Astra: C4 (table), C5 (icons), C6 (five Move and Gift pictures) in ART_WISHLIST, theme "pillow fight".
+Art needed: C4, C5, C6.
+
 ## 2026-12-22 · Claude · Card duels B1 (rules engine + test duel)
 Did: `systems/duel.js` = the rules, pure and data-driven (cards from `data/cards.js`, numbers/words/hero powers/test decks/texts from the new `data/duels.js`); `ui/duel.js` + `duel.css` = the screen (tap a card, tap a glowing spot, hold a card = big); `systems/duelStandIn.js` = random plays, no real AI. Opened from Settings, "Try a duel (test)": 2 fixed decks, no prizes, nothing saved. Card data only gained Moon Sprite's effect and the Duo partners (`duo`). Checker reads duel decks, effects and words.
 Tested: `node tools/test_duel.mjs` (25 rule checks with made-up cards + 1200 whole duels with real cards), checker, save migration; whole duels tapped through at 360x820, 412x880 and a short 360x640: everything fits, 0 errors, cards + coins + bag unchanged.

@@ -17,6 +17,9 @@ export const scenes = {
   /** The home room scene Daddy is in (not one sliding away). */
   room() { return game?.scene.getScenes(true).find((s) => ROOM_KEYS.includes(s.scene.key) && !s.leaving) || null; },
 
+  /** A full screen covers the room (a duel): it stops drawing and game time stands still, so the phone only works on what Daddy sees. */
+  rest(on) { if (on) game.loop.sleep(); else game.loop.wake(); },
+
   /** Go to a place. side = -1 / 1 when walking out through the left / right side (the next room slides in). */
   go(place, side = 0) {
     const from = this.room() || this.current();

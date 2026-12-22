@@ -318,11 +318,11 @@ art list). Decisions (design session, 20 Dec 2026):
 - **Common, Rare and Epic friends are characters from the fandoms we have, not animals** (owner, 22 Dec 2026: Jujutsu Kaisen, Hazbin Hotel, The Amazing Digital Circus, SMG4; the old animal cards hand their stats to characters, mapping in docs/CARDS.md section 5). More fandoms and characters can join in later waves.
 - **First set "Park Friends": 35 cards** (12 Common, 8 Rare, 4 Epic, 11 Legendary). The first 12 (wave 1: Tari, Niffty, Gangle, Luigi, Megumi, Happy Hop, Cosy Bow, Meggy, Toge, Alastor, Gojo, Moon Sprite; today's build still has the animal versions until the new art is processed) arrive with digging; the
   other 23 with the duels and visitors. The first dig finds a **Starter Deck** of 10 Commons.
-- **Lara is the hero:** 15 Hearts (18 young, 20 grown). Hero power **Cuddle** (1★, heal 2) from the start; **Moon Energy**
+- **Lara is the hero:** 15 Hearts (16 young, 18 grown). Hero power **Cuddle** (1★, heal 2) from the start; **Moon Energy**
   (2★, a friend gets +1/+1 for good) **taught by Gojo** (friendship 6 hearts).
-- **Duel (about 3–5 min):** deck of 10, 3 lanes per side, hand limit 5, Stars grow 1 → 5 a turn. Play friends into lanes,
-  press **End turn**: your friends push whoever is across from them (or the hero if the lane is empty); **only the active
-  player pushes, nobody pushes back**. 0 Hearts = the friend naps / the hero gets sleepy. Most Hearts after 10 turns wins.
+- **Duel = a moonlight pillow fight at a sleepover (2 to 3 min, final rules in docs/CARDS.md §7):** deck of 10, 3 lanes per side, hand limit 5, Stars grow 2 → 6. Play friends into lanes,
+  scoot one friend a turn, press **End turn**: your friends bop whoever is across, left-over Power tumbles on to the hero, nobody bops back. 0 Hearts = asleep. From round 6 it is
+  bedtime: both heroes lose 1, 2, 3… Hearts a round, so a duel never drags on.
   **Losing is soft:** a cuddle, a treat, "Try again"; no card, coin or friend is ever lost. Run away from wild duels
   any time. Hint button, guided practice with Gojo, Auto-fill deck, no timers.
 - **Collecting:** dig spots (about 1 dig in 3 gives a card; Common/Rare/Epic odds by zone, with a bad-luck guard), wild

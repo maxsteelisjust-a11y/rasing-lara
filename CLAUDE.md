@@ -45,7 +45,7 @@ src/core/             state, save, clock (day/night), event bus, asset loader, s
 src/systems/          seasons (today's season, data/seasons.js: the one Christmas switch), needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
                       spares → coins), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
-                      (meeting triggers + results), potty (trip, reward, oops), duel (card duel rules, pure) + duelStandIn, cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`); later: aging, garden, shop…
+                      (meeting triggers + results), potty (trip, reward, oops), duel (card duel rules, pure) + duelAI (opponents, Hint), cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`); later: aging, garden, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
@@ -69,7 +69,7 @@ src/data/             all content tables (zones = places outside the house, pose
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests, room safe zone): `node tools/check_content.mjs`, run after any data change
-tools/test_duel.mjs     duel rules test, plain Node, about a second: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
+tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node, about 5 seconds: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
                       Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
@@ -105,7 +105,8 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   Fixed by data only: bedroom bed/lamp/basket + Lounge sign (up beside the arch), lounge plush shelf + edge signs, kitchen signs, bathroom tub; park re-laid (5 dig spots, 7 visitor spots, burrow smaller + moved, kit moved, Town/Meadow signs up; Mahito's meeting follows the burrow); a few Decorate pieces made smaller (burrow, tunnel, poles, signpost, crate den).
 - Card swap (22 Dec 2026, Claude): owner's go. **17 character cards are live** (Jujutsu Kaisen, Hazbin, Digital Circus, SMG4), the 8 animal cards are gone; save **v18** moves owned copies (counts kept), **v19** hands out the new gift card for every visitor gift already claimed. Visitor gifts: Gojo Panda + Alastor (for now), Mahito Toge, Vox Husk, SMG4 Meggy, Pierrot Caine.
   Batch-2 cards are diggable; binder 28 cards. Tested 360x820 + 412x880.
-- Card duels B1 (22 Dec 2026, Claude): the rules engine `systems/duel.js` (pure, plain Node; every card, word, power and number comes from `data/cards.js` + `data/duels.js`), the screen `ui/duel.js` + `duel.css`, a random-play stand-in `systems/duelStandIn.js` (B2 replaces it).
-  Play it from Journal → Settings → "Try a duel (test)": two fixed decks, no prizes, nothing saved. Rules test `node tools/test_duel.mjs`; the content checker also reads duel decks and effects. My rule readings + the owner's open questions: docs/CARDS.md §13. Tested 360x820 + 412x880.
-- Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels B2 (real AI, Gojo's practice, deck screen, Hint; after the owner answers CARDS §13); circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
+- Card duels, final rules + real opponents (22 Dec 2026, Claude; the owner handed over the decisions): a **moonlight pillow fight at a sleepover** (say bop, asleep, bedtime). 5 or 6 turns each: friends bop on arrival, left-over Power hits the hero, one free scoot a turn, bedtime from round 6.
+  `systems/duel.js` = rules (pure), `systems/duelAI.js` = opponents + Hint, `data/duels.js` = all numbers, `ui/duel.js` = screen. Journal → Settings → "Try a duel (test)": 3 opponents (Practice Bear easy, Vox fair, Mahito hard), 2 fixed decks, no prizes, nothing saved. The room rests behind it (`scenes.rest`).
+  Rules docs/CARDS.md §7, next steps §13. After any change to a card or duel number run `node tools/test_duel.mjs` (checks length + difficulty). Tested 360x820, 412x880, 360x640.
+- Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels B2 (deck screen, Gojo's practice, visitors as opponents, rewards, care bonus: CARDS §13); circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

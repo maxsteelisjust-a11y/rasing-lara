@@ -5,14 +5,14 @@ beginner-friendly**. If a rule needs a paragraph to explain, it is too hard. DES
 
 ## 1. The idea in one minute
 Lara collects **friend cards** (characters from the visitors' worlds, the visitors themselves, little tricks and gifts). Daddy builds a small **deck** of 10.
-In a **duel** the two sides take turns putting friends in 3 lanes; at the end of your turn your friends push on whoever
-stands across from them. First side to run out of **Hearts** gets sleepy. **Nobody ever loses a card, a coin or a
-friend by losing.** A duel lasts about 3–5 minutes.
+A **duel** is a **moonlight pillow fight at a sleepover**: friends stand in 3 lanes and bop whoever is across from them, the Stars come out one by
+one, and the first hero at 0 Hearts falls asleep. It gets late on purpose: from round 6 everybody grows sleepier, so a duel is over in about 5 or 6 turns each
+(2 to 3 minutes). **Nobody ever loses a card, a coin or a friend by losing.**
 
 ## 2. Card types (only three)
 | Type | What it is | On the table |
 |---|---|---|
-| **Friend** | a character (a visitor, or a friend from the same shows and stories) with **Power** (how hard it pushes) and **Heart** (how much it can take) | stands in a lane until it naps |
+| **Friend** | a character (a visitor, or a friend from the same shows and stories) with **Power** (how hard it bops) and **Heart** (how much it can take) | stands in a lane until it naps |
 | **Move** | a little trick, used once | does its thing, then goes to the discard pile |
 | **Gift** | a bow, a bell, a collar | sits on one friend and stays until that friend naps |
 
@@ -40,8 +40,8 @@ special because of what it *does*, not because its numbers are huge.
 ## 4. Words on cards (keep this list short; every effect in the game is one of these)
 | Word | Meaning (as written on the card) |
 |---|---|
-| **Zoomies** | takes part in playtime the same turn it arrives (other friends wait one turn: "settling in") |
-| **Fluffy** | takes 1 less when pushed (never below 1) |
+| **Zoomies** | on the turn it arrives it runs past everyone and bops the enemy **hero** |
+| **Fluffy** | takes 1 less when bopped (never below 1) |
 | **Heal X** | gives X Hearts back (never above full) |
 | **Boost +P/+H** | gives Power / Heart (permanent unless the card says "this turn") |
 | **Draw X** | take X cards from your deck |
@@ -161,7 +161,7 @@ a cosy game should hand out its stars generously.
 *SMG4's budget check: cost 3 gives 2×3+1+3 = 10; stats 2+4 = 6, so the effect is worth 4 (draw 1 about 2, +2 Power this turn about 2). Same shape as Vox (draw 2).* Data (when his art exists): `smg4: { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. "Take two!"', wave: 2, source: 'SMG4’s friendship (4 hearts)', effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] }`. Added 21 Dec 2026 (art exists). Never switch a card on before its `cards/art_<id>` exists (`off: true` is fine): the binder would show a broken picture. The plush toys keep their existing quest rewards.
 
 ## 6. Lara, the hero
-- **Lara is the hero card** (not collectible: always yours). She has **Hearts**: 15 as a puppy, 18 young, 20 grown
+- **Lara is the hero card** (not collectible: always yours). She has **Hearts**: 15 as a puppy, 16 young, 18 grown
   (so growing up helps a little). Her card art uses her pose art.
 - **Hero power** (once per turn, no card needed):
   - **Cuddle** (1★): heal 2 Hearts to a friend or to Lara. She has it from her very first duel.
@@ -171,33 +171,26 @@ a cosy game should hand out its stars generously.
     whichever one she brings cost 1 less.
 - Later idea (not now): the hero card shows the outfit Lara is wearing.
 
-## 7. Battle rules (first draft, kept very small)
-**Setup.** 3 lanes on each side, so the cards are big enough to read on a phone. Each side has a hero with Hearts.
-Decks are 10 cards. Each side draws **3** to start (the other side draws 4). Lara always goes first against the AI.
-**Hand limit 5** (extra draws just wait in the deck).
+## 7. Battle rules (FINAL, owner handed the decisions to Claude 22 Dec 2026: fun, challenging, one theme, never dragging)
+**Theme: a moonlight pillow fight at a sleepover.** Everything has a cosy name: friends *bop*, 0 Hearts = asleep, Stars come out, bedtime ends the fight. Use these words in every text.
+**Setup.** 3 lanes on each side, decks of 10. Lara goes first and draws 3, the other side draws 4 and has 1 extra Star on its first turn. The first hand always holds a friend
+that can be played on turn 1. **Hand limit 5** (extra draws wait in the deck). An empty deck is refilled from the discard pile.
+**Stars ★.** 2 on turn 1, one more every turn, up to **6**. Unspent Stars do not carry over. Cards cost 1 to 6.
+**A turn:**
+1. **Start:** draw 1 card, get your Stars, "start of your turn" effects happen (they choose the friend with the fewest Hearts by themselves).
+2. **Play, in any order:** cards; the hero power once; **scoot** once (free: move a friend to another lane, or let two of them trade places). All lanes full? A new friend may take
+   somebody's place, who then goes to bed. **Hint** always suggests a good move.
+3. **End turn = pillow fight:** each of your friends, also the new ones, bops the one across. **Power that is left over tumbles on to the hero**; an empty lane across = the hero takes it all.
+   Only the active player bops, nobody bops back.
+**Bedtime.** From **round 6** both heroes lose 1 Heart at the start of the round, then 2, then 3… No duel can last more than about 10 rounds.
+**Winning.** The first hero at 0 Hearts falls asleep. Both in the same moment = Lara wins.
+**What makes it a challenge:** the lane you choose is the target you hit; scooting dodges or lines up; big hits spill over; you race to win before bedtime or to be the healthier one when it comes.
 
-**Stars ★ (the energy).** Turn 1 gives 1 Star, turn 2 gives 2, and so on up to **5**. Unspent Stars do not carry over.
-Card costs and the hero power are paid with Stars.
+**Losing is soft.** Lara "needs a cuddle": a kind line, a small treat (5 coins, not in the test duel) and a **Try again** button. Running away ("Run along!") is always allowed and free.
 
-**A turn has three small steps:**
-1. **Start:** draw 1 card, get your Stars, "start of your turn" effects happen.
-2. **Play:** tap a card, tap where it goes (a Friend needs an empty lane; a Gift or Move needs a target). Play as many
-   as you can pay for, plus the hero power once. A **Hint** button always suggests something.
-3. **Playtime:** press the big **End turn** button. Now each of *your* friends (that is not new, napping or asleep)
-   gently **pushes** the one across from it: that friend loses Hearts equal to your friend's Power. If the lane across
-   is empty, your friend pushes the **hero** instead. **Only the active player pushes, nobody pushes back.**
-   A friend with 0 Hearts goes to **nap** (it leaves the lane, goes to the discard pile, and no one is hurt for real).
-
-**Why this is easy to learn:** no choosing who attacks whom (lanes decide), no blocking rules, no hidden tricks. The
-choices are *what to play* and *which lane*: big Heart friends in front of the enemy's strongest, Boost the one that will
-last, put a friend in an empty lane to push the hero.
-
-**Winning.** The first hero at 0 Hearts gets sleepy and the other side wins. If it is still going after **10 turns each**,
-the hero with more Hearts wins (a tie counts as a win for Lara). When the deck runs out, the discard pile is shuffled back
-in: nobody runs out of cards.
-
-**Losing is soft.** Lara "needs a cuddle": a kind line, a small treat (5 coins) and a **Try again** button. No card, coin or
-friendship is ever lost. Running away from a wild duel ("Run along!") is always allowed and free.
+**Why these numbers** (thousands of simulated duels between equal thinkers, 22 Dec 2026; repeat with `tools/test_duel.mjs`): the first draft ran into its 10-turn limit 7 to 9 times in 10. Bopping on arrival, left-over
+Power and bedtime brought it to 5 or 6 turns. Without the extra first Star the side that starts won 8 in 10 equal duels, with it about 6. Every live card wins 44 to 58% of the duels
+it is in, so card numbers stay as they are.
 
 ### Helping a beginner
 - First duel is a **guided practice with Gojo** (his Hearts 10, tiny deck, tips between turns).
@@ -205,13 +198,17 @@ friendship is ever lost. Running away from a wild duel ("Run along!") is always 
 - **Auto-fill deck** button picks 10 sensible cards from the binder; Daddy can still change them.
 - Nothing is timed. The AI never plays in a hurry.
 
-### Opponents (data, `ai` = how it plays)
-| Opponent | Hearts | Deck | AI |
-|---|---|---|---|
-| Gojo's practice | 10 | 6 Commons | **gentle**: plays a random card it can pay for |
-| Wild critter (trails) | 8 | 5–6 critter cards | gentle; Lara starts with 2 Stars and 4 cards, so a wild duel is about 2–3 minutes |
-| Visitor rematch | 12–18 | their Legendary + Commons/Rares | **clever**: plays the most expensive card it can, uses its hero power |
-| Cups (Puppy → Star) | 12, 14, 16, 20 | grows by cup | clever, the last cup **tricky**: aims Sleepy at your biggest friend, picks lanes |
+### Opponents (data: `LEVELS` + each one's Hearts and deck in `data/duels.js`)
+They think by trying moves out on a copy of the table (`systems/duelAI.js`). They never see Lara's hand or the next card. More Hearts or a better deck = harder.
+| Opponent | Hearts | Deck | Level | A decent player wins |
+|---|---|---|---|---|
+| Practice Bear (test duel) | 15 | Commons | **gentle**: often just plays something | almost always |
+| Vox (test duel) | 15 | friends from Hazbin Hotel + Vox | **clever**: good plays, now and then a slip | about 7 in 10 |
+| Mahito (test duel) | 14 | friends from Jujutsu Kaisen + Mahito's swap | **tricky**: plans the whole turn, never slips | about 4 in 10 |
+| Gojo's practice (B2) | 10 | 6 to 10 Commons | gentle, with tips | |
+| Wild critter (trails) | 8 | Commons and Rares | gentle | |
+| Visitors (B2) | 14 to 18 | their own world + their Legendary | clever or tricky | |
+| Cups (Puppy → Star) | 12, 14, 16, 18 | grows by cup | clever, the last cup tricky | |
 
 ## 8. Collecting (where cards come from)
 | Source | What you get | Odds / rule |
@@ -248,18 +245,15 @@ friendship is ever lost. Running away from a wild duel ("Run along!") is always 
 ## 10. Build order (for the park plan; each is one cheap session)
 1. **E3** (already planned): `cards.js` for the **12 W1 cards**, binder/Collection page, dig loot, the Starter Deck chest.
 2. **B1 Duel engine (BUILT 22 Dec 2026, section 13):** rules in code, 2-player on one screen with a fake opponent, no AI, no art beyond placeholders.
-3. **B2 AI + practice with Gojo + deck screen** (needs E4 Gojo; add the **W2** cards and their art).
+3. **Final rules + opponents + Hint (BUILT 22 Dec 2026, sections 7 and 13).**
+   **B2 Into the real game:** deck screen + Auto-fill, first duel = guided practice with Gojo, visitors invite Lara to a pillow fight, small rewards, the care bonus (section 13); more W2 cards as their art arrives.
 4. **B3 Packs + coin shop, trade spares** (needs the Town).
 5. **B4 Wild duels** on trails (needs E-trails) and **cups** (needs E5).
 Don't build B1 before the owner has seen the card frames and the 12 W1 pictures on a phone.
 
 ## 11. Decisions the owner can still change (my picks, all small)
-- 3 lanes (try it on the phone; 4 would be easy to add).
-- Visitor Legendary at **4 hearts**.
-- Pack = 60 coins, 3 a day.
-- "Nobody pushes back" (a gentler version of Hearthstone's trades). If duels feel too easy, add "pushed friends push back for
-  1" later.
-- Lara's Hearts grow with her age.
+- Visitor Legendary at **4 hearts**. Pack = 60 coins, 3 a day.
+- Everything in section 7: it is all numbers in `data/duels.js`, except the bop, scoot and bedtime rules themselves.
 
 ## 12. Art still needed (also in `ART_WISHLIST.md`, "Park pack + Cards")
 Sizes follow the house lesson: real size from the start.
@@ -275,19 +269,12 @@ Notes for whoever makes the art: card art is **pastel, cute, Light-Lara style**,
 small. Visitors can start from their existing portraits (`assets/visitors/`: gojo, gojo_throw_orb, mahito_smirk, vox_smug,
 pierrot_bow); **Pomni and Jax need separate pictures** (we only have them as a pair, `duo`). Duel opponents reuse visitor art.
 
-## 13. B1 as built (22 Dec 2026) and the open rule questions
-Engine `src/systems/duel.js` (pure rules), numbers + words + hero powers + test decks `src/data/duels.js`, screen `src/ui/duel.js`, stand-in `src/systems/duelStandIn.js`, test `tools/test_duel.mjs`.
-A new card is only data; a new *kind* of effect is one entry in `KINDS`, a new target one entry in `TARGETS`. Not in B1: Hint, Auto-fill, deck screen, real AI, the loser's treat, Moon Energy picker (the power itself works).
-**How Claude read the gaps (owner may change any):**
-- "A friend" on a card that is being played = *another* friend; with nobody to help, the friend still arrives and the effect does nothing.
-- "Start of your turn: a friend gets…" chooses by itself: the friend with the fewest Hearts (itself included). It first happens the turn after it arrives, and still works while Sleepy (Sleepy only skips the push).
-- Extra push power on a small friend is lost (it never spills over to the hero). Friends push from left to right.
-- Heal spots only offer somebody who is hurt; a Move, Gift or hero power that would do nothing can't be played (no wasted Stars).
-- Swap needs two enemy friends. Any number of Gifts may sit on one friend; they go to the discard pile with it. A card that comes back from the discard pile is fresh.
-- Moon Sprite makes Cuddle cost 0. Duo needs both on the same side. Lara is always side one, the tie winner.
-**Open questions for the owner:**
-1. **Duels almost always reach the 10-turn limit** (in simulated duels, about 7 to 9 in 10; Lara 15 vs 15 Hearts): 3 lanes fill up and block the heroes. A trial with 10 Hearts still often reached it; 4 lanes with 10 Hearts mostly ended around turn 7. Options: keep, fewer Hearts, 4 lanes, or leftover push power spills over to the hero.
-2. Costs are listed as 1 to 6 Stars but nobody ever has more than 5. No card costs 6 today: cap costs at 5, or let Stars reach 6? (The checker refuses a live 6.)
-3. Should "Start of your turn: a friend gets…" let Daddy choose the friend?
-4. Is a free Cuddle every turn (Moon Sprite) fine, or at least 1 Star?
-5. All lanes full: may Lara swap a tired friend out for a new one, or must she wait for a nap (today)?
+## 13. As built (22 Dec 2026) and what comes next
+Engine `src/systems/duel.js` (pure rules), opponents + Hint `src/systems/duelAI.js`, numbers + words + hero powers + test decks and opponents `src/data/duels.js`, screen `src/ui/duel.js`, test `tools/test_duel.mjs`.
+A new card or opponent is only data; a new *kind* of effect is one entry in `KINDS`, a new target one entry in `TARGETS`. While a duel is open the room behind it rests (`scenes.rest`): no drawing, game time stands still.
+**Small print:** "a friend" on a card being played = *another* friend; with nobody to help, the friend still arrives. Sleepy only skips the next pillow fight. A Move, Gift or hero power that would do nothing can't be played.
+Swap needs two enemy friends. Any number of Gifts on one friend; they leave with it. Moon Sprite makes Cuddle free. Duo needs both on the same side.
+**Decided for B2 (one theme with the rest of the game), not built:**
+- **Care helps:** if none of Lara's needs is low she starts a duel with **+2 Hearts** ("cosy and well looked after"). Never a penalty.
+- **Friends are the opponents:** a visitor with 2 hearts or more can be invited to a pillow fight, playing cards from their own world. The first ever duel is the guided practice with Gojo.
+- **Rewards stay small and kind:** a win = coins + a little friendship with that visitor, a loss = the soft treat; card prizes stay where section 8 puts them.

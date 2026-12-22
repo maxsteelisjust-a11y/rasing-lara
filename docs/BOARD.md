@@ -3,8 +3,9 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Card duels: final rules + challenge (owner 22 Dec 2026: "you decide, fun, challenging, one theme, matches must not drag"): short-match rules picked by simulation, one theme, real opponents at 3 levels, Hint — docs/CARDS.md §7, §13.
-- [ ] [ ] Card duels B2: AI (gentle, clever, tricky), Gojo's practice, deck screen + Auto-fill, Hint — docs/CARDS.md §7, §10. First the owner answers the questions in CARDS §13.
+- [ ] [ ] Card duels B2: into the real game (deck screen + Auto-fill, guided practice with Gojo, visitors as opponents, small rewards, care bonus) — docs/CARDS.md §9, §13.
+- [ ] [ ] Duel art: C4 pillow-fight table, C5 icons, C6 five Move and Gift pictures — docs/ART_WISHLIST.md.
+- [x] [Claude] Card duels: final rules + challenge (done 22 Dec 2026; the owner handed over the decisions): moonlight pillow fight, 5 or 6 turns each, 3 opponent levels, Hint — docs/CARDS.md §7.
 - [x] [Claude] Card duels B1 (done 22 Dec 2026) (owner 22 Dec 2026): duel rules engine + stand-in opponent (no real AI, no new art, no rewards, no save change), "Try a duel (test)" button in Settings, plain-Node rules test — docs/CARDS.md §4, §6, §7, §10.
 - [x] [Astra] Character card art batch 2 (6) + two Batch 1 refinements — SOURCE STAGED 22 Dec in `assets/incoming/card_characters2/` and revised Alastor and Luigi in `assets/incoming/card_characters1/`; all 17 source tiles available, owner review pending; switches OFF.
 - [x] [Astra] Character card art swap batch 1 — 11 source tiles staged in `assets/incoming/card_characters1/`; owner-requested Alastor expression and more recognisable original green gardener (Luigi slot) refinements staged 22 Dec; review before active use. Keep switches OFF.

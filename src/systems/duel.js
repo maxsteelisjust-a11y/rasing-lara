@@ -1,7 +1,7 @@
 // The card duel rules (docs/CARDS.md §4, §7) and nothing else: no screen, no save, no game imports, so plain Node can test it
 // (tools/test_duel.mjs). Cards, words, powers and numbers are handed in (data/cards.js, data/duels.js); no card is named here.
 //   const duel = new Duel({ cards, words, powers, rules, sides: [{ name, hearts, power, cards: [ids] } ×2], rng });
-//   duel.start() · duel.play(handIndex, { lane, picks }) · duel.usePower({ picks }) · duel.endTurn()
+//   duel.start() · duel.play(handIndex, { lane, picks }) · duel.usePower({ picks }) · duel.scoot(from, to) · duel.endTurn() · duel.apply(one of actions())
 // Each call returns the list of things that happened, in order: { type, …, view } (view = the table right after it, for the
 // screen to show step by step). A move the rules do not allow throws; ask first with playable() / powerReady() / asks().
 // A spot on the table is { side, lane }; the hero's spot is { side, lane: HERO }. picks = { <target>: [spots] }.
@@ -65,10 +65,17 @@ export class Duel {
     this.sides = sides.map((s) => {
       for (const id of s.cards) if (!isOn(cards[id])) throw new Error(`deck card "${id}" does not exist or is off`);
       return {
-        name: s.name, heart: s.hearts, max: s.hearts, power: s.power, powerUsed: false, stars: 0, starsMax: 0, turn: 0,
+        name: s.name, heart: s.hearts, max: s.hearts, power: s.power, powerUsed: false, scooted: false, stars: 0, starsMax: 0, turn: 0,
         deck: this.shuffle([...s.cards]), hand: [], discard: [], lanes: Array(rules.lanes).fill(null),
       };
     });
+  }
+  /** A silent copy to think ahead on (systems/duelAI.js). Both decks are reshuffled, so nobody can peek at the next card. */
+  copy(rng = this.rng) {
+    const d = Object.assign(Object.create(Duel.prototype), this, { rng, quiet: true, log: [] });
+    d.sides = this.sides.map((s) => ({ ...s, hand: [...s.hand], discard: [...s.discard], deck: d.shuffle([...s.deck]),
+      lanes: s.lanes.map((f) => f && { ...f, words: [...f.words], gifts: [...f.gifts] }) }));
+    return d;
   }
 
   // ---- looking at the table ----
@@ -98,12 +105,12 @@ export class Duel {
 
   // ---- what may be played ----
   /** The choices a list of onPlay effects needs: [{ target, kind, count, spots }], one per target word (two effects on "friend" share one friend). */
-  choices(effects) {
+  choices(effects, except) {
     const out = [];
     for (const e of effects) {
       if (!TARGETS[e.target]?.pick || out.some((c) => c.target === e.target)) continue;
       const group = effects.filter((x) => x.target === e.target);
-      const spots = TARGETS[e.target].spots(this, this.active).filter((p) => group.some((x) => KINDS[x.kind].fits?.(this, p) ?? true));
+      const spots = TARGETS[e.target].spots(this, this.active).filter((p) => !(p.side === this.active && p.lane === except) && group.some((x) => KINDS[x.kind].fits?.(this, p) ?? true));
       out.push({ target: e.target, kind: e.kind, count: KINDS[e.kind].count || 1, spots });
     }
     return out;
@@ -116,13 +123,15 @@ export class Duel {
     return TARGETS[e.target].spots(this, this.active).some((p) => KINDS[e.kind].fits?.(this, p) ?? true);
   }
   emptyLanes(side = this.active) { return this.sides[side].lanes.flatMap((f, i) => (f ? [] : [i])); }
-  /** What the player still has to choose (more spots than needed); the rest is filled in by itself. */
-  asks(source) { return this.choices(source).filter((c) => c.spots.length > c.count); }
+  /** Lanes a new friend may take: the empty ones; with none left, any lane (whoever stands there goes to bed to make room). */
+  openLanes() { const free = this.emptyLanes(); return free.length ? free : this.sides[this.active].lanes.map((_, i) => i); }
+  /** What the player still has to choose (more spots than needed); the rest is filled in by itself. lane = where a new friend will stand. */
+  asks(effects, lane) { return this.choices(effects, lane).filter((c) => c.spots.length > c.count); }
   /** Why a card of the active side can't be played now: 'stars' | 'lanes' | 'target', or null when it can. */
   blocked(hand) {
     const s = this.sides[this.active], c = this.cards[s.hand[hand]];
     if (c.cost > s.stars) return 'stars';
-    if (c.type === 'friend') return this.emptyLanes().length ? null : 'lanes';
+    if (c.type === 'friend') return this.openLanes().length ? null : 'lanes';
     return this.anyUse(this.effects(s.hand[hand], 'onPlay'), c.type === 'gift') ? null : 'target';
   }
   anyUse(effects, needsAll = false) {
@@ -136,24 +145,56 @@ export class Duel {
     return s.powerUsed ? 'used' : this.powerCost() > s.stars ? 'stars' : this.anyUse(this.powers[s.power].effects) ? null : 'target';
   }
 
+  canScoot() { const s = this.sides[this.active]; return !this.over && !s.scooted && s.lanes.some(Boolean); }
+  /** Every move the active side could make now (ending the turn is always possible too): what apply() takes. */
+  actions() {
+    if (this.over) return [];
+    const s = this.sides[this.active], out = [];
+    const ways = (effects, lane) => this.asks(effects, lane).reduce((all, c) => {
+      const sets = c.count === 1 ? c.spots.map((p) => [p]) : c.spots.flatMap((a, i) => c.spots.slice(i + 1).map((b) => [a, b]));
+      return all.flatMap((picks) => sets.map((set) => ({ ...picks, [c.target]: set })));
+    }, [{}]);
+    for (const hand of this.playable()) {
+      if (s.hand.indexOf(s.hand[hand]) !== hand) continue;                       // the second copy of a card plays the same
+      const effects = this.effects(s.hand[hand], 'onPlay');
+      for (const lane of this.cards[s.hand[hand]].type === 'friend' ? this.openLanes() : [undefined]) for (const picks of ways(effects, lane)) out.push({ do: 'play', hand, lane, picks });
+    }
+    if (!this.powerBlocked()) for (const picks of ways(this.powers[s.power].effects)) out.push({ do: 'power', picks });
+    if (this.canScoot()) s.lanes.forEach((f, from) => s.lanes.forEach((g, to) => { if (f && from !== to && (!g || from < to)) out.push({ do: 'scoot', from, to }); }));
+    return out;
+  }
+  apply(a) {
+    if (a.do === 'play') return this.play(a.hand, a);
+    if (a.do === 'power') return this.usePower(a);
+    return a.do === 'scoot' ? this.scoot(a.from, a.to) : this.endTurn();
+  }
+
   // ---- playing ----
   start() {
     return this.record(() => {
-      this.sides.forEach((s, i) => this.draw(i, this.rules.start[i]));
+      this.sides.forEach((s, i) => { this.softStart(s, this.rules.start[i]); this.draw(i, this.rules.start[i]); });
       this.beginTurn(0);
     });
+  }
+
+  /** The first hand always holds a friend that can be played on turn 1 (if the deck has one), so no duel starts with nothing to do. */
+  softStart(s, n) {
+    const easy = (id) => this.cards[id].type === 'friend' && this.cards[id].cost <= this.rules.firstStars;
+    const top = s.deck.length - n, i = s.deck.findIndex(easy);
+    if (i >= 0 && !s.deck.slice(top).some(easy)) [s.deck[i], s.deck[top]] = [s.deck[top], s.deck[i]];
   }
 
   play(hand, { lane, picks = {} } = {}) {
     const side = this.active, s = this.sides[side], id = s.hand[hand], c = this.cards[id];
     if (this.over || !c || this.blocked(hand)) throw new Error(`card ${hand} (${id}) can't be played now`);
-    if (c.type === 'friend' && !this.emptyLanes().includes(lane)) throw new Error(`lane ${lane} is not free`);
+    if (c.type === 'friend' && !this.openLanes().includes(lane)) throw new Error(`lane ${lane} is not free`);
     const effects = this.effects(id, 'onPlay');
-    const chosen = this.settle(effects, picks);                // before the friend stands there: "a friend" means another friend
+    const chosen = this.settle(effects, picks, { lane });       // before the friend stands there: "a friend" means another friend
     return this.record(() => {
       s.stars -= c.cost;
       s.hand.splice(hand, 1);
       if (c.type === 'friend') {
+        if (s.lanes[lane]) this.toBed({ side, lane });
         s.lanes[lane] = { uid: ++this.uid, id, power: c.power, heart: c.heart, max: c.heart, turnPower: 0, words: [...(c.keywords || [])], gifts: [], isNew: true, sleepy: false };
       }
       this.say('play', { side, id, lane });
@@ -175,23 +216,30 @@ export class Duel {
     });
   }
 
-  /** Playtime for the active side, then the other side's turn begins (or the duel ends). */
+  /** Once a turn, free: a friend moves to another lane; if somebody stands there, the two trade places. */
+  scoot(from, to) {
+    const s = this.sides[this.active];
+    if (!this.canScoot() || !s.lanes[from] || from === to || !(to in s.lanes)) throw new Error('no scoot now');
+    return this.record(() => {
+      s.scooted = true;
+      KINDS.swap.run(this, null, [{ side: this.active, lane: from }, { side: this.active, lane: to }]);
+    });
+  }
+
+  /** The pillow fight: the active side's friends bop, left to right (an empty lane across = the hero), then the other side's turn begins (or the duel ends). */
   endTurn() {
     if (this.over) throw new Error('the duel is over');
     return this.record(() => {
-      const side = this.active, s = this.sides[side], other = 1 - side;
+      const side = this.active, other = 1 - side;
       this.say('playtime', { side });
       for (const from of this.friends(side)) {
         const f = this.at(from);
-        if (f.sleepy || (f.isNew && !this.word(f, 'ready'))) { this.say('rest', { at: from, why: f.sleepy ? 'sleepy' : 'new' }); continue; }
-        this.push(from, this.sides[other].lanes[from.lane] ? { side: other, lane: from.lane } : { side: other, lane: HERO });
+        if (f.sleepy) { this.say('rest', { at: from }); continue; }
+        const past = f.isNew && this.word(f, 'dash');                              // Zoomies: straight past everyone on arrival
+        this.bop(from, { side: other, lane: this.sides[other].lanes[from.lane] && !past ? from.lane : HERO });
         if (this.over) return;
       }
       for (const p of this.friends(side)) Object.assign(this.at(p), { isNew: false, sleepy: false, turnPower: 0 });
-      if (side === 1 && s.turn >= this.rules.turns) {
-        const [a, b] = this.sides.map((x) => x.heart);
-        return this.finish(a === b ? this.rules.tieWinner : a > b ? 0 : 1, 'turns');
-      }
       this.beginTurn(other);
     });
   }
@@ -201,27 +249,50 @@ export class Duel {
     const s = this.sides[side];
     this.active = side;
     s.turn++;
-    s.stars = s.starsMax = Math.min(this.rules.stars, s.turn);
-    s.powerUsed = false;
+    s.stars = s.starsMax = Math.min(this.rules.stars, this.rules.firstStars + s.turn - 1 + (side === 1 && s.turn === 1 ? this.rules.lateStar : 0));
+    s.powerUsed = s.scooted = false;
     this.say('turn', { side });
+    if (side === 0 && this.bedtime()) return;
     this.draw(side, this.rules.draw);
     for (const p of this.friends(side)) {
       const effects = this.effects(this.at(p).id, 'startTurn');
-      if (effects.length) this.run(effects, this.settle(effects, {}, true));
+      if (effects.length) this.run(effects, this.settle(effects, {}, { auto: true }));
     }
   }
 
-  push(from, to) {
+  /** From round `bedtime` on, everybody gets sleepier: both heroes lose 1 Heart, the next round 2, then 3… True when that ends the duel. */
+  bedtime() {
+    const amount = this.sides[0].turn - this.rules.bedtime + 1;
+    if (!(amount > 0)) return false;
+    for (const s of this.sides) s.heart = Math.max(0, s.heart - amount);
+    this.say('bedtime', { amount });
+    const [a, b] = this.sides.map((s) => s.heart);
+    if (a && b) return false;
+    this.finish(a === b ? this.rules.tieWinner : a ? 0 : 1, 'bedtime');
+    return true;
+  }
+
+  bop(from, to) {
     const power = this.powerOf(from), t = this.at(to);
     const amount = to.lane === HERO || power <= 0 ? Math.max(0, power) : Math.max(1, power - this.word(t, 'soften'));
+    const extra = amount - t.heart;
     t.heart = Math.max(0, t.heart - amount);
-    this.say('push', { from, to, amount });
+    this.say('bop', { from, to, amount });
     if (t.heart > 0) return;
     if (to.lane === HERO) return this.finish(from.side, 'hearts');
-    const s = this.sides[to.side];
-    s.lanes[to.lane] = null;
-    s.discard.push(t.id, ...t.gifts);
-    this.say('nap', { at: to, id: t.id });
+    this.toBed(to);
+    if (extra <= 0) return;
+    const hero = { side: to.side, lane: HERO }, h = this.at(hero);
+    h.heart = Math.max(0, h.heart - extra);
+    this.say('bop', { from, to: hero, amount: extra, spill: true });
+    if (!h.heart) this.finish(from.side, 'hearts');
+  }
+
+  toBed(p) {
+    const s = this.sides[p.side], f = this.at(p);
+    s.lanes[p.lane] = null;
+    s.discard.push(f.id, ...f.gifts);
+    this.say('nap', { at: p, id: f.id });
   }
 
   draw(side, n) {
@@ -238,9 +309,9 @@ export class Duel {
   }
 
   /** Turn the player's picks into final spots: check them, fill in what needs no choice; auto = the effect chooses for itself. */
-  settle(effects, picks, auto = false) {
+  settle(effects, picks, { auto = false, lane } = {}) {
     const out = {};
-    for (const c of this.choices(effects)) {
+    for (const c of this.choices(effects, lane)) {
       const best = KINDS[c.kind].best;
       if (c.spots.length < c.count) out[c.target] = [];
       else if (c.spots.length === c.count) out[c.target] = c.spots;
@@ -269,6 +340,6 @@ export class Duel {
     return a;
   }
 
-  say(type, data = {}) { this.log.push({ type, ...clone(data), view: this.view() }); }
+  say(type, data = {}) { if (!this.quiet) this.log.push({ type, ...clone(data), view: this.view() }); }
   record(fn) { this.log = []; fn(); return this.log; }
 }
