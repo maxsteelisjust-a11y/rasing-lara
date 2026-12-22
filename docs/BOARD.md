@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Claude] Card duels: final rules + challenge (owner 22 Dec 2026: "you decide, fun, challenging, one theme, matches must not drag"): short-match rules picked by simulation, one theme, real opponents at 3 levels, Hint — docs/CARDS.md §7, §13.
 - [ ] [ ] Card duels B2: AI (gentle, clever, tricky), Gojo's practice, deck screen + Auto-fill, Hint — docs/CARDS.md §7, §10. First the owner answers the questions in CARDS §13.
 - [x] [Claude] Card duels B1 (done 22 Dec 2026) (owner 22 Dec 2026): duel rules engine + stand-in opponent (no real AI, no new art, no rewards, no save change), "Try a duel (test)" button in Settings, plain-Node rules test — docs/CARDS.md §4, §6, §7, §10.
 - [x] [Astra] Character card art batch 2 (6) + two Batch 1 refinements — SOURCE STAGED 22 Dec in `assets/incoming/card_characters2/` and revised Alastor and Luigi in `assets/incoming/card_characters1/`; all 17 source tiles available, owner review pending; switches OFF.
