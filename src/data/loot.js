@@ -9,9 +9,12 @@
 export const DIG_SPOTS = { respawnMin: 90, gate: { skill: 'dig', level: 1 } };
 
 // Tap-to-dig (scenes/digAction.js): taps needed (fewer per Dig level above 1, never below minTaps), stars by how fast
-// Daddy tapped (taps per second for 3 and 2 stars), chance a tap throws a dirt splat at the screen, what she says proudly,
-// and how long her proud turn takes (happy, celebrate) before the finds show.
-export const DIG_ACTION = { taps: 16, fewerPerLevel: 2, minTaps: 8, stars: { 3: 4, 2: 2.5 }, splatChance: 0.4,
+// Daddy tapped (taps per second for 3 and 2 stars), what she says proudly, how long her proud turn takes (happy, celebrate)
+// before the finds show, and the mess: clods = [least, most] per tap, clodScale = their size, maxClods = most in the air;
+// splat: chance = a tap throws dirt at the screen, twice = a second blob comes with it, size = [small, big] in screen px,
+// ms = how long one stays, max = most on screen (the oldest goes first; keep it low for the Wave 10).
+export const DIG_ACTION = { taps: 16, fewerPerLevel: 2, minTaps: 8, stars: { 3: 4, 2: 2.5 },
+  clods: [8, 12], clodScale: [0.7, 2], maxClods: 60, splat: { chance: 0.65, twice: 0.35, size: [56, 128], ms: 4800, max: 8 },
   proud: ['I found something!', 'Look, Daddy, look!', '*proud wiggle* Treasure!'], proudMs: [350, 1300] };
 
 export const DIG_LOOT = {

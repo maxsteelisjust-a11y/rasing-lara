@@ -1,7 +1,7 @@
 // Tap-to-dig (owner idea, Dec 2026): Lara digs at a crack while Daddy keeps tapping the screen. Each tap = one scoop:
-// she paws at the hole, clods fly up, a soil heap grows, and now and then a splat of dirt hits the screen and slides
+// she paws at the hole, clods fly up, a soil heap grows, and splats of dirt (sometimes two) hit the screen and slide
 // down. When the hole is deep enough something pops out and she turns to Daddy all proud. Never fails; how fast Daddy
-// tapped = 1–3 stars (more finds at 3). Numbers in data/loot.js DIG_ACTION. Splat styles in ui/cards.css (.digtap).
+// tapped = 1–3 stars (more finds at 3). Numbers in data/loot.js DIG_ACTION. Splat styles in ui/style.css (.digtap).
 import { state } from '../core/state.js';
 import { skills } from '../systems/skills.js';
 import { DIG_ACTION } from '../data/loot.js';
@@ -31,8 +31,8 @@ export function digHere(room, crack, onDone, onCancel) {
   mound.setTint(sc.props.tintColor ?? 0xffffff);
   const full = (crack.displayWidth * 0.8) / mound.width;
   const clods = sc.add.particles(crack.x, crack.y - 8, CLOD, {
-    speed: { min: 140, max: 300 }, angle: { min: 205, max: 335 }, gravityY: 700, lifespan: 750, scale: { min: 0.5, max: 1.2 },
-    rotate: { min: 0, max: 360 }, tint: [0x8a5a3c, 0x6e4630, 0xa3734d], emitting: false,
+    speed: { min: 150, max: 390 }, angle: { min: 198, max: 342 }, gravityY: 760, lifespan: 850, scale: { min: A.clodScale[0], max: A.clodScale[1] },
+    rotate: { min: 0, max: 360 }, tint: [0x8a5a3c, 0x6e4630, 0xa3734d], emitting: false, maxAliveParticles: A.maxClods,
   }).setDepth(3000);
 
   const el = document.createElement('div');
@@ -43,13 +43,17 @@ export function digHere(room, crack, onDone, onCancel) {
   let n = 0, t0 = 0, over = false;
 
   const end = (keepInput = false) => { over = true; el.remove(); if (!keepInput) sc.input.enabled = true; clods.destroy(); };
+  const between = ([lo, hi]) => lo + Math.random() * (hi - lo);
+  const splats = [];                  // on screen now, oldest first
   const splat = () => {
     const s = document.createElement('i');
-    const size = 30 + Math.random() * 46;
+    const size = between(A.splat.size);
     s.className = 'splat';
-    s.style.cssText = `left:${10 + Math.random() * 75}%;top:${18 + Math.random() * 45}%;width:${size}px;height:${size * (0.75 + Math.random() * 0.3)}px;--r:${Math.random() * 360}deg`;
+    s.style.cssText = `left:${2 + Math.random() * 76}%;top:${12 + Math.random() * 54}%;width:${size}px;height:${size * (0.75 + Math.random() * 0.3)}px;--r:${Math.random() * 360}deg;--ms:${A.splat.ms}ms`;
     el.parentElement.appendChild(s);
-    setTimeout(() => s.remove(), 3600);
+    splats.push(s);
+    while (splats.length > A.splat.max) splats.shift().remove();
+    setTimeout(() => { s.remove(); const i = splats.indexOf(s); if (i >= 0) splats.splice(i, 1); }, A.splat.ms);
   };
 
   el.querySelector('.later').addEventListener('pointerdown', (e) => {
@@ -65,9 +69,9 @@ export function digHere(room, crack, onDone, onCancel) {
     n++;
     L.setPose(POSES[n % 2]);
     L.hop(6);
-    clods.explode(4 + Math.floor(Math.random() * 3));
+    clods.explode(Math.round(between(A.clods)));
     mound.setScale(full * Math.min(1, 0.25 + n / need));
-    if (Math.random() < A.splatChance) splat();
+    if (Math.random() < A.splat.chance) { splat(); if (Math.random() < A.splat.twice) splat(); }
     navigator.vibrate?.(8);
     bar.style.width = `${Math.min(100, (n / need) * 100)}%`;
     if (n >= need) finish();

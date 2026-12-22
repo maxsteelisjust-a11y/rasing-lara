@@ -4,7 +4,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Claude] Remove stage seats, popcorn cart, string-light post, fountain, café set, bench (owner 22 Dec 2026) — DONE.
-- [ ] [Claude] Messier digging: more clods, bigger and more frequent screen splats, capped for the Wave 10 (owner 22 Dec 2026).
+- [x] [Claude] Messier digging: more clods, bigger and more frequent screen splats, capped for the Wave 10 (owner 22 Dec 2026) — DONE.
 - [ ] [Claude] Town T4: regulars' twists, visitor quests, Goose Attack card, pizza / spaghetti / ramen, signature treats, Pierrot speaks — docs/TOWN_PLAN.md §5, §8, §10.
 - [x] [Claude] Full town + circus (owner 22 Dec 2026, done): place `town_props` art, faster walk/run, closer camera, bigger far depth, strolling customers, perspective + fill rule in ROOM_LAYOUT.
 - [x] [Claude] Visitor size: 15% over original by default + test slider in Settings (owner 22 Dec 2026) — DONE 22 Dec 2026.
