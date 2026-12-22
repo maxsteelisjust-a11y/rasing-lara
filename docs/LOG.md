@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Character card art swap batch 1 (review)
+Did: Owner allowed reference research and approved the Tari example. Made/staged all 11 source tiles as individual 512×512 WebP in assets/incoming/card_characters1/ with README. Common, Rare and Epic treatments matched Light Lara; board/wishlist updated. No game data, manifest or active art changed.
+Tested: Checked final 11-tile overview, exact dimensions and matching Git blob hashes. Redrew Alastor and Megumi to fit their silhouettes. Art-only staging, no in-game test.
+Open: First Common sheet rejected by image tool; revised compositions used. Luigi slot is an original green gardener adaptation, not exact Luigi (owner review before use). Batch 2 waits on approval.
+For Claude: keep batch 1 and 2 OFF until owner explicitly approves activation; follow CARDS §5/CONTENT_RULES and the README. Do not copy the Luigi adaptation into live art until confirmed.
+Art needed: batch 2 (6) only after owner approves batch 1; Luigi slot owner review.
+
 ## 2026-12-22 · Claude · Room safe zone
 Did: new `src/core/layout.js` (plain-number copy of the scene sizing: pieces, signs, dig spots, visitors) + `SAFE` in `data/roomFit.js`; `tools/check_content.mjs` section 8 fails on: anything cut off at 85% zoom (camera centred or at home), any two tappable things overlapping (sign tap areas swept over the camera, every dig spot, visitors by hours), a sign or crack on a piece/scenery, a visitor inside a piece, anything under the top bar or dock, and every Decorate option of every slot. Manifest got an `ink` box per picture (`tools/make_manifest.py`). Rule written in docs/ROOM_LAYOUT.md "Safe zone".
 Fixed with data only: bedroom bed/lamp/basket moved in, Lounge sign up beside the arch (the crate); lounge plush shelf in, edge signs up; kitchen signs up above the fridge; bathroom tub in; park: 5 dig spots, 7 visitor spots, burrow (smaller, by the right tree), training kit, Town + Meadow signs re-placed (Home sign no longer under a dig spot, Meadow sign off the burrow); Mahito's meeting + Map spot follow the burrow. Smaller Decorate sizes: burrow, tunnel, poles, signpost, crate den.
