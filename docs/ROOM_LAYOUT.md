@@ -48,7 +48,8 @@ This wins over "add more furniture": if dressing a room makes it feel crowded, u
 Every new place must feel full and close, not a wide empty floor. Numbers are room units (`data/zones.js`).
 - **Far is small, not tiny:** `depth.topScale` 0.65 to 0.7, the front about 1. A far visitor stays easy to read.
 - **Camera close:** `wider` 0.05 at most.
-- **Fill in layers:** 4 to 8 `scenery` props down both sides, from the back of the floor to the front, tall ones (lamps, booths) further back, low ones (tubs, barrels) further forward. A few passers-by (`STROLL`, data/townsfolk.js) where a place is public.
+- **Side fill is small, tasteful details** like lamps and lanterns, **never large furniture** (owner, 22 Dec 2026: the fountain, café set, bench, audience seats, popcorn cart and string-light post were taken out).
+- **Fill in layers:** a few `scenery` props down both sides, from the back of the floor to the front, tall ones (lamps, booths) further back, low ones (tubs, barrels) further forward. Fewer is better than crowded. A few passers-by (`STROLL`, data/townsfolk.js) where a place is public.
 - **Keep the middle open:** x 200 to 520 stays free for walking, visitors and scenes, from the doors to the bottom.
 - **Never in front:** a prop may stand behind a visitor, a doorway, a shop window or a lost thing, never in front of it (the checker says so). No prop on an exit sign.
 - **Then play every scene there** at 360x820: nobody stands on anybody, and nothing high up is cut off (use a `look` step).

@@ -74,10 +74,7 @@ export const ZONES = {
       { img: 'scenery/town_lamp_moon', x: 52, y: 1010, size: 1.31 },
       { img: 'scenery/town_flower_tub_rose', x: 668, y: 868, size: 0.52 },
       { img: 'scenery/town_lamp_star', x: 672, y: 1150, size: 1.14 },
-      { img: 'scenery/town_fountain', x: 118, y: 1180, size: 0.83 },
-      { img: 'scenery/town_bench', x: 575, y: 1250, size: 0.58 },
       { img: 'scenery/town_flower_tub_lilac', x: 112, y: 1365, size: 0.40 },
-      { img: 'scenery/town_cafe_set', x: 558, y: 1395, size: 0.62 },
     ],
     favourites: [
       { x: 250, y: 790, poses: ['sniff', 'look'] },         // the bakery window
@@ -145,9 +142,7 @@ export const ZONES = {
       { img: 'scenery/gate_ticket_booth', x: 115, y: 930, size: 1.16 },
       { img: 'scenery/gate_balloon_stand', x: 615, y: 915, size: 1.25 },
       { img: 'scenery/gate_barrel_short', x: 64, y: 1185, size: 0.47 },
-      { img: 'scenery/gate_popcorn_cart', x: 638, y: 1260, size: 0.81 },
       { img: 'scenery/gate_barrel_tall', x: 115, y: 1300, size: 0.58 },
-      { img: 'scenery/gate_string_light_post', x: 615, y: 1405, size: 0.96 },
     ],
     favourites: [
       { x: 370, y: 780, poses: ['look', 'tilt'] },          // the red carpet
@@ -179,7 +174,6 @@ export const ZONES = {
       { img: 'scenery/stage_juggling_trunk', x: 120, y: 960, size: 0.82 },
       { img: 'scenery/stage_balance_ball', x: 600, y: 990, size: 0.66 },
       { img: 'scenery/stage_spotlight', x: 615, y: 1230, size: 0.90 },
-      { img: 'scenery/stage_audience_seats', x: 140, y: 1345, size: 0.57 },
     ],
     favourites: [
       { x: 360, y: 810, poses: ['bow', 'happy'] },          // the round rug
