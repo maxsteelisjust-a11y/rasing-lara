@@ -7,7 +7,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Claude] New TOWN_PLAN (parody customers) + Pierrot silent until quest 2 (done 22 Dec 2026): words saved in docs/VOICES.md for T4.
 - [x] [Claude] Town T1 (done 22 Dec 2026): town street, opening rules, Pierrot's scene + quest 1 (find need), guest rule + checks, line leaks, CHARACTERS fixes — docs/TOWN_PLAN.md §13.
 - [x] [Astra] Town art batches B + C remainder and street lamp post — SOURCE STAGED 22 Dec in `assets/incoming/bakery_items/`: 33 bakery props/food art, 4 goose poses, 2 Pierrot poses, lamp post; PROCESSED (Claude, T2).
-- [ ] [Claude] Town T3: Bow Shop, Curio Shop, reshaping (Code, Sonnet High, after art batch D) — docs/TOWN_PLAN.md §6.
+- [ ] [Claude] Town T3: Bow Shop, Curio Shop, reshaping — CLAIMED 22 Dec, in progress — docs/TOWN_PLAN.md §6.
 - [x] [Astra] Town art batch D (stock, for T3) — SOURCE STAGED 22 Dec in `assets/incoming/town_stock/`: 15 fitted wearables, 4 toys, 3 home pieces, Goose Attack card. Owner approved every sheet; Claude to process.
 - [x] [Claude] Town T2: bakery job, tray, stars, Help wanted sign, money — DONE 22 Dec 2026 (docs/TOWN_PLAN.md §5, "As built").
 - [x] [Astra] Town art — SOURCE STAGED 22 Dec in `assets/incoming/town/`: owner-selected original town street day/night and revised cosy bakery interior day/night; Claude to process.
