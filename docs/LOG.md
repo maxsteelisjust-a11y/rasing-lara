@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Batch 2 character cards + Alastor and Luigi refinements
+Did: Owner requested Alastor's correct face, Luigi fix and continuation. Refined Alastor red eyes, confident golden grin; redesigned the distinct Luigi-inspired gardener with brighter green and blue costume/moustache. Replaced only those 2 staged Batch 1 art tiles; made six Batch 2 cards in assets/incoming/card_characters2/ (512×512 WebP). READMEs/board/wishlist updated. No manifest, game data or active art edited.
+Tested: Checked 8 final pictures together and verified dimensions and Git blob hashes. Art-only staging, no in-game test.
+Open: Initial two-character sheet rejected by image tool; Zooble and Vaggie individually redrawn in gentle original compositions (toy texture and comfy trouser outfit). Owner review of final art and distinct Luigi adaptation needed before use.
+For Claude: use the revised Batch 1 files and new Batch 2 files; keep both character batches OFF until explicit owner activation approval, per CARDS §5 and CONTENT_RULES. See READMEs.
+Art needed: none for the two requested batches, pending review.
+
 ## 2026-12-22 · Astra · Character card art swap batch 1 (review)
 Did: Owner allowed reference research and approved the Tari example. Made/staged all 11 source tiles as individual 512×512 WebP in assets/incoming/card_characters1/ with README. Common, Rare and Epic treatments matched Light Lara; board/wishlist updated. No game data, manifest or active art changed.
 Tested: Checked final 11-tile overview, exact dimensions and matching Git blob hashes. Redrew Alastor and Megumi to fit their silhouettes. Art-only staging, no in-game test.

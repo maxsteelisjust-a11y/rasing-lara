@@ -124,10 +124,10 @@ Half a pose pass for the Grinch (the owner does not want the full 18). Same pixe
 - **Portraits and duo:** 1 portrait each plus 1 duo picture of both together (for the Friends page and card art), 512 px card art for each.
 - Later, when the story exists: heart-scene poses, the Grinch and Max plush (duo).
 
-## Card art swap: characters instead of animals (owner 22 Dec 2026; batch 1 source staged, awaiting review)
+## Card art swap: characters instead of animals (owner 22 Dec 2026; both batches source staged, awaiting final review)
 Pastel, cute, Light-Lara style, one subject on a soft background, 512 px square, keeping each character's signature look; the owner attaches reference screenshots (official looks change). First batch (11): Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor, Panda, Husk, Caine (the last three are visitor gifts, so they must come with the first swap).
-- [x] **Batch 1 source staged (Astra, 22 Dec):** 11 separate 512×512 WebP tiles, `assets/incoming/card_characters1/` (README maps names and card ids). Luigi slot is an original cosy gardener adaptation, not a game asset copy; owner review before activation. Keep all cards OFF. Owner approved Astra researching character references and the Tari example.
-- [ ] **Batch 2 (wait for owner approval):** Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie. Full mapping and the held-back list: docs/CARDS.md section 5. Card art for the Grinch and Max is in the Grinch + Max block.
+- [x] **Batch 1 source staged (Astra, 22 Dec):** 11 separate 512×512 WebP tiles, `assets/incoming/card_characters1/` (README maps names and card ids). Owner-requested Alastor face and Luigi slot revisions staged; Luigi slot is a distinct original green-and-blue gardener adaptation, not a game asset copy; owner review before activation. Keep all cards OFF. Owner approved Astra researching character references and the Tari example.
+- [x] **Batch 2 source staged (Astra, 22 Dec):** Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie, six individual 512×512 WebP tiles in `assets/incoming/card_characters2/` with README. Owner asked to continue after Batch 1 corrections; keep both batches OFF until activation explicitly authorised. Full mapping and the held-back list: docs/CARDS.md section 5. Card art for the Grinch and Max is in the Grinch + Max block.
 
 ## Potty (owner approved 21 Dec 2026; BUILT 22 Dec with the idle pose as a placeholder on the seat)
 Lara sitting on the toilet (`furniture/toilet` already exists): 1 pose, same pixel/painted style as her other poses, 2 optional frames of a happy little wiggle, plus an optional tiny flush sparkle (8 frames of 96x96). Not requested from Astra yet; wait for the owner.
