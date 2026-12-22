@@ -220,3 +220,6 @@ Made by Astra, PROCESSED and in the game (Claude, 22 Dec 2026).
 - [ ] 4 craft charms repainted (feather, rose, crescent moon, locket) in the same soft finish as the town clothes, transparent, about 256x256, pendant on a short loop. Today's are the small `craft56` pictures.
 - [ ] 1 filled noodle bowl (Lara's food bowl, same drawing as the empty `noodle_bowl`): today's full bowl is pieced together by code.
 - [ ] Lara poses **without the neck bow** (same drawings, plain fluffy chest), 25 poses that show it. Today the bow is patched out with soft fur under a collar.
+
+## Town and circus floor props (owner approved 22 Dec 2026)
+- [x] **SOURCE STAGED (Astra, 22 Dec):** `assets/incoming/town_props/` — town fountain, bench, two street lantern posts, two flower tubs, café table + chairs group (7); circus gate ticket booth, popcorn cart, balloon stand, two striped barrels, string-light post (6); circus stage juggling trunk, balance ball, spotlight, three-seat row (4). Three scene mockups with actual Lara approved. Placement/size suggestions in README; Claude to process. Does not replace other older circus requests (red carpet, bunting, separate drums etc.).

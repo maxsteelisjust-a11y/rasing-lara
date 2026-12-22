@@ -4,7 +4,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Astra] New background perspective guide (owner approved 22 Dec 2026) — docs/ART_PERSPECTIVE.md and docs/reference/art_perspective_1080x2400.png; rough layout with Lara and one visitor must be approved before painting.
-- [ ] [Astra] Town street, circus gate and circus stage floor props (owner yes 22 Dec 2026) — separate wordless transparent sprites, mock up with Lara for approval before staging in `assets/incoming/town_props/`.
+- [x] [Astra] Town street, circus gate and circus stage floor props — OWNER APPROVED + SOURCE STAGED 22 Dec 2026 in `assets/incoming/town_props/` (17 individual transparent sprites: 7 town, 6 gate, 4 stage). Mocked up with Lara; README gives placement and scale suggestions. Claude to process.
 - [ ] [Claude] Visitors 35% bigger (owner 22 Dec 2026): all seven, then replay every visitor scene and move spots so nothing covers or cuts off.
 - [x] [Astra] Bakery customer art, owner-approved (replaces ordinary animal townsfolk in Batch C): 8 card-character parody customers × 3 moods — SOURCE STAGED 22 Dec in `assets/incoming/bakery_customers/` (24 poses); Claude to process. Separate goose/Pierrot event art not part of this task.
 - [x] [Claude] New TOWN_PLAN (parody customers) + Pierrot silent until quest 2 (done 22 Dec 2026): words saved in docs/VOICES.md for T4.

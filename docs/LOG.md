@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Town and circus floor props
+Did: owner approved the town day/night, circus gate evening and circus stage evening mockups with the actual Lara sprite. Staged 17 separate transparent lossless WebP sprites in `assets/incoming/town_props/` (7 town, 6 gate, 4 stage); README lists dimensions, approximate anchors and display heights. No game code, room backgrounds or manifest changed.
+Tested: visually inspected every prop and all three location mockups; verified clear alpha borders, lossless visible pixels against approved cutouts, and Git blob hashes. Art only, not run in-game.
+For Claude: process the sources and tune placement against the new ART_PERSPECTIVE/ROOM_LAYOUT rules, visitor scale, quests, exits and actual safe-zone checks; keep the existing story lamp and central walk route. Circus evening is the existing fixed light.
+Art needed: none for this requested batch. Older circus items not requested here remain separate tasks.
+
 ## 2026-12-22 · Astra · Art perspective guide
 Did: added the owner-approved measured 1080×2400 template and docs/ART_PERSPECTIVE.md: horizon y950, feature bases y1200–1300, doors 420–480px, clear x300–780 lane, side scenery y1150–2000, important x100–980, bottom framing. Linked it from ART_GUIDE and ROOM_LAYOUT.
 Tested: visually checked the actual-size diagram with the existing Lara and Pierrot sprites; verified 1080×2400. Documentation/art reference only; no in-game test.
