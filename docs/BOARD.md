@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Claude] Town T1 (claimed 22 Dec 2026) — docs/TOWN_PLAN.md §13. NOT STARTED: waiting for the owner to send the plan file (the attachment did not reach the session, so TOWN_PLAN.md is not in the repo yet).
 - [x] [Astra] Town art — SOURCE STAGED 22 Dec in `assets/incoming/town/`: owner-selected original town street day/night and revised cosy bakery interior day/night; Claude to process.
 - [x] [Claude] Process the petting and bedtime art (done 22 Dec 2026): Praise icon, 3 Lara poses, 4 dream pictures, all in the game
 - [x] [Astra] Petting and bedtime art — SOURCE STAGED 22 Dec in `assets/incoming/petting_bedtime/`: Praise star with pink bow, three Lara reaction poses and four dream pictures; Claude to process.
