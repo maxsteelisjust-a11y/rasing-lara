@@ -7,6 +7,7 @@
 // Output: SHOTS dir (default /tmp/lara_shots, set SHOTS=…) gets one PNG per screen; dist/trace.json (git-ignored) has a row per manifest
 //   image { key, file, loaded (fetched in the tour), named (its key is written in src/), mention (its bare name appears) }, the new images
 //   per step, failed steps, console errors and 404s. Findings are written up by hand in docs/CLEANUP_REPORT.md.
+// PART=screens or PART=meetings walks only that half (run both side by side for a quick --check; the full comparison needs one whole run).
 // Nothing in the repo is changed. `node tools/trace_assets.mjs --check` exits 1 if any image the game asked for returned 404.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +15,7 @@ import path from 'node:path';
 const pw = await import(process.env.PW_MODULE || 'playwright');
 const chromium = pw.chromium || pw.default.chromium;
 const URL_ = process.env.GAME_URL || 'http://localhost:8123/index.html';
+const PART = process.env.PART || 'all';
 const SHOTS = process.env.SHOTS || '/tmp/lara_shots';
 fs.mkdirSync(SHOTS, { recursive: true });
 fs.mkdirSync('dist', { recursive: true });
@@ -60,7 +62,7 @@ async function closeAll() {
   await ev(async () => {
     const { closeSheet } = await import('/src/ui/sheet.js');
     closeSheet();
-    for (const sel of ['.dialogue', '.reveal', '.cupshow', '.card-view']) document.querySelectorAll(sel).forEach((e) => e.remove());
+    for (const sel of ['.dialogue', '.reveal', '.cupshow', '.card-view', '.bk-note', '.shift', '.bk-end']) document.querySelectorAll(sel).forEach((e) => e.remove());
   }).catch(() => {});
   await sleep(300);
 }
@@ -98,6 +100,7 @@ await ev(async () => {
   state.cards.starter = true;
 });
 
+if (PART !== 'meetings') {
 // ---- 1. every place, day and night ---------------------------------------------------------------------------
 const places = await ev(async () => { const { ROOMS } = await import('/src/data/rooms.js'); return Object.keys(ROOMS); });
 for (const pl of places) {
@@ -243,12 +246,16 @@ await S('card_reveal_all', async () => {
 }, { wait: 600 });
 await ev(() => document.querySelectorAll('.card-view,.reveal').forEach((e) => e.remove()));
 
+}
+
+if (PART !== 'screens') {
 // ---- 8. meetings (each plays once; auto-tap the dialogue so they run to the end) --------------------------------
 const mids = await ev(async () => Object.keys((await import('/src/data/meetings.js')).MEETINGS));
 for (const id of mids) {
-  const zone = await ev(async (i) => (await import('/src/data/meetings.js')).MEETINGS[i].trigger.zone || 'lounge', id);
+  const zone = await ev(async (i) => { const t = (await import('/src/data/meetings.js')).MEETINGS[i].trigger; return t.zone || (t.gate ? 'park' : 'lounge'); }, id);   // the shut gate is in the park, the TV in the lounge
   await S(`meeting_${id}`, async () => {
-    await ev(async (i) => { const { state } = await import('/src/core/state.js'); state.meetings.done = state.meetings.done.filter((m) => m !== i); }, id);
+    await ev(async (i) => { const { state } = await import('/src/core/state.js'); const { MEETINGS } = await import('/src/data/meetings.js');
+      state.meetings.done = state.meetings.done.filter((m) => m !== i); state.friends[MEETINGS[i].who].met = false; }, id);   // a friend she knows is never met twice
     await goTo(zone, 17.5 * 60);
     await ev((i) => { window.__lara.scenes.room().meetings.run(i); }, id);
     for (let t = 0; t < 60; t++) {
@@ -270,11 +277,13 @@ for (const id of mids) {
   await sleep(1200);
 }
 
+}
+
 // ---- 9. the pictures the dock icons and need rings use, one last look at the HUD in the park at night ------------
 await S('park_night_dock', async () => { await goTo('park', 22 * 60); });
 await S('circus_gate_dock', async () => { await goTo('circus_gate', 20 * 60); });
 
-fs.writeFileSync('dist/trace_raw.json', JSON.stringify({ seen: [...seen.keys()], steps: bySteps, problems, errors: [...new Set(errors)], notFound: [...new Set(notFound)], shots: n }));
+fs.writeFileSync(`dist/trace_raw${PART === 'all' ? '' : `_${PART}`}.json`, JSON.stringify({ seen: [...seen.keys()], steps: bySteps, problems, errors: [...new Set(errors)], notFound: [...new Set(notFound)], shots: n }));
 
 // ---- compare with the manifest and the source text ----------------------------------------------------------------
 const manifestText = fs.readFileSync('assets/manifest.js', 'utf8');
@@ -295,7 +304,7 @@ const mention = (name) => new RegExp(`(^|[^A-Za-z0-9_])${esc(name)}($|[^A-Za-z0-
 const named = (group, name) => new RegExp(`${group}/${esc(name)}(?![A-Za-z0-9_])`).test(text) || (group === 'fx' && new RegExp(`['"\`]${esc(name)}['"\`]`).test(text));
 
 const rows = all.map((a) => ({ ...a, loaded: loaded.has(a.file), named: named(a.group, a.name), mention: mention(a.name) }));
-fs.writeFileSync('dist/trace.json', JSON.stringify({ at: new Date().toISOString(), counts: { manifest: rows.length, loaded: rows.filter((r) => r.loaded).length }, rows, steps: bySteps, problems, errors: [...new Set(errors)], notFound: [...new Set(notFound)], shots: n }, null, 1));
+fs.writeFileSync(`dist/trace${PART === 'all' ? '' : `_${PART}`}.json`, JSON.stringify({ at: new Date().toISOString(), counts: { manifest: rows.length, loaded: rows.filter((r) => r.loaded).length }, rows, steps: bySteps, problems, errors: [...new Set(errors)], notFound: [...new Set(notFound)], shots: n }, null, 1));
 console.log(`manifest ${rows.length} images | loaded in tour ${rows.filter((r) => r.loaded).length} | never loaded ${rows.filter((r) => !r.loaded).length} (named in src: ${rows.filter((r) => !r.loaded && r.named).length}, not named: ${rows.filter((r) => !r.loaded && !r.named).length})`);
 console.log(`screens ${n} | step problems ${problems.length} | console errors ${new Set(errors).size} | 404s ${new Set(notFound).size}`);
 for (const p of problems) console.log('  problem:', p);
