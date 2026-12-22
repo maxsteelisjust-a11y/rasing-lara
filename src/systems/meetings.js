@@ -1,7 +1,8 @@
 // Meeting events (DESIGN §7.1, data/meetings.js): which meetings are waiting and whether their trigger is met, and what
 // happens once one has played: the visitor is unlocked (they start visiting from today or tomorrow), a first heart, a few
 // coins, their home pinned on the Map, a diary line. Each meeting plays once; one that is due waits until Daddy gets there.
-// Saved in state.meetings ({ done: [ids] }).
+// A meeting in state.meetings.again plays once more for a save that already knows its visitor: same scene, no second reward.
+// Saved in state.meetings ({ done: [ids], again: [ids] }).
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
@@ -13,10 +14,12 @@ import { isOn, liveIds } from '../core/content.js';
 
 export const meetings = {
   isDone(id) { return state.meetings.done.includes(id); },
+  isAgain(id) { return state.meetings.again.includes(id); },
 
-  /** Meetings that can still happen (not played, not locked, their visitor not met another way). */
+  /** Meetings that can still happen (not played and their visitor not met another way, or owed once more; never a locked one). */
   waiting() {
-    return liveIds(MEETINGS).filter((id) => !MEETINGS[id].locked && isOn(VISITORS[MEETINGS[id].who]) && !this.isDone(id) && !state.friends[MEETINGS[id].who]?.met);
+    return liveIds(MEETINGS).filter((id) => !MEETINGS[id].locked && isOn(VISITORS[MEETINGS[id].who])
+      && (this.isAgain(id) || (!this.isDone(id) && !state.friends[MEETINGS[id].who]?.met)));
   },
 
   /** True when every condition of the trigger holds. ctx = { place, gate, prop } for the moment being checked. */
@@ -40,10 +43,20 @@ export const meetings = {
   /** The meeting tapping this furniture action starts, if any. */
   forProp(tap, place) { return this.waiting().find((id) => MEETINGS[id].trigger.prop && this.ready(id, { place, prop: tap })) || null; },
 
-  /** The scene has played: apply its result. Returns { coins, scenes } (scenes = heart scenes reached, rare at 1 heart). */
+  /** Their first quest starts by itself (result.quest). */
+  startQuest(who) { if (friends.questState(who) === 'new') friends.accept(who); },
+
+  /** The scene has played: apply its result. Returns { coins, scenes, again } (scenes = heart scenes reached, rare at 1 heart). */
   finish(id) {
-    if (this.isDone(id)) return { coins: 0, scenes: [] };
     const m = MEETINGS[id], r = m.result || {};
+    if (this.isAgain(id)) {
+      state.meetings.again = state.meetings.again.filter((x) => x !== id);
+      if (r.quest) this.startQuest(m.who);
+      bus.emit('meeting:done', { id, note: m.again.note });
+      bus.emit('save:now');
+      return { coins: 0, scenes: [], again: true };
+    }
+    if (this.isDone(id)) return { coins: 0, scenes: [] };
     state.meetings.done.push(id);
     const scenes = [];
     for (const who of [r.unlock, r.also].filter(Boolean)) {
@@ -55,6 +68,7 @@ export const meetings = {
     }
     if (r.coins) wallet.earn(r.coins);
     if (r.acc && !state.bag.accessories.includes(r.acc)) state.bag.accessories.push(r.acc);
+    if (r.quest) this.startQuest(m.who);
     bus.emit('meeting:done', { id, note: r.note });
     bus.emit('save:now');
     return { coins: r.coins || 0, scenes };

@@ -3,6 +3,7 @@
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
 // Checks: ids exist · duel decks legal, every visitor has a battle deck and banter, every card effect and word known to the duel engine, table mats + duel icons · every friend card has an effect and lines of its own, every rarity a reveal, Friend Packs keep their promises (2000 are rolled) · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
+// town guests (docs/TOWN_PLAN.md §4): a fresh save lets nobody in, town hours never meet park / circus hours, no line names a friend Lara may not have met ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -23,7 +24,11 @@ const { MOMENTS, LINE_MAX, BLOCK_MOMENT } = await load('src/data/cardMoments.js'
 const { REVEAL, PACK } = await load('src/data/reveals.js');
 const { packs } = await load('src/systems/packs.js');
 const { VISITORS } = await load('src/data/visitors.js');
-const { MEETINGS } = await load('src/data/meetings.js');
+const { MEETINGS, QUEST_SCENES } = await load('src/data/meetings.js');
+const { GUESTS, GUESTS_PER_SHIFT } = await load('src/data/guests.js');
+const { QUEST_ITEMS } = await load('src/data/questItems.js');
+const { guests } = await load('src/systems/guests.js');
+const { state, freshState, replaceState } = await load('src/core/state.js');
 const { ZONES } = await load('src/data/zones.js');
 const { CUPS } = await load('src/data/cups.js');
 const { CIRCUS_CUPS } = await load('src/data/circusCups.js');
@@ -105,10 +110,10 @@ for (const { q } of quests) if (q.need?.give) {
 const wordCount = (l) => l.trim().split(/\s+/).filter((w) => w !== '/').length;
 for (const [vid, v] of Object.entries(VISITORS)) {
   const pools = { liked: v.likes, disliked: v.dislikes, ok: Object.keys(FOODS).filter((f) => !v.likes.includes(f) && !v.dislikes.includes(f)) };
-  for (const [pool, foods] of Object.entries(pools)) for (const line of v.lines[pool] || []) for (const [fid, f] of Object.entries(FOODS)) {
+  for (const [pool, foods] of Object.entries(pools)) for (const line of (v.lines[pool] || []).map((l) => l.text ?? l)) for (const [fid, f] of Object.entries(FOODS)) {
     if (new RegExp(`\\b${f.name.toLowerCase()}s?\\b`).test(line.toLowerCase()) && !(foods.length === 1 && foods[0] === fid)) { err(`visitor ${vid} "${pool}" gift line names "${f.name}", but not every food in that pool is one: "${line}"`); break; }
   }
-  const spoken = [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done])];
+  const spoken = [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done])].map((l) => l.text ?? l);
   for (const l of spoken) if (wordCount(l) > 12) err(`visitor ${vid}: line is over 12 words (${wordCount(l)}): "${l}"`);
 }
 
@@ -161,6 +166,58 @@ for (const [id, t] of liveEntries(TOYS)) if (t.quest && !t.pending) {
 // ---- 6. quests ask only for what can be had ---------------------------------------------------------------------
 for (const { q } of quests) if (q.need?.give && !ECONOMY.prices[q.need.give]) err(`quest ${q.id} asks for "${q.need.give}", which the Market does not sell`);
 for (const [id, v] of liveEntries(VISITORS)) for (const f of [...(v.likes || [])]) if (FOODS[f] && !ECONOMY.prices[f]) err(`visitor ${id} likes "${f}", which the Market does not sell`);
+
+for (const { q, on } of quests) {
+  if (q.after && !MEETINGS[q.after]) err(`quest ${q.id} waits for meeting "${q.after}", which does not exist`);
+  if (q.found && !QUEST_SCENES[q.found]) err(`quest ${q.id} plays scene "${q.found}", which does not exist`);
+  if (!q.need?.find) continue;
+  if (!QUEST_ITEMS[q.need.find]) { err(`quest ${q.id} asks to find "${q.need.find}", which is not in data/questItems.js`); continue; }
+  const zones = Object.entries(ZONES).filter(([, z]) => (z.finds?.[q.need.find]?.length || 0) >= q.need.count);
+  if (!zones.length) err(`quest ${q.id} needs ${q.need.count} ${q.need.find}, but no zone has that many spots for them`);
+  else if (on && !zones.some(([, z]) => isOn(z))) err(`quest ${q.id} (live): the zone its things lie in is off`);
+}
+for (const [id, item] of Object.entries(QUEST_ITEMS)) if (item.img) art(`quest item ${id}`, item.img);
+for (const [id, s] of Object.entries(QUEST_SCENES)) point(`quest scene ${id}`, 'visitor', VISITORS, s.who);
+
+// ---- 6b. town guests: nobody before they are earned ------------------------------------------------------------
+const TOWN = ['town'];
+for (const [id, v] of Object.entries(VISITORS)) if (TOWN.includes(v.zone)) err(`visitor ${id} stands in the town by zone: town visitors only come through data/guests.js`);
+for (const [id, g] of Object.entries(GUESTS)) {
+  const v = VISITORS[id];
+  if (!v) { err(`guest "${id}" is not a visitor`); continue; }
+  if (!(g.hours[0] < g.hours[1])) err(`guest ${id}: town hours are backwards`);
+  if (g.hours[0] < v.hours[1] && v.hours[0] < g.hours[1]) err(`guest ${id}: town hours overlap their ${v.zone} hours (they would be in two places)`);
+}
+if (GUESTS_PER_SHIFT !== 2) err('at most 2 visitors may come in one shift');
+replaceState(freshState());
+for (let day = 1; day <= 30; day++) for (let m = 0; m < 24 * 60; m += 30) {
+  state.clock.day = day; state.clock.minutes = m;
+  const early = Object.keys(VISITORS).filter((id) => guests.may(id));
+  if (early.length) { err(`a fresh save lets ${early.join(', ')} into town`); day = 99; break; }
+}
+for (const [id, m] of Object.entries(MEETINGS)) if (m.trigger.zone && TOWN.includes(m.trigger.zone) && m.who !== 'pierrot') err(`meeting ${id}: only Pierrot may first appear in town`);
+
+// A line that names another visitor waits until Lara has met them (`needs`), unless the speaker can only be met after them.
+const NAMES = { gojo: /\bGojo\b/, mahito: /\bMahito\b/, vox: /\bVox\b/, pierrot: /\bPierrot\b/, smg4: /\bSMG4\b/, pomni: /\bPomni\b/, jax: /\bJax\b/, grinch: /\bGrinch\b/, max: /\bMax\b/ };
+for (const id of Object.keys(VISITORS)) if (!NAMES[id]) err(`visitor ${id} has no name pattern in the line-leak check (tools/check_content.mjs)`);
+/** Everyone Lara is sure to know once she knows `who`: their meeting partner and whoever their meeting waits for. */
+function surely(who, out = new Set([who])) {
+  for (const m of Object.values(MEETINGS)) {
+    if (m.who !== who && m.also !== who) continue;
+    for (const other of [m.who, m.also, m.trigger.friend?.id].filter(Boolean)) if (!out.has(other)) { out.add(other); surely(other, out); }
+  }
+  return out;
+}
+function leaks(from, who, lines) {
+  for (const line of lines) {
+    const text = line.text ?? line, known = surely(who);
+    if (line.needs && !VISITORS[line.needs]) err(`${from}: a line needs "${line.needs}", who is not a visitor`);
+    for (const [other, re] of Object.entries(NAMES)) if (re.test(text) && !known.has(other) && line.needs !== other) err(`${from} names ${other} before Lara may have met them (write { text, needs: '${other}' }): "${text}"`);
+  }
+}
+for (const [vid, v] of Object.entries(VISITORS)) leaks(`visitor ${vid}`, vid, [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.hint, q.nudge].filter(Boolean))]);
+for (const [vid, pools] of Object.entries(BANTER)) leaks(`banter ${vid}`, vid, Object.values(pools).flat());
+for (const [cid, m] of Object.entries(MOMENTS)) if (VISITORS[cid]) leaks(`card moment ${cid}`, cid, m.lines || []);
 
 // ---- 7. no shared ids -------------------------------------------------------------------------------------------
 const seen = {};

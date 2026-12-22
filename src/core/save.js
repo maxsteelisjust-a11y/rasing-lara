@@ -203,6 +203,15 @@ const MIGRATIONS = {
     d.version = 23;
     return d;
   },
+  // v24: the town. Pierrot's first meeting moved there: a save that already knows him keeps everything (hearts, cards, the circus)
+  // and sees the town scene once, as the goose coming back.
+  23: (d) => {
+    const done = d.meetings?.done || [];
+    const known = !!d.friends?.pierrot?.met || done.includes('pierrot');
+    d.meetings = { done: known && !done.includes('pierrot') ? [...done, 'pierrot'] : done, again: known ? ['pierrot'] : [] };
+    d.version = 24;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -235,10 +244,12 @@ function sanitize() {
     if (!Number.isFinite(f.points) || f.points < 0) f.points = 0;
     if (!Number.isFinite(f.quest) || f.quest < 0) f.quest = 0;
     if (!Array.isArray(f.scenes)) f.scenes = [];
+    f.questFound = Array.isArray(f.questFound) ? [...new Set(f.questFound.filter(Number.isInteger))] : [];
     if (!isObj(f.given)) f.given = {};
   }
   if (!Number.isFinite(state.stats.digs)) state.stats.digs = 0;
   state.meetings.done = [...new Set((Array.isArray(state.meetings.done) ? state.meetings.done : []).filter((id) => MEETINGS[id]))];
+  state.meetings.again = (Array.isArray(state.meetings.again) ? state.meetings.again : []).filter((id) => MEETINGS[id]?.again && state.meetings.done.includes(id));
   for (const [id, v] of Object.entries(state.lara.toyLove)) if (!TOYS[id] || !Number.isFinite(v)) delete state.lara.toyLove[id];
   state.lara.lightsOut = state.lara.lightsOut === true;
   state.memories = (Array.isArray(state.memories) ? state.memories : []).filter((m) => isObj(m) && DREAMS[m.id] && Number.isFinite(m.day)).slice(0, MEMORY_KEEP);

@@ -1,6 +1,7 @@
 # Town street + bakery interior — owner selection (22 Dec 2026)
 
-Four high-quality WebP sources, exactly **1080 × 2400**, day and night pairs. Art only, ready for Claude to process; no labels are baked in.
+Four high-quality WebP sources, exactly **1080 × 2400**, day and night pairs. Art only; no labels are baked in.
+**22 Dec 2026 (Claude, T1):** the street pair is in the game (`assets/rooms/town_day|night.webp`). **The bakery pair stays here for T2.**
 
 - `town_street_day.webp`, `town_street_night.webp`: the owner's selected first exterior drawing, with pink bakery (left), lilac bow/clothes shop (middle), shuttered shop (right), and the original right-edge park path. Later layout experiments are deliberately excluded.
 - `bakery_day.webp`, `bakery_night.webp`: original counter layout with three cosy pendant lamps instead of spotlights, a garden view through the window, and the open doorway showing the shopping street. Matching day/night layout.

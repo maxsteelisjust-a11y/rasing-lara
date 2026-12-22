@@ -14,6 +14,9 @@ import { battleButton, battleTaps } from './battlePage.js';
 const face = (v, mood) => (v.head && info(`${v.head}_${mood}`) ? `${v.head}_${mood}` : v.portrait);   // dialogue head, else the portrait
 const time = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
+/** Their next quest is held back by a scene still to be seen (quest `after`). */
+const waits = (v, f) => { const after = v.quests?.[f.quest]?.after; return !!after && (meetings.isAgain(after) || !meetings.isDone(after)); };
+
 export function friendsPage(el) {
   el.innerHTML = `<h3>💌 Lara’s friends</h3>${liveEntries(VISITORS).map(([id, v]) => {
     const f = friends.of(id), h = friends.hearts(id), q = friends.quest(id), qs = friends.questState(id);
@@ -27,7 +30,8 @@ export function friendsPage(el) {
         <i class="bar"><u style="width:${Math.round(friends.toNext(id) * 100)}%"></u></i>
         <p>${where}</p>${starts}
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
-        ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>` : '<p class="quest">📜 All quests done for now ✨</p>'}
+        ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>`
+          : `<p class="quest">📜 ${waits(v, f) ? meetings.hintFor(id) : 'All quests done for now ✨'}</p>`}
         ${battles.blocked(id) ? '' : battleButton(id, '⚔️ Card battle')}
       </div></div>`;
   }).join('')}

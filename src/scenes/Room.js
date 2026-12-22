@@ -2,7 +2,7 @@
 // (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
-// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js; meeting events in meetingScene.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
+// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -20,6 +20,7 @@ import { NeedBubble } from './needBubble.js';
 import { DigSpots, DIG_IMAGES } from './digSpots.js';
 import { Visitors, visitorImages } from './visitors.js';
 import { MeetingScenes } from './meetingScene.js';
+import { QuestItems, itemImages } from './questItems.js';
 import { STEER } from '../data/behaviours.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
@@ -54,7 +55,7 @@ export class RoomScene extends Phaser.Scene {
 
   preload() {
     const toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null)).filter(Boolean);
-    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place)]);
+    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place), ...itemImages(this.room)]);
   }
 
   create() {
@@ -67,6 +68,7 @@ export class RoomScene extends Phaser.Scene {
     this.digs = new DigSpots(this);
     this.visitors = new Visitors(this);
     this.meetings = new MeetingScenes(this);
+    this.questItems = new QuestItems(this);
 
     const start = state.place === this.place && !this.enter ? state.lara : r.home;
     const way = this.enter && this.exits.entry({ ...this.enter, y: state.lara.y });

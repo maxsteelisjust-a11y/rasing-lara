@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Town T1: the town street
+Did: saved the owner's `docs/TOWN_PLAN.md` and built step T1. Town street from Astra's art (opens day 3 + Sit; the park sign says why it is shut; way back = the moon arch or the Park sign on the right). Pierrot's meeting is now there and silent: flyer, goose (HONK.), bark, one-tap plaster, he backs into a lamp post. Quest 1 "Lost flyers" (new `find` need) starts after the scene, he counts them on the spot, 25 coins, 2 hearts opens the circus. Guest rule + checks + test, Mahito/SMG4 name leaks fixed, three CHARACTERS fixes, DESIGN 6.1 / 7.1 / 15. Save v24.
+Tested: content checker, guest test, duel test, save migration (new v24 cases); played start to finish at 360x820 and 412x880; old-save replay, hand-in after a restart, shut Map card. 0 errors. Not tried on a real phone.
+Open: his everyday park lines still have some soft words (the plan says his first words come in quest 2): ask the owner. "Help?" and "Thank you, little star" left the scene; use them in T4. Town hours and bakery stars do nothing until T2 (no stars yet = no guests). The dock's Arena slot became Visitors.
+For Astra: art batches B and C next (ART_WISHLIST "Town"); flyer, plaster and lamp post are drawn placeholders.
+Art needed: batches B and C, a town lamp post.
+
 ## 2026-12-22 · Astra · Town street and bakery backgrounds
 Did: staged the owner-selected first town street day/night pair, and the bakery day/night pair revised with three warm glass pendant lights and a garden view at the window, while the open doorway still looks out to the street.
 Tested: visually checked the four source drawings and verified 1080×2400 WebP dimensions and Git blob hashes. Art only; not run in-game.

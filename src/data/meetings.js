@@ -8,6 +8,8 @@
 //     and tapping it starts the scene), gate (Lara was stopped at the exit to this place), prop (Daddy tapped this
 //     furniture action, e.g. 'tv'), friend ({ id, hearts }: another visitor's friendship).
 //   (the Moonlit Circus is a place that opens: data/zones.js `opens`, systems/places.js; its pin shows what to do until then)
+//   auto = it starts by itself when Lara walks in (no tap on the "!" needed). again = { title, note }: what a save that already
+//   knew the visitor is shown, once (state.meetings.again).
 //   steps = the little scene, in order:
 //     { prop, state }             a furniture piece shows one of its states (data/furniture.js `states`; state null = normal again)
 //     { actor, sprite, at, fx }   someone appears (sprite = a visitors.js sprite name; the goose = ACTORS below)
@@ -18,8 +20,17 @@
 //     { move: actor, to: [x, y], ms }   an actor hops / walks to a spot
 //     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her)
 //     { wait: ms }
+//     { mime: actor, show, ms }   a picture bubble over someone who doesn't talk      { shout: word, sub, ms }  big lettering
+//     { hold: actor, item }       they hold a lost thing (data/questItems.js) out; { drop: actor } puts it away
+//     { hand: actor, item }       it floats over to Lara                               { papers: [x, y], n }     flyers scatter
+//     { sting: actor }            a sore red finger and stars                          { bonk: actor }           walks into something
+//     { post: [x, y] }            a lamp post to walk into (drawn here until its art exists)
+//     { offer: actor, icon, tip } Daddy taps once to give them something
+//     { leave, ..., carry: item } takes one along                                      backwards: true           faces away from the way they go
 //   result = { unlock (visitor), acc (an accessory id given with it), from: 'today' | 'tomorrow' (when they start visiting), points (a first heart), coins,
-//     home (a HOMES id: their place, pinned on the Map), note (diary line) }.
+//     home (a HOMES id: their place, pinned on the Map), quest (true = their first quest starts at once), note (diary line) }.
+// QUEST_SCENES: the little scene a quest plays where its last lost thing is found (quest `found`), then it is handed in right there.
+//   who = the visitor; an actor's at: 'beside' = next to Lara.
 // HOMES: each visitor's home zone. zone = the place it is in (null = not built yet: the Map shows it as "soon"),
 //   spot = where Lara arrives when Daddy jumps there from the Map.
 // ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left.
@@ -38,6 +49,24 @@ export const HOMES = {
 export const ACTORS = {
   tree:  { size: 1.5, sprites: { idle: 'furniture/planter67_light2' } },   // the stolen Christmas tree: PLACEHOLDER picture until Christmas art exists
   goose: { size: 0.75, sprites: { honk: 'visitors/goose_honk', waddle: 'visitors/goose_waddle' } },
+};
+
+export const QUEST_SCENES = {
+  pierrot_count: {
+    who: 'pierrot',
+    steps: [
+      { actor: 'pierrot', sprite: 'surprised', at: 'beside', fx: 'magic_twinkle' },
+      { lara: 'tilt', ms: 600, line: '?' },
+      { sprite: { actor: 'pierrot', name: 'gift' } },
+      { mime: 'pierrot', show: '📄 1', ms: 650 },
+      { mime: 'pierrot', show: '📄 2', ms: 650 },
+      { mime: 'pierrot', show: '📄 3', ms: 650 },
+      { mime: 'pierrot', show: '📄 4 ✨', ms: 1100 },
+      { mime: 'pierrot', show: '🐾 1 2 3 4', ms: 1800 },
+      { sprite: { actor: 'pierrot', name: 'celebrate' } },
+      { lara: 'happy', ms: 700, line: 'Woof!' },
+    ],
+  },
 };
 
 export const TV_SHOWS = ['📺 A cooking show. Lara drools a little.', '📺 Cartoon puppies! Lara tilts her head.', '📺 The weather: sunny, with a chance of treats.',
@@ -92,23 +121,50 @@ export const MEETINGS = {
     result: { unlock: 'vox', from: 'tomorrow', points: 10, coins: 15, home: 'lara_live', note: 'Vox appeared on the lounge TV! He will be in the park from tomorrow.' },
   },
 
-  // Stand-in until the town exists (DESIGN §7.1): at the park's back gate instead of in town. The goose is a placeholder.
+  // Pierrot, on Lara's way to work (docs/TOWN_PLAN.md §3): in the town the first time she walks in. He says not one word here: only
+  // pantomime and picture bubbles. A save that met him before the town existed (state.meetings.again) sees it once as `again`.
   pierrot: {
-    who: 'pierrot', kind: 'event', hint: 'Something is honking near the park gate…', at: [450, 760],
-    trigger: { zone: 'park', day: 3 },
+    who: 'pierrot', kind: 'event', hint: 'Something is honking in town…', at: [330, 860], auto: true,
+    trigger: { zone: 'town' },
     steps: [
-      { actor: 'pierrot', sprite: 'idle', at: [410, 770] },
-      { actor: 'goose', sprite: 'honk', at: [500, 790] },
-      { lara: 'tilt', ms: 700, line: 'HONK?' },
-      { say: 'pierrot', lines: ['[surprised] *clutches his hat while the goose honks furiously* 💦', '*looks only at you, hopeful, never blinking* …Help?'] },
-      { walk: [380, 840] },
+      { post: [660, 936] },
+      { actor: 'pierrot', sprite: 'gift', at: [330, 860] },
+      { hold: 'pierrot', item: 'flyer' },
+      { mime: 'pierrot', show: '🎪 🌙 ❓', ms: 1500 },
+      { drop: 'pierrot' },
+      { sprite: { actor: 'pierrot', name: 'wave' } },
+      { lara: 'look', ms: 1500, line: '…?' },
+      { actor: 'goose', sprite: 'honk', at: [60, 880] },
+      { move: 'goose', to: [225, 880], ms: 450 },
+      { papers: [300, 790], n: 7 },
+      { shout: 'HONK.', sub: '[extremely rude]', ms: 1700 },
+      { sprite: { actor: 'pierrot', name: 'shy' } },
+      { mime: 'pierrot', show: '👀 🐶', ms: 1800 },
+      { walk: [470, 900] },
       { bark: 4, at: 'goose', turn: false, tip: 'Tap to bark! Shoo the grumpy goose 🐶' },
       { sprite: { actor: 'goose', name: 'waddle' } },
-      { leave: 'goose', to: [820, 780] },
+      { leave: 'goose', to: [-90, 900], carry: 'flyer' },
+      { sting: 'pierrot' },
+      { sprite: { actor: 'pierrot', name: 'sulk' } },
+      { mime: 'pierrot', show: '☝️ 💫', ms: 1400 },
+      { walk: [450, 892] },
+      { offer: 'pierrot', icon: '🩹', tip: 'Give him a plaster 🩹' },
+      { sprite: { actor: 'pierrot', name: 'surprised' } },
+      { mime: 'pierrot', show: '🩹 …', ms: 2200 },
+      { mime: 'pierrot', show: '🩹 ♥', ms: 1600 },
       { sprite: { actor: 'pierrot', name: 'wave' } },
-      { say: 'pierrot', mood: 'happy', lines: ['*a deep, grateful bow* ✨', '*offers a pretend flower* 🌸 …Thank you, little star.', '*holds your paw and forgets to let go* …Stay?', '*mimes a tent, a moon, one saved seat* 🎪 🌙'] },
+      { wait: 900 },
+      { sprite: { actor: 'pierrot', name: 'gift' } },
+      { hand: 'pierrot', item: 'flyer' },
+      { lara: 'happy', ms: 800, line: 'Woof!' },
+      { sprite: { actor: 'pierrot', name: 'bye' } },
+      { move: 'pierrot', to: [618, 932], ms: 2200, backwards: true },
+      { bonk: 'pierrot' },
+      { mime: 'pierrot', show: '💫 👋', ms: 1300 },
+      { leave: 'pierrot', to: [790, 940], backwards: true },
     ],
-    result: { unlock: 'pierrot', from: 'today', points: 10, coins: 15, home: 'moonlit_circus', note: 'Lara shooed a grumpy goose away from Pierrot. He bowed and called her "little star".' },
+    again: { title: 'The goose is back… 🪿', note: 'The goose is back, and Lara chased it off Pierrot again. He is still admiring the plaster.' },
+    result: { unlock: 'pierrot', from: 'today', points: 10, coins: 15, home: 'moonlit_circus', quest: true, note: 'Lara shooed a rude goose off Pierrot in town and gave him a plaster. He bowed very low and gave her his last flyer.' },
   },
 
   // SMG4: the park buffers (spinning blue ring), Lara barks it back to life (DESIGN §7.1). He is on the scene from the start,

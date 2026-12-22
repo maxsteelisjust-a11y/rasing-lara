@@ -1,19 +1,25 @@
 // Meeting scenes in a room (data/meetings.js, systems/meetings.js): a "!" marks a meeting that is due in this zone (tap
-// it to start), a blocked gate or a tapped TV can start one too. The scene plays its steps: people appear and change
-// pictures, the dialogue panel, Lara poses and trots, and two tiny minigames (a paw-print trail to tap, barking a goose
-// away). A clear layer keeps taps off the room meanwhile. Afterwards the visitor is unlocked (systems/meetings.js).
+// it to start; an `auto` one starts by itself), a blocked gate or a tapped TV can start one too. The scene plays its steps:
+// people appear and change pictures, the dialogue panel, Lara poses and trots, two tiny minigames (a paw-print trail to tap,
+// barking a goose away) and the acting bits of scenes/sceneProps.js. A clear layer keeps taps off the room meanwhile.
+// Afterwards the visitor is unlocked (systems/meetings.js). A quest's `found` scene plays the same way and ends in the hand-in.
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { meetings } from '../systems/meetings.js';
 import { friends } from '../systems/friends.js';
-import { MEETINGS, ACTORS, TV_SHOWS } from '../data/meetings.js';
+import { MEETINGS, ACTORS, TV_SHOWS, QUEST_SCENES } from '../data/meetings.js';
 import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 import { standScale } from './visitors.js';
 import { openPanel, closePanel, say } from '../ui/dialogue.js';
+import { handIn } from '../ui/visitorTalk.js';
+import { sceneProps } from './sceneProps.js';
+import { itemTexture } from './questItems.js';
 import { toast } from '../ui/toast.js';
 
 const CHECK_MS = 3000;
+const AUTO_MS = 1300;       // an `auto` meeting starts once she has walked in
+const BESIDE = 170;         // `at: 'beside'`: this far from Lara
 const HOLD = { meeting: true };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -23,6 +29,7 @@ export class MeetingScenes {
     this.marks = {};          // meeting id → "!" text
     this.actors = {};
     this.running = null;
+    this.autoSet = new Set();   // `auto` meetings already timed to start in this room
     this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => this.sync() });
     const offs = [
       bus.on('gate:blocked', ({ to }) => { const id = meetings.forGate(to, room.place); if (id) this.run(id); }),
@@ -38,6 +45,10 @@ export class MeetingScenes {
     const due = meetings.dueHere(this.room.place), sc = this.room;
     for (const id of Object.keys(this.marks)) if (!due.includes(id)) { this.marks[id].destroy(); delete this.marks[id]; }
     for (const id of due) {
+      if (MEETINGS[id].auto && !this.autoSet.has(id)) {
+        this.autoSet.add(id);
+        sc.time.delayedCall(AUTO_MS, () => { if (!sc.leaving && !sc.brain.sleeping && meetings.dueHere(sc.place).includes(id)) this.run(id); });
+      }
       if (this.marks[id]) continue;
       const [x, y] = MEETINGS[id].at;
       const t = sc.add.text(x, y - 40, '!', { fontFamily: 'Trebuchet MS', fontSize: '40px', fontStyle: 'bold', color: '#ffffff', stroke: '#d9789f', strokeThickness: 9 })
@@ -64,26 +75,50 @@ export class MeetingScenes {
   }
 
   async run(id) {
-    if (this.running || meetings.isDone(id)) return;
-    const sc = this.room, m = MEETINGS[id];
-    this.running = id;
-    sc.visitors?.hush(true);
+    if (this.running || !meetings.waiting().includes(id)) return;
+    const m = MEETINGS[id];
     this.marks[id]?.destroy(); delete this.marks[id];
+    if (meetings.isAgain(id)) toast(m.again.title, 2200);
+    await this.stage(id, m, async () => {
+      const r = meetings.finish(id);
+      const names = [m.who, m.also].filter(Boolean).map((who) => VISITORS[who].name).join(' and ');
+      if (!r.again) toast(`💗 Lara met ${names}! First heart${r.coins ? ` · +${r.coins} 🪙` : ''}`, 2800);
+      const q = m.result?.quest && friends.quest(m.who);
+      if (q) setTimeout(() => toast(`📜 New quest: ${q.title}. ${q.hint}`, 3800), r.again ? 0 : 2900);
+    });
+  }
+
+  /** Everything a quest asks for has been found: its little scene, then the hand-in on the spot. */
+  async playQuest(who) {
+    const q = friends.quest(who), scene = q && QUEST_SCENES[q.found];
+    if (this.running || !scene || friends.questState(who) !== 'ready' || this.room.brain.sleeping) return;
+    await this.stage(q.found, scene, async () => {
+      const v = VISITORS[who];
+      openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(who), max: FRIENDSHIP.max });
+      await handIn(who, () => this.clearLayer());   // a card reveal needs the screen to itself
+    });
+  }
+
+  clearLayer() { this.layer?.remove(); this.layer = null; }
+
+  /** Play a scene's steps with the room held still, then `after`. Leaving the room in the middle drops it (it stays due). */
+  async stage(key, scene, after) {
+    const sc = this.room;
+    this.running = key;
+    sc.visitors?.hush(true);
     this.layer = document.createElement('div');
     this.layer.className = 'cutscene';
     document.getElementById('app').appendChild(this.layer);
     sc.brain.setPlan([{ pose: 'idle', ms: 1e9 }], HOLD);
     try {
-      await ensure(sc, this.imagesOf(m));
-      for (const step of m.steps) { if (!sc.sys.isActive()) return; await this.step(step); }
-      const r = meetings.finish(id);
-      const names = [m.who, m.also].filter(Boolean).map((id) => VISITORS[id].name).join(' and ');
-      toast(`💗 Lara met ${names}! First heart${r.coins ? ` · +${r.coins} 🪙` : ''}`, 2800);
+      await ensure(sc, this.imagesOf(scene));
+      for (const step of scene.steps) { if (!sc.sys.isActive()) return; await this.step(step); }
+      await after();
     } finally {
-      this.layer?.remove(); this.layer = null;
+      this.clearLayer();
       closePanel();
-      for (const s of m.steps) if (s.prop) sc.props.setState(s.prop, null);
-      for (const [key, a] of Object.entries(this.actors)) { delete this.actors[key]; sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() }); }
+      for (const s of scene.steps) if (s.prop) sc.props.setState(s.prop, null);
+      for (const [name, a] of Object.entries(this.actors)) { delete this.actors[name]; a.getData('held')?.destroy(); sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() }); }
       if (sc.brain.busyWith(HOLD)) sc.brain.setPlan([{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 2000 }]);
       this.running = null;
       sc.visitors?.hush(false);
@@ -100,8 +135,11 @@ export class MeetingScenes {
 
   async step(s) {
     const sc = this.room, L = sc.lara;
-    if (s.actor) {
-      const [x, y] = s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
+    const act = Object.keys(sceneProps).find((k) => k in s);
+    if (act) {
+      await sceneProps[act](this, s);
+    } else if (s.actor) {
+      const [x, y] = s.at === 'beside' ? this.besideLara() : s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
       img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), img, y)).setTint(sc.props.tintColor ?? 0xffffff);
       img.setData('size', this.sizeOf(s.actor, s));
       this.actors[s.actor] = img;
@@ -116,7 +154,7 @@ export class MeetingScenes {
       const a = this.actors[s.move];
       if (!a) return;
       const [x, y] = s.to, size = a.getData('size'), ms = s.ms ?? 900;
-      a.setFlipX(x > a.x);
+      a.setFlipX(s.backwards ? x < a.x : x > a.x);
       sc.tweens.add({ targets: a, x, y, duration: ms, ease: 'Quad.easeIn', onUpdate: () => { a.setDepth(FLOOR_DEPTH + a.y); a.setScale(this.scaleOf(s.move, size, a, a.y)); } });
       await wait(ms + 80);
     } else if (s.leave) {
@@ -124,7 +162,12 @@ export class MeetingScenes {
       if (!a) return;
       delete this.actors[s.leave];
       if (s.fx) sc.fx(s.fx, { x: a.x, y: a.y - a.displayHeight * 0.5 }, 1.4);
-      if (s.to) a.setFlipX(s.to[0] > a.x);
+      if (s.to) a.setFlipX(s.backwards ? s.to[0] < a.x : s.to[0] > a.x);
+      if (s.carry) {   // takes one along, out of spite
+        const item = sc.add.image(a.x, a.y - a.displayHeight * 0.55, itemTexture(sc, s.carry)).setDepth(a.depth + 1).setAngle(20);
+        item.setScale((a.displayHeight * 0.34) / item.width);
+        sc.tweens.add({ targets: item, x: item.x + (s.to[0] - a.x), y: item.y + (s.to[1] - a.y), alpha: 0, duration: 1300, onComplete: () => item.destroy() });
+      }
       sc.tweens.add({ targets: a, x: s.to?.[0] ?? a.x, y: s.to?.[1] ?? a.y, alpha: 0, duration: s.to ? 1300 : 500, onComplete: () => a.destroy() });
       await wait(s.to ? 900 : 500);
     } else if (s.prop) {
@@ -152,6 +195,13 @@ export class MeetingScenes {
     } else if (s.wait) {
       await wait(s.wait);
     }
+  }
+
+  /** A free spot next to her, on the side with more room. */
+  besideLara() {
+    const L = this.room.lara, p = this.room.clampToFloor({ x: L.x + (L.x > 360 ? -BESIDE : BESIDE), y: L.y });
+    L.face(p.x - L.x);
+    return [p.x, p.y];
   }
 
   /** Lara trots to p; resolves when she is there (or after a while, whatever happens). */

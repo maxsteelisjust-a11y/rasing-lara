@@ -41,3 +41,8 @@
 .cutscene .pawmark.found{opacity:.35;animation:none}
 .cutscene .cuetip{position:absolute;left:50%;top:22%;transform:translateX(-50%);margin:0;background:#fff7fbee;border:2px solid var(--pink);border-radius:18px;
   padding:8px 16px;font-weight:800;color:var(--plum);box-shadow:var(--shadow);white-space:nowrap;animation:digpulse 1s ease-in-out infinite}
+/* big comic lettering in a scene (HONK.) */
+.cutscene .shout{position:absolute;left:50%;top:24%;transform:translateX(-50%) rotate(-5deg);display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:shoutin .28s cubic-bezier(.2,2,.5,1) both}
+.cutscene .shout b{font-size:64px;line-height:1;color:#fff;-webkit-text-stroke:10px var(--plum);paint-order:stroke fill;letter-spacing:1px}
+.cutscene .shout small{margin-top:4px;background:#fff7fbee;border:2px solid var(--pink);border-radius:12px;padding:2px 10px;font-size:14px;font-weight:800;color:var(--plum);white-space:nowrap}
+@keyframes shoutin{from{opacity:0;scale:.3}}

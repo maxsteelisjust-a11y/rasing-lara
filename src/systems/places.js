@@ -1,14 +1,30 @@
-// Places that must be earned (data/zones.js `opens`): the Moonlit Circus opens once Pierrot is a good friend. One answer for the
-// way in (ui of the exits), the Map pin and the Friends' places: is it open, and what does it say while it is shut.
+// Places that must be earned (data/zones.js `opens`): the town needs a few days and a Sit, the Moonlit Circus opens once
+// Pierrot is a good friend. One answer for the way in (scenes/roomExits.js), the Map card and pin and the Friends' places:
+// is it open, and what does it say while it is shut.
 import { ROOMS } from '../data/rooms.js';
+import { state } from '../core/state.js';
 import { friends } from './friends.js';
+import { skills } from './skills.js';
+
+const has = {
+  friend: (f) => friends.hearts(f.id) >= f.hearts,
+  day: (d) => state.clock.day >= d,
+  skill: (s) => skills.meets(s),
+};
+const missing = (o) => Object.keys(has).filter((k) => o[k] && !has[k](o[k]));
 
 export const places = {
   /** True when nothing stops Daddy going there. */
   open(id) {
     const o = ROOMS[id]?.opens;
-    return !o || (!o.friend || friends.hearts(o.friend.id) >= o.friend.hearts);
+    return !o || !missing(o).length;
   },
   /** What the way there says while it is shut (empty when open). */
-  lockText(id) { return this.open(id) ? '' : ROOMS[id].opens.text; },
+  lockText(id) {
+    if (this.open(id)) return '';
+    const o = ROOMS[id].opens;
+    return o.early && missing(o).every((k) => k === 'day') ? o.early : o.text;
+  },
+  /** True while the way in should not even show. */
+  hidden(id) { return !!ROOMS[id]?.opens?.secret && !this.open(id); },
 };

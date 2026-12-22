@@ -37,8 +37,8 @@ function hold(on) {
 }
 
 /** Play every heart scene reached (several if more than one heart came at once), then show all their gifts together.
- *  Returns true when a reveal took over the screen (the talk ends there). */
-async function scenesOf(id, list) {
+ *  Returns true when a reveal took over the screen (the talk ends there; `before` runs just before it). */
+async function scenesOf(id, list, before) {
   const finds = [];
   for (const s of list) {
     await say(s.lines, MOODS.heart);
@@ -47,6 +47,7 @@ async function scenesOf(id, list) {
   }
   if (!finds.length) return false;
   closePanel();
+  before?.();
   bus.emit('finds:show', finds);
   return true;
 }
@@ -54,6 +55,20 @@ async function scenesOf(id, list) {
 function panelFor(id) {
   const v = VISITORS[id];
   openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(id), max: FRIENDSHIP.max });
+}
+
+/** A finished quest is handed in (from the talk, or at the end of its `found` scene): thanks, reward, heart scenes.
+ *  The dialogue panel must be open. Returns true when a card reveal took over the screen. */
+export async function handIn(id, before) {
+  const v = VISITORS[id], room = scenes.room(), title = friends.quest(id).title;
+  room?.visitors.pose(id, 'done', 2200);
+  const r = friends.complete(id);
+  await say(r.lines, MOODS.done);
+  if (r.rewardText) toast(`📜 ${title} done! ${r.rewardText}`, 2800);
+  addNote('📜', `${v.name}'s quest "${title}" is done. ${r.rewardText}`);
+  setHearts(friends.hearts(id), FRIENDSHIP.max);
+  room?.visitors.sync();
+  return scenesOf(id, r.scenes, before);
 }
 
 // ---- card battles (ui/duelMenu.js) ----
@@ -144,17 +159,8 @@ async function talk(id) {
           const yes = await choose([{ id: 'yes', label: '✨ Okay!', hot: true }, { id: 'no', label: 'Maybe later' }]);
           if (yes === 'yes') { friends.accept(id); toast(`📜 New quest: ${q.title}`, 2200); room?.visitors.sync(); }
         } else if (qs === 'active') {
-          await say([q.hint], MOODS.hint);
-        } else {
-          room?.visitors.pose(id, 'done', 2200);
-          const r = friends.complete(id);
-          await say(r.lines, MOODS.done);
-          if (r.rewardText) toast(`📜 ${q.title} done! ${r.rewardText}`, 2800);
-          addNote('📜', `${v.name}'s quest "${q.title}" is done. ${r.rewardText}`);
-          setHearts(friends.hearts(id), FRIENDSHIP.max);
-          room?.visitors.sync();
-          if (await scenesOf(id, r.scenes)) return;
-        }
+          await say([q.nudge || q.hint], MOODS.hint);
+        } else if (await handIn(id)) return;
       }
     }
   } finally {

@@ -173,4 +173,4 @@ export const ROOMS = { ...HOUSE_ROOMS, ...ZONES };
 export const OUTSIDE = liveIds(ZONES).filter((id) => ZONES[id].map !== false);
 
 // Places that are not built yet: what the way there says.
-export const SOON = { town: 'The town opens soon 🛍️', meadow: 'The meadow opens soon 🌼' };
+export const SOON = { meadow: 'The meadow opens soon 🌼' };

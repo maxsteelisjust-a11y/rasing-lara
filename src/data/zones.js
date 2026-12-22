@@ -8,12 +8,16 @@
 //   exits: left / right as in rooms.js; `down` = a sign at the bottom edge, tap only (sign = where it floats, spot = where
 //     she stands). `gate` = { skill, level, later } from data/skills.js: shut until Lara has it ("Lara needs Track 2"; `later` is said instead while that skill cannot be trained yet);
 //     a place not built yet uses SOON in rooms.js.
-//   opens = a place that is shut until Daddy has earned it: { friend: { id, hearts }, text } (systems/places.js; its way in stays
-//     hidden and the Map pin says `text` until then).   map: false = not listed as a card on the Map (a Friends' place pin goes there).
+//   opens = a place that is shut until Daddy has earned it (systems/places.js): any of friend: { id, hearts }, day (from this game
+//     day), skill: { skill, level }; text = what the way there and the Map say while it is shut (early = said instead when only the
+//     day is missing), secret = the way in stays hidden until then, appear = said when a friend's hearts open it.
+//   finds = where a quest's lost things lie, per item (data/questItems.js): { flyer: [[x, y], ...] } (scenes/questItems.js).
+//   map: false = not listed as a card on the Map (a Friends' place pin goes there).
 //   sky = { night, tint }: one fixed lighting instead of the day/night clock (the Moonlit Circus art is already lit; night only
 //     decides how much the lantern glows show).   exits other than left / right / down are tap-only: sign = where it floats,
 //     door = a doorway drawn in the art that can be tapped, spot = where she stands to go through.
 // Park art: portrait 1080×2400 shown 720×1600. Town path leaves left (y≈690), meadow path right (y≈690), the open back arch leads to the circus, the home path is at the bottom centre.
+// Town art: bakery left, Bow Shop middle, the shuttered third shop right; the path to the park leaves on the right, under the moon arch.
 export const ZONES = {
   park: {
     name: 'Park', icon: '🌳',
@@ -49,6 +53,33 @@ export const ZONES = {
     },
   },
 
+  // The town street (docs/TOWN_PLAN.md). The shops are painted: nothing on them can be tapped yet (the bakery job and the
+  // shops come in T2 and T3; the third shop stays shut until the first dig find).
+  town: {
+    name: 'Town', icon: '🏘️',
+    day: 'rooms/town_day',
+    night: 'rooms/town_night',
+    light: 0xfff4f0,
+    opens: { day: 3, skill: { skill: 'manners', level: 1 }, text: 'Town. Dogs must know Sit. Geese banned.', early: 'Town. Geese banned. Come back on day 3.' },
+    slots: {},
+    lanterns: [{ x: 48, y: 555, r: 46 }, { x: 301, y: 549, r: 46 }, { x: 498, y: 562, r: 40 }, { x: 632, y: 566, r: 34 }, { x: 140, y: 570, r: 60, soft: true }],
+    floor: { left: 24, right: 696, top: 770, bottom: 1430 },
+    depth: { top: 720, topScale: 0.5, bottom: 1430, bottomScale: 1.05 },
+    home: { x: 360, y: 1150 },
+    wider: 0.15,
+    ambient: { day: 'petals', night: 'fireflies', seasonal: { christmas: 'snow' } },
+    favourites: [
+      { x: 250, y: 790, poses: ['sniff', 'look'] },         // the bakery window
+      { x: 420, y: 790, poses: ['look', 'tilt'] },          // the Bow Shop window
+      { x: 360, y: 1120, poses: ['idle', 'happy'] },        // the open cobbles
+      { x: 120, y: 1350, poses: ['sniff'] },                // the flowers
+    ],
+    finds: { flyer: [[130, 830], [468, 905], [215, 1195], [590, 1085]] },
+    exits: {
+      right: { to: 'park', door: { x: 668, y: 515, w: 84, h: 130 }, spot: [690, 790], sign: [650, 672], label: 'Park' },   // tap the moon arch or the sign
+    },
+  },
+
   // Moonlit Circus, small zone (DESIGN §7.2): the Tent Gate and the Stage. Always warm evening (`sky` is fixed; the day and night pictures
   // both exist, but the clock does not switch them until the director decides). Pierrot's friendship opens it; Pomni + Jax are met here (data/meetings.js) and visit in the evening.
   circus_gate: {
@@ -56,7 +87,8 @@ export const ZONES = {
     day: 'rooms/circus_gate_day', night: 'rooms/circus_gate_night',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf4dccf,
-    opens: { friend: { id: 'pierrot', hearts: 2 }, text: 'Pierrot knows a place… be better friends first (2 💗)' },
+    opens: { friend: { id: 'pierrot', hearts: 2 }, secret: true, text: 'Pierrot knows a place… be better friends first (2 💗)',
+      appear: '🎪 A striped tent has appeared past the park’s back arch!' },
     slots: {},
     lanterns: [{ x: 234, y: 470, r: 64 }, { x: 486, y: 470, r: 64 }, { x: 360, y: 560, r: 70, soft: true }],
     floor: { left: 40, right: 680, top: 730, bottom: 1400 },

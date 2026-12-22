@@ -4,12 +4,14 @@
 import { ROOMS } from '../data/rooms.js';
 import { FURNITURE, SLOT_TYPES } from '../data/furniture.js';
 import { VISITORS } from '../data/visitors.js';
+import { QUEST_ITEMS } from '../data/questItems.js';
 import { POSES, SIZE } from '../data/lara.js';
 import { WORLD, ZOOM, FOLLOW } from '../data/camera.js';
 import { EXITS, VISITORS as FIT, SAFE } from '../data/roomFit.js';
 
 const DIG = { size: 0.62, flat: 0.72, originY: 0.7 };   // scenes/digSpots.js
 const DOOR_PAD = 36;                                    // scenes/roomExits.js
+const FIND = { tap: 76, tall: 68 / 52 };                   // scenes/questItems.js (the drawn flyer's shape)
 const GAME_W = 720;                                     // the canvas is always 720 wide; its height follows the phone's shape
 
 /** Lara's standing height at depth y in this room. */
@@ -58,7 +60,7 @@ export function pieceBox(manifest, room, slot, def) {
 }
 
 /** Everything tappable (and every standing piece, since a piece in front blocks taps behind it) of a place.
- *  pick = { slotId: furnitureId } to try other Decorate options. Returns [{ kind, id, box, tap }]: kind = prop | flat | exit | door | dig | visitor. */
+ *  pick = { slotId: furnitureId } to try other Decorate options. Returns [{ kind, id, box, tap }]: kind = prop | flat | exit | door | dig | find | visitor. */
 export function placeItems(manifest, placeId, pick = {}, envelope = false) {
   const room = ROOMS[placeId], out = [];
   for (const [sid, slot] of Object.entries(room.slots || {})) {
@@ -86,6 +88,10 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
   (room.digs || []).forEach(([x, y], i) => {
     const w = DIG.size * laraH(room, y), h = w * (crack ? crack.h / crack.w : 0.5) * DIG.flat;
     out.push({ kind: 'dig', id: `dig${i}@${x},${y}`, box: { x0: x - w / 2, x1: x + w / 2, y0: y - h * DIG.originY, y1: y + h * (1 - DIG.originY) }, tap: true, at: [x, y] });
+  });
+  for (const [item, spots] of Object.entries(room.finds || {})) spots.forEach(([x, y], i) => {
+    const w = Math.max(QUEST_ITEMS[item].size * laraH(room, y), FIND.tap), h = Math.max(QUEST_ITEMS[item].size * laraH(room, y) * FIND.tall, FIND.tap);
+    out.push({ kind: 'find', id: `${item}${i}@${x},${y}`, box: { x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 }, tap: true, at: [x, y] });
   });
   for (const [vid, v] of Object.entries(VISITORS)) {
     if (v.zone !== placeId) continue;

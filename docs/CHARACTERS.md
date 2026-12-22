@@ -34,7 +34,7 @@ and a lonely caring coldness sits under the jokes. Big on "become strong" and on
 harmless sparkle: the **orb** he throws for fetch, the **infinity sparkle** that keeps things gently away, and teaching Lara
 **Moon Energy** (DESIGN §8). Blindfold stays on; the eyes are never shown.
 **Voice:** confident, teasing, casual ("Yo!"), speaks in short punchy sentences, brags then undercuts it with a joke.
-Calls her "Lara" or "kiddo". Never swears. Overpraises himself, then genuinely praises her.
+Calls her "Lara" or "kiddo". Swears rarely, as a punchline ("hell", "damn"), never at her. Overpraises himself, then genuinely praises her.
 **Likes:** sweets, showing off, being called strong by Lara (a good gift: a treat or a toy he can "defeat"). **Dislikes:**
 being ignored, boring routines, getting dirty paws on his clothes (cute).
 **Relationships:** sees Mahito as a trickster he keeps one eye on (playful wariness, never a fight). Teases Jax, finds
@@ -60,8 +60,8 @@ one". His warmth is rare and slips out by accident at high hearts, never as a ch
 Pomni, who relaxes when she sees he never harms anyone. Vox ignores him; Pierrot watches him politely.
 **Edge allowed:** gleeful pranks that really annoy (hides her bowl, swaps her toys), blunt curiosity about "what shape your soul is", calls people boring or breakable as a joke, needles Gojo. **Never:** real harm to anyone, gore or bodies described, lasting changes to Lara.
 **Heart ladder:** 2 first prank: hides her toy, she finds it. 4 Legendary card, he asks "what's a heart for?".
-6 a prank backfires, he laughs until he cries, then says sorry. 8 he reshapes a toy into something just for her.
-10 says "friend" out loud, shyly, and doesn't make a joke after it.
+6 his prank backfires on him and he is thrilled ("So THAT'S what it feels like!"), no apology. 8 he reshapes a toy into something just for her.
+10 "I decided not to reshape you. Do you know how rare that is?"
 
 ## 3. Vox (Hazbin Hotel): the vain TV showman
 **Canon core:** a media tycoon with a TV for a head: narcissistic, status-obsessed, loves attention and the latest tech,
@@ -114,10 +114,12 @@ prank partner. Vox is a target for jokes. Gojo is an equal he enjoys annoying.
 caught being soft, denies it badly. 8 has a nervous moment when someone is too nice; Lara just leans on him until it passes.
 10 admits Lara is "his favourite fluffball", then tells her not to tell anyone.
 
-## 6. Pierrot (The Freak Circus, to be confirmed by the owner): the silent devoted clown
-**Source (please confirm):** the portrait (red and black checkered jester hat with gold stars and bells, wide toothy grin,
-long pale hair) matches Pierrot from the indie visual novel *The Freak Circus*. That game is rated 18+ and horror-themed,
-and canon Pierrot is a quiet, intensely devoted, possessive clown. If Pierrot is from somewhere else, tell me and I'll redo this.
+## 6. Pierrot (The Freak Circus): the silent devoted clown
+**Source (confirmed by the owner, 22 Dec 2026):** Pierrot from the indie visual novel *The Freak Circus* (red and black checkered
+jester hat with gold stars and bells, wide toothy grin, long pale hair). That game is rated 18+ and horror-themed, and canon
+Pierrot is a quiet, intensely devoted, possessive clown: we take the personality only.
+**Rule:** Pierrot is **silent in public and speaks only when he is alone with Lara**. Anywhere with someone else around (the town
+street, the shop, the stage, a group) he uses pantomime and picture symbols only, no words.
 **Canon core we keep:** a **clown of few words** (silent or nearly), theatrical, devoted, wide grin, expressive hands,
 rivalry with a more social clown (Harlequin, not in our game). Devotion to the one he adores.
 **In Lara's world (owner decision 20 Dec: keep his obsessive streak):** the **silent mime who is devoted to Lara and a little too
@@ -277,6 +279,6 @@ Grinch and Max added 22 Dec 2026 from the Wikipedia Grinch page, TV Tropes pages
 Researched 20 Dec 2026 from Wikipedia pages for Satoru Gojo, Vox (Hazbin Hotel), *The Amazing Digital Circus* and the
 *Jujutsu Kaisen* character list, plus fan reference pages (pixiv encyclopedia, TV Tropes, itch.io for *The Freak Circus*).
 These pages are sparse on speech habits, so **voice details are my own adaptation** and are for the owner to tweak.
-Highest confidence: Gojo, Pomni, Jax. Medium: Vox, Mahito. **Lowest: Pierrot (source identity not confirmed).**
+Highest confidence: Gojo, Pomni, Jax. Medium: Vox, Mahito. Pierrot: source confirmed by the owner (22 Dec 2026).
 SMG4 (added later the same day) was researched from a Wikipedia stub, TV Tropes and fan-wiki / character-card pages: **low to
 medium** (see his section).

@@ -5,10 +5,13 @@
 //   name, zone (where they come), hours [from, to] in game minutes, spot [x, y] where they stand, size = height next to
 //   Lara, portrait (Friends page fallback), head = dialogue head pictures (head + '_neutral' / '_happy' / '_annoyed'), bubble = their speech bubble tint (docs/VOICES.md), sprites (idle, wave, throw, celebrate, pet: pictures for moments), play = their
 //   activity ({ kind: 'orb', label }: throws an orb Lara fetches), likes / dislikes = food ids (data/food.js) for gifts,
-//   lines = pools in their voice (one is picked at random; follow docs/VOICES.md: about 12 words a bubble), hearts = scenes at 2 / 4 / 6 hearts: lines + reward
+//   lines = pools in their voice (one is picked at random; follow docs/VOICES.md: about 12 words a bubble). A line that names another
+//   visitor is written { text, needs: id } and is skipped until Lara has met that one (the checker insists). hearts = scenes at 2 / 4 / 6 hearts: lines + reward
 //   ({ card } from data/cards.js), locked = data only (their place doesn't exist yet), quests = their chain in order: id, title, ask (lines), need (one of
-//   { skill, level } | { give: foodId } | { dig: count } dug while the quest runs), hint (what to do, shown in the
-//   Journal), done (lines), reward ({ points, coins, toy }: a toy already owned turns into coins).
+//   { skill, level } | { give: foodId } | { dig: count } dug while the quest runs | { find: item (data/questItems.js), count }
+//   lost in a zone while the quest runs), hint (what to do, shown in the Journal; nudge = said instead in the talk by someone
+//   who doesn't speak), done (lines), reward ({ points, coins, toy }: a toy already owned turns into coins), after (a meeting id:
+//   the quest waits until that scene has played), found (a data/meetings.js QUEST_SCENES id, played where the last thing is found).
 // MOMENTS / MOMENT_FALLBACK: which standing picture a kind of line shows (scenes/visitors.js pose()). A visitor's `sprites` may hold
 //   any of the standard moments: idle talk wave celebrate sulk gift laugh shy surprised liked disliked play pet sit sleepy bye
 //   (+ their own signatures). A moment a visitor has no picture for falls back along MOMENT_FALLBACK, then stays standing.
@@ -25,6 +28,9 @@ export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'su
 import { CHRISTMAS_OFF } from './seasons.js';
 
 export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
+
+/** Friendship points as hearts. */
+export const heartsOf = (points) => Math.min(FRIENDSHIP.max, Math.floor(points / FRIENDSHIP.perHeart));
 
 export const VISITORS = {
   gojo: {
@@ -81,7 +87,7 @@ export const VISITORS = {
     likes: ['berries', 'pumpkin', 'bone'], dislikes: ['rice', 'water'],
     lines: {
       greet: ['Hee hee. There you are. I felt your soul coming.', 'Little one! Come closer. I only want to look.', 'My favourite little puppet. Sit. …Oh, you listened!'],
-      chat: ['I wonder what shape your soul is. Fluffy, probably.', 'I stepped on your shadow. You shivered. Hee hee.', 'People are just clay that talks too much.', 'Everyone has strings, little one. Shall I find who holds yours?', 'Why does your soul curl around your Daddy? Show me.', 'I made the burrow beetles dance. They never asked to.', 'Gojo watches me very closely. So rude. So clever.', 'I’m so damn bored. Do something interesting. Slowly.', 'I saved you a smooth stone. It’s nearly your shape.', 'You bark and your soul hops. I could watch all day.'],
+      chat: ['I wonder what shape your soul is. Fluffy, probably.', 'I stepped on your shadow. You shivered. Hee hee.', 'People are just clay that talks too much.', 'Everyone has strings, little one. Shall I find who holds yours?', 'Why does your soul curl around your Daddy? Show me.', 'I made the burrow beetles dance. They never asked to.', { text: 'Gojo watches me very closely. So rude. So clever.', needs: 'gojo' }, 'I’m so damn bored. Do something interesting. Slowly.', 'I saved you a smooth stone. It’s nearly your shape.', 'You bark and your soul hops. I could watch all day.'],
       hungry: ['Your soul goes all droopy when you’re hungry. Eat something.'],
       sleepy: ['Sleepy souls go soft, like warm clay. Nap. I’m watching.'],
       again: ['I’ve seen today’s shape. Bring me a new one tomorrow.'],
@@ -140,7 +146,14 @@ export const VISITORS = {
       2: { lines: ['*leaves one flower by your paws, then eleven more* 🌸', '*hands you a card with a flourish* ✨'], reward: { card: 'caine' } },
       4: { lines: ['*a juggling show with one seat: yours* 🎈 ✨', '*presents his own card, suddenly nervous* …Keep me? ♥'], reward: { card: 'pierrot' } },
     },
-    quests: [],
+    quests: [   // silent in public: his quest is all pantomime (his first spoken words come in quest 2, T4)
+      { id: 'pierrot_flyers', title: 'Lost flyers', after: 'pierrot',
+        ask: ['*shows four fingers, then points all around the street* 📄 ❓'],
+        need: { find: 'flyer', count: 4 }, found: 'pierrot_count',
+        hint: 'Find 4 lost flyers around the town street.', nudge: '*shows four fingers, then points down the street* 📄 ❓',
+        done: ['*counts the flyers, then counts them all again* 📄 ✨', '*counts your paws too. Four. Such relief.* 🐾 ♥'],
+        reward: { points: 10, coins: 25 } },
+    ],
   },
   // Met through data/meetings.js (the park buffers, day 6 + 2 digs). Lines: docs/VOICES.md SMG4; hearts + quests: docs/CHARACTERS.md §7.
   smg4: {
@@ -156,7 +169,7 @@ export const VISITORS = {
     likes: ['biscuit', 'berries', 'treats'], dislikes: ['carrot', 'flour'],
     lines: {
       greet: ['Lara! Don’t move. Perfect lighting. Aaand… you moved.', 'Oh, hey! You’re in the shot. Stay in the shot.', 'Rolling! Act natural, legend. No, not that natural.', 'Mario’s busy. Spaghetti. Don’t ask. Anyway, hi!'],
-      chat: ['Every video needs a good dog. That’s just science.', 'You hit your mark every time. Know how rare that is?', 'Mario ate a prop again. The prop was a chair.', 'I spent six hours on one joke. Worth it. Mostly.', 'Mario’s my best friend. Also an idiot. Mostly the second.', 'Vox calls himself a producer. He’s a TV with opinions.', 'Damn it, my hard drive’s full again. It’s all you.', 'Honestly? Easiest actor I’ve ever had. Never change.'],
+      chat: ['Every video needs a good dog. That’s just science.', 'You hit your mark every time. Know how rare that is?', 'Mario ate a prop again. The prop was a chair.', 'I spent six hours on one joke. Worth it. Mostly.', 'Mario’s my best friend. Also an idiot. Mostly the second.', { text: 'Vox calls himself a producer. He’s a TV with opinions.', needs: 'vox' }, 'Damn it, my hard drive’s full again. It’s all you.', 'Honestly? Easiest actor I’ve ever had. Never change.'],
       hungry: ['Your tummy just ruined my audio. Snack break, legend.'],
       sleepy: ['You’re half asleep. Great bit, but nap. That’s a wrap.'],
       again: ['We got the shot today. The sequel’s tomorrow.', 'My SD card is literally crying. Tomorrow, legend!'],

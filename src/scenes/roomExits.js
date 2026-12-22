@@ -1,7 +1,7 @@
 // Room exits (data/rooms.js `exits`): a soft sign at each way out, doorways Daddy can tap, and the edge slide:
 // when Lara is near a floor edge while Daddy points at the edge strip (tap or hold there, or past the floor), or
 // reaches a tapped doorway, the next room slides in (core/scenes.js). The strip is generous (ZONE) for rooms that
-// are open; places that are not open yet keep the strict edge and say so instead.
+// are open; places that are not open yet keep the strict edge and say so instead (a secret place shows no sign at all).
 import { scenes } from '../core/scenes.js';
 import { bus } from '../core/bus.js';
 import { ROOMS, SOON } from '../data/rooms.js';
@@ -35,19 +35,16 @@ export class RoomExits {
   /** An exit by name ('left', 'down', 'stage'…) or by side (-1 / 1 / 0). */
   exit(key) { return this.room.room.exits?.[typeof key === 'string' ? key : nameOf(key)]; }
 
-  /** Ways into places that are still shut stay hidden (the circus tent appears once Pierrot is a friend). */
+  /** Ways into secret places stay hidden until they are open (the circus tent appears once Pierrot is a friend). */
   refresh() {
     for (const { name, objs } of this.signs) {
-      const open = places.open(this.exit(name).to);
-      const was = objs[0].visible;
-      objs.forEach((o) => { o.setVisible(open); if (o.input) o.input.enabled = open; });
-      if (open && !was && this.shown) toast('🎪 A striped tent has appeared… follow the sign!', 3200);
+      const show = !places.hidden(this.exit(name).to);
+      objs.forEach((o) => { o.setVisible(show); if (o.input) o.input.enabled = show; });
     }
-    this.shown = true;
   }
 
   /** How far in from the floor edge counts as the way out: a wide strip for open rooms, the bare edge otherwise. */
-  reach(side) { const ex = this.exit(side); return ROOMS[ex?.to] && skills.meets(ex.gate) ? ZONE : EDGE; }
+  reach(side) { const ex = this.exit(side); return ROOMS[ex?.to] && skills.meets(ex.gate) && places.open(ex.to) ? ZONE : EDGE; }
 
   /** The point she walks to for an exit: its doorway spot, or the floor edge at her height. */
   spotFor(key) {
@@ -169,7 +166,7 @@ export class RoomExits {
     const shut = !skills.meets(ex.gate);
     if (ROOMS[ex.to] && !shut && places.open(ex.to)) { scenes.go(ex.to, side); return; }
     this.quietUntil = this.room.time.now + 2500;
-    toast(shut ? skills.needText(ex.gate) : SOON[ex.to] || 'Not open yet ✨', 2400);
+    toast(shut ? skills.needText(ex.gate) : places.lockText(ex.to) || SOON[ex.to] || 'Not open yet ✨', 2800);
     if (shut) bus.emit('gate:blocked', { to: ex.to, gate: ex.gate });   // a meeting may start here (data/meetings.js)
     this.room.brain.setPlan([{ pose: 'tilt', ms: 1200 }, { walk: { x: this.room.lara.x - side * 70, y: this.room.lara.y } }, { pose: 'idle', ms: 2500 }]);
   }

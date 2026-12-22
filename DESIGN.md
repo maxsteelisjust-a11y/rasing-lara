@@ -213,7 +213,7 @@ win also gives the Moon Sprite card. Numbers in `ECONOMY.cups`.
 1. **Bedroom** — hatch egg, pet, feed. 2. **Kitchen, bathroom** — wash, potty, cook later.
 3. **Lounge** — cosy room, **collection area** (plush dolls, card binder; §4.8, §8). 4. **Garden** — dig with Lara, plant.
 5. **Park** (home door → park; training area, cup stage, **first visitor**, fetch).
-6. **Town** — Market, Furniture, Bakery, Atelier (clothes), Toys, Clinic, Arena, Job board.
+6. **Town** — Lara's Bakery (job), Bow Shop, Curio Shop (§6.1).
 7. **Trails** — from the park path: meadows → woods → deep woods → lake → hills…, each gated by skills (§5.3).
 
 **Build order (owner decision):** finish the **house** first (care loop, kitchen + cooking, bathroom,
@@ -224,10 +224,16 @@ earns things that come back home. Outside places may be pixel style but must fol
 **Locations art available:** the house rooms, the park, the Moonlit Circus (gate + stage), 2 gardens, town artisan/market/royal streets, lane.
 (The early park meadow/fountain/woodland/grove/lake sketches were removed in the Dec 2026 cleanup; git history keeps them.)
 
-### 6.1 Town
-- **Shops** sell food, furniture, accessories, toys, seeds, medicine. Stock rotates daily.
-- **Jobs**: short shifts (bakery decorating, flower shop arranging, café serving) = coins + XP.
-- **Arena / competitions**: Obedience, Agility, Scent, Performance → medals & trophies for the display cabinet.
+### 6.1 Town (the full plan: docs/TOWN_PLAN.md, 22 Dec 2026)
+The town is where Lara gets a job, a wardrobe and a goose problem: **Lara's Bakery** earns coins, the **Bow Shop** spends them,
+the **Curio Shop** gives dig finds a use. Later updates are new recipes, stock and jobs, never a new system.
+- **Opens** on game day 3 with Sit / Wait / Paw level 1. The park sign is always there: "Town. Dogs must know Sit. Geese banned."
+- **Nobody appears before they are earned** (TOWN_PLAN §4): one rule, `systems/guests.js` + `data/guests.js` (met, hearts, bakery
+  stars, town hours that never meet their park or circus hours, at most 2 in a shift). A line naming a friend waits until they are met.
+- **Built (T1):** the street (bakery, Bow Shop, the shuttered third shop, the park path on the right), Pierrot's scene, his quest 1
+  (find 4 flyers), the guest rule. The shops cannot be tapped yet.
+- **Next:** T2 the bakery job, stars, the Help wanted sign and money; T3 Bow Shop + Curio Shop; T4 regulars' twists, quests,
+  recipes; T5 the Noodle Bar. The town Arena is dropped (cups already live in the park and the circus).
 
 ### 6.1b Moving between places (owner: same logic as the original game)
 House ↔ Park ↔ Town, the way the original does it: front door → park; park exit → town; the same way back.
@@ -281,7 +287,7 @@ scene where Lara helps). After meeting, each gets a **home zone** that is telepo
 | **Gojo** | Event | Lara first tries the locked meadow gate (skill too low) | he appears: "Not yet, kiddo. Want training?" Then he is a park regular | Gojo's academy (deep woods, later) |
 | **Mahito** | Found | about day 5, after her first dig: a toy goes missing | paw-print clue trail (uses Track/sniff), a giggle, he pops out of a hollow | the Prank Burrow (under a big tree in the park) |
 | **Vox** | Arrives | first time Lara turns on the lounge TV after day 4 (later: buying a TV in town) | the screen fuzzes and his face appears and invites her to "Lara Live"; next day he is in the park | the Lara Live studio (a TV-set zone) |
-| **Pierrot** | Event | about day 3, in town (stand-in before the town exists: the park gate) | a big grumpy goose is honking at a lonely clown, Lara barks it away; he bows, silently adores her, and later invites her to the circus | the Moonlit Circus (below) |
+| **Pierrot** | Event (BUILT in town, T1) | the first walk into town (day 3 + Sit), starts by itself | he holds out a flyer nobody takes; the goose charges (HONK. [extremely rude]); Lara barks it off and Daddy taps to give him a plaster; not one word, only pantomime. Then his quest: find 4 flyers. A save that met him in the park sees it once as "The goose is back" | the Moonlit Circus (below) |
 | **SMG4** | Event | park, after day 6 and 2 digs | the park freezes with a spinning blue "buffering" ring; Lara barks it back to life; he pops up from behind a laptop, "Nobody touch the park!" and asks to film her | SMG4's Edit Bay (a studio of screens, later) |
 | **Pomni + Jax** | Found (BUILT) | after Pierrot reaches 2 hearts, "a circus tent has appeared" | Pomni hides behind the tent and needs a quiet minigame to coax her out; Jax is caught pranking on the roof | the circus caravan |
 Rules: events are **never missable** (they wait until the trigger is met, then show a "!"); **no fear or danger** (the goose is
@@ -334,7 +340,7 @@ art list). Decisions (design session, 20 Dec 2026):
 - **Encounter feel:** exploring can trigger a Pokémon-style swirl ("Oh no, Lara sniffed out danger!") into a short wild duel
   (8 Hearts each, a few cards), then swirl back. Escaping is always possible (Come / Agility / Track help).
 - **Where it lives:** the **Lounge is the collection area**: the card binder (opens the Journal's Collection page, with a
-  Deck tab), the plush dolls display, trophies. Duels start from the Visitors dock, trails and the Arena.
+  Deck tab), the plush dolls display, trophies. Duels start from the Visitors dock and trails.
 - Data: `src/data/cards.js` (cards), `duels.js` (opponents), `loot.js` (odds), `economy.js` (prices); owned cards and decks
   are in the save. Build order: park plan stage E3, then B1–B4 in `docs/CARDS.md` §10.
 
@@ -406,7 +412,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
   | Kitchen | Market, Recipes, Pantry |
   | Bathroom | Bath, Brush, Potty |
   | Park | Train, Cups, Visitors |
-  | Town | Shops, Jobs, Arena |
+  | Town | Shops, Jobs, Visitors |
   | Trails | Bag, Skills, Camp |
 - **Actions live in the world:** tap bowls (food/water), toy basket (play), bed (sleep), mirror or wardrobe (dress),
   tub (bath), the diary book on the shelf (Journal), shop fronts in Town. **Tap Lara** = a small ring of actions
@@ -461,7 +467,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 | **4c Living world** | park animals as friends, visitor costumes + decorations, group events (DESIGN 18) | approved, after the circus |
 | **5 Card duels** | B1 duel engine, B2 AI + practice with Gojo, wild duels and cups (B3 packs need the town) | after the circus |
 | **6 Garden & cooking** | crops, tools, recipes; house upgrades (attic, library nook, balcony garden, DESIGN 18.1) | planned |
-| **7 Town** | shops (Market, Furniture, Atelier, Toys), jobs, packs, Vox's TV purchase meeting | planned |
+| **7 Town** | docs/TOWN_PLAN.md §13: T1 street, opening rules, Pierrot's scene + quest 1, guest rule ✔ built (22 Dec 2026); T2 bakery job, T3 Bow + Curio shops, T4 regulars + quests, T5 Noodle Bar | T1 ✔ done, T2 next (needs art batches B + C) |
 | **8 Trails** | exploring, forage, deeper zones, more visitors by data | planned |
 | **9 Polish & APK** | sound, haptics, notifications, Capacitor build | APK installs on Samsung |
 **Rule for any change of plan:** update this table in the same commit.

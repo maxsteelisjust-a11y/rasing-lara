@@ -2,7 +2,7 @@
 
 A cosy pet simulator. Daddy (the player) raises Lara, a pink fluffy puppy, from egg to adult.
 Personal project, never published. Owner works ONLY from a Samsung phone. Final target: Android APK.
-Full design lives in DESIGN.md — read only the section you need.
+Full design lives in DESIGN.md — read only the section you need. The town and shops: docs/TOWN_PLAN.md (read only the part your task names).
 
 ## Golden rules
 1. **Never open image files** unless the task is about that image. To know what art exists,
@@ -45,7 +45,7 @@ src/core/             state, save, clock (day/night), event bus, asset loader, s
 src/systems/          seasons (today's season, data/seasons.js: the one Christmas switch), needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
                       spares, trading), packs (Friend Packs), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
-                      (meeting triggers + results), potty (trip, reward, oops), memories (today, for her dreams), duel (card duel rules, pure) + duelAI (opponents, Hint), decks (3 decks, Auto-fill), battles (who can be battled, steps, mats, payouts), cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`); later: aging, garden, shop…
+                      (meeting triggers + results), potty (trip, reward, oops), memories (today, for her dreams), duel (card duel rules, pure) + duelAI (opponents, Hint), decks (3 decks, Auto-fill), battles (who can be battled, steps, mats, payouts), cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`), guests (who may show up in town + lines that name a friend); later: aging, garden, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, petting.js = petting spots, praise, sleeping cuddle, toyPlay.js = toy games
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
@@ -53,8 +53,8 @@ src/scenes/           Boot (loading), Room (every home room, from data/rooms.js;
                       roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBedtime (lights out) + dreamBubble, roomBowls, roomPotty (potty trip + oops),
                       roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara),
                       digSpots (sparkle crack outside), digAction (tap-to-dig), visitors (friends in a zone),
-                      meetingScene (first-meeting scenes); the Moonlit Circus (Tent Gate + Stage) are room-shaped zones in data/zones.js;
-                      Town, Trail… get their own scene later
+                      meetingScene + sceneProps (meeting and quest scenes), questItems (lost things to find); the Moonlit Circus (Tent Gate + Stage)
+                      and the Town street are room-shaped zones in data/zones.js; Trails… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
                       hold, trace) — see docs/MINIGAMES.md
 src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, Journal cover with "!"), dock (5 slots,
@@ -68,7 +68,8 @@ src/data/             all content tables (zones = places outside the house, pose
                       minigames, praise, duels (duel rules, words, hero powers, test decks, texts), duelFoes (visitor decks, steps, Gojo's lesson), banter (trash talk), cardMoments (effect + lines per card), reveals (reveal per rarity, pack + spare texts), economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
-tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests, room safe zone): `node tools/check_content.mjs`, run after any data change
+tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests, town guests + name leaks, room safe zone): `node tools/check_content.mjs`, run after any data change
+tools/test_guests.mjs    guest rule test (nobody in town before earned), plain Node: `node tools/test_guests.mjs`
 tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node, about 10 seconds: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
@@ -79,6 +80,7 @@ assets/incoming/      owner's new art waiting to be processed (see its README + 
 docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art
 docs/MINIGAMES.md     minigame engine, mechanics, rating, feedback kit (read before building any minigame)
 docs/CARDS.md         the card game: cards, rarity, duel rules, odds, art list (read before any card work)
+docs/TOWN_PLAN.md     town, bakery, shops: rules, numbers, art batches, build steps T1–T5
 docs/CHARACTERS.md    the visitors (seven plus the Grinch and Max): personality, likes, never-lists, heart ladders; docs/VOICES.md = line standard (read before ANY visitor text)
 docs/director/       private planning notes for the Claude chat. Code, Astra and other helpers: skip this folder
 docs/TEAM.md          how helpers work together; docs/BOARD.md tasks, docs/LOG.md diary, docs/IDEAS.md ideas
@@ -92,8 +94,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Room safe zone (22 Dec 2026, Claude): rule in docs/ROOM_LAYOUT.md, checked by `tools/check_content.mjs` through `core/layout.js` (numbers `SAFE` in data/roomFit.js; manifest now stores each picture's `ink` box): everything tappable fully on screen (camera centred + at home), no tappable overlaps (signs swept over the camera, any dig spot, visitors by hours), clear of bar + dock, every Decorate option tried.
-  Fixed by data only: bedroom bed/lamp/basket + Lounge sign (up beside the arch), lounge plush shelf + edge signs, kitchen signs, bathroom tub; park re-laid (5 dig spots, 7 visitor spots, burrow smaller + moved, kit moved, Town/Meadow signs up; Mahito's meeting follows the burrow); a few Decorate pieces made smaller (burrow, tunnel, poles, signpost, crate den).
 - Card swap (22 Dec 2026, Claude): owner's go. **17 character cards are live** (Jujutsu Kaisen, Hazbin, Digital Circus, SMG4), the 8 animal cards are gone; save **v18** moves owned copies (counts kept), **v19** hands out the new gift card for every visitor gift already claimed. Visitor gifts: Gojo Panda + Alastor (for now), Mahito Toge, Vox Husk, SMG4 Meggy, Pierrot Caine.
   Batch-2 cards are diggable; binder 28 cards. Tested 360x820 + 412x880.
 - Card duels, final rules + real opponents (22 Dec 2026, Claude; the owner handed over the decisions): a **moonlight pillow fight at a sleepover** (say bop, asleep, bedtime). 5 or 6 turns each: friends bop on arrival, left-over Power hits the hero, one free scoot a turn, bedtime from round 6.
@@ -111,5 +111,7 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Petting and bedtime (22 Dec 2026, Claude): stroke her head, ears, chin, belly (she rolls over) or tail (startled); spots per pose in `data/petting.js`, behaviour `actors/petting.js`. Daddy praises her (after a good petting,
   the new Praise ring button, or "good girl" in Talk). Bedroom lamp = lights out: room dims, she goes to bed, dream bubbles show today (`systems/memories.js`, `data/bedtime.js`), hold a finger on her = cuddle bonus. Save **v23**.
   Astra's art is in (Praise icon, `lara/startled`, `ear_scratch`, `sleep_smile`, 4 dream pictures). Christmas still off (flip `CHRISTMAS_OFF` when the owner says). Tested 360x820 + 412x880 in headless Chrome, not yet on the real phone.
-- Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
+- Town T1 (22 Dec 2026, Claude): **the town street** (`town` in data/zones.js): opens day 3 + Sit; park Town sign says why it is shut. Pierrot's first meeting moved there (silent; goose, bark, one-tap plaster), quest 1 = find 4 flyers (`need.find`, data/questItems.js), handed in on the spot, 2 hearts opens the circus.
+  Guest rule `systems/guests.js` + `data/guests.js`; a line naming a friend is `{ text, needs }`. Save **v24** (old saves keep all, see "The goose is back" once). Shops shut, bakery art waits for T2. Tested 360x820 + 412x880.
+- Next: Town T2 (TOWN_PLAN §13, after art batches B + C); the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

@@ -9,8 +9,16 @@ import { meetings } from '../systems/meetings.js';
 import { places } from '../systems/places.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
+import { addNote } from './notes.js';
 
 export function initMap() {
+  // A friend's new heart can open a secret place: say so once, after whatever that moment already says, and keep it in the bell.
+  bus.on('friend:heart', ({ id, hearts }) => {
+    for (const r of Object.values(ROOMS)) {
+      const o = r.opens;
+      if (o?.appear && o.friend?.id === id && o.friend.hearts === hearts) { addNote('🎪', o.appear); setTimeout(() => toast(o.appear, 3600), 3200); }
+    }
+  });
   bus.on('place:changed', (place) => { const r = ROOMS[place]; if (r) setTimeout(() => toast(`${r.icon || '🏠'} ${r.name}`, 1400), 450); });
 }
 
@@ -18,8 +26,8 @@ export function openMap() {
   openSheet({
     id: 'map', title: '🗺️ Where to?', compact: true,
     build(body, close) {
-      const card = (id) => { const r = ROOMS[id]; const here = id === state.place;
-        return `<button class="item room${here ? ' on' : ''}" data-go="${id}"><span class="big">${r.icon || '🏠'}</span><small>${r.name}</small><i>${here ? '📍 You are here' : 'Go'}</i></button>`; };
+      const card = (id) => { const r = ROOMS[id]; const here = id === state.place, later = !here && !places.open(id);
+        return `<button class="item room${here ? ' on' : ''}${later ? ' soon' : ''}" data-go="${id}"><span class="big">${r.icon || '🏠'}</span><small>${r.name}</small><i>${here ? '📍 You are here' : later ? 'Later' : 'Go'}</i></button>`; };
       const homes = meetings.homes();
       const shut = (h) => !h.zone || !places.open(h.zone);   // not built yet, or not earned yet (data/zones.js `opens`)
       const pin = (h) => `<button class="item room${shut(h) ? ' soon' : ''}" data-home="${h.id}"><span class="big">${h.icon}</span><small>${h.name}</small><i>${shut(h) ? 'Later' : 'Go'}</i></button>`;
@@ -36,8 +44,10 @@ export function openMap() {
           scenes.goThen(h.zone, () => scenes.room()?.brain.command({ x: h.spot[0], y: h.spot[1] }));   // teleport to the friend's place
           return;
         }
+        const id = b.dataset.go;
+        if (id !== state.place && !places.open(id)) { toast(places.lockText(id), 2800); return; }
         close();
-        if (b.dataset.go !== state.place) scenes.go(b.dataset.go);
+        if (id !== state.place) scenes.go(id);
       });
     },
   });
