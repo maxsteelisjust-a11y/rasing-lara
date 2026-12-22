@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Card duels B1 (rules engine + test duel)
+Did: `systems/duel.js` = the rules, pure and data-driven (cards from `data/cards.js`, numbers/words/hero powers/test decks/texts from the new `data/duels.js`); `ui/duel.js` + `duel.css` = the screen (tap a card, tap a glowing spot, hold a card = big); `systems/duelStandIn.js` = random plays, no real AI. Opened from Settings, "Try a duel (test)": 2 fixed decks, no prizes, nothing saved. Card data only gained Moon Sprite's effect and the Duo partners (`duo`). Checker reads duel decks, effects and words.
+Tested: `node tools/test_duel.mjs` (25 rule checks with made-up cards + 1200 whole duels with real cards), checker, save migration; whole duels tapped through at 360x820, 412x880 and a short 360x640: everything fits, 0 errors, cards + coins + bag unchanged.
+Open: the owner's rule questions are in docs/CARDS.md §13. The big one: most duels run to the 10-turn limit. Hint, Auto-fill, real AI and the deck screen are B2.
+For Astra: the duel table (C4, now portrait) and duel pieces (C5) are the next useful card art.
+Art needed: C4 duel table, C5 duel UI pieces (placeholders in use).
+
 ## 2026-12-22 · Claude · Missed visitor gift cards handed out
 Did: owner said yes. Save **v19**: for every visitor heart gift already claimed, the new gift card (Panda, Alastor, Toge, Husk, Meggy, Caine) is added once if not owned; nothing is removed. This closes the "Open" note in the entry below.
 Tested: save migration (new v18 cases) and content checker pass.

@@ -28,7 +28,7 @@ an id does not exist · live content points at off content · an item is used so
 | What | State | Turn on when |
 |---|---|---|
 | The Grinch + Max + Christmas (visitors, 2 cards, plush, tree slot, 3 dress-up pieces, snow, 2 meetings) | **built, all off** with the one switch `CHRISTMAS_OFF` in `src/data/seasons.js`; tree, plush and the 3 dress-up pieces use placeholder pictures | the owner says go (flip the switch) and the Christmas art block is in |
-| Later Moves/Gifts and duel-only effects | design only | with the duel engine |
+| Later Moves/Gifts (Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar, Wishing Star) | design only; the duel engine already knows their effects | their art exists |
 | Seeds, forage finds, `items/` pictures | already found or stored | garden, crafting or shop exists |
 
 ## 5. Odd item uses found on the first pass (22 Dec 2026, for the owner; nothing was changed)

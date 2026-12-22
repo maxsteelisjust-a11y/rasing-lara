@@ -45,7 +45,7 @@ src/core/             state, save, clock (day/night), event bus, asset loader, s
 src/systems/          seasons (today's season, data/seasons.js: the one Christmas switch), needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
                       spares → coins), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
-                      (meeting triggers + results), potty (trip, reward, oops), cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`); later: aging, garden, shop…
+                      (meeting triggers + results), potty (trip, reward, oops), duel (card duel rules, pure) + duelStandIn, cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`); later: aging, garden, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, toyPlay.js = toy games
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
@@ -63,12 +63,13 @@ src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, J
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
                       prompt, training = skill picker, cups = cup picker, dog-show or circus), cupShow + cups.css (the stage show), cardView + cards.css (one card in HTML), cardsPage (binder),
-                      cardReveal (finds), dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, full screen
+                      cardReveal (finds), duel + duel.css (the card duel), dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, full screen
 src/data/             all content tables (zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
-                      minigames, praise, economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
+                      minigames, praise, duels (duel rules, words, hero powers, decks, texts), economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests, room safe zone): `node tools/check_content.mjs`, run after any data change
+tools/test_duel.mjs     duel rules test, plain Node, about a second: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
                       Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
@@ -91,10 +92,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Portrait backgrounds (22 Dec 2026, Claude): **all seven places use Astra's 1080x2400 day/night pictures** (`rooms/<place>_day|night`, old square shells deleted). A room is now `WORLD` 720 x 1600 units (`data/camera.js`; art px x 2/3):
-  the camera zooms to the width setting (default 85%), follows Lara up and down, and always covers the screen (no bands). Slots, floors, depth, exits, entries, digs, visitor spots, meeting spots and glows re-placed in
-  `data/rooms.js`, `zones.js`, `visitors.js`, `meetings.js`. Lounge/kitchen/bedroom edges are open arches (edge slide + a sign); bathroom keeps its left door; the park circus sign is at the open back arch.
-  The circus keeps its fixed evening light (`sky`). Lara is 216 units tall at the front, 119 at the back (docs/ROOM_LAYOUT.md). Tested 360x820 + 412x880, save v17 unchanged.
 - Backgrounds polish (22 Dec 2026, Claude): `scenery` (corner decor), `favourites` (Lara rests at rug / window / sunbeam / flowers, behaviour `favspot`), `beams` + dust motes + breathing lanterns, bedroom Lounge arch marker (`door.mark`); fridge moved off the Lounge arch.
 - Content safety (22 Dec 2026, Claude): `core/content.js` = the one `off` switch + `canUse(item, use)`; `uses` on foods, finds, toys (recorded as the game behaves today); the 17 character cards are in `data/characterCards.js`, all off (batches);
   `tools/check_content.mjs` passes. The game plays the same (binder still 19 cards). Odd uses listed in docs/CONTENT_RULES.md §5. Card swap + new gifts stay off.
@@ -108,5 +105,7 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   Fixed by data only: bedroom bed/lamp/basket + Lounge sign (up beside the arch), lounge plush shelf + edge signs, kitchen signs, bathroom tub; park re-laid (5 dig spots, 7 visitor spots, burrow smaller + moved, kit moved, Town/Meadow signs up; Mahito's meeting follows the burrow); a few Decorate pieces made smaller (burrow, tunnel, poles, signpost, crate den).
 - Card swap (22 Dec 2026, Claude): owner's go. **17 character cards are live** (Jujutsu Kaisen, Hazbin, Digital Circus, SMG4), the 8 animal cards are gone; save **v18** moves owned copies (counts kept), **v19** hands out the new gift card for every visitor gift already claimed. Visitor gifts: Gojo Panda + Alastor (for now), Mahito Toge, Vox Husk, SMG4 Meggy, Pierrot Caine.
   Batch-2 cards are diggable; binder 28 cards. Tested 360x820 + 412x880.
-- Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels; circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
+- Card duels B1 (22 Dec 2026, Claude): the rules engine `systems/duel.js` (pure, plain Node; every card, word, power and number comes from `data/cards.js` + `data/duels.js`), the screen `ui/duel.js` + `duel.css`, a random-play stand-in `systems/duelStandIn.js` (B2 replaces it).
+  Play it from Journal → Settings → "Try a duel (test)": two fixed decks, no prizes, nothing saved. Rules test `node tools/test_duel.mjs`; the content checker also reads duel decks and effects. My rule readings + the owner's open questions: docs/CARDS.md §13. Tested 360x820 + 412x880.
+- Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels B2 (real AI, Gojo's practice, deck screen, Hint; after the owner answers CARDS §13); circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

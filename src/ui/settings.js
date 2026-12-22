@@ -12,6 +12,7 @@ import { ACCESSORIES } from '../data/accessories.js';
 import { liveIds } from '../core/content.js';
 import { closeSheet } from './sheet.js';
 import { startMinigame } from '../minigames/engine.js';
+import { openTestDuel } from './duel.js';
 import { toast } from './toast.js';
 import { fullscreen } from './fullscreen.js';
 
@@ -39,6 +40,7 @@ export function settingsPage(body) {
     <div class="row-btn"><span>Fill all of Lara's needs</span><button id="fill">💗 Fill</button></div>
     <div class="row-btn"><span>Unlock every accessory</span><button id="unlock">🎀 Unlock</button></div>
     <div class="row-btn"><span>Try every minigame move</span><button id="practice">🎯 Practice</button></div>
+    <div class="row-btn"><span>Card duel, no prizes</span><button id="duel">🃏 Try a duel (test)</button></div>
     <h3>Start over</h3>
     <div class="row-btn"><span>Erase the save and begin again</span><button id="reset" class="danger">Start over</button></div>
     <p class="ver">Save version ${SAVE_VERSION}</p>`;
@@ -75,6 +77,7 @@ export function settingsPage(body) {
     state.bag.accessories = liveIds(ACCESSORIES); saveGame(); toast('Every accessory unlocked 🎀');
   });
   body.querySelector('#practice').addEventListener('click', () => { closeSheet(); startMinigame('practice'); });
+  body.querySelector('#duel').addEventListener('click', () => { closeSheet(); openTestDuel(); });
   const reset = body.querySelector('#reset');
   reset.addEventListener('click', () => {
     if (reset.dataset.armed) return resetGame();

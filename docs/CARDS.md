@@ -1,4 +1,4 @@
-# Cards: the full design (decided 20 Dec 2026, design only, nothing built yet)
+# Cards: the full design (decided 20 Dec 2026; cards, digs and the binder are built, and the B1 duel engine since 22 Dec, see section 13)
 Owner direction: **no elements**; rarity **Common / Rare / Epic / Legendary**; **Legendary = the visitors plus a few
 other special things**. Everything else below is my proposal. Rule of thumb for every choice: **simple, cosy,
 beginner-friendly**. If a rule needs a paragraph to explain, it is too hard. DESIGN §8 has the short version.
@@ -247,7 +247,7 @@ friendship is ever lost. Running away from a wild duel ("Run along!") is always 
 
 ## 10. Build order (for the park plan; each is one cheap session)
 1. **E3** (already planned): `cards.js` for the **12 W1 cards**, binder/Collection page, dig loot, the Starter Deck chest.
-2. **B1 Duel engine:** rules in code, 2-player on one screen with a fake opponent, no AI, no art beyond placeholders.
+2. **B1 Duel engine (BUILT 22 Dec 2026, section 13):** rules in code, 2-player on one screen with a fake opponent, no AI, no art beyond placeholders.
 3. **B2 AI + practice with Gojo + deck screen** (needs E4 Gojo; add the **W2** cards and their art).
 4. **B3 Packs + coin shop, trade spares** (needs the Town).
 5. **B4 Wild duels** on trails (needs E-trails) and **cups** (needs E5).
@@ -274,3 +274,20 @@ Sizes follow the house lesson: real size from the start.
 Notes for whoever makes the art: card art is **pastel, cute, Light-Lara style**, one subject on a soft background so it reads
 small. Visitors can start from their existing portraits (`assets/visitors/`: gojo, gojo_throw_orb, mahito_smirk, vox_smug,
 pierrot_bow); **Pomni and Jax need separate pictures** (we only have them as a pair, `duo`). Duel opponents reuse visitor art.
+
+## 13. B1 as built (22 Dec 2026) and the open rule questions
+Engine `src/systems/duel.js` (pure rules), numbers + words + hero powers + test decks `src/data/duels.js`, screen `src/ui/duel.js`, stand-in `src/systems/duelStandIn.js`, test `tools/test_duel.mjs`.
+A new card is only data; a new *kind* of effect is one entry in `KINDS`, a new target one entry in `TARGETS`. Not in B1: Hint, Auto-fill, deck screen, real AI, the loser's treat, Moon Energy picker (the power itself works).
+**How Claude read the gaps (owner may change any):**
+- "A friend" on a card that is being played = *another* friend; with nobody to help, the friend still arrives and the effect does nothing.
+- "Start of your turn: a friend gets…" chooses by itself: the friend with the fewest Hearts (itself included). It first happens the turn after it arrives, and still works while Sleepy (Sleepy only skips the push).
+- Extra push power on a small friend is lost (it never spills over to the hero). Friends push from left to right.
+- Heal spots only offer somebody who is hurt; a Move, Gift or hero power that would do nothing can't be played (no wasted Stars).
+- Swap needs two enemy friends. Any number of Gifts may sit on one friend; they go to the discard pile with it. A card that comes back from the discard pile is fresh.
+- Moon Sprite makes Cuddle cost 0. Duo needs both on the same side. Lara is always side one, the tie winner.
+**Open questions for the owner:**
+1. **Duels almost always reach the 10-turn limit** (in simulated duels, about 7 to 9 in 10; Lara 15 vs 15 Hearts): 3 lanes fill up and block the heroes. A trial with 10 Hearts still often reached it; 4 lanes with 10 Hearts mostly ended around turn 7. Options: keep, fewer Hearts, 4 lanes, or leftover push power spills over to the hero.
+2. Costs are listed as 1 to 6 Stars but nobody ever has more than 5. No card costs 6 today: cap costs at 5, or let Stars reach 6? (The checker refuses a live 6.)
+3. Should "Start of your turn: a friend gets…" let Daddy choose the friend?
+4. Is a free Cuddle every turn (Moon Sprite) fine, or at least 1 Star?
+5. All lanes full: may Lara swap a tired friend out for a new one, or must she wait for a nap (today)?

@@ -1,7 +1,7 @@
 // Content checker (docs/CONTENT_RULES.md section 3): plain Node, no browser, a few seconds. `node tools/check_content.mjs`
 // Exit 1 + a plain list when something is wrong; NOTES (waiting things, off cards without art) never fail it.
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
-// Checks: ids exist · live content never points at off content · items are used only where their `uses` allow · live art exists ·
+// Checks: ids exist · duel decks legal, every card effect and word known to the duel engine · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
 import { pathToFileURL } from 'node:url';
@@ -14,7 +14,9 @@ const { FOODS } = await load('src/data/food.js');
 const { RECIPES } = await load('src/data/recipes.js');
 const { TOYS } = await load('src/data/toys.js');
 const { FINDS, DIG_LOOT } = await load('src/data/loot.js');
-const { CARDS, STARTER } = await load('src/data/cards.js');
+const { CARDS, STARTER, RARITY } = await load('src/data/cards.js');
+const { RULES, WORDS, POWERS, TEST_DUEL } = await load('src/data/duels.js');
+const { KINDS, TARGETS } = await load('src/systems/duel.js');
 const { VISITORS } = await load('src/data/visitors.js');
 const { MEETINGS } = await load('src/data/meetings.js');
 const { ZONES } = await load('src/data/zones.js');
@@ -164,7 +166,27 @@ for (const [id, v] of Object.entries(qs)) if (v.length > 1) err(`quest id "${id}
 const names = {}; for (const [id, c] of Object.entries(CARDS)) (names[c.name] ||= []).push(id);
 for (const [n, ids] of Object.entries(names)) if (ids.length > 1) err(`card name "${n}" is on more than one card: ${ids.join(', ')}`);
 
-// ---- 8. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------
+// ---- 8. duels: decks are legal, and the engine knows every effect, target and word -------------------------------
+for (const [name, d] of [...Object.entries(TEST_DUEL.decks), ['foe', TEST_DUEL.foe]]) {
+  if (d.cards.length !== RULES.deck) err(`duel deck ${name} has ${d.cards.length} cards, not ${RULES.deck}`);
+  for (const id of new Set(d.cards)) { point(`duel deck ${name}`, 'card', CARDS, id); if (CARDS[id] && d.cards.filter((x) => x === id).length > RARITY[CARDS[id].rarity].limit) err(`duel deck ${name} has too many "${id}"`); }
+}
+const checkEffects = (from, effects = []) => { for (const e of effects) {
+  const k = KINDS[e.kind];
+  if (!k) err(`${from}: the duel engine does not know the effect "${e.kind}"`);
+  else if (!k.free && !TARGETS[e.target]) err(`${from}: the duel engine does not know the target "${e.target}"`);
+  if (!['onPlay', 'startTurn', 'whileInPlay'].includes(e.when)) err(`${from}: unknown moment "${e.when}"`);
+} };
+for (const [id, p] of Object.entries(POWERS)) { checkEffects(`hero power ${id}`, p.effects); art(`hero power ${id}`, p.img); }
+for (const [id, c] of Object.entries(CARDS)) {
+  checkEffects(`card ${id}`, c.effects);
+  for (const w of c.keywords || []) if (!WORDS[w]) err(`card ${id}: the word "${w}" is not in data/duels.js WORDS`);
+  if (isOn(c) && c.cost > RULES.stars) err(`card ${id} costs ${c.cost} Stars, but nobody ever has more than ${RULES.stars}`);
+  if (c.keywords?.includes('Duo') && CARDS[c.duo]?.duo !== id) err(`card ${id} is a Duo, but its partner "${c.duo}" does not point back`);
+  if (c.type !== 'friend' && !c.effects?.length) err(`card ${id} is a ${c.type} without an effect`);
+}
+
+// ---- 9. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------
 const { layoutProblems, decorateOptions } = await load('src/core/layout.js');
 const { ROOMS } = await load('src/data/rooms.js');
 for (const place of Object.keys(ROOMS)) {

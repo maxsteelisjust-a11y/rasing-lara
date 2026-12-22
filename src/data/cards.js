@@ -1,6 +1,6 @@
-// The card set (docs/CARDS.md §5, DESIGN §8) as data only: no battle rules yet (those come with B1).
+// The card set (docs/CARDS.md §5, DESIGN §8) as data only; the duel rules that read it are in systems/duel.js.
 // Each card: name, rarity (RARITY key), type ('friend' | 'move' | 'gift'), cost in Stars, power + heart (friends only),
-//   keywords (shown bold on the card), effects (for the duels later: { when, kind, amount, target }), text (one plain line),
+//   keywords (shown bold on the card), effects (what it does in a duel: { when, kind, amount, target }, see data/duels.js), duo (its partner's id), text (one plain line),
 //   art (cards/art_<id>), wave (1 = digging + binder now, 2 = arrives with duels/visitors), source = how it is found
 //   (shown under a locked card in the binder).
 // RARITY: frame + gem pictures, deck limit (copies a deck may hold), spare = coins for a copy above the deck limit
@@ -40,22 +40,23 @@ const MOVES_GIFTS_AND_VISITORS = {
     effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 2, target: 'friend' }] },
   // Legendary: never from digs or packs.
   gojo:               { name: 'Gojo', rarity: 'legendary', type: 'friend', cost: 5, power: 6, heart: 6, keywords: ['Zoomies'], text: 'Throws a sparkly orb right away.', wave: 1, source: 'Gojo’s friendship (4 hearts)' },
-  moon_sprite:        { name: 'Moon Sprite', rarity: 'legendary', type: 'friend', cost: 3, power: 3, heart: 4, text: 'While in play, Lara’s hero power costs 1 less.', wave: 1, source: 'Win the Moon Cup' },
+  moon_sprite:        { name: 'Moon Sprite', rarity: 'legendary', type: 'friend', cost: 3, power: 3, heart: 4, text: 'While in play, Lara’s hero power costs 1 less.', wave: 1, source: 'Win the Moon Cup',
+    effects: [{ when: 'whileInPlay', kind: 'heroCost', amount: -1 }] },
   mahito:             { name: 'Mahito', rarity: 'legendary', type: 'friend', cost: 3, power: 3, heart: 4, text: 'When played: swap two enemy friends’ lanes (a prank!).', wave: 2, source: 'Mahito’s friendship (4 hearts)',
     effects: [{ when: 'onPlay', kind: 'swap', target: 'enemy' }] },
   vox:                { name: 'Vox', rarity: 'legendary', type: 'friend', cost: 4, power: 3, heart: 5, text: 'When played: draw 2. “Lara Live!”', wave: 2, source: 'Vox’s friendship (4 hearts)',
     effects: [{ when: 'onPlay', kind: 'draw', amount: 2 }] },
-  pomni:              { name: 'Pomni', rarity: 'legendary', type: 'friend', cost: 2, power: 1, heart: 4, keywords: ['Duo'], text: 'When played: heal 3 to a friend.', wave: 2, source: 'Pomni’s friendship (4 hearts)',
+  pomni:              { name: 'Pomni', rarity: 'legendary', type: 'friend', cost: 2, power: 1, heart: 4, keywords: ['Duo'], duo: 'jax', text: 'When played: heal 3 to a friend.', wave: 2, source: 'Pomni’s friendship (4 hearts)',
     effects: [{ when: 'onPlay', kind: 'heal', amount: 3, target: 'friend' }] },
-  jax:                { name: 'Jax', rarity: 'legendary', type: 'friend', cost: 3, power: 4, heart: 3, keywords: ['Duo'], text: 'When played: an enemy friend is Sleepy.', wave: 2, source: 'Jax’s friendship (4 hearts)',
+  jax:                { name: 'Jax', rarity: 'legendary', type: 'friend', cost: 3, power: 4, heart: 3, keywords: ['Duo'], duo: 'pomni', text: 'When played: an enemy friend is Sleepy.', wave: 2, source: 'Jax’s friendship (4 hearts)',
     effects: [{ when: 'onPlay', kind: 'sleepy', target: 'enemy' }] },
   smg4:               { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. “Take two!”', wave: 2, source: 'SMG4’s friendship (4 hearts)',
     effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] },
   pierrot:            { name: 'Pierrot', rarity: 'legendary', type: 'friend', cost: 4, power: 4, heart: 5, text: 'Start of your turn: a friend gets +1 Heart.', wave: 2, source: 'Pierrot’s friendship (4 hearts)',
     effects: [{ when: 'startTurn', kind: 'boost', heart: 1, target: 'friend' }] },
-  grinch:             { name: 'The Grinch', rarity: 'legendary', type: 'friend', cost: 4, power: 4, heart: 4, keywords: ['Duo'], text: 'When played: an enemy friend is Sleepy, and draw 1. “Not in the mood.”', wave: 2, source: 'The Grinch’s friendship (4 hearts)', off: CHRISTMAS_OFF,
+  grinch:             { name: 'The Grinch', rarity: 'legendary', type: 'friend', cost: 4, power: 4, heart: 4, keywords: ['Duo'], duo: 'max', text: 'When played: an enemy friend is Sleepy, and draw 1. “Not in the mood.”', wave: 2, source: 'The Grinch’s friendship (4 hearts)', off: CHRISTMAS_OFF,
     effects: [{ when: 'onPlay', kind: 'sleepy', target: 'enemy' }, { when: 'onPlay', kind: 'draw', amount: 1 }] },
-  max:                { name: 'Max', rarity: 'legendary', type: 'friend', cost: 2, power: 2, heart: 3, keywords: ['Zoomies', 'Fluffy', 'Duo'], text: 'Barks, never talks.', wave: 2, source: 'Max’s friendship (4 hearts)', off: CHRISTMAS_OFF },
+  max:                { name: 'Max', rarity: 'legendary', type: 'friend', cost: 2, power: 2, heart: 3, keywords: ['Zoomies', 'Fluffy', 'Duo'], duo: 'grinch', text: 'Barks, never talks.', wave: 2, source: 'Max’s friendship (4 hearts)', off: CHRISTMAS_OFF },
   daddys_hug:         { name: 'Daddy’s Warm Hug', rarity: 'legendary', type: 'move', cost: 5, text: 'Heal 4 to Lara and every friend you have.', wave: 2, source: 'Care for Lara 7 days in a row', pending: 'the 7-day care streak quest is not built yet',
     effects: [{ when: 'onPlay', kind: 'heal', amount: 4, target: 'laraAndFriends' }] },
 };
