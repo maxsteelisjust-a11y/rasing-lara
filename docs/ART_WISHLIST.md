@@ -115,7 +115,8 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [ ] Separate props: vendor cart (so it can be a shop spot), lantern post, circus drum x2, red carpet, hanging bunting, balloon bunch; and a closed-eye-free Pierrot pantomime set later.
 - [x] Meeting event art: a grumpy goose (cute, not scary), a missing-toy clue (paw prints), TV static face frame for Vox. Goose and Vox TV source staged in the E4b meeting folder; paw-print clue not redrawn in this batch. — **processed 21 Dec 2026, in the game.**
 
-## Grinch + Max (owner request 22 Dec 2026; duo visitors, the Grinch plays Santa; NOT requested from Astra yet, wait for the owner; see docs/CHARACTERS.md 8 and 9)
+## Grinch + Max (owner request 22 Dec 2026; duo visitors, the Grinch plays Santa; source staged 22 Dec; see docs/CHARACTERS.md 8 and 9)
+- [x] **SOURCE STAGED (Astra, 22 Dec):** all 12 Grinch poses, 6 Max poses plus antler sit, 8 heads, solo portraits, duo and two Legendary card tiles in `assets/incoming/grinch_max/`. See README for cell order, alpha cleanup and 128/512 px export sizes. Claude to process; later heart scenes and plush remain open.
 Half a pose pass for the Grinch (the owner does not want the full 18). Same pixel-art style, scale, outline and sheet format as the other visitors (1254x1254 transparent PNG, 3 columns x 2 rows, one pose per cell, same ground line, no text).
 - **Grinch standard poses (9):** idle, talk, happy (smug grin), angry, laugh (a nasty little chuckle), give a gift, gift LIKED (grudging), gift DISLIKED (scoff), sit and sulk. **Event poses (3), only for the Christmas scene:** sneaking with a sack, idle in a lopsided Santa coat and hat, give a gift in the Santa coat. 12 poses = 2 sheets.
 - **Max (6 poses, 1 sheet):** sit, happy tail wag, droopy and sad, head tilt, trot or run, curled asleep. Plus reindeer antlers on the sit pose (event version). Max is small, scruffy, very expressive; he never talks.
@@ -124,14 +125,14 @@ Half a pose pass for the Grinch (the owner does not want the full 18). Same pixe
 - Later, when the story exists: heart-scene poses, the Grinch and Max plush (duo).
 
 ## Card art swap: characters instead of animals (owner 22 Dec 2026; NOT requested yet)
-Pastel, cute, Light-Lara style, one subject on a soft background, 512 px square, keeping each character's signature look; the owner attaches reference screenshots (official looks change). First batch (wave 1, 8): Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor.
-Second batch (9): Yuji, Ragatha, Kinger, Charlie, Zooble, Husk, Panda, Caine, Vaggie. Full mapping and the held-back list: docs/CARDS.md section 5. Card art for the Grinch and Max is in the Grinch + Max block.
+Pastel, cute, Light-Lara style, one subject on a soft background, 512 px square, keeping each character's signature look; the owner attaches reference screenshots (official looks change). First batch (11): Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor, Panda, Husk, Caine (the last three are visitor gifts, so they must come with the first swap).
+Second batch (6): Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie. Full mapping and the held-back list: docs/CARDS.md section 5. Card art for the Grinch and Max is in the Grinch + Max block.
 
 ## Potty (owner approved 21 Dec 2026; Code builds it with placeholders)
 Lara sitting on the toilet (`furniture/toilet` already exists): 1 pose, same pixel/painted style as her other poses, 2 optional frames of a happy little wiggle, plus an optional tiny flush sparkle (8 frames of 96x96). Not requested from Astra yet; wait for the owner.
 
 ## Portrait room art (owner decision 21 Dec 2026; source staged 22 Dec 2026)
-Current rooms are square (1024x1024) and phones are tall (owner's Samsung about 19.5:9, friend's Blackview Wave 10 20.5:9), so the screen has empty bands. Plan: remake rooms as portrait pictures,
+Current rooms are square (1024x1024) and phones are tall (owner's Samsung about 19.5:9, the player's Blackview Wave 10 (main phone) 20.5:9), so the screen has empty bands. Plan: remake rooms as portrait pictures,
 **1080x2400**, one room at a time, park first (size rule: ART_GUIDE.md "Screen size for new backgrounds", supersedes the earlier 1080x1920 plan). Keep everything you tap (furniture slots, doors, gates, dig spots) inside the central 1080x1920 safe area; leave extra sky and floor above and below that can be trimmed for taller or shorter phones.
 Same pastel style, day and night versions. Code re-places slots, digs and exits per room when each new picture arrives. Until then the "Screen fill + exits" board task covers the gap in code.
 - [x] **SOURCE STAGED (Astra, 22 Dec):** 14 exact 1080×2400 WebP backgrounds for all seven playable locations: bedroom, cottagecore lounge (owner-selected, open archways on both sides, no front door), kitchen, bathroom, park, circus gate, circus stage. See `assets/incoming/portrait_rooms/README.md` for placement and integration notes. No active art replaced.

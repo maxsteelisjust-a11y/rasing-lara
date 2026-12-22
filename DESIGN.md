@@ -495,7 +495,7 @@ Built rooms join the home map and use the shell + slots rule (day/night pair, fu
 
 ### 18.2 Park animals as friends
 The six park animals (bunny, hedgehog, duckling, fox, owl, stag) live in the park as small actors, so the park feels busy. They are no longer cards (22 Dec: cards are characters now). Data: `data/critters.js` `{ id, hours, spots, likes, hearts, card }`.
-They wander and nap, keep their distance, and come closer if Lara is calm and Daddy offers their favourite treat. Three trust steps (watching, sniffing, friend). Becoming friends gives that animal's **Move or Gift card** once (my suggestion, six animals for the six non-character cards: bunny = Happy Hop, hedgehog = Cosy Bow, duckling = Jingle Bell, fox = Tickle Time, owl = Wishing Star, stag = Golden Collar; owner can change it). No fighting, no fleeing forever, nothing is hurt.
+They wander and nap, keep their distance, and come closer if Lara is calm and Daddy offers their favourite treat. Three trust steps (watching, sniffing, friend). Becoming friends gives that animal's **Move or Gift card** once (Claude's suggestion, not yet confirmed by the owner; Warm Cuddle, the seventh Move/Gift card, stays a normal find: bunny = Happy Hop, hedgehog = Cosy Bow, duckling = Jingle Bell, fox = Tickle Time, owl = Wishing Star, stag = Golden Collar; owner can change it). No fighting, no fleeing forever, nothing is hurt.
 Uses the visitors' actor code (idle, walk, sleep, a heart pop). Critters never talk in the dialogue panel; they use an emoji bubble.
 
 ### 18.3 Visitor decorations (friendship rewards for the house)

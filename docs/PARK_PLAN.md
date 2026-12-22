@@ -60,12 +60,12 @@ Real size from the start (lesson from the house): scenes 1254x1254, other pieces
 | P2 Training props | hurdle, tunnel, cones, training mat, 2-3 low agility poles, a signpost with 3 arrows | 400 px, 1 image (3x3) |
 | P3 Dig + loot | dig-spot sparkle crack (1 static, 8-frame 96x96 fx sheet), mound of soil, seed packet x3, buried chest (closed/open), 4 forage items exist already | 300 px, 1 image |
 | C1 Card frames (DONE: the owner supplied the final frames, nothing to reuse any more) | 4 rarity frames (Common, Rare, Epic, Legendary) + card back. Astra already made 5 element frames + star + back (staged in `assets/incoming/park_priority/`): REUSE them as placeholders now (Common=grass/sage, Rare=water/blue, Epic=dark/plum, Legendary=star; fire + light spare). Only regenerate if the owner wants them to look more distinct per rarity | staged, 700x980 |
-| C2a Card art (wave 1) | 12 card pictures + Lara hero: bunny, butterfly, hedgehog, duckling, mouse, Happy Hop, Cosy Bow, fox, owl, Starlight Stag, Gojo orb, Moon Sprite (full lists: `docs/CARDS.md` §12; the other 20 = C2b later). Dark-free, cute | 512 px, 13 on 3 images |
+| C2a Card art (wave 1) | 12 card pictures + Lara hero: bunny, butterfly, hedgehog, duckling, mouse, Happy Hop, Cosy Bow, fox, owl, Starlight Stag, Gojo orb, Moon Sprite (done with animals; since 22 Dec the animals are replaced by characters, mapping in `docs/CARDS.md` §5; full lists: `docs/CARDS.md` §12; the other 20 = C2b later). Dark-free, cute | 512 px, 13 on 3 images |
 | C3 Card extras | card pack (closed), pack opening glow, new-card sparkle, 4 rarity gems (no element icons now) | 256 px, 1 image |
 | C4 / C5 (later, with the duels) | duel table backdrop 1254x1254, duel UI icons (Power, Heart, Star gem, Cuddle, Moon Energy, End turn, Hint) 256 px | see `docs/CARDS.md` §12 |
 Later (not now): meadow, woods, lake, town scenes; more cards; dock icons Train/Cups/Visitors.
 
 ## Session prompts (paste into Code, one per stage; say which)
 > Read CLAUDE.md, docs/TEAM.md, pull, read newest LOG. Claim "Park Stage E<N>" on the board. Do only docs/PARK_PLAN.md
-> stage E<N> (and the DESIGN sections it names). Data in src/data, no new logic where data will do. Test at 412x880,
+> stage E<N> (and the DESIGN sections it names). Data in src/data, no new logic where data will do. Test at 360x820 first, then 412x880,
 > commit to main, update Status + LOG + wishlist, list "Art needed".

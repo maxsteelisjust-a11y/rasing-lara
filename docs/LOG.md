@@ -19,6 +19,33 @@ Open: new games start at Zoom 85% but an existing save keeps its old 70% until t
 For Astra: nothing; the art worked as it was.
 Art needed: none new (all seven places done; the next room briefs are the Meadow and town).
 
+## 2026-12-22 · Claude (chat) · Content rules: ready but off (docs only)
+Did: checked every quest need, gift, reward, card and item picture in src/data: no broken links, one harmless plush label. Wrote docs/CONTENT_RULES.md (off switch, item uses, checker, waiting list). The card swap now waits for the owner's go. Opus Max allowed only when really needed.
+For Claude (Code): new task "Content safety", after the backgrounds.
+Art needed: none
+
+## 2026-12-22 · Claude (chat) · Second review, corrections (docs only)
+Did: save-migration test passes; `tools/trace_assets.mjs --check` hit a time limit (no result), game code is unchanged since the last tested build. Corrected my earlier voice check: gift lines that name the wrong food, Jax's quest asks for the wrong bone, 14 lines too long (list in VOICES.md, new board task). Card swap batch 1 is now 11 characters so visitor gifts never point at a missing card. Grinch gifts and quests use real food ids. WORKFLOW no longer suggests Opus Max. Director queue rewritten.
+For Claude (Code): new small task "Visitor line fixes".
+Art needed: Christmas block (tree, 3 dress-up pieces, gift box, snow) is on the wishlist, not requested yet
+
+## 2026-12-22 · Astra · Grinch + Max visitor source art
+Did: Owner chose the How the Grinch Stole Christmas movie look. Made a soft Light-Lara adaptation (original cosy sweater/scarf for regular Grinch, red Santa outfit for Christmas only). Staged six PNGs in assets/incoming/grinch_max/: three 1254×1254 pose sheets (12 Grinch, 6 Max); 1774×887 eight-head atlas; 1254×1254 portraits/duo/Max antler sit atlas; 1774×887 two-square Legendary card art sheet. README maps every cell. Board and wishlist updated. No game code, active artwork or manifest changed.
+Tested: Counted and checked source poses visually, verified PNG dimensions, alpha channel presence and matching Git blob hashes. No in-game testing, as sources are not integrated.
+Open: First Grinch render was rejected by the image tool; the staged fully clothed winter adaptation is the supplied look. Source sheets need alpha-fringe/speck cleanup, careful crops around hair, sack and Max's running tail, and pose registration. Later heart scenes/plush not requested.
+For Claude: Read assets/incoming/grinch_max/README.md. Slice and process the art, resize heads to 128×128 and cards to 512×512, then integrate per CHARACTER/DESIGN/CARDS rules and board order. Keep Santa costume and Max's antler sit event-only. Do not treat source art as already live.
+Art needed: none for this requested source batch.
+
+## 2026-12-22 · Claude (chat) · Whole-repo consistency audit (docs only)
+Did: checked counts, phone sizes, tone, model advice, card references and task order across all docs. Fixed: test order now 360x820 first everywhere (AGENTS, TEAM, PARK_PLAN); "friend's" Wave 10 wording; helpers told the tone and art-on-request rules (AGENTS); WORKFLOW model table now matches the director rule (Sonnet default, Opus High only for engines); starter deck and old art list notes point to the character swap; board order set: integrate backgrounds, then potty, then small UI fixes.
+For Claude (Code): follow the board order. For Astra: read AGENTS.md again, it has two new lines.
+Art needed: none
+
+## 2026-12-22 · Claude (chat) · Voice line check (docs only)
+Did: read all visitor lines in data/visitors.js. All fit. Found five gift lines that name animal cards (will be wrong after the card swap); fix table added to CARDS.md section 5 and the card-swap board task. Missing content (hearts 6/8/10, quests for Mahito/Vox/Pierrot) noted in VOICES.md.
+For Claude (Code): do not touch lines now; do it inside the card swap.
+Art needed: none
+
 ## 2026-12-22 · Claude (chat) · Tone confirmed by the owner (docs only)
 Did: recorded that swearing, crude humour and jealousy are approved, used only where it lands (a punchline, never filler); light, crude, funny, mature-but-cute. The Grinch's "mild words only" limit removed. Hard lines unchanged.
 For Claude (Code): when writing any visitor line, use VOICES.md house rules; nothing to build.

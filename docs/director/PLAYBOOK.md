@@ -26,7 +26,7 @@ The owner's other things (decisions, questions) go before or after, kept short. 
 - Owner decisions beat earlier docs. When something changes, update the docs the same turn.
 
 ## The path we are moving towards (full table: DESIGN section 15)
-Cups and Moonlit Circus small (done 21 Dec) > cleanup audit + screen fill and exits (now) > approved extras (art first) > card duels (engine, AI, practice with Gojo) > remaining care features (potty, sleep, petting, sickness, egg hatch, ages)
+Cups, circus small, cleanup, screen fill (done 21 Dec) > portrait backgrounds (now) > Grinch + Max, card characters > approved extras (art first) > card duels (engine, AI, practice with Gojo) > remaining care features (potty, sleep, petting, sickness, egg hatch, ages)
 > garden and cooking > town (shops, jobs, packs) > trails and more visitors > polish and the Android APK. Home stays the heart: everything outside earns things that come back home.
 
 ## Old ideas vs new ideas (checked 21 Dec 2026, nothing conflicts any more)
@@ -53,34 +53,20 @@ Cups and Moonlit Circus small (done 21 Dec) > cleanup audit + screen fill and ex
 | Small features (potty, sleep via lamp, petting zones, a new Journal page) | Sonnet, Medium |
 | Processing Astra's art, cleanup, tweaks, docs | Sonnet, Medium or Low |
 | A bug that Sonnet failed to fix twice | Opus, Medium |
-Rules: one task per session. Never Extra high or Max. Opus only when the job really invents new rules or logic.
+Rules: one task per session. Max is allowed only when the game really demands it (owner, 22 Dec), and the director says why in the prompt. Opus only when the job really invents new rules or logic.
 Note: park Stage E5 (cups) was started on Sonnet; if it turns out buggy, the fix session can be Opus Medium.
 
-## The queue (status as of 22 Dec 2026; the older lines below are partly done, trust BOARD.md and the LOG first)
-- **22 Dec order:** 1) Code: integrate the portrait backgrounds (Sonnet High). 2) Astra: Grinch + Max art set (the owner said go; needs about 3 sheets + heads + portraits). 3) Code: potty on the new bathroom (Sonnet Medium). 4) Code: Grinch + Max + Christmas scene (Sonnet High, after the art; if late, ship as a New Year surprise). 5) Code: small UI fixes. 6) Astra: card art batch 1, then Code swaps the cards (Sonnet High, one batch at a time). Card duels (Opus High) still wait until the owner has seen the new cards on a phone.
-
-## Older queue (21 Dec 01:10)
-DONE: park E1-E4b (park, training, dig + cards, Gojo, meeting events) · dialogue head icons · visitor pose kit Tier 1 and Tier 2 processed ·
-SMG4 added (data, meeting, card, plush) · goose, Prank Burrow and Vox TV art processed.
-- [x] **Done 21 Dec, Code:** park Stage E5, the dog-show cups (see LOG; stage, judge and crowd art are on the wishlist).
-- [x] **Done 21 Dec, Code:** Moonlit Circus small (Tent Gate + Stage, Pomni + Jax meeting, circus cups). Lantern Lane and Willow Bridge art is staged for later growth.
-- [ ] **Next, Code, Sonnet Medium:** Screen fill + exits (board task; no art). Can run beside the cleanup audit.
-- [ ] **Christmas present (owner wants it small, ideally by 25 Dec; waiting for the owner's go):** art list in docs/ART_WISHLIST.md "Christmas present", scope in DESIGN 18.5. Astra art first, then Code (Sonnet Medium). If there is no time, ship it as a New Year surprise.
-- [ ] **Approved extras (DESIGN 18), in this order, each its own Code session:** park animals as friends (Sonnet High) > visitor costumes + visitor decorations, per visitor as hearts allow (Sonnet High) > group events (Sonnet High) > house upgrades (Sonnet High; the balcony needs the garden). Art for each is in the wishlist; give Astra one block at a time, only when the owner says.
-- [ ] **Cleanup audit, Code, Sonnet Medium (after E5, deletes nothing):** see `docs/CLEANUP_PLAN.md`; then a second small session removes only what you approve.
-- [ ] **Then, Code, Opus High:** card duel engine B1 (docs/CARDS.md section 10). Only after you have seen the cards on your phone.
-- [ ] **Then, Code, Sonnet Medium:** small care features one at a time (potty, sleep via lamp, petting zones; list in docs/BOARD.md).
-- [ ] **Then, Code, Opus High:** card AI + practice duel with Gojo (B2).
-- [ ] **Later, Code, Opus High each (major mechanics):** garden and cooking growth system, town shops and economy, trails and exploring, aging and sickness. Plan each with Claude chat first (Opus Medium).
-- [ ] Later design chats (Opus Medium, chat only): town, trails, garden.
-- Astra: **caught up, no work queued.** Do not give it anything until you decide (candidates: Tier 3 heart-scene poses after the quests are written, a
-  6th plush shelf pad, wave-1 card art with more variety, duel table and UI pieces, Lantern Lane props, Edit Bay).
-
-## Prompts to paste (Code, new session each time)
-**E5 cups (Sonnet, High):**
-> Read CLAUDE.md, docs/TEAM.md, pull, read the newest LOG. Claim "Park Stage E5: cups" on the board. Do ONLY stage E5 in docs/PARK_PLAN.md (cups, DESIGN 5.2): stage show, 3 rounds, rosettes, prizes, tier gates on skill levels. Put numbers in `src/data/economy.js` and content as data. Test at 412x880 with screenshots, commit to main, update Status + LOG + wishlist, end with "Art needed".
+## The queue (status as of 22 Dec 2026, 01:15; BOARD.md wins if they differ)
+In progress: **Code** integrates the portrait backgrounds (claimed 01:00). **Astra** finished the Grinch + Max art (staged 01:19 in `assets/incoming/grinch_max/`, checked by the director: complete, good).
+0. Code, Sonnet High: content safety (docs/CONTENT_RULES.md), straight after the backgrounds. 1. Code, Sonnet Low: visitor line fixes. 2. Code, Sonnet Medium: potty (after the backgrounds). 3. Code, Sonnet High: Grinch + Max + Christmas scene (art is ready to process; late = New Year surprise). It also needs the small Christmas art block (tree, 3 dress-up pieces, gift box, snow), **not requested from Astra yet**.
+4. Code, Sonnet Medium: small UI fixes. 5. Astra: card art batch 1 (11), then Code, Sonnet High: card swap batch 1; then batch 2 (6).
+6. Code, Opus High: card duel engine, after the owner has seen the new cards on a phone; then card AI + practice duel with Gojo (Opus High).
+7. Approved extras (DESIGN 18), one per session, Sonnet High, art first: park animals > costumes + decorations > group events > house upgrades. Small care features (sleep via lamp, petting zones), Sonnet Medium, in between.
+8. Later, Opus High each, planned in chat first: garden and cooking growth, town and economy, trails, aging and sickness.
+Done up to 22 Dec: park E1 to E5, circus small, SMG4, all pose sheets and heads, cleanup audit + removal, screen fill + exits (details in LOG).
 
 ## Decisions the owner has made (so no helper asks again)
+- **Prepare, don't switch on (22 Dec):** new cards and items are made ready in the data but stay off until the owner says go. Nothing may give, ask for or use an item it was not meant for (docs/CONTENT_RULES.md). Animal cards and today's visitor gifts stay live.
 - **Fewer screenshots (21 Dec):** Code looks at only what changed, at most 4 views per phone size, joined into one scaled contact sheet (CLAUDE rule 8). The quality gate stays: Wave 10 first, then Samsung.
 - **New locations (21 Dec):** Astra makes the backgrounds for every new place going forward, portrait 1080x2400 with day and night versions (ART_GUIDE size rule). Code builds the zone only after the art is processed, or with a placeholder if the owner says so. Do not ask Code to invent backgrounds.
 - **Potty (21 Dec):** approved as a small feature (DESIGN 4.4, board task, Sonnet Medium). Daddy's lines "Hold it, hold it. Go" and "Good girl". Cute and clean, nothing shown beyond sitting on the toilet.

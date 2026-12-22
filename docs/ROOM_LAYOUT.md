@@ -25,3 +25,13 @@ Template to attach when making a room: `docs/reference/room_layout_template_1080
 
 ## Lara's size in a room (measured by Code, 22 Dec 2026)
 Room units = art pixels × 2/3 (the 1080x2400 picture is 720 x 1600). Lara is 216 units tall at the front of the floor (art ≈ 324 px) and about 119 units at the back (0.55, art ≈ 178 px); the floor band runs about y 760–1340 units (art 1140–2010 px). Keep doors about 2× her back height (≈250 units, art 375 px) and the lawn / floor free of detail so she and the furniture read clearly. Furniture is sized as a share of her height at its spot.
+
+## Room feel benchmark: the bedroom (owner, 22 Dec 2026)
+The owner loves the portrait bedroom. Match it in every room and place:
+- **Roomy:** things sit around the walls and corners, the middle stays open for Lara.
+- **Framed edges:** flowers and leaves round the perimeter and lower corners.
+- **A window with a view** that sets the mood (and changes day/night).
+- **Plants** in pots and on shelves.
+- **Soft floor:** warm planks or grass with a big soft rug or patch.
+- **Warm light:** a lamp or lanterns with a gentle glow.
+This wins over "add more furniture": if dressing a room makes it feel crowded, use less.

@@ -60,7 +60,7 @@ Numbers are P/H = Power/Heart.
 Commons, Rares and Epics are **characters from the fandoms we already have** (Jujutsu Kaisen, Hazbin Hotel, The Amazing Digital Circus, SMG4). **Legendary stays the visitors**
 (now nine with the Grinch and Max) plus the two specials. Moves and Gifts stay as they are. **Numbers and effects do not change**: each old animal card hands its stats to a character
 with a similar feel, so the balance work stays valid. Old card ids are mapped to the new ones in a save migration (owned cards keep their count). **Swap in batches only when the new card art exists**
-(rule: no card data before its art); until a card's art arrives, the old animal card stays in the game.
+(the data may wait in the game as `off: true`, see docs/CONTENT_RULES.md; nothing is switched on without the owner's go); until then the old animal card stays in the game.
 
 | Old card (rarity, W1?) | New character (fandom) | ★ | P/H | Text |
 |---|---|---|---|---|
@@ -82,6 +82,20 @@ with a similar feel, so the balance work stays valid. Old card ids are mapped to
 | Giant Teddy (E) | **Caine** (Digital Circus) | 5 | 5/7 | **Fluffy** (a huge, bouncy ringmaster). |
 | Rose Fairy (E) | **Vaggie** (Hazbin Hotel) | 3 | 2/3 | Start of your turn: a friend gets **+1 Heart**. |
 Spread: Jujutsu Kaisen 4, Hazbin Hotel 5, Digital Circus 5, SMG4 3. The tables below show the **old animal names** (kept until the swap); read them with this mapping.
+
+### Visitor gift cards must follow the swap (found in the voice check, 22 Dec 2026)
+Six visitor rewards hand over an animal card (five of them name the animal in the line) ("a stag made of starlight", "a wise old owl", "here, a fox!"). When the animals become characters, a visitor must give a character from **their own show** at the **same rarity**, and the line must be rewritten to match. Suggested table (owner can change):
+| Visitor, hearts | Old gift | New gift | New line idea |
+|---|---|---|---|
+| Gojo, 2 | Cheeky Fox (R) | **Panda** (R, his student) | "Meet my student. He's a panda. Yes, really." |
+| Gojo, 6 | Starlight Stag (E) | **OPEN, owner decides:** Nanami as a new 5th Epic (36 cards, art needed), or Alastor (the stag's direct swap, but from another show) | Nanami: "A tired adult. You'll get along." |
+| Mahito, 2 | Wise Owl (R) | **Toge Inumaki** (R) | "He only says rice-ball words. Hee hee. Keep him." |
+| Vox, 2 | Cheeky Fox (R) | **Husk** (R, same world) | "Every star needs a grumpy sidekick. Take the bartender." |
+| SMG4, 2 | Wise Owl (R) | **Meggy** (R, his show) | "My co-star. Great extra, zero ad-libs." |
+| Pierrot, 2 | Starlight Stag (E, gift of a card with a flourish) | **Caine** (Epic; a ringmaster fits the circus. Exception to the own-show rule: Pierrot's source has no cards) | no animal named, his line only says "a card", so only the card id changes |
+**What is really in the game today (checked 22 Dec):** 19 cards, of which only **8 animals** (the W1 ones). Only those 8 need an old id to new id migration; the other 9 characters are simply new cards.
+**Batch 1 must hold 11 characters:** the 8 W1 swaps plus **Panda, Husk and Caine**, because Gojo, Vox and Pierrot hand those out as soon as the fox and stag are gone. Batch 2 = Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie.
+Gifts at 4 hearts are the visitor's own Legendary card and stay as they are. (Six visitor gifts in all; the table above lists them.)
 
 ### Roster pool for later waves (not decided; pick as the decks grow)
 - **Jujutsu Kaisen:** Nobara Kugisaki, Kento Nanami, Maki Zenin, Yuta Okkotsu. **Hazbin Hotel:** Sir Pentious, Lucifer (rubber-duck fan), Rosie, Cherri Bomb. **Digital Circus:** Bubble, Queenie, Ribbit.
@@ -143,7 +157,7 @@ Spread: Jujutsu Kaisen 4, Hazbin Hotel 5, Digital Circus 5, SMG4 3. The tables b
 Visitor cards come at **4 hearts** (heart scene 4, DESIGN §7) because that is reachable in the first week or two and
 a cosy game should hand out its stars generously.
 *Grinch budget check: cost 4 gives 2x4+1+3 = 12; stats 4+4 = 8, effect worth 4 (Sleepy 2 + draw 1 about 2). Max: cost 2 gives 8; stats 5, Zoomies 2, Fluffy 1. Both are data only until their art exists.*
-*SMG4's budget check: cost 3 gives 2×3+1+3 = 10; stats 2+4 = 6, so the effect is worth 4 (draw 1 about 2, +2 Power this turn about 2). Same shape as Vox (draw 2).* Data (when his art exists): `smg4: { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. "Take two!"', wave: 2, source: 'SMG4’s friendship (4 hearts)', effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] }`. Added 21 Dec 2026 (art exists). Never add a card before its `cards/art_<id>` exists: the binder would show a broken picture. The plush toys keep their existing quest rewards.
+*SMG4's budget check: cost 3 gives 2×3+1+3 = 10; stats 2+4 = 6, so the effect is worth 4 (draw 1 about 2, +2 Power this turn about 2). Same shape as Vox (draw 2).* Data (when his art exists): `smg4: { name: 'SMG4', rarity: 'legendary', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1. A friend gets +2 Power this turn. "Take two!"', wave: 2, source: 'SMG4’s friendship (4 hearts)', effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] }`. Added 21 Dec 2026 (art exists). Never switch a card on before its `cards/art_<id>` exists (`off: true` is fine): the binder would show a broken picture. The plush toys keep their existing quest rewards.
 
 ## 6. Lara, the hero
 - **Lara is the hero card** (not collectible: always yours). She has **Hearts**: 15 as a puppy, 18 young, 20 grown
@@ -201,7 +215,7 @@ friendship is ever lost. Running away from a wild duel ("Run along!") is always 
 ## 8. Collecting (where cards come from)
 | Source | What you get | Odds / rule |
 |---|---|---|
-| **First dig** | the **Starter Deck** from a buried chest: Meadow Bunny ×2, Fluttery Butterfly ×2, Little Hedgehog ×2, Pond Duckling, Garden Mouse, Happy Hop, Cosy Bow (all W1 Commons) | once |
+| **First dig** | the **Starter Deck** from a buried chest: Meadow Bunny ×2, Fluttery Butterfly ×2, Little Hedgehog ×2, Pond Duckling, Garden Mouse, Happy Hop, Cosy Bow (all W1 Commons; after the character swap read it as Tari ×2, Niffty ×2, Gangle ×2, Luigi, Megumi, Happy Hop, Cosy Bow, see the mapping table in section 5) | once |
 | **Dig spots** (park, DESIGN §6.2) | a card about 1 dig in 3 (the rest are coins, seeds, forage); **bad-luck guard:** the 5th dig in a row without a card always gives one | Park: Common 70 / Rare 25 / Epic 5. Meadow: 55/35/10. Woods and beyond: 45/40/15. Never Legendary |
 | **Wild duel win** | 8–15 coins; a card 4 times in 10 | Common 85 / Rare 15 |
 | **Quests** | fixed cards named in the quest (no luck) | per quest |
@@ -251,8 +265,8 @@ Sizes follow the house lesson: real size from the start.
 | Tier | What | Size | Count |
 |---|---|---|---|
 | **C1 Card frames** | 4 rarity frames (Common sage, Rare sky, Epic plum+moon, Legendary gold star) + card back. DONE: the owner supplied the final four rarity frames; the old staged element frames were placeholders and are replaced. Empty art window and empty stat banners, no text | 700×980 | 5 |
-| **C2a W1 card art** (22 Dec: the animal pictures are replaced by characters) | square picture for the art window: **Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor** (new), Happy Hop, Cosy Bow, Gojo (orb), Moon Sprite (the animal art stays until each swap), **+ Lara hero (not a card)** | 512 px | 13 (3 images of 4–5) |
-| **C2b W2 card art** | **Yuji, Ragatha, Kinger, Charlie, Zooble, Husk, Panda, Caine, Vaggie** (new), Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar, Wishing Star, Mahito, Vox, **Pomni (alone)**, **Jax (alone)**, Pierrot, **the Grinch**, **Max**, Daddy's Warm Hug | 512 px | 22 |
+| **C2a W1 card art** (22 Dec: the animal pictures are replaced by characters) | square picture for the art window: **Tari, Niffty, Gangle, Luigi, Megumi, Meggy, Toge, Alastor, Panda, Husk, Caine** (new), Happy Hop, Cosy Bow, Gojo (orb), Moon Sprite (the animal art stays until each swap), **+ Lara hero (not a card)** | 512 px | 13 (3 images of 4–5) |
+| **C2b W2 card art** | **Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie** (new), Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar, Wishing Star, Mahito, Vox, **Pomni (alone)**, **Jax (alone)**, Pierrot, **the Grinch**, **Max**, Daddy's Warm Hug | 512 px | 22 |
 | **C3 Card extras** | closed Friend Pack, pack-opening glow, new-card sparkle, 4 rarity gems | 256 px | 1 image |
 | **C4 Duel table** | board backdrop: a cosy picnic blanket / lounge rug with three soft lane slots per side, day look (night optional later) | 1254×1254 | 1 |
 | **C5 Duel UI pieces** | Power icon (small paw or sparkle), Heart icon, Star ★ gem (full / empty), Cuddle icon, Moon Energy icon, End-turn button, Hint icon, lane glow, nap "Zzz" (exists as `fx/sleep_zs`) | 256 px | 1 image, 4×4 |

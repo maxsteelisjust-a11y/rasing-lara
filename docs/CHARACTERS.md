@@ -17,7 +17,7 @@ friendship hearts (DESIGN §7). A line or scene that breaks the "Canon core" is 
    plainly kind, rude lines are funny not bitter, and they all end up loving Lara. **Hard lines that stay (the only dial we do not turn):** nothing sexual;
    nobody really hurts, abandons or is cruel to Lara or any animal (the mean words are playful, she always ends up safe and
    wanted); no gore, torture or graphic violence; no self-harm or suicide; swearing is **allowed where it fits the character** ("damn", "hell", "shit", "ass", "pain in the ass";
-   an occasional stronger word from Jax, Gojo, SMG4 or Vox is fine) but **never every line, never at Lara cruelly, and no slurs**; Pierrot never speaks swearing, Pomni only in panic, Mahito rarely; nothing taken from the explicit parts of an 18+ original. If a line is rude, it should still
+   an occasional stronger word from Jax, Gojo, SMG4, Vox or the Grinch is fine) but **never every line, never at Lara cruelly, and no slurs**; Pierrot never speaks swearing, Pomni only in panic, Mahito rarely; nothing taken from the explicit parts of an 18+ original. If a line is rude, it should still
    be a *joke the character would make*, not cruelty for its own sake.
 3. **They are all drawn to Lara.** A small, warm, uncritical puppy is exactly what each of them is missing.
 4. **Each has a flaw that softens.** The heart ladder is that flaw slowly easing because of Lara.
@@ -196,8 +196,9 @@ spot is visible from the first meeting. Flaw: bitter and lonely, insists he want
 about everything cheerful while staying for tea. The "stealing" is a game: nothing is ever really taken, nobody is hurt, Max is never mistreated.
 **Voice:** grand, grumbling, dramatic sighs, exaggeration ("the worst idea in the history of ideas"), insults aimed at cheer and noise (bells, singing, tinsel),
 then a flustered kind line he pretends he did not say. Swearing allowed in his grumbles, sparingly ("damn", "hell", "what the hell", "blasted", "stinking"); the cheerier the moment, the grumpier the word, but never at Lara or Max. Pet name for Lara: **pup**. Never cruel to Lara.
-**Likes** (my guesses; Code picks the food ids): stew, pancakes eaten alone, bone biscuits "for Max", quiet evenings, a perfect scheme. **Dislikes:** bells (a gift of
-Jingle Bell is a funny "disliked"), singing, bright decorations, surprise parties.
+**Likes** (gifts are always food ids from data/food.js): `egg` (rotten, he hopes), `chicken`, `biscuit` ("for Max"); in flavour lines also quiet evenings and a perfect scheme.
+**Dislikes:** `honey`, `treats` (too sweet, too cheerful); in flavour lines also bells, singing, bright decorations, surprise parties.
+**Where and when (draft):** after the Christmas scene, the park in the evening, Max beside him.
 **Relationships:** **Max** (his best friend, see section 9). **Pierrot**: approves of the silent one. **Vox**: "turn it down." **Jax**: a contest of who is meaner,
 which Jax wins, and Grinch sulks. **Pomni**: he finds her worry oddly relatable ("welcome to my cave"). **SMG4**: the director keeps offering him the villain role;
 Grinch complains about the script. **Gojo**: "show-off."
@@ -206,7 +207,7 @@ heart ladder, never a re-telling); anything scary or adult.
 **Heart ladder:** **2** he stops pretending he is not interested (grudging chat, "don't touch the sack"). **4** Legendary card + a scene: he admits Max likes Lara
 more than him. **6** quest chain done: the Grinch and Max plush; he lets her into his secret decorating corner. **8** he gives her a badly wrapped gift he made.
 **10** he sits through a whole cosy evening in the lounge and only complains a little.
-**Quests (3):** "Quiet, please" (Wait skill 2: Lara stays still while he naps), "Something shiny" (bring a moonstone for Max's collar), "Max's treat" (a bone biscuit) → reward:
+**Quests (3):** "Quiet, please" (Wait skill 2: Lara stays still while he naps), "Something shiny" (dig up 2 sparkly spots, a shiny thing for Max's collar), "Max's treat" (a bone biscuit) → reward:
 the Grinch and Max plush.
 **Confidence:** high on the personality (three adaptations agree), medium on exact jokes (I wrote original lines; none are copied from the films).
 
@@ -217,7 +218,7 @@ dragged into schemes (for example dressed as a reindeer) and looks long-sufferin
 of the story.
 **In Lara's world:** Max does not talk. His lines are bark and emote bubbles ("Woof!", tail wag, a sigh, a head tilt) shown with his head icons, and Lara can "talk dog" back.
 He and Lara play fetch and sniff each other, and he rolls his eyes at the Grinch's grumbling. He wears the reindeer antlers without complaint when asked.
-**Likes:** bone biscuits, belly rubs, fetch, Lara. **Dislikes:** being left behind, thunder. **Flaw:** worries about the Grinch's moods.
+**Likes:** `bone`, `biscuit`, belly rubs, fetch, Lara. **Dislikes:** being left behind, thunder. **Flaw:** worries about the Grinch's moods.
 **Heart ladder (own meter, grows with the Grinch's):** 2 first game of fetch; 4 Legendary card; 6 sleeps curled next to Lara; 8 teaches her a new trick idea (flavour only); 10 pulls Lara in the sleigh.
 **Never:** the Grinch mistreating him; any danger to him.
 **Duo:** the Grinch and Max are a Duo card pair (CARDS.md): both in play = each +1 Power.
