@@ -137,6 +137,8 @@ First batch, all new (prizes from cups and friends are never sold):
 
 **Cards elsewhere:** the bakery never gives random cards. The town adds exactly one, the Goose Attack Move card.
 
+**As built (T3, 22 Dec 2026), small choices the plan left open:** the Curio Shop stays open from her first find on. Mahito's bench and Vox's rack show once that visitor qualifies and work only in their town hours. A price is tapped twice to buy. The baker's cap is given at two stars. A collar or ruff hides her painted bow with a fur patch (the thin older collars could not cover it). The Goose Attack card waits for T4.
+
 ## 7. Money
 Checked with a simulation (3 player types, 300 runs each). Days are game days.
 

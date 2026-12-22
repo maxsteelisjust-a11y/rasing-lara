@@ -10,7 +10,8 @@
 // sleep  = (beds) where she curls up: [x, y] as a share of the bed's width / height, measured from
 //          the middle of its bottom edge (y goes up). shadow = soft shadow width as a share of the picture.
 // unlock = how Daddy gets it: { start: true } | { shop: coins } | { friend: 'Gojo', level: 2 } | { cup: true } (a dog-show prize, data/cups.js) |
-//          { quest: 'id' } | { explore: 'meadow' }. For testing, every piece starts owned (state.js).
+//          { quest: 'id' } | { explore: 'meadow' }. For testing, every piece starts owned (state.js), except { shop }: the town's Bow Shop sells those.
+// stock  = 'bow': new with the town (no older save is given it for free).
 import { CHRISTMAS_OFF } from './seasons.js';
 
 export const SLOT_TYPES = {
@@ -50,6 +51,7 @@ export const FURNITURE = {
   bed_strawberry: { name: 'Strawberry shortcake', slot: 'bed', img: 'furniture/bed_strawberry', size: 1.0, sleep: [0, 0.3],   unlock: { shop: 140 } },
   bed_seashell: { name: 'Pearl seashell',     slot: 'bed', img: 'furniture/bed_seashell',  size: 1.0,  sleep: [0, 0.3],      unlock: { explore: 'lake' } },
   bed_teddy:    { name: 'Teddy cuddle bed',   slot: 'bed', img: 'furniture/bed_teddy',     size: 1.0,  sleep: [0, 0.3],      unlock: { cup: true } },
+  bed_bread_loaf: { name: 'Bread-loaf bed',   slot: 'bed', img: 'furniture/bed_bread_loaf', size: 1.0, sleep: [0, 0.3],      unlock: { shop: 380 }, stock: 'bow' },
 
   carpet_rose:  { name: 'Rose paw rug',   slot: 'carpet', img: 'furniture/carpet_rose',  unlock: { start: true } },
   carpet_cream: { name: 'Cream bow rug',  slot: 'carpet', img: 'furniture/carpet_cream', unlock: { shop: 60 } },
@@ -58,6 +60,7 @@ export const FURNITURE = {
   food_bowl_rose:  { name: 'Rose paw bowl',  slot: 'food_bowl', img: 'furniture/food_bowl_rose',  empty: 'furniture/food_bowl_rose_empty',  size: 0.25, unlock: { start: true } },
   food_bowl_cream: { name: 'Cream rose bowl', slot: 'food_bowl', img: 'furniture/food_bowl_cream', empty: 'furniture/food_bowl_cream_empty', size: 0.25, unlock: { shop: 30 } },
   food_bowl_lilac: { name: 'Moon bowl',       slot: 'food_bowl', img: 'furniture/food_bowl_lilac', empty: 'furniture/food_bowl_lilac_empty', size: 0.25, unlock: { cup: true } },
+  food_bowl_noodle: { name: 'Noodle bowl',    slot: 'food_bowl', img: 'furniture/food_bowl_noodle', empty: 'furniture/food_bowl_noodle_empty', size: 0.27, unlock: { shop: 140 }, stock: 'bow' },
 
   water_bowl_rose:  { name: 'Rose paw water',  slot: 'water_bowl', img: 'furniture/water_bowl_rose',  empty: 'furniture/water_bowl_rose_empty',  size: 0.25, unlock: { start: true } },
   water_bowl_cream: { name: 'Cream rose water', slot: 'water_bowl', img: 'furniture/water_bowl_cream', empty: 'furniture/water_bowl_cream_empty', size: 0.25, unlock: { shop: 30 } },
@@ -92,6 +95,7 @@ export const FURNITURE = {
   bedroom_art_moon:  { name: 'Moon frame',  slot: 'wall_art', img: 'furniture/bedroom_art_moon',  size: 0.52, wall: true, unlock: { start: true } },
   bedroom_art_roses: { name: 'Rose cloud',  slot: 'wall_art', img: 'furniture/bedroom_art_roses', size: 0.5, wall: true, unlock: { shop: 70 } },
   bedroom_art_paw:   { name: 'Paw hoop',    slot: 'wall_art', img: 'furniture/bedroom_art_paw',   size: 0.55, wall: true, unlock: { friend: 'Pomni', level: 1 } },
+  bakery_wall_art:   { name: 'Bakery picture', slot: 'wall_art', img: 'furniture/bakery_wall_art', size: 0.5, wall: true, unlock: { shop: 160 }, stock: 'bow' },
 
   // Kitchen (DESIGN §4.8): tap the fridge for the Market, the stove or table for the food menu.
   fridge_rose: { name: 'Rose fridge', slot: 'fridge', img: 'furniture/fridge_closed', states: { open: 'furniture/fridge_open' },
@@ -125,7 +129,7 @@ export const FURNITURE = {
 /** Words for the Decorate screen: how a locked piece is unlocked. */
 export function unlockText(u = {}) {
   if (u.start) return 'Starter';
-  if (u.shop) return `Shop · ${u.shop} 🪙`;
+  if (u.shop) return `Bow Shop · ${u.shop} 🪙`;
   if (u.friend) return `${u.friend} · friend ${u.level}`;
   if (u.cup) return 'Cup prize';
   if (u.quest) return 'Quest reward';

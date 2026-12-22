@@ -1,9 +1,13 @@
 // Lara's look in the room, made once at start-up from her pose pictures (tuning: LOOK in data/lara.js):
 // softens her (and her worn accessories') dark sticker outline towards plum, makes a warm rim-light picture per pose (one per light
-// side for poses that mirror when she turns) and a soft contact-shadow texture (also used under props).
+// side for poses that mirror when she turns), makes a copy of each pose without the bow painted on her neck (assets/bare patches,
+// tools/make_bare.py) and cuts out the bits of a pose that go over a neck piece (data/lara.js `front`), and makes a soft
+// contact-shadow texture (also used under props).
 import { POSES, LOOK } from '../data/lara.js';
 
 export const rimKey = (img, side) => `${img}#rim${side}`;
+export const frontKey = (img) => `${img}#front`;
+export const bareKey = (img) => `${img}#bare`;
 const rgb = (c) => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
 
 /** Soft round shadow, white so it can be tinted (128×40). */
@@ -27,11 +31,46 @@ export function makeShadow(scene) {
 export function prepareLaraLook(scene) {
   makeShadow(scene);
   const done = new Set();
-  for (const p of Object.values(POSES)) {
+  for (const [name, p] of Object.entries(POSES)) {
     if (done.has(p.img) || !scene.textures.exists(p.img)) continue;
     done.add(p.img);
+    if (scene.textures.exists(`bare/${name}`)) makeBare(scene, p.img, `bare/${name}`);
     try { processPose(scene, p.img, p.faces === 'right'); } catch { /* keep the original picture */ }
+    if (p.front) makeFront(scene, p.img, p.front);
   }
+}
+
+/** A copy of a pose with her own fur over the painted neck bow (worn under a collar or ruff). Made before the softening. */
+function makeBare(scene, key, patch) {
+  const bk = bareKey(key);
+  if (scene.textures.exists(bk)) return;
+  const src = scene.textures.get(key).getSourceImage();
+  const cv = document.createElement('canvas');
+  cv.width = src.width; cv.height = src.height;
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(src, 0, 0);
+  ctx.drawImage(scene.textures.get(patch).getSourceImage(), 0, 0);
+  scene.textures.addCanvas(bk, cv);
+  scene.textures.remove(patch);
+  try { softenTexture(scene, bk); } catch { /* keep the unsoftened copy */ }
+}
+
+/** A copy of a pose with only what is inside the polygons (percent of the picture). */
+function makeFront(scene, key, polys) {
+  const fk = frontKey(key);
+  if (scene.textures.exists(fk)) return;
+  const src = scene.textures.get(key).getSourceImage(), w = src.width, h = src.height;
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  ctx.beginPath();
+  for (const poly of polys) {
+    poly.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo']((x * w) / 100, (y * h) / 100));
+    ctx.closePath();
+  }
+  ctx.clip('nonzero');
+  ctx.drawImage(src, 0, 0);
+  scene.textures.addCanvas(fk, cv);
 }
 
 /** Soften a worn accessory's outline the same way (once per picture). */

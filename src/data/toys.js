@@ -4,6 +4,7 @@
 // pending = a reward that has no source yet (the quest is not written): the checker lists it as waiting instead of failing; remove it when the source exists.
 // plush = lives on a plush pad instead of in the basket; spot = which pad; quest = the quest reward that unlocks it.
 // uses  = 'play' (basket games) and 'place' (a plush on its shelf pad). off: true = finished but invisible (docs/CONTENT_RULES.md).
+// stock = 'bow': sold at the town's Bow Shop for `price` coins (not owned in a new game).
 // love  = how fond she is of it at the start; her favourite is the toy she loves most, and it changes
 //         slowly as she plays (PLAY.*.love is added each game). squeak = squeaks when she pounces on it.
 import { CHRISTMAS_OFF } from './seasons.js';
@@ -15,6 +16,12 @@ export const TOYS = {
   duck:  { name: 'Squeaky duck', img: 'items/toy_duck',  size: 0.24, uses: ['play'], play: ['fetch'],        love: 3, squeak: true },
   star:  { name: 'Star pillow',  img: 'items/toy_star',  size: 0.26, uses: ['play'], play: ['fetch', 'tug'], love: 2 },
   bear:  { name: 'Teddy',        img: 'items/toy_bear',  size: 0.28, uses: ['play'], play: ['tug'],          love: 2 },
+
+  // The Bow Shop's toys (docs/TOWN_PLAN.md §6).
+  toy_croissant: { name: 'Croissant squeaker', img: 'items/toy_croissant_squeaker', size: 0.24, uses: ['play'], play: ['fetch'],        love: 3, squeak: true, price: 90,  stock: 'bow' },
+  toy_ramen:     { name: 'Ramen tug-noodle',   img: 'items/toy_ramen_tug_noodle',   size: 0.32, uses: ['play'], play: ['tug', 'fetch'], love: 3,               price: 110, stock: 'bow' },
+  toy_pizza:     { name: 'Pizza frisbee',      img: 'items/toy_pizza_frisbee',      size: 0.3,  uses: ['play'], play: ['fetch'],        love: 3,               price: 120, stock: 'bow' },
+  toy_goose:     { name: 'Honking goose',      img: 'items/toy_honking_goose',      size: 0.28, uses: ['play'], play: ['fetch', 'tug'], love: 3, squeak: true, price: 160, stock: 'bow' },
 
   // Plushies sit on their pads of the lounge plush display (furniture.js pads[spot]) and are quest rewards:
   // `quest` = the quest that gives it (everything starts owned while we test, see state.js).

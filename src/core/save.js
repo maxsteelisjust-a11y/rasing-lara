@@ -17,10 +17,12 @@ import { FOES, STEPS } from '../data/duelFoes.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
 import { MEETINGS } from '../data/meetings.js';
-import { PIECES, STARS } from '../data/bakery.js';
+import { PIECES, STARS, CAP } from '../data/bakery.js';
 import { FOLK } from '../data/townsfolk.js';
 import { DREAMS, MEMORY_KEEP } from '../data/bedtime.js';
 
+// "Everything owned while testing" in the old steps below never means the town's later goods (`stock`).
+const owned = (table) => Object.keys(table).filter((id) => !table[id].stock);
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
 const AUTOSAVE_MS = 10000;
@@ -46,21 +48,21 @@ const MIGRATIONS = {
   // v4: plushies (all owned while testing).
   3: (d) => {
     d.bag = d.bag || {};
-    d.bag.toys = [...new Set([...(d.bag.toys || []), ...Object.keys(TOYS)])];
+    d.bag.toys = [...new Set([...(d.bag.toys || []), ...owned(TOYS)])];
     d.version = 4;
     return d;
   },
   // v5: more beds + the plush shelf (all owned while testing).
   4: (d) => {
     d.bag = d.bag || {};
-    d.bag.furniture = [...new Set([...(d.bag.furniture || []), ...Object.keys(FURNITURE)])];
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []), ...owned(FURNITURE)])];
     d.version = 5;
     return d;
   },
   // v6: bedroom lamps + wall art (all owned while testing).
   5: (d) => {
     d.bag = d.bag || {};
-    d.bag.furniture = [...new Set([...(d.bag.furniture || []), ...Object.keys(FURNITURE)])];
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []), ...owned(FURNITURE)])];
     d.version = 6;
     return d;
   },
@@ -85,7 +87,7 @@ const MIGRATIONS = {
     if (home.bedroom?.plush_shelf) { (home.lounge ||= {}).plush_shelf = home.bedroom.plush_shelf; delete home.bedroom.plush_shelf; }
     d.home = home;
     d.bag = d.bag || {};
-    d.bag.furniture = [...new Set([...(d.bag.furniture || []), ...Object.keys(FURNITURE)])];
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []), ...owned(FURNITURE)])];
     d.version = 9;
     return d;
   },
@@ -102,7 +104,7 @@ const MIGRATIONS = {
     const lounge = d.home?.lounge;
     if (lounge?.card_binder === 'binder_rose') lounge.card_binder = 'binder_moon';
     d.bag = d.bag || {};
-    d.bag.furniture = [...new Set([...(d.bag.furniture || []).filter((id) => FURNITURE[id]), ...Object.keys(FURNITURE)])];
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []).filter((id) => FURNITURE[id]), ...owned(FURNITURE)])];
     d.version = 11;
     return d;
   },
@@ -110,7 +112,7 @@ const MIGRATIONS = {
   11: (d) => {
     d.skills = Object.fromEntries(Object.keys(SKILLS).map((id) => [id, { level: 0, xp: 0 }]));
     d.bag = d.bag || {};
-    d.bag.furniture = [...new Set([...(d.bag.furniture || []).filter((id) => FURNITURE[id]), ...Object.keys(FURNITURE)])];
+    d.bag.furniture = [...new Set([...(d.bag.furniture || []).filter((id) => FURNITURE[id]), ...owned(FURNITURE)])];
     d.version = 12;
     return d;
   },
@@ -216,6 +218,8 @@ const MIGRATIONS = {
   },
   // v25: the bakery job. Only new fields (freshState fills them in): nobody has worked yet, so the morning coins stay as they were.
   24: (d) => { d.version = 25; return d; },
+  // v26: the town's shops. Only new fields: she keeps everything she already owns.
+  25: (d) => { d.version = 26; return d; },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -240,6 +244,11 @@ function sanitize() {
   state.bag.accessories = state.bag.accessories.filter((id) => ACCESSORIES[id]);
   state.bag.furniture = state.bag.furniture.filter((id) => FURNITURE[id]);
   state.bag.toys = state.bag.toys.filter((id) => TOYS[id]);
+  if (state.bakery.stars >= CAP.stars && !state.bag.accessories.includes(CAP.id)) state.bag.accessories.push(CAP.id);   // earned before the cap existed
+  const shop = state.shop;
+  shop.shelf = Array.isArray(shop.shelf) ? shop.shelf : [];
+  shop.seen = Array.isArray(shop.seen) ? shop.seen : [];
+  shop.curio = shop.curio === true || Object.keys(state.bag.finds).some((id) => FINDS[id] && state.bag.finds[id] > 0);
   if (!isObj(state.lara.toyLove)) state.lara.toyLove = {};
   if (state.lara.favToy && !TOYS[state.lara.favToy]) state.lara.favToy = null;
   for (const [id, f] of Object.entries(state.friends)) {

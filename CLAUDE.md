@@ -53,7 +53,7 @@ src/scenes/           Boot (loading), Room (every home room, from data/rooms.js;
                       roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBedtime (lights out) + dreamBubble, roomBowls, roomPotty (potty trip + oops),
                       roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara),
                       digSpots (sparkle crack outside), digAction (tap-to-dig), visitors (friends in a zone),
-                      meetingScene + sceneProps (meeting and quest scenes), questItems (lost things to find), bakeryRoom + bakeryGags (counter, customers, goose), townSigns (Help wanted, stars on the street); the Moonlit Circus (Tent Gate + Stage)
+                      meetingScene + sceneProps (meeting and quest scenes), questItems (lost things to find), bakeryRoom + bakeryGags (counter, customers, goose), townSigns (Help wanted, stars on the street), townShops (the two shop windows + markers); the Moonlit Circus (Tent Gate + Stage)
                       the Town street and the bakery are room-shaped zones in data/zones.js; Trails… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
                       hold, trace) — see docs/MINIGAMES.md
@@ -63,19 +63,22 @@ src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, J
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
                       prompt, training = skill picker, cups = cup picker, dog-show or circus), cupShow + cups.css (the stage show), cardView + cards.css (one card in HTML), cardsPage (binder),
-                      cardReveal + reveal.css (finds, packs), cardMoment + cardMoments.css (a played card's effect + line), duel + duel.css (the card table), duelMenu (before/after a battle), duelTalk (taunts, cheers, tips), deckPage, battlePage, dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, shift + shiftEnd + bakery.css (a bakery shift), bakerySheet (job sheet, paper notes), full screen
-src/data/             all content tables (zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
+                      cardReveal + reveal.css (finds, packs), cardMoment + cardMoments.css (a played card's effect + line), duel + duel.css (the card table), duelMenu (before/after a battle), duelTalk (taunts, cheers, tips), deckPage, battlePage, dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, shift + shiftEnd + bakery.css (a bakery shift), bakerySheet (job sheet, paper notes), shopSheet + curioSheet + shops.css (the town shops), full screen
+src/data/             all content tables (shops = the two town shops' recipes and words, zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
                       minigames, praise, duels (duel rules, words, hero powers, test decks, texts), duelFoes (visitor decks, steps, Gojo's lesson), banter (trash talk), cardMoments (effect + lines per card), bakery (pieces, stars, touches, B.'s notes), townsfolk (the bakery's customers + their lines), reveals (reveal per rarity, pack + spare texts), economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests, town guests + name leaks, room safe zone): `node tools/check_content.mjs`, run after any data change
 tools/test_guests.mjs    guest rule test (nobody in town before earned), plain Node: `node tools/test_guests.mjs`
 tools/test_bakery.mjs   bakery rules + money table test, plain Node: `node tools/test_bakery.mjs`
+tools/test_shops.mjs    town shop rules (no repeats, owned never, hold, nothing before earned), plain Node: `node tools/test_shops.mjs`
+tools/check_fit.py      every wearable on every pose: painted bow hidden, eyes + ear bows clear (marks in tools/lara_marks.json)
+tools/make_bare.py      makes assets/bare/<pose>.webp, the fur patch over her painted neck bow (run after new pose art)
 tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node, about 10 seconds: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
                       Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
-assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, townsfolk, fx, particles, ui, cards, mats (duel tables)
+assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, townsfolk, fx, particles, ui, cards, mats (duel tables), bare (bow patches, made by tools/make_bare.py)
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
 docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art
@@ -95,9 +98,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Card duels, final rules + real opponents (22 Dec 2026, Claude; the owner handed over the decisions): a **moonlight pillow fight at a sleepover** (say bop, asleep, bedtime). 5 or 6 turns each: friends bop on arrival, left-over Power hits the hero, one free scoot a turn, bedtime from round 6.
-  `systems/duel.js` = rules (pure), `systems/duelAI.js` = opponents + Hint, `data/duels.js` = all numbers, `ui/duel.js` = screen. Journal → Settings → "Try a duel (test)": 3 opponents (Practice Bear easy, Vox fair, Mahito hard), 2 fixed decks, no prizes, nothing saved. The room rests behind it (`scenes.rest`).
-  Rules docs/CARDS.md §7, next steps §13. After any change to a card or duel number run `node tools/test_duel.mjs` (checks length + difficulty). Tested 360x820, 412x880, 360x640.
 - Duel art + table mats (22 Dec 2026, Claude): 5 mats (`assets/mats/`, `MATS` in data/duels.js, picker on the test duel's first screen, saved, looks only; `win` = who must be beaten, not enforced until real duels), the 12 duel icons, and **Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar, Wishing Star are live** (digs; binder 33). Save **v20**. Tested 360x820 + 412x880.
 - Sharper lines + battle words (22 Dec 2026, Claude): every visitor rewritten sharper, Mahito = smiling puppet master; duels are a normal card battle (Sudden Death, Stunned, Tough, Good Girl!, That’s My Girl!),
   Daddy cheers Lara on big moments (`CHEER` in data/duels.js), Duo + Gift icons in. Words only, no rule or id change.
@@ -116,5 +116,8 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Town T2 (22 Dec 2026, Claude): **Lara's Bakery** (`bakery` in data/zones.js): Help wanted paper in the window after Pierrot's scene, then shifts: order → tray → one touch → bell. Rules `systems/bakery.js` (pure), pay `bakeryShift.js`,
   screen `ui/shift.js` + `scenes/bakeryRoom.js`, data `data/bakery.js` + `data/townsfolk.js` (8 parody customers), numbers `ECONOMY.bakery`. 5 stars need points + Come 1, Sit 3, a Puppy Cup, a Garden Cup. Morning coins 40 → 20 after the first shift.
   After any bakery change run `node tools/test_bakery.mjs` (rules + money within 20% of TOWN_PLAN §7). Save **v25**. Choices made: TOWN_PLAN §5 "As built". Tested 360x820 + 412x880, not yet on the real phone.
-- Next: Town T3 (TOWN_PLAN §6 + §13: Bow Shop, Curio Shop; after art batch D); the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
+- Town T3 (22 Dec 2026, Claude): **Bow Shop** (tap its window; opens after her first shift; 4 things a day, hold one) and **Curio Shop** (third shutter; opens on her first dig find; sells finds, Mahito's reshaping once Mahito qualifies,
+  Friend Packs). Rules `systems/bowShop.js` + `curio.js`, data `data/shops.js`, test `node tools/test_shops.mjs`. New games no longer start with the 15 shop pieces. Every wearable refitted: under a collar or ruff the painted bow is
+  patched out (`assets/bare/`, `tools/make_bare.py`); after any anchor or fit change run `python3 tools/check_fit.py`. Save **v26**. Tested 360x820 + 412x880, not yet on the real phone.
+- Next: Town T4 (TOWN_PLAN §13: regulars' twists, quests, the Goose Attack card); the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

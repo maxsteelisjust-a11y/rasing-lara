@@ -23,6 +23,7 @@ import { MeetingScenes } from './meetingScene.js';
 import { QuestItems, itemImages } from './questItems.js';
 import { BakeryRoom, bakeryImages } from './bakeryRoom.js';
 import { TownSigns, signImages } from './townSigns.js';
+import { TownShops } from './townShops.js';
 import { STEER } from '../data/behaviours.js';
 import { state } from '../core/state.js';
 import { ROOMS } from '../data/rooms.js';
@@ -73,6 +74,7 @@ export class RoomScene extends Phaser.Scene {
     this.questItems = new QuestItems(this);
     this.bakery = new BakeryRoom(this);
     this.townSigns = new TownSigns(this);
+    this.townShops = new TownShops(this);
 
     const start = state.place === this.place && !this.enter ? state.lara : r.home;
     const way = this.enter && this.exits.entry({ ...this.enter, y: state.lara.y });

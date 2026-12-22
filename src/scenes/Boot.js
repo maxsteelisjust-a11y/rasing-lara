@@ -22,7 +22,7 @@ export class BootScene extends Phaser.Scene {
     });
     this.load.once('complete', () => label.setText('💗'));
     const worn = Object.values(state.lara.wear).filter(Boolean).map((id) => ACCESSORIES[id]?.img);
-    queue(this, [...new Set(Object.values(POSES).map((p) => p.img)), ...worn, 'fx/sleep_zs', 'fx/affection_heart', 'fx/belly_hearts']);
+    queue(this, [...new Set(Object.values(POSES).map((p) => p.img)), ...worn, 'bare/*', 'fx/sleep_zs', 'fx/affection_heart', 'fx/belly_hearts']);
   }
 
   create() {

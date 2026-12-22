@@ -7,6 +7,7 @@
 @import "./cardMoments.css";
 @import "./decks.css";
 @import "./bakery.css";
+@import "./shops.css";
 :root{color-scheme:only light;--dock-h:calc(70px + env(safe-area-inset-bottom));--cream:#fff7fb;--pink:#f7c6dc;--rose:#d9789f;--plum:#7a3b66;--lilac:#c9b3f0;--shadow:0 4px 14px #b0507a33}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:linear-gradient(#fbe4ef,#ead9f5);font:15px/1.25 "Trebuchet MS",system-ui,sans-serif;color:var(--plum);overscroll-behavior:none;user-select:none;-webkit-user-select:none}

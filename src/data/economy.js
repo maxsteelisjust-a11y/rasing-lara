@@ -62,6 +62,10 @@ export const ECONOMY = {
   // lesson = winning Gojo's lesson the first time. gain = what a battle does for her needs. care = extra Hearts when none of her needs is low.
   duels: { win: [8, 12, 16], winAgain: 3, firstTime: 15, points: 2, lose: 5, loseAgain: 1, lesson: 20, gain: { win: { fun: 8, affection: 3 }, lose: { affection: 6 } }, care: 2 },
 
+  // The town's shops (systems/bowShop.js, curio.js). Item prices live with each item. shelf = what the Bow Shop shows a day (clothes or toys, and home pieces);
+  // sell = what the Curio Shop pays for one spare find (seeds are never sold).
+  shops: { shelf: { goods: 3, home: 1 }, sell: { forage_berry: 3, forage_feather: 4, forage_rose: 5, forage_moonstone: 8 } },
+
   // Lara's Bakery (systems/bakery.js, docs/TOWN_PLAN.md §5 and §7; `node tools/test_bakery.mjs` plays it out). perDay = paid shifts a game day, energy = what one costs
   // her (energyMin to start). Lists are by bakery stars (1 to 5): pay = coins per customer, customers = how many per shift. tip = coins for a 1, 2 or 3 star customer
   // (double for a special of the day). points = needed for each star. stars = what a customer gives: wrong tray, right tray, right tray + a good touch (from

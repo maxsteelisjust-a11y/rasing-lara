@@ -232,13 +232,14 @@ the **Curio Shop** gives dig finds a use. Later updates are new recipes, stock a
   stars, town hours that never meet their park or circus hours, at most 2 in a shift). A line naming a friend waits until they are met.
 - **Customers** are parody townsfolk: the card characters who are not visitors, not animals (TOWN_PLAN "Parody town").
 - **Built (T1):** the street (bakery, Bow Shop, the shuttered third shop, the park path on the right), Pierrot's scene, his quest 1
-  (find 4 flyers), the guest rule. The shops cannot be tapped yet.
+  (find 4 flyers), the guest rule. The shops opened with T3 (`systems/bowShop.js`, `curio.js`).
 - **Built (T2):** **Lara's Bakery**. A Help wanted paper hangs in the window after Pierrot's scene ("Must like bread. Must not be the goose."); the owner,
   B., is always napping. A shift = 3 to 5 customers: picture order → fill the tray (tap the pieces) → one short touch (stir, hold, ring or trace) → bell →
   Lara carries it over. No timer, no game over, always paid. 3 shifts a day, 12 energy each, open 8 to 21, a daily special with double tips (a Wild berry makes a second one).
   Eight parody customers, each with a running gag; visitors only through the guest rule. Surprises: the goose robs the counter, the power goes out.
   Five bakery stars (points + Come 1, Sit 3, a Puppy Cup, a Garden Cup) open new bakes, a longer queue and at last her name on the sign.
-- **Next:** T3 Bow Shop + Curio Shop; T4 regulars' twists, quests,
+- **Built (T3):** the Bow Shop (daily shelf, hold, Vox's rack) and the Curio Shop (selling finds, Mahito's reshaping, Friend Packs).
+- **Next:** T4 regulars' twists, quests,
   recipes; T5 the Noodle Bar. The town Arena is dropped (cups already live in the park and the circus).
 
 ### 6.1b Moving between places (owner: same logic as the original game)
@@ -475,7 +476,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 | **4c Living world** | park animals as friends, visitor costumes + decorations, group events (DESIGN 18) | approved, after the circus |
 | **5 Card duels** | B1 duel engine, B2 AI + practice with Gojo, wild duels and cups (B3 packs need the town) | after the circus |
 | **6 Garden & cooking** | crops, tools, recipes; house upgrades (attic, library nook, balcony garden, DESIGN 18.1) | planned |
-| **7 Town** | docs/TOWN_PLAN.md §13: T1 street, opening rules, Pierrot's scene + quest 1, guest rule ✔ built (22 Dec 2026); T2 bakery job, stars, money ✔ built (22 Dec 2026); T3 Bow + Curio shops, T4 regulars + quests, T5 Noodle Bar | T1 + T2 ✔ done, T3 next (needs art batch D) |
+| **7 Town** | docs/TOWN_PLAN.md §13: T1 street, opening rules, Pierrot's scene + quest 1, guest rule ✔ built (22 Dec 2026); T2 bakery job, stars, money ✔ built (22 Dec 2026); T3 Bow + Curio shops ✔ built (22 Dec 2026); T4 regulars + quests, T5 Noodle Bar | T1 to T3 ✔ done, T4 next |
 | **8 Trails** | exploring, forage, deeper zones, more visitors by data | planned |
 | **9 Polish & APK** | sound, haptics, notifications, Capacitor build | APK installs on Samsung |
 **Rule for any change of plan:** update this table in the same commit.

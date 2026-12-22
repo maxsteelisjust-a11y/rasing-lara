@@ -39,6 +39,7 @@ const { FURNITURE } = await load('src/data/furniture.js');
 const { SKILLS, TIERS } = await load('src/data/skills.js');
 const { ECONOMY } = await load('src/data/economy.js');
 const { TREATS } = await load('src/data/ring.js');
+const { CRAFTS, CRAFTER, SHOP_TEXT } = await load('src/data/shops.js');
 
 const errors = [], notes = [];
 const err = (m) => errors.push(m), note = (m) => notes.push(m);
@@ -229,6 +230,28 @@ function leaks(from, who, lines) {
 for (const [vid, v] of Object.entries(VISITORS)) leaks(`visitor ${vid}`, vid, [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.hint, q.nudge].filter(Boolean))]);
 for (const [vid, pools] of Object.entries(BANTER)) leaks(`banter ${vid}`, vid, Object.values(pools).flat());
 for (const [cid, m] of Object.entries(MOMENTS)) if (VISITORS[cid]) leaks(`card moment ${cid}`, cid, m.lines || []);
+
+// ---- the town's shops (docs/TOWN_PLAN.md §6) --------------------------------------------------------------------
+if (!GUESTS[CRAFTER]) err(`the reshaping bench belongs to "${CRAFTER}", who has no guest rule`);
+for (const [id, needs] of Object.entries(CRAFTS)) {
+  const a = ACCESSORIES[id];
+  if (!a?.made || !(a.price > 0)) err(`reshaping recipe "${id}" needs an accessory with made: true and a price`);
+  for (const f of Object.keys(needs)) if (!FINDS[f]?.uses.includes('craft')) err(`reshaping ${id} uses "${f}", which is not a find with use 'craft'`);
+}
+for (const [id, a] of liveEntries(ACCESSORIES)) {
+  if (a.made && !CRAFTS[id]) err(`accessory ${id} says it is reshaped, but has no recipe`);
+  if (a.stock && a.stock !== 'bow' && !(GUESTS[a.stock] && SHOP_TEXT.racks[a.stock])) err(`accessory ${id} is on the rack of "${a.stock}", who has no guest rule or rack words`);
+}
+for (const [id, it] of [...liveEntries(ACCESSORIES), ...liveEntries(TOYS), ...liveEntries(FURNITURE)].filter(([, it]) => it.stock || it.unlock?.shop)) {
+  if (!((it.unlock?.shop ?? it.price) > 0)) err(`shop item ${id} has no price`);
+  if (sources[`acc:${id}`] || sources[`deco:${id}`] || sources[`toy:${id}`]) err(`shop item ${id} is also a prize or reward: prizes are never sold`);
+  if (it.empty && !hasImg(it.empty)) err(`shop item ${id}: missing its empty picture`);
+}
+for (const [id, f] of liveEntries(FINDS)) {
+  const price = ECONOMY.shops.sell[id];
+  if (f.uses.includes('sell') !== price > 0) err(`find ${id}: 'sell' use and a price in ECONOMY.shops.sell must go together`);
+  if (f.kind === 'seed' && f.uses.includes('sell')) err(`seed ${id} can be sold: seeds are kept for the garden`);
+}
 
 // ---- 7. no shared ids -------------------------------------------------------------------------------------------
 const seen = {};

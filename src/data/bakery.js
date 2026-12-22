@@ -17,9 +17,11 @@ export const PIECES = {
 
 // What a bakery star asks for besides its points (ECONOMY.bakery.points) and what it opens. shift = finished shifts, skill = a skill level, cup = that
 // dog-show cup won with any skill. A star is never taken away again.
+export const CAP = { id: 'bakers_cap', stars: 2 };   // hers for free from this many stars (data/accessories.js)
+
 export const STARS = [
   { need: { shifts: 1 }, ask: 'Finish the first shift', opens: 'Bun, tart, berries and cream' },
-  { need: { skill: { skill: 'come', level: 1 } }, ask: 'Learn Come', opens: 'Mochi and honey' },
+  { need: { skill: { skill: 'come', level: 1 } }, ask: 'Learn Come', opens: 'Mochi, honey and her baker’s cap' },
   { need: { skill: { skill: 'manners', level: 3 } }, ask: 'Sit level 3', opens: 'Pizza bread, star sprinkles, a longer queue' },
   { need: { cup: 'puppy' }, ask: 'Win any Puppy Cup', opens: 'Moon cake and pumpkin' },
   { need: { cup: 'garden' }, ask: 'Win any Garden Cup', opens: 'Her name on the sign, the longest queue' },

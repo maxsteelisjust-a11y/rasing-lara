@@ -14,9 +14,15 @@ export const guests = {
   stars() { return state.bakery.stars; },
 
   may(id) {
-    const rule = GUESTS[id], v = VISITORS[id], f = state.friends[id], m = state.clock.minutes;
+    const m = state.clock.minutes;
+    return this.earned(id) && m >= GUESTS[id].hours[0] && m < GUESTS[id].hours[1];
+  },
+
+  /** Has this visitor qualified for town, whatever the hour? Their shop things show from here on. */
+  earned(id) {
+    const rule = GUESTS[id], v = VISITORS[id], f = state.friends[id];
     return !!rule && isOn(v) && !v.locked && !!f?.met && state.clock.day >= (f.from || 0)
-      && heartsOf(f.points) >= rule.hearts && this.stars() >= rule.stars && m >= rule.hours[0] && m < rule.hours[1];
+      && heartsOf(f.points) >= rule.hearts && this.stars() >= rule.stars;
   },
 
   /** The visitors for one bakery shift: a random pick among those let in, never more than GUESTS_PER_SHIFT. */

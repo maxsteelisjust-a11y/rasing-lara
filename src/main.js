@@ -28,6 +28,7 @@ import { initVisitorTalk } from './ui/visitorTalk.js';
 import { initWallet } from './systems/wallet.js';
 import { initBakery } from './systems/bakeryShift.js';
 import { initBakerySheet } from './ui/bakerySheet.js';
+import { initShops } from './ui/shopSheet.js';
 import { initMemories } from './systems/memories.js';
 
 const away = loadGame();
@@ -49,6 +50,7 @@ initCardReveal();
 initVisitorTalk();
 initWallet();
 initBakerySheet();
+initShops();
 initBakery();
 initMemories();
 startAutosave();

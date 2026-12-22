@@ -41,7 +41,7 @@ export const ZONE_DOCKS = {
     { icon: '🤹', label: 'Acts',  soon: 'Circus games with Pomni and Jax come later 🤹' },
   ],
   town: [
-    { icon: '🛍️', label: 'Shops', soon: 'The shops open later 🛍️' },
+    { icon: '🛍️', label: 'Shops', act: 'shops' },
     { img: 'items/bake_bun', label: 'Jobs', act: 'jobs' },
     { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
   ],

@@ -213,5 +213,10 @@ Made by Astra, PROCESSED and in the game (Claude, 22 Dec 2026).
 - [x] Batch C, parody customers wave 1 (for T2): Yuji, Panda, Gangle, Kinger, Niffty, Husk, Luigi, Tari; waiting, happy, grumpy (24), about 1 tall like the visitors — SOURCE STAGED (Astra, owner approved the waiting sheet) — PROCESSED (Claude, T2, 22 Dec 2026): `assets/townsfolk/`. No animal customers (owner, 22 Dec 2026).
 - [x] Batch C, the rest (for T2): goose charging, stealing bread, caught, paying (4); Pierrot holding flyers, admiring his plaster (2). — SOURCE STAGED (Astra, 22 Dec 2026) — PROCESSED (Claude, T2, 22 Dec 2026), in the game.
 - [ ] Parody customers wave 2 (later, after T2): Megumi, Toge, Ragatha, Zooble, Caine, Charlie, Vaggie, Alastor, Meggy; same three moods each (27).
-- [x] Batch D, stock (for T3): the 13 clothes, 4 toys and 3 home pieces in TOWN_PLAN §6, Premium Bow, baker's cap and Goose Attack card (23). Owner replaced Lace bonnet with Lace flower headband. — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/town_stock/`; Claude to process.
+- [x] Batch D, stock (for T3): the 13 clothes, 4 toys and 3 home pieces in TOWN_PLAN §6, Premium Bow, baker's cap and Goose Attack card (23). Owner replaced Lace bonnet with Lace flower headband. — SOURCE STAGED (Astra, 22 Dec 2026) in `assets/incoming/town_stock/`; PROCESSED (Claude, T3, 22 Dec 2026), in the game.
 - Already sliced and waiting in `assets/items/` for later steps: 7 signature treats (`treat_*`), tomato, cheese, noodles (`food_*`), pizza, spaghetti, ramen (`dish_*`) for T4; the wordless 5-star plaque (`plaque_stars`) for the shops.
+
+## Town shops (after T3, 22 Dec 2026; all optional, placeholders work)
+- [ ] 4 craft charms repainted (feather, rose, crescent moon, locket) in the same soft finish as the town clothes, transparent, about 256x256, pendant on a short loop. Today's are the small `craft56` pictures.
+- [ ] 1 filled noodle bowl (Lara's food bowl, same drawing as the empty `noodle_bowl`): today's full bowl is pieced together by code.
+- [ ] Lara poses **without the neck bow** (same drawings, plain fluffy chest), 25 poses that show it. Today the bow is patched out with soft fur under a collar.

@@ -77,6 +77,8 @@ export const ZONES = {
     ],
     // on the bakery's front: the Help wanted paper in the window, the open / closed plaque on the door, stars or her name on the blank signboard, her cups in the window
     signs: { paper: { x: 217, y: 590, w: 84, sniff: [217, 785] }, plaque: { x: 105, y: 572, w: 50 }, board: { x: 173, y: 423, star: 30, gap: 36 }, cups: { x: 184, y: 636, w: 36, gap: 34 } },
+    // the two shop fronts (scenes/townShops.js): tap box round the window / the third shutter, and where Lara stands to sniff
+    shops: { bow: { x: 395, y: 595, w: 116, h: 150, spot: [420, 790] }, curio: { x: 545, y: 562, w: 80, h: 102, spot: [548, 790] } },
     entries: { bakery: { start: [128, 762], to: [190, 850] } },
     finds: { flyer: [[130, 830], [468, 905], [215, 1195], [590, 1085]] },
     exits: {

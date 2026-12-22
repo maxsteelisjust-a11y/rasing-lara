@@ -5,7 +5,7 @@ import { state } from '../core/state.js';
 import { canUse } from '../core/content.js';
 import { ECONOMY } from '../data/economy.js';
 import { FINDS } from '../data/loot.js';
-import { PIECES, STARS, HOURS, EXTRA_FROM, EXTRA_CHANCE, GUEST_CHANCE, BERRY, BERRY_PIECE, SURPRISES, SURPRISE_CHANCE } from '../data/bakery.js';
+import { PIECES, STARS, HOURS, EXTRA_FROM, EXTRA_CHANCE, GUEST_CHANCE, BERRY, BERRY_PIECE, SURPRISES, SURPRISE_CHANCE, CAP } from '../data/bakery.js';
 import { FOLK } from '../data/townsfolk.js';
 import { guests } from './guests.js';
 
@@ -57,6 +57,7 @@ export const bakery = {
   promote() {
     const before = state.bakery.stars;
     for (let n = this.next(); n && n.met.points && n.met.need; n = this.next()) state.bakery.stars++;
+    if (state.bakery.stars >= CAP.stars && !state.bag.accessories.includes(CAP.id)) state.bag.accessories.push(CAP.id);
     return state.bakery.stars > before ? state.bakery.stars : 0;
   },
 

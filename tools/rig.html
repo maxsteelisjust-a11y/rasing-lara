@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Dev tool: shows every Lara pose wearing accessories, with anchor dots, for tuning src/data/lara.js. -->
-<!-- Open tools/rig.html?neck=collar12&head=ribbon&charm=roseQuartz&fur=fur_front (any slots; dots=0 hides dots). -->
+<!-- Dev tool: shows every Lara pose wearing accessories, with anchor dots (bib = pink, hat = green), for tuning src/data/lara.js. -->
+<!-- Open tools/rig.html?neck=collar12&head=ribbon&charm=roseQuartz&fur=fur_front (any slots; dots=0 hides dots; poses=a,b cols=5 cell=330). -->
 <html><head><meta charset="utf-8"><title>Lara rig preview</title>
 <style>body{margin:0;background:#3a3340}</style></head>
 <body><div id="game"></div>
@@ -10,6 +10,7 @@ import { queue } from '../src/core/assets.js';
 import { POSES } from '../src/data/lara.js';
 import { ACCESSORIES } from '../src/data/accessories.js';
 import { Lara } from '../src/actors/Lara.js';
+import { prepareLaraLook } from '../src/actors/laraLook.js';
 
 const q = new URLSearchParams(location.search);
 const wear = { fur: q.get('fur'), neck: q.get('neck') ?? 'collar12', charm: q.get('charm'), head: q.get('head') ?? 'ribbon' };
@@ -20,9 +21,10 @@ const COLS = +(q.get('cols') || 5), CELL = +(q.get('cell') || 330);
 class Preview extends Phaser.Scene {
   preload() {
     this.load.setBaseURL('../');
-    queue(this, [...names.map((n) => POSES[n].img), ...Object.values(wear).filter(Boolean).map((id) => ACCESSORIES[id].img)]);
+    queue(this, ['bare/*', ...names.map((n) => POSES[n].img), ...Object.values(wear).filter(Boolean).map((id) => ACCESSORIES[id].img)]);
   }
   create() {
+    prepareLaraLook(this);
     names.forEach((name, i) => {
       const x = (i % COLS) * CELL + CELL / 2, y = Math.floor(i / COLS) * CELL + CELL - 30;
       this.add.rectangle(x, y - CELL / 2 + 30, CELL - 8, CELL - 8, 0x5a5060).setStrokeStyle(1, 0x8a7f90);
@@ -33,7 +35,7 @@ class Preview extends Phaser.Scene {
       this.add.text(x - CELL / 2 + 10, y - CELL + 36, name, { fontSize: '18px', color: '#fff' });
       if (q.get('dots') === '0') return;
       const p = POSES[name];
-      for (const [slot, col] of [['neck', 0x00e0ff], ['head', 0xffe000]]) {
+      for (const [slot, col] of [['bib', 0xff4fd8], ['hat', 0x60ff80]]) {
         const a = p[slot]; if (!a) continue;
         const ax = x + (a[0] - 0.5) * L.dw, ay = y + (a[1] - (p.foot ?? 1)) * L.dh;
         this.add.circle(ax, ay, 4, col).setDepth(10);

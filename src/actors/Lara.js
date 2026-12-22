@@ -1,11 +1,11 @@
 // Lara's rig: draws any pose with breathing, blinking (laraBlink.js), facing, hops, size, soft contact shadow, warm rim
 // light, room light tint, a carried toy, speech bubbles and accessories pinned to each pose's anchors (data/lara.js +
-// data/accessories.js). The softened outline and rim pictures are made at start-up (laraLook.js).
+// data/accessories.js). The softened outline, rim, bow-less and front-piece pictures are made at start-up (laraLook.js).
 import { POSES, SHADOW, SIZE, LOOK } from '../data/lara.js';
 import { ACCESSORIES, SLOTS } from '../data/accessories.js';
 import { ensure } from '../core/assets.js';
 import { Blinker } from './laraBlink.js';
-import { rimKey, makeShadow, softenAccessory } from './laraLook.js';
+import { rimKey, frontKey, bareKey, makeShadow, softenAccessory } from './laraLook.js';
 
 const SLOT_ORDER = Object.keys(SLOTS).sort((a, b) => SLOTS[a].layer - SLOTS[b].layer);
 const SHADOW_W = 128;
@@ -24,8 +24,10 @@ export class Lara extends Phaser.GameObjects.Container {
     this.rim = scene.add.image(0, 0, '__DEFAULT').setBlendMode(Phaser.BlendModes.ADD).setVisible(false);
     this.parts = {};
     for (const slot of SLOT_ORDER) this.parts[slot] = scene.add.image(0, 0, '__DEFAULT').setVisible(false);
+    this.front = scene.add.image(0, 0, '__DEFAULT').setVisible(false);   // a paw or bowl of hers, over what hangs on her bow
     this.carried = scene.add.image(0, 0, '__DEFAULT').setVisible(false);
     this.flip.add([this.img, this.rim, ...SLOT_ORDER.map((s) => this.parts[s]), this.carried]);
+    this.flip.addAt(this.front, this.flip.getIndex(this.parts.head));
     this.hopper.add(this.flip);
     this.breath.add(this.hopper);
     this.add([this.shadow, this.breath]);
@@ -115,11 +117,13 @@ export class Lara extends Phaser.GameObjects.Container {
     this.layoutCarried();
     const p = POSES[this.shown];
     const foot = p.foot ?? 1;
+    this.front.setVisible(false);
     for (const slot of SLOT_ORDER) {
       const part = this.parts[slot];
       let def = ACCESSORIES[this.wear[slot]];
       if (def?.withCollar && this.wear.neck) def = { ...def, ...def.withCollar };
-      const a = def && p[SLOTS[slot].anchor];
+      const at = SLOTS[slot].anchor;
+      const a = def && p[at];
       if (!a || !this.scene.textures.exists(def.img)) { part.setVisible(false); continue; }
       const [x, y, w, r = 0, squash = 1] = a;
       const aw = w * this.dw;
@@ -134,7 +138,23 @@ export class Lara extends Phaser.GameObjects.Container {
         (y - foot) * this.dh + ox * Math.sin(rad) + oy * Math.cos(rad));
       part.setAngle(r + (def.r ?? 0));
       part.setTint(this.tintColor);
+      if (at === 'bib') this.layoutFront(p, foot);
     }
+    this.layoutBow(p);
+  }
+
+  /** Under a collar or ruff, draw the pose without the bow painted on her neck (so it never peeks out). */
+  layoutBow(p) {
+    const hide = (this.parts.neck.visible || this.parts.fur.visible) && this.scene.textures.exists(bareKey(p.img));
+    const key = hide ? bareKey(p.img) : p.img;
+    if (this.img.texture.key !== key) this.img.setTexture(key);
+  }
+
+  /** The bits of her in front of her bow, drawn again over a neck piece, charm or ruff. */
+  layoutFront(p, foot) {
+    const key = frontKey(p.img);
+    if (!this.scene.textures.exists(key)) return;
+    this.front.setTexture(key).setOrigin(0.5, foot).setScale(this.img.scaleX).setTint(this.tintColor).setVisible(true);
   }
 
   /** The room's light on her: a tint over her and her accessories, and how bright her rim light is. */
@@ -144,7 +164,7 @@ export class Lara extends Phaser.GameObjects.Container {
     this.tintColor = color;
     this.img.setTint(color);
     this.carried.setTint(color);
-    for (const part of Object.values(this.parts)) part.setTint(color);
+    for (const part of [...Object.values(this.parts), this.front]) part.setTint(color);
   }
 
   /** Perspective: the room sets how big she is; bubbles keep their size. */

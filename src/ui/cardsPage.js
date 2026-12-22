@@ -31,8 +31,8 @@ export function cardsPage(el) {
   return () => { cleanup?.(); el.onclick = null; };
 }
 
-/** The Friend Pack counter (systems/packs.js). */
-function packShop() {
+/** The Friend Pack counter (systems/packs.js), here and at the Curio Shop. Its button carries data-pack. */
+export function packCounter() {
   const why = packs.blocked(), P = ECONOMY.packs;
   return `<div class="packshop"><img src="${url(PACK.closed)}" alt=""><div><b>${PACK.name}</b><p>${PACK.what(P)}</p><p class="sure">${PACK.epic(packs.untilEpic())}</p>
       <button data-pack${why ? ' disabled' : ''}>${PACK.buy(packs.price)}<small>${why === 'coins' ? PACK.poor : PACK.left(packs.left())}</small></button></div></div>
@@ -50,7 +50,7 @@ function binderHtml(fresh) {
   };
   return `<h3>🃏 Lara’s cards <span class="hint">${owned} of ${all.length}</span></h3>
     ${owned ? '' : '<div class="scrap soon small"><p>No cards yet! Teach Lara to Dig on the park mat, then dig up the sparkly cracks in the park. The first one hides a chest…</p></div>'}
-    ${packShop()}
+    ${packCounter()}
     ${spare.copies ? `<button class="tradeall" data-trade>${SPARE.all(spare.copies, spare.coins)}</button>` : ''}
     ${Object.entries(RARITY).map(([r, def]) => {
       const ids = all.filter((id) => CARDS[id].rarity === r);

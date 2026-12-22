@@ -60,7 +60,7 @@ export function pieceBox(manifest, room, slot, def) {
 }
 
 /** Everything tappable (and every standing piece, since a piece in front blocks taps behind it) of a place.
- *  pick = { slotId: furnitureId } to try other Decorate options. Returns [{ kind, id, box, tap }]: kind = prop | flat | exit | door | dig | find | visitor. */
+ *  pick = { slotId: furnitureId } to try other Decorate options. Returns [{ kind, id, box, tap }]: kind = prop | flat | exit | door | dig | find | visitor | shop. */
 export function placeItems(manifest, placeId, pick = {}, envelope = false) {
   const room = ROOMS[placeId], out = [];
   for (const [sid, slot] of Object.entries(room.slots || {})) {
@@ -84,6 +84,7 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
       shown: { x0: at.x - (w + (side ? 56 : 0)) / 2, x1: at.x + (w + (side ? 56 : 0)) / 2, y0: at.y - 17 - SAFE.bob, y1: at.y + 17 } });
     if (ex.door) { const d = ex.door; out.push({ kind: 'door', id: name, box: { x0: d.x - d.w / 2 - DOOR_PAD, x1: d.x + d.w / 2 + DOOR_PAD, y0: d.y - d.h / 2 - DOOR_PAD / 2, y1: d.y + d.h / 2 + DOOR_PAD / 2 }, tap: true }); }
   }
+  for (const [id, s] of Object.entries(room.shops || {})) out.push({ kind: 'shop', id, box: { x0: s.x - s.w / 2, x1: s.x + s.w / 2, y0: s.y - s.h / 2, y1: s.y + s.h / 2 }, tap: true });
   const crack = dims(manifest, 'items/dig_crack');
   (room.digs || []).forEach(([x, y], i) => {
     const w = DIG.size * laraH(room, y), h = w * (crack ? crack.h / crack.w : 0.5) * DIG.flat;

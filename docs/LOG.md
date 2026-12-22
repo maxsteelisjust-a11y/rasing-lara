@@ -12,6 +12,14 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Town T3: Bow Shop, Curio Shop, reshaping
+Did: Bow Shop (tap its window, small marker; opens after her first shift): 3 clothes or toys + 1 home piece a day, no repeats until all shown, hold one, tap a price twice to buy; Vox's Premium rack once Vox qualifies. Curio Shop (third shutter; opens with her first dig find): sells spare finds (seeds kept), Mahito's reshaping once Mahito qualifies (works 9:00–13:00), Friend Packs. Dock "Shops" button. Baker's cap free at 2 stars. A new game no longer starts with the 15 shop furniture pieces; old saves keep everything and get none of the new goods free. Lace flower headband replaces the bonnet. Batch D art processed. Save v26.
+Every wearable was refitted on all 29 poses (new anchors: `bib` = her painted bow, `hat` = brow line, in data/lara.js). The thin old collars could not cover the painted bow at any size, so the bow is now patched out with her own fur while she wears a collar or ruff (assets/bare). Several older pieces (ribbon, clip, tiara, halo, ruffs) had been covering an eye or ear bow in some poses; fixed.
+Tested: new tools/test_shops.mjs and tools/check_fit.py, content checker (with a shop part), guest + bakery + old-save tests; tools/rig.html looked at; in headless Chrome at 360x820 then 412x880 with real taps on both windows, buying, holding, selling, reshaping. 0 errors. Not tried on a real phone.
+Open: the Goose Attack art is in, its card waits for T4. No visitor quests or recipes (T4).
+For Astra: the patched chest is soft fur drawn by code; bow-less pose art would look better. Craft charm pictures are low-detail next to the rest.
+Art needed: see the wishlist (craft charms repaint, filled noodle bowl, bow-less poses optional).
+
 ## 2026-12-22 · Astra · Town Batch D stock art
 Did: staged all 23 owner-approved individual transparent sprites in `assets/incoming/town_stock/`: 15 wearables, four toys, three home pieces and Goose Attack (512×512). Reworked clothing to cover Lara's permanent moon bow, forehead glasses, open-front hood/veil, lace flower headband in place of lace bonnet.
 Tested: visually composited every wearable onto the real idle, happy and walk sprites (no redraw); checked transparent backgrounds, preserved face/ear bows, full neck covers and all Git blob hashes. Art only; not run in-game.

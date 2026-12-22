@@ -72,6 +72,11 @@ Use the timing/heat/power/ring art as decorative skins; draw the live fill, need
 Blank praise bubbles get runtime text from `src/data/praise.js`; `ui/fb_good_girl_hero` is the owner's preferred Good girl!
 popup. The old pink kit is archived in `docs/reference/art_sources/minigame_feedback_v1/` and is not used in the game.
 
+## Processed: town stock (Claude, T3, 22 Dec 2026)
+`town_stock/` became: 15 wearables in `assets/accessories/`, 4 toys in `assets/items/toy_*`, 3 home pieces in `assets/furniture/`
+(`bed_bread_loaf`, `bakery_wall_art`, `food_bowl_noodle` + `_empty`; the full bowl is the empty one with `dish_ramen`'s soup laid in),
+`assets/cards/art_goose_attack` (its card comes with T4). The four `ui/craft56_*` plates became `assets/accessories/charm_*`.
+
 Reference only (in docs/reference/, not game art):
 - `lara_poses_01-12.png`, `lara_poses_13-24.png`: source pose sheets. Use for anchor tuning and to check
   which poses exist; the game already has the individual pose images.

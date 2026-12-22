@@ -19,6 +19,7 @@ import { openCups } from './cups.js';
 import { toast } from './toast.js';
 import { potty } from '../systems/potty.js';
 import { openJobs } from './bakerySheet.js';
+import { openShops } from './shopSheet.js';
 import { startShift } from './shift.js';
 import { iconHtml } from './icon.js';
 
@@ -43,6 +44,7 @@ const ACTS = {
   cards: () => openJournal('cards'),
   visitors: () => openJournal('friends'),
   jobs: openJobs,
+  shops: openShops,
   shift: () => startShift(),
 };
 
