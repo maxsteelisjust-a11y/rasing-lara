@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] Approved park entrance patch (owner 22 Dec): matching day/night with small worn bottom-centre patch, clear lawn and rear gate paths retained; stage `assets/incoming/park_path/`.
 - [ ] [Claude] Backgrounds polish (owner 22 Dec 2026): dress edges and corners of each room like the bedroom (docs/ROOM_LAYOUT.md "Room feel benchmark") with non-tappable decor from existing art, keep exits clear (fridge vs Lounge door), clearer bedroom Lounge doorway, Lara wanders between favourite spots, light ambience (Wave 10 smooth); park path art waits for Astra.
 - [x] [Astra] Grinch + Max source art (12 Grinch poses, 6 Max poses + antler event sit, 8 heads, 2 portraits, duo and 2 card tiles) — SOURCE STAGED 22 Dec in `assets/incoming/grinch_max/`; README lists cell order and cleanup; Claude to process.
 - [ ] [ ] Grinch + Max as visitors + the Christmas scene (owner 22 Dec 2026, Code, Sonnet High, art is staged in `assets/incoming/grinch_max/`, process it first; the scene also needs the small Christmas art block, use placeholders if it is missing): CHARACTERS 8 and 9, DESIGN 18.5, CARDS (Legendary Duo pair), line pools in VOICES. Data only after the art exists.
