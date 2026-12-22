@@ -213,7 +213,7 @@ friendship is ever lost. Running away from a wild duel ("Run along!") is always 
 ## 8. Collecting (where cards come from)
 | Source | What you get | Odds / rule |
 |---|---|---|
-| **First dig** | the **Starter Deck** from a buried chest: Meadow Bunny ×2, Fluttery Butterfly ×2, Little Hedgehog ×2, Pond Duckling, Garden Mouse, Happy Hop, Cosy Bow (all W1 Commons) | once |
+| **First dig** | the **Starter Deck** from a buried chest: Meadow Bunny ×2, Fluttery Butterfly ×2, Little Hedgehog ×2, Pond Duckling, Garden Mouse, Happy Hop, Cosy Bow (all W1 Commons; after the character swap read it as Tari ×2, Niffty ×2, Gangle ×2, Luigi, Megumi, Happy Hop, Cosy Bow, see the mapping table in section 5) | once |
 | **Dig spots** (park, DESIGN §6.2) | a card about 1 dig in 3 (the rest are coins, seeds, forage); **bad-luck guard:** the 5th dig in a row without a card always gives one | Park: Common 70 / Rare 25 / Epic 5. Meadow: 55/35/10. Woods and beyond: 45/40/15. Never Legendary |
 | **Wild duel win** | 8–15 coins; a card 4 times in 10 | Common 85 / Rare 15 |
 | **Quests** | fixed cards named in the quest (no luck) | per quest |

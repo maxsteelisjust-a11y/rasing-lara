@@ -13,11 +13,13 @@ Skip `docs/director/`: private notes for the Claude chat, not for helpers.
   removing a `.webp` under `assets/<group>/`, run `python3 tools/make_manifest.py` (needs Pillow). Never
   edit `manifest.js` by hand. Art the owner wants processed waits in `assets/incoming/`.
 - **Testing:** the game is plain files, no build. Serve the folder (`python3 -m http.server`) and open
-  `index.html` at phone size (412x880). If you have no browser, check syntax (`node --check file.js`) and
+  `index.html` at phone size: **360x820 first** (the player's Blackview Wave 10, the main phone), then 412x880 (owner's Samsung). Keep screenshots few (CLAUDE.md rule 8). If you have no browser, check syntax (`node --check file.js`) and
   say plainly in your log entry that you could NOT test it visually. Never claim something was tested
   when it wasn't.
 - **Git:** pull before you start and before every push; commit small to `main`; never force-push or
   rewrite history; never commit `.zip` files or secrets.
+- **Tone:** the game is light, crude and funny with a mature but cute theme; visitors may swear where it lands (owner-approved, rules in `docs/VOICES.md`). Hard lines: nothing sexual, no slurs, no cruelty to Lara.
+- **Art only on request:** make only the art the owner asked for in this chat, from `docs/ART_WISHLIST.md`; stage it in `assets/incoming/<name>/` with a README. New location backgrounds: 1080x2400 portrait (`docs/ROOM_LAYOUT.md`).
 - **Light Lara only**, pastel style (see `ART_GUIDE.md`). Don't generate or add dark/gothic art.
 - The owner is a beginner who works only from a phone: explain results in plain, short words, and never
   ask them to run commands.

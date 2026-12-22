@@ -10,12 +10,13 @@
 6. **New feature = new session.** CLAUDE.md carries memory between sessions.
 
 ## Model & effort
+Default is **Sonnet**. Opus High only for big mechanics. Every prompt the director hands over names the model and effort.
 | Task | Model | Effort |
 |---|---|---|
-| Questions, text, renames, adding items/collars to data files | Sonnet | Low |
-| Normal features (a shop, a UI panel, a new pose) | Sonnet or Opus | Medium |
-| New systems (bath, garden, quests, save changes, battles) | Opus | High |
-| A whole roadmap step in one go | Opus | Extra high |
+| Questions, text, renames, adding items/lines to data files | Sonnet | Low |
+| Normal features (a shop, a UI panel, a new pose, a new visitor, art processing) | Sonnet | Medium |
+| Bigger features and anything touching many files (room backgrounds, card swap, new minigame) | Sonnet | High |
+| New engines (card duel + AI, garden, town, trails, aging) | Opus | High |
 | A bug that beat two attempts, big architecture decisions | Opus | Max |
 
 ## Saving usage

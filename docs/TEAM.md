@@ -95,7 +95,7 @@ different files: processing the art inbox, writing content into data tables (foo
 visitor dialogue), the play-build Action, or reviewing and testing the other's last feature.
 
 ### Definition of done
-- Works on a phone-sized screen (412×880) and you looked at it (screenshot or real phone).
+- Works on a phone-sized screen (360×820 first, then 412×880) and you looked at it (screenshot or real phone).
 - No console errors. Save still loads (bump the save version + add a migration if the save changed).
 - Board ticked, log entry written, "Art needed" listed if any.
 - Explain results to the owner in plain, short words.
