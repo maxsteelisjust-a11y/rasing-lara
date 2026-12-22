@@ -278,6 +278,12 @@ Swap needs two enemy friends. Any number of Gifts on one friend; they leave with
 - **Care helps:** if none of Lara's needs is low she starts a duel with **+2 Hearts** ("cosy and well looked after"). Never a penalty.
 - **Friends are the opponents:** a visitor with 2 hearts or more can be invited to a pillow fight, playing cards from their own world. The first ever duel is the guided practice with Gojo.
 - **Rewards stay small and kind:** a win = coins + a little friendship with that visitor, a loss = the soft treat; card prizes stay where section 8 puts them.
+- **Battle banter (owner 22 Dec 2026):** opponents taunt and there is encouragement during duels: trash-talk humour, crude-but-cute, light swearing only when it earns it. Lines are data, per visitor, in that visitor's own voice (`docs/CHARACTERS.md`, `docs/VOICES.md`), original (no quotes from their shows). Short bubbles on big moments only (start, big bop, friend asleep, near loss, win, loss), never blocking a turn and not every turn.
+- **Battle words (owner 22 Dec 2026, replaces the pillow-fight / sleepover wording everywhere above):** too soft. It is a normal **card battle**: friends
+  *attack / hit*, 0 Hearts = **knocked out**, late-game drain = **Sudden Death**, Sleepy = **Stunned**, Fluffy = **Tough**. Lara loves praise: the hero power
+  Cuddle becomes **Good Girl!**, the Warm Cuddle move becomes **That's My Girl!**, and Daddy cheers her on big moments (`data/praise.js` style). Zoomies stays.
+  Only names and text change: ids, numbers, rules and art stay.
+
 **Table mats and duel art (BUILT 22 Dec 2026):** `MATS` in `data/duels.js` = five mats: the free pillow quilt, and Blossom yard (Gojo or Mahito), Hotel lounge (Vox), Big top (Pomni or Jax), Edit studio (SMG4). The pick is saved (`settings.duelMat`, save v20) and changes looks only, never rules. `win` is data only: the test duel offers all five.
 **B2 must add:** remember which visitors Lara has beaten, lock the other mats until then, and tell the player when one is won. The 12 duel pictures are `ICONS` + `MARKS` (a sign written in a duel line is drawn as its picture). Duo and Gift marks are still emoji (no picture yet).
 The five Move and Gift cards are **live** and come out of dig spots (Warm Cuddle, Jingle Bell common; Tickle Time, Golden Collar rare; Wishing Star epic). The two test decks were not changed.
