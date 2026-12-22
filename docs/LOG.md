@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Art perspective guide
+Did: added the owner-approved measured 1080×2400 template and docs/ART_PERSPECTIVE.md: horizon y950, feature bases y1200–1300, doors 420–480px, clear x300–780 lane, side scenery y1150–2000, important x100–980, bottom framing. Linked it from ART_GUIDE and ROOM_LAYOUT.
+Tested: visually checked the actual-size diagram with the existing Lara and Pierrot sprites; verified 1080×2400. Documentation/art reference only; no in-game test.
+For Astra: show a rough layout with Lara and one visitor and wait for owner approval before painting every new place. Existing backgrounds are not replaced.
+Art needed: town and circus props remain a separate task.
+
 ## 2026-12-22 · Claude · Town T3: Bow Shop, Curio Shop, reshaping
 Did: Bow Shop (tap its window, small marker; opens after her first shift): 3 clothes or toys + 1 home piece a day, no repeats until all shown, hold one, tap a price twice to buy; Vox's Premium rack once Vox qualifies. Curio Shop (third shutter; opens with her first dig find): sells spare finds (seeds kept), Mahito's reshaping once Mahito qualifies (works 9:00–13:00), Friend Packs. Dock "Shops" button. Baker's cap free at 2 stars. A new game no longer starts with the 15 shop furniture pieces; old saves keep everything and get none of the new goods free. Lace flower headband replaces the bonnet. Batch D art processed. Save v26.
 Every wearable was refitted on all 29 poses (new anchors: `bib` = her painted bow, `hat` = brow line, in data/lara.js). The thin old collars could not cover the painted bow at any size, so the bow is now patched out with her own fur while she wears a collar or ruff (assets/bare). Several older pieces (ribbon, clip, tiara, halo, ruffs) had been covering an eye or ear bow in some poses; fixed.

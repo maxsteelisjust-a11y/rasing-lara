@@ -1,6 +1,6 @@
 # Room layout guide for new backgrounds (director plan, 21 Dec 2026)
 For Astra (art) and Code (placing things). Size and safe area come from ART_GUIDE.md ("Screen size for new backgrounds"): 1080x2400 portrait, day and night, important things in the central 1080x1920.
-Template to attach when making a room: `docs/reference/room_layout_template_1080x2400.png` (guide only, never paint the boxes).
+For all new backgrounds, use [ART_PERSPECTIVE.md](ART_PERSPECTIVE.md) and `docs/reference/art_perspective_1080x2400.png` (guide only, never paint the boxes). Its exact door sizes, feature bases, walking lane, side scenery bands and approval workflow supersede the older examples below. Rough layout with Lara and one visitor needs owner approval before painting.
 
 ## Paint it in the background, or make it separate?
 - **Paint into the background (scenery that never changes):** walls, trees, fences, the arch or doorway FRAME of every exit, the path that leads to it, fountains, rugs painted into the floor, light and shadow, sky.
