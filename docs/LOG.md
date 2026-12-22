@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Park entrance patch processed
+Did: Astra's `park_path` pair replaced `rooms/park_day|night` (same 1080x2400, same layout, so slots, exits, digs and visitor spots needed no change). Checked 360x820 + 412x880 day/night, exits flow, manifest rebuilt (611).
+
 ## 2026-12-22 · Claude · Content safety
 Did: `src/core/content.js` (the `off` switch + `canUse`) wired into binder, digs, Friends page, visitors, meetings, quests, fridge/Market/recipes, gifts, toys, plush shelf, cups, map. `uses` on foods, finds, toys (today's behaviour); screens that offer an item check it. The 17 character cards sit in `src/data/characterCards.js`, all off, in two batches. `tools/check_content.mjs` (plain Node) passes. Label slip fixed (`plush_duo` quest is `jax_snack`); 3 plushes + Daddy's Hug marked `pending`. Odd uses: docs/CONTENT_RULES.md section 5.
 Tested: game plays the same (binder 0 of 19, fridge Give/for cooking, gifts, off card can't be added, 0 errors), checker fails when a batch is switched on without art, save migration test passed.
