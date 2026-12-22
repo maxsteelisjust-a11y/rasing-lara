@@ -5,7 +5,7 @@
 // Card effects live on the cards (data/cards.js): { when, kind, target, amount | power + heart, turn }.
 //   when: 'onPlay' | 'startTurn' | 'whileInPlay'     kind + target: the KINDS and TARGETS tables in systems/duel.js
 //   a Duo card names its partner: duo: '<card id>'
-// Everything the player reads in a duel is in TALK.
+// Everything the player reads in a duel is in TALK. MATS = the table pictures; ICONS + MARKS = the little duel pictures.
 
 export const RULES = {
   lanes: 3, deck: 10, hand: 5,      // lanes per side, cards in a deck, most cards in the hand (extra draws wait in the deck)
@@ -17,6 +17,23 @@ export const RULES = {
   tieWinner: 0,                     // both asleep in the same moment: side 0 = Lara wins
 };
 
+// Table mats: the picture under a duel. Looks only, never rules; the choice is saved (settings.duelMat).
+// free = always Lara's; win = beating any one of these visitors (the mat's world) wins it. Until real duels exist, the test duel offers them all.
+export const MATS = {
+  quilt:   { name: 'Pillow quilt', img: 'mats/quilt', thumb: 'mats/quilt_thumb', free: true },
+  blossom: { name: 'Blossom yard', img: 'mats/blossom', thumb: 'mats/blossom_thumb', world: 'Jujutsu Kaisen', win: ['gojo', 'mahito'] },
+  hotel:   { name: 'Hotel lounge', img: 'mats/hotel', thumb: 'mats/hotel_thumb', world: 'Hazbin Hotel', win: ['vox'] },
+  circus:  { name: 'Big top', img: 'mats/circus', thumb: 'mats/circus_thumb', world: 'Digital Circus', win: ['pomni', 'jax'] },
+  studio:  { name: 'Edit studio', img: 'mats/studio', thumb: 'mats/studio_thumb', world: 'SMG4', win: ['smg4'] },
+};
+
+export const ICONS = {
+  power: 'ui/duel_power', heart: 'ui/duel_heart', star: 'ui/duel_star', starEmpty: 'ui/duel_star_empty', moon: 'ui/duel_moon', hint: 'ui/duel_hint',
+  scoot: 'ui/duel_scoot', bedtime: 'ui/duel_bedtime', sleepy: 'ui/duel_sleepy', zoomies: 'ui/duel_zoomies', fluffy: 'ui/duel_fluffy', pop: 'ui/duel_pop',
+};
+/** A sign written in a duel line or word is drawn with its picture (ICONS key). */
+export const MARKS = { '💗': 'heart', '★': 'star', '🌙': 'bedtime', '💤': 'sleepy', '💨': 'zoomies', '☁️': 'fluffy', '🐾': 'power', '💡': 'hint', '🔁': 'scoot' };
+
 /** dash = bops the hero on arrival, whoever stands across; soften = takes this much less from a bop (never below 1); duo = extra Power beside its partner. */
 export const WORDS = {
   Zoomies: { dash: true, icon: '💨', says: 'on arrival it runs past everyone and bops the hero' },
@@ -26,7 +43,7 @@ export const WORDS = {
 
 export const POWERS = {
   cuddle: { name: 'Cuddle', img: 'ui/icon_cuddle', cost: 1, text: 'Heal 2 to a friend or Lara.', effects: [{ when: 'onPlay', kind: 'heal', amount: 2, target: 'friendOrLara' }] },
-  moon: { name: 'Moon Energy', img: 'ui/icon_cuddle', cost: 2, text: 'A friend gets +1 Power and +1 Heart.', effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 1, target: 'friend' }] },
+  moon: { name: 'Moon Energy', img: 'ui/duel_moon', cost: 2, text: 'A friend gets +1 Power and +1 Heart.', effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 1, target: 'friend' }] },
 };
 
 export const LARA_HEARTS = { egg: 15, puppy: 15, young: 16, grown: 18, awakened: 18 };
@@ -56,7 +73,7 @@ export const TALK = {
   intro: 'A test: no prizes, and your own cards stay as they are.',
   pickFoe: 'Who is at the sleepover?', pickDeck: 'Pick a deck to start',
   how: ['Tap a card, then a glowing lane. End turn = your friends bop whoever is across!', 'Empty lane across? They bop the hero. First hero at 0 Hearts falls asleep.',
-    'Once a turn a friend may scoot: tap it, then another lane.', 'Purple number = Power, pink = Hearts. Hold a card to see it big.'],
+    'Once a turn a friend may scoot: tap it, then another lane.', 'The number on 🐾 is Power, on 💗 Hearts. Hold a card to see it big.'],
   yourTurn: 'Your turn! Tap a card, or a friend to scoot.',
   nothing: 'Nothing left to play. Press End turn!',
   foeTurn: (name) => `${name} is thinking…`,
@@ -66,12 +83,13 @@ export const TALK = {
   round: (now, bed) => (now >= bed ? `Round ${now} · bedtime! 🌙` : bed - now === 1 ? `Round ${now} · bedtime next round 🌙` : `Round ${now} · bedtime in ${bed - now} 🌙`),
   pickLane: 'Tap a glowing lane.', pickGlow: 'Tap the glowing one.', tapAgain: 'Tap it again to play it.',
   makeRoom: 'All lanes are full: who goes to bed to make room?',
-  scoot: 'Scoot: tap a glowing lane to move there.', scooted: 'Scooted already this turn.',
+  scoot: '🔁 Scoot: tap a glowing lane to move there.', scooted: 'Scooted already this turn.',
   noTarget: 'Nobody needs that right now.',
   used: 'Used already. It comes back next turn.',
   needs: (n) => `Needs ${n} ★.`,
   pick: { heal: 'Who gets the hearts?', boost: 'Which friend gets stronger?', sleepy: 'Which friend gets Sleepy?', swap: 'Pick two friends to swap.' },
   hintEnd: 'Hint: end your turn now.', hint: 'Hint: try the glowing one!',
+  mat: 'Table mat', matFree: 'free', matTest: 'All open in this test. Later you win them from their world.',
   win: ['Lara wins!', 'Still wide awake. What a clever girl!'],
   lose: ['Lara needs a cuddle', 'She fell asleep first. Good try, sweetheart, nothing is lost.'],
 };

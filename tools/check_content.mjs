@@ -1,7 +1,7 @@
 // Content checker (docs/CONTENT_RULES.md section 3): plain Node, no browser, a few seconds. `node tools/check_content.mjs`
 // Exit 1 + a plain list when something is wrong; NOTES (waiting things, off cards without art) never fail it.
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
-// Checks: ids exist · duel decks legal, every card effect and word known to the duel engine · live content never points at off content · items are used only where their `uses` allow · live art exists ·
+// Checks: ids exist · duel decks legal, every card effect and word known to the duel engine, table mats + duel icons · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
 import { pathToFileURL } from 'node:url';
@@ -15,7 +15,7 @@ const { RECIPES } = await load('src/data/recipes.js');
 const { TOYS } = await load('src/data/toys.js');
 const { FINDS, DIG_LOOT } = await load('src/data/loot.js');
 const { CARDS, STARTER, RARITY } = await load('src/data/cards.js');
-const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL } = await load('src/data/duels.js');
+const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL, MATS, ICONS, MARKS } = await load('src/data/duels.js');
 const { KINDS, TARGETS } = await load('src/systems/duel.js');
 const { VISITORS } = await load('src/data/visitors.js');
 const { MEETINGS } = await load('src/data/meetings.js');
@@ -172,6 +172,14 @@ for (const [name, d] of [...Object.entries(TEST_DUEL.decks), ...Object.entries(T
   if (d.cards.length !== RULES.deck) err(`duel deck ${name} has ${d.cards.length} cards, not ${RULES.deck}`);
   for (const id of new Set(d.cards)) { point(`duel deck ${name}`, 'card', CARDS, id); if (CARDS[id] && d.cards.filter((x) => x === id).length > RARITY[CARDS[id].rarity].limit) err(`duel deck ${name} has too many "${id}"`); }
 }
+if (!MATS.quilt?.free) err('the pillow quilt mat ("quilt") must exist and be free: it is what every save starts with');
+for (const [id, m] of Object.entries(MATS)) {
+  art(`table mat ${id}`, m.img); art(`table mat ${id} preview`, m.thumb);
+  if (!m.free && !m.win?.length) err(`table mat ${id} is not free and nobody's defeat wins it`);
+  for (const v of m.win || []) point(`table mat ${id}`, 'visitor', VISITORS, v);
+}
+for (const [id, key] of Object.entries(ICONS)) art(`duel icon ${id}`, key);
+for (const [mark, id] of Object.entries(MARKS)) if (!ICONS[id]) err(`duel mark ${mark} points at icon "${id}", which does not exist`);
 const checkEffects = (from, effects = []) => { for (const e of effects) {
   const k = KINDS[e.kind];
   if (!k) err(`${from}: the duel engine does not know the effect "${e.kind}"`);

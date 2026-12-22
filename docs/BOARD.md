@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Duel art in + table mats (Code, Sonnet High, after Astra stages C4 to C7): process the pictures, switch on the 5 Move/Gift cards, add the mat picker (CARDS.md §13).
+- [x] [Claude] Duel art in + table mats (done 22 Dec 2026): 5 mats with a saved picker (looks only), the 5 Move/Gift cards live, 12 duel icons in, save v20 — CARDS.md §13.
 - [ ] [ ] Card duels B2: into the real game (deck screen + Auto-fill, guided practice with Gojo, visitors as opponents, small rewards, care bonus) — docs/CARDS.md §9, §13.
 - [x] [Astra] Duel art C4, C7, C6, C5 — SOURCE STAGED 22 Dec in `assets/incoming/duel_art/`: five portrait mats (including owner-approved themed revisions), five card pictures and one 12-icon atlas; Claude to process and integrate.
 - [x] [Claude] Card duels: final rules + challenge (done 22 Dec 2026; the owner handed over the decisions): moonlight pillow fight, 5 or 6 turns each, 3 opponent levels, Hint — docs/CARDS.md §7.

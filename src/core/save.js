@@ -12,6 +12,7 @@ import { SKILLS } from '../data/skills.js';
 import { CUPS, skillCap } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
+import { MATS } from '../data/duels.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
 import { MEETINGS } from '../data/meetings.js';
@@ -175,6 +176,12 @@ const MIGRATIONS = {
     d.version = 19;
     return d;
   },
+  // v20: the card duel table mat can be picked; everyone starts on the pillow quilt.
+  19: (d) => {
+    d.settings = { ...(d.settings || {}), duelMat: 'quilt' };
+    d.version = 20;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -216,6 +223,7 @@ function sanitize() {
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];
   if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
   if (!Number.isFinite(state.settings.zoom)) state.settings.zoom = ZOOM.default;
+  if (!Object.hasOwn(MATS, state.settings.duelMat)) state.settings.duelMat = 'quilt';
   if (!isObj(state.cups)) state.cups = {};
   for (const [id, rec] of Object.entries(state.cups)) {
     if ((!SKILLS[id] && id !== CIRCUS_ID) || !isObj(rec)) { delete state.cups[id]; continue; }   // a skill's dog-show cups, or the circus ladder

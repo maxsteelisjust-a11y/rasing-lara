@@ -73,7 +73,7 @@ tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node,
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
                       Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
-assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, particles, ui, cards
+assets/<group>/       webp images: lara, rooms, items, furniture, accessories, visitors, fx, particles, ui, cards, mats (duel tables)
 assets/manifest.js    generated list of every image (name → file, w, h, frames)
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
 docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art
@@ -92,7 +92,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Backgrounds polish (22 Dec 2026, Claude): `scenery` (corner decor), `favourites` (Lara rests at rug / window / sunbeam / flowers, behaviour `favspot`), `beams` + dust motes + breathing lanterns, bedroom Lounge arch marker (`door.mark`); fridge moved off the Lounge arch.
 - Content safety (22 Dec 2026, Claude): `core/content.js` = the one `off` switch + `canUse(item, use)`; `uses` on foods, finds, toys (recorded as the game behaves today); the 17 character cards are in `data/characterCards.js`, all off (batches);
   `tools/check_content.mjs` passes. The game plays the same (binder still 19 cards). Odd uses listed in docs/CONTENT_RULES.md §5. Card swap + new gifts stay off.
 - Potty (22 Dec 2026, Claude): toilet in the bathroom, `systems/potty.js` + `scenes/roomPotty.js`; tap the toilet / dock Potty / Care sheet; Daddy coaches (lilac bubbles), refill + small bonus, gentle oops at 0. Placeholder pose (idle on the seat). Numbers `ECONOMY.potty`.
@@ -108,5 +107,6 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Card duels, final rules + real opponents (22 Dec 2026, Claude; the owner handed over the decisions): a **moonlight pillow fight at a sleepover** (say bop, asleep, bedtime). 5 or 6 turns each: friends bop on arrival, left-over Power hits the hero, one free scoot a turn, bedtime from round 6.
   `systems/duel.js` = rules (pure), `systems/duelAI.js` = opponents + Hint, `data/duels.js` = all numbers, `ui/duel.js` = screen. Journal → Settings → "Try a duel (test)": 3 opponents (Practice Bear easy, Vox fair, Mahito hard), 2 fixed decks, no prizes, nothing saved. The room rests behind it (`scenes.rest`).
   Rules docs/CARDS.md §7, next steps §13. After any change to a card or duel number run `node tools/test_duel.mjs` (checks length + difficulty). Tested 360x820, 412x880, 360x640.
+- Duel art + table mats (22 Dec 2026, Claude): 5 mats (`assets/mats/`, `MATS` in data/duels.js, picker on the test duel's first screen, saved, looks only; `win` = who must be beaten, not enforced until real duels), the 12 duel icons, and **Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar, Wishing Star are live** (digs; binder 33). Save **v20**. Tested 360x820 + 412x880.
 - Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels B2 (deck screen, Gojo's practice, visitors as opponents, rewards, care bonus: CARDS §13); circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

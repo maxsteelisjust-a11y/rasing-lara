@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Duel art in + table mats
+Did: the 5 mats, 5 Move/Gift pictures and 12 duel icons are processed and in (`assets/mats/`, `cards/`, `ui/duel_*`); source folder removed. Warm Cuddle, Jingle Bell, Tickle Time, Golden Collar and Wishing Star are live and can be dug up (binder 33). New "Table mat" picker on the test duel's first screen, saved (save v20), looks only; who wins which mat is data (`MATS` in `data/duels.js`). Text sits on cream patches so it reads on every mat; numbers sit on a pillow, a heart and a star.
+Tested: duel test, content checker (now checks mats + icons), save migration (new v19/v20 cases); 3 whole duels each at 360x820, 412x880, 360x740, 360x640 with all five new cards played: nothing off screen, 0 errors, pick kept after reload.
+Open: the test decks still don't hold the new cards (owner can ask). B2 must record wins and lock the mats. Duo + Gift chips are still emoji.
+Art needed: C8 (two small icons), optional.
+
 ## 2026-12-22 · Astra · Duel art C4–C7
 Did: staged the approved pillow-fight quilt, four approved revised world mats (Jujutsu blossom courtyard, Hazbin hotel lounge, Digital Circus playroom, SMG4 editing studio), five approved Move/Gift pictures and 12 duel UI icons, with a README mapping all source files and exact atlas cells. All 5 mats have the same portrait layout with quiet centres and themed decor at the outer edges.
 Tested: inspected all source art; verified 5 portrait WebPs at 1080x2400, 5 square WebPs at 512x512, transparent RGBA PNG atlas at 1024x768 (4x3, 256 px cells), and zero alpha on grid seams. No game-code changes; not tested in-game.

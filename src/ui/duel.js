@@ -2,12 +2,15 @@
 // The rules are in systems/duel.js; this file only shows them and turns taps into moves. A move's steps come back as a list and are
 // shown one by one (show). Tap a card, then a glowing spot; tap one of your friends, then another lane = scoot; tap a card on the table
 // to read it, hold any card to see it big. 💡 Hint = what the best opponent (systems/duelAI.js) would do in Lara's place.
-// openTestDuel() = the practice from Settings: fixed decks and opponents (data/duels.js TEST_DUEL), no prizes, no save.
+// The table mat under it all (data/duels.js MATS) is looks only; the pick is saved. Signs in duel text (MARKS) are drawn with the duel icons.
+// openTestDuel() = the practice from Settings: fixed decks and opponents (data/duels.js TEST_DUEL), no prizes, only the mat pick is saved.
 import { url } from '../core/assets.js';
 import { state } from '../core/state.js';
 import { scenes } from '../core/scenes.js';
+import { bus } from '../core/bus.js';
 import { CARDS } from '../data/cards.js';
-import { RULES, WORDS, POWERS, LEVELS, LARA_HEARTS, TEST_DUEL, TALK } from '../data/duels.js';
+import { VISITORS } from '../data/visitors.js';
+import { RULES, WORDS, POWERS, LEVELS, LARA_HEARTS, TEST_DUEL, TALK, MATS, ICONS, MARKS } from '../data/duels.js';
 import { Duel, HERO } from '../systems/duel.js';
 import { chooseMove } from '../systems/duelAI.js';
 import { cardHtml, openCard } from './cardView.js';
@@ -16,10 +19,17 @@ const STEP = { turn: 420, playtime: 320, bop: 400, nap: 280, play: 520, power: 3
 const HOLD = 420;   // ms to hold a card before it opens big
 const key = (p) => `${p.side}-${p.lane}`;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const pic = (id, cls = '') => `<img class="du-ic ${cls}" src="${url(ICONS[id])}" alt="">`;
+const MARK = new RegExp(Object.keys(MARKS).join('|'), 'g');
+const signs = (html) => html.replace(MARK, (m) => pic(MARKS[m]));
+const PIP = ['power', 'heart', 'star', 'hint', 'scoot'];      // icons the stylesheet draws behind numbers and on glowing spots (--ic-<id>)
 
 export function openTestDuel() {
   const el = document.createElement('div');
   el.className = 'duel';
+  for (const id of PIP) el.style.setProperty(`--ic-${id}`, `url("${new URL(url(ICONS[id]), document.baseURI).href}")`);
+  const layMat = () => { el.style.backgroundImage = `url("${url(MATS[state.settings.duelMat].img)}")`; };
+  layMat();
   document.getElementById('app').append(el);
   requestAnimationFrame(() => el.classList.add('in'));
   setTimeout(() => { if (!closed) scenes.rest(true); }, 300);        // once the screen has faded in
@@ -32,13 +42,15 @@ export function openTestDuel() {
   const close = () => { closed = true; scenes.rest(false); el.classList.remove('in'); setTimeout(() => el.remove(), 260); };
 
   // ---- the start and end panels ----
-  function panel(html) { const p = document.createElement('div'); p.className = 'du-panel'; p.innerHTML = `<section>${html}</section>`; el.append(p); }
+  function panel(html) { const p = document.createElement('div'); p.className = 'du-panel'; p.innerHTML = signs(`<section>${html}</section>`); el.append(p); }
   function intro() {
     el.innerHTML = '<button class="x" data-x aria-label="Close">✕</button>';
     el.classList.remove('late');
     panel(`<h2>🌙 ${TALK.title}</h2><p>${TALK.intro}</p>
       <h3>${TALK.pickFoe}</h3><div class="foes">${Object.entries(foes).map(([id, f]) => `<button class="${f === foe ? 'on' : ''}" data-foe="${id}"><img src="${url(f.img)}" alt=""><b>${f.name}</b><small>${LEVELS[f.level].label} · ${f.hearts} 💗</small></button>`).join('')}</div>
-      <ul>${TALK.how.map((t) => `<li>${t}</li>`).join('')}</ul><h3>${TALK.pickDeck}</h3>
+      <ul>${TALK.how.map((t) => `<li>${t}</li>`).join('')}</ul>
+      <h3>${TALK.mat}</h3><div class="mats">${Object.entries(MATS).map(([id, m]) => `<button class="${id === state.settings.duelMat ? 'on' : ''}" data-mat="${id}"><img src="${url(m.thumb)}" alt=""><b>${m.name}</b><small>${m.free ? TALK.matFree : m.win.map((v) => VISITORS[v].name).join(' / ')}</small></button>`).join('')}</div><p class="matnote">${TALK.matTest}</p>
+      <h3>${TALK.pickDeck}</h3>
       ${Object.entries(decks).map(([id, d]) => `<button class="pickdeck" data-deck="${id}"><b>${d.name}</b><small>${d.note}</small></button>`).join('')}`);
   }
   function ending() {
@@ -55,7 +67,7 @@ export function openTestDuel() {
       { name: 'Lara', hearts: LARA_HEARTS[state.lara.age] || LARA_HEARTS.puppy, power: 'cuddle', cards: decks[id].cards },
       { name: foe.name, hearts: foe.hearts, power: foe.power, cards: foe.cards }] });
     el.innerHTML = `
-      <header><div class="du-hero" data-spot="1-${HERO}"></div><span class="du-foe"></span><button class="du-hint" data-hint>💡 Hint</button><button class="x" data-x aria-label="Run along">✕</button></header>
+      <header><div class="du-hero" data-spot="1-${HERO}"></div><span class="du-foe"></span><button class="du-hint" data-hint>${pic('hint')} Hint</button><button class="x" data-x aria-label="Run along">✕</button></header>
       <div class="du-board">${[1, 0].map((s) => `<div class="du-row s${s}">${Array.from({ length: RULES.lanes }, (_, l) => `<div class="du-lane" data-spot="${s}-${l}"></div>`).join('')}</div>`).join('<p class="du-mid"></p>')}</div>
       <div class="du-me"><div class="du-hero" data-spot="0-${HERO}"></div><div class="du-stars"></div><button class="du-power" data-power></button><button class="du-end" data-end>End turn</button></div>
       <p class="du-info"></p><div class="du-hand"></div>`;
@@ -63,10 +75,10 @@ export function openTestDuel() {
   }
 
   // ---- drawing (only what changed is redrawn, so pictures never blink) ----
-  const put = (node, html) => { if (node && node._html !== html) { node._html = html; node.innerHTML = html; } };
+  const put = (node, html) => { if (node && node._html !== html) { node._html = html; node.innerHTML = signs(html); } };
   const $ = (q) => el.querySelector(q);
   const spotEl = (p) => $(`[data-spot="${key(p)}"]`);
-  const heroHtml = (s, img) => `<img src="${url(img)}" alt=""><b>${s.heart}<i>💗</i></b>`;
+  const heroHtml = (s, img) => `<img class="face" src="${url(img)}" alt=""><b>${s.heart}<i>💗</i></b>`;
   function friendHtml(f) {
     const chips = [f.sleepy && '💤', ...f.words.map((w) => WORDS[w]?.icon), ...f.gifts.map(() => '🎀')].filter(Boolean);
     const grow = f.now > CARDS[f.id].power ? ' up' : '', hurt = f.heart < f.max ? ' hurt' : '';
@@ -80,7 +92,7 @@ export function openTestDuel() {
     put($('.du-foe'), `<b>${them.name}</b><small>${them.hand.length} cards in hand</small>`);
     put($('.du-mid'), `${view.active === 0 ? 'Lara’s turn' : `${them.name}’s turn`} · ${TALK.round(Math.max(1, me.turn), RULES.bedtime)}`);
     view.sides.forEach((s, side) => s.lanes.forEach((f, lane) => put(spotEl({ side, lane }), f ? friendHtml(f) : '')));
-    put($('.du-stars'), Array.from({ length: Math.max(RULES.stars, me.stars) }, (_, i) => `<i class="${i < me.stars ? 'on' : i < me.starsMax ? 'spent' : ''}">★</i>`).join(''));
+    put($('.du-stars'), Array.from({ length: Math.max(RULES.stars, me.stars) }, (_, i) => (i < me.stars ? pic('star') : pic('starEmpty', i < me.starsMax ? '' : 'later'))).join(''));
     const p = POWERS[me.power];
     put($('.du-power'), `<img src="${url(p.img)}" alt=""><span>${p.name}<small>${me.cost} ★</small></span>`);
     $('.du-power').classList.toggle('off', !mine || !!duel.powerBlocked());
@@ -92,6 +104,7 @@ export function openTestDuel() {
     const glow = new Set(mine ? glowing().map(key) : []), tip = new Set(mine ? hintSpots().map(key) : []), chosen = new Set([...(sel?.ask ? sel.picks[sel.ask.target] : []), ...[sel?.lane, sel?.scoot].flatMap((lane) => (lane === undefined ? [] : [{ side: 0, lane }]))].map(key));
     el.querySelectorAll('[data-spot]').forEach((n) => { n.classList.toggle('glow', glow.has(n.dataset.spot)); n.classList.toggle('chosen', chosen.has(n.dataset.spot)); n.classList.toggle('hinted', tip.has(n.dataset.spot)); });
     put($('.du-info'), infoHtml(mine));
+    $('.du-board').classList.toggle('scooting', sel?.scoot !== undefined);
   }
   const says = (id) => { const c = CARDS[id]; return `<b>${c.name}</b> ${(c.keywords || []).map((k) => `<b>${k}</b> (${WORDS[k].says}). `).join('')}${c.text}`; };
   function infoHtml(mine) {
@@ -178,9 +191,15 @@ export function openTestDuel() {
   }
   function floatText(p, text, cls = '') {
     const s = document.createElement('span');
-    s.className = `du-float ${cls}`; s.textContent = text;
+    s.className = `du-float ${cls}`; s.innerHTML = signs(text);
     spotEl(p).append(s);
     setTimeout(() => s.remove(), 900);
+  }
+  function burst(p) {          // the feathers where a pillow lands
+    const i = document.createElement('img');
+    i.className = 'du-pop'; i.src = url(ICONS.pop); i.alt = '';
+    spotEl(p).append(i);
+    setTimeout(() => i.remove(), 450);
   }
   const bump = (p, cls) => { const n = spotEl(p); n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); setTimeout(() => n.classList.remove(cls), 450); };
   async function show(log) {
@@ -190,7 +209,7 @@ export function openTestDuel() {
       if (closed) return;
       view = e.view;
       draw();
-      if (e.type === 'bop') { floatText(e.to, `-${e.amount}`, 'minus'); bump(e.to, 'hit'); }
+      if (e.type === 'bop') { burst(e.to); floatText(e.to, `-${e.amount}`, 'minus'); bump(e.to, 'hit'); }
       if (e.type === 'bedtime') { el.classList.add('late'); for (const side of [0, 1]) floatText({ side, lane: HERO }, `-${e.amount} 🌙`, 'minus'); put($('.du-info'), `<em>${TALK.bedtime(e.amount)}</em>`); }
       if (e.type === 'heal') floatText(e.at, `+${e.amount}`, 'plus');
       if (e.type === 'boost') floatText(e.at, [e.power && `+${e.power} 🐾`, e.heart && `+${e.heart} 💗`].filter(Boolean).join(' '), 'plus');
@@ -216,6 +235,13 @@ export function openTestDuel() {
     if (hit('[data-x]')) return close();
     if (hit('[data-foe]')) { foe = foes[hit('[data-foe]').dataset.foe]; el.querySelectorAll('[data-foe]').forEach((b) => b.classList.toggle('on', foes[b.dataset.foe] === foe)); return; }
     if (hit('[data-again]')) return intro();
+    if (hit('[data-mat]')) {
+      state.settings.duelMat = hit('[data-mat]').dataset.mat;
+      bus.emit('save:now');
+      layMat();
+      el.querySelectorAll('[data-mat]').forEach((b) => b.classList.toggle('on', b.dataset.mat === state.settings.duelMat));
+      return;
+    }
     if (hit('[data-deck]')) return begin(hit('[data-deck]').dataset.deck);
     if (!duel || busy || duel.over || duel.active !== 0) return;
     if (hit('[data-hint]')) return giveHint();
