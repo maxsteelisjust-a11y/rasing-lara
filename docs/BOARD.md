@@ -4,7 +4,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Claude] Town T1 (done 22 Dec 2026): town street, opening rules, Pierrot's scene + quest 1 (find need), guest rule + checks, line leaks, CHARACTERS fixes — docs/TOWN_PLAN.md §13.
-- [ ] Town art batches B + C (Astra) — docs/TOWN_PLAN.md §12, ART_WISHLIST "Town".
+- [ ] [Astra] Town art batches B + C and street lamp post — docs/TOWN_PLAN.md §12, ART_WISHLIST "Town"; reviewing one source sheet at a time with the owner before staging.
 - [ ] Town T2: bakery job, stars, Help wanted sign, money (Code, Opus High, after batches B + C) — docs/TOWN_PLAN.md §5, §7. Bakery inside art waits in `assets/incoming/town/`.
 - [x] [Astra] Town art — SOURCE STAGED 22 Dec in `assets/incoming/town/`: owner-selected original town street day/night and revised cosy bakery interior day/night; Claude to process.
 - [x] [Claude] Process the petting and bedtime art (done 22 Dec 2026): Praise icon, 3 Lara poses, 4 dream pictures, all in the game
