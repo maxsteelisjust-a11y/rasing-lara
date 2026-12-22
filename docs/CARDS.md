@@ -278,3 +278,4 @@ Swap needs two enemy friends. Any number of Gifts on one friend; they leave with
 - **Care helps:** if none of Lara's needs is low she starts a duel with **+2 Hearts** ("cosy and well looked after"). Never a penalty.
 - **Friends are the opponents:** a visitor with 2 hearts or more can be invited to a pillow fight, playing cards from their own world. The first ever duel is the guided practice with Gojo.
 - **Rewards stay small and kind:** a win = coins + a little friendship with that visitor, a loss = the soft treat; card prizes stay where section 8 puts them.
+- **Table mats (owner 22 Dec 2026):** the player can swap the duel table picture. Mats are data (`data/duels.js`), the choice is saved, and it changes looks only, never rules. Suggestion, not yet confirmed: the quilt is free and each world's mat is won by beating a visitor from that world. Art = ART_WISHLIST C7.

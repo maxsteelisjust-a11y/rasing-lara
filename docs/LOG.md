@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude (chat) · Table mats (docs only)
+Did: owner likes the duels and wants swappable table mats: added ART_WISHLIST C7, CARDS §13 note, board task.
+For Astra: C4 to C7 are the next job when the owner sends it.
+Art needed: C4, C5, C6, C7.
+
 ## 2026-12-22 · Claude · Card duels: final rules, real opponents, Hint
 Did: the owner handed the duel decisions to me (fun, challenging, one theme, no dragging). Theme = a moonlight pillow fight at a sleepover. New rules picked by simulating thousands of duels: friends bop on arrival, left-over Power tumbles on to the hero, one free scoot a turn, a full lane can be taken over, Stars 2 → 6, bedtime from round 6 (replaces the 10-turn limit), Zoomies runs past everyone to the hero, 1 extra first Star for whoever goes second. `systems/duelAI.js` (3 levels, also the Hint button) replaces the random stand-in. Test duel: Practice Bear, Vox, Mahito. The room behind a duel now rests (`scenes.rest`), which made the screen fast.
 Tested: `tools/test_duel.mjs` (29 rule checks + 1400 whole duels: length and difficulty are checked too), content checker, whole duels tapped through at 360x820, 412x880, 360x740 and 360x640 by following the Hint button: all fits, 0 errors, cards + coins + bag unchanged, room wakes up again.
