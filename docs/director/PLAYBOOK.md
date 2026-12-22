@@ -32,7 +32,7 @@ Cups, circus small, cleanup, screen fill (done 21 Dec) > portrait backgrounds (n
 ## Old ideas vs new ideas (checked 21 Dec 2026, nothing conflicts any more)
 - Card elements: scrapped, rarity only. Companion hatching and incubators: scrapped; Lara's own egg hatch stays.
 - Dark Lara: removed; Light Lara only. The circus art is wine red and gold on purpose (owner-approved) but is a separate place.
-- Visitors: nine (Gojo, Mahito, Vox, Pomni, Jax, Pierrot, SMG4, the Grinch, Max); 35 cards (11 Legendary). Old "six", "seven", "32" and "33" wording must be fixed whenever you see it. Common, Rare and Epic friends are fandom characters, not animals (22 Dec).
+- Visitors: nine (Gojo, Mahito, Vox, Pomni, Jax, Pierrot, SMG4, the Grinch, Max); card list and count live in docs/CARDS.md. Old "six", "seven", "32" and "33" wording must be fixed whenever you see it. Common, Rare and Epic friends are fandom characters, not animals (22 Dec).
 - Tone: sharp and rude characters, nice overall (see decisions below). Old "soft edges" rule is replaced.
 - The build order in DESIGN section 6 still holds: house, park, garden, town, trails. The circus and card duels slot in after the park.
 
@@ -56,14 +56,12 @@ Cups, circus small, cleanup, screen fill (done 21 Dec) > portrait backgrounds (n
 Rules: one task per session. Max is allowed only when the game really demands it (owner, 22 Dec), and the director says why in the prompt. Opus only when the job really invents new rules or logic.
 Note: park Stage E5 (cups) was started on Sonnet; if it turns out buggy, the fix session can be Opus Medium.
 
-## The queue (status as of 22 Dec 2026, 01:15; BOARD.md wins if they differ)
-In progress: **Code** integrates the portrait backgrounds (claimed 01:00). **Astra** finished the Grinch + Max art (staged 01:19 in `assets/incoming/grinch_max/`, checked by the director: complete, good).
-0. Code, Sonnet High: content safety (docs/CONTENT_RULES.md), straight after the backgrounds. 1. Code, Sonnet Low: visitor line fixes. 2. Code, Sonnet Medium: potty (after the backgrounds). 3. Code, Sonnet High: Grinch + Max + Christmas scene (art is ready to process; late = New Year surprise). It also needs the small Christmas art block (tree, 3 dress-up pieces, gift box, snow), **not requested from Astra yet**.
-4. Code, Sonnet Medium: small UI fixes. 5. Astra: card art batch 1 (11), then Code, Sonnet High: card swap batch 1; then batch 2 (6).
-6. Code, Opus High: card duel engine, after the owner has seen the new cards on a phone; then card AI + practice duel with Gojo (Opus High).
-7. Approved extras (DESIGN 18), one per session, Sonnet High, art first: park animals > costumes + decorations > group events > house upgrades. Small care features (sleep via lamp, petting zones), Sonnet Medium, in between.
-8. Later, Opus High each, planned in chat first: garden and cooking growth, town and economy, trails, aging and sickness.
-Done up to 22 Dec: park E1 to E5, circus small, SMG4, all pose sheets and heads, cleanup audit + removal, screen fill + exits (details in LOG).
+## The queue (status 22 Dec 2026, afternoon; BOARD.md wins if they differ)
+**Done 22 Dec:** portrait backgrounds + polish, content safety, voice fixes + sharper lines, potty, small UI fixes, room safe zone, 17 character cards, card battles in the real game (decks, Gojo's lesson, visitors, table mats, banter),
+world Gift cards, card effects, reveals, Friend Packs, spare trading, petting + bedtime. Grinch + Max + Christmas are built and switched OFF.
+**Open now:** Astra: petting/bedtime art, then a Code session (Sonnet, Medium) to process it. Owner play test on real phones (never done).
+**Next big update, not chosen yet** (each Opus High, planned in chat first): egg hatch + ages (the "raising" in Raising Lara, recommended; take care with her existing save), garden + cooking growth, town + shops + jobs, trails + wild duels.
+Smaller, between them (Sonnet): circus growth (Lantern Lane, Willow Bridge art staged), plush quests, decor unlocks, approved extras (DESIGN 18, art first).
 
 ## Decisions the owner has made (so no helper asks again)
 - **Prepare, don't switch on (22 Dec):** new cards and items are made ready in the data but stay off until the owner says go. Nothing may give, ask for or use an item it was not meant for (docs/CONTENT_RULES.md). Animal cards and today's visitor gifts stay live.
@@ -72,7 +70,7 @@ Done up to 22 Dec: park E1 to E5, circus small, SMG4, all pose sheets and heads,
 - **Potty (21 Dec):** approved as a small feature (DESIGN 4.4, board task, Sonnet Medium). Daddy's lines "Hold it, hold it. Go" and "Good girl". Cute and clean, nothing shown beyond sitting on the toilet.
 - **Screen size (21 Dec):** square room art leaves empty bands on tall phones (about 9:16). Stretching is never used (blurs the art). Now: fill bands + easier exits + smaller visitors in code (board task, Sonnet Medium, no art). Phones: MAIN = the player's Blackview Wave 10 (720x1640, 20.5:9, entry-level chip: keep effects light, test 360x820 first), second = owner's Samsung S26 Ultra (about 19.5:9, test 412x880). When they conflict the Wave 10 wins (CLAUDE rule 8). Later: portrait 1080x2400 room art (ART_GUIDE) from Astra, one room at a time, park first (ART_WISHLIST). Open: after playing the code fix, decide if Lara and props should also shrink a bit.
 - Cards: **no elements**; rarity Common / Rare / Epic / Legendary; Legendary = the nine visitors plus Moon Sprite and Daddy's Warm Hug (docs/CARDS.md).
-- **Card roster (22 Dec):** Common, Rare and Epic friends are characters from the fandoms we have (Jujutsu Kaisen, Hazbin Hotel, The Amazing Digital Circus, SMG4), not animals; stats are unchanged, each old animal card maps to a character (CARDS section 5). Swap in batches only when each card's art exists. Held back: Angel Dust, Valentino (adult canon, red line), Sukuna, Geto (too dark unless the owner wants a gentle take). Park animals (DESIGN 18.2) stay as friends and now give the Move or Gift cards.
+- **Card roster (22 Dec):** Common, Rare and Epic friends are characters from the fandoms we have (Jujutsu Kaisen, Hazbin Hotel, The Amazing Digital Circus, SMG4), not animals; stats are unchanged, each old animal card maps to a character (CARDS section 5). Swap in batches only when each card's art exists. Held back: Angel Dust, Valentino (adult canon, red line), Sukuna, Geto (too dark unless the owner wants a gentle take). Park animals (DESIGN 18.2) stay as friends (them giving Move or Gift cards is only the director's suggestion, not confirmed).
 - **Grinch + Max (22 Dec):** the Grinch replaces Santa in the Christmas event and, with Max, becomes a Duo visitor pair (Legendary cards at 4 hearts). Half pose pass for the Grinch (9 standard + 3 event poses), 6 for Max, 8 head icons. Max never talks (bark and emote bubbles). Scene and ladder: CHARACTERS 8 and 9, DESIGN 18.5.
 - Visitors are met through **events** (DESIGN 7.1), not just by turning up; the Moonlit Circus (DESIGN 7.2) can be built small first.
 - **Tone (20 Dec, owner re-confirmed 22 Dec):** the game is light, crude and funny with a mature but cute theme. Swearing is explicitly approved, but only where it lands (a punchline, not filler); jealousy (Pierrot) is approved; hard lines unchanged (nothing sexual, no cruelty to Lara, no slurs, no gore).
@@ -84,9 +82,12 @@ Done up to 22 Dec: park E1 to E5, circus small, SMG4, all pose sheets and heads,
 - Credits are limited: Sonnet for almost everything, Opus only for the duel engine and AI, one task per Code session, new Claude chat when this one is long.
 - How to hand over prompts: **one plain paste-ready prompt per step, in order, with the model and effort, no extra options.**
 
+- **22 Dec, later:** do not soften characters or development (Mahito = puppet master); in battle banter there is no minimum of kind lines. Card battles use normal battle words plus praise for Lara, who loves praise.
+  Collecting, holding a card to see it (also mid-battle) and battling must stay fun; cards should feel unique, interactive and rewarding. Every new card world brings one famous item as a Gift card.
+  Do not bring up the Christmas present event unless the owner does.
+
 ## Open questions (not decided yet; none blocks the queue)
 - Pierrot's source (matches *The Freak Circus*, 18+): owner to confirm; his sheet is already adapted.
-- Docs/CARDS.md review flags: rename card health "Hearts" to Fluff or Bonds, duel "Stars" to Sparkles, fix for duels that stall, draw-vs-hand-limit.
 - Ideas waiting for a yes in docs/IDEAS.md: merge minigame (Suika style), SMG4 photo shoot "Blooper reel".
 - The dark-mode fix on the owner's phone was never confirmed. If the game looks dark again, ask which app opens it.
 - Wave-1 card art is "a little lame": optional redo with more variety.

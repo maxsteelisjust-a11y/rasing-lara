@@ -31,6 +31,7 @@ Do not add visitor data or cards before their art exists (the card binder shows 
 Plan and decisions: `docs/director/PLAYBOOK.md` · design: `DESIGN.md` (numbered sections) · cards: `docs/CARDS.md` · people: `docs/CHARACTERS.md`, `docs/VOICES.md` ·
 park and stages: `docs/PARK_PLAN.md` · art: `docs/ART_WISHLIST.md` · tasks: `docs/BOARD.md` · diary: `docs/LOG.md` · ideas: `docs/IDEAS.md` · cleanup: `docs/CLEANUP_PLAN.md`.
 
-## Current focus (21 Dec 2026)
-Cups and the small Moonlit Circus are done (21 Dec). Now: cleanup audit (Sonnet Medium) and Screen fill + exits (Sonnet Medium), new 1080x2400 park test from Astra. Then approved extras (art first), then card duels (Opus High).
+## Current focus (22 Dec 2026, handover to a new chat)
+The owner wants to **start the next big update**. Card battles, collecting, packs and petting + bedtime are built (save v23). Astra is making the petting/bedtime art (claimed, not yet staged).
+Nothing has been tried on a real phone yet. Which big update comes next is **not chosen**: ask once, with a recommendation (candidates in the playbook queue), then plan it.
 Director brainstorm of missing features: `docs/director/BRAINSTORM.md`.
