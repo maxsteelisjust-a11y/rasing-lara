@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] C8 duel polish icons: Duo and Gift — docs/ART_WISHLIST.md.
 - [x] [Claude] Duel art in + table mats (done 22 Dec 2026): 5 mats with a saved picker (looks only), the 5 Move/Gift cards live, 12 duel icons in, save v20 — CARDS.md §13.
 - [ ] Sharpen visitor lines + battle words (Code, Sonnet High): Mahito as the puppet master, others sharper (docs/VOICES.md, docs/CHARACTERS.md); duel wording goes normal with praise for Lara (CARDS.md §13).
 - [ ] [ ] Card duels B2: into the real game (deck screen + Auto-fill, guided practice with Gojo, visitors as opponents, small rewards, care bonus) — docs/CARDS.md §9, §13.
