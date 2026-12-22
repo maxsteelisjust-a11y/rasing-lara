@@ -63,7 +63,6 @@ for (const [id, r] of liveEntries(RECIPES)) for (const f of Object.keys(r.needs)
 for (const f of TREATS) point('ring TREATS', 'food', FOODS, f);
 for (const id of STARTER) point('Starter Deck', 'card', CARDS, id);
 for (const [zone, L] of Object.entries(DIG_LOOT)) for (const f of [...(L.seeds || []), ...(L.forage || [])]) point(`dig loot (${zone})`, 'find', FINDS, f);
-for (const [id, c] of Object.entries(CARDS)) if (c.replaces) { if (!has(CARDS, c.replaces)) err(`card ${id} replaces "${c.replaces}", which does not exist`); }
 const cupTables = { CUPS, CIRCUS_CUPS };
 for (const [tname, T] of Object.entries(cupTables)) for (const [id, c] of liveEntries(T)) {
   if (c.card) point(`${tname}.${id}`, 'card', CARDS, c.card);
@@ -164,8 +163,6 @@ const qs = {}; for (const [vid, v] of Object.entries(VISITORS)) for (const q of 
 for (const [id, v] of Object.entries(qs)) if (v.length > 1) err(`quest id "${id}" appears ${v.length} times (${v.join(', ')})`);
 const names = {}; for (const [id, c] of Object.entries(CARDS)) (names[c.name] ||= []).push(id);
 for (const [n, ids] of Object.entries(names)) if (ids.length > 1) err(`card name "${n}" is on more than one card: ${ids.join(', ')}`);
-const replaced = {}; for (const [id, c] of Object.entries(CARDS)) if (c.replaces) (replaced[c.replaces] ||= []).push(id);
-for (const [old, ids] of Object.entries(replaced)) if (ids.length > 1) err(`card "${old}" is replaced by more than one card: ${ids.join(', ')}`);
 
 // ---- 8. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------
 const { layoutProblems, decorateOptions } = await load('src/core/layout.js');

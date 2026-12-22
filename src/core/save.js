@@ -146,6 +146,21 @@ const MIGRATIONS = {
     d.version = 17;
     return d;
   },
+  // v18: the animal cards became characters: owned copies and "already looked at" move to the new card. A visitor gift
+  // that was already claimed stays claimed, so Daddy keeps the swapped card.
+  17: (d) => {
+    const to = { meadow_bunny: 'tari', fluttery_butterfly: 'niffty', little_hedgehog: 'gangle', pond_duckling: 'luigi',
+      garden_mouse: 'megumi', cheeky_fox: 'meggy', wise_owl: 'toge', starlight_stag: 'alastor' };
+    const owned = d.cards?.owned || {};
+    for (const [old, id] of Object.entries(to)) {
+      if (!(old in owned)) continue;
+      owned[id] = (owned[id] || 0) + owned[old];
+      delete owned[old];
+    }
+    if (Array.isArray(d.cards?.seen)) d.cards.seen = d.cards.seen.map((id) => to[id] || id);
+    d.version = 18;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

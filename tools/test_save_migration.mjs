@@ -1,4 +1,4 @@
-// Save migration test: loads old saves (v11 before skills and cards … v16 before cups; circus cup records are kept and cleaned too) in headless Chrome and checks it upgrades cleanly.
+// Save migration test: loads old saves (v11 before skills and cards … v17 before the character cards; circus cup records are kept and cleaned too) in headless Chrome and checks it upgrades cleanly.
 // Run from the repo root with a static server on :8123 (python3 -m http.server 8123): node tools/test_save_migration.mjs
 // (global Playwright: PW_MODULE=$(npm root -g)/playwright/index.js node tools/test_save_migration.mjs)
 // Checks: the game boots with no console errors, the save becomes the current version, old progress is kept, every skill
@@ -34,7 +34,7 @@ try {
   };
 
   const s = await boot(v11);
-  assert.equal(s.version, 17, 'save upgraded to v17');
+  assert.equal(s.version, 18, 'save upgraded to v18');
   assert.deepEqual(s.cups, {}, 'no cups tried yet');
   assert.equal(s.daddy.coins, 321, 'coins kept');
   assert.equal(s.cooked.pancakes, 3, 'cooking stars kept');
@@ -51,14 +51,14 @@ try {
 
   // A v15 save where Gojo was already met (he used to just be in the park): he stays met, his meeting counts as done.
   const v15 = await boot({ ...v11, version: 15, friends: { gojo: { points: 23, met: true, quest: 1, questOn: false, questDigs: 0, talkDay: 1, giftDay: 0, playDay: 0, scenes: [2], given: {} } } });
-  assert.equal(v15.version, 17, 'v15 upgraded');
+  assert.equal(v15.version, 18, 'v15 upgraded');
   assert.deepEqual(v15.meetings.done, ['gojo'], 'Gojo meeting counted as done');
   assert.equal(v15.friends.gojo.points, 23, 'Gojo friendship kept');
   assert.equal(v15.friends.gojo.from, 0, 'Gojo visits at once');
 
   // A v12 save (skills, no cards) gets the card fields and the new Dig skill.
   const v12 = await boot({ ...v11, version: 12, skills: { jump: { level: 2, xp: 4 } } });
-  assert.equal(v12.version, 17, 'v12 upgraded');
+  assert.equal(v12.version, 18, 'v12 upgraded');
   assert.deepEqual(v12.skills.jump, { level: 2, xp: 4 }, 'skill progress kept');
   assert.deepEqual(v12.skills.dig, { level: 0, xp: 0 }, 'Dig skill added');
   assert.equal(v12.cards.starter, false, 'card fields added');
@@ -73,8 +73,8 @@ try {
   assert.deepEqual(bad.skills.jump, { level: 6, xp: 0 }, 'level capped at the tier its Puppy Cup win opened, xp repaired');
   assert.deepEqual(bad.skills.come, { level: 0, xp: 5 }, 'bad level reset');
   assert.ok(!bad.skills.ghost && bad.skills.manners, 'unknown skill dropped, missing skill added');
-  assert.deepEqual(bad.cards.owned, { meadow_bunny: 2 }, 'unknown and empty cards dropped');
-  assert.deepEqual(bad.cards.seen, ['meadow_bunny'], 'unknown seen card dropped');
+  assert.deepEqual(bad.cards.owned, { tari: 2 }, 'unknown and empty cards dropped');
+  assert.deepEqual(bad.cards.seen, ['tari'], 'unknown seen card dropped');
   assert.equal(bad.cards.pity, 0, 'bad pity reset');
   assert.deepEqual(bad.bag.finds, { seed_sprout: 2 }, 'unknown finds dropped');
   assert.equal(bad.lara.favToy, null, 'unknown favourite toy dropped');
@@ -86,9 +86,19 @@ try {
 
   // A v16 save at Jump 3 (the old cap) keeps its level; cups start empty so the cap stays 3 until the Puppy Cup.
   const v16 = await boot({ ...v11, version: 16, skills: { jump: { level: 3, xp: 0 } } });
-  assert.equal(v16.version, 17, 'v16 upgraded');
+  assert.equal(v16.version, 18, 'v16 upgraded');
   assert.deepEqual(v16.cups, {}, 'v16 gets empty cups');
   assert.deepEqual(v16.skills.jump, { level: 3, xp: 0 }, 'v16 skill kept');
+
+  // A v17 save with animal cards: each becomes its character with the same count; a claimed visitor gift is not given again.
+  const animals = { meadow_bunny: 2, fluttery_butterfly: 1, little_hedgehog: 2, pond_duckling: 1, garden_mouse: 2, cheeky_fox: 2, wise_owl: 1, starlight_stag: 1, happy_hop: 2, gojo: 1 };
+  const v17 = await boot({ ...v11, version: 17, cards: { owned: animals, seen: ['cheeky_fox', 'gojo'], pity: 3, starter: true },
+    friends: { gojo: { points: 60, met: true, scenes: [2, 4, 6], given: {} } }, meetings: { done: ['gojo'] } });
+  assert.equal(v17.version, 18, 'v17 upgraded');
+  assert.deepEqual(v17.cards.owned, { tari: 2, niffty: 1, gangle: 2, luigi: 1, megumi: 2, meggy: 2, toge: 1, alastor: 1, happy_hop: 2, gojo: 1 }, 'animals became characters, counts kept');
+  assert.deepEqual(v17.cards.seen, ['meggy', 'gojo'], 'looked-at cards follow');
+  assert.equal(v17.cards.pity, 3, 'dig luck kept');
+  assert.deepEqual(v17.friends.gojo.scenes, [2, 4, 6], 'claimed gifts stay claimed');
 
   assert.deepEqual(errors, [], 'no console errors');
   console.log('Save migration test passed');

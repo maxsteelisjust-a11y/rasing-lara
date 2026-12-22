@@ -16,7 +16,7 @@ export function cardHtml(id, { mini = false, locked = false, back = false } = {}
   return `<div class="card r-${c.rarity}${mini ? ' mini' : ''}${locked ? ' locked' : ''}" data-card="${id}">
     <img class="art" style="${pct(LAYOUT.art)}" src="${url(c.art)}" alt="" loading="lazy">
     <img class="frame" src="${url(r.frame)}" alt="">
-    <b class="name${c.name.length > LONG ? ' long' : ''}" style="top:${LAYOUT.name.top}%">${locked ? '? ? ?' : c.name}</b>
+    <b class="name${c.name.length > LONG ? ' long' : ''}" style="top:${r.nameTop || LAYOUT.name.top}%">${locked ? '? ? ?' : c.name}</b>
     <i class="cost" style="${pct(LAYOUT.cost)}">${c.cost}</i>
     ${mini ? '' : `<p class="text${(c.keywords || []).join('. ').length + c.text.length > LONG_TEXT ? ' long' : ''}" style="${pct(LAYOUT.text)}">${locked ? c.source : `${words}${c.text}`}<small>${r.label} ${TYPES[c.type]}</small></p>`}
     ${friend && !locked ? `<span class="pw" style="${pct(LAYOUT.power)}">${c.power}</span><span class="ht" style="${pct(LAYOUT.heart)}">${c.heart}</span>` : ''}

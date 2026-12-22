@@ -50,9 +50,9 @@ export const VISITORS = {
       away: ['Gojo comes to the park in the daytime.'],
     },
     hearts: {
-      2: { lines: ['You know what, kiddo? You\'re fun.', 'Here, a friend of mine. Cheeky. Reminds me of me.'], reward: { card: 'cheeky_fox' } },
+      2: { lines: ['You know what, kiddo? You\'re fun.', 'Meet my student. He\'s a panda. Yes, really.'], reward: { card: 'panda' } },
       4: { lines: ['Okay, it\'s official. We\'re friends.', 'I made you something. It\'s me! On a card.', 'Obviously the best card ever.'], reward: { card: 'gojo' } },
-      6: { lines: ['I don\'t say this often… you\'re special, Lara.', 'A stag made of starlight. It suits you.'], reward: { card: 'starlight_stag' } },
+      6: { lines: ['I don\'t say this often… you\'re special, Lara.', 'A radio demon with antlers. Keeps smiling. Suits you.'], reward: { card: 'alastor' } },
     },
     quests: [
       { id: 'gojo_jump', title: 'Show me a jump',
@@ -91,7 +91,7 @@ export const VISITORS = {
       away: ['Mahito likes the park in the afternoon and evening.'],
     },
     hearts: {
-      2: { lines: ['I hid your ball. You found it so fast!', 'Here. A clever owl friend, just for you.'], reward: { card: 'wise_owl' } },
+      2: { lines: ['I hid your ball. You found it so fast!', 'He only says rice-ball words. Hee hee. Keep him.'], reward: { card: 'toge' } },
       4: { lines: ['Little one… what\'s a heart for, anyway?', 'Maybe for this. A card of me. Hee hee.'], reward: { card: 'mahito' } },
     },
     quests: [],
@@ -113,7 +113,7 @@ export const VISITORS = {
       away: ['Vox does his show in the park in the daytime.'],
     },
     hearts: {
-      2: { lines: ['Darling, you\'re invited to a taping!', 'Every star needs a sidekick. Here, a fox!'], reward: { card: 'cheeky_fox' } },
+      2: { lines: ['Darling, you\'re invited to a taping!', 'Every star needs a grumpy sidekick. Take the bartender.'], reward: { card: 'husk' } },
       4: { lines: ['Lara Live, episode one! And the star is… you.', 'A collector\'s card. Of me. You\'re welcome, darling.'], reward: { card: 'vox' } },
     },
     quests: [],
@@ -135,7 +135,7 @@ export const VISITORS = {
       away: ['Pierrot comes to the park in the evening.'],
     },
     hearts: {
-      2: { lines: ['*leaves a flower by your paws and bows* 🌸', '*hands you a card with a flourish* ✨'], reward: { card: 'starlight_stag' } },
+      2: { lines: ['*leaves a flower by your paws and bows* 🌸', '*hands you a card with a flourish* ✨'], reward: { card: 'caine' } },
       4: { lines: ['*a little juggling show, just for you* 🎈 ✨', '*presents his own card* …Ta-da, little star.'], reward: { card: 'pierrot' } },
     },
     quests: [],
@@ -169,7 +169,7 @@ export const VISITORS = {
       away: ['SMG4 films in the park in the afternoon.'],
     },
     hearts: {
-      2: { lines: ['Can I film you? Don\'t answer, I\'m filming.', 'Look, your first blooper: mid-sneeze. Okay, that\'s gold.', 'Here, a wise old owl. Great extra, zero ad-libs.'], reward: { card: 'wise_owl' } },
+      2: { lines: ['Can I film you? Don\'t answer, I\'m filming.', 'Look, your first blooper: mid-sneeze. Okay, that\'s gold.', 'Here, my co-star. Great extra, zero ad-libs.'], reward: { card: 'meggy' } },
       4: { lines: ['Every good video needs a star. Take two!', 'This is my Director\'s Cut. A card. Of me. Awkward.', 'Keep it safe, legend. It\'s my best work.'], reward: { card: 'smg4' } },
     },
     quests: [

@@ -179,7 +179,7 @@ Until the owner approves it, his play is plain data, a fetch called "Take two!" 
 sparkly spots). Reward at the end: an **SMG4 plush** (needs art).
 **Data spec (added to the game 21 Dec 2026; sprite names are in `data/visitors.js`):**
 `name 'SMG4'`, `zone 'park'`, `hours 12:00-20:00`, `spot [330, 590]`, `size 1.7` (a bit smaller than Gojo's 1.9), `bubble '#dcf6f2'` (soft aqua),
-`likes ['biscuit','berries','treats']`, `dislikes ['carrot','flour']`, hearts 2 → `wise_owl`, 4 → card `smg4`, sprites idle / wave /
+`likes ['biscuit','berries','treats']`, `dislikes ['carrot','flour']`, hearts 2 → `meggy`, 4 → card `smg4`, sprites idle / wave /
 filming / celebrate / startled. Meeting + home + lines are in `docs/VOICES.md` and DESIGN §7.1. Card: see `docs/CARDS.md`.
 **Confidence: low to medium.** The sources were a Wikipedia stub, TV Tropes pages and several fan-wiki and AI-character-card pages, so
 the broad personality (sarcastic, exasperated "only sane man", loyal to Mario, meme and video obsessed) is consistent, but the

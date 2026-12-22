@@ -5,7 +5,7 @@ and nothing ever gives, asks for or uses an item it was not meant for.
 ## 1. Ready but off
 - New content is added with `off: true`. Off = **invisible everywhere**: not in the binder or its totals, digs, packs, shops, gifts, rewards, quests, sheets, map, Friends page or starter deck. No silhouettes either.
 - Switching on = removing `off` from the item, or from a whole batch at once. Nothing else should need editing.
-- Cards switch on by **batch**: `CHARACTER_BATCH_OFF` in `src/data/characterCards.js` (set a batch to `false`). Other content: remove `off: true` from the item.
+- (A group that goes live together can share one switch, like `CHRISTMAS_OFF`.)
 - Off content is still checked (section 3), so mistakes show up early. Missing art is allowed only while it is off.
 - One filter does this for everybody: `src/core/content.js` (`isOn`, `liveIds`, `liveEntries`, `liveValues`, `canUse`), never a separate `if` in each screen. Already wired in: binder + totals, dig card/find pools, `cards.add`, Friends page, visitors in the park/circus, meetings, quests (an off quest ends the chain), fridge stock + Market + recipes, gifts, toys + plush shelf, cups lists, map zones.
 - Live content never points at off content. Off content may point at live or off content.
@@ -27,8 +27,6 @@ an id does not exist · live content points at off content · an item is used so
 ## 4. Waiting to come online
 | What | State | Turn on when |
 |---|---|---|
-| 17 character cards (CARDS.md section 5) | **in the game as data, all off** (`src/data/characterCards.js`, batch 1 = 11 cards, batch 2 = 6; `replaces` on the 8 that swap) | the owner says so and their art is in; animals stay live until then. Switching on also needs the owned-card migration in `save.js` and the gift swaps |
-| Visitor gift swaps (Gojo, Mahito, Vox, SMG4, Pierrot) | listed in CARDS.md section 5 | together with card batch 1. Today's gifts stay |
 | The Grinch + Max + Christmas (visitors, 2 cards, plush, tree slot, 3 dress-up pieces, snow, 2 meetings) | **built, all off** with the one switch `CHRISTMAS_OFF` in `src/data/seasons.js`; tree, plush and the 3 dress-up pieces use placeholder pictures | the owner says go (flip the switch) and the Christmas art block is in |
 | Later Moves/Gifts and duel-only effects | design only | with the duel engine |
 | Seeds, forage finds, `items/` pictures | already found or stored | garden, crafting or shop exists |

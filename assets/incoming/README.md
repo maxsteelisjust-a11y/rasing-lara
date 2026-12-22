@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Processed 22 Dec 2026 (Claude):** `card_characters1/` + `card_characters2/` (17 character card pictures, already 512×512) → `cards/art_<id>`; the 8 animal card pictures were removed.
+
 New art waits here until a session "processes" it: slice sheets, remove backgrounds, trim,
 resize, convert to webp, name, file under assets/<group>/, add to manifest.js, colour-match to
 ART_GUIDE.md, then delete the source from this folder. Use what helps the game; skip what doesn't.

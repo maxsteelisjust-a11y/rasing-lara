@@ -61,6 +61,7 @@ Commons, Rares and Epics are **characters from the fandoms we already have** (Ju
 (now nine with the Grinch and Max) plus the two specials. Moves and Gifts stay as they are. **Numbers and effects do not change**: each old animal card hands its stats to a character
 with a similar feel, so the balance work stays valid. Old card ids are mapped to the new ones in a save migration (owned cards keep their count). **Swap in batches only when the new card art exists**
 (the data may wait in the game as `off: true`, see docs/CONTENT_RULES.md; nothing is switched on without the owner's go); until then the old animal card stays in the game.
+**Swapped (22 Dec 2026, owner go):** all 17 characters are in the game and the animals are gone (save v18 moves owned copies). The "Old card" column is history.
 
 | Old card (rarity, W1?) | New character (fandom) | ★ | P/H | Text |
 |---|---|---|---|---|
@@ -88,7 +89,7 @@ Six visitor rewards hand over an animal card (five of them name the animal in th
 | Visitor, hearts | Old gift | New gift | New line idea |
 |---|---|---|---|
 | Gojo, 2 | Cheeky Fox (R) | **Panda** (R, his student) | "Meet my student. He's a panda. Yes, really." |
-| Gojo, 6 | Starlight Stag (E) | **OPEN, owner decides:** Nanami as a new 5th Epic (36 cards, art needed), or Alastor (the stag's direct swap, but from another show) | Nanami: "A tired adult. You'll get along." |
+| Gojo, 6 | Starlight Stag (E) | **Alastor** for now (owner, 22 Dec); Nanami as a 5th Epic stays an idea | "A radio demon with antlers. Keeps smiling. Suits you." |
 | Mahito, 2 | Wise Owl (R) | **Toge Inumaki** (R) | "He only says rice-ball words. Hee hee. Keep him." |
 | Vox, 2 | Cheeky Fox (R) | **Husk** (R, same world) | "Every star needs a grumpy sidekick. Take the bartender." |
 | SMG4, 2 | Wise Owl (R) | **Meggy** (R, his show) | "My co-star. Great extra, zero ad-libs." |
@@ -106,14 +107,14 @@ Gifts at 4 hearts are the visitor's own Legendary card and stay as they are. (Si
 ### Common (12)
 | Card | Type | ★ | P/H | Text | |
 |---|---|---|---|---|---|
-| Meadow Bunny | Friend | 1 | 1/2 | Soft and shy. | W1 |
-| Fluttery Butterfly | Friend | 1 | 2/1 | Quick but delicate. | W1 |
-| Little Hedgehog | Friend | 2 | 1/3 | **Fluffy.** | W1 |
-| Busy Bee | Friend | 2 | 3/2 | Buzz buzz. | |
-| Pond Duckling | Friend | 2 | 2/3 | Paddles in. | W1 |
-| Garden Mouse | Friend | 3 | 3/4 | Nibbles through the day. | W1 |
-| Snuggly Squirrel | Friend | 3 | 2/3 | When played: **heal 2** to Lara. | |
-| Sleepy Snail | Friend | 3 | 1/6 | Slow and sturdy. | |
+| Tari | Friend | 1 | 1/2 | Soft and shy. | W1 |
+| Niffty | Friend | 1 | 2/1 | Quick but delicate. | W1 |
+| Gangle | Friend | 2 | 1/3 | **Fluffy.** | W1 |
+| Yuji Itadori | Friend | 2 | 3/2 | Buzz buzz. | |
+| Luigi | Friend | 2 | 2/3 | Paddles in. | W1 |
+| Megumi Fushiguro | Friend | 3 | 3/4 | Nibbles through the day. | W1 |
+| Ragatha | Friend | 3 | 2/3 | When played: **heal 2** to Lara. | |
+| Kinger | Friend | 3 | 1/6 | Slow and sturdy. | |
 | Happy Hop | Move | 1 | – | Give a friend **+2 Power this turn**. | W1 |
 | Warm Cuddle | Move | 1 | – | **Heal 3** to a friend or Lara. | |
 | Cosy Bow | Gift | 1 | – | Friend gets **+1 Power, +2 Heart**. | W1 |
@@ -122,21 +123,21 @@ Gifts at 4 hearts are the visitor's own Legendary card and stay as they are. (Si
 ### Rare (8)
 | Card | Type | ★ | P/H | Text | |
 |---|---|---|---|---|---|
-| Cheeky Fox | Friend | 3 | 3/3 | **Zoomies.** | W1 |
-| Wise Owl | Friend | 3 | 2/4 | When played: an enemy friend is **Sleepy**. | W1 |
-| Meadow Fawn | Friend | 2 | 2/2 | When played: **heal 2** to a friend. | |
-| Rainy Frog | Friend | 3 | 2/4 | When played: **draw 1**. | |
-| Moonlit Cat | Friend | 4 | 4/5 | **Fluffy.** | |
-| Honey Bear | Friend | 4 | 3/4 | When played: **heal 2** to every friend you have. | |
+| Meggy | Friend | 3 | 3/3 | **Zoomies.** | W1 |
+| Toge Inumaki | Friend | 3 | 2/4 | When played: an enemy friend is **Sleepy**. | W1 |
+| Charlie Morningstar | Friend | 2 | 2/2 | When played: **heal 2** to a friend. | |
+| Zooble | Friend | 3 | 2/4 | When played: **draw 1**. | |
+| Husk | Friend | 4 | 4/5 | **Fluffy.** | |
+| Panda | Friend | 4 | 3/4 | When played: **heal 2** to every friend you have. | |
 | Tickle Time | Move | 2 | – | An enemy friend is **Sleepy**, and **draw 1**. | |
 | Golden Collar | Gift | 3 | – | Friend gets **+3 Power, +3 Heart** and **Fluffy**. | |
 
 ### Epic (4)
 | Card | Type | ★ | P/H | Text | |
 |---|---|---|---|---|---|
-| Starlight Stag | Friend | 4 | 4/5 | Start of your turn: **heal 1** to every friend you have. | W1 |
-| Giant Teddy | Friend | 5 | 5/7 | **Fluffy.** | |
-| Rose Fairy | Friend | 3 | 2/3 | Start of your turn: a friend gets **+1 Heart**. | |
+| Alastor | Friend | 4 | 4/5 | Start of your turn: **heal 1** to every friend you have. | W1 |
+| Caine | Friend | 5 | 5/7 | **Fluffy.** | |
+| Vaggie | Friend | 3 | 2/3 | Start of your turn: a friend gets **+1 Heart**. | |
 | Wishing Star | Move | 4 | – | **Draw 3.** | |
 
 ### Legendary (11): the visitors and two special things

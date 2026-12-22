@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Card roster swap (characters are live)
+Did: owner approved all 17 pictures and said go. Art moved from the two inbox folders to `assets/cards/`; the 8 animal cards and their pictures are removed (no batch switch left, `data/characterCards.js` is just the character friends). Save **v18** moves owned copies + "seen" to the new cards (counts kept). Visitor gifts: Gojo Panda + Alastor, Mahito Toge, Vox Husk, SMG4 Meggy, Pierrot Caine, with their lines. Starter deck uses Tari, Niffty, Gangle, Luigi, Megumi. The 6 batch-2 cards are wave 1 so they really come out of digs. Common cards' name moved down onto the ribbon.
+Tested: checker + save migration (new v17 → v18 case) pass; card book at 360x820 then 412x880 (binder, big card, reveal), no text spilling, 0 errors. Binder = 28 cards.
+Open: a save where a visitor's 2-heart gift was already claimed keeps the swapped card (e.g. Meggy from Gojo), so Panda / Husk / Caine can't be earned on that save. Owner decides if they should also be handed out.
+Art needed: none.
+
 ## 2026-12-22 · Astra · Batch 2 character cards + Alastor and Luigi refinements
 Did: Owner requested Alastor's correct face, Luigi fix and continuation. Refined Alastor red eyes, confident golden grin; redesigned the distinct Luigi-inspired gardener with brighter green and blue costume/moustache. Replaced only those 2 staged Batch 1 art tiles; made six Batch 2 cards in assets/incoming/card_characters2/ (512×512 WebP). READMEs/board/wishlist updated. No manifest, game data or active art edited.
 Tested: Checked 8 final pictures together and verified dimensions and Git blob hashes. Art-only staging, no in-game test.

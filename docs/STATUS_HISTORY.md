@@ -73,3 +73,5 @@
 - Cleanup removal (21 Dec 2026, Claude): owner approved, so **63 images + 6 inbox folders are gone** (git history keeps them): 5 processed inbox folders, `park_priority/`,
   A1 (28: dark collars, old room paintings…) and A2 without `items/` (35: old pixel furniture, early park sketches, old need icons, old Vox/Mahito sprites). Kept: all `items/`
   pictures (future toys/foods), F (decor stock), B (later stages), `moonlit_circus_approaches/`. Manifest 672 → 609 images; trace: same 379 images load, 0 404s, no errors.
+- Screen fill + exits (21 Dec 2026, Claude): visitors drawn at 70%, park spots respaced; exits got a pulsing glow + drifting arrows, door sparkle, 132x96 tap area, edge labels pinned inside the screen edge,
+  brighter when she is near, faded when over her or her bubble; Map shows "📍 You are here". Numbers in `data/roomFit.js`. (Its sky/floor bands were replaced by the portrait art below.)

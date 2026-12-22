@@ -231,8 +231,8 @@ await S('card_reveal_all', async () => {
   await ev(async () => {
     const { cards } = await import('/src/systems/cards.js');
     const { bus } = await import('/src/core/bus.js');
-    const ids = ['meadow_bunny', 'wise_owl', 'moon_sprite', 'cheeky_fox'];
-    bus.emit('finds:show', [{ kind: 'starter', cards: ids.map((id) => ({ id })) }, { kind: 'card', id: 'moon_sprite', isNew: true }, { kind: 'card', id: 'wise_owl', isNew: false, spare: 12 },
+    const ids = ['tari', 'toge', 'moon_sprite', 'meggy'];
+    bus.emit('finds:show', [{ kind: 'starter', cards: ids.map((id) => ({ id })) }, { kind: 'card', id: 'moon_sprite', isNew: true }, { kind: 'card', id: 'toge', isNew: false, spare: 12 },
       { kind: 'coins', amount: 30 }, { kind: 'find', id: 'seed_blossom' }, { kind: 'find', id: 'forage_rose' }]);
   });
   await sleep(1200); await shot('card_reveal_chest');
