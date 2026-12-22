@@ -36,7 +36,19 @@ export class Visitors {
 
   heightAt(y) { return this.room.props.laraHeightAt(y); }
 
+  /** A first-meeting scene plays: everyone else steps out of the picture (and cannot be tapped) until it is over. */
+  hush(on) {
+    this.hushed = on;
+    for (const it of Object.values(this.list)) {
+      this.room.tweens.add({ targets: it.img, alpha: on ? 0 : 1, duration: 400 });
+      this.room.tweens.add({ targets: it.shadow, alpha: on ? 0 : 0.35, duration: 400 });
+      if (it.img.input) it.img.input.enabled = !on;
+      it.mark?.setVisible(!on);
+    }
+  }
+
   sync() {
+    if (this.hushed) return;
     const sc = this.room;
     for (const [id, v] of liveEntries(VISITORS)) {
       if (v.zone !== sc.place) continue;

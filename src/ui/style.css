@@ -167,6 +167,9 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 .journal-book{background:var(--paper) 0 0/256px repeat,var(--cream);border-top:5px solid #cdb0e6}
 .journal-book h2{display:flex;align-items:center;gap:8px}
 .journal-book h2 .cover{height:34px;filter:drop-shadow(0 2px 3px #9a3e6a33);transform:rotate(-4deg)}
+.journal .tabs{gap:3px}
+.journal .tabs button{padding:4px 6px;font-size:12px}
+.journal .tabs button:not(.on) .lbl{display:none}   /* 7 tabs fit a phone: only the open page shows its name */
 .journal .tabs{position:sticky;top:0;z-index:2;background:var(--paper) 0 0/256px repeat,var(--cream);margin:0 -2px;padding:2px 2px 8px}
 .journal .grid{grid-template-columns:repeat(4,1fr)}
 .journal .item{min-height:78px}

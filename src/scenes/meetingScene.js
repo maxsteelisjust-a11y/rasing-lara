@@ -67,6 +67,7 @@ export class MeetingScenes {
     if (this.running || meetings.isDone(id)) return;
     const sc = this.room, m = MEETINGS[id];
     this.running = id;
+    sc.visitors?.hush(true);
     this.marks[id]?.destroy(); delete this.marks[id];
     this.layer = document.createElement('div');
     this.layer.className = 'cutscene';
@@ -85,6 +86,7 @@ export class MeetingScenes {
       for (const [key, a] of Object.entries(this.actors)) { delete this.actors[key]; sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() }); }
       if (sc.brain.busyWith(HOLD)) sc.brain.setPlan([{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 2000 }]);
       this.running = null;
+      sc.visitors?.hush(false);
       sc.visitors?.sync();
       this.sync();
     }

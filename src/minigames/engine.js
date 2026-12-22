@@ -111,6 +111,7 @@ export class MinigameScene extends Phaser.Scene {
     const a = this.area, on = step.on === 'lara' || step.onLara, k = on ? 1 : 0.42;
     const x = on ? this.laraSpot.x : a.x - a.s * 0.4, y = on ? this.laraSpot.y : a.y + a.s / 2 + 6;
     this.laraY = y;
+    this.corner = !on;
     this.laraH = this.def.stage.lara.h * a.s * k;
     this.stepPose = POSES[step.pose] || null;
     const pose = this.stepPose || this.laraPose;
@@ -250,10 +251,13 @@ export class MinigameScene extends Phaser.Scene {
     this.reactTimer = this.time.delayedCall(800, () => this.setLaraPose(this.stepPose || this.laraPose));
   }
 
+  /** The progress gauge along the bottom of the stage. While Lara watches from the bottom-left corner it starts to the right of her picture. */
   progress(p) {
-    const a = this.area, w = a.s - 60, y = a.y + a.s / 2 - 8;
-    this.bar.clear().fillStyle(0xeadcf2, 1).fillRoundedRect(a.x - w / 2, y - 7, w, 14, 7);
-    if (p > 0) this.bar.fillStyle(0xd9789f, 1).fillRoundedRect(a.x - w / 2, y - 7, Math.max(14, w * Math.min(1, p)), 14, 7);
+    const a = this.area, y = a.y + a.s / 2 - 8;
+    const left = this.corner ? a.x - a.s * 0.4 + (this.laraH * this.lara.width) / this.lara.height / 2 + 14 : a.x - a.s / 2 + 30;
+    const w = a.x + a.s / 2 - 30 - left;
+    this.bar.clear().fillStyle(0xeadcf2, 1).fillRoundedRect(left, y - 7, w, 14, 7);
+    if (p > 0) this.bar.fillStyle(0xd9789f, 1).fillRoundedRect(left, y - 7, Math.max(14, w * Math.min(1, p)), 14, 7);
   }
 
   stepDone(score) {

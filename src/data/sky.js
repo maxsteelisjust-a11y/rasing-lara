@@ -29,4 +29,4 @@ export const SPEEDS = [
   { value: 10, label: 'Normal', note: '1 day ≈ 2.4 hours' },
   { value: 30, label: 'Quick',  note: '1 day ≈ 48 minutes' },
 ];
-export const FAST_FORWARD = 60; // test button: multiplies the speed
+export const FAST_FORWARD = 60; // test switch (core/clock.js `fast`): multiplies the speed

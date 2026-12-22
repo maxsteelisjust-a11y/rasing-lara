@@ -154,13 +154,13 @@ All screens open, sheets and Journal pages fit the width, text is readable, and 
 |---|---|---|---|
 | U1 | Park, most visible at night | The park picture doesn't reach the top and bottom of a tall phone. Above it there is a flat purple band, below it a flat grey-green band, with a hard edge. (The house rooms have bands too, but their colours blend in.) | **already planned:** board task "Screen fill + exits" (1), later portrait art (wishlist) |
 | U2 | Park, 12:00–17:00 | Gojo, Vox and SMG4 are all there at once. Vox (spot 500,580) and SMG4 (330,590) overlap, and Gojo (x 140) is cut off by the left edge. Between 17:00 and 19:00 four visitors can stand in the park, covering the mat and the signs. | **already planned:** "Screen fill + exits" (2) shrinks visitors and spaces their spots. Also worth it: stagger the hours, or allow at most 2 at once |
-| U3 | Park meetings | Other visitors stay standing while a meeting scene plays (Mahito's paw trail at 17:30 with Gojo, SMG4 and Pierrot around). | hide other visitors during a meeting |
+| U3 (FIXED 22 Dec) | Park meetings | Other visitors stay standing while a meeting scene plays (Mahito's paw trail at 17:30 with Gojo, SMG4 and Pierrot around). | hide other visitors during a meeting |
 | U4 | Circus gate, park | Lara's speech bubble sits on top of place signs ("Stage"; the park's "🎪 Circus" sign over her head). | draw signs above bubbles, or nudge the bubble |
-| U5 | Journal → Quests | Still says "coming soon", but quests exist now: they show on the Friends page and give the plush rewards. | list the active quests there, or drop the tab |
-| U6 | Journal tabs | 8 tabs don't fit 412 px. The row scrolls and cuts tabs at both ends. | 7 tabs (drop Quests), or icon-only tabs |
-| U7 | Journal → Settings | Test-only rows are still shown: "Lara size: testing, tell Claude the number you like" and "Fast-forward ×60, for testing". TEAM.md says to lock Lara's size once chosen. | owner picks the size (80% now), then hide the test rows |
-| U8 | Minigames (Berry milk porridge, Come here) | The gauge covers Lara's little corner picture. | move Lara up or the gauge to the right |
-| U9 | Park "Meadow ›" sign | It says "Lara needs Track 2", but Track can't be trained yet (it shows "soon" in Training), so this is a dead end for now. | say "The meadow opens later" until Track exists |
+| U5 (FIXED 22 Dec) | Journal → Quests | Still says "coming soon", but quests exist now: they show on the Friends page and give the plush rewards. | list the active quests there, or drop the tab |
+| U6 (FIXED 22 Dec) | Journal tabs | 8 tabs don't fit 412 px. The row scrolls and cuts tabs at both ends. | 7 tabs (drop Quests), or icon-only tabs |
+| U7 (FIXED 22 Dec) | Journal → Settings | Test-only rows are still shown: "Lara size: testing, tell Claude the number you like" and "Fast-forward ×60, for testing". TEAM.md says to lock Lara's size once chosen. | owner picks the size (80% now), then hide the test rows |
+| U8 (FIXED 22 Dec) | Minigames (Berry milk porridge, Come here) | The gauge covers Lara's little corner picture. | move Lara up or the gauge to the right |
+| U9 (FIXED 22 Dec) | Park "Meadow ›" sign | It says "Lara needs Track 2", but Track can't be trained yet (it shows "soon" in Training), so this is a dead end for now. | say "The meadow opens later" until Track exists |
 | U10 | Edge signs in every room | The side exit labels are cut off by the screen edge: "‹ Park" shows as "rk", "Lounge ›" as "Loun" at 412 px, and at 360 px "Lou", "Kit", "Bath", "Me". | keep labels inside the screen (pin them to the visible edge); fits with "Screen fill + exits" (3) |
 
 ### 4b. Check at 360×820 (the player's Blackview Wave 10, now the main phone)

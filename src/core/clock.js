@@ -13,7 +13,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
 let lastPhase = null;
 
 export const clock = {
-  fast: false, // test fast-forward (not saved)
+  fast: false, // test fast-forward ×60 (not saved, no button: set `__lara.clock.fast = true` from the console)
 
   /** Advance by real milliseconds; returns game minutes passed. */
   advance(realMs) {

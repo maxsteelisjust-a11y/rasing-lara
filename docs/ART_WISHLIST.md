@@ -139,6 +139,7 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 - [x] **Code integration (done 22 Dec, Claude):** all 14 processed to `assets/rooms/<place>_day|night`, geometry re-placed, manifest rebuilt. The circus keeps its fixed evening lighting (both its day and night pictures exist; the clock does not switch them yet). Future places require their own briefs.
 
 ## Later (park, zones, combat: don't make these before the house art is done)
+- [ ] Lounge dock **Cards** icon in the `icon_*` style (stand-in today: the binder picture `furniture/card_binder`).
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built; Train/Cups/Visitors SOURCE STAGED (Astra, 20 Dec) in `assets/incoming/park_dock_card_extras/`. Other later icons remain open.
 - [x] Park scene DAY + NIGHT with paths to town and meadow — done (P1)
 - [ ] Park training area props (hurdle, tunnel, cones, mat) + dog-show stage with crowd, judge table, scoreboard, rosettes (1st/2nd/3rd), trophies, cup banners — training props DONE (P2); rosettes, 4 skill trophies and the "Cup won" ribbon already existed and are used by the cups (E5, 21 Dec). The stage itself is still open, see "Dog-show cups (E5)" below.

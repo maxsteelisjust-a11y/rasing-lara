@@ -6,7 +6,7 @@
 //     { from-place: { start: [x, y], to: [x, y] } }, she fades in at start and walks to `to`.
 //   digs = spots on the lawn where a dig crack can appear, [x, y] (scenes/digSpots.js, data/loot.js).
 //   exits: left / right as in rooms.js; `down` = a sign at the bottom edge, tap only (sign = where it floats, spot = where
-//     she stands). `gate` = { skill, level } from data/skills.js: shut until Lara has it ("Lara needs Track 2");
+//     she stands). `gate` = { skill, level, later } from data/skills.js: shut until Lara has it ("Lara needs Track 2"; `later` is said instead while that skill cannot be trained yet);
 //     a place not built yet uses SOON in rooms.js.
 //   opens = a place that is shut until Daddy has earned it: { friend: { id, hearts }, text } (systems/places.js; its way in stays
 //     hidden and the Map pin says `text` until then).   map: false = not listed as a card on the Map (a Friends' place pin goes there).
@@ -43,7 +43,7 @@ export const ZONES = {
     digs: [[560, 1180], [480, 800], [320, 860], [620, 1020], [330, 1350]],   // where a sparkle crack can appear (one at a time)
     exits: {
       left:  { to: 'town', spot: [24, 700], sign: [64, 720], label: 'Town' },
-      right: { to: 'meadow', spot: [696, 700], sign: [656, 720], label: 'Meadow', gate: { skill: 'track', level: 2 } },
+      right: { to: 'meadow', spot: [696, 700], sign: [656, 720], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
       down:  { to: 'bedroom', sign: [300, 1360], spot: [300, 1430], label: '⌂ Home' },
       circus: { to: 'circus_gate', sign: [450, 620], spot: [450, 700], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
     },

@@ -17,7 +17,7 @@ export const ZONE_DOCKS = {
   ],
   lounge: [
     { img: 'ui/icon_collection', label: 'Collection', act: 'collection' },
-    { icon: '🃏', label: 'Cards',      act: 'cards' },
+    { img: 'furniture/card_binder', label: 'Cards', act: 'cards' },
     { img: 'ui/icon_dress', label: 'Dress',      act: 'wardrobe' },
   ],
   kitchen: [

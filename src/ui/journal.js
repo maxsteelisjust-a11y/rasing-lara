@@ -5,7 +5,7 @@
 import { url } from '../core/assets.js';
 import { JOURNAL } from '../data/journal.js';
 import { openSheet } from './sheet.js';
-import { PAGES, soonPage } from './journalPages.js';
+import { PAGES } from './journalPages.js';
 import { cards } from '../systems/cards.js';
 
 // A dot on a tab when its page has news.
@@ -22,7 +22,7 @@ export function openJournal(start = null) {
       body.classList.add('journal');
       body.parentElement.classList.add('journal-book');
       body.parentElement.style.setProperty('--paper', `url("${new URL(url('ui/journal_paper'), document.baseURI).href}")`);  // absolute: CSS reads it from the stylesheet's folder
-      body.innerHTML = `<nav class="tabs">${JOURNAL.map((p) => `<button data-page="${p.id}">${p.icon} ${p.label}${BADGES[p.id]?.() ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>
+      body.innerHTML = `<nav class="tabs">${JOURNAL.map((p) => `<button data-page="${p.id}">${p.icon}<span class="lbl"> ${p.label}</span>${BADGES[p.id]?.() ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>
         <div class="page"></div>`;
       const show = () => {
         cleanup?.();
@@ -32,7 +32,7 @@ export function openJournal(start = null) {
         body.querySelector('.tabs .on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
         body.scrollTop = 0;
         const el = body.querySelector('.page');
-        cleanup = (def.soon ? soonPage(el, def) : PAGES[def.id](el)) || null;
+        cleanup = PAGES[def.id](el) || null;
       };
       body.querySelector('.tabs').addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;

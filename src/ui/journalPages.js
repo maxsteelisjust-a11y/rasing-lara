@@ -1,5 +1,5 @@
 // Journal pages (ui/journal.js): Lara's profile (with her skills), the Skills page, the Cards page (ui/cardsPage.js), the
-// Collection (plush dolls, toys, recipes, accessories, finds) and the "coming soon" pages. The Diary page lives in notes.js, Settings in settings.js.
+// Collection (plush dolls, toys, recipes, accessories, finds) The Diary page lives in notes.js, Settings in settings.js.
 import { state } from '../core/state.js';
 import { url } from '../core/assets.js';
 import { needs } from '../systems/needs.js';
@@ -20,11 +20,6 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
 export const PAGES = { profile: profilePage, diary: diaryPage, skills: skillsPage, friends: friendsPage, cards: cardsPage, collection: collectionPage, settings: settingsPage };
-
-/** A page whose part of the game is not built yet. */
-export function soonPage(el, def) {
-  el.innerHTML = `<div class="scrap soon"><span class="big">${def.icon}</span><h3>${def.label}</h3><p>${def.soon}</p><i>Coming soon ✨</i></div>`;
-}
 
 function profilePage(el) {
   const L = state.lara, info = needs.moodInfo(), asleep = L.activity === 'sleeping';

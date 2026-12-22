@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Small UI fixes
+Did: U3 other visitors fade out during a first-meeting scene and come back after (`Visitors.hush`). U5+U6 Journal Quests tab removed (`soon` page code removed too); the 7 tabs now fit 360 and 412 (only the open tab shows its name). U7 Fast-forward row removed from Settings (Lara size slider stays; `clock.fast` still works from the console). U8 the minigame gauge starts to the right of Lara's corner picture. U9 the meadow sign says "The meadow opens later 🌼" while Track cannot be trained (`gate.later`). The lounge Cards dock button uses the binder picture.
+Tested: 360x820 + 412x880 (Journal tabs, lounge dock, porridge minigame, meadow text), Mahito meeting hides then restores all visitors, 0 errors, checker + save migration pass.
+Art needed: a real Cards dock icon in the `icon_*` style (the binder picture is a stand-in).
+
 ## 2026-12-22 · Claude · Potty / toilet mechanic
 Did: bathroom toilet slot (`toilet_rose`, left side below the Kitchen door, tap = `prop:potty`); `systems/potty.js` (go, done, oops, `initPotty`) + `scenes/roomPotty.js`. Tap the toilet, the bathroom dock's Potty or the Care sheet: Daddy and Lara go to the bathroom, she trots over, hops up (idle pose = placeholder for a sitting picture), Daddy coaches in lilac bubbles ("Hold it, hold it…" / "Go!" / "Good girl!", 3 variations each), she hops down with a splash; bladder refills, +love, +fun, +3 coins. Above 80% she says "Not yet, Daddy!". Bladder 0 = a gentle oops (need resets to 35, hygiene -20, love -4, fun -8, "Daddy tidied up"). Numbers `ECONOMY.potty`, lines `SPEECH.potty`; Lara's bubble got a `daddy` style.
 Tested: 360x820 + 412x880 bathroom trip, oops, dock button, not-yet, 0 errors, checker + save migration pass.

@@ -34,7 +34,7 @@ export const skills = {
   /** A skill gate { skill, level }: true when Lara is good enough. */
   meets(gate) { return !gate || this.level(gate.skill) >= gate.level; },
   /** What a closed gate says. */
-  needText(gate) { return `Lara needs ${SKILLS[gate.skill]?.short || gate.skill} ${gate.level} 🐾`; },
+  needText(gate) { if (gate.later && SKILLS[gate.skill]?.soon) return gate.later; return `Lara needs ${SKILLS[gate.skill]?.short || gate.skill} ${gate.level} 🐾`; },
 
   canTrain() { return state.lara.needs.energy >= TRAIN.energyMin; },
 

@@ -1,11 +1,11 @@
-// Settings (a page of the Journal): time speed, fast-forward for testing, zoom slider, Lara size slider, full screen,
+// Settings (a page of the Journal): time speed, zoom slider, Lara size slider, full screen,
 // save status, test helpers and start over.
 import { state, SAVE_VERSION } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { clock } from '../core/clock.js';
 import { saveGame, resetGame } from '../core/save.js';
 import { needs } from '../systems/needs.js';
-import { SPEEDS, FAST_FORWARD } from '../data/sky.js';
+import { SPEEDS } from '../data/sky.js';
 import { ZOOM } from '../data/camera.js';
 import { SIZE } from '../data/lara.js';
 import { ACCESSORIES } from '../data/accessories.js';
@@ -24,7 +24,6 @@ export function settingsPage(body) {
   body.innerHTML = `
     <h3>Time speed</h3>
     <div class="seg" id="speeds">${SPEEDS.map((s) => `<button data-v="${s.value}"><b>${s.label}</b><small>${s.note}</small></button>`).join('')}</div>
-    <label class="row-toggle"><span>⏩ Fast-forward ×${FAST_FORWARD} <small>for testing day & night</small></span><input type="checkbox" id="ff"></label>
     <h3>Zoom <small class="hint">close ← → whole room</small></h3>
     <div class="row-range"><input type="range" id="zoom" min="${ZOOM.min}" max="${ZOOM.max}" step="${ZOOM.step}"><b id="zoomVal"></b></div>
     <h3>Lara size <small class="hint">testing: tell Claude the number you like</small></h3>
@@ -47,7 +46,6 @@ export function settingsPage(body) {
     const zoom = state.settings.zoom;
     if (document.activeElement !== body.querySelector('#zoom')) body.querySelector('#zoom').value = zoom;
     body.querySelector('#zoomVal').textContent = zoom >= ZOOM.max ? 'whole room' : `${Math.round(zoom * 100)}% of room`;
-    body.querySelector('#ff').checked = clock.fast;
     body.querySelector('#fsAuto').checked = state.settings.fullscreen;
     const size = state.settings.laraSize ?? SIZE.base;
     body.querySelector('#size').value = size;
@@ -68,7 +66,6 @@ export function settingsPage(body) {
     bus.emit('lara:size'); mark();
   });
   body.querySelector('#size').addEventListener('change', () => saveGame());
-  body.querySelector('#ff').addEventListener('change', (e) => { clock.fast = e.target.checked; toast(clock.fast ? 'Fast-forward on ⏩' : 'Normal time'); });
   body.querySelector('#fsNow').addEventListener('click', () => fullscreen.enter());
   body.querySelector('#fsAuto').addEventListener('change', (e) => { state.settings.fullscreen = e.target.checked; saveGame(); });
   body.querySelector('#saveNow').addEventListener('click', () => { toast(saveGame() ? 'Saved 💾' : 'Could not save on this device'); mark(); });
