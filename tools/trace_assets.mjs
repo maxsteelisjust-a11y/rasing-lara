@@ -51,6 +51,11 @@ async function S(name, fn, { wait = 900, pic = true } = {}) {
   catch (e) { problems.push(`${name}: ${String(e.message).split('\n')[0]}`); try { await shot(`${name}_FAILED`); } catch {} }
 }
 const ev = (fn, arg) => page.evaluate(fn, arg);
+/** Tap every tab of the open sheet; looked up again each time, because a sheet redraws its tabs after a tap. */
+async function allTabs() {
+  const tabs = page.locator('.sheet .tabs button, .sheet [role=tab], .sheet .tab');
+  for (let i = 0; i < await tabs.count(); i++) { await tabs.nth(i).click({ timeout: 1500 }).catch(() => {}); await sleep(450); }
+}
 async function closeAll() {
   await ev(async () => {
     const { closeSheet } = await import('/src/ui/sheet.js');
@@ -129,8 +134,7 @@ for (const pl of ['bedroom', 'lounge', 'kitchen', 'bathroom', 'park']) {
     await goTo(pl, 12 * 60);
     await ev(async () => (await import('/src/ui/decorate.js')).openDecorate());
     await sleep(700);
-    const tabs = await page.$$('.sheet .tabs button, .sheet [role=tab], .sheet .tab');
-    for (const t of tabs) { await t.click().catch(() => {}); await sleep(450); }
+    await allTabs();
   }, { wait: 600 });
 }
 // Wardrobe: every tab
@@ -138,8 +142,7 @@ await S('wardrobe_tabs', async () => {
   await closeAll();
   await ev(async () => (await import('/src/ui/wardrobe.js')).openWardrobe());
   await sleep(600);
-  const tabs = await page.$$('.sheet .tabs button, .sheet [role=tab], .sheet .tab');
-  for (const t of tabs) { await t.click().catch(() => {}); await sleep(450); }
+  await allTabs();
 });
 
 // ---- 4. the Journal, every page --------------------------------------------------------------------------------
@@ -162,7 +165,7 @@ for (const id of visitors) {
     if (chat) { await chat.click(); await sleep(900); }
   }, { wait: 500 });
   await S(`talk_${id}_gift`, async () => {
-    for (let i = 0; i < 6; i++) { await page.click('.dialogue .bubble').catch(() => {}); await sleep(250); }
+    for (let i = 0; i < 6; i++) { await page.click('.dialogue .bubble', { timeout: 800 }).catch(() => {}); await sleep(250); }
     const gift = await page.$('.dialogue .choices button:has-text("Gift")');
     if (gift) { await gift.click(); await sleep(800); }
   }, { wait: 400 });
