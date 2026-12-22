@@ -86,8 +86,9 @@ Calls Lara "pup". Bubble tint: soft mint. Swearing allowed in his grumbles, spar
 - "I'm not smiling. My face is just tired."
 - "Too bright. Too jingly. Why is everything so cheerful?"
 - "Max likes you. Max has terrible taste. Stay anyway."
-- Gift liked: "A gift? ...Don't watch while I open it."
-- Gift disliked: "Something sweet. For me. Do you hate me?"
+- (His liked pose holds pancakes, his disliked pose a jingle bell. Neither is a gift you can give, so the lines make them a running joke and fit any food.)
+- Gift liked: "Fine. This can sit next to my pancakes. High honour, pup."
+- Gift disliked: "Hell no. Take it back. Take this damn bell too."
 - Chat: "Who hung bells here? Who the hell hung bells here?"
 - Warm: "Fine. Sit here. Quietly. Like a good pup."
 - Rain: "Rain. Finally, weather that understands me."

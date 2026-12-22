@@ -57,8 +57,8 @@ Rules: one task per session. Never Extra high or Max. Opus only when the job rea
 Note: park Stage E5 (cups) was started on Sonnet; if it turns out buggy, the fix session can be Opus Medium.
 
 ## The queue (status as of 22 Dec 2026, 01:15; BOARD.md wins if they differ)
-In progress: **Code** integrates the portrait backgrounds (claimed 01:00). **Astra** makes the Grinch + Max art (claimed 01:04).
-1. Code, Sonnet Low: visitor line fixes. 2. Code, Sonnet Medium: potty (after the backgrounds). 3. Code, Sonnet High: Grinch + Max + Christmas scene (after the art; late = New Year surprise). It also needs the small Christmas art block (tree, 3 dress-up pieces, gift box, snow), **not requested from Astra yet**.
+In progress: **Code** integrates the portrait backgrounds (claimed 01:00). **Astra** finished the Grinch + Max art (staged 01:19 in `assets/incoming/grinch_max/`, checked by the director: complete, good).
+1. Code, Sonnet Low: visitor line fixes. 2. Code, Sonnet Medium: potty (after the backgrounds). 3. Code, Sonnet High: Grinch + Max + Christmas scene (art is ready to process; late = New Year surprise). It also needs the small Christmas art block (tree, 3 dress-up pieces, gift box, snow), **not requested from Astra yet**.
 4. Code, Sonnet Medium: small UI fixes. 5. Astra: card art batch 1 (11), then Code, Sonnet High: card swap batch 1; then batch 2 (6).
 6. Code, Opus High: card duel engine, after the owner has seen the new cards on a phone; then card AI + practice duel with Gojo (Opus High).
 7. Approved extras (DESIGN 18), one per session, Sonnet High, art first: park animals > costumes + decorations > group events > house upgrades. Small care features (sleep via lamp, petting zones), Sonnet Medium, in between.
