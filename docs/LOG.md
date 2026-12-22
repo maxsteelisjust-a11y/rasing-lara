@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Petting and bedtime art
+Did: staged eight separate transparent PNGs in `assets/incoming/petting_bedtime/`: Praise star with pink bow, startled tail-touch, ear-scratch and smiling sleep poses, and four dream pictures (dig, cup, praise, cuddle).
+Tested: inspected individual art on pale pink against original Lara and Cuddle references; confirmed five 256×256 icons, two 297×296 upright poses and one 330×202 sleep pose, all RGBA; verified eight Git blob hashes. Art only, no in-game test.
+Open: new poses are close but not pixel-identical to existing Lara art; check ground anchors, accessory fitting, and petting hit zones on both phones.
+For Claude: README maps the dream keys, pose IDs, and icon; process the sources and wire the new art (including ZONE_SHAPES). No runtime files or active content changed.
+Art needed: none for Petting and bedtime artwork.
+
 ## 2026-12-22 · Claude · Petting and bedtime
 Did: stroking now knows where Daddy's finger is: head pats, ear scratches, chin lift, belly rub (she rolls over) and tail (she jumps and looks round; a tap on the tail too). Daddy praises her after a good petting, from a new Praise button in the tap ring, or when you type "good girl". The bedroom lamp is now bedtime: tap it, the room dims, Daddy says good night, she goes to bed, and thought clouds show things from her day. Holding a finger on her while she sleeps fills a little ring = cuddle bonus. Tap the lamp again to wake her. The lamp no longer works as a plain on/off switch by day. Save v23.
 Tested: content checker, duel test, save migration (new v23 cases), the single-file phone build. Played through at 360x820 and 412x880 with real finger strokes and taps; petting spots checked over every pose picture.

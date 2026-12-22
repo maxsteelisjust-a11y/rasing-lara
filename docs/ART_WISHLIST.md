@@ -198,6 +198,7 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 - [ ] 1 duel icon **Infinity** (Gojo's Blindfold: the next hit does nothing): soft blue-lilac loop or shield sparkle, 256x256, transparent, same finish as the other duel icons (`ui/duel_*`). A 🌀 sign stands in. Card battles, small, optional.
 
 ## Petting and bedtime (22 Dec 2026)
+**SOURCE STAGED (Astra, 22 Dec 2026):** all eight separate RGBA PNGs in `assets/incoming/petting_bedtime/`; see README. Keep boxes open until Claude processes and wires them.
 - [ ] 1 **Praise** button icon for the tap-Lara ring (gold star with a pink bow or a heart), 256x256, transparent, same finish as `ui/icon_pet` / `ui/icon_cuddle`. A 🌟 sign stands in.
 - [ ] Optional: Lara **startled** pose (tail touched: little jump, wide eyes, looking back at her tail), same size as her sitting pose. `lara/look` stands in.
 - [ ] Optional: Lara **ear scratch** pose (head leaning into a hand, one eye closed, blissful), sitting. `lara/tilt` stands in.

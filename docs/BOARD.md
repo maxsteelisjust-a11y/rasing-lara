@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Petting and bedtime art — Praise star with pink bow, three Lara reaction poses and four dream pictures; ART_WISHLIST "Petting and bedtime".
+- [x] [Astra] Petting and bedtime art — SOURCE STAGED 22 Dec in `assets/incoming/petting_bedtime/`: Praise star with pink bow, three Lara reaction poses and four dream pictures; Claude to process.
 - [x] [Astra] Card add-ons art: four world Gifts + closed/open Friend Pack — processed and live 22 Dec 2026 (Claude).
 - [x] [Astra] C8 duel polish icons: Duo and Gift — SOURCE STAGED 22 Dec in `assets/incoming/duel_polish/`; Claude to process.
 - [x] [Claude] Duel art in + table mats (done 22 Dec 2026): 5 mats with a saved picker (looks only), the 5 Move/Gift cards live, 12 duel icons in, save v20 — CARDS.md §13.
