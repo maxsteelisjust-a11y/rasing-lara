@@ -34,7 +34,7 @@ try {
   };
 
   const s = await boot(v11);
-  assert.equal(s.version, 18, 'save upgraded to v18');
+  assert.equal(s.version, 19, 'save upgraded to v19');
   assert.deepEqual(s.cups, {}, 'no cups tried yet');
   assert.equal(s.daddy.coins, 321, 'coins kept');
   assert.equal(s.cooked.pancakes, 3, 'cooking stars kept');
@@ -51,14 +51,14 @@ try {
 
   // A v15 save where Gojo was already met (he used to just be in the park): he stays met, his meeting counts as done.
   const v15 = await boot({ ...v11, version: 15, friends: { gojo: { points: 23, met: true, quest: 1, questOn: false, questDigs: 0, talkDay: 1, giftDay: 0, playDay: 0, scenes: [2], given: {} } } });
-  assert.equal(v15.version, 18, 'v15 upgraded');
+  assert.equal(v15.version, 19, 'v15 upgraded');
   assert.deepEqual(v15.meetings.done, ['gojo'], 'Gojo meeting counted as done');
   assert.equal(v15.friends.gojo.points, 23, 'Gojo friendship kept');
   assert.equal(v15.friends.gojo.from, 0, 'Gojo visits at once');
 
   // A v12 save (skills, no cards) gets the card fields and the new Dig skill.
   const v12 = await boot({ ...v11, version: 12, skills: { jump: { level: 2, xp: 4 } } });
-  assert.equal(v12.version, 18, 'v12 upgraded');
+  assert.equal(v12.version, 19, 'v12 upgraded');
   assert.deepEqual(v12.skills.jump, { level: 2, xp: 4 }, 'skill progress kept');
   assert.deepEqual(v12.skills.dig, { level: 0, xp: 0 }, 'Dig skill added');
   assert.equal(v12.cards.starter, false, 'card fields added');
@@ -86,7 +86,7 @@ try {
 
   // A v16 save at Jump 3 (the old cap) keeps its level; cups start empty so the cap stays 3 until the Puppy Cup.
   const v16 = await boot({ ...v11, version: 16, skills: { jump: { level: 3, xp: 0 } } });
-  assert.equal(v16.version, 18, 'v16 upgraded');
+  assert.equal(v16.version, 19, 'v16 upgraded');
   assert.deepEqual(v16.cups, {}, 'v16 gets empty cups');
   assert.deepEqual(v16.skills.jump, { level: 3, xp: 0 }, 'v16 skill kept');
 
@@ -94,11 +94,21 @@ try {
   const animals = { meadow_bunny: 2, fluttery_butterfly: 1, little_hedgehog: 2, pond_duckling: 1, garden_mouse: 2, cheeky_fox: 2, wise_owl: 1, starlight_stag: 1, happy_hop: 2, gojo: 1 };
   const v17 = await boot({ ...v11, version: 17, cards: { owned: animals, seen: ['cheeky_fox', 'gojo'], pity: 3, starter: true },
     friends: { gojo: { points: 60, met: true, scenes: [2, 4, 6], given: {} } }, meetings: { done: ['gojo'] } });
-  assert.equal(v17.version, 18, 'v17 upgraded');
-  assert.deepEqual(v17.cards.owned, { tari: 2, niffty: 1, gangle: 2, luigi: 1, megumi: 2, meggy: 2, toge: 1, alastor: 1, happy_hop: 2, gojo: 1 }, 'animals became characters, counts kept');
+  assert.equal(v17.version, 19, 'v17 upgraded');
+  assert.deepEqual(v17.cards.owned, { tari: 2, niffty: 1, gangle: 2, luigi: 1, megumi: 2, meggy: 2, toge: 1, alastor: 1, happy_hop: 2, gojo: 1, panda: 1 }, 'animals became characters, counts kept, Gojo’s new gift handed out');
   assert.deepEqual(v17.cards.seen, ['meggy', 'gojo'], 'looked-at cards follow');
   assert.equal(v17.cards.pity, 3, 'dig luck kept');
   assert.deepEqual(v17.friends.gojo.scenes, [2, 4, 6], 'claimed gifts stay claimed');
+
+  // A v18 save (swap already done): every claimed visitor gift also hands out the new card, once; nothing else changes.
+  const friend = (scenes) => ({ points: 40, met: true, scenes, given: {} });
+  const v18 = await boot({ ...v11, version: 18, cards: { owned: { meggy: 2, toge: 1, alastor: 1, tari: 2 }, seen: ['meggy'], pity: 1, starter: true },
+    friends: { gojo: friend([2, 4]), mahito: friend([2]), vox: friend([2]), smg4: friend([2]), pierrot: friend([2]) } });
+  assert.equal(v18.version, 19, 'v18 upgraded');
+  assert.deepEqual(v18.cards.owned, { meggy: 2, toge: 1, alastor: 1, tari: 2, panda: 1, husk: 1, caine: 1 }, 'missing gift cards added, owned ones untouched (no 6-heart gift yet, so nothing for it)');
+  assert.deepEqual(v18.cards.seen, ['meggy'], 'new gifts show as new');
+  const none = await boot({ ...v11, version: 18, cards: { owned: {}, seen: [], pity: 0, starter: false }, friends: { vox: friend([]) } });
+  assert.deepEqual(none.cards.owned, {}, 'nothing claimed, nothing given');
 
   assert.deepEqual(errors, [], 'no console errors');
   console.log('Save migration test passed');

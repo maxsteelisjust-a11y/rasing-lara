@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Missed visitor gift cards handed out
+Did: owner said yes. Save **v19**: for every visitor heart gift already claimed, the new gift card (Panda, Alastor, Toge, Husk, Meggy, Caine) is added once if not owned; nothing is removed. This closes the "Open" note in the entry below.
+Tested: save migration (new v18 cases) and content checker pass.
+Art needed: none.
+
 ## 2026-12-22 · Claude · Card roster swap (characters are live)
 Did: owner approved all 17 pictures and said go. Art moved from the two inbox folders to `assets/cards/`; the 8 animal cards and their pictures are removed (no batch switch left, `data/characterCards.js` is just the character friends). Save **v18** moves owned copies + "seen" to the new cards (counts kept). Visitor gifts: Gojo Panda + Alastor, Mahito Toge, Vox Husk, SMG4 Meggy, Pierrot Caine, with their lines. Starter deck uses Tari, Niffty, Gangle, Luigi, Megumi. The 6 batch-2 cards are wave 1 so they really come out of digs. Common cards' name moved down onto the ribbon.
 Tested: checker + save migration (new v17 → v18 case) pass; card book at 360x820 then 412x880 (binder, big card, reveal), no text spilling, 0 errors. Binder = 28 cards.

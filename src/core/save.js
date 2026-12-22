@@ -161,6 +161,20 @@ const MIGRATIONS = {
     d.version = 18;
     return d;
   },
+  // v19: a visitor gift claimed before the swap gave the old animal's character, not the visitor's new gift card. Hand
+  // out the new one once (only if it is not owned yet); everything else is kept.
+  18: (d) => {
+    const gifts = { gojo: { 2: 'panda', 6: 'alastor' }, mahito: { 2: 'toge' }, vox: { 2: 'husk' }, smg4: { 2: 'meggy' }, pierrot: { 2: 'caine' } };
+    for (const [who, byHeart] of Object.entries(gifts)) {
+      const claimed = d.friends?.[who]?.scenes;
+      if (!Array.isArray(claimed)) continue;
+      for (const [hearts, id] of Object.entries(byHeart)) {
+        if (claimed.includes(+hearts) && d.cards?.owned && !(d.cards.owned[id] > 0)) d.cards.owned[id] = 1;
+      }
+    }
+    d.version = 19;
+    return d;
+  },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
