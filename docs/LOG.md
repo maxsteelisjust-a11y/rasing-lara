@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Astra · Approved park entrance patch day/night
+Did: Owner approved the new night preview (small feathered worn dirt patch at bottom centre, no long path across lawn, existing left/right branches at gate). Made matching day art; staged only the final pair as 1080×2400 quality-96 WebP in assets/incoming/park_path/ with README. Supersedes cancelled drafts. No active park art, other rooms, manifest or game code changed.
+Tested: Checked both source previews, output dimensions and matching Git blob hashes. Identical proportional crop; minor generated scenery differences may show on crossfade. Not integrated or phone-tested.
+For Claude: use approved pair for Backgrounds polish; replace only park day/night, verify exits and placements (especially Home above dock), check both phone sizes. See README.
+Art needed: none for the park patch.
+
 ## 2026-12-22 · Claude · Backgrounds polish
 Did: `scenery` in `data/rooms.js` (non-tappable decor from existing art: planters, chest, basket, treat jar; `roomProps.buildScenery`, wandering keeps off it) dresses the lounge, kitchen and bathroom corners; the bedroom is untouched (benchmark). The fridge moved right so the Lounge arch is clear. The bedroom's Lounge archway now has a glowing arch outline (`door.mark`). Lara has `favourites` per room (rug, window, sunbeam, flowers, fountain, carpet…) and a new `favspot` behaviour walks her there to rest in 1 to 2 existing poses. Ambience (all cheap): lantern flames breathe, soft sunbeams by day (`beams`), a few drifting dust motes (`day: 'motes'`), existing petals and fireflies kept. No park_path art exists yet (Astra's task is open), so the park is unchanged.
 Tested: 360x820 then 412x880, whole-room view (zoom 100%) of the four house rooms, favourites inside the floor and not blocked, arch visible, 0 errors, migration test passed.
