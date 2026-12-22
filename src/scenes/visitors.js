@@ -6,7 +6,7 @@ import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { friends } from '../systems/friends.js';
 import { VISITORS, MOMENTS, MOMENT_FALLBACK } from '../data/visitors.js';
-import { VISITORS as FIT } from '../data/bands.js';
+import { VISITORS as FIT } from '../data/roomFit.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 
 const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are checked

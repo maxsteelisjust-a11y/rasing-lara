@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Integrate portrait backgrounds
+Did: the 14 pictures are now `assets/rooms/<place>_day|night` (copied untouched; old square shells + circus pictures + the `portrait_rooms` inbox folder removed; manifest 609 -> 611). Engine: a room is `WORLD` 720 x 1600 (`data/camera.js`, art px x 2/3); `roomCamera.js` rewritten (zoom by width setting, default 85%, always covers the screen, follows Lara up and down, sheets can lift the room a little past the bottom); `roomBackdrop.js` lost the colour-band code, `walkBottom` is gone, `data/bands.js` became `data/roomFit.js` (exit + visitor numbers only). Data re-placed for all seven places: slots, floors, depth (0.55 at the back to 1.0 at the front), homes, lanterns, exits (house arches = edge slide + sign; bathroom keeps its left door; park circus sign at the open back arch; down signs at the bottom path), entries, digs, visitor spots, meeting spots (`meetings.js`). The circus keeps `sky` fixed evening. Cup show uses `circus_stage_night`.
+Tested: 360x820 then 412x880: all seven places by day (one sheet each), night at 360 (crossfades look right), park + circus gate at 19:00 with visitors; every exit tapped (house chain, park, circus gate, stage, back) and walked through; meeting trail runs; 0 page errors. `tools/test_save_migration.mjs` passed; `tools/trace_assets.mjs --check`: 381 images load, 0 404s, no game errors (its meeting auto-tap now clicks the paw mark by code, because the camera drifts and a real click never saw it as stable; Mahito + Pomni/Jax trails verified to the end).
+Open: new games start at Zoom 85% but an existing save keeps its old 70% until the owner moves the slider. Each room holds two 1080x2400 pictures in memory (neighbours are prefetched): watch memory on the Wave 10. Furniture spots are first placements; fine-tune after the owner sees them. Circus day art exists but is unused until the director picks clock lighting.
+For Astra: nothing; the art worked as it was.
+Art needed: none new (all seven places done; the next room briefs are the Meadow and town).
+
 ## 2026-12-22 · Claude (chat) · Tone confirmed by the owner (docs only)
 Did: recorded that swearing, crude humour and jealousy are approved, used only where it lands (a punchline, never filler); light, crude, funny, mature-but-cute. The Grinch's "mild words only" limit removed. Hard lines unchanged.
 For Claude (Code): when writing any visitor line, use VOICES.md house rules; nothing to build.

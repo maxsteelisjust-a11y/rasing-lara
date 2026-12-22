@@ -53,3 +53,6 @@
   visit only once met. Gojo at the blocked meadow gate, Mahito's paw-print trail (day 5, after a dig), Vox on the lounge TV (day 4,
   visits from the next day), Pierrot + placeholder goose at the park gate (day 3, bark minigame). "!" marks a due meeting; each plays once,
   waits if missed, first heart + coins, home pinned on the Map (Prank Burrow teleports). Pomni, Jax, circus = locked data. Save v16.
+- Dialogue heads (21 Dec 2026, Claude): Astra's 18 pixel heads (`visitors/head_<id>_<neutral|happy|annoyed>`, 128 px, one crop per
+  visitor so faces don't jump) in the talk panel: mood per kind of line (`MOODS` in data/visitors.js), per-line `[mood]` tag, meeting
+  steps take `mood`; neutral fallback, then the portrait. Friends page shows the heads (locked visitors as a dark silhouette).

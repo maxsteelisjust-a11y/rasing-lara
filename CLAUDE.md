@@ -65,7 +65,7 @@ src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, J
                       prompt, training = skill picker, cups = cup picker, dog-show or circus), cupShow + cups.css (the stage show), cardView + cards.css (one card in HTML), cardsPage (binder),
                       cardReveal (finds), dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, full screen
 src/data/             all content tables (zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
-                      minigames, praise, economy = every price/reward number, camera, bands = screen fill + exit numbers, sky, speech…)
+                      minigames, praise, economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images (python3 tools/make_manifest.py)
@@ -82,17 +82,14 @@ docs/director/       private planning notes for the Claude chat. Code, Astra and
 docs/TEAM.md          how helpers work together; docs/BOARD.md tasks, docs/LOG.md diary, docs/IDEAS.md ideas
 ART_GUIDE.md          look, palette, character-vs-world rule, how new art is made and processed
 ```
-Rooms = an empty shell pair (`<room>_shell_day` / `_night`) + furniture slots filled from data; props are sized
+Rooms = an empty portrait picture pair (`rooms/<place>_day` / `_night`, 1080x2400 shown 720 x 1600 units) + furniture slots filled from data; props are sized
 as a share of Lara's height, never baked into the room. fx sheets are 8 frames of 96×96.
-Full-screen layout: the canvas is as tall as the screen; the camera shows ~70% of the room (Zoom slider in
-Journal → Settings, 50–100%) and only glides when Lara nears a screen edge. Hold a piece of furniture = Decorate.
+Full-screen layout: the canvas is as tall as the screen; the camera shows ~85% of the room's width (Zoom slider in
+Journal → Settings, 50–100%), glides sideways when Lara nears a screen edge and follows her up and down. Hold a piece of furniture = Decorate.
 Accessories: only pastel pieces that match Light Lara (the dark collars collar0–11 were removed from the assets).
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Dialogue heads (21 Dec 2026, Claude): Astra's 18 pixel heads (`visitors/head_<id>_<neutral|happy|annoyed>`, 128 px, one crop per
-  visitor so faces don't jump) in the talk panel: mood per kind of line (`MOODS` in data/visitors.js), per-line `[mood]` tag, meeting
-  steps take `mood`; neutral fallback, then the portrait. Friends page shows the heads (locked visitors as a dark silhouette).
 - Visitor poses (21 Dec 2026, Claude): Astra's Tier 1 sheets processed (Pomni, Jax, SMG4: 18 poses each, one pixel scale, `standScale`), poses shown
   by kind of line (`MOMENTS` in data/visitors.js). **SMG4 added as data**: visitor, "park buffers" meeting (day 6 + 2 digs), Edit Bay home, Legendary card, plush (basket). Tier 2 sheets still to process.
 - Tier 2 + heads + E4b art (21 Dec 2026, Claude): Gojo/Mahito/Vox/Pierrot got their 6 extra poses each, all seven visitors the `surprised` + `shy` heads (`[surprised]`/`[shy]`/`[sad]` tags);
@@ -110,8 +107,11 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Cleanup removal (21 Dec 2026, Claude): owner approved, so **63 images + 6 inbox folders are gone** (git history keeps them): 5 processed inbox folders, `park_priority/`,
   A1 (28: dark collars, old room paintings…) and A2 without `items/` (35: old pixel furniture, early park sketches, old need icons, old Vox/Mahito sprites). Kept: all `items/`
   pictures (future toys/foods), F (decor stock), B (later stages), `moonlit_circus_approaches/`. Manifest 672 → 609 images; trace: same 379 images load, 0 404s, no errors.
-- Screen fill + exits (21 Dec 2026, Claude): **tall-phone bands filled, exits easier.** Numbers in `data/bands.js`. Sky above / soft floor below now follow the art's own edge colours
-  (`roomBackdrop.js`, no stretching); the lower band is walkable floor (`Room.walkBottom`, never under the dock). Visitors drawn at 70%, park spots respaced, park home moved down so Lara stays visible.
-  Exits: pulsing glow + drifting arrows, door sparkle, 132x96 tap area, edge labels pinned inside the screen edge, brighter when she is near, fade when over her or her bubble; Map shows "📍 You are here". Tested 360x820 + 412x880.
+- Screen fill + exits (21 Dec 2026, Claude): visitors drawn at 70%, park spots respaced; exits got a pulsing glow + drifting arrows, door sparkle, 132x96 tap area, edge labels pinned inside the screen edge,
+  brighter when she is near, faded when over her or her bubble; Map shows "📍 You are here". Numbers in `data/roomFit.js`. (Its sky/floor bands were replaced by the portrait art below.)
+- Portrait backgrounds (22 Dec 2026, Claude): **all seven places use Astra's 1080x2400 day/night pictures** (`rooms/<place>_day|night`, old square shells deleted). A room is now `WORLD` 720 x 1600 units (`data/camera.js`; art px x 2/3):
+  the camera zooms to the width setting (default 85%), follows Lara up and down, and always covers the screen (no bands). Slots, floors, depth, exits, entries, digs, visitor spots, meeting spots and glows re-placed in
+  `data/rooms.js`, `zones.js`, `visitors.js`, `meetings.js`. Lounge/kitchen/bedroom edges are open arches (edge slide + a sign); bathroom keeps its left door; the park circus sign is at the open back arch.
+  The circus keeps its fixed evening light (`sky`). Lara is 216 units tall at the front, 119 at the back (docs/ROOM_LAYOUT.md). Tested 360x820 + 412x880, save v17 unchanged.
 - Next (roadmap, DESIGN §15): the approved extras in DESIGN §18 (art first), card duels; circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

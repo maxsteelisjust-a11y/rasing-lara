@@ -1,12 +1,9 @@
-// Room camera: zooms the square room so a set share of it fits the phone (Zoom slider in Settings, eased
-// smoothly), stays still while Lara is near the middle and glides along once she nears a screen edge, and
-// lifts the room when a sheet covers her. No drag-to-look: the camera always belongs to Lara.
+// Room camera: the room is a tall portrait picture (WORLD in data/camera.js). It zooms so a set share of the room's width fits
+// the phone (Zoom slider in Settings, eased smoothly, never so far out that the picture stops covering the screen), glides
+// sideways once Lara nears a screen edge and follows her up and down the floor, and lifts the room when a sheet covers her.
+// No drag-to-look: the camera always belongs to Lara.
 import { state } from '../core/state.js';
-import { ZOOM, FOLLOW } from '../data/camera.js';
-
-const HUD_TUCK = 0.55;     // share of the HUD height the room may slide under
-const DOCK_TUCK = 0.6;     // same for the bottom dock
-const ROOM = 720;          // rooms are 720×720 world units
+import { ZOOM, FOLLOW, WORLD } from '../data/camera.js';
 
 export class RoomCamera {
   constructor(scene, target) {
@@ -18,40 +15,34 @@ export class RoomCamera {
     this.fit();
     this.x = this.clampX(target.x);
     this.goalX = this.x;
+    this.cy = this.clampY(this.lookY());
     this.apply();
   }
 
   /** Game pixels per CSS pixel (the canvas is scaled to fit the screen). */
   k() { return this.scene.scale.height / (this.scene.scale.displaySize.height || this.scene.scale.height); }
 
-  /** The zoom the setting asks for (eased to in update), from the screen shape and the top bar / dock sizes. */
+  /** The zoom the setting asks for (eased to in update), never less than what makes the picture cover the screen. */
   fit() {
-    const H = this.scene.scale.height, W = this.scene.scale.width, k = this.k();
-    this.top = (document.getElementById('hud')?.offsetHeight || 0) * k * HUD_TUCK;
-    this.bottom = H - (document.getElementById('dock')?.offsetHeight || 0) * k * DOCK_TUCK;
+    const H = this.scene.scale.height, W = this.scene.scale.width;
     const view = Phaser.Math.Clamp((Number(state.settings.zoom) || ZOOM.default) + (this.scene.room.wider || 0), ZOOM.min, ZOOM.max);
-    // Show `view` of the room's width, but never so close that the floor slips under the dock.
-    this.goalZoom = Phaser.Math.Clamp(W / (ROOM * view), 1, this.bottom / ROOM);
-    this.setZoom(this.zoom ?? this.goalZoom);   // new top bar / dock / screen sizes apply at once; zoom eases in update
+    this.goalZoom = Math.max(W / (WORLD.w * view), W / WORLD.w, H / WORLD.h);
+    this.zoom = this.zoom ?? this.goalZoom;   // new screen sizes apply at once; zoom eases in update
     if (this.x !== undefined) { this.x = this.clampX(this.x); this.goalX = this.clampX(this.goalX); }
   }
 
-  /** Use a zoom now: the room sits between the top bar and the dock, spare height split into wall and floor. */
-  setZoom(z) {
-    const H = this.scene.scale.height;
-    this.zoom = z;
-    const spare = (this.bottom - this.top) - ROOM * z;
-    const roomBottom = spare > 0 ? this.bottom - spare * FOLLOW.below : this.bottom;
-    this.cy = (H / 2 - (roomBottom - ROOM * z)) / z;
-  }
-
-  /** The room y shown just above the dock (the lowest point she can be seen standing at). */
-  worldBottom() { return this.cy + (this.bottom - this.scene.scale.height / 2) / this.zoom; }
-
-  /** Half the visible room width, in room units. */
+  /** Half the visible room width / height, in room units. */
   half() { return this.scene.scale.width / 2 / this.zoom; }
+  halfH() { return this.scene.scale.height / 2 / this.zoom; }
 
-  clampX(x) { const h = this.half(); return h >= ROOM / 2 ? ROOM / 2 : Phaser.Math.Clamp(x, h, ROOM - h); }
+  clampX(x) { const h = this.half(); return h >= WORLD.w / 2 ? WORLD.w / 2 : Phaser.Math.Clamp(x, h, WORLD.w - h); }
+  clampY(y) { const h = this.halfH(); return h >= WORLD.h / 2 ? WORLD.h / 2 : Phaser.Math.Clamp(y, h, WORLD.h - h); }
+
+  /** A sheet may lift the room until the camera looks FOLLOW.overshoot past the bottom of the picture, no further. */
+  lowestY(y) { return this.halfH() >= WORLD.h / 2 ? WORLD.h / 2 : Math.min(y, WORLD.h - this.halfH() + FOLLOW.overshoot); }
+
+  /** Where the camera wants to look: Lara (or the focus spot) sits a little below the middle of the screen. */
+  lookY() { return (this.focus || this.target).y - this.halfH() * FOLLOW.lift; }
 
   /** Glide back so Lara is in the middle (after showing a spot). */
   recenter() { this.goalX = this.clampX(this.target.x); }
@@ -63,10 +54,10 @@ export class RoomCamera {
 
   update(dt) {
     if (Math.abs(this.goalZoom - this.zoom) > 0.0005) {
-      this.setZoom(this.zoom + (this.goalZoom - this.zoom) * Math.min(1, dt / ZOOM.glideMs));
+      this.zoom += (this.goalZoom - this.zoom) * Math.min(1, dt / ZOOM.glideMs);
       this.goalX = this.clampX(this.goalX);
     }
-    // Dead zone: only follow once Lara walks into the band near either screen edge.
+    // Dead zone: only follow sideways once Lara walks into the band near either screen edge.
     const h = this.half(), reach = h * (1 - 2 * FOLLOW.edge);
     const lx = this.target.x;
     if (this.focus) this.goalX = this.focus.x;
@@ -79,16 +70,17 @@ export class RoomCamera {
     if (this.cover?.isConnected) {
       const H = this.scene.scale.height, k = this.k();
       const sheetTop = (this.cover.getBoundingClientRect().top - this.scene.game.canvas.getBoundingClientRect().top) * k;
-      const feet = ((this.focus || this.target).y - this.cy) * this.zoom + H / 2;
+      const feet = ((this.focus || this.target).y - (this.cy - this.shift)) * this.zoom + H / 2;
       want = Math.max(0, (feet - (sheetTop - 24 * k)) / this.zoom);
     }
     this.shift += (want - this.shift) * Math.min(1, dt / 250);
+    this.cy += (this.lowestY(this.clampY(this.lookY()) + this.shift) - this.cy) * Math.min(1, dt / FOLLOW.glideYMs);
     this.apply();
   }
 
   apply() {
     const cam = this.scene.cameras.main;
     cam.setZoom(this.zoom);
-    cam.centerOn(this.x, this.cy + this.shift);
+    cam.centerOn(this.x, this.cy);
   }
 }

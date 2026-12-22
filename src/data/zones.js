@@ -13,7 +13,7 @@
 //   sky = { night, tint }: one fixed lighting instead of the day/night clock (the Moonlit Circus art is already lit; night only
 //     decides how much the lantern glows show).   exits other than left / right / down are tap-only: sign = where it floats,
 //     door = a doorway drawn in the art that can be tapped, spot = where she stands to go through.
-// Park art: 1024×1024 shown in the 720×720 room. Town path leaves left (y≈280), meadow path leaves right (y≈290).
+// Park art: portrait 1080×2400 shown 720×1600. Town path leaves left (y≈690), meadow path right (y≈690), the open back arch leads to the circus, the home path is at the bottom centre.
 export const ZONES = {
   park: {
     name: 'Park', icon: '🌳',
@@ -22,67 +22,66 @@ export const ZONES = {
     light: 0xfffaf2,
     slots: {
       // Training spot (E2): tap the mat = pick a lesson (ui/training.js). Kit pieces swap in Decorate.
-      train_mat:  { x: 258, y: 498, w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
-      training:   { x: 420, y: 452, default: 'train_hurdle' },
-      training2:  { type: 'training', x: 572, y: 420, default: 'train_cones' },
-      burrow:     { x: 628, y: 336, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), under the right cherry tree
+      train_mat:  { x: 250, y: 1010, w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
+      training:   { x: 440, y: 930, default: 'train_hurdle' },
+      training2:  { type: 'training', x: 590, y: 880, default: 'train_cones' },
+      burrow:     { x: 630, y: 770, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), by the right cherry tree
     },
-    lanterns: [{ x: 78, y: 120, r: 70 }, { x: 636, y: 120, r: 70 }],
-    floor: { left: 24, right: 696, top: 305, bottom: 690 },
-    depth: { top: 270, topScale: 0.6, bottom: 710, bottomScale: 1 },
-    home: { x: 360, y: 615 },
+    lanterns: [],   // no fixed lamp posts in the portrait park; night life is the fireflies
+    floor: { left: 24, right: 696, top: 690, bottom: 1430 },
+    depth: { top: 640, topScale: 0.5, bottom: 1430, bottomScale: 1.05 },
+    home: { x: 360, y: 1200 },
     wider: 0.1,
     ambient: { day: 'petals', night: 'fireflies' },
-    entries: { bedroom: { start: [360, 680], to: [360, 600] }, circus_gate: { start: [212, 346], to: [240, 420] } },
-    digs: [[560, 600], [470, 360], [320, 380], [620, 540], [330, 640]],   // where a sparkle crack can appear (one at a time)
+    entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, circus_gate: { start: [450, 650], to: [450, 790] } },
+    digs: [[560, 1180], [480, 800], [320, 860], [620, 1020], [330, 1350]],   // where a sparkle crack can appear (one at a time)
     exits: {
-      left:  { to: 'town', spot: [24, 330], label: 'Town' },
-      right: { to: 'meadow', spot: [696, 335], label: 'Meadow', gate: { skill: 'track', level: 2 } },
-      down:  { to: 'bedroom', sign: [360, 662], spot: [360, 690], label: '⌂ Home' },
-      circus: { to: 'circus_gate', sign: [212, 292], spot: [212, 352], label: '🎪 Circus' },   // appears once Pierrot is a friend (circus_gate `opens`)
+      left:  { to: 'town', spot: [24, 700], sign: [64, 720], label: 'Town' },
+      right: { to: 'meadow', spot: [696, 700], sign: [656, 720], label: 'Meadow', gate: { skill: 'track', level: 2 } },
+      down:  { to: 'bedroom', sign: [300, 1360], spot: [300, 1430], label: '⌂ Home' },
+      circus: { to: 'circus_gate', sign: [450, 620], spot: [450, 700], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
     },
   },
 
-  // Moonlit Circus, small zone (DESIGN §7.2): the Tent Gate and the Stage. Always warm evening (one picture each, no day/night
-  // pair, so `sky` is fixed). Pierrot's friendship opens it; Pomni + Jax are met here (data/meetings.js) and visit in the evening.
+  // Moonlit Circus, small zone (DESIGN §7.2): the Tent Gate and the Stage. Always warm evening (`sky` is fixed; the day and night pictures
+  // both exist, but the clock does not switch them until the director decides). Pierrot's friendship opens it; Pomni + Jax are met here (data/meetings.js) and visit in the evening.
   circus_gate: {
     name: 'Moonlit Circus', icon: '🎪', map: false,
-    day: 'rooms/circus_tent_gate', night: 'rooms/circus_tent_gate',
+    day: 'rooms/circus_gate_day', night: 'rooms/circus_gate_night',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf4dccf,
     opens: { friend: { id: 'pierrot', hearts: 2 }, text: 'Pierrot knows a place… be better friends first (2 💗)' },
     slots: {},
-    lanterns: [{ x: 241, y: 312, r: 64 }, { x: 480, y: 312, r: 64 }, { x: 360, y: 360, r: 70, soft: true }],
-    floor: { left: 40, right: 680, top: 446, bottom: 690 },
-    depth: { top: 410, topScale: 0.6, bottom: 710, bottomScale: 1 },
-    home: { x: 360, y: 580 },
+    lanterns: [{ x: 234, y: 470, r: 64 }, { x: 486, y: 470, r: 64 }, { x: 360, y: 560, r: 70, soft: true }],
+    floor: { left: 40, right: 680, top: 730, bottom: 1400 },
+    depth: { top: 700, topScale: 0.55, bottom: 1400, bottomScale: 1 },
+    home: { x: 360, y: 1180 },
     wider: 0.1,
     ambient: { night: 'fireflies' },
     entries: {
-      park:         { start: [360, 700], to: [360, 600] },
-      circus_stage: { start: [360, 452], to: [360, 520] },
+      park:         { start: [360, 1480], to: [360, 1280] },
+      circus_stage: { start: [370, 700], to: [370, 820] },
     },
     exits: {
-      stage: { to: 'circus_stage', door: { x: 360, y: 350, w: 150, h: 120 }, spot: [360, 452], label: '🎭 Stage' },
-      down:  { to: 'park', sign: [360, 666], spot: [360, 690], label: '⌂ Park' },
+      stage: { to: 'circus_stage', door: { x: 370, y: 570, w: 130, h: 200 }, spot: [370, 710], label: '🎭 Stage' },
+      down:  { to: 'park', sign: [360, 1330], spot: [360, 1400], label: '⌂ Park' },
     },
   },
   circus_stage: {
     name: 'Circus Stage', icon: '🎭', map: false,
-    day: 'rooms/circus_stage', night: 'rooms/circus_stage',
+    day: 'rooms/circus_stage_day', night: 'rooms/circus_stage_night',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf2d6c8,
     slots: {},
-    lanterns: [{ x: 155, y: 132, r: 54, soft: true }, { x: 562, y: 132, r: 54, soft: true }],
-    floor: { left: 60, right: 660, top: 440, bottom: 690 },
-    depth: { top: 420, topScale: 0.62, bottom: 710, bottomScale: 1 },
-    home: { x: 360, y: 560 },
+    lanterns: [{ x: 160, y: 430, r: 60, soft: true }, { x: 560, y: 430, r: 60, soft: true }],
+    floor: { left: 60, right: 660, top: 700, bottom: 1400 },
+    depth: { top: 680, topScale: 0.58, bottom: 1400, bottomScale: 1 },
+    home: { x: 360, y: 1150 },
     wider: 0.1,
     ambient: {},
-    entries: { circus_gate: { start: [360, 700], to: [360, 600] } },
+    entries: { circus_gate: { start: [360, 1480], to: [360, 1280] } },
     exits: {
-      down: { to: 'circus_gate', sign: [360, 666], spot: [360, 690], label: '⌂ Gate' },
+      down: { to: 'circus_gate', sign: [360, 1330], spot: [360, 1400], label: '⌂ Gate' },
     },
   },
 };
-

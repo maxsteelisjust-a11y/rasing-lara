@@ -1,11 +1,9 @@
-// Room backdrop: the empty shell's day + night art (crossfaded), wall and floor colour carried past the
-// art's edges for tall screens (day and night versions, crossfaded the same way), the day/night light over it,
-// lantern glows and ambient petals/fireflies.
+// Room backdrop: the empty shell's day + night portrait art (crossfaded; edge colour carried a little past it for the camera's
+// overshoot), the day/night light over it, lantern glows and ambient petals/fireflies.
 // Light rule: furniture and carpets are day pictures, so they get the clock's tint as it is. The shell shows
 // its night picture at night, which is already darker, so its light is the tint divided by how much darker
 // the night art is (measured once per room). That way walls, floor, rugs and props always match.
-const ROOM = 720;
-import { SKY, GROUND } from '../data/bands.js';
+import { WORLD } from '../data/camera.js';
 const GRID = 14;                       // samples per side when measuring the art
 
 export class RoomBackdrop {
@@ -14,10 +12,10 @@ export class RoomBackdrop {
     this.def = def;
     this.nightRatio = this.measureNight();
     this.edges = [def.day, def.night].map((key, i) => this.makeEdges(key, i));
-    this.dayBg = scene.add.image(ROOM / 2, ROOM / 2, def.day).setDisplaySize(ROOM, ROOM).setDepth(0);
-    this.nightBg = scene.add.image(ROOM / 2, ROOM / 2, def.night).setDisplaySize(ROOM, ROOM).setDepth(0.5);
+    this.dayBg = scene.add.image(WORLD.w / 2, WORLD.h / 2, def.day).setDisplaySize(WORLD.w, WORLD.h).setDepth(0);
+    this.nightBg = scene.add.image(WORLD.w / 2, WORLD.h / 2, def.night).setDisplaySize(WORLD.w, WORLD.h).setDepth(0.5);
     // Light over the shell and its edges (furniture and Lara get theirs as a tint, so they can sort by depth).
-    this.tint = scene.add.rectangle(ROOM / 2, ROOM / 2, ROOM, ROOM + 2400, 0xffffff)
+    this.tint = scene.add.rectangle(WORLD.w / 2, WORLD.h / 2, WORLD.w, WORLD.h + 2400, 0xffffff)
       .setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(2);
     this.glows = (def.lanterns || []).map((l) => scene.add.image(l.x, l.y, 'glow-big')
       .setScale((l.r * 2) / 128).setBlendMode(Phaser.BlendModes.ADD).setDepth(3).setData('soft', l.soft));
@@ -44,49 +42,14 @@ export class RoomBackdrop {
     return d.map((v, i) => Phaser.Math.Clamp(nt[i] / Math.max(1, v), 0.25, 1.2));
   }
 
-  /** The art's own top and bottom edge colours carry on past it, column by column, so a tall screen shows sky above and soft floor
-   *  below that match the picture (no stretching of the art itself). Two small canvases, scaled smooth; seams blend the art's edge in. */
+  /** The camera may look a little past the picture's bottom (a sheet lifting the room): carry the art's bottom and top edge colour on. */
   makeEdges(key, isNight) {
-    const sc = this.scene, src = sc.textures.get(key).getSourceImage(), k = src.width / ROOM;
-    const z = isNight ? 0.5 : 0;
-    const strip = (y, cols) => {
-      const out = [];
-      for (let i = 0; i < cols; i++) {
-        let r = 0, g = 0, b = 0, n = 0;
-        const x0 = (i / cols) * ROOM, x1 = ((i + 1) / cols) * ROOM;
-        for (let x = x0 + 4; x < x1; x += Math.max(4, (x1 - x0) / 3)) for (const dy of [0, 10, 20, 30, 40]) {
-          const c = sc.textures.getPixel(Math.min(src.width - 1, Math.round(x * k)), Math.round(Phaser.Math.Clamp(y + dy * (y < 100 ? 1 : -1), 0, ROOM - 1) * k), key);
-          if (!c) continue; r += c.red; g += c.green; b += c.blue; n++;
-        }
-        out.push(n ? [r / n, g / n, b / n] : [243, 201, 216]);
-      }
-      // blur the columns (twice) so the band is soft across, not stripy
-      const soft = (a) => a.map((c, i) => c.map((_, ch) => (a[Math.max(0, i - 2)][ch] + a[Math.max(0, i - 1)][ch] * 2 + c[ch] * 3 + a[Math.min(a.length - 1, i + 1)][ch] * 2 + a[Math.min(a.length - 1, i + 2)][ch]) / 9));
-      return soft(soft(out));
-    };
-    // seam = the edge colour fading to clear (laid over the art's own edge); otherwise the band fading from the edge colour to a deeper one.
-    const band = (id, cols, y, deepen, up, seam) => {
-      if (sc.textures.exists(id)) return id;   // same art, same bands (a room's day and night can share one picture)
-      const H = 64, cv = sc.textures.createCanvas(id, cols, H), ctx = cv.getContext('2d');
-      const cs = strip(y, cols), mean = [0, 1, 2].map((ch) => cs.reduce((t, c) => t + c[ch], 0) / cs.length);
-      cs.forEach((c, i) => {
-        const grad = ctx.createLinearGradient(0, 0, 0, H), rgb = (v, a = 1) => `rgba(${v.map(Math.round)},${a})`;
-        const far = c.map((v, ch) => Math.max(0, (v * 0.5 + mean[ch] * 0.5) * (1 - deepen / 100)));
-        if (seam) { grad.addColorStop(up ? 0 : 1, rgb(c, 1)); grad.addColorStop(up ? 1 : 0, rgb(c, 0)); }
-        else { grad.addColorStop(up ? 0 : 1, rgb(far)); grad.addColorStop(up ? 1 : 0, rgb(c)); }
-        ctx.fillStyle = grad; ctx.fillRect(i, 0, 1, H);
-      });
-      cv.refresh();
-      sc.textures.get(id).setFilter(Phaser.Textures.FilterMode.LINEAR);
-      return id;
-    };
-    const id = (n) => `band-${n}:${key}`;
-    band(id('top'), SKY.columns, 2, SKY.deepen, true); band(id('bot'), GROUND.columns, ROOM - 3, GROUND.deepen, false);
-    band(id('seamtop'), SKY.columns, 2, 0, true, true); band(id('seambot'), GROUND.columns, ROOM - 3, 0, false, true);
-    const place = (n, y, h, oy, d) => sc.add.image(0, y, id(n)).setOrigin(0, oy).setDisplaySize(ROOM, h).setDepth(d + z);
+    const sc = this.scene, z = isNight ? 0.5 : 0;
+    const rgb = ([r, g, b]) => Phaser.Display.Color.GetColor(r, g, b);
+    const top = rgb(this.average(key, 0, 0.01)), bottom = rgb(this.average(key, 0.99, 1));
     return [
-      place('top', 0, 1300, 1, -1), place('bot', ROOM - 1, 1300, 0, -1),
-      place('seamtop', 0, SKY.seam, 0, 1), place('seambot', ROOM - GROUND.seam, GROUND.seam, 0, 1),
+      sc.add.rectangle(WORLD.w / 2, -600, WORLD.w, 1200, top).setDepth(-1 + z),
+      sc.add.rectangle(WORLD.w / 2, WORLD.h + 600, WORLD.w, 1200, bottom).setDepth(-1 + z),
     ];
   }
 
@@ -94,11 +57,11 @@ export class RoomBackdrop {
   makeAmbient() {
     const sc = this.scene, amb = this.def.ambient || {};
     this.petals = amb.day === 'petals' && sc.add.particles(0, 0, 'petal', {
-      x: { min: -20, max: 740 }, y: -20, lifespan: 9000, speedY: { min: 25, max: 55 }, speedX: { min: -20, max: 25 },
+      x: { min: -20, max: 740 }, y: { min: this.def.floor.top - 500, max: this.def.floor.bottom - 500 }, lifespan: 9000, speedY: { min: 25, max: 55 }, speedX: { min: -20, max: 25 },
       rotate: { start: 0, end: 360 }, scale: { min: 0.5, max: 1 }, alpha: { start: 0.9, end: 0.3 }, frequency: 900,
     }).setDepth(2002);
     this.flies = amb.night === 'fireflies' && sc.add.particles(0, 0, 'glow', {
-      x: { min: 40, max: 680 }, y: { min: 120, max: 640 }, lifespan: 4000, speed: { min: 4, max: 18 },
+      x: { min: 40, max: 680 }, y: { min: this.def.floor.top - 150, max: this.def.floor.bottom }, lifespan: 4000, speed: { min: 4, max: 18 },
       scale: { start: 0.2, end: 0.6, ease: 'Sine.easeInOut', yoyo: true }, alpha: { start: 0, end: 1, yoyo: true },
       frequency: 350, blendMode: 'ADD',
     }).setDepth(2002);

@@ -5,10 +5,10 @@ resize, convert to webp, name, file under assets/<group>/, add to manifest.js, c
 ART_GUIDE.md, then delete the source from this folder. Use what helps the game; skip what doesn't.
 Never use the DARK versions on any sheet (Light Lara only).
 
-**Waiting:** `portrait_rooms/` (14 approved portrait day/night backgrounds for all seven playable places, ready for Code integration; see its README) and `moonlit_circus_approaches/` (Lantern Lane + Willow Bridge, for the medium / full circus). Other previously staged sources are processed/removed (git history keeps them).
+**Waiting:** `moonlit_circus_approaches/` (Lantern Lane + Willow Bridge, for the medium / full circus). Other previously staged sources are processed/removed (git history keeps them).
 
-### Source staged (Portrait rooms, 22 Dec 2026, Astra)
-All 14 final high-quality WebP sources are 1080×2400; cottagecore lounge chosen by owner. Integrate one room at a time with the detailed geometry notes in `portrait_rooms/README.md`. Current room files and manifest remain untouched.
+### Processed (Portrait rooms, 22 Dec 2026, Claude)
+14 backgrounds (1080×2400 webp, copied as they were) → `rooms/<place>_day` + `rooms/<place>_night` for bedroom, lounge, kitchen, bathroom, park, circus_gate, circus_stage. The old square shells, `circus_tent_gate` and `circus_stage` pictures were removed; the source folder was deleted (git history keeps it).
 
 ### Processed (Moonlit Circus small, 21 Dec 2026, Claude)
 Tent Gate + Stage (1254 → 1024 webp) → `rooms/circus_tent_gate`, `rooms/circus_stage` (one lighting each, so day and night are the same picture);

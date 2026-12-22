@@ -8,7 +8,7 @@ import { ROOMS, SOON } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
 import { skills } from '../systems/skills.js';
 import { places } from '../systems/places.js';
-import { EXITS } from '../data/bands.js';
+import { EXITS } from '../data/roomFit.js';
 import { FONT } from '../minigames/feedback.js';
 
 const SIDES = { left: -1, right: 1 };   // any other exit (`down`, a tent door…) is tap only: a sign or doorway, no edge push

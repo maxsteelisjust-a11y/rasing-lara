@@ -58,7 +58,7 @@ export function openCupShow(skill, cupId) {
       <div class="cs-bg"></div>
       <header><button class="x" aria-label="Close">✕</button>
         ${img(trophy, 'cs-trophy')}<div><h2>${cup.name}</h2><p>${circus ? 'Three acts' : SKILLS[skill].name} · levels ${acts[0].level}–${acts[2].level}</p></div></header>
-      <div class="cs-stage"${circus ? ` style="background-image:url(${url('rooms/circus_stage')})"` : ''}>
+      <div class="cs-stage"${circus ? ` style="background-image:url(${url('rooms/circus_stage_night')})"` : ''}>
         <div class="cs-curtain l"></div><div class="cs-curtain r"></div><div class="cs-spot"></div>
         <div class="cs-judge">${SHOW.judge.head ? img(SHOW.judge.head, 'who face') : `<span class="who">${SHOW.judge.icon}</span>`}<small>${SHOW.judge.name}</small></div>
         <div class="cs-rug"></div>${laraImg(pose)}

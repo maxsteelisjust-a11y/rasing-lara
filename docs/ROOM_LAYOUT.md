@@ -23,5 +23,5 @@ Template to attach when making a room: `docs/reference/room_layout_template_1080
 3. Owner approves ("good" or "fix X").
 4. Code processes the art, then adds the zone as data (floor, depth, slots, exits, entries). Transitions stay as they are: fade between different places (`entries`), slide between neighbouring house rooms.
 
-## Open questions
-- Exact pixel height of Lara at the front and back of the floor band: ask Code to measure it from `data/zones.js` depth numbers and write it here, so Astra can keep scenery in proportion.
+## Lara's size in a room (measured by Code, 22 Dec 2026)
+Room units = art pixels × 2/3 (the 1080x2400 picture is 720 x 1600). Lara is 216 units tall at the front of the floor (art ≈ 324 px) and about 119 units at the back (0.55, art ≈ 178 px); the floor band runs about y 760–1340 units (art 1140–2010 px). Keep doors about 2× her back height (≈250 units, art 375 px) and the lawn / floor free of detail so she and the furniture read clearly. Furniture is sized as a share of her height at its spot.

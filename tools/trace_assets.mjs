@@ -250,7 +250,7 @@ for (const id of mids) {
     await ev((i) => { window.__lara.scenes.room().meetings.run(i); }, id);
     for (let t = 0; t < 60; t++) {
       await page.click('.dialogue .bubble', { timeout: 500 }).catch(() => {});
-      await page.click('.pawmark:not(.found)', { timeout: 300 }).catch(() => {});
+      await ev(() => document.querySelector('.pawmark:not(.found)')?.click());   // the mark pulses and the camera drifts, so a real click never sees it "stable"
       await page.mouse.click(206 + (t % 3) * 40, 520).catch(() => {});
       await sleep(450);
       if (t === 4) await shot(`meeting_${id}_mid`);
