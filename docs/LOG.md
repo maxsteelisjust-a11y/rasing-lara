@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Parody customers in the plan, Pierrot goes silent
+Did: replaced `docs/TOWN_PLAN.md` with the owner's new one (customers are parody townsfolk, no animals; new "Parody town" section). ART_WISHLIST batch C and DESIGN 6.1 match; DESIGN had no animal townsfolk, and the park animals of 18.2 are a separate idea, left as they are. Pierrot now says no word anywhere before quest 2: park talk, hearts, card battles, circus stage and their card are *actions* + symbols. `silent: true` in data/visitors.js, and the checker fails on a spoken word. No bakery work.
+Tested: content checker, guest test, duel test, old-save test; talked to Pierrot in the park and opened a battle at 360x820 and 412x880, 0 errors (battle, stage and card lines checked by the checker, not watched).
+For Claude (T4): the old words are in docs/VOICES.md "Pierrot's saved words", for alone-with-Lara moments from quest 2 on; public lines stay silent. The quest 2 line will need to pass the checker's silent rule. CHARACTERS §6 heart 10 ("a full sentence for the first time") no longer fits quest 2: ask the owner when T4 is built.
+For Claude (T2): customer poses are staged in `assets/incoming/bakery_customers/`.
+Art needed: none new (goose and Pierrot event poses still open).
+
 ## 2026-12-22 · Astra · Bakery customer character parodies
 Did: owner replaced generic animal townsfolk with eight non-visitor card-character parodies: Yuji, Panda, Gangle, Kinger, Niffty, Husk, Luigi (the existing leaf-cap gardener design), Tari. Owner approved the waiting sheet; staged all three moods, 24 sprites, in `assets/incoming/bakery_customers/`.
 Tested: inspected all pose sheets; checked 1344x672 RGBA PNGs with exact 4x2 336px cells, clean transparent cut lines and visible sprite heights around 287–322px (matching the 315px visitors). Art only, no in-game test.

@@ -22,7 +22,7 @@ export const CIRCUS_SHOW = {
   judge: { name: 'Pierrot', head: 'visitors/head_pierrot_happy' },
   crowd: ['🎈', '🤡', '🎠', '🐰', '🎪', '🦊', '🎈'],
   fans: ['visitors/head_pomni_happy', 'visitors/head_jax_happy'],
-  open: ['*sweeps off his hat and bows to the whole tent* 🎪', '*points at the moon, then at you… then at the rug* 🌙 ✨', '*drumroll on his knees* …Ta-da, little star!'],
+  open: ['*sweeps off his hat and bows to the whole tent* 🎪', '*points at the moon, then at you… then at the rug* 🌙 ✨', '*drumroll on his knees, then jazz hands* 🥁 ⭐'],
   round: ['*raises one finger: the first act!* ☝️', '*two fingers, a spin, a flourish* ✌️', '*the grand finale! He throws his hat in the air* 🎩'],
   after: {
     gold:   ['*falls to his knees, applauding without a sound* 👏 ✨', '*pulls a golden rosette from his sleeve* 🌟'],
@@ -30,8 +30,8 @@ export const CIRCUS_SHOW = {
     none:   ['*a gentle shake of the head, then a hug* 🤗', '*mimes "again, again!" with a grin* 🎪'],
   },
   verdict: {
-    win:    ['*lifts the cup high, then lifts Lara even higher* 🏆 ♥', '*tears of joy, mimed very loudly* 🏆 …Bravo, little star!'],
-    close:  ['*holds up one finger: just one more!* ☝️ 🌙', '*a deep, proud bow* …Almost, little star.'],
+    win:    ['*lifts the cup high, then lifts Lara even higher* 🏆 ♥', '*tears of joy, mimed very loudly* 🏆 👏'],
+    close:  ['*holds up one finger: just one more!* ☝️ 🌙', '*a deep, proud bow, one tiny pinch of air* 🤏 ⭐'],
     none:   ['*a very big hug, a very small bow* 🌙', '*points at the tent: come back tomorrow* 🎪'],
   },
 };

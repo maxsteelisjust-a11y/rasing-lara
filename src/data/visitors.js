@@ -127,24 +127,25 @@ export const VISITORS = {
     quests: [],
   },
   pierrot: {
-    name: 'Pierrot', zone: 'park', hours: [17 * 60, 22 * 60], spot: [474, 1220], size: 1.9,
+    name: 'Pierrot', silent: true, zone: 'park',   // silent: actions and picture symbols only until quest 2 (docs/VOICES.md)
+    hours: [17 * 60, 22 * 60], spot: [474, 1220], size: 1.9,
     portrait: 'visitors/friend58_pierrot', head: 'visitors/head_pierrot', bubble: '#ffe8ee',
     sprites: { idle: 'visitors/pierrot', sulk: 'visitors/pierrot_sulk', shy: 'visitors/pierrot_shy', surprised: 'visitors/pierrot_surprised', liked: 'visitors/pierrot_liked', disliked: 'visitors/pierrot_disliked', sit: 'visitors/pierrot_sit', wave: 'visitors/pierrot_bow', celebrate: 'visitors/pierrot_juggle', gift: 'visitors/pierrot_offer_gift', bye: 'visitors/pierrot_farewell' },
     likes: ['berries', 'biscuit', 'honey'], dislikes: ['chicken', 'carrot'],
     lines: {
-      greet: ['*appears behind you without a sound, tips his hat* …Little star.', '*bows very low, never once looking away* 🌸 ♥', '*counts your paws, relieved all four came back* …Good. ✨'],
-      chat: ['*juggles three balls, then four, watching only you* 🎈🎈🎈', '…Stay. *pats the ground beside him* 🌙', '*mimes a dog chasing its tail, then points at you* 🐶 ♥', '*offers a pretend flower, then a real one* 🌸 …Only yours.', '*winds an invisible music box, gives you the handle* 🎵', '*steps between you and the others, smiling* …Only me? 💢', '*draws your picture in the air, then guards it* ✨'],
-      again: ['*bows, and stays bowed until you leave* …Tomorrow. 🌙'],
-      liked: ['*presses the gift to his heart, eyes shining* ♥ ♥', 'For me? …I will keep it forever. Forever.', '*shows it to everyone else, very smug* …Mine. ♥'],
+      greet: ['*appears behind you without a sound, tips his hat* 🎩 ⭐', '*bows very low, never once looking away* 🌸 ♥', '*counts your paws, relieved all four came back* ✨'],
+      chat: ['*juggles three balls, then four, watching only you* 🎈🎈🎈', '*pats the ground beside him* 🌙', '*mimes a dog chasing its tail, then points at you* 🐶 ♥', '*offers a pretend flower, then a real one* 🌸', '*winds an invisible music box, gives you the handle* 🎵', '*steps between you and the others, smiling* 💢 ❓', '*draws your picture in the air, then guards it* ✨'],
+      again: ['*bows, and stays bowed until you leave* 🌙'],
+      liked: ['*presses the gift to his heart, eyes shining* ♥ ♥', '*holds it, looks at you, holds it tighter* 🎁 ♾️', '*shows it to everyone else, very smug* ♥'],
       ok: ['*bows, hides it somewhere only he knows* 🌸'],
-      disliked: ['*a tiny hurt frown, forgives you instantly* …Mm.', '*pretends it weighs a ton, smiling too hard* 💦'],
+      disliked: ['*a tiny hurt frown, forgives you instantly* 🥺 ♥', '*pretends it weighs a ton, smiling too hard* 💦'],
       giftAgain: ['*shakes his head, then offers one back to you* 🌙'],
-      bye: ['*a long, slow bow, watching until you’re gone* 🌙 ✨', 'Goodnight, little star. …I will be right here.', '*still waving long after you turn around* 👋 …Soon?'],
+      bye: ['*a long, slow bow, watching until you’re gone* 🌙 ✨', '*tucks an invisible blanket, then sits to wait* 🌙 ⭐', '*still waving long after you turn around* 👋 ❓'],
       away: ['Pierrot comes to the park in the evening.'],
     },
     hearts: {
       2: { lines: ['*leaves one flower by your paws, then eleven more* 🌸', '*hands you a card with a flourish* ✨'], reward: { card: 'caine' } },
-      4: { lines: ['*a juggling show with one seat: yours* 🎈 ✨', '*presents his own card, suddenly nervous* …Keep me? ♥'], reward: { card: 'pierrot' } },
+      4: { lines: ['*a juggling show with one seat: yours* 🎈 ✨', '*presents his own card, suddenly nervous* 🃏 ♥ ❓'], reward: { card: 'pierrot' } },
     },
     quests: [   // silent in public: his quest is all pantomime (his first spoken words come in quest 2, T4)
       { id: 'pierrot_flyers', title: 'Lost flyers', after: 'pierrot',

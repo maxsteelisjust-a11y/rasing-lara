@@ -64,7 +64,7 @@ One function decides it for the street, the shifts, the stock and the events: `g
 | Vox | 3 | 3 | 18 to 21 | adverts and the Premium rack |
 
 - Town hours never overlap that visitor's park or circus hours, so nobody is in two places.
-- Until friends qualify, customers are **townsfolk**: bunny, hedgehog, duckling, fox. They are the same animals already approved as park friends (DESIGN 18.2), so the art is used twice.
+- Until friends qualify, customers are **parody townsfolk**: the card characters who are not visitors (table below). They are never official visitors: no friendship, hearts or visits, so the guest rule does not lock them. No animal townsfolk.
 - At most 2 visitors in one shift.
 - **Lines too:** a line that names another visitor needs `needs: '<id>'` and is skipped until that one is met. Two lines leak today: Mahito's chat names Gojo, SMG4's chat names Vox.
 - Stock, recipes and signs that belong to a visitor stay hidden until that visitor qualifies.
@@ -86,7 +86,7 @@ Stars: right tray = 2, plus a good touch = 3, wrong tray = 1. Always paid, never
 ### Every regular changes the round
 | Customer | Twist |
 |---|---|
-| Townsfolk | plain picture orders, teach the basics |
+| Parody townsfolk | one running gag each (see Parody town) |
 | **Pierrot** | mimes his order in symbols. Pays with a flower and a coin |
 | **Gojo** | adds "and one more" after the tray is done, twice. Best tips |
 | **Mahito** | orders a shape, not a food. The cake wriggles: hold it still |
@@ -216,7 +216,7 @@ New quest needs: `find`, `serve`, `craft`, `shifts`, plus `hearts` as a gate. Th
 Help wanted paper (no words) · open/closed plaque · 5-star plaque, empty and filled star · service bell · tray · bases: bun, tart, mochi, pizza bread, moon cake · toppings: berry, cream, honey, star sprinkles, pumpkin · 7 signature treats · tomato, cheese, noodles · pizza, spaghetti, ramen dishes · flyer · plaster.
 
 **Batch C: who is there** (transparent)
-Bunny, hedgehog, duckling, fox: waiting, happy, grumpy (12). Goose: charging, stealing bread, caught, paying (4). Pierrot: holding flyers, admiring his plaster (2).
+Parody customers wave 1 (Yuji, Panda, Gangle, Kinger, Niffty, Husk, Luigi, Tari): waiting, happy, grumpy (24). Goose: charging, stealing bread, caught, paying (4). Pierrot: holding flyers, admiring his plaster (2).
 
 **Batch D: stock** (transparent)
 The 13 clothes, 4 toys and 3 home pieces in section 6, the Premium Bow, the baker's cap, and the Goose Attack card picture.
@@ -243,3 +243,19 @@ Each step is playable on its own. New content stays `off` until its art and its 
 
 ## Sources and confidence
 Pierrot: The Freak Circus fan wikis, TV Tropes and walkthroughs (high on the first meeting, the plaster and the silence). Gojo: official fanbook facts repeated by several sites (high). Mahito: fan profile citing the fanbook (medium to high). Pomni and Jax: episode 4, "Fast Food Masquerade", listings and a recap (high on the shift, medium on the jokes). Vox: Wikipedia and fan wiki (high on personality). SMG4: IMDb episode list, TV Tropes, a fan encyclopedia (medium). All sample lines are original.
+
+## Parody town (owner, 22 Dec 2026)
+The town is a heavy, affectionate parody of the fandoms, seen through Lara's cosy world. Customers, signs, orders and gags should all wink at their source, in original short lines (never quoted from the shows), kid-safe, and true to each personality.
+
+| Wave | Customer | Bakery gag |
+| --- | --- | --- |
+| 1 | Yuji | orders far too much, thanks Lara every time |
+| 1 | Panda | insists he is a perfectly normal customer |
+| 1 | Gangle | happy mask on until her order goes wrong |
+| 1 | Kinger | hides under the counter, then gives oddly wise advice |
+| 1 | Niffty | cleans the counter while waiting |
+| 1 | Husk | grumbles, wants warm milk, secretly tips well |
+| 1 | Luigi | scared of the oven, very polite |
+| 1 | Tari | gets happily distracted by the little duck on the shelf |
+| 2 | Megumi, Toge, Ragatha, Zooble, Caine, Charlie, Vaggie, Alastor, Meggy | to be written when their art is made |
+

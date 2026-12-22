@@ -31,7 +31,7 @@ const { guests } = await load('src/systems/guests.js');
 const { state, freshState, replaceState } = await load('src/core/state.js');
 const { ZONES } = await load('src/data/zones.js');
 const { CUPS } = await load('src/data/cups.js');
-const { CIRCUS_CUPS } = await load('src/data/circusCups.js');
+const { CIRCUS_CUPS, CIRCUS_SHOW } = await load('src/data/circusCups.js');
 const { ACCESSORIES } = await load('src/data/accessories.js');
 const { FURNITURE } = await load('src/data/furniture.js');
 const { SKILLS, TIERS } = await load('src/data/skills.js');
@@ -198,6 +198,15 @@ for (let day = 1; day <= 30; day++) for (let m = 0; m < 24 * 60; m += 30) {
 for (const [id, m] of Object.entries(MEETINGS)) if (m.trigger.zone && TOWN.includes(m.trigger.zone) && m.who !== 'pierrot') err(`meeting ${id}: only Pierrot may first appear in town`);
 
 // A line that names another visitor waits until Lara has met them (`needs`), unless the speaker can only be met after them.
+// Silent visitors (Pierrot): outside *actions* a line holds picture symbols only, never a word. Their hint and `away` line are narration.
+for (const [vid, v] of liveEntries(VISITORS)) {
+  if (!v.silent) continue;
+  const { away, ...pools } = v.lines;
+  const said = [...Object.values(pools).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.nudge].filter(Boolean)),
+    ...Object.values(BANTER[vid] || {}).flat(), ...(MOMENTS[vid]?.lines || []), ...(CIRCUS_SHOW.judge.name === v.name ? [CIRCUS_SHOW.open, CIRCUS_SHOW.round, ...Object.values(CIRCUS_SHOW.after), ...Object.values(CIRCUS_SHOW.verdict)].flat() : [])];
+  for (const l of said.map((x) => x.text ?? x)) if (/\p{L}/u.test(l.replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`silent visitor ${vid} speaks: "${l}"`);
+}
+
 const NAMES = { gojo: /\bGojo\b/, mahito: /\bMahito\b/, vox: /\bVox\b/, pierrot: /\bPierrot\b/, smg4: /\bSMG4\b/, pomni: /\bPomni\b/, jax: /\bJax\b/, grinch: /\bGrinch\b/, max: /\bMax\b/ };
 for (const id of Object.keys(VISITORS)) if (!NAMES[id]) err(`visitor ${id} has no name pattern in the line-leak check (tools/check_content.mjs)`);
 /** Everyone Lara is sure to know once she knows `who`: their meeting partner and whoever their meeting waits for. */

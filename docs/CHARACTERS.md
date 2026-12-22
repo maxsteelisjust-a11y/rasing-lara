@@ -127,7 +127,8 @@ devoted**. In canon he becomes fixated on the person who defended him; here that
 is**, stares with that wide grin, hates it when she leaves, and gets **visibly jealous** when another visitor is near her (the grin
 stays, the eyes slide sideways, a ball drops). It is played as dark comedy and creepy-cute, never menacing: he gives gifts constantly,
 tries to make her stay ("Stay."), and acts like she is his whole audience. He speaks in **pantomime**: bubbles with small picture
-symbols (flower, heart, ball, moon) plus one or two soft words. Juggling, balloon animals, puppet stories.
+symbols (flower, heart, ball, moon), and only when alone with Lara a few soft words (none before quest 2). Juggling, balloon
+animals, puppet stories.
 **Voice:** almost none. Bows, tips hat, mimes. When he does speak it is soft, formal, a little old-fashioned, and a bit too
 sincere ("Stay." "Only me?" "…Mine?" said hopefully, once in a while). Calls her "little star". Silence is a feature: it makes his
 rare words land.

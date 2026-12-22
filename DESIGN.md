@@ -230,6 +230,7 @@ the **Curio Shop** gives dig finds a use. Later updates are new recipes, stock a
 - **Opens** on game day 3 with Sit / Wait / Paw level 1. The park sign is always there: "Town. Dogs must know Sit. Geese banned."
 - **Nobody appears before they are earned** (TOWN_PLAN §4): one rule, `systems/guests.js` + `data/guests.js` (met, hearts, bakery
   stars, town hours that never meet their park or circus hours, at most 2 in a shift). A line naming a friend waits until they are met.
+- **Customers** are parody townsfolk: the card characters who are not visitors, not animals (TOWN_PLAN "Parody town").
 - **Built (T1):** the street (bakery, Bow Shop, the shuttered third shop, the park path on the right), Pierrot's scene, his quest 1
   (find 4 flyers), the guest rule. The shops cannot be tapped yet.
 - **Next:** T2 the bakery job, stars, the Help wanted sign and money; T3 Bow Shop + Curio Shop; T4 regulars' twists, quests,
