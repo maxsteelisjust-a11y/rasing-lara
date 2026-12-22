@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Sharper visitor lines + battle words
+Did: every visitor's lines rewritten sharper (meetings and quests too); Mahito is now the smiling puppet master who shapes souls. Duels read as a normal card battle: attack, hit, knocked out, Sudden Death, Stunned, Tough; hero power Good Girl!, Warm Cuddle = That's My Girl!, Daddy's Warm Hug = Daddy's Got You, the free mat = Cosy quilt. Daddy cheers in a small bubble on a knockout, a big hit and a Legendary (once a turn, words = `CHEER` in `data/duels.js`). C8 Duo + Gift icons in. Names and words only: no rule, number, id or save change. Christmas stays off (its lines were touched up).
+Tested: duel test, content checker, meeting lines under 13 words; three practice duels each at 360x820 and 412x880; every visitor line fits the talk panel; 0 errors.
+Open: opponents' taunts during duels (CARDS §13 "battle banter") not built. Foes show the hero power as "a pep talk".
+Art needed: none.
+
 ## 2026-12-22 · Astra · C8 Duo and Gift duel icons
 Did: staged one transparent two-icon atlas in `assets/incoming/duel_polish/`, with cell mapping and matching pastel finish. Left linked hearts = Duo; right bow-tied present = Gift.
 Tested: verified 512x256 RGBA PNG, two 256x256 cells and fully transparent cut line; art-only, no in-game test.

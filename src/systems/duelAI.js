@@ -4,7 +4,7 @@
 // chooseMove() with the best level is also Lara's Hint button.
 const W = { hero: 1, foeHero: 1.15, power: 1.3, heart: 0.75, body: 0.8, card: 0.9 };   // what a Heart, a Power, a friend, a card in hand is worth
 
-/** How good the table is for `side` once this turn's pillow fight is over (higher = better). */
+/** How good the table is for `side` once this turn's battle is over (higher = better). */
 function score(duel, side) {
   const d = duel.copy();
   d.endTurn();

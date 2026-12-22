@@ -282,7 +282,7 @@ Swap needs two enemy friends. Any number of Gifts on one friend; they leave with
 - **Battle words (owner 22 Dec 2026, replaces the pillow-fight / sleepover wording everywhere above):** too soft. It is a normal **card battle**: friends
   *attack / hit*, 0 Hearts = **knocked out**, late-game drain = **Sudden Death**, Sleepy = **Stunned**, Fluffy = **Tough**. Lara loves praise: the hero power
   Cuddle becomes **Good Girl!**, the Warm Cuddle move becomes **That's My Girl!**, and Daddy cheers her on big moments (`data/praise.js` style). Zoomies stays.
-  Only names and text change: ids, numbers, rules and art stay.
+  Only names and text change: ids, numbers, rules and art stay. **Built 22 Dec 2026:** all player text is in `TALK`, `CHEER`, `WORDS`, `POWERS` (ids unchanged); foes show the hero power as "a pep talk"; Daddy’s Warm Hug became Daddy’s Got You.
 
 **Table mats and duel art (BUILT 22 Dec 2026):** `MATS` in `data/duels.js` = five mats: the free pillow quilt, and Blossom yard (Gojo or Mahito), Hotel lounge (Vox), Big top (Pomni or Jax), Edit studio (SMG4). The pick is saved (`settings.duelMat`, save v20) and changes looks only, never rules. `win` is data only: the test duel offers all five.
 **B2 must add:** remember which visitors Lara has beaten, lock the other mats until then, and tell the player when one is won. The 12 duel pictures are `ICONS` + `MARKS` (a sign written in a duel line is drawn as its picture). Duo and Gift marks are still emoji (no picture yet).

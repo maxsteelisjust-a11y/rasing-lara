@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Processed 22 Dec 2026 (Claude):** `duel_polish/` → `ui/duel_duo`, `ui/duel_gift` (96 px).
+
 **Processed 22 Dec 2026 (Claude):** `duel_art/` → `mats/<id>` (810×1800) + `<id>_thumb` (the top scene), `cards/art_<id>` (5 Move/Gift pictures), `ui/duel_<name>` (12 icons, trimmed, 96 px; the burst 160 px).
 
 **Processed 22 Dec 2026 (Claude):** `card_characters1/` + `card_characters2/` (17 character card pictures, already 512×512) → `cards/art_<id>`; the 8 animal card pictures were removed.

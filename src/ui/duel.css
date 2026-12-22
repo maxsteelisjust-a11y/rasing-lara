@@ -1,4 +1,4 @@
-/* The duel screen (ui/duel.js): a moonlit sleepover on a table mat (a picture with props round its edges and a calm middle). Everything written sits on a soft cream patch
+/* The duel screen (ui/duel.js): a card battle on a table mat (a picture with props round its edges and a calm middle). Everything written sits on a soft cream patch
    (--du-paper) so it reads on any mat. The empty strips above and below (--du-top, --du-bot) let the mat's props show on tall phones and give way first on short ones.
    Lanes take the height that is left, so it fits any phone. */
 .duel{--du-paper:#fff9f4e8;--du-top:clamp(6px,calc(100dvh - 700px),11dvh);--du-bot:clamp(8px,calc(100dvh - 750px),56px);
@@ -22,7 +22,10 @@
 .du-hero>.face{width:100%;height:100%;object-fit:contain;border-radius:15px}
 .du-hero>b{position:absolute;right:-8px;bottom:-6px;background:#fff;border:2px solid var(--rose);border-radius:12px;font-size:14px;line-height:1;padding:3px 5px;white-space:nowrap}
 .du-hero i{font-style:normal;font-size:12px}
-.du-me{background:var(--du-paper);border-radius:20px;padding:3px 5px 3px 3px}
+.du-me{position:relative;background:var(--du-paper);border-radius:20px;padding:3px 5px 3px 3px}
+/* Daddy's cheer: a lilac bubble just above Lara's row, gone by itself */
+.du-cheer{position:absolute;z-index:7;left:2px;bottom:calc(100% - 4px);margin:0;padding:6px 12px;border:2px solid #b497e6;border-radius:16px 16px 16px 4px;background:#efe6fb;font-weight:800;font-size:14px;line-height:1.2;white-space:nowrap;box-shadow:0 3px 10px #5b3a8a33;pointer-events:none;animation:ducheer 1.7s ease-out forwards}
+.du-cheer b{display:block;font-size:10.5px;color:#6a47a8}
 
 .du-board{flex:1;min-height:0;display:flex;flex-direction:column;padding:2px}
 .du-row{flex:1;min-height:0;display:flex;gap:8px}
@@ -34,7 +37,7 @@
 .du-friend .chips i{display:grid;place-items:center;font-style:normal;font-size:13px;width:22px;height:22px;background:#fffe;border-radius:50%}
 .du-friend .chips .du-ic{width:19px;height:19px}
 .du-friend.sleepy .card{filter:saturate(.45) brightness(1.06)}
-/* numbers big enough to read on a small card: Power on a little pillow, Hearts on a heart, the cost on a star */
+/* numbers big enough to read on a small card: Power on its badge, Hearts on a heart, the cost on a star */
 .duel .card .pw,.duel .card .ht,.duel .card .cost{display:grid;place-items:center;width:31cqw;height:31cqw;padding:0;border:0;border-radius:0;clip-path:none;z-index:2;background:var(--ic-power) center/contain no-repeat;
   font-size:19cqw;color:#3f1650;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
 .duel .card .ht{background-image:var(--ic-heart);color:#7c0f3c}
@@ -69,6 +72,7 @@
 .du-pop{position:absolute;z-index:5;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;animation:dupop .45s ease-out forwards}
 @keyframes dupop{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.25) rotate(14deg)}}
 @keyframes dufloat{0%{opacity:0;transform:translate(-50%,8px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px)}}
+@keyframes ducheer{0%{opacity:0;transform:translateY(8px) scale(.85)}12%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 @keyframes dupush{40%{transform:translateY(-18px)}}
 @keyframes dupushd{40%{transform:translateY(18px)}}
 @keyframes duhit{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}

@@ -226,7 +226,7 @@ export class Duel {
     });
   }
 
-  /** The pillow fight: the active side's friends bop, left to right (an empty lane across = the hero), then the other side's turn begins (or the duel ends). */
+  /** The battle: the active side's friends attack (`bop`), left to right (an empty lane across = the hero), then the other side's turn begins (or the duel ends). */
   endTurn() {
     if (this.over) throw new Error('the duel is over');
     return this.record(() => {
@@ -260,7 +260,7 @@ export class Duel {
     }
   }
 
-  /** From round `bedtime` on, everybody gets sleepier: both heroes lose 1 Heart, the next round 2, then 3… True when that ends the duel. */
+  /** Sudden Death (rule `bedtime`): from that round on both heroes lose 1 Heart, the next round 2, then 3… True when that ends the duel. */
   bedtime() {
     const amount = this.sides[0].turn - this.rules.bedtime + 1;
     if (!(amount > 0)) return false;
