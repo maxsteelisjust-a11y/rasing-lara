@@ -2,14 +2,14 @@
 // knows: its own hand and the table, never the next card or Lara's hand. LEVELS (data/duels.js) say how it thinks:
 //   deep = moves ahead in one turn, wide = how many lines of play it keeps in mind, slip = chance to just play something.
 // chooseMove() with the best level is also Lara's Hint button.
-const W = { hero: 1, foeHero: 1.15, power: 1.3, heart: 0.75, body: 0.8, card: 0.9 };   // what a Heart, a Power, a friend, a card in hand is worth
+const W = { hero: 1, foeHero: 1.15, power: 1.3, heart: 0.75, body: 0.8, card: 0.9, block: 2 };   // what a Heart, a Power, a friend, a card in hand, a hit that does nothing is worth
 
 /** How good the table is for `side` once this turn's battle is over (higher = better). */
 function score(duel, side) {
   const d = duel.copy();
   d.endTurn();
   if (d.over) return d.over.winner === side ? 1000 : -1000;
-  const worth = (s) => d.friends(s).reduce((n, p) => n + W.body + W.power * d.powerOf(p) + W.heart * d.at(p).heart, 0);
+  const worth = (s) => d.friends(s).reduce((n, p) => n + W.body + W.power * d.powerOf(p) + W.heart * d.at(p).heart + W.block * d.word(d.at(p), 'block'), 0);
   const me = d.sides[side], foe = d.sides[1 - side];
   return W.hero * me.heart - W.foeHero * foe.heart + worth(side) - worth(1 - side) + W.card * me.hand.length;
 }

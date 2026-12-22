@@ -7,7 +7,7 @@ import { needs } from './needs.js';
 import { wallet } from './wallet.js';
 import { friends } from './friends.js';
 import { VISITORS } from '../data/visitors.js';
-import { FOES, STEPS, FOE_HEARTS } from '../data/duelFoes.js';
+import { FOES, FOE_HEARTS, stepsOf } from '../data/duelFoes.js';
 import { LARA_HEARTS, MATS, POWERS } from '../data/duels.js';
 import { ECONOMY } from '../data/economy.js';
 
@@ -25,7 +25,7 @@ export const battles = {
     return !this.lessonDone() ? 'lesson' : friends.hearts(id) < FOE_HEARTS ? 'hearts' : null;
   },
   /** The three steps: open = may be picked, beaten = done already. */
-  steps(id) { const { best } = this.of(id); return STEPS.map((s, i) => ({ ...s, i, open: i <= best, beaten: i < best })); },
+  steps(id) { const { best } = this.of(id); return stepsOf(id).map((s, i) => ({ ...s, i, open: i <= best, beaten: i < best })); },
 
   /** Lara's Hearts: her age, plus the care bonus when none of her needs is low (never a penalty). */
   care() { const low = needs.lowest(); return { low, bonus: low ? 0 : PAY.care }; },

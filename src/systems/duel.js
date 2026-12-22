@@ -132,11 +132,12 @@ export class Duel {
     const s = this.sides[this.active], c = this.cards[s.hand[hand]];
     if (c.cost > s.stars) return 'stars';
     if (c.type === 'friend') return this.openLanes().length ? null : 'lanes';
-    return this.anyUse(this.effects(s.hand[hand], 'onPlay'), c.type === 'gift') ? null : 'target';
+    // a gift needs somebody to wear it: its first effect says who; the rest is a bonus
+    return this.anyUse(this.effects(s.hand[hand], 'onPlay').slice(0, c.type === 'gift' ? 1 : undefined)) ? null : 'target';
   }
-  anyUse(effects, needsAll = false) {
+  anyUse(effects) {
     const ch = this.choices(effects);
-    return effects.length > 0 && effects[needsAll ? 'every' : 'some']((e) => this.useful(e, ch));
+    return effects.some((e) => this.useful(e, ch));
   }
   playable() { return this.over ? [] : this.sides[this.active].hand.flatMap((id, i) => (this.blocked(i) ? [] : [i])); }
   /** 'used' | 'stars' | 'target' | null, like blocked(). */
@@ -197,8 +198,9 @@ export class Duel {
         if (s.lanes[lane]) this.toBed({ side, lane });
         s.lanes[lane] = { uid: ++this.uid, id, power: c.power, heart: c.heart, max: c.heart, turnPower: 0, words: [...(c.keywords || [])], gifts: [], isNew: true, sleepy: false };
       }
-      this.say('play', { side, id, lane });
-      if (c.type === 'gift') this.at(chosen[effects[0].target][0]).gifts.push(id);
+      const on = c.type === 'friend' ? { side, lane } : c.type === 'gift' ? chosen[effects[0].target][0] : null;      // where on the table it lands
+      this.say('play', { side, id, lane, on });
+      if (c.type === 'gift') this.at(on).gifts.push(id);
       if (c.type === 'move') s.discard.push(id);
       this.run(effects, chosen);
     });
@@ -274,6 +276,10 @@ export class Duel {
 
   bop(from, to) {
     const power = this.powerOf(from), t = this.at(to);
+    if (to.lane !== HERO && this.word(t, 'block')) {                             // Infinity: this hit does nothing, and the word is used up
+      t.words.splice(t.words.findIndex((w) => this.words[w]?.block), 1);
+      return this.say('block', { from, at: to });
+    }
     const amount = to.lane === HERO || power <= 0 ? Math.max(0, power) : Math.max(1, power - this.word(t, 'soften'));
     const extra = amount - t.heart;
     t.heart = Math.max(0, t.heart - amount);

@@ -37,10 +37,11 @@ export const ICONS = {
 export const MARKS = { '💗': 'heart', '★': 'star', '🌙': 'bedtime', '💤': 'sleepy', '💨': 'zoomies', '☁️': 'fluffy', '🐾': 'power', '💡': 'hint', '🔁': 'scoot', '💞': 'duo', '🎀': 'gift' };
 
 /** name = what Daddy reads, when it differs from the id. dash = hits the hero on arrival, whoever stands across; soften = takes this much less from a hit
- *  (never below 1); duo = extra Power beside its partner. */
+ *  (never below 1); duo = extra Power beside its partner; block = the next hit does nothing, then the word is used up. */
 export const WORDS = {
   Zoomies: { dash: true, icon: '💨', says: 'on arrival it runs past everyone and hits the hero' },
   Fluffy: { name: 'Tough', soften: 1, icon: '☁️', says: 'takes 1 less when hit' },
+  Infinity: { block: 1, icon: '🌀', says: 'the next hit on it does nothing' },
   Duo: { duo: 1, icon: '💞', says: '+1 Power while its partner is in play' },
 };
 

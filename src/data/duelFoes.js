@@ -1,6 +1,8 @@
 // The visitors as card-battle opponents (docs/CARDS.md §7, §13): data only. A visitor can be battled from FOE_HEARTS friendship hearts (systems/battles.js).
-// Each foe: power (their hero power), cards = ten cards from their own world, their Legendary among them. Everybody has the same three STEPS: beating one
-// opens the next, and Daddy may always pick an easier one again (a Starter Deck manages step 1, the later ones ask for better cards).
+// Each foe: power (their hero power), cards = ten cards from their own world, their Legendary and their world's item among them. Everybody has the same three
+// STEPS: beating one opens the next, and Daddy may always pick an easier one again (a Starter Deck manages step 1, the later ones ask for better cards).
+// hearts = their own Hearts per step, for a foe whose deck is so strong that the usual ones would be unfair. Goal with a small collection (12 finds): Clever is won
+// about half the time or better, Tricky 1 in 4 or better, for everybody.
 // What they say in a battle is in data/banter.js, what a win gives in economy.js `duels`, which table mat it wins in data/duels.js MATS.
 // A new visitor needs one entry here and one in banter.js. tools/test_duel.mjs plays them all and prints how hard each one is.
 // LESSON = the guided first battle with Gojo: lent cards, few Hearts, and a tip the first time each moment comes (ui/duelTalk.js):
@@ -12,19 +14,21 @@ export const STEPS = [
   { level: 'clever', hearts: 15 },
   { level: 'tricky', hearts: 17 },
 ];
+/** The three steps against one visitor: STEPS with their own Hearts, if they have some. */
+export const stepsOf = (id) => STEPS.map((s, i) => ({ ...s, hearts: FOES[id].hearts?.[i] ?? s.hearts }));
 
 export const FOES = {
   // Jujutsu Kaisen
-  gojo:    { power: 'moon', cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'panda', 'panda', 'gojo', 'happy_hop', 'cosy_bow'] },
-  mahito:  { power: 'cuddle', cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'toge', 'panda', 'mahito', 'happy_hop', 'cosy_bow'] },
+  gojo:    { power: 'moon', hearts: [10, 14, 15], cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'panda', 'panda', 'gojo', 'happy_hop', 'gojo_blindfold'] },
+  mahito:  { power: 'cuddle', hearts: [10, 12, 14], cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'toge', 'panda', 'mahito', 'happy_hop', 'cosy_bow'] },
   // Hazbin Hotel
-  vox:     { power: 'cuddle', cards: ['niffty', 'niffty', 'charlie', 'vaggie', 'husk', 'husk', 'alastor', 'vox', 'cosy_bow', 'cosy_bow'] },
+  vox:     { power: 'cuddle', cards: ['niffty', 'niffty', 'charlie', 'vaggie', 'husk', 'husk', 'alastor', 'vox', 'cosy_bow', 'alastor_microphone'] },
   // The Amazing Digital Circus. Pierrot has no cards of his own world, so he borrows the ringmaster and hands out presents.
-  pomni:   { power: 'cuddle', cards: ['gangle', 'gangle', 'ragatha', 'ragatha', 'kinger', 'kinger', 'pomni', 'jax', 'warm_cuddle', 'cosy_bow'] },
-  jax:     { power: 'cuddle', cards: ['gangle', 'gangle', 'zooble', 'zooble', 'ragatha', 'jax', 'pomni', 'tickle_time', 'tickle_time', 'happy_hop'] },
-  pierrot: { power: 'cuddle', cards: ['gangle', 'gangle', 'ragatha', 'kinger', 'zooble', 'caine', 'pierrot', 'cosy_bow', 'cosy_bow', 'jingle_bell'] },
+  pomni:   { power: 'cuddle', cards: ['gangle', 'gangle', 'ragatha', 'ragatha', 'kinger', 'kinger', 'pomni', 'jax', 'warm_cuddle', 'gangle_comedy_mask'] },
+  jax:     { power: 'cuddle', cards: ['gangle', 'gangle', 'zooble', 'zooble', 'ragatha', 'jax', 'pomni', 'tickle_time', 'tickle_time', 'gangle_comedy_mask'] },
+  pierrot: { power: 'cuddle', hearts: [10, 14, 15], cards: ['gangle', 'gangle', 'ragatha', 'kinger', 'zooble', 'caine', 'pierrot', 'cosy_bow', 'gangle_comedy_mask', 'jingle_bell'] },
   // SMG4
-  smg4:    { power: 'cuddle', cards: ['tari', 'tari', 'luigi', 'luigi', 'meggy', 'meggy', 'smg4', 'happy_hop', 'happy_hop', 'jingle_bell'] },
+  smg4:    { power: 'cuddle', cards: ['tari', 'tari', 'luigi', 'luigi', 'meggy', 'meggy', 'smg4', 'happy_hop', 'happy_hop', 'smg4_blue_cap'] },
 };
 
 export const LESSON = {

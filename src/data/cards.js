@@ -48,6 +48,15 @@ const MOVES_GIFTS_AND_VISITORS = {
     effects: [{ when: 'onPlay', kind: 'boost', power: 3, heart: 3, word: 'Fluffy', target: 'friend' }] },
   wishing_star:       { name: 'Wishing Star', rarity: 'epic', type: 'move', cost: 4, text: 'Draw 3.', wave: 1, source: DIG,
     effects: [{ when: 'onPlay', kind: 'draw', amount: 3 }] },
+  // World items (docs/CARDS.md §14): one famous thing from each show, with its own small power. A new world brings its item too.
+  gojo_blindfold:     { name: 'Gojo’s Blindfold', rarity: 'rare', type: 'gift', cost: 2, text: 'Friend gets +1 Power and Infinity: the next hit on it does nothing.', wave: 1, source: DIG,
+    effects: [{ when: 'onPlay', kind: 'boost', power: 1, word: 'Infinity', target: 'friend' }] },
+  alastor_microphone: { name: 'Alastor’s Microphone', rarity: 'rare', type: 'gift', cost: 2, text: 'Friend gets +1 Power, +1 Heart. An enemy friend is Stunned.', wave: 1, source: DIG,
+    effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 1, target: 'friend' }, { when: 'onPlay', kind: 'sleepy', target: 'enemy' }] },
+  gangle_comedy_mask: { name: 'Gangle’s Comedy Mask', rarity: 'rare', type: 'gift', cost: 2, text: 'Friend gets +1 Power, +2 Heart. Laughing heals Lara 2.', wave: 1, source: DIG,
+    effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 2, target: 'friend' }, { when: 'onPlay', kind: 'heal', amount: 2, target: 'lara' }] },
+  smg4_blue_cap:      { name: 'SMG4’s Blue Cap', rarity: 'rare', type: 'gift', cost: 2, text: 'Friend gets +2 Power, +1 Heart, and draw 1. “Take two!”', wave: 1, source: DIG,
+    effects: [{ when: 'onPlay', kind: 'boost', power: 2, heart: 1, target: 'friend' }, { when: 'onPlay', kind: 'draw', amount: 1 }] },
   // Legendary: never from digs or packs.
   gojo:               { name: 'Gojo', rarity: 'legendary', type: 'friend', cost: 5, power: 6, heart: 6, keywords: ['Zoomies'], text: 'Throws a sparkly orb right away.', wave: 1, source: 'Gojo’s friendship (4 hearts)' },
   moon_sprite:        { name: 'Moon Sprite', rarity: 'legendary', type: 'friend', cost: 3, power: 3, heart: 4, text: 'While in play, Lara’s hero power costs 1 less.', wave: 1, source: 'Win the Moon Cup',
