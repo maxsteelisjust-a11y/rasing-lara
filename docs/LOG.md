@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude (chat) · Second review, corrections (docs only)
+Did: save-migration test passes; `tools/trace_assets.mjs --check` hit a time limit (no result), game code is unchanged since the last tested build. Corrected my earlier voice check: gift lines that name the wrong food, Jax's quest asks for the wrong bone, 14 lines too long (list in VOICES.md, new board task). Card swap batch 1 is now 11 characters so visitor gifts never point at a missing card. Grinch gifts and quests use real food ids. WORKFLOW no longer suggests Opus Max. Director queue rewritten.
+For Claude (Code): new small task "Visitor line fixes".
+Art needed: Christmas block (tree, 3 dress-up pieces, gift box, snow) is on the wishlist, not requested yet
+
 ## 2026-12-22 · Astra · Grinch + Max visitor source art
 Did: Owner chose the How the Grinch Stole Christmas movie look. Made a soft Light-Lara adaptation (original cosy sweater/scarf for regular Grinch, red Santa outfit for Christmas only). Staged six PNGs in assets/incoming/grinch_max/: three 1254×1254 pose sheets (12 Grinch, 6 Max); 1774×887 eight-head atlas; 1254×1254 portraits/duo/Max antler sit atlas; 1774×887 two-square Legendary card art sheet. README maps every cell. Board and wishlist updated. No game code, active artwork or manifest changed.
 Tested: Counted and checked source poses visually, verified PNG dimensions, alpha channel presence and matching Git blob hashes. No in-game testing, as sources are not integrated.

@@ -10,7 +10,7 @@ One rule: **each visitor must sound like themselves in 1-2 short sentences.** Us
   Lara weak, Vox looks down on everyone, Mahito pokes and pranks, SMG4 snarks, Pierrot clings. The warmth sits underneath and grows with
   hearts. **Owner confirmed (22 Dec 2026): swearing, crude humour and jealousy are approved.** The game is light, crude and funny with a mature but cute theme: a swear is a punchline, used where it lands, not every line.
   **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, swearing is fine where it fits the
-  character (damn, hell, shit, ass; Jax, Gojo, SMG4 and Vox most, Pomni only when panicking, Pierrot never), never every line and never
+  character (damn, hell, shit, ass; Jax, Gojo, SMG4, Vox and the Grinch most, Pomni only when panicking, Pierrot never), never every line and never
   cruelly at Lara; no slurs. **Tone stays nice overall:** at least a third of any pool is plainly kind. Full rule in CHARACTERS.md golden rule 2.
 - **Lara is the audience.** Lines talk to her, name her, use a pet name, and mention what is around (the room, her
   toy, the weather, whether she looks hungry or sleepy).
@@ -22,8 +22,13 @@ One rule: **each visitor must sound like themselves in 1-2 short sentences.** Us
   `docs/reference/visitor_speech_bubbles.jpg`. Bubble tints: Pomni cream-pink, Jax lilac, Gojo ice blue, Mahito
   soft sage, Vox peach-gold, Pierrot rose, SMG4 soft aqua.
 
-## Line check (22 Dec 2026, Claude chat)
-Read every line in `src/data/visitors.js` against the character and tone rules: all fit their voices, nicknames, swearing levels (Pomni only in panic, Pierrot never) and the "a third is kind" rule. The visitors already reference each other (Vox's "that radio fella", Jax and Pomni about Pierrot, Mahito about Gojo): keep doing that. Open points: (1) five gift lines name animal cards, fix with the card swap (CARDS.md section 5); (2) Mahito, Vox and Pierrot have no hearts 6/8/10 scenes and no quest yet, and Pomni and Jax have one quest each (content to write later; follow the pools above); (3) Mahito's "Hee hee" opens about a quarter of his chat lines, thin it out when adding more; (4) a few Pomni lines run past 12 words, trim when touched.
+## Line check (22 Dec 2026, Claude chat; corrected after a second look)
+Voices, nicknames and swearing levels in `src/data/visitors.js` fit. **Rule: a gift line may only name a food if it is true for every food in that list** (the game picks a random line, it does not know which food was given).
+**Lines to fix (board task "Visitor line fixes"):**
+- Gojo disliked (carrot, chicken): two lines say "Vegetables?". Vox disliked (flour, egg): two say "Flour?". SMG4 disliked (carrot, flour): one says "A carrot?". Make them food-neutral, keep the joke and the swear.
+- Jax liked (bone, treats): "A bone biscuit. Not bad" must be food-neutral. **Jax's quest asks for "a bone biscuit" but only accepts the Chew bone** (`bone`; Bone biscuit is a different item): line and hint must say "chew bone".
+- Over 12 words: Pomni 8 lines, Jax 3, Pierrot 2, SMG4 1. Trim them.
+**Still to write later:** only Gojo has a 6-heart scene, nobody has 8 or 10. Mahito, Vox and Pierrot have no quests; Pomni and Jax have one each. Gift lines that name animal cards change with the card swap (CARDS.md section 5).
 
 ## Pomni: anxious, sweet, apologises a lot, brightens when someone is gentle
 Calls Lara "Lara". [owner]
@@ -82,7 +87,8 @@ Calls Lara "pup". Bubble tint: soft mint. Swearing allowed in his grumbles, spar
 - "Too bright. Too jingly. Why is everything so cheerful?"
 - "Max likes you. Max has terrible taste. Stay anyway."
 - Gift liked: "A gift? ...Don't watch while I open it."
-- Gift disliked: "Bells. You brought me bells. Do you hate me?"
+- Gift disliked: "Something sweet. For me. Do you hate me?"
+- Chat: "Who hung bells here? Who the hell hung bells here?"
 - Warm: "Fine. Sit here. Quietly. Like a good pup."
 - Rain: "Rain. Finally, weather that understands me."
 
