@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Visitor line fixes
+Did: text only, `src/data/visitors.js`. Gojo / Vox / SMG4 disliked lines and Pomni / Jax liked lines no longer name one food (food-neutral, jokes and swears kept). Jax's quest now asks for a **chew bone** (line and hint) to match the item it accepts. 20 lines over 12 words trimmed (Pomni 10, Jax 6, Pierrot 2, SMG4 2); meaning and voice kept. `tools/check_content.mjs` now fails on a food named in a mixed gift pool, a quest line naming the wrong food, and a spoken line over 12 words.
+Tested: checker passes, game loads with 0 errors. Still to write later: Gojo is the only one with a 6-heart scene; Mahito, Vox, Pierrot have no quests (VOICES.md).
+
 ## 2026-12-22 · Claude · Park entrance patch processed
 Did: Astra's `park_path` pair replaced `rooms/park_day|night` (same 1080x2400, same layout, so slots, exits, digs and visitor spots needed no change). Checked 360x820 + 412x880 day/night, exits flow, manifest rebuilt (611).
 

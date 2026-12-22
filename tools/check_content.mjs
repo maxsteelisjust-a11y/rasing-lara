@@ -85,8 +85,19 @@ for (const { q } of quests) if (q.need?.give) {
   const text = [...(q.ask || []), ...(q.done || []), q.hint || ''].join(' ').toLowerCase();
   for (const [fid, f] of liveEntries(FOODS)) {
     const n = f.name.toLowerCase();
-    if (fid !== q.need.give && n !== want && text.includes(n) && !want.includes(n)) note(`LINE CHECK quest ${q.id}: the text says "${f.name}" but the quest needs "${FOODS[q.need.give].name}"`);
+    if (fid !== q.need.give && n !== want && text.includes(n) && !want.includes(n)) err(`quest ${q.id}: the text says "${f.name}" but the quest needs "${FOODS[q.need.give].name}"`);
   }
+}
+
+// A gift line may name a food only if that is true for every food in its pool (the game picks a random line). Spoken lines stay short (docs/VOICES.md).
+const wordCount = (l) => l.trim().split(/\s+/).filter((w) => w !== '/').length;
+for (const [vid, v] of liveEntries(VISITORS)) {
+  const pools = { liked: v.likes, disliked: v.dislikes, ok: Object.keys(FOODS).filter((f) => !v.likes.includes(f) && !v.dislikes.includes(f)) };
+  for (const [pool, foods] of Object.entries(pools)) for (const line of v.lines[pool] || []) for (const [fid, f] of Object.entries(FOODS)) {
+    if (new RegExp(`\\b${f.name.toLowerCase()}s?\\b`).test(line.toLowerCase()) && !(foods.length === 1 && foods[0] === fid)) { err(`visitor ${vid} "${pool}" gift line names "${f.name}", but not every food in that pool is one: "${line}"`); break; }
+  }
+  const spoken = [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done])];
+  for (const l of spoken) if (wordCount(l) > 12) err(`visitor ${vid}: line is over 12 words (${wordCount(l)}): "${l}"`);
 }
 
 // ---- 4. live art exists -----------------------------------------------------------------------------------------

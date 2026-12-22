@@ -24,7 +24,7 @@ One rule: **each visitor must sound like themselves in 1-2 short sentences.** Us
 
 ## Line check (22 Dec 2026, Claude chat; corrected after a second look)
 Voices, nicknames and swearing levels in `src/data/visitors.js` fit. **Rule: a gift line may only name a food if it is true for every food in that list** (the game picks a random line, it does not know which food was given).
-**Lines to fix (board task "Visitor line fixes"):**
+**Lines to fix: DONE 22 Dec 2026 (board task "Visitor line fixes"); `tools/check_content.mjs` now fails on these three kinds of slip. What was fixed:**
 - Gojo disliked (carrot, chicken): two lines say "Vegetables?". Vox disliked (flour, egg): two say "Flour?". SMG4 disliked (carrot, flour): one says "A carrot?". Make them food-neutral, keep the joke and the swear.
 - Jax liked (bone, treats): "A bone biscuit. Not bad" must be food-neutral. **Jax's quest asks for "a bone biscuit" but only accepts the Chew bone** (`bone`; Bone biscuit is a different item): line and hint must say "chew bone".
 - Over 12 words: Pomni 8 lines, Jax 3, Pierrot 2, SMG4 1. Trim them.
