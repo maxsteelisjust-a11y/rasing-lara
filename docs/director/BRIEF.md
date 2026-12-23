@@ -41,7 +41,7 @@ Christmas is built and switched off.
 
 ## Next
 1. **Astra (claimed 23 Dec 12:13, not staged yet at 12:33; told to paint the lane without its vendor cart):** tall 1080x2400 versions of Willow Bridge and Lantern Lane (square sources in `assets/incoming/moonlit_circus_approaches/`), approval sheet first.
-2. **Code (after the art):** circus growth, scenes 1 and 2 (DESIGN 7.2): Jump-gate tutorial at the bridge, Lantern Lane with no shop (owner, 23 Dec). Its something-to-tap is not decided: ask the owner. Opus High. The same Code prompt must remove the cart from DESIGN 7.2, TOWN_PLAN (circus growth row) and ART_WISHLIST.
+2. **Code (after the art):** circus growth, scenes 1 and 2 (DESIGN 7.2): Jump-gate tutorial at the bridge, Lantern Lane with no shop (owner, 23 Dec). It is decoration only, nothing to tap (owner, 23 Dec; lighting lanterns as she walks could suit another zone later). Opus High. The same Code prompt must remove the cart from DESIGN 7.2, TOWN_PLAN (circus growth row) and ART_WISHLIST.
 3. **Then the growing-up update:** egg at the start of a new game, ages (DESIGN 3.3). Opus High, plan in chat first; protect the existing save.
 Later: approved extras (DESIGN 18, art first), garden, trails, sound, APK.
 
