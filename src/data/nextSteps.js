@@ -1,9 +1,9 @@
 // What to do next: the small guide on the Journal's Lara page, for a new player who wonders where to go (rules: systems/nextSteps.js). Only hints, never a reward.
 // NEXT.steps, in the order they are told: { id, icon, text, when, done }. A step shows once everything in `when` is true and until everything in `done` is. The first
 // NEXT.show of them are on the page. Keys (all optional): day (from this game day), before (until this day), skill { skill, level }, met: visitor id, digs, shifts (bakery),
-// noodle (evening shifts), stars (bakery), open: place id (data/zones.js), cup: ladder id (any skill), quest: [visitor id, how many quests done], asked: quest id (it is running).
+// noodle (evening shifts), stars (bakery), open: place id (data/zones.js), cup: ladder id (any skill), quest: [visitor id, how many quests done], asked: quest id (it is running), puppets (Pierrot's stories seen).
 // NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
-export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked'];
+export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets'];
 
 export const NEXT = {
   show: 3,
@@ -30,5 +30,6 @@ export const NEXT = {
     { id: 'sit3', icon: '🐾', text: 'Train Sit to level 3. The bakery and the cups both ask for it.', when: { shifts: 1 }, done: { skill: { skill: 'manners', level: 3 } } },
     { id: 'stars', icon: '⭐', text: 'Four bakery stars open an evening job. Tap Stars in the bakery to see what is missing.', when: { shifts: 1 }, done: { stars: 4 } },
     { id: 'noodle', icon: '🍜', text: 'The Noodle Bar is hiring. Tap its lantern in town, 18:00 to 21:00, and keep one of the day’s three shifts for it.', when: { stars: 4 }, done: { noodle: 1 } },
+    { id: 'puppets', icon: '🎭', text: 'Pierrot has puppet stories now: a new one each day on the circus stage.', when: { quest: ['pierrot', 4] }, done: { puppets: 1 } },
   ],
 };

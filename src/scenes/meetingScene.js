@@ -12,13 +12,17 @@ import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 import { standScale, besideGap } from './visitors.js';
 import { openPanel, closePanel, say } from '../ui/dialogue.js';
-import { handIn } from '../ui/visitorTalk.js';
+import { handIn, heartScenes } from '../ui/visitorTalk.js';
+import { addNote } from '../ui/notes.js';
+import { puppetShows } from '../systems/puppetShows.js';
+import { PUPPET_SHOWS } from '../data/puppetShows.js';
 import { sceneProps, LAMP_POST } from './sceneProps.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { toast } from '../ui/toast.js';
 
 const CHECK_MS = 3000;
 const AUTO_MS = 1300;       // an `auto` meeting starts once she has walked in
+const SHOW = 'puppets';       // the mark and the running name of a puppet story
 const HOLD = { meeting: true };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -40,31 +44,36 @@ export class MeetingScenes {
     this.sync();
   }
 
-  /** "!" over each meeting due in this zone. */
+  /** "!" over each meeting due in this zone, a mask over the Stage while Pierrot has a new puppet story. */
   sync() {
     if (this.running) return;
-    const due = meetings.dueHere(this.room.place), sc = this.room;
-    for (const id of Object.keys(this.marks)) if (!due.includes(id)) { this.marks[id].destroy(); delete this.marks[id]; }
+    const due = meetings.dueHere(this.room.place), sc = this.room, show = puppetShows.due(sc.place);
+    for (const id of Object.keys(this.marks)) if (!due.includes(id) && !(show && id === SHOW)) { this.marks[id].destroy(); delete this.marks[id]; }
+    if (show) this.mark(SHOW, PUPPET_SHOWS.mark.at, () => this.playShow(), PUPPET_SHOWS.mark.icon);
     for (const id of due) {
       if (MEETINGS[id].auto && !this.autoSet.has(id)) {
         this.autoSet.add(id);
         sc.time.delayedCall(AUTO_MS, () => { if (!sc.leaving && !sc.brain.sleeping && meetings.dueHere(sc.place).includes(id)) this.run(id); });
       }
-      if (this.marks[id]) continue;
-      const [x, y] = MEETINGS[id].at;
-      const t = sc.add.text(x, y - 40, '!', { fontFamily: 'Trebuchet MS', fontSize: '40px', fontStyle: 'bold', color: '#ffffff', stroke: '#d9789f', strokeThickness: 9 })
-        .setOrigin(0.5, 1).setDepth(20000).setInteractive({ useHandCursor: true }).setData('tap', () => this.walkTo(id));
-      t.input.hitArea.setTo(-30, -20, t.width + 60, t.height + 50);
-      sc.tweens.add({ targets: t, y: t.y - 10, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      this.marks[id] = t;
+      this.mark(id, MEETINGS[id].at, () => this.run(id));
     }
   }
 
-  walkTo(id) {
+  /** A bobbing mark at a spot: tap it and Lara trots over, then `go`. */
+  mark(id, [x, y], go, icon = '!') {
+    if (this.marks[id]) return;
+    const sc = this.room, look = icon === '!' ? { fontSize: '40px', stroke: '#d9789f' } : { fontSize: '66px', stroke: '#fff3f8' };   // a picture needs more room than a "!"
+    const t = sc.add.text(x, y - 40, icon, { fontFamily: 'Trebuchet MS', fontStyle: 'bold', color: '#ffffff', strokeThickness: 9, padding: { x: 4, y: 6 }, ...look })
+      .setOrigin(0.5, 1).setDepth(20000).setInteractive({ useHandCursor: true }).setData('tap', () => this.walkTo([x, y], go));
+    t.input.hitArea.setTo(-30, -20, t.width + 60, t.height + 50);
+    sc.tweens.add({ targets: t, y: t.y - 10, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    this.marks[id] = t;
+  }
+
+  walkTo([x, y], go) {
     const sc = this.room;
     if (this.running || sc.brain.sleeping) return;
-    const [x, y] = MEETINGS[id].at;
-    sc.brain.setPlan([{ walk: sc.clampToFloor({ x, y: y + 70 }) }, { pose: 'tilt', ms: 400, call: () => this.run(id) }]);
+    sc.brain.setPlan([{ walk: sc.clampToFloor({ x, y: y + 70 }) }, { pose: 'tilt', ms: 400, call: go }]);
   }
 
   imagesOf(m) {
@@ -96,6 +105,20 @@ export class MeetingScenes {
     await this.stage(q.found, scene, async () => {
       this.openFor(who);
       await handIn(who, () => this.clearLayer());   // a card reveal needs the screen to itself
+    });
+  }
+
+  /** Pierrot's puppet story of the day (data/puppetShows.js), then his last word, a little friendship and any heart scene it reached. */
+  async playShow() {
+    const show = puppetShows.due(this.room.place), who = PUPPET_SHOWS.who, T = PUPPET_SHOWS.text;
+    if (this.running || !show || this.room.brain.sleeping) return;
+    this.marks[SHOW]?.destroy(); delete this.marks[SHOW];
+    toast(T.starts(show.icon, show.title), 2200);
+    await this.stage(SHOW, { who, steps: show.steps }, async () => {
+      const list = friends.addPoints(who, puppetShows.finish());
+      addNote(show.icon, T.note(show.title));
+      this.clearLayer();   // a card reveal needs the screen to itself
+      await heartScenes(who, list, friends.voice(who, [show.last])[0], 'happy');
     });
   }
 

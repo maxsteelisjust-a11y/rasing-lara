@@ -113,3 +113,6 @@
 - Town T2 (22 Dec 2026, Claude): **Lara's Bakery** (`bakery` in data/zones.js): Help wanted paper in the window after Pierrot's scene, then shifts: order → tray → one touch → bell. Rules `systems/bakery.js` (pure), pay `bakeryShift.js`,
   screen `ui/shift.js` + `scenes/bakeryRoom.js`, data `data/bakery.js` + `data/townsfolk.js` (8 parody customers), numbers `ECONOMY.bakery`. 5 stars need points + Come 1, Sit 3, a Puppy Cup, a Garden Cup. Morning coins 40 → 20 after the first shift.
   After any bakery change run `node tools/test_bakery.mjs` (rules + money within 20% of TOWN_PLAN §7). Save **v25**. Choices made: TOWN_PLAN §5 "As built". Tested 360x820 + 412x880, not yet on the real phone.
+- Town T3 (22 Dec 2026, Claude): **Bow Shop** (tap its window; opens after her first shift; 4 things a day, hold one) and **Curio Shop** (third shutter; opens on her first dig find; sells finds, Mahito's reshaping once Mahito qualifies,
+  Friend Packs). Rules `systems/bowShop.js` + `curio.js`, data `data/shops.js`, test `node tools/test_shops.mjs`. New games no longer start with the 15 shop pieces. Every wearable refitted: under a collar or ruff the painted bow is
+  patched out (`assets/bare/`, `tools/make_bare.py`); after any anchor or fit change run `python3 tools/check_fit.py`. Save **v26**. Tested 360x820 + 412x880, not yet on the real phone.

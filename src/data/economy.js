@@ -83,4 +83,7 @@ export const ECONOMY = {
   // (energyMin to be paid). coins = for 1, 2 or 3 stars, plus levelCoins for each level above the first. After that, or tired, a show is for fun: free, no coins, only
   // `funGain`. friend = friendship with whoever runs the act, once a day. A show is about half as long as a shift, so it pays about half.
   acts: { perDay: 2, energy: 6, energyMin: 12, coins: { 1: 10, 2: 16, 3: 22 }, levelCoins: 8, gain: { fun: 10, affection: 3 }, funGain: { fun: 4 }, friend: 2 },
+
+  // Pierrot's puppet stories (systems/puppetShows.js): friendship with him for watching, one show a game day. Small on purpose, like a chat.
+  puppets: { friend: 2 },
 };

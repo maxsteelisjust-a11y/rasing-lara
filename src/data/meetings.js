@@ -72,8 +72,8 @@ export const QUEST_SCENES = {
   pierrot_puppets: {
     who: 'pierrot',
     steps: [
-      { walk: [370, 900] },
-      { actor: 'pierrot', sprite: 'wave', at: 'beside', fx: 'magic_twinkle' },
+      { walk: [300, 1090] },   // her front-row seat (the same places as his stories, data/puppetShows.js)
+      { actor: 'pierrot', sprite: 'wave', at: [385, 850], fx: 'magic_twinkle' },
       { mime: 'pierrot', show: '🎭 🎫 1', ms: 1300 },
       { lara: 'look', ms: 700, line: '?' },
       { sprite: { actor: 'pierrot', name: 'idle' } },

@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Pierrot's puppet stories
+Did: from the day after "The smallest show" Pierrot plays one new story a game day on the circus Stage: The Rose Thief, One Ticket, The Jealous Moon, Two's Company, The Longest Night, then round again. Way in: a card in the Acts sheet or the mask over the Stage. No new engine: the meeting scenes play the steps in `data/puppetShows.js`. +2 friendship, nothing else. Lara now has a front-row seat (his quest show too), so the puppets are never hidden behind her. Save v31.
+Tested: new `tools/test_puppets.mjs`, all other rule tests, old saves. Stories 1 to 3 watched at 360x820, 4 and 5 at 412x880, his quest show again, leaving halfway, the locked, in-town and seen states; story 1 also from the day 11 save of the playthrough. Not on the real phone.
+Open: he says one short line after the curtain when alone with her, as his quest does; VOICES calls the stage public, so the owner should confirm.
+For Astra: nothing needed.
+Art needed: none.
+
 ## 2026-12-23 · Claude · Playthrough from a new save
 Did: a robot played a brand-new save with real taps from the first morning to the first Noodle Bar shift (day 11). Days per unlock, money, energy and the owner's decisions: `docs/PLAYTHROUGH.md`. Fixed: Journal button pushed off the 360-wide screen by three low needs; a minigame closed early kept the last game's stars; no hello and no guidance in a new game (now a short hello + **What next?** on the Journal's Lara page, `data/nextSteps.js`, `systems/nextSteps.js`); no "!" on the lounge TV for Vox; Pomni + Jax's hint out of date once the tent is open; B.'s first note offered a shift that could not start; nothing said the two jobs share three shifts a day; energy and fun hints wrong; circus cups drawn on the park lawn; Mahito's first quest stuck for good if she had made most charms before he asked; small ones in the document. No price, reward or unlock changed, no save change.
 Tested: every bug reproduced and checked again on screen at 360x820; all plain Node tests pass. Second save set to day 9 to 12 for the shops, one circus act, Ticket Cup, card lesson, nap and the late bakery quests. Not on the real phone.

@@ -139,7 +139,7 @@ Gentle with Mahito and Jax's pranks, mimes "no" to a bad idea.
 **Edge allowed:** possessive devotion, jealousy of other visitors, clinginess, turning up uninvited, hoarding things she touched, a too-wide grin. **Never:** threats, hurting or trapping anyone, blood or horror, anything sexual, anything taken from the explicit parts of the 18+ game. Lara can always walk away and he stays gentle.
 **Jealous beat (optional data line pool `jealous`):** if another visitor is standing near Lara, Pierrot silently drops a juggling ball, stares, then bows too politely.
 **Heart ladder:** 2 leaves a flower and bows. 4 Legendary card, a little juggling show. 6 takes off his hat to show a shy
-smile. 8 acts out a short story with puppets (tiny picture-bubble scene). 10 speaks a full sentence for the first time:
+smile. 8 acts out a short story with puppets (built as daily puppet stories at the circus after his quest "The smallest show", DESIGN §7.2: the hearts bring no extra scene). 10 speaks a full sentence for the first time:
 "I am glad it is you."
 
 ---

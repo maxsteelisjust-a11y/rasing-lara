@@ -18,6 +18,7 @@ const is = {   // one per NEXT_RULES
   stars: (n) => state.bakery.stars >= n,
   open: (place) => places.open(place),
   cup: (id) => Object.keys(state.cups).some((skill) => cups.won(skill, id)),
+  puppets: (n) => state.puppets.count >= n,
   quest: ([who, n]) => (state.friends[who]?.quest || 0) >= n,
   asked: (id) => Object.keys(VISITORS).some((who) => state.friends[who]?.questOn && friends.next(who)?.id === id),
 };

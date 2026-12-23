@@ -216,6 +216,8 @@ const MIGRATIONS = {
   28: (d) => { d.version = 29; return d; },
   // v30: the Noodle Bar. Only a new, empty work sheet; the bakery's stars (which open it) stay as they are.
   29: (d) => { d.version = 30; return d; },
+  // v31: Pierrot's puppet stories. Only a new, empty count.
+  30: (d) => { d.version = 31; return d; },
 };
 
 

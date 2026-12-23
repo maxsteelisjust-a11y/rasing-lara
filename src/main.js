@@ -31,6 +31,7 @@ import { initBakery } from './systems/shiftPay.js';
 import { initBakerySheet } from './ui/bakerySheet.js';
 import { initNoodleSheet } from './ui/noodleSheet.js';
 import { initShops } from './ui/shopSheet.js';
+import { initPuppets } from './ui/puppetTheatre.js';
 import { initMemories } from './systems/memories.js';
 
 const away = loadGame();
@@ -55,6 +56,7 @@ initWallet();
 initBakerySheet();
 initNoodleSheet();
 initShops();
+initPuppets();
 initBakery();
 initMemories();
 startAutosave();

@@ -1,5 +1,5 @@
 // Circus acts (Acts on the circus dock): each friend's act with its three levels, her best stars and what a show pays today, or what the act still waits
-// for. A tap on a level takes Lara to the circus Stage and starts it (systems/actShow.js); the friend has the last word. Rules: systems/acts.js.
+// for. A tap on a level takes Lara to the circus Stage and starts it (systems/actShow.js); the friend has the last word. Pierrot's puppet stories have a card here too (ui/puppetTheatre.js). Rules: systems/acts.js.
 import { state } from '../core/state.js';
 import { scenes } from '../core/scenes.js';
 import { url } from '../core/assets.js';
@@ -9,6 +9,7 @@ import { VISITORS } from '../data/visitors.js';
 import { acts } from '../systems/acts.js';
 import { playAct } from '../systems/actShow.js';
 import { openSheet } from './sheet.js';
+import { puppetRow, enterPuppets } from './puppetTheatre.js';
 import { heartScenes } from './visitorTalk.js';
 import { addNote } from './notes.js';
 import { toast } from './toast.js';
@@ -20,8 +21,9 @@ export function openActs() {
   openSheet({
     id: 'acts', title: T.title,
     build(body, close) {
-      body.innerHTML = `<p class="hint">${T.hint}</p><div class="actlist">${acts.ids().map(row).join('')}</div>`;
+      body.innerHTML = `<p class="hint">${T.hint}</p><div class="actlist">${acts.ids().map(row).join('')}${puppetRow()}</div>`;
       body.addEventListener('click', (e) => {
+        if (e.target.closest('[data-puppets]')) { enterPuppets(close); return; }
         const b = e.target.closest('[data-act]');
         if (b) enter(b.dataset.act, +b.dataset.level, close);
       });

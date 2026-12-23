@@ -113,5 +113,6 @@ export function sanitize() {
     for (const k of ['day', 'today', 'friendDay']) a[k] = Number.isFinite(a[k]) ? Math.max(0, Math.floor(a[k])) : 0;
     a.best = ACTS[id].levels.map((_, i) => (Number.isFinite(a.best?.[i]) ? Math.min(3, Math.max(0, Math.floor(a.best[i]))) : 0));
   }
+  for (const k of ['day', 'count']) state.puppets[k] = Number.isFinite(state.puppets[k]) ? Math.max(0, Math.floor(state.puppets[k])) : 0;
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
 }

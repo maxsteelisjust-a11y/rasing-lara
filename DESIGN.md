@@ -320,6 +320,9 @@ enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (
   then the biscuit hops into the next hat in plain sight and a duck flies over while the hats go on slowly. Nothing is ever hidden. A wrong hat is "Almost" and Lara still gets the biscuit.
 - **Opens** once that friend qualifies by the guest rule (Pomni, Jax: 2 hearts and 3 bakery stars). Closed 12:00 to 16:00, while that friend is in town. Three levels each; 3 stars open the next.
 - **Paid:** 2 shows a day of each act, ⚡6 each, 10 / 16 / 22 coins for 1 / 2 / 3 stars, +8 for each level up. After that, or below 12 energy, a show is **for fun: free, no coins**. Friendship +2 with that friend once a day. Skip = Lara leaves the show, nothing paid, nothing used up.
+- **Pierrot's puppet stories (23 Dec 2026):** from the day after his quest "The smallest show" he plays one new short story a game day on the Stage, for Lara alone: The Rose Thief, One Ticket, The Jealous Moon, Two's Company, The Longest Night, then round again.
+  Way in: the card in **Acts**, or tap the mask over the Stage. About 25 seconds, played by the meeting scenes with the three finger puppets and picture bubbles, at most one small tap in each. +2 friendship, no coins, no energy. None while he is in town (8:00 to 12:00); leaving halfway uses nothing up.
+  Data `data/puppetShows.js`, rules `systems/puppetShows.js`, number `ECONOMY.puppets`, test `tools/test_puppets.mjs`.
 - **Balance with the bakery** (held by `tools/test_acts.mjs`): a show is about half as long as a shift and pays about half; a point of energy earns 0.7 to 1.1 times what it earns at the bakery; a full day of acts (4 shows) pays half to 0.7 of a full day of shifts (3). So the bakery stays the bigger job, the acts are the quick evening one.
 
 
@@ -479,7 +482,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 | **2 Care loop** | feeding, bowls, bath, brushing, kitchen + cooking, rooms and decorating | ✔ done. **Still to do:** potty, sleep via the lamp, petting zones, sickness/conditions, egg hatch + ages, daily wish |
 | **3 Skills** | training framework, Sit/Wait/Paw, Come, Jump | ✔ done (Track, Agility, Dig levels, Swim, Performance later) |
 | **4 Park & visitors** | park, dig spots + card collecting, visitor system, meeting events, seven visitors with poses and head icons (the Grinch and Max join later, so nine) | ✔ done, incl. E5 dog-show cups (Pomni + Jax wait for the circus) |
-| **4b Moonlit Circus** | small zone (Tent Gate + Stage), Pomni + Jax meeting, circus cups ✔ built (21 Dec 2026); circus minigames with Pomni + Jax, Pierrot's story, Lantern Lane + Willow Bridge later | small ✔ done, rest later |
+| **4b Moonlit Circus** | small zone (Tent Gate + Stage), Pomni + Jax meeting, circus cups ✔ built (21 Dec 2026); circus minigames with Pomni + Jax ✔ and Pierrot's puppet stories ✔ built (23 Dec 2026); Lantern Lane + Willow Bridge later | small ✔ done, rest later |
 | **4c Living world** | park animals as friends, visitor costumes + decorations, group events (DESIGN 18) | approved, after the circus |
 | **5 Card duels** | B1 duel engine, B2 AI + practice with Gojo, wild duels and cups (B3 packs need the town) | after the circus |
 | **6 Garden & cooking** | crops, tools, recipes; house upgrades (attic, library nook, balcony garden, DESIGN 18.1) | planned |

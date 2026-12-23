@@ -76,6 +76,9 @@ with her: a park talk with nobody else around, the card table, after a shift. In
 it stays pantomime for good (CHARACTERS §6). In the data such a line is `{ text: the mime, words: what he says alone }`; the checker
 fails on words anywhere else. Lines stay soft and formal, Lara is "little star", and he never swears.
 
+**Puppet stories** (`data/puppetShows.js`): the show itself is pictures only, always. When the curtain is down and nobody else is about, he says one short line, as at the end of his quest "The smallest show"; with company he mimes it.
+Tone: funny first, a bit jealous (of the moon, the goose, her other friends), devoted underneath, never a threat, and the goose is never hurt.
+
 ## SMG4: frazzled director, dry and sarcastic, film-set words, secretly proud of Lara (draft)
 Calls her "Lara" or "legend". Sighs a lot ("Okay, okay."), jokes about himself, never mean. Full pools below are ready for `visitors.js`.
 - greet: "Oh, hey Lara! Don't mind the camera. Or do. Smile!" / "Lara! Perfect timing. I need a hero shot." / "Okay, rolling. Act natural, legend."
