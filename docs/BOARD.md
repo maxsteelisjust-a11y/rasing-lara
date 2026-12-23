@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [ ] Refine step 1: the Grinch and Max switched on, "The Present Job", up to standard (owner 23 Dec 2026, URGENT: Christmas) — docs/REFINE_PLAN.md §1 and §2.
+- [ ] [Claude] Refine step 1: the Grinch and Max switched on, "The Present Job", up to standard (owner 23 Dec 2026, URGENT: Christmas) — docs/REFINE_PLAN.md §1 and §2.
 - [ ] [ ] [Astra] Christmas pieces and the snowy mountain home — docs/REFINE_PLAN.md §2 (step 1 and 1b).
 - [ ] [ ] Refine step 2: friends come to the house — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 3: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §4.
