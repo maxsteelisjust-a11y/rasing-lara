@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Owner-approved sources staged 23 Dec 2026 (Astra, Christmas / mountain Sheet 1):** `christmas_mountain/` → nine transparent WebPs for the decorated tree, three wearable accessories, three present states, sack and chewed sock. README has size/fit notes. Mountain backgrounds are pending owner approval; process Christmas props independently.
+
 **Owner-approved sources staged 23 Dec 2026 (Astra, Friend rewards and movie night):** `friend_rewards/` → 22 separate transparent WebPs for seven head costumes, seven house decorations, three group-event props, Pomni's bell, Gojo's throw orb and three dock icons; sizes, fit hints and placement notes in README. Not yet processed.
 
 **Owner-approved sources staged 23 Dec 2026 (Astra, Friends' places):** `friends_places/` → four clean 1080×2400 WebP backgrounds for academy day/night, Edit Bay and the owner's chosen fandom-inspired Lara Live studio, with placement README. Not yet processed.

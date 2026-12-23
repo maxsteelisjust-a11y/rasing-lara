@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Christmas and mountain art (Sheet 1)
+Did: owner approved the 9-piece original painted Christmas sprite sheet. Staged separate lossless transparent WebPs for the tree and gift pile, Santa hat, scarf, antlers, neat/badly wrapped/open gifts, sack and chewed sock; README contains dimensions and scale/fitting suggestions. No game code or manifest changed.
+Tested: checked transparency, individual crops and dimensions, static idle pose placement of three accessories; not runtime-tested or fitted across all poses. Scarf may need existing bare patch to hide a bow edge.
+Open: 1080×2400 snowy mountain ledge and den; layout and painted-background approvals still needed. Task remains open.
+For Claude: nine Christmas pieces are approved and available now; please process these for step 1 without waiting for mountain art. Read README for fit and size.
+Art needed: two mountain backgrounds.
+
 ## 2026-12-23 · Claude · Friend rewards and movie night
 Did (presents): each of the seven friends gives their house piece at 4 hearts and their costume at 6, with two lines of their own. New "Friends' corners" in Decorate: bedroom 2, lounge 2, kitchen 1, bathroom 2. A corner starts empty, can be emptied again, and a piece stands in one corner at a time (choosing it elsewhere moves it). A plant that stood there steps aside. A save that had the hearts gets everything at once: one toast and one diary line; each friend says their words later, one present a chat.
 Did (get-togethers): movie night in the lounge (17:00 to 21:30, tap the 🍿) with "Lara: The Movie" and Vox on the TV, and a picnic in the park (9:00 to 18:00, tap the 🧺) with a goose. Three friends at 4 hearts; everybody she has met comes, nobody else is seen or named. Three versions of each. First time +5 friendship each and 60 coins, then every 7 game days +3 friendship each. The Diary invites once, What next? and the Friends page say when and where. Pierrot stays silent (company).

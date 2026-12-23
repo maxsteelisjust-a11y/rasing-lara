@@ -4,7 +4,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [ ] [Claude] Refine step 1: the Grinch and Max switched on, "The Present Job", up to standard (owner 23 Dec 2026, URGENT: Christmas) — docs/REFINE_PLAN.md §1 and §2.
-- [ ] [Astra] Christmas pieces and the snowy mountain home — CLAIMED 23 Dec 2026: owner approval first for the nine Christmas props, then original snowy ledge and mountain den backgrounds; `assets/incoming/christmas_mountain/` — docs/REFINE_PLAN.md §2 (step 1 and 1b).
+- [ ] [Astra] Christmas pieces and the snowy mountain home — SHEET 1 OWNER APPROVED + 9 CHRISTMAS SOURCES STAGED 23 Dec 2026 in `assets/incoming/christmas_mountain/`; snowy ledge and mountain den layouts/paintings pending. — docs/REFINE_PLAN.md §2 (step 1 and 1b).
 - [ ] [ ] Refine step 2: friends come to the house — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 3: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §4.
 - [ ] [ ] Refine step 4: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §5 (art list first).
