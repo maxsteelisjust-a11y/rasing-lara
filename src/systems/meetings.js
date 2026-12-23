@@ -7,6 +7,7 @@ import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
 import { friends } from './friends.js';
+import { places } from './places.js';
 import { MEETINGS, HOMES } from '../data/meetings.js';
 import { VISITORS } from '../data/visitors.js';
 import { seasons } from './seasons.js';
@@ -36,8 +37,8 @@ export const meetings = {
     return true;
   },
 
-  /** Meetings in this zone that are due now (they show a "!" at their spot). */
-  dueHere(place) { return this.waiting().filter((id) => MEETINGS[id].trigger.zone === place && this.ready(id, { place })); },
+  /** Meetings in this zone that are due now (they show a "!" at their spot; one that waits for a tap on the TV shows it over the TV). */
+  dueHere(place) { return this.waiting().filter((id) => { const t = MEETINGS[id].trigger; return t.zone === place && this.ready(id, { place, prop: t.prop }); }); },
   /** The meeting this blocked gate starts, if any. */
   forGate(to, place) { return this.waiting().find((id) => MEETINGS[id].trigger.gate && this.ready(id, { place, gate: to })) || null; },
   /** The meeting tapping this furniture action starts, if any. */
@@ -79,9 +80,10 @@ export const meetings = {
     return state.meetings.done.map((id) => MEETINGS[id]?.result?.home).filter(Boolean).map((h) => ({ id: h, ...HOMES[h] }));
   },
 
-  /** What the Friends page says about a visitor not met yet. */
+  /** What the Friends page says about a visitor not met yet (hintNow = once their place is open). */
   hintFor(who) {
     const m = Object.values(MEETINGS).find((x) => x.who === who || x.also === who);
-    return m?.hint || null;
+    if (!m) return null;
+    return (m.hintNow && places.open(m.trigger.zone) && m.hintNow) || m.hint;
   },
 };

@@ -1,5 +1,7 @@
 // Journal pages (ui/journal.js): Lara's profile (with her skills), the Skills page, the Cards page (ui/cardsPage.js), the
 // Collection (plush dolls, toys, recipes, accessories, finds) The Diary page lives in notes.js, Settings in settings.js.
+import { NEXT } from '../data/nextSteps.js';
+import { nextSteps } from '../systems/nextSteps.js';
 import { state } from '../core/state.js';
 import { url } from '../core/assets.js';
 import { needs } from '../systems/needs.js';
@@ -30,6 +32,8 @@ function profilePage(el) {
       <div><h3>${L.name}</h3><p>${cap(L.age)} · day ${state.clock.day} together</p>
       <p>${asleep ? 'Sleeping 💤' : info.label} · mood ${Math.round(needs.mood())}%</p>
       <p class="chips">${needs.conditions().map((c) => `<em>${c.icon} ${c.label}</em>`).join('')}</p></div></div>
+    <h3>🧭 ${NEXT.title}</h3>
+    <ul class="notes next">${nextSteps().map((s) => `<li><span>${s.icon}</span><p>${s.text}</p></li>`).join('') || `<li><span>🌸</span><p>${NEXT.calm}</p></li>`}</ul>
     <h3>How she feels</h3>
     <div class="bars">${Object.entries(NEEDS).map(([k, d]) => {
       const v = Math.round(L.needs[k]);

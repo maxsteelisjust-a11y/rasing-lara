@@ -9,7 +9,7 @@
 //   fake (starts a swap, goes back) · point (swears it is a hat it is not) · duck (sends a duck across while the hats go on, slowly) · sneak (the biscuit
 //   hops into the next hat, in plain sight). He never hides anything: minigames/actPlans.js + tools/test_acts.mjs.
 // lines = what they say, one pool per moment (docs/VOICES.md, 12 words at most); start and end1 / end2 / end3 (by stars) every act needs, the rest belong to its mechanic.
-const CIRCUS = { picture: 'rooms/circus_stage_night', crop: 0.11 };
+export const CIRCUS = { picture: 'rooms/circus_stage_night', crop: 0.11 };
 
 export const ACTS = {
   juggle: {

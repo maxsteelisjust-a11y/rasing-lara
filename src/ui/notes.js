@@ -4,6 +4,7 @@ import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { clock } from '../core/clock.js';
 import { NEEDS } from '../data/needs.js';
+import { NEXT } from '../data/nextSteps.js';
 import { toast } from './toast.js';
 
 const MAX = 30;
@@ -36,6 +37,7 @@ export function initNotes(away) {
   bus.on('clock:newDay', (d) => addNote('🌅', `Day ${d} begins. ${state.lara.name} is one day older!`));
   bus.on('clock:phase', (ph) => toast(ph.toast));
   bus.on('game:resumed', welcome);
+  if (away.fresh) hello();
   if (away.awayMin > 3) welcome(away);
 }
 
@@ -45,4 +47,14 @@ function welcome(away) {
   const days = away.newDays ? ` · ${away.newDays} new day${away.newDays > 1 ? 's' : ''}` : '';
   addNote('🏡', `Welcome back! You were away ${span}${days}.`);
   setTimeout(() => toast(`Welcome back, Daddy! 💗`), 900);
+}
+
+const HELLO_AFTER = 1800, HELLO_EACH = 3600;   // ms: once the first room is up, and per line
+/** A brand-new game: Lara is introduced, and Daddy hears where the hints are. */
+function hello() {
+  addNote(...NEXT.welcome.note);
+  const off = bus.on('room:ready', () => {
+    off();
+    NEXT.welcome.toasts.forEach((line, i) => setTimeout(() => toast(line, HELLO_EACH - 300), HELLO_AFTER + i * HELLO_EACH));
+  });
 }

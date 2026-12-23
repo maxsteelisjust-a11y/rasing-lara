@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Playthrough from a new save
+Did: a robot played a brand-new save with real taps from the first morning to the first Noodle Bar shift (day 11). Days per unlock, money, energy and the owner's decisions: `docs/PLAYTHROUGH.md`. Fixed: Journal button pushed off the 360-wide screen by three low needs; a minigame closed early kept the last game's stars; no hello and no guidance in a new game (now a short hello + **What next?** on the Journal's Lara page, `data/nextSteps.js`, `systems/nextSteps.js`); no "!" on the lounge TV for Vox; Pomni + Jax's hint out of date once the tent is open; B.'s first note offered a shift that could not start; nothing said the two jobs share three shifts a day; energy and fun hints wrong; circus cups drawn on the park lawn; Mahito's first quest stuck for good if she had made most charms before he asked; small ones in the document. No price, reward or unlock changed, no save change.
+Tested: every bug reproduced and checked again on screen at 360x820; all plain Node tests pass. Second save set to day 9 to 12 for the shops, one circus act, Ticket Cup, card lesson, nap and the late bakery quests. Not on the real phone.
+Open: seven decisions for the owner, end of `docs/PLAYTHROUGH.md`. No whole card battle, star 5 or bigger circus cup was played.
+For Astra: nothing needed.
+Art needed: none.
+
 ## 2026-12-23 · Claude · SMG4 at the Noodle Bar
 Did: owner said yes: SMG4 may come to the Noodle Bar from 20:00 to 21:00, only if already earned (met, 2 hearts, 2 bakery stars). New `at` in `data/guests.js` = other hours at one job only; the rest of town keeps 9 to 11. No save change.
 Tested: guest, noodle and content tests now cover it; all other suites and old saves pass. His order, retake and happy line played at 360x820 and 412x880, no console errors. Not on the real phone.

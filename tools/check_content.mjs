@@ -42,6 +42,7 @@ const { FURNITURE } = await load('src/data/furniture.js');
 const { SKILLS, TIERS } = await load('src/data/skills.js');
 const { ECONOMY } = await load('src/data/economy.js');
 const { ACTS } = await load('src/data/acts.js');
+const { NEXT, NEXT_RULES } = await load('src/data/nextSteps.js');
 const { TREATS } = await load('src/data/ring.js');
 const { CRAFTS, CRAFTER, SHOP_TEXT } = await load('src/data/shops.js');
 
@@ -203,6 +204,22 @@ for (const { q, on } of quests) {
 }
 for (const [id, item] of Object.entries(QUEST_ITEMS)) if (item.img) art(`quest item ${id}`, item.img);
 for (const [id, s] of Object.entries(QUEST_SCENES)) point(`quest scene ${id}`, 'visitor', VISITORS, s.who);
+
+// The "What next?" guide: known rules, and it only ever points at things that are in the game.
+for (const s of NEXT.steps) {
+  const from = `next step "${s.id}"`;
+  if (NEXT.steps.filter((x) => x.id === s.id).length > 1) err(`${from} is there twice`);
+  if (!s.text || !s.icon || !Object.keys(s.done || {}).length) err(`${from} needs an icon, a text and a "done"`);
+  for (const rules of [s.when || {}, s.done || {}]) for (const [k, v] of Object.entries(rules)) {
+    if (!NEXT_RULES.includes(k)) err(`${from}: unknown rule "${k}"`);
+    if (k === 'skill') point(from, 'skill', SKILLS, v.skill);
+    if (k === 'met') point(from, 'visitor', VISITORS, v);
+    if (k === 'open') point(from, 'place', ZONES, v);
+    if (k === 'cup') point(from, 'cup', CUPS, v);
+    if (k === 'quest' && (VISITORS[v[0]]?.quests || []).filter(isOn).length < v[1]) err(`${from}: ${v[0]} has no ${v[1]} quests`);
+    if (k === 'asked' && !quests.some((x) => x.q.id === v && x.on)) err(`${from}: quest "${v}" does not exist or is off`);
+  }
+}
 
 // ---- 6b. town guests: nobody before they are earned ------------------------------------------------------------
 const TOWN = ['town', 'bakery', 'noodle_bar'];

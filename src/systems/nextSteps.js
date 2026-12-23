@@ -1,0 +1,27 @@
+// What to do next (data/nextSteps.js): which hints of the guide are true right now, for the Journal's Lara page.
+import { state } from '../core/state.js';
+import { NEXT } from '../data/nextSteps.js';
+import { VISITORS } from '../data/visitors.js';
+import { friends } from './friends.js';
+import { places } from './places.js';
+import { skills } from './skills.js';
+import { cups } from './cups.js';
+
+const is = {   // one per NEXT_RULES
+  day: (d) => state.clock.day >= d,
+  before: (d) => state.clock.day < d,
+  skill: (gate) => skills.meets(gate),
+  met: (id) => !!state.friends[id]?.met,
+  digs: (n) => (state.stats.digs || 0) >= n,
+  shifts: (n) => state.bakery.shifts >= n,
+  noodle: (n) => state.noodle.shifts >= n,
+  stars: (n) => state.bakery.stars >= n,
+  open: (place) => places.open(place),
+  cup: (id) => Object.keys(state.cups).some((skill) => cups.won(skill, id)),
+  quest: ([who, n]) => (state.friends[who]?.quest || 0) >= n,
+  asked: (id) => Object.keys(VISITORS).some((who) => state.friends[who]?.questOn && friends.next(who)?.id === id),
+};
+const all = (rules = {}) => Object.entries(rules).every(([k, v]) => is[k](v));
+
+/** The hints to show now, first things first. */
+export const nextSteps = () => NEXT.steps.filter((s) => all(s.when) && !all(s.done)).slice(0, NEXT.show);

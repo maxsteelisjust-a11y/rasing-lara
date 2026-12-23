@@ -58,6 +58,7 @@ export class MinigameScene extends Phaser.Scene {
     this.def = def;
     this.opts = opts || {};
     this.level = this.opts.level || def.level || 1;
+    this.outcome = null;   // the scene is reused: a game closed early must not end with the last game's stars
   }
 
   preload() { queue(this, [...FEEDBACK_IMAGES, ...imagesOf(this.def, this.opts.guest)]); }

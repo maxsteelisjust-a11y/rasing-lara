@@ -38,7 +38,9 @@ export function leaveFirstNote(job) {
       if (!waiting()) return;
       job.save.sign.noted = true;
       bus.emit('save:now');
-      if (await paperNote(['Dear staff,', job.def.notes.first], [{ id: 'go', label: '🔔 Start the first shift', hot: true }, { id: 'no', label: 'Look around first' }]) === 'go') startShift();
+      const { notes } = job.def, why = job.blocked();   // no first shift now (shut, sold out for the day…): the note says why instead of offering one
+      const buttons = why ? [{ id: 'no', label: 'Look around' }] : [{ id: 'go', label: '🔔 Start the first shift', hot: true }, { id: 'no', label: 'Look around first' }];
+      if (await paperNote(['Dear staff,', notes.first, ...(why ? [notes[why]] : [])], buttons) === 'go') startShift();
     }, FIRST_NOTE_MS);
   });
 }

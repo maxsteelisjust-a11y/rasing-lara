@@ -1,0 +1,34 @@
+// What to do next: the small guide on the Journal's Lara page, for a new player who wonders where to go (rules: systems/nextSteps.js). Only hints, never a reward.
+// NEXT.steps, in the order they are told: { id, icon, text, when, done }. A step shows once everything in `when` is true and until everything in `done` is. The first
+// NEXT.show of them are on the page. Keys (all optional): day (from this game day), before (until this day), skill { skill, level }, met: visitor id, digs, shifts (bakery),
+// noodle (evening shifts), stars (bakery), open: place id (data/zones.js), cup: ladder id (any skill), quest: [visitor id, how many quests done], asked: quest id (it is running).
+// NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
+export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked'];
+
+export const NEXT = {
+  show: 3,
+  title: 'What next?',
+  calm: 'Nothing to hurry for. Cook, play, dig and visit her friends 🌸',
+  welcome: {
+    toasts: ['Hello, Daddy! This is Lara. She is yours now 🐾', 'Stroke her with your finger, or tap her 💗', 'Not sure what to do? The Journal at the top says what’s next 📔'],
+    note: ['🐾', 'Lara moved in today! Her page in this Journal says what to do next.'],
+  },
+  steps: [
+    { id: 'sit', icon: '🐾', text: 'Teach her Sit: tap the training mat in the park.', done: { skill: { skill: 'manners', level: 1 } } },
+    { id: 'dig', icon: '⛏️', text: 'Something is buried in the park. Tap the crack in the grass.', done: { digs: 1 } },
+    { id: 'gojo', icon: '🌼', text: 'Try the meadow path on the right of the park. Somebody guards it.', done: { met: 'gojo' } },
+    { id: 'wait_town', icon: '🏘️', text: 'The town opens on day 3. Until then: cook, play and train.', when: { before: 3, skill: { skill: 'manners', level: 1 } }, done: { day: 3 } },
+    { id: 'town', icon: '🏘️', text: 'The town is open! Take the path on the left of the park.', when: { open: 'town' }, done: { met: 'pierrot' } },
+    { id: 'job', icon: '🥐', text: 'The bakery is hiring. Tap Jobs in town.', when: { open: 'bakery' }, done: { shifts: 1 } },
+    { id: 'flyers', icon: '📄', text: 'Pierrot lost his circus flyers in town. Find all four.', when: { asked: 'pierrot_flyers' }, done: { quest: ['pierrot', 1] } },
+    { id: 'tent', icon: '🎪', text: 'A striped tent stands past the back arch of the park. Go and sniff.', when: { open: 'circus_gate' }, done: { met: 'pomni' } },
+    { id: 'tv', icon: '📺', text: 'The TV in the lounge is acting strange. Tap it.', when: { day: 4 }, done: { met: 'vox' } },
+    { id: 'burrow', icon: '🕳️', text: 'A toy went missing in the park. Look for the “!”.', when: { day: 5, digs: 1 }, done: { met: 'mahito' } },
+    { id: 'lag', icon: '🎬', text: 'The park is laggy today. Look for the “!”.', when: { day: 6, digs: 2 }, done: { met: 'smg4' } },
+    { id: 'show', icon: '🎭', text: 'Pierrot is waiting on the circus stage, through the tent.', when: { asked: 'pierrot_friend' }, done: { quest: ['pierrot', 4] } },
+    { id: 'cup', icon: '🏆', text: 'She knows Sit 3: ready for the Puppy Cup! Tap Cups in the park.', when: { skill: { skill: 'manners', level: 3 } }, done: { cup: 'puppy' } },
+    { id: 'sit3', icon: '🐾', text: 'Train Sit to level 3. The bakery and the cups both ask for it.', when: { shifts: 1 }, done: { skill: { skill: 'manners', level: 3 } } },
+    { id: 'stars', icon: '⭐', text: 'Four bakery stars open an evening job. Tap Stars in the bakery to see what is missing.', when: { shifts: 1 }, done: { stars: 4 } },
+    { id: 'noodle', icon: '🍜', text: 'The Noodle Bar is hiring. Tap its lantern in town, 18:00 to 21:00, and keep one of the day’s three shifts for it.', when: { stars: 4 }, done: { noodle: 1 } },
+  ],
+};

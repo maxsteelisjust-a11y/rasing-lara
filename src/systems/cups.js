@@ -13,6 +13,7 @@ import { startMinigame } from '../minigames/engine.js';
 import { MINIGAMES } from '../data/minigames.js';
 import { SKILLS } from '../data/skills.js';
 import { CUPS, SHOW } from '../data/cups.js';
+import { CIRCUS } from '../data/acts.js';
 import { CIRCUS_ID, CIRCUS_CUPS, CIRCUS_SHOW } from '../data/circusCups.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
@@ -67,7 +68,9 @@ export const cups = {
   /** Play round i (0–2) of a show. onEnd(stars), or onEnd(null) when the minigame closed without finishing. */
   playRound(skill, cup, i, onEnd) {
     const act = this.acts(skill, cup)[i];
-    const def = { ...MINIGAMES[SKILLS[act.skill].game], title: act.title, ribbon: 'blank' };
+    const game = MINIGAMES[SKILLS[act.skill].game];
+    const stage = isCircus(skill) ? { ...game.stage, back: null, ...CIRCUS } : game.stage;   // a circus act plays on the Stage, not on the park lawn
+    const def = { ...game, stage, title: act.title, ribbon: 'blank' };
     const started = startMinigame(def, {
       level: act.level,
       rewards: (stars) => [{ gold: '🥇 Gold rosette!', silver: '🥈 Silver rosette!' }[this.rosette(stars)] || 'A brave try! 🎀'],

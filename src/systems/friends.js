@@ -8,6 +8,7 @@ import { skills } from './skills.js';
 import { cards } from './cards.js';
 import { VISITORS, FRIENDSHIP as F, heartsOf } from '../data/visitors.js';
 import { guests, voiced } from './guests.js';
+import { CRAFTS } from '../data/shops.js';
 import { TOYS } from '../data/toys.js';
 import { FOODS } from '../data/food.js';
 import { RECIPES } from '../data/recipes.js';
@@ -106,6 +107,7 @@ export const friends = {
   },
   questReady(id, q) {
     const n = q.need, f = this.of(id), k = counted(n);
+    if (n.craft && Object.keys(CRAFTS).every((c) => state.bag.accessories.includes(c))) return true;   // each charm is made once: she made them before the quest asked
     if (k) return f.count >= n[k] && (!q.alone || this.alone(id));
     if (n.visit) return state.place === n.visit;
     if (n.skill) return skills.meets({ skill: n.skill, level: n.level });

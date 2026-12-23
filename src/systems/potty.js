@@ -25,7 +25,7 @@ export const potty = {
   done() {
     needs.add('bladder', 100 - state.lara.needs.bladder);
     for (const [k, v] of Object.entries(P.gain)) needs.add(k, v);
-    wallet.earn(P.coins, 'A good potty trip');
+    wallet.earn(P.coins);   // the room says it (scenes/roomPotty.js)
     bus.emit('save:now');
     return P.coins;
   },

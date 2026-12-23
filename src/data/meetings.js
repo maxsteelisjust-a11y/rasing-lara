@@ -2,7 +2,7 @@
 // scenes/meetingScene.js plays the steps. Lines follow docs/CHARACTERS.md + docs/VOICES.md (about 12 words a bubble).
 // Each meeting:
 //   who = the visitor (data/visitors.js), kind = 'event' | 'found' | 'arrives', hint = what the Friends page says before
-//   they are met, locked = not playable yet (its place doesn't exist), at = where in the zone it happens.
+//   they are met (hintNow = said instead once their zone is open), locked = not playable yet (its place doesn't exist), at = where in the zone it happens.
 //   trigger = everything that must be true (all keys optional):
 //     season (a data/seasons.js event whose scene day has come), offSeason (that event is NOT on), day (from this game day), digs (dug at least this many times), zone (Daddy is in this place: a "!" marks `at`
 //     and tapping it starts the scene), gate (Lara was stopped at the exit to this place), prop (Daddy tapped this
@@ -130,7 +130,7 @@ export const MEETINGS = {
 
   vox: {
     who: 'vox', kind: 'arrives', hint: 'The lounge TV has been fuzzy lately…', at: [150, 880],
-    trigger: { prop: 'tv', day: 4 },
+    trigger: { zone: 'lounge', prop: 'tv', day: 4 },
     steps: [
       { prop: 'tv', state: 'vox' },
       { wait: 700 },
@@ -220,7 +220,7 @@ export const MEETINGS = {
   // shy behind the flowers and Lara creeps up on her quietly (the moon trail); Jax is caught on the tent roof with a prank. One
   // scene, two friends: `also` is met together, each gets a first heart. Pierrot's result already pins the circus on the Map.
   pomni_jax: {
-    who: 'pomni', also: 'jax', kind: 'found', hint: 'A striped tent appears once Pierrot trusts Lara…', at: [355, 1020],
+    who: 'pomni', also: 'jax', kind: 'found', hint: 'A striped tent appears once Pierrot trusts Lara…', hintNow: 'Somebody is at the striped tent, past the park’s back arch…', at: [355, 1020],
     trigger: { zone: 'circus_gate', friend: { id: 'pierrot', hearts: 2 } },
     steps: [
       { lara: 'sniff', ms: 900, line: 'Sniff… sniff?' },

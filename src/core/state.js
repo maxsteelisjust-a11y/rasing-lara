@@ -24,7 +24,7 @@ export function freshState() {
       needs: Object.fromEntries(Object.entries(NEEDS).map(([k, n]) => [k, n.start])),
       activity: 'awake',            // awake | sleeping
       lightsOut: false,             // Daddy put the lamp out for bedtime (scenes/roomBedtime.js)
-      x: 360, y: 640, facing: 1,    // where she was in the room
+      x: 360, y: 1180, facing: 1,   // where she was in the room (a new game: the middle of the bedroom)
       wear: { fur: null, neck: 'collar12', charm: null, head: null },
       toyLove: {},                  // fondness each toy gained from play
       favToy: null,                 // favourite toy picked in the house toy sheet (null = the most loved one)

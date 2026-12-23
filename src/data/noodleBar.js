@@ -37,7 +37,7 @@ export const NOODLE_BAR = {
   notes: {   // B. owns this one too
     sign: ['HELP WANTED', 'Noodle Bar, 18 to 21.', 'No slurping the stock.', '—B.'],
     first: 'I own this one too. I nap here too. Good luck. —B.',
-    sold: 'Sold out. Go home. —B.',
+    sold: 'Sold out. My two shops share three shifts a day. —B.',
     shut: 'Shut. Noodles need their sleep. Open 18 to 21. —B.',
     asleep: 'The staff is asleep in the noodles. Fair. —B.',
     tired: 'Too tired to carry soup. Nap first. —B.',
