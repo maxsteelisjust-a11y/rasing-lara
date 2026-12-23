@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Owner-approved sources staged 23 Dec 2026 (Astra, Friends' places):** `friends_places/` → three clean 1080×2400 WebP backgrounds for academy day/night and Edit Bay, with placement README. Not yet processed; Lara Live awaits owner's final choice.
+
 **Processed 23 Dec 2026 (Claude, circus approaches):** `moonlit_circus_approaches/` → `rooms/circus_willow_bridge_evening`, `rooms/circus_lantern_lane_evening` (1080×2400, re-saved at quality 90). Sources and the old square PNGs removed.
 
 **Processed 23 Dec 2026 (Claude, Town T5):** `noodle_bar/` → `rooms/noodle_bar_evening`, `scenery/noodle_lantern_sign`, `items/noodle_base_<ramen|spaghetti|pizza>`, `items/noodle_topping_<egg|chicken|basil|mushrooms>` (trimmed), `ui/cook_bowl` (the spoon-free mixing bowl, replaces the repaint). Sources removed.

@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Friends' places backgrounds (partial)
+Did: staged the three explicitly owner-approved 1080×2400 lossless WebP backgrounds for Gojo's academy day/night and Edit Bay in `assets/incoming/friends_places/`. Approved layouts kept the open floors and bottom exits; final revisions added Gojo's magic and sweets and SMG4's messy director's den. README has placement/processing notes. Two Lara Live alternatives are ready but not staged until owner chooses.
+Tested: static scale mockups using existing Lara and visitor sprites; checked the academy relight's matching composition, empty floor, exact dimensions and lossless conversion. Not tested in game.
+Open: owner choice of the Lara Live studio; Friends' places task remains open. Claude to integrate backgrounds and gameplay routes.
+For Claude: these are clean scenery only, not sprites or character overlays; keep the bottom route open. No code or manifest changed.
+Art needed: final approval of Lara Live studio.
+
 ## 2026-12-23 · Claude · Circus growth: Willow Bridge and Lantern Lane
 Did: circus scenes 1 and 2 from Astra's portrait pictures. Park → Willow Bridge → Lantern Lane → Tent Gate, both ways; the park's Circus sign now arrives at the bridge. Lara can't walk in the water (`core/walk.js`: a tap there lands on the bank, a walk across uses the bridge). Stepping stones (`scenes/creek.js`) need Jump 3: sign on the bank, one-time hint, then a tap hops her over. No coins or rewards. Lane cart and lantern are scenery only; the planned shop cart is out of DESIGN, TOWN_PLAN and the wishlist. Opening rules unchanged, an open circus stays open. New "What next?" hint for Jump 3. Save **v33**.
 Tested: new `tools/test_creek.mjs`, all other rule tests, content check, old saves. The whole route with real taps at 360x820 then 412x880, locked and open stones, a tap mid-hop. No console errors. Not on the real phone.

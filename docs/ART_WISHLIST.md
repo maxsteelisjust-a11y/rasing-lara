@@ -107,7 +107,9 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [x] FX sheets (8 frames 96x96 each): a blue **buffering ring** (a soft spinning loading circle) and a **camera flash** pop. — **processed** (21 Dec 2026, in the game).
 - [x] Plush toy: SMG4 plush, same size and style as the Gojo plush (`visitors/gojoPlush`). — **processed** (21 Dec 2026, in the game).
 - [ ] Plush shelf: SMG4's plush has no pad (the shelf has five), so it sits in the toy basket. Needs a 6th pad on the plush shelf (new shelf art or a second piece) — lounge.
-- [ ] Later, low priority: a gold **director's chair** decoration (heart 10 reward) and the **Edit Bay** zone (a cosy studio of glowing monitors, one lighting).
+- [ ] Later, low priority: a gold **director's chair** decoration (heart 10 reward).
+- [x] Gojo's academy day/night pair and SMG4's **Edit Bay** (one lighting), three 1080×2400 open-floor portraits — **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026), `assets/incoming/friends_places/`; Claude to process.
+- [ ] Lara Live studio background — two owner-review alternatives ready; final choice pending (FRIENDS_PLAN §4).
 
 ## Moonlit Circus zone (owner mockup 20 Dec 2026, see DESIGN §7.2; small zone BUILT 21 Dec 2026: Tent Gate + Stage processed)
 - [x] Portrait approach revision (owner 23 Dec 2026): Willow Bridge + Lantern Lane, 1080×2400, one warm evening each, continuous centre path into the existing gate. **PROCESSED** (Claude, 23 Dec 2026): `rooms/circus_willow_bridge_evening`, `rooms/circus_lantern_lane_evening`, in the game; the sources (old square PNGs too) were removed from the inbox.
@@ -156,7 +158,7 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 - [ ] Obstacle props: fallen log, dense flower thicket, stream with stepping stones, swinging branch, rolling rock, loose-soil patch, gate, cliff step
 - [ ] Dig-spot sparkle fx, treasure items, seed packets
 - [ ] Card game art (later, needs its own design first): card frame by rarity, card back, ~30 first cards (visitors, critters, skills), card pack, binder
-- [ ] Villager homes (Gojo's academy first), each with a path to it
+- [ ] Villager homes, each with a path to it (Gojo's academy backgrounds staged 23 Dec 2026 above; further homes/routes still open)
 - [ ] Skill icons (Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance) in the items-sheet style
 - [x] (processed, 21 Dec) Visitor dialogue head icons (owner 20 Dec, see docs/VOICES.md): 128 px pixel heads, transparent, 3 expressions (neutral/happy/annoyed) x 6 visitors = 18, in the style of the owner's sample lines image (Pomni jester hat, Jax purple bunny ears) — visitors step (E4) — SOURCE STAGED (Astra, 20 Dec): 18 icons in two 1254×1254 RGBA sheets; crop to 128×128 per expression, see `assets/incoming/visitor_dialogue_heads/README.md`.
 - [ ] Town shop fronts (market, bakery, atelier, clinic, arena) — town step
