@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] Minigame background and prop art (owner 23 Dec 2026) — four 1280×1280 calm edge-decorated window backgrounds (bathroom, brushing, kitchen, park); two matching fur tangle states and stirring spoon, owner sheet approval then `assets/incoming/minigame_ui/`.
 - [ ] [Claude] Circus Acts (owner 23 Dec 2026): the Acts button with Pomni's juggling and Jax's hat shuffle, plus placing Astra's `circus_acts` art (and the T4 props) if it is staged in time — DESIGN 7.2.
 - [x] [Astra] T4 polish + circus act props — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/circus_acts/`: 11 transparent sprites, including centred colour-coded act balls and three identical shuffle hats. Claude to process.
 - [x] [Claude] Remove stage seats, popcorn cart, string-light post, fountain, café set, bench (owner 22 Dec 2026) — DONE.
