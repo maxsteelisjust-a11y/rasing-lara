@@ -296,7 +296,7 @@ Swap needs two enemy friends. Any number of Gifts on one friend; they leave with
 - **Hero power** Moon Energy is learned at 6 hearts with Gojo. **Empty deck places** are filled with lent Starter cards, so she can always battle.
 - **Auto-fill** wants three friends for 1 or 2 Stars, then the biggest cards, at most 3 Moves and Gifts. Picking cheap or rare cards first was far weaker, and worse the more cards she owned; the duel test now guards that.
 - **Banter:** big moments only, at most 12 words, two quiet rounds between taunts, bubbles never block a tap or a turn.
-- **A new visitor** needs one entry in `FOES` and one in `BANTER` (the checker fails without). **Grinch and Max still need both before Christmas is switched on.**
+- **A new visitor** needs one entry in `FOES` and one in `BANTER` (the checker fails without). **The Grinch and Max are one opponent:** `pal: 'max'` in his `FOES` entry puts Max beside him; Max has banter (barks only) but no battle of his own.
 
 **What was decided for B2 (all built):**
 - **Care helps:** if none of Lara's needs is low she starts a duel with **+2 Hearts** ("cosy and well looked after"). Never a penalty.

@@ -12,6 +12,14 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · The Grinch and Max up to standard (Refine step 1, part 2)
+Did: one card battle against the two of them (`pal` in data/duelFoes.js; Max joins in, but only barks). The Grinch's own game "Absolute silence": three rounds of the hold game; until Vox is met, the third round is a squeaky duck. Max's daily play: a chase or a tug of war with the sock, in turns (`romp` in data/playGames.js, steps in scenes/sceneDogs.js). Heart scenes: 8 the handmade hat or bowl (park), 10 the evening on the sofa (lounge). Closer lines for both from 6 hearts.
+Decided: the 6-heart quest "One guest" is written but `off`, because it needs the mountain. Until then his 8 and 10 heart scenes only wait for hearts. Max's play is a small scene, not the toy basket's fetch: that one is tied to Lara's own toys.
+Tested: all 13 plain Node tests (test_christmas grew), content checker (now clean), old saves, hats on every pose, the screen tour for missing pictures, played at 360x820, then 412x880. No save change (still v37).
+Open: not yet on the real phone. Step 1b (the mountain) waits for its pictures; adding it = the zone, a `found` scene, and taking `off: true` away.
+For Astra: the hat in the 8-heart scene is my stand-in, see the wishlist.
+Art needed: two mountain backgrounds; the handmade hat.
+
 ## 2026-12-23 · Claude · Christmas is on: The Present Job (Refine step 1, part 1)
 Did: the Christmas switch is gone; the season runs by itself, 20 December to 6 January. The Grinch hires Lara in the park, she "steals" one present from each friend she knows (3 a game day, 🎁 over their head), from 24 December he counts them and finds one too many, then it all goes home to the lounge. Data `data/presentJob.js`, rules `systems/presentJob.js`, scenes `scenes/presentJobScenes.js`. The old stolen-tree scene is removed; the park bench meeting stays for the rest of the year.
 Rewards: Santa hat (hired), scarf (third present, or at the end with fewer friends), antlers and the lounge tree (end), 40 coins, friendship. Nothing can be missed once it has begun, also after 6 January. A new "What next?" hint and "The Job" in the Grinch's talk say what is left.

@@ -5,7 +5,6 @@ and nothing ever gives, asks for or uses an item it was not meant for.
 ## 1. Ready but off
 - New content is added with `off: true`. Off = **invisible everywhere**: not in the binder or its totals, digs, packs, shops, gifts, rewards, quests, sheets, map, Friends page or starter deck. No silhouettes either.
 - Switching on = removing `off` from the item, or from a whole batch at once. Nothing else should need editing.
-- (A group that goes live together can share one switch, like `CHRISTMAS_OFF`.)
 - Off content is still checked (section 3), so mistakes show up early. Missing art is allowed only while it is off.
 - One filter does this for everybody: `src/core/content.js` (`isOn`, `liveIds`, `liveEntries`, `liveValues`, `canUse`), never a separate `if` in each screen. Already wired in: binder + totals, dig card/find pools, `cards.add`, Friends page, visitors in the park/circus, meetings, quests (an off quest ends the chain), fridge stock + Market + recipes, gifts, toys + plush shelf, cups lists, map zones.
 - Live content never points at off content. Off content may point at live or off content.
@@ -27,7 +26,7 @@ an id does not exist · live content points at off content · an item is used so
 ## 4. Waiting to come online
 | What | State | Turn on when |
 |---|---|---|
-| The Grinch + Max + Christmas (visitors, 2 cards, plush, tree slot, 3 dress-up pieces, snow, 2 meetings) | **built, all off** with the one switch `CHRISTMAS_OFF` in `src/data/seasons.js`; tree, plush and the 3 dress-up pieces use placeholder pictures | the owner says go (flip the switch) and the Christmas art block is in |
+| The quest "One guest" (`grinch_guest` in `src/data/visitors.js`) | **written, `off: true`** | the snowy mountain is a zone (REFINE_PLAN step 1b): then also a `found` scene |
 | Seeds, forage finds, `items/` pictures | already found or stored | garden, crafting or shop exists |
 
 ## 5. Odd item uses found on the first pass (22 Dec 2026, for the owner; nothing was changed)

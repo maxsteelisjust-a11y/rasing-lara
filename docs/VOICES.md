@@ -93,7 +93,7 @@ Calls her "Lara" or "legend". Sighs a lot ("Okay, okay."), jokes about himself, 
 - swears (use sparingly): "Damn it, the footage glitched again." / "Mario ate the camera. Of course he did, the idiot." / "What the hell is that noise? Oh, that's you. Cute."
 - quests: ask "Can you sit on cue? Your mark is right there." / done "Look at that! Cleanest take I've ever filmed."
 
-## The Grinch: grand grumbler, secretly soft (draft, 22 Dec 2026; see CHARACTERS.md section 8)
+## The Grinch: grand grumbler, secretly soft (in the game since 23 Dec 2026; see CHARACTERS.md section 8)
 Calls Lara "pup". Bubble tint: soft mint. Swearing allowed in his grumbles, sparingly. At least a third of the pool is plainly kind.
 - "Oh. It's you. The sniffing one."
 - "I'm not smiling. My face is just tired."
