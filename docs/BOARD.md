@@ -3,8 +3,8 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Circus Acts (owner 23 Dec 2026): the Acts button with Pomni's juggling and Jax's hat shuffle, plus placing Astra's `circus_acts` art (and the T4 props) if it is staged in time — DESIGN 7.2.
-- [x] [Astra] T4 polish + circus act props — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/circus_acts/`: 11 transparent sprites, including centred colour-coded act balls and three identical shuffle hats. Claude to process.
+- [x] [Claude] Circus Acts (done 23 Dec 2026): the Acts button with Pomni's juggling and Jax's hat shuffle, plus Astra's `circus_acts` art and the T4 props in place — DESIGN 7.2.
+- [x] [Astra] T4 polish + circus act props — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/circus_acts/`: 11 transparent sprites, including centred colour-coded act balls and three identical shuffle hats. Processed by Claude 23 Dec 2026.
 - [x] [Claude] Remove stage seats, popcorn cart, string-light post, fountain, café set, bench (owner 22 Dec 2026) — DONE.
 - [x] [Claude] Messier digging: more clods, bigger and more frequent screen splats, capped for the Wave 10 (owner 22 Dec 2026) — DONE.
 - [x] [Claude] Town T4: regulars' twists, visitor quests, Goose Attack card, pizza / spaghetti / ramen, signature treats, Pierrot speaks — docs/TOWN_PLAN.md §5, §8, §10. — DONE.

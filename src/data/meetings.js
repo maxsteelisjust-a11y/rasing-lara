@@ -21,6 +21,7 @@
 //     { move: actor, to: [x, y], ms }   an actor hops / walks to a spot
 //     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her)
 //     { wait: ms }
+//     { puppets: [pictures], by: actor, out, ms }   finger puppets up in front of someone (the next list replaces them; out = this one topples off)
 //     { mime: actor, show, ms }   a picture bubble over someone who doesn't talk      { shout: word, sub, ms }  big lettering
 //     { hand: actor, item }       a lost thing (data/questItems.js) floats over to Lara                          { papers: [x, y], n }     flyers scatter
 //     { sting: actor }            a sore red finger and stars                          { bonk: actor }           walks into something
@@ -76,11 +77,15 @@ export const QUEST_SCENES = {
       { mime: 'pierrot', show: '🎭 🎫 1', ms: 1300 },
       { lara: 'look', ms: 700, line: '?' },
       { sprite: { actor: 'pierrot', name: 'idle' } },
-      { mime: 'pierrot', show: '🐶 ✨', ms: 1200 },
-      { mime: 'pierrot', show: '🐶 🤡 ♥', ms: 1300 },
-      { mime: 'pierrot', show: '🪿 ❗', ms: 1100 },
+      { puppets: ['items/puppet_dog'], by: 'pierrot', ms: 700 },
+      { mime: 'pierrot', show: '✨ ⭐', ms: 1000 },
+      { puppets: ['items/puppet_dog', 'items/puppet_clown'], by: 'pierrot', ms: 700 },
+      { mime: 'pierrot', show: '♥', ms: 1100 },
+      { puppets: ['items/puppet_dog', 'items/puppet_clown', 'items/puppet_goose'], by: 'pierrot', ms: 600 },
+      { mime: 'pierrot', show: '❗❗', ms: 900 },
       { lara: 'howl', ms: 800, line: 'Woof!' },
-      { mime: 'pierrot', show: '🗳️ 🪿 👎', ms: 1500 },
+      { mime: 'pierrot', show: '🗳️ 👎', ms: 1200 },
+      { puppets: ['items/puppet_dog', 'items/puppet_clown'], by: 'pierrot', out: 'items/puppet_goose', ms: 1100 },
       { sprite: { actor: 'pierrot', name: 'celebrate' } },
       { fx: 'confetti', at: 'lara' },
       { lara: 'happy', ms: 700 },

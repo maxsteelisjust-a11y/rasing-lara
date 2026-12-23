@@ -47,6 +47,8 @@ only at the end.
 | **Drag & drop** | drag items to targets | serving food, plating, tidying, packing a picnic |
 | **Hot & cold** | tap around; hearts/sparkles get stronger when close | sniff-out hidden dig spots, find her favourite petting spot |
 | **Dig rhythm** | tap in time while avoiding rocks | digging |
+| **Juggle** | things fly in an arc one after the other; tap as each arrives | Pomni's circus act |
+| **Hats** | follow one of three moving things, then tap it; no clock on the choice | Jax's circus act |
 
 ## The minigames (v1 list; each is 20–60 s, much shorter per step)
 **Care (house)**
@@ -99,7 +101,7 @@ Retry, results; `startMinigame(idOrDef, { level, rewards, onDone })`), `rating.j
 `feedback.js` (praise words + where they go, Ready? Go! line, combo number, ripple, sparkle trail, star burst,
 results banner),
 `stage.js` (code-made foam/drop/mud/dot/spoon pictures, ghost hand), `mechanics/*.js` (one file per mechanic: ring,
-stir, rub, hold, trace so far; register new ones in `mechanics/index.js`). Data: `src/data/minigames.js` (RATING +
+stir, rub, hold, trace, juggle, hats so far; register new ones in `mechanics/index.js`). Data: `src/data/minigames.js` (RATING +
 every minigame's steps; the fields each mechanic reads are listed at its top), `src/data/praise.js`, recipes in
 `src/data/recipes.js`, bath/brushing in `src/data/care.js`, star rewards in `src/data/economy.js` (`starBonus`).
 Built so far: practice, 4 cooking games (pancakes, porridge, stew, cake), bath, brushing. Care games start through
@@ -107,6 +109,8 @@ Built so far: practice, 4 cooking games (pancakes, porridge, stew, cake), bath, 
 over). Any step can set the stage Lara's `pose`; rub can show a `tool` under the finger; hold's `gauge` can move.
 A game with `quick: true` (the bakery's one touch, `TOUCHES` in data/bakery.js) has one step, a shorter tip card and no results banner.
 The bakery's **tray** (tap the pieces of an order) is not an engine mechanic: it lives on the shift screen, `src/ui/shift.js`.
+**Circus acts** (`data/acts.js`): a stage can have a room picture behind it (`stage.picture`, `crop`) and a friend on it (`stage.guest`, `stageGuest.js`: poses + speech bubble, `mg.guest.pose()` / `.say(pool)`; `say(pool, { calm: true })` waits its turn).
+`walkOff: true` = Skip leaves the game with no result. What a round will do is planned first by the pure `actPlans.js`, so `tools/test_acts.mjs` can prove it is fair.
 A mechanic reports a judged action with `mg.hit(tier)` (no position: the engine places the praise) and lists its
 targets in `avoid()`.
 Settings → Test helpers → Practice tries every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there

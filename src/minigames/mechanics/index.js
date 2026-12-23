@@ -4,5 +4,7 @@ import { Stir } from './stir.js';
 import { Rub } from './rub.js';
 import { Hold } from './hold.js';
 import { Trace } from './trace.js';
+import { Juggle } from './juggle.js';
+import { Hats } from './hats.js';
 
-export const MECHANICS = { ring: Ring, stir: Stir, rub: Rub, hold: Hold, trace: Trace };
+export const MECHANICS = { ring: Ring, stir: Stir, rub: Rub, hold: Hold, trace: Trace, juggle: Juggle, hats: Hats };

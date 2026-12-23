@@ -76,9 +76,10 @@ export async function handInHere(id) {
   if (!await handIn(id)) closePanel();
 }
 
-/** Heart scenes earned away from a talk (serving them at the bakery): the panel opens, they play, it closes. */
-export async function heartScenes(id, list) {
+/** Heart scenes earned away from a talk (serving them at the bakery, a circus act): the panel opens, they play, it closes. first = a last word said before them. */
+export async function heartScenes(id, list, first = null, mood = 'neutral') {
   panelFor(id);
+  if (first) await say([first], mood);
   if (!await scenesOf(id, list)) closePanel();
 }
 

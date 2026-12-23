@@ -38,7 +38,7 @@ export const ZONE_DOCKS = {
   circus: [
     { img: 'ui/icon_cups', label: 'Cups',     act: 'circusCups' },
     { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
-    { icon: '🤹', label: 'Acts',  soon: 'Circus games with Pomni and Jax come later 🤹' },
+    { icon: '🤹', label: 'Acts',  act: 'acts' },
   ],
   town: [
     { icon: '🛍️', label: 'Shops', act: 'shops' },

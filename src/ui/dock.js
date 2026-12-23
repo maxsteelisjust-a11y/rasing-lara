@@ -16,6 +16,7 @@ import { openFridge, openFoodMenu } from './kitchen.js';
 import { openJournal } from './journal.js';
 import { openTraining } from './training.js';
 import { openCups } from './cups.js';
+import { openActs } from './acts.js';
 import { toast } from './toast.js';
 import { potty } from '../systems/potty.js';
 import { openJobs } from './bakerySheet.js';
@@ -41,6 +42,7 @@ const ACTS = {
   train: openTraining,
   cups: () => openCups(),
   circusCups: () => openCups('circus'),
+  acts: openActs,
   cards: () => openJournal('cards'),
   visitors: () => openJournal('friends'),
   jobs: openJobs,

@@ -314,6 +314,13 @@ enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (
 (`opens` in the zone data, `systems/places.js`): a "🎪 Circus" sign appears in the park, the Map pin says what is missing until then. Pomni + Jax are met at the Tent Gate
 (`pomni_jax` in `data/meetings.js`: a quiet moon trail to coax Pomni out, Jax dropping off the tent roof) and visit it 17-22h. The Stage hosts the **circus cups**
 (`data/circusCups.js`, Circus cups on the circus dock): Ticket / Big Top / Starlit Gala, each three acts = the Sit, Come and Jump minigames, gated by those skills at 3 / 6 / 8 and by winning the cup before; Pierrot judges in pantomime.
+**Built: the Circus Acts (23 Dec 2026):** the **Acts** button on the circus dock, two touch games on the Stage with the friend standing there (`data/acts.js`, rules `systems/acts.js`, numbers `ECONOMY.acts`).
+- **Pomni's juggling:** Pomni throws balls to Lara, tap (anywhere) as each reaches her nose. 5, 7 and 9 balls, each a little sooner than the last; a toy duck and a goose fly among them. A missed ball plops and rolls off, Pomni panics.
+- **Jax's hat shuffle:** a biscuit drops **into** one of three upturned hats (the approved hats are open at the top), he shuffles, tap the right one. Two hats a round. Round 1 is honest; then he fakes a swap and points at a wrong hat (when he points he **always** lies),
+  then the biscuit hops into the next hat in plain sight and a duck flies over while the hats go on slowly. Nothing is ever hidden. A wrong hat is "Almost" and Lara still gets the biscuit.
+- **Opens** once that friend qualifies by the guest rule (Pomni, Jax: 2 hearts and 3 bakery stars). Closed 12:00 to 16:00, while that friend is in town. Three levels each; 3 stars open the next.
+- **Paid:** 2 shows a day of each act, ⚡6 each, 10 / 16 / 22 coins for 1 / 2 / 3 stars, +8 for each level up. After that, or below 12 energy, a show is **for fun: free, no coins**. Friendship +2 with that friend once a day. Skip = Lara leaves the show, nothing paid, nothing used up.
+- **Balance with the bakery** (held by `tools/test_acts.mjs`): a show is about half as long as a shift and pays about half; a point of energy earns 0.7 to 1.1 times what it earns at the bakery; a full day of acts (4 shows) pays half to 0.7 of a full day of shifts (3). So the bakery stays the bigger job, the acts are the quick evening one.
 
 
 ---

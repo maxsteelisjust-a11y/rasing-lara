@@ -1,6 +1,6 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting (Astra, 23 Dec 2026):** `circus_acts/` — 11 approved transparent sprites for T4 optional art and new circus acts. README covers scale, names and the three identical shuffle hats.
+**Processed 23 Dec 2026 (Claude):** `circus_acts/` → `items/puppet_<dog|clown|goose>`, `items/juggling_ball`, `items/rubber_chicken` (T4), `items/act_ball_<red|violet|gold>`, `items/shuffle_hat` (one picture, shown three times). Trimmed and scaled; sources removed.
 
 **Processed 22 Dec 2026 (Claude):** `town_props/` → `assets/scenery/` (17 props, trimmed; placed as `scenery` in `data/zones.js`).
 

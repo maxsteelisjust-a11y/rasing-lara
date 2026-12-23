@@ -77,7 +77,7 @@ export async function guestSurprise(shift, id) {
   if (id === 'juggle') {
     const ball = document.createElement('button');
     ball.className = 'juggle';
-    ball.innerHTML = `<b>🔴</b><span>${s.tip}</span>`;
+    ball.innerHTML = `<img src="${url('items/juggling_ball')}" alt=""><span>${s.tip}</span>`;
     shift.el.append(ball);
     try {
       await shift.until(new Promise((done) => ball.addEventListener('pointerdown', done, { once: true })));

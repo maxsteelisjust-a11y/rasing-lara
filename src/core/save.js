@@ -1,26 +1,14 @@
 // Saving/loading to localStorage: versioned migrations, backup copy, autosave and offline catch-up.
+import { sanitize, isObj } from './saveClean.js';
 import { state, freshState, replaceState, isMap, SAVE_VERSION } from './state.js';
 import { clock } from './clock.js';
 import { bus } from './bus.js';
 import { needs } from '../systems/needs.js';
-import { ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
-import { RECIPES } from '../data/recipes.js';
 import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
-import { CUPS, skillCap } from '../data/cups.js';
-import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
-import { CARDS } from '../data/cards.js';
-import { MATS, POWERS } from '../data/duels.js';
-import { FOES, STEPS } from '../data/duelFoes.js';
-import { FINDS } from '../data/loot.js';
-import { VISITORS } from '../data/visitors.js';
-import { MEETINGS } from '../data/meetings.js';
-import { PIECES, STARS, CAP } from '../data/bakery.js';
-import { FOLK } from '../data/townsfolk.js';
-import { DREAMS, MEMORY_KEEP } from '../data/bedtime.js';
 
 // "Everything owned while testing" in the old steps below never means the town's later goods (`stock`).
 const owned = (table) => Object.keys(table).filter((id) => !table[id].stock);
@@ -28,7 +16,6 @@ const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
 const AUTOSAVE_MS = 10000;
 const MAX_AWAY = 24 * 60; // catch-up never simulates more than one game day
-const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0 };
 
 // One function per version bump: MIGRATIONS[1] turns a v1 save into v2, etc.
 const MIGRATIONS = {
@@ -225,9 +212,10 @@ const MIGRATIONS = {
   26: (d) => { d.version = 27; return d; },
   // v28: Town T4: new quests count in each friend's `count`, learned recipes in bag.recipes. Only new fields; everything owned stays.
   27: (d) => { d.version = 28; return d; },
+  // v29: the Circus Acts. Only a new, empty record.
+  28: (d) => { d.version = 29; return d; },
 };
 
-const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
 /** Fill a loaded save with any fields a newer version added; keeps the saved values. */
 function merge(base, data) {
@@ -240,85 +228,6 @@ function merge(base, data) {
     out[k] = isObj(base[k]) && isObj(data[k]) && !map ? merge(base[k], data[k]) : data[k];
   }
   return out;
-}
-
-function sanitize() {
-  const n = state.lara.needs;
-  for (const k of Object.keys(n)) if (!Number.isFinite(n[k])) n[k] = 60;
-  for (const [slot, id] of Object.entries(state.lara.wear)) if (id && !ACCESSORIES[id]) state.lara.wear[slot] = null;
-  state.bag.accessories = state.bag.accessories.filter((id) => ACCESSORIES[id]);
-  state.bag.furniture = state.bag.furniture.filter((id) => FURNITURE[id]);
-  state.bag.toys = state.bag.toys.filter((id) => TOYS[id]);
-  state.bag.recipes = Array.isArray(state.bag.recipes) ? state.bag.recipes.filter((id) => RECIPES[id]) : [];
-  if (state.bakery.stars >= CAP.stars && !state.bag.accessories.includes(CAP.id)) state.bag.accessories.push(CAP.id);   // earned before the cap existed
-  const shop = state.shop;
-  shop.shelf = Array.isArray(shop.shelf) ? shop.shelf : [];
-  shop.seen = Array.isArray(shop.seen) ? shop.seen : [];
-  shop.curio = shop.curio === true || Object.keys(state.bag.finds).some((id) => FINDS[id] && state.bag.finds[id] > 0);
-  if (!isObj(state.lara.toyLove)) state.lara.toyLove = {};
-  if (state.lara.favToy && !TOYS[state.lara.favToy]) state.lara.favToy = null;
-  for (const [id, f] of Object.entries(state.friends)) {
-    if (!VISITORS[id] || !isObj(f)) { delete state.friends[id]; continue; }
-    for (const [k, v] of Object.entries(FRIEND_DEFAULTS)) if (typeof f[k] !== typeof v) f[k] = v;
-    if (!Number.isFinite(f.points) || f.points < 0) f.points = 0;
-    if (!Number.isFinite(f.quest) || f.quest < 0) f.quest = 0;
-    if (!Array.isArray(f.scenes)) f.scenes = [];
-    f.questFound = Array.isArray(f.questFound) ? [...new Set(f.questFound.filter(Number.isInteger))] : [];
-    if (!isObj(f.given)) f.given = {};
-  }
-  if (!Number.isFinite(state.stats.digs)) state.stats.digs = 0;
-  state.meetings.done = [...new Set((Array.isArray(state.meetings.done) ? state.meetings.done : []).filter((id) => MEETINGS[id]))];
-  state.meetings.again = (Array.isArray(state.meetings.again) ? state.meetings.again : []).filter((id) => MEETINGS[id]?.again && state.meetings.done.includes(id));
-  for (const [id, v] of Object.entries(state.lara.toyLove)) if (!TOYS[id] || !Number.isFinite(v)) delete state.lara.toyLove[id];
-  state.lara.lightsOut = state.lara.lightsOut === true;
-  state.memories = (Array.isArray(state.memories) ? state.memories : []).filter((m) => isObj(m) && DREAMS[m.id] && Number.isFinite(m.day)).slice(0, MEMORY_KEEP);
-  if (!isObj(state.home)) state.home = {};
-  for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];
-  if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
-  if (!Number.isFinite(state.settings.zoom)) state.settings.zoom = ZOOM.default;
-  if (!Object.hasOwn(MATS, state.settings.duelMat)) state.settings.duelMat = 'quilt';
-  if (!isObj(state.cups)) state.cups = {};
-  for (const [id, rec] of Object.entries(state.cups)) {
-    if ((!SKILLS[id] && id !== CIRCUS_ID) || !isObj(rec)) { delete state.cups[id]; continue; }   // a skill's dog-show cups, or the circus ladder
-    for (const [cup, r] of Object.entries(rec)) {
-      if (!(id === CIRCUS_ID ? CIRCUS_CUPS : CUPS)[cup] || !isObj(r)) { delete rec[cup]; continue; }
-      r.best = Number.isFinite(r.best) ? Math.min(3, Math.max(0, Math.floor(r.best))) : 0;
-      r.runs = Number.isFinite(r.runs) ? Math.max(0, Math.floor(r.runs)) : 0;
-      r.prize = r.prize === true;
-    }
-  }
-  for (const [id, s] of Object.entries(state.skills)) {
-    if (!SKILLS[id] || !isObj(s)) { delete state.skills[id]; continue; }
-    s.level = Number.isFinite(s.level) ? Math.min(skillCap(state.cups[id]), Math.max(0, Math.floor(s.level))) : 0;
-    s.xp = Number.isFinite(s.xp) && s.xp > 0 ? s.xp : 0;
-  }
-  for (const id of Object.keys(SKILLS)) state.skills[id] ||= { level: 0, xp: 0 };
-  const c = state.cards;
-  for (const [id, n] of Object.entries(c.owned)) if (!CARDS[id] || !(n > 0)) delete c.owned[id];
-  c.seen = (Array.isArray(c.seen) ? c.seen : []).filter((id) => CARDS[id]);
-  if (!Number.isFinite(c.pity)) c.pity = 0;
-  const decks = Array.isArray(c.decks) ? c.decks : [];                     // which cards may be in a deck is checked when it is used (systems/decks.js)
-  c.decks = freshState().cards.decks.map((d, i) => (isObj(decks[i]) && Array.isArray(decks[i].cards) ? { auto: decks[i].auto !== false, cards: decks[i].cards.filter((id) => CARDS[id]) } : d));
-  if (!c.decks[c.deck]) c.deck = 0;
-  if (!isObj(c.packs)) c.packs = {};
-  for (const k of ['day', 'today', 'opened']) c.packs[k] = Number.isFinite(c.packs[k]) ? Math.max(0, Math.floor(c.packs[k])) : 0;
-  if (!Object.hasOwn(POWERS, c.hero)) c.hero = 'cuddle';
-  state.duels.lesson = state.duels.lesson === true;
-  if (!isObj(state.duels.foes)) state.duels.foes = {};
-  for (const [id, f] of Object.entries(state.duels.foes)) {
-    if (!FOES[id] || !isObj(f)) { delete state.duels.foes[id]; continue; }
-    for (const k of ['best', 'wins', 'losses', 'winDay', 'loseDay']) f[k] = Number.isFinite(f[k]) ? Math.max(0, Math.floor(f[k])) : 0;
-    f.best = Math.min(f.best, STEPS.length);
-  }
-  const b = state.bakery;
-  for (const k of ['shifts', 'points', 'stars', 'day', 'today']) b[k] = Number.isFinite(b[k]) ? Math.max(0, Math.floor(b[k])) : 0;
-  b.stars = Math.min(b.stars, STARS.length);
-  b.last = (Array.isArray(b.last) ? b.last : []).filter((id) => FOLK[id]);
-  if (!isObj(b.served)) b.served = {};
-  for (const [id, day] of Object.entries(b.served)) if (!VISITORS[id] || !Number.isFinite(day)) delete b.served[id];
-  if (!PIECES[b.special.id]) b.special = { day: 0, id: null, berry: false };
-  if (!Number.isFinite(b.sign.day)) b.sign.day = 0;
-  for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
 }
 
 function storage() { try { return window.localStorage; } catch { return null; } }

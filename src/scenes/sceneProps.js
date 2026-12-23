@@ -55,6 +55,30 @@ export const sceneProps = {
     el.remove();
   },
 
+  /** Finger puppets up in front of someone, each as tall as Lara's head, nodding along. The next list replaces them ([] = away); out = the one voted off, it topples. */
+  async puppets(ms, { puppets, by, out, ms: t = 1200 }) {
+    const sc = ms.room, a = ms.actors[by], h = sc.props.laraHeightAt(a?.y ?? 0) * 0.56;
+    if (!a) return;
+    const have = (a.getData('puppets') || []).filter((p) => p.active);
+    have.filter((p) => !puppets.includes(p.texture.key)).forEach((p) => {
+      const off = p.texture.key === out;
+      delete ms.actors[`puppet:${p.texture.key}`];
+      sc.tweens.killTweensOf(p);
+      sc.tweens.add({ targets: p, y: p.y + (off ? h * 1.6 : h * 0.6), angle: off ? 160 : 0, alpha: 0, duration: off ? 900 : 300, ease: 'Quad.easeIn', onComplete: () => p.destroy() });
+    });
+    const up = puppets.map((key, i) => {
+      const x = a.x + (i - (puppets.length - 1) / 2) * h * 0.92, y = a.y - a.displayHeight * 0.14, old = have.find((p) => p.texture.key === key);
+      const p = old || sc.add.image(x, y + h * 0.5, key).setOrigin(0.5, 1).setDepth(a.depth + 1).setAlpha(0).once('destroy', (o) => sc.tweens.killTweensOf(o));
+      p.setScale(h / p.height);
+      sc.tweens.killTweensOf(p);
+      sc.tweens.add({ targets: p, x, y, alpha: 1, duration: 260, ease: 'Back.easeOut', onComplete: () => sc.tweens.add({ targets: p, angle: { from: -7, to: 7 }, y: y - 6, duration: 300, delay: i * 120, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }) });
+      ms.actors[`puppet:${key}`] = p;   // cleared away with the actors
+      return p;
+    });
+    a.setData('puppets', up);
+    await wait(t);
+  },
+
   /** It floats from them to Lara. */
   async hand(ms, { hand, item }) {
     const sc = ms.room, a = ms.actors[hand], L = sc.lara;

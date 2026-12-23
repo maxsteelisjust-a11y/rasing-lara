@@ -3,7 +3,7 @@
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
 // Checks: ids exist · duel decks legal, every visitor has a battle deck and banter, every card effect and word known to the duel engine, table mats + duel icons · every friend card has an effect and lines of its own, every rarity a reveal, Friend Packs keep their promises (2000 are rolled) · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
-// the bakery: pictures, reachable stars, short lines, no visitor without a guest rule · town guests (docs/TOWN_PLAN.md §4): a fresh save lets nobody in, town hours never meet park / circus hours, no line names a friend Lara may not have met ·
+// the bakery: pictures, reachable stars, short lines, no visitor without a guest rule · the circus acts: guest rule, pictures, short lines · town guests (docs/TOWN_PLAN.md §4): a fresh save lets nobody in, town hours never meet park / circus hours, no line names a friend Lara may not have met ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -38,6 +38,7 @@ const { ACCESSORIES } = await load('src/data/accessories.js');
 const { FURNITURE } = await load('src/data/furniture.js');
 const { SKILLS, TIERS } = await load('src/data/skills.js');
 const { ECONOMY } = await load('src/data/economy.js');
+const { ACTS } = await load('src/data/acts.js');
 const { TREATS } = await load('src/data/ring.js');
 const { CRAFTS, CRAFTER, SHOP_TEXT } = await load('src/data/shops.js');
 
@@ -248,6 +249,22 @@ function leaks(from, who, lines) {
   }
 }
 for (const [vid, v] of Object.entries(VISITORS)) leaks(`visitor ${vid}`, vid, [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.hint, q.nudge].filter(Boolean))]);
+// Circus acts: a friend with a guest rule, known mechanics and cheats, all pictures there, short lines that name nobody she may not know.
+for (const [id, act] of Object.entries(ACTS)) {
+  const from = `act ${id}`, { stage, steps } = act.game;
+  point(from, 'visitor', VISITORS, act.who);
+  if (!GUESTS[act.who]) err(`${from}: ${act.who} has no guest rule, so it can never open`);
+  if (act.levels.length !== 3) err(`${from} needs three levels`);
+  for (const key of [stage.picture, ...steps.flatMap((s) => s.odd || [])]) { const [g, n] = key.split('/'); if (!manifest[g]?.[n]) err(`${from}: picture ${key} is missing`); }
+  for (const s of steps) {
+    if (!['juggle', 'hats'].includes(s.mechanic)) err(`${from}: unknown mechanic "${s.mechanic}"`);
+    for (const k of s.cheats || []) if (!['fake', 'point', 'duck', 'sneak'].includes(k)) err(`${from}: unknown cheat "${k}"`); else if (k !== 'point' && !act.lines[k]) err(`${from}: no lines for the cheat "${k}"`);
+  }
+  for (const pool of ['start', 'end1', 'end2', 'end3']) if (!(act.lines[pool]?.length > 1)) err(`${from}: needs at least two "${pool}" lines`);
+  const said = Object.values(act.lines).flat();
+  for (const l of said) if (wordCount(l.text ?? l) > 12) err(`${from}: over 12 words: "${l.text ?? l}"`);
+  leaks(from, act.who, said);
+}
 for (const [vid, pools] of Object.entries(BANTER)) leaks(`banter ${vid}`, vid, Object.values(pools).flat());
 for (const [cid, m] of Object.entries(MOMENTS)) if (VISITORS[cid]) leaks(`card moment ${cid}`, cid, m.lines || []);
 

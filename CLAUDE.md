@@ -41,11 +41,11 @@ Full design lives in DESIGN.md — read only the section you need. The town and 
 ```
 index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
-src/core/             state, save, clock (day/night), event bus, asset loader, scene manager, content (the `off` switch + item `uses`, see docs/CONTENT_RULES.md), layout (room safe-zone geometry for the checker, docs/ROOM_LAYOUT.md), random (weighted luck)
+src/core/             state, save (+ saveClean = repairs a loaded save), clock (day/night), event bus, asset loader, scene manager, content (the `off` switch + item `uses`, see docs/CONTENT_RULES.md), layout (room safe-zone geometry for the checker, docs/ROOM_LAYOUT.md), random (weighted luck)
 src/systems/          seasons (today's season, data/seasons.js: the one Christmas switch), needs, decor (furniture per slot), wallet (coins), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
                       spares, trading), packs (Friend Packs), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
-                      (meeting triggers + results), potty (trip, reward, oops), memories (today, for her dreams), duel (card duel rules, pure) + duelAI (opponents, Hint), decks (3 decks, Auto-fill), battles (who can be battled, steps, mats, payouts), cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`), guests (who may show up in town + lines that name a friend), bakery (job rules, stars, orders, pure) + bakeryShift (pay-out); later: aging, garden, shop…
+                      (meeting triggers + results), potty (trip, reward, oops), memories (today, for her dreams), duel (card duel rules, pure) + duelAI (opponents, Hint), decks (3 decks, Auto-fill), battles (who can be battled, steps, mats, payouts), cups (dog-show + circus gates, rounds, rosettes, prizes, cap lifts), places (zones that must be earned: `opens`), guests (who may show up in town + lines that name a friend), bakery (job rules, stars, orders, pure) + bakeryShift (pay-out), acts (circus acts: locks, levels, paid shows, pure) + actShow (plays and pays one); later: aging, garden, shop…
 src/actors/           Lara.js = Lara's rig (poses, accessories on anchors, carried toy), laraLook.js = soft
                       outline + rim light + shadow, brain.js = her behaviour, petting.js = petting spots, praise, sleeping cuddle, toyPlay.js = toy games
 src/scenes/           Boot (loading), Room (every home room, from data/rooms.js; runs as 'Room' + 'RoomB' so the
@@ -56,22 +56,23 @@ src/scenes/           Boot (loading), Room (every home room, from data/rooms.js;
                       meetingScene + sceneProps (meeting and quest scenes), questItems (lost things to find), bakeryRoom + bakeryGags (counter, customers, goose), townSigns (Help wanted, stars on the street), townShops (the two shop windows + markers), strollers (customers walking past in town); the Moonlit Circus (Tent Gate + Stage)
                       the Town street and the bakery are room-shaped zones in data/zones.js; Trails… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
-                      hold, trace) — see docs/MINIGAMES.md
+                      hold, trace, juggle, hats), stageGuest (a friend on the stage), actPlans (what a circus act will do, pure) — see docs/MINIGAMES.md
 src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, Journal cover with "!"), dock (5 slots,
                       zone-aware from data/zoneDocks.js), ring (tap Lara: pet, cuddle, treat, play, talk; data/ring.js), icon
                       (picture-or-emoji for buttons),
                       journal + journalPages (one book: profile, diary, collection, settings…; data/journal.js),
                       sheets (dress-up, decorate, toys, map, care, kitchen = fridge + Market + food menu, bowls
-                      prompt, training = skill picker, cups = cup picker, dog-show or circus), cupShow + cups.css (the stage show), cardView + cards.css (one card in HTML), cardsPage (binder),
+                      prompt, training = skill picker, cups = cup picker, dog-show or circus, acts + acts.css = circus acts), cupShow + cups.css (the stage show), cardView + cards.css (one card in HTML), cardsPage (binder),
                       cardReveal + reveal.css (finds, packs), cardMoment + cardMoments.css (a played card's effect + line), duel + duel.css (the card table), duelMenu (before/after a battle), duelTalk (taunts, cheers, tips), deckPage, battlePage, dialogue + dialogue.css (visitor panel), visitorTalk, friendsPage, shift + shiftEnd + shiftTwists + bakery.css (a bakery shift and the visitors' twists), bakerySheet (job sheet, paper notes), shopSheet + curioSheet + shops.css (the town shops), full screen
 src/data/             all content tables (shops = the two town shops' recipes and words, zones = places outside the house, poses, accessories, needs, rooms, furniture, toys, food, recipes, care,
-                      minigames, praise, duels (duel rules, words, hero powers, test decks, texts), duelFoes (visitor decks, steps, Gojo's lesson), banter (trash talk), regulars (the visitors' bakery twists), cardMoments (effect + lines per card), bakery (pieces, stars, touches, B.'s notes), townsfolk (the bakery's customers + their lines), reveals (reveal per rarity, pack + spare texts), economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
+                      minigames, praise, duels (duel rules, words, hero powers, test decks, texts), duelFoes (visitor decks, steps, Gojo's lesson), banter (trash talk), acts (the two circus acts: rounds, cheats, lines), regulars (the visitors' bakery twists), cardMoments (effect + lines per card), bakery (pieces, stars, touches, B.'s notes), townsfolk (the bakery's customers + their lines), reveals (reveal per rarity, pack + spare texts), economy = every price/reward number, camera = world size + zoom + follow, roomFit = exit sign + visitor size numbers, sky, speech…)
 tools/rig.html        dev page: every pose wearing accessories, to tune anchors in data/lara.js
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests, town guests + name leaks, room safe zone): `node tools/check_content.mjs`, run after any data change
 tools/test_guests.mjs    guest rule test (nobody in town before earned), plain Node: `node tools/test_guests.mjs`
 tools/test_bakery.mjs   bakery rules + money table test, plain Node: `node tools/test_bakery.mjs`
 tools/test_shops.mjs    town shop rules (no repeats, owned never, hold, nothing before earned), plain Node: `node tools/test_shops.mjs`
+tools/test_acts.mjs     circus acts (locks, paid shows, fairness, money against the bakery), plain Node: `node tools/test_acts.mjs`
 tools/check_fit.py      every wearable on every pose: painted bow hidden, eyes + ear bows clear (marks in tools/lara_marks.json)
 tools/make_bare.py      makes assets/bare/<pose>.webp, the fur patch over her painted neck bow (run after new pose art)
 tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node, about 10 seconds: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
@@ -98,9 +99,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Petting and bedtime (22 Dec 2026, Claude): stroke her head, ears, chin, belly (she rolls over) or tail (startled); spots per pose in `data/petting.js`, behaviour `actors/petting.js`. Daddy praises her (after a good petting,
-  the new Praise ring button, or "good girl" in Talk). Bedroom lamp = lights out: room dims, she goes to bed, dream bubbles show today (`systems/memories.js`, `data/bedtime.js`), hold a finger on her = cuddle bonus. Save **v23**.
-  Astra's art is in (Praise icon, `lara/startled`, `ear_scratch`, `sleep_smile`, 4 dream pictures). Christmas still off (flip `CHRISTMAS_OFF` when the owner says). Tested 360x820 + 412x880 in headless Chrome, not yet on the real phone.
 - Town T1 (22 Dec 2026, Claude): **the town street** (`town` in data/zones.js): opens day 3 + Sit; park Town sign says why it is shut. Pierrot's first meeting moved there (silent; goose, bark, one-tap plaster), quest 1 = find 4 flyers (`need.find`, data/questItems.js), handed in on the spot, 2 hearts opens the circus.
   Guest rule `systems/guests.js` + `data/guests.js`; a line naming a friend is `{ text, needs }`. Save **v24** (old saves keep all, see "The goose is back" once). Shops shut, bakery art waits for T2. Tested 360x820 + 412x880.
   Then: Pierrot says no word anywhere until quest 2 (`silent` in data/visitors.js, checked; old words saved in docs/VOICES.md). T2 customers = parody townsfolk (new TOWN_PLAN), no animals.
@@ -118,5 +116,7 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   data sizes are the first ones again, Grinch + Max `fixedSize`. The safe-zone check uses +35%. Save **v27**. Tested 360x820 + 412x880, not yet on the real phone. When the owner picks a number, lock it in and remove the slider.
 - Town T4 (22 Dec 2026, Claude): the visitors' **bakery twists** (`data/regulars.js`, `ui/shiftTwists.js`), 3 new surprises, **all visitor quests** (needs `serve`, `great`, `clean`, `goose`, `craft`, `visit`; `gate`), the **Goose Attack** card,
   pizza / spaghetti / ramen (learned from quests), signature treats on the bakery counter, **Pierrot talks** after quest 2, only when alone with her (`{ text, words }`). Also: town + circus big furniture removed, messier digging. Save **v28**. Tested 360x820 + 412x880, not yet on the real phone.
-- Next: Town T5, the Noodle Bar (TOWN_PLAN §13); the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged), circus minigames with Pomni + Jax and Pierrot's stories.
+- Circus Acts (23 Dec 2026, Claude): the **Acts** button: Pomni's juggling + Jax's hat shuffle (`data/acts.js`, rules `systems/acts.js`, `actShow.js`, sheet `ui/acts.js`, planners `minigames/actPlans.js`). Opens by the guest rule, shut while that friend is in town,
+  2 paid shows a day each, then free for fun; numbers `ECONOMY.acts`. After any acts or bakery pay change run `node tools/test_acts.mjs` (fairness + money). T4 art in (puppets, rubber chicken, red ball). Save **v29**. Tested 360x820 + 412x880, not yet on the real phone.
+- Next: Town T5, the Noodle Bar (TOWN_PLAN §13); the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged) and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

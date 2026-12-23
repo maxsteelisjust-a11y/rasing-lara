@@ -260,7 +260,14 @@ class Shift {
   async goose() {
     const s = SURPRISES.goose, w = this.world, asked = Object.values(bakery.wants()).some((n) => n.goose), honest = bakery.stars() >= 5 && !asked;
     this.hide();
-    if (asked) toast(TWIST_TEXT.chicken, 3000);
+    let guard = null;
+    if (asked) {   // Pierrot guards the door with his rubber chicken
+      toast(TWIST_TEXT.chicken, 3000);
+      guard = document.createElement('div');
+      guard.className = 'guard';
+      guard.innerHTML = `<img src="${url('visitors/head_pierrot_happy')}" alt=""><img src="${url('items/rubber_chicken')}" alt="">`;
+      this.el.append(guard);
+    }
     await this.until(w.gooseIn(honest ? 'pay' : 'charge'));
     this.shout(honest ? GOOSE_PAYS : s);
     if (honest) {
@@ -283,6 +290,7 @@ class Shift {
       toast(s.done, 2200);
       w.pose('idle');
     }
+    guard?.remove();
     await this.until(w.gooseOut());
     this.fold(true);
   }

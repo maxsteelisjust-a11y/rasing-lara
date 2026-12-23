@@ -48,7 +48,7 @@ export const SURPRISE_CHANCE = 0.35;
 export const SURPRISES = {
   goose: { barks: 3, shout: 'HONK.', sub: '[armed robbery]', tip: 'Tap the goose to bark! 🐶', done: 'He dropped it. He is not sorry.' },
   dark: { shout: 'click.', sub: '[the power is out]', tip: 'Bake by lantern. Move the light with your finger 🏮', done: 'And there was light. Thanks, whoever kicked the box.' },
-  juggle: { who: 'pierrot', shout: 'boing.', sub: '[a juggling ball rolls in]', tip: 'Give it back 🔴', done: '*bows, wounded you served someone else first* 🔴 💔' },
+  juggle: { who: 'pierrot', shout: 'boing.', sub: '[a juggling ball rolls in]', tip: 'Give it back', done: '*bows, wounded you served someone else first* 🔴 💔' },
   advert: { who: 'vox', shout: 'VOX TV!', sub: '[EAT BREAD. BUY EVERYTHING.]', tip: 'Very loud advert: this customer’s tip is doubled 📺' },
   window: { who: 'gojo', shout: 'crunch.', sub: '[Gojo ate the window display]', tip: 'He paid for it. Mostly in compliments. +5 🪙', coins: 5 },
 };

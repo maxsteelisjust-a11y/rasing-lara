@@ -2,7 +2,8 @@
 // recipe's steps) one step at a time: tip card with a ghost hand, "Ready? Go!", the step's mechanic, praise + combo
 // for every hit, Skip and Retry buttons, then the results banner with 1–3 stars. There is no game over.
 // A `quick: true` game (one touch at the bakery) has a shorter tip card and no results banner: whoever started it says how it went.
-// startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }) }).
+// A `walkOff: true` game (a circus act) ends at once when Daddy taps Skip, with no result. A stage may have a picture behind it and a friend on it (stageGuest.js).
+// startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }), guest + lines (the friend on the stage and what they say) }).
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { queue, ensure } from '../core/assets.js';
@@ -11,6 +12,7 @@ import { POSES } from '../data/lara.js';
 import { Feedback, FEEDBACK_IMAGES, text } from './feedback.js';
 import { windows, scoreOf, mean, starsFor, tierFor } from './rating.js';
 import { makeMinigameTextures, ghostHand } from './stage.js';
+import { StageGuest, stagePicture } from './stageGuest.js';
 import { MECHANICS } from './mechanics/index.js';
 
 const TIP_MS = 3500, QUICK_TIP_MS = 1900;
@@ -27,10 +29,11 @@ export function startMinigame(def, opts = {}) {
 }
 
 /** Every picture a minigame uses (its steps, props and stage). */
-function imagesOf(def) {
-  const out = [...(def.images || [])];
+function imagesOf(def, guest) {
+  const out = [...(def.images || []), ...(def.stage?.picture ? [def.stage.picture] : []), ...StageGuest.images(guest)];
   for (const s of def.steps) {
     out.push(...(MECHANICS[s.mechanic]?.images || []));
+    out.push(...(s.odd || []));
     for (const k of ['img', 'icon', 'on', 'tool']) if (typeof s[k] === 'string' && s[k].includes('/')) out.push(s[k]);
     if (s.steam) out.push('fx/steam');
   }
@@ -56,7 +59,7 @@ export class MinigameScene extends Phaser.Scene {
     this.level = this.opts.level || def.level || 1;
   }
 
-  preload() { queue(this, [...FEEDBACK_IMAGES, ...imagesOf(this.def)]); }
+  preload() { queue(this, [...FEEDBACK_IMAGES, ...imagesOf(this.def, this.opts.guest)]); }
 
   create() {
     const W = this.scale.width, H = this.scale.height;
@@ -72,12 +75,14 @@ export class MinigameScene extends Phaser.Scene {
     this.add.rectangle(W / 2, H / 2, W, H, 0xfbe4ef, 0.8);
     this.add.graphics().fillStyle(this.def.stage?.bg ?? 0xfff7fb, 0.97).fillRoundedRect(a.x - s / 2 - 16, top - 16, s + 32, s + 32, 40)
       .lineStyle(6, 0xe6c8ff, 1).strokeRoundedRect(a.x - s / 2 - 16, top - 16, s + 32, s + 32, 40);
+    if (this.def.stage?.picture) stagePicture(this, a, this.def.stage);
     this.title = text(this, W / 2, top - 150, this.def.title, 44);
     this.tipText = text(this, W / 2, top - 62, '', 27, { wordWrap: { width: W - 80 }, strokeThickness: 0 });
     this.dots = this.def.steps.map((_, i) => this.add.circle(W / 2 + (i - (this.def.steps.length - 1) / 2) * 34, top - 106, 11, DOT.todo)
       .setStrokeStyle(3, 0xd9b8e8));
     this.bar = this.add.graphics().setDepth(5);
     this.makeLara();
+    this.guest = this.opts.guest ? new StageGuest(this, this.opts.guest, this.def.stage.guest, this.opts.lines) : null;
     this.makeButtons(a.y + s / 2 + 78);
     this.fb = new Feedback(this);
     this.api = this.makeApi();
@@ -98,7 +103,7 @@ export class MinigameScene extends Phaser.Scene {
     if (!L) return;
     const a = this.area, p = POSES[L.pose] || POSES.idle;
     this.laraPose = p;
-    this.lara = this.add.image(a.x + (L.at[0] - 0.5) * a.s, a.y + (L.at[1] - 0.5) * a.s, p.img).setOrigin(0.5, 1).setDepth(2);
+    this.lara = this.add.image(a.x + (L.at[0] - 0.5) * a.s, a.y + (L.at[1] - 0.5) * a.s, p.img).setOrigin(0.5, 1).setDepth(2).setFlipX(!!L.flip);
     this.laraH = L.h * a.s;
     this.lara.setScale(this.laraH / this.lara.height);
     this.laraY = this.lara.y;
@@ -146,6 +151,7 @@ export class MinigameScene extends Phaser.Scene {
     return {
       scene: this, area: a, level: this.level, fb: this.fb,
       get lara() { return this.scene.lara; },
+      guest: this.guest,
       at: (u, v) => ({ x: a.x + (u - 0.5) * a.s, y: a.y + (v - 0.5) * a.s }),
       windows: (kind) => windows(kind, this.level),
       hit: (tier) => this.hit(tier),
@@ -271,7 +277,10 @@ export class MinigameScene extends Phaser.Scene {
     this.time.delayedCall(950, () => this.next());
   }
 
-  skip() { this.results.push(null); this.stopMech(); this.dots[this.index].setFillStyle(DOT.todo); this.next(); }
+  skip() {
+    if (this.def.walkOff) { this.stopMech(); this.close(); return; }
+    this.results.push(null); this.stopMech(); this.dots[this.index].setFillStyle(DOT.todo); this.next();
+  }
   retry() { this.stopMech(); this.startStep(); }
 
   finish() {

@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Circus Acts + the T4 art
+Did: the Acts button works: Pomni's juggling and Jax's hat shuffle, three levels each, paid twice a day each, free for fun after (rules `systems/acts.js`, playing `actShow.js`, sheet `ui/acts.js`, words and numbers `data/acts.js` + `ECONOMY.acts`; DESIGN §7.2). New in the minigame engine: a friend on the stage, a picture behind it, `walkOff`. Astra's 11 sprites processed: finger puppets in Pierrot's show, rubber chicken in the goose quest shift, red ball surprise, act balls, hats. `core/save.js` split (`saveClean.js` repairs a loaded save). Save **v29**.
+Tested: new `tools/test_acts.mjs` (rules, fairness, money against the bakery) and all other suites; both acts played to the end at 360x820 and 412x880, plus leaving early, retry mid-shuffle, tired, in town, locked; puppets, chicken and ball seen in game; no console errors. Not on the real phone.
+Open: how fast the juggling feels on the Wave 10 (`gap` and `fall` in data/acts.js).
+For Astra: thank you, everything fitted. The hats are open at the top, so the biscuit drops in.
+Art needed: none.
+
 ## 2026-12-23 · Astra · T4 and circus act props
 Did: owner approved the 11-piece circus sheet; staged three dog/clown/goose finger puppets, a T4 red juggling ball, rubber chicken, three act balls (red/violet/gold), and three matching inverted shuffle hats in `assets/incoming/circus_acts/` with README.
 Tested: visually checked the sheet and cutouts; verified lossless WebP, clear alpha borders, uniform centred ball canvases, all three hats byte-identical, and Git blob hashes. Art only; not run in-game.
