@@ -1,6 +1,6 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Owner-approved sources staged 23 Dec 2026 (Astra, Friends' places):** `friends_places/` → three clean 1080×2400 WebP backgrounds for academy day/night and Edit Bay, with placement README. Not yet processed; Lara Live awaits owner's final choice.
+**Owner-approved sources staged 23 Dec 2026 (Astra, Friends' places):** `friends_places/` → four clean 1080×2400 WebP backgrounds for academy day/night, Edit Bay and the owner's chosen fandom-inspired Lara Live studio, with placement README. Not yet processed.
 
 **Processed 23 Dec 2026 (Claude, circus approaches):** `moonlit_circus_approaches/` → `rooms/circus_willow_bridge_evening`, `rooms/circus_lantern_lane_evening` (1080×2400, re-saved at quality 90). Sources and the old square PNGs removed.
 

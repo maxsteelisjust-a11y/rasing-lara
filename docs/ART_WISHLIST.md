@@ -109,7 +109,7 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [ ] Plush shelf: SMG4's plush has no pad (the shelf has five), so it sits in the toy basket. Needs a 6th pad on the plush shelf (new shelf art or a second piece) — lounge.
 - [ ] Later, low priority: a gold **director's chair** decoration (heart 10 reward).
 - [x] Gojo's academy day/night pair and SMG4's **Edit Bay** (one lighting), three 1080×2400 open-floor portraits — **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026), `assets/incoming/friends_places/`; Claude to process.
-- [ ] Lara Live studio background — two owner-review alternatives ready; final choice pending (FRIENDS_PLAN §4).
+- [x] Lara Live studio background — **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): owner's chosen fandom-inspired TV studio, one lighting, 1080×2400, `assets/incoming/friends_places/lara_live.webp` (FRIENDS_PLAN §4); Claude to process.
 
 ## Moonlit Circus zone (owner mockup 20 Dec 2026, see DESIGN §7.2; small zone BUILT 21 Dec 2026: Tent Gate + Stage processed)
 - [x] Portrait approach revision (owner 23 Dec 2026): Willow Bridge + Lantern Lane, 1080×2400, one warm evening each, continuous centre path into the existing gate. **PROCESSED** (Claude, 23 Dec 2026): `rooms/circus_willow_bridge_evening`, `rooms/circus_lantern_lane_evening`, in the game; the sources (old square PNGs too) were removed from the inbox.

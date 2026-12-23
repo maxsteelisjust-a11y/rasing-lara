@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Friends' places backgrounds complete
+Did: owner explicitly chose the newest fandom-inspired Lara Live studio alternative. Staged `assets/incoming/friends_places/lara_live.webp` (1080×2400 lossless WebP): original gold-framed TV stage, red/cyan screens, static, hypnotic spiral, shark-themed display, TV trophies, vanity light, and discarded radio gag. Mid blue-violet open walking floor. The three previously approved backgrounds are unchanged. Updated README, art wishlist and task board; all four sources now staged.
+Tested: checked clean painting, exact dimensions, lossless conversion and static sprite placement. Not tested in game.
+Open: Claude to integrate all four backgrounds, routes and interactions.
+For Claude: chosen Vox room only; earlier alternatives are not in the inbox. No code or manifest changed.
+Art needed: none for this requested batch.
+
 ## 2026-12-23 · Astra · Friends' places backgrounds (partial)
 Did: staged the three explicitly owner-approved 1080×2400 lossless WebP backgrounds for Gojo's academy day/night and Edit Bay in `assets/incoming/friends_places/`. Approved layouts kept the open floors and bottom exits; final revisions added Gojo's magic and sweets and SMG4's messy director's den. README has placement/processing notes. Two Lara Live alternatives are ready but not staged until owner chooses.
 Tested: static scale mockups using existing Lara and visitor sprites; checked the academy relight's matching composition, empty floor, exact dimensions and lossless conversion. Not tested in game.
