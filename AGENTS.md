@@ -5,11 +5,20 @@ in `docs/LOG.md`. Add a log entry when you finish a session.
 
 Skip `docs/director/`: private notes for the Claude chat, not for helpers.
 
+## New Astra session or account? Catch up here
+**Astra makes the art. Claude writes the code and puts the art in the game.** The owner approves every picture.
+1. Read this file, `docs/TEAM.md`, `ART_GUIDE.md`, then only "Now" on `docs/BOARD.md` and the newest 3 entries of `docs/LOG.md`.
+2. Your open task is the one marked for Astra under "Now". Nothing else on the board is waiting for art.
+3. **Look at the real pictures** your task names before you draw. Finished style to match: `assets/rooms/lounge_day.webp`, `assets/rooms/lounge_night.webp`. Lara: `assets/lara/idle.webp`.
+4. Show the owner a picture in the chat and wait for a yes. Then upload it to `assets/incoming/<name>/` with a short README (what it is, size, where things are), tick the board, add a LOG entry, push to `main`.
+5. Only use the `main` branch. The `claude/...` branches are old and already merged: ignore them.
+Never change game code, `assets/manifest.js` or pictures that are already in the game.
+
 ## Extra notes for ChatGPT / Codex helpers (Astra)
 - **Your usage is separate from Claude's.** Each helper draws on its own plan. Keep sessions short and
   focused: one task from `docs/BOARD.md`, then stop. Don't re-read the whole repo; read only the files
   the task touches (every source file starts with a one-line comment saying what it is for).
-- **Never open or print image files.** To see what art exists, read `assets/manifest.js`. After adding or
+- **Code tasks: don't open image files.** (Art tasks are different: look at the pictures the task names.) To see what art exists, read `assets/manifest.js`. After adding or
   removing a `.webp` under `assets/<group>/`, run `python3 tools/make_manifest.py` (needs Pillow). Never
   edit `manifest.js` by hand. Art the owner wants processed waits in `assets/incoming/`.
 - **Testing:** the game is plain files, no build. Serve the folder (`python3 -m http.server`) and open

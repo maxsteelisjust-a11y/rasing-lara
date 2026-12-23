@@ -55,7 +55,14 @@ A home that looks lived in, where Lara does things by herself. A room is done wh
 - Every scene that plays there is replayed, day and night.
 
 **Lounge: DONE 23 Dec 2026.** Sofa cuddles, nine TV shows, naps by the fire, the garden window, trophies on the left shelf, her two closest friends in the frames, a rug. The small right shelf stays empty for step 5.
-**Then** bedroom, kitchen and bathroom. The owner picks which is next; the painting comes first.
+**Then** bedroom, kitchen and bathroom, in that order. The painting comes first.
+
+**Bedroom (owner, 24 Dec 2026): revamp the original, don't replace it.** The new designs we tried are dropped: they lost what made the room special.
+- Start from `assets/rooms/bedroom_day.webp` and `bedroom_night.webp`. **Keep:** the angled front door on the left wall, the two back corners and the right wall coming towards us, the thick flowering vines, the lanterns, the hanging moon and stars, the curtained window, the shelf with its ivy.
+- The owner gives a reference picture for the new look. That picture and the owner's words in the chat decide; this list only helps.
+- **Owner wishes:** a super cute, cosy, deep-looking open den for Lara near the window; the lamp off the middle of the floor; a nicer toy basket; bigger bowls in a better place; everything drawn as one matching set.
+- Keep the middle of the floor open. No characters or text in the painting. The original wall and floor lines stay where they are, even where `docs/ART_PERSPECTIVE.md` gives other numbers.
+- Room versions in other themes: an idea for later, not now.
 
 ## 4. Step 3: friends come to the house
 - At most **one knock a game day**, from 2 hearts, when Lara is home and awake, never in the first three days or during a scene. A knock, then "Let them in" or "Not now" (no penalty, no sulking).

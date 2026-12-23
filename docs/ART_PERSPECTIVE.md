@@ -2,6 +2,8 @@
 
 Owner direction, 22 Dec 2026. Use this guide for **every new room or outdoor place**. It extends ART_GUIDE.md (appearance, palette, lighting and image format) and docs/ROOM_LAYOUT.md (exits, safe area and placement). For new backgrounds, the exact coordinates below supersede the older 375 px door example and the older advice to leave the whole width of the ground bare. Do not remake finished backgrounds just because these rules changed.
 
+**Exception, the bedroom revamp:** keep the original bedroom's own angles and floor lines (docs/REFINE_PLAN.md §3).
+
 **Reference:** [1080 × 2400 layout template](reference/art_perspective_1080x2400.png). Attach it as a guide with an existing matching room, a Lara pose and suitable prop art. The marks, numbers, house block and character positions in the template explain geometry; never paint them into the final background.
 
 ## 1. Composition and perspective

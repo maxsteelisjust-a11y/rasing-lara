@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude (director chat) · Docs tidied for a new Astra account
+Did: the owner dropped all the new bedroom drafts and wants the original bedroom revamped from a reference (REFINE_PLAN §3 "Bedroom"). Brought AGENTS.md, TEAM.md, ART_GUIDE.md, the board and the art inbox note up to date: they still described the game as only a bedroom. No game code or pictures changed.
+For Astra: start with AGENTS.md. Your one open task is the bedroom revamp; the owner gives you the reference picture in the chat.
+For Claude: the seven lounge trophies are waiting in the inbox.
+Art needed: the bedroom, day and night.
+
 ## 2026-12-23 · Astra · Seven small lounge trophies
 Did: owner approved the four pastel show cups and three circus medal designs and asked to upload them separately. Staged seven 256×256 RGBA WebPs in `assets/incoming/lounge_trophies/` with shelf README; ticked trophy board/wishlist and updated inbox. Bedroom brief revised to deep built-in dream den with separate front overlay, moon lamp, fixed toy chest and feeding stand; bedroom stays claimed and no bedroom art staged.
 Tested: checked transparency, size, and static placement on the actual lounge shelf; not tested in-game.

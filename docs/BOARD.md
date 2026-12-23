@@ -3,10 +3,10 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Bedroom repaint — CLAIMED 23 Dec 2026, REVISED owner brief: dream bedroom with fixed deep open den, separate front rose-gold bars/drapes overlay, wardrobe, moon lamp, toy chest and feeding stand; bed/rug/bowls/wall picture/presents remain loose. New rough layout approval before painting; 1080×2400 day/night. Stage `assets/incoming/bedroom_repaint/` after approval — docs/REFINE_PLAN.md §3.
+- [ ] [Astra] **Bedroom revamp** (free for the new Astra session; the only open art task) — revamp the ORIGINAL bedroom, `assets/rooms/bedroom_day.webp`, from a reference picture the owner gives in the chat. All earlier bedroom drafts are cancelled. Brief: docs/REFINE_PLAN.md §3 "Bedroom". Stage in `assets/incoming/bedroom_revamp/`.
 - [x] [Astra] Small lounge trophies — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: 7 transparent 256×256 pastel cups and circus medals in `assets/incoming/lounge_trophies/`, shelf placement README; Claude to process.
 - [x] [Claude] DONE 23 Dec 2026. Lounge overhaul (owner 23 Dec 2026): Astra's repaint in, painted sofa / TV / fireplace / shelves alive, trophies and friends' photos, rug slot, Lara lives in the room — docs/REFINE_PLAN.md §3.
-- [ ] [ ] Refine step 2, the rest of the house: bedroom, kitchen, bathroom, one at a time (owner picks the next room; painting first) — docs/REFINE_PLAN.md §3.
+- [ ] [ ] Refine step 2, the rest of the house: the bedroom (after its art), then kitchen, then bathroom — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 3: friends come to the house — docs/REFINE_PLAN.md §4.
 - [ ] [ ] Refine step 4: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §5.
 - [ ] [ ] Refine step 5, last: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §6 (art list first).
@@ -96,7 +96,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Claude] Session C UI pass + fixes: slim top bar, zone dock (docs in DESIGN §12), tap-Lara ring, bubble needs, Journal book, zoom slider, furniture spacing, house lighting bug, minigame Ready/Go + praise placement, plush dolls to the lounge
 - [ ] [ ] Fitting room in Settings: pick pose + item, drag/pinch/rotate, Save + Copy numbers — DESIGN §4.0
 
-## Next (roadmap step 2: care loop, house)
+## Older ideas for the house (not now: `docs/REFINE_PLAN.md` decides the order)
 - [ ] [ ] Quests that give the plush rewards (data is `quest:` in `toys.js`; everything owned for testing) — DESIGN §4.8
 - [ ] [ ] Unlocks for decor: shop / friendship / quest / explore (data is in `furniture.js` `unlock`; everything owned for testing now) — DESIGN §4.8
 - [x] [Claude] Potty / toilet mechanic (done 22 Dec 2026) (owner approved 21 Dec 2026, Code, Sonnet Medium, AFTER "Integrate portrait backgrounds", so the toilet goes into the new bathroom): toilet slot in the bathroom (`furniture/toilet`), tap it or the Potty dock button, Lara sits, Daddy says "Hold it, hold it… Go!" and "Good girl!" (several variations), bladder refills, small bonus, oops if the need hits 0. Full spec DESIGN §4.4. Art for the sitting pose is on the wishlist (placeholder until then)
@@ -105,7 +105,8 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Egg hatch + ages (puppy → young → grown) — DESIGN §3.3
 - [ ] [ ] Content: more foods + recipes (tables exist: `food.js`, `recipes.js`), more speech lines, daily wish — DESIGN §3.4, §4.1
 
-## Later (roadmap steps 3–8)
+## Old outline from before the game was built (don't claim)
+Park, training, cups, lounge, cards and town are built. Still open from this list: garden, meadow and trails, sound, APK.
 - [ ] PARK PLAN in docs/PARK_PLAN.md: stages E1 scene, E2 training, E3 dig spots + cards (data, collection, no battles), E4 visitor, E5 cups. Claim a stage before starting.
 - [ ] Skills data + park training area: Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance minigames — DESIGN §5.1
 - [ ] Cups: staged dog-show on the park stage, tier gates on skill levels, prizes — DESIGN §5.2

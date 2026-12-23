@@ -51,9 +51,8 @@ The rule from now on:
    > No dark or gothic version.
 3. **Props/items:** "a sheet of N separate items in a grid with lots of space between them, on a plain
    flat white background, no shadows on the background, no text". One kind of thing per sheet.
-4. **Rooms/places:** "square 1:1, empty floor area in the lower middle for the character to walk,
-   eye-level three-quarter view". Ask for a **day** and a **night** version of the same image
-   ("same image, now at night with lanterns lit").
+4. **Rooms/places:** 1080 x 2400 portrait, big furniture painted in, middle of the floor open for the characters. A **day**
+   and a **night** version of the same drawing ("same image, now at night with lanterns lit"). Example: `assets/rooms/lounge_day.webp`.
 5. **Size check:** ask for items "sized relative to the puppy in the reference".
 6. Upload results to `assets/incoming/` (GitHub › Add file › Upload files) or attach them in the
    planning chat. Then tell a Code session: "process the art inbox".

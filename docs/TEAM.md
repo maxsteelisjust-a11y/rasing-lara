@@ -23,33 +23,27 @@ It should feel like a polished phone app: every tap answers with motion and spar
 
 Full detail: `DESIGN.md` (numbered sections, e.g. "§4.2 bath").
 
-## 2. Where the game is today (Dec 2026)
-Playable: Lara lives in her bedroom.
-- Lara rig: 25 poses, breathing, blinking, hops, facing; accessories (collars, charms, head pieces,
-  fur ruffs) pinned to each pose. Only pastel accessories are used.
-- Her "brain" picks what she does: sits, wanders, sniffs, yawns, naps, walks to her den at 22:00 and
-  sleeps, wakes at 7:00, says when a need is low, reacts to strokes (love) and taps (happy hop).
-- Needs drain over time, mood + condition chips, bell notifications.
-- Save system v2: autosave every 10 s, backup copy, migrations, time passes while the game is closed.
-- Day/night clock with smooth light changes. HUD with need rings, dress-up sheet, settings.
-- Full-screen layout: room fills the phone, HUD and buttons float on top, camera follows Lara.
+## 2. Where the game is today (23 Dec 2026, save v38)
+Playable from start to a long way in:
+- **Home:** bedroom, lounge, kitchen, bathroom. Eating, cooking, bath, brushing, potty, sleep and dreams, toys, dress-up, Decorate.
+- **Outside:** park (training, dog-show cups, digging), town (bakery, Noodle Bar, two shops), the Moonlit Circus, friends' places, the Grinch's mountain.
+- **Friends:** Gojo, Mahito, Vox, Pierrot, Pomni, Jax, SMG4, the Grinch and Max, with hearts, quests, presents and get-togethers.
+- **Cards:** collecting, packs, decks and battles.
 
-Not built yet: feeding, water, bath, brushing, potty, egg hatch, ages, skills, other rooms, park,
-visitors, garden, town, trails, sound. Roadmap: `DESIGN.md` §15.
+Now: `docs/REFINE_PLAN.md`. The house is being redone one room at a time. The lounge is finished; the bedroom is next.
+Not built: egg and growing up (parked), garden, meadow and trails, sound, the APK.
 
 Where to play it: download `RaisingLara.html` from the repo's `play-build` Release (built by a GitHub
 Action, `DESIGN.md` §14; works offline). The Claude artifact is only refreshed on request.
 
 ## 3. Decisions the owner already made (don't re-ask)
-- Build order: house first, then park (the owner's pixel park in `assets/incoming/`), garden, town, trails.
+- What comes next: `docs/REFINE_PLAN.md`.
 - Controls: **tap the floor = Lara walks there; hold = she follows your finger**; tap/stroke on Lara =
-  pet. Camera follows Lara; **no drag-to-look** (the current build still has drag-to-look: to replace).
-- Rooms connect: walking to an edge or door slides into the next room. Front door → park later.
-- Lara looked too bold and too big: make her ~20% smaller, scale with depth, plum outline + room
-  light on her and on props, contact shadow (`DESIGN.md` §3.6, `ART_GUIDE.md`). Add a size slider in
-  Settings to test, then lock the value.
+  pet. Camera follows Lara; **no drag-to-look**.
+- Rooms connect: walking to an edge or door slides into the next room. The bedroom's front door goes to the park.
+- Lara and visitors have the thicker plum outline; rooms and furniture have a thin soft one (`ART_GUIDE.md`).
 - Accessories must sit right on every pose; an in-game **Fitting room** to nudge them (`DESIGN.md` §4.0).
-- Art: the owner makes it with ChatGPT. Helpers list missing art at the end of a reply under
+- Art: Astra (ChatGPT) makes it with the owner. Helpers list missing art at the end of a reply under
   **"Art needed"** and in `docs/ART_WISHLIST.md`. Never wait on art: use a placeholder.
 
 ## 4. How we work in tandem
@@ -88,11 +82,8 @@ Nothing lives only in a chat. Plans, ideas, decisions and progress go into these
 - Notes to a specific helper: write them in your `docs/LOG.md` entry under "For Astra:" / "For Claude:".
   The next session of that helper reads the latest log entries first.
 
-### Suggested split (the owner can change it)
-Work splits best by **feature**, one helper per feature at a time, so each owns its files end to end.
-A good default: one helper on the next roadmap feature (code), the other on something that touches
-different files: processing the art inbox, writing content into data tables (foods, speech lines,
-visitor dialogue), the play-build Action, or reviewing and testing the other's last feature.
+### Who does what
+**Astra:** art only, one task at a time, approved by the owner. **Claude:** all code, and putting approved art in the game.
 
 ### Definition of done
 - Works on a phone-sized screen (360×820 first, then 412×880) and you looked at it (screenshot or real phone).
