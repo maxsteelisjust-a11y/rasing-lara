@@ -1,6 +1,6 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting (Astra, 23 Dec 2026):** `minigame_ui/` — four approved square 1280×1280 window backgrounds and three transparent props (knotted/smooth fur, wooden spoon). README covers fitting and shared anchors.
+**Processed 23 Dec 2026 (Claude):** `minigame_ui/` → `ui/mg_bg_<bathroom|brushing|kitchen|park>` (720 px), `ui/mg_tangle`, `ui/mg_tangle_smooth` (256 px, same canvas and centre), `ui/mg_spoon` (trimmed). Sources removed.
 
 **Processed 23 Dec 2026 (Claude):** `circus_acts/` → `items/puppet_<dog|clown|goose>`, `items/juggling_ball`, `items/rubber_chicken` (T4), `items/act_ball_<red|violet|gold>`, `items/shuffle_hat` (one picture, shown three times). Trimmed and scaled; sources removed.
 

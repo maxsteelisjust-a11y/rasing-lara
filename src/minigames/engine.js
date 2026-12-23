@@ -1,4 +1,4 @@
-// Minigame engine (docs/MINIGAMES.md): a scene laid over the room that runs a minigame from data/minigames.js (or a
+// Minigame engine (docs/MINIGAMES.md; its look: look.js, stageWindow.js, stageLara.js): a scene laid over the room that runs a minigame from data/minigames.js (or a
 // recipe's steps) one step at a time: tip card with a ghost hand, "Ready? Go!", the step's mechanic, praise + combo
 // for every hit, Skip and Retry buttons, then the results banner with 1–3 stars. There is no game over.
 // A `quick: true` game (one touch at the bakery) has a shorter tip card and no results banner: whoever started it says how it went.
@@ -8,11 +8,12 @@ import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { queue, ensure } from '../core/assets.js';
 import { MINIGAMES } from '../data/minigames.js';
-import { POSES } from '../data/lara.js';
 import { Feedback, FEEDBACK_IMAGES, text } from './feedback.js';
 import { windows, scoreOf, mean, starsFor, tierFor } from './rating.js';
 import { makeMinigameTextures, ghostHand } from './stage.js';
 import { StageGuest, stagePicture } from './stageGuest.js';
+import { StageLara } from './stageLara.js';
+import { StageWindow } from './stageWindow.js';
 import { MECHANICS } from './mechanics/index.js';
 
 const TIP_MS = 3500, QUICK_TIP_MS = 1900;
@@ -30,11 +31,11 @@ export function startMinigame(def, opts = {}) {
 
 /** Every picture a minigame uses (its steps, props and stage). */
 function imagesOf(def, guest) {
-  const out = [...(def.images || []), ...(def.stage?.picture ? [def.stage.picture] : []), ...StageGuest.images(guest)];
+  const out = [...(def.images || []), ...[def.stage?.picture, def.stage?.back].filter(Boolean), ...StageGuest.images(guest)];
   for (const s of def.steps) {
     out.push(...(MECHANICS[s.mechanic]?.images || []));
     out.push(...(s.odd || []));
-    for (const k of ['img', 'icon', 'on', 'tool']) if (typeof s[k] === 'string' && s[k].includes('/')) out.push(s[k]);
+    for (const k of ['img', 'imgDone', 'icon', 'on', 'tool']) if (typeof s[k] === 'string' && s[k].includes('/')) out.push(s[k]);
     if (s.steam) out.push('fx/steam');
   }
   return out;
@@ -73,17 +74,16 @@ export class MinigameScene extends Phaser.Scene {
     this.area = { x: W / 2, y: Math.max(s / 2 + 250, H * 0.48), s };
     const a = this.area, top = a.y - s / 2;
     this.add.rectangle(W / 2, H / 2, W, H, 0xfbe4ef, 0.8);
-    this.add.graphics().fillStyle(this.def.stage?.bg ?? 0xfff7fb, 0.97).fillRoundedRect(a.x - s / 2 - 16, top - 16, s + 32, s + 32, 40)
-      .lineStyle(6, 0xe6c8ff, 1).strokeRoundedRect(a.x - s / 2 - 16, top - 16, s + 32, s + 32, 40);
+    this.window = new StageWindow(this, a, this.def.stage);
     if (this.def.stage?.picture) stagePicture(this, a, this.def.stage);
     this.title = text(this, W / 2, top - 150, this.def.title, 44);
     this.tipText = text(this, W / 2, top - 62, '', 27, { wordWrap: { width: W - 80 }, strokeThickness: 0 });
     this.dots = this.def.steps.map((_, i) => this.add.circle(W / 2 + (i - (this.def.steps.length - 1) / 2) * 34, top - 106, 11, DOT.todo)
       .setStrokeStyle(3, 0xd9b8e8));
-    this.bar = this.add.graphics().setDepth(5);
-    this.makeLara();
+    this.her = this.def.stage?.lara ? new StageLara(this, this.def.stage.lara) : null;
+    this.kept = [];
     this.guest = this.opts.guest ? new StageGuest(this, this.opts.guest, this.def.stage.guest, this.opts.lines) : null;
-    this.makeButtons(a.y + s / 2 + 78);
+    this.makeButtons(a.y + s / 2 + 106);
     this.fb = new Feedback(this);
     this.api = this.makeApi();
 
@@ -95,42 +95,6 @@ export class MinigameScene extends Phaser.Scene {
     this.index = -1;
     this.cameras.main.fadeIn(220, 251, 228, 239);
     this.next();
-  }
-
-  /** Lara standing on the stage (bath, brushing, practice); she hops on good hits. */
-  makeLara() {
-    const L = this.def.stage?.lara;
-    if (!L) return;
-    const a = this.area, p = POSES[L.pose] || POSES.idle;
-    this.laraPose = p;
-    this.lara = this.add.image(a.x + (L.at[0] - 0.5) * a.s, a.y + (L.at[1] - 0.5) * a.s, p.img).setOrigin(0.5, 1).setDepth(2).setFlipX(!!L.flip);
-    this.laraH = L.h * a.s;
-    this.lara.setScale(this.laraH / this.lara.height);
-    this.laraY = this.lara.y;
-    this.laraSpot = { x: this.lara.x, y: this.lara.y, s: this.lara.scaleX };
-    this.kept = [];
-  }
-
-  /** Steps done on Lara (rub on her, brushing) have her centre stage; other steps she watches from the corner.
-   *  A step's `pose` shows her in that pose for the step (she shakes in the bath's last step). */
-  placeLara(step) {
-    if (!this.lara) return;
-    const a = this.area, on = step.on === 'lara' || step.onLara, k = on ? 1 : 0.42;
-    const x = on ? this.laraSpot.x : a.x - a.s * 0.4, y = on ? this.laraSpot.y : a.y + a.s / 2 + 6;
-    this.laraY = y;
-    this.corner = !on;
-    this.laraH = this.def.stage.lara.h * a.s * k;
-    this.stepPose = POSES[step.pose] || null;
-    const pose = this.stepPose || this.laraPose;
-    this.lara.setTexture(pose.img);
-    this.tweens.killTweensOf(this.lara);
-    this.tweens.add({ targets: this.lara, x, y, scale: (this.laraH * pose.h) / this.laraPose.h / this.lara.height, duration: 380, ease: 'Sine.easeInOut' });
-  }
-
-  /** Show another pose on the stage Lara, sized like the pose table says. */
-  setLaraPose(pose) {
-    this.lara.setTexture(pose.img);
-    this.lara.setScale((this.laraH * pose.h) / this.laraPose.h / this.lara.height);
   }
 
   makeButtons(y) {
@@ -150,17 +114,21 @@ export class MinigameScene extends Phaser.Scene {
     const a = this.area;
     return {
       scene: this, area: a, level: this.level, fb: this.fb,
-      get lara() { return this.scene.lara; },
+      window: this.window.rect,
+      her: this.her,                 // Lara on the stage (stageLara.js), lara = her picture
+      lara: this.her?.img,
       guest: this.guest,
       at: (u, v) => ({ x: a.x + (u - 0.5) * a.s, y: a.y + (v - 0.5) * a.s }),
       windows: (kind) => windows(kind, this.level),
       hit: (tier) => this.hit(tier),
       note: (str, at) => this.fb.note(str, at || { x: a.x, y: a.y - a.s * 0.3 }),
-      progress: (p) => this.progress(p),
+      // A try that does not count (the line has to start again): shown like a miss, nothing is rated.
+      oops: (at, str) => { this.fb.mark('almost', at); this.window.flash(false); this.fb.note(str, { x: a.x, y: a.y - a.s * 0.3 }); },
+      progress: (p) => this.window.progress(p),
       done: (score) => this.stepDone(score),
       // Things a step leaves on the stage for the next one (foam from scrubbing that rinsing washes off).
-      keep: (objs) => this.kept?.push(...objs),
-      kept: () => (this.kept || []).filter((o) => o.active),
+      keep: (objs) => this.kept.push(...objs),
+      kept: () => this.kept.filter((o) => o.active),
       unkeep: (share) => {
         const left = this.kept.filter((o) => o.active && !o.getData('going'));
         left.slice(0, Math.ceil(left.length * share)).forEach((o) => {
@@ -182,7 +150,7 @@ export class MinigameScene extends Phaser.Scene {
   /** Tip card: the step's name, one line and a ghost hand showing the gesture. Tap (or wait) to start. */
   showTip(step) {
     const a = this.area;
-    this.placeLara(step);
+    this.her?.place(step);
     this.tipText.setText(step.tip || '');
     const parts = [this.add.graphics().fillStyle(0xffffff, 0.9).fillRoundedRect(a.x - 250, a.y - 150, 500, 300, 36)
       .lineStyle(4, 0xe6c8ff, 1).strokeRoundedRect(a.x - 250, a.y - 150, 500, 300, 36)];
@@ -208,7 +176,7 @@ export class MinigameScene extends Phaser.Scene {
     this.touch = null;
     this.combo = 0;
     this.fb.combo(0);
-    this.progress(0);
+    this.window.progress(0);
     this.mech = new MECHANICS[step.mechanic](this.api, grown(step, this.level));
     this.buttons.forEach((b) => b.setVisible(true));
   }
@@ -236,36 +204,19 @@ export class MinigameScene extends Phaser.Scene {
     const at = this.fb.praise(tier, this.praiseAnchor(), this.mech?.avoid?.() || []);
     this.fb.combo(this.combo, { x: a.x + a.s / 2 - 26, y: a.y - a.s / 2 - 14 });
     if (tier === 'perfect') this.fb.burst(at);
-    this.react(tier);
+    const spot = this.mech?.focus?.() || this.touch || a;
+    this.fb.mark(tier, { x: spot.x, y: spot.y });
+    this.window.flash(tier !== 'almost');
+    this.her?.react(tier, this.mech?.holdsLara, this.mech?.reactMs);
     navigator.vibrate?.(tier === 'perfect' ? 18 : 8);
   }
 
   /** Where praise pops from: above Lara's head when the step is done on her, else just above the finger. */
   praiseAnchor() {
-    const step = this.def.steps[this.index], L = this.lara;
-    if (L && (step.on === 'lara' || step.onLara)) return { x: L.x, y: this.laraY - L.displayHeight * 0.92 - 8 };
+    const step = this.def.steps[this.index], L = this.her;
+    if (L && (step.on === 'lara' || step.onLara)) return { x: L.x, y: L.y - L.img.displayHeight * 0.92 - 8 };
     const p = this.touch || this.area;
     return { x: p.x, y: p.y - 64 };
-  }
-
-  /** Stage Lara: happy hop for good hits, a head tilt for "almost". */
-  react(tier) {
-    if (!this.lara || this.mech?.holdsLara) return;
-    this.setLaraPose(tier === 'almost' ? POSES.tilt : POSES.happy);
-    this.tweens.killTweensOf(this.lara);
-    this.lara.y = this.laraY;
-    if (tier !== 'almost') this.tweens.add({ targets: this.lara, y: this.laraY - 26, duration: 160, yoyo: true, ease: 'Quad.easeOut' });
-    this.reactTimer?.remove();
-    this.reactTimer = this.time.delayedCall(800, () => this.setLaraPose(this.stepPose || this.laraPose));
-  }
-
-  /** The progress gauge along the bottom of the stage. While Lara watches from the bottom-left corner it starts to the right of her picture. */
-  progress(p) {
-    const a = this.area, y = a.y + a.s / 2 - 8;
-    const left = this.corner ? a.x - a.s * 0.4 + (this.laraH * this.lara.width) / this.lara.height / 2 + 14 : a.x - a.s / 2 + 30;
-    const w = a.x + a.s / 2 - 30 - left;
-    this.bar.clear().fillStyle(0xeadcf2, 1).fillRoundedRect(left, y - 7, w, 14, 7);
-    if (p > 0) this.bar.fillStyle(0xd9789f, 1).fillRoundedRect(left, y - 7, Math.max(14, w * Math.min(1, p)), 14, 7);
   }
 
   stepDone(score) {
@@ -290,8 +241,8 @@ export class MinigameScene extends Phaser.Scene {
     this.outcome = { stars, score, tier };
     this.tipText.setText('');
     this.fb.combo(0);
-    this.progress(1);
-    (this.kept || []).forEach((o) => o.destroy());
+    this.window.progress(1);
+    this.kept.forEach((o) => o.destroy());
     if (this.def.quick) { this.close(); return; }
     const lines = this.opts.rewards?.(stars, score) || [];
     this.fb.results({ stars, tier, title: this.def.title, ribbon: this.def.ribbon, lines, onDone: () => this.close() });

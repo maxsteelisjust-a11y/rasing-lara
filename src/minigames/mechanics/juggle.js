@@ -2,10 +2,11 @@
 // missed one plops on the floor and rolls off, and the next comes as if nothing happened. Rated by how many ms early or late (RATING.timing).
 // Step: count, gap, quicken, fall, odd (see data/acts.js); the timing plan is minigames/actPlans.js.
 import { rate } from '../rating.js';
+import { LOOK, ring } from '../look.js';
 import { planBalls } from '../actPlans.js';
 
 const BALLS = ['items/act_ball_red', 'items/act_ball_violet', 'items/act_ball_gold'];
-const NOSE = [0.34, 0.37];       // her nose in the stage pose's picture (lara/look, flipped to face the friend), shares of it
+const NOSE = [0.03, 0.2];        // where she boops: just off the tip of her nose, so her face stays free (lara/look, flipped to face the friend), shares of the picture
 const SIZE = 0.17;                // a ball, share of the area
 const HAND = [0.32, 0.46];        // where a ball leaves the friend's hand (area shares)
 const PEAK = 0.34;                // how high it flies above the straight line
@@ -15,17 +16,26 @@ export class Juggle {
   static images = BALLS;
 
   constructor(mg, step) {
-    Object.assign(this, { mg, step, t: 0, judged: 0, streak: 0, w: mg.windows('timing'), holdsLara: true });   // she keeps her nose still; her hop would move it
+    Object.assign(this, { mg, step, t: 0, judged: 0, streak: 0, w: mg.windows('timing'), holdsLara: 'nose' });   // she keeps her nose still; her hop would move it
     const sc = mg.scene, L = mg.lara, a = mg.area;
-    this.nose = { x: L.x + (NOSE[0] - 0.5) * this.laraWidth(), y: mg.scene.laraSpot.y + (NOSE[1] - 1) * mg.scene.laraH };
+    this.nose = { x: L.x + (NOSE[0] - 0.5) * this.laraWidth(), y: mg.her.y + (NOSE[1] - 1) * mg.her.h };
     this.hand = mg.at(...HAND);
-    this.ring = sc.add.circle(this.nose.x, this.nose.y, a.s * SIZE * 0.5).setDepth(4);   // hollow, so her face stays in sight
+    this.ring = sc.add.graphics().setDepth(7);
+    this.drawRing(false);
     this.balls = planBalls(step).map((b, i) => ({ ...b, img: null, state: 'wait', key: b.odd || BALLS[i % BALLS.length] }));
     mg.guest?.say('start', { calm: true });
   }
 
-  laraWidth() { const L = this.mg.lara; return (this.mg.scene.laraH * L.width) / L.height; }
+  laraWidth() { const L = this.mg.lara; return (this.mg.her.h * L.width) / L.height; }
 
+  /** The bold hollow ring the balls fly into (look.js): gold and thicker while a tap counts. */
+  drawRing(near) {
+    if (near === this.near) return;
+    this.near = near;
+    ring(this.ring.clear(), this.nose.x, this.nose.y, this.mg.area.s * SIZE * 0.56, near ? 16 : 10, near ? LOOK.gold : LOOK.white);
+  }
+
+  focus() { return this.nose; }
   avoid() { const r = this.mg.area.s * SIZE; return [{ x: this.nose.x - r, y: this.nose.y - r, w: r * 2, h: r * 2 }]; }
 
   update(dt) {
@@ -40,7 +50,7 @@ export class Juggle {
       if (Math.abs(this.t - b.at) <= this.w.good) near = true;
       if (this.t - b.at > this.w.good + 60) this.judge(b, 'almost');
     }
-    this.ring.setStrokeStyle(near ? 9 : 5, near ? 0xffd45e : 0xffffff, near ? 1 : 0.7).setScale(near ? 1.12 : 1);
+    this.drawRing(near);
   }
 
   toss(b) {
@@ -83,10 +93,10 @@ export class Juggle {
 
   /** A quick push up with the nose. */
   nod() {
-    const sc = this.mg.scene, L = this.mg.lara, y = sc.laraSpot.y;
+    const sc = this.mg.scene, L = this.mg.lara, { x, y } = this.mg.her;
     sc.tweens.killTweensOf(L);
-    L.y = y;
-    sc.tweens.add({ targets: L, y: y - 16, duration: 80, yoyo: true, ease: 'Quad.easeOut' });
+    L.setPosition(x, y);
+    sc.tweens.add({ targets: L, x: x - 16, y: y - 14, duration: 80, yoyo: true, ease: 'Quad.easeOut' });
   }
 
   destroy() {

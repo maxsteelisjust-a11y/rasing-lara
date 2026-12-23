@@ -55,7 +55,7 @@ src/scenes/           Boot (loading), Room (every home room, from data/rooms.js;
                       digSpots (sparkle crack outside), digAction (tap-to-dig), visitors (friends in a zone),
                       meetingScene + sceneProps (meeting and quest scenes), questItems (lost things to find), bakeryRoom + bakeryGags (counter, customers, goose), townSigns (Help wanted, stars on the street), townShops (the two shop windows + markers), strollers (customers walking past in town); the Moonlit Circus (Tent Gate + Stage)
                       the Town street and the bakery are room-shaped zones in data/zones.js; Trails… get their own scene later
-src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, mechanics/ (ring, stir, rub,
+src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, look (colours + bold lines), stageWindow (frame, background, progress bar), stageLara (her spots, face, reactions), ringPlan (ring sizes, pure), mechanics/ (ring, stir, rub,
                       hold, trace, juggle, hats), stageGuest (a friend on the stage), actPlans (what a circus act will do, pure) — see docs/MINIGAMES.md
 src/ui/               hud (slim top bar: face → needs card, coins, sun/moon, Journal cover with "!"), dock (5 slots,
                       zone-aware from data/zoneDocks.js), ring (tap Lara: pet, cuddle, treat, play, talk; data/ring.js), icon
@@ -73,6 +73,7 @@ tools/test_guests.mjs    guest rule test (nobody in town before earned), plain N
 tools/test_bakery.mjs   bakery rules + money table test, plain Node: `node tools/test_bakery.mjs`
 tools/test_shops.mjs    town shop rules (no repeats, owned never, hold, nothing before earned), plain Node: `node tools/test_shops.mjs`
 tools/test_acts.mjs     circus acts (locks, paid shows, fairness, money against the bakery), plain Node: `node tools/test_acts.mjs`
+tools/test_minigames.mjs  rings (meet exactly, inside the window, off her face), lines on her fur, tuned numbers unchanged, plain Node: `node tools/test_minigames.mjs`
 tools/check_fit.py      every wearable on every pose: painted bow hidden, eyes + ear bows clear (marks in tools/lara_marks.json)
 tools/make_bare.py      makes assets/bare/<pose>.webp, the fur patch over her painted neck bow (run after new pose art)
 tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node, about 10 seconds: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
@@ -99,9 +100,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Town T1 (22 Dec 2026, Claude): **the town street** (`town` in data/zones.js): opens day 3 + Sit; park Town sign says why it is shut. Pierrot's first meeting moved there (silent; goose, bark, one-tap plaster), quest 1 = find 4 flyers (`need.find`, data/questItems.js), handed in on the spot, 2 hearts opens the circus.
-  Guest rule `systems/guests.js` + `data/guests.js`; a line naming a friend is `{ text, needs }`. Save **v24** (old saves keep all, see "The goose is back" once). Shops shut, bakery art waits for T2. Tested 360x820 + 412x880.
-  Then: Pierrot says no word anywhere until quest 2 (`silent` in data/visitors.js, checked; old words saved in docs/VOICES.md). T2 customers = parody townsfolk (new TOWN_PLAN), no animals.
 - Town T2 (22 Dec 2026, Claude): **Lara's Bakery** (`bakery` in data/zones.js): Help wanted paper in the window after Pierrot's scene, then shifts: order → tray → one touch → bell. Rules `systems/bakery.js` (pure), pay `bakeryShift.js`,
   screen `ui/shift.js` + `scenes/bakeryRoom.js`, data `data/bakery.js` + `data/townsfolk.js` (8 parody customers), numbers `ECONOMY.bakery`. 5 stars need points + Come 1, Sit 3, a Puppy Cup, a Garden Cup. Morning coins 40 → 20 after the first shift.
   After any bakery change run `node tools/test_bakery.mjs` (rules + money within 20% of TOWN_PLAN §7). Save **v25**. Choices made: TOWN_PLAN §5 "As built". Tested 360x820 + 412x880, not yet on the real phone.
@@ -118,5 +116,8 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   pizza / spaghetti / ramen (learned from quests), signature treats on the bakery counter, **Pierrot talks** after quest 2, only when alone with her (`{ text, words }`). Also: town + circus big furniture removed, messier digging. Save **v28**. Tested 360x820 + 412x880, not yet on the real phone.
 - Circus Acts (23 Dec 2026, Claude): the **Acts** button: Pomni's juggling + Jax's hat shuffle (`data/acts.js`, rules `systems/acts.js`, `actShow.js`, sheet `ui/acts.js`, planners `minigames/actPlans.js`). Opens by the guest rule, shut while that friend is in town,
   2 paid shows a day each, then free for fun; numbers `ECONOMY.acts`. After any acts or bakery pay change run `node tools/test_acts.mjs` (fairness + money). T4 art in (puppets, rubber chicken, red ball). Save **v29**. Tested 360x820 + 412x880, not yet on the real phone.
+- Minigame clarity (23 Dec 2026, Claude): every shared minigame redrawn (cooking, care, training, cups, bakery touches, circus acts; card battles untouched). Bold code-drawn rings, traces, gauges and a speed guide round the bowl; gold + thicker = "now";
+  painted backgrounds, thick progress bar, hit / miss marks, Lara reacts. Look `minigames/look.js`, window `stageWindow.js`, Lara `stageLara.js`, ring size `ringPlan.js`, spots on her body `SPOTS` in data/lara.js. Timing, scoring and rewards unchanged.
+  After any minigame, SPOTS or bakery touch change run `node tools/test_minigames.mjs`. No save change. Tested 360x820 + 412x880, not yet on the real phone.
 - Next: Town T5, the Noodle Bar (TOWN_PLAN §13); the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged) and Pierrot's stories.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

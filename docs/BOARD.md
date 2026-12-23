@@ -3,8 +3,8 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Minigame clarity (owner 23 Dec 2026): bold code-drawn rings, traces, gauges and speed guide, clear hit and miss, Astra's `minigame_ui` art in; bakery touches, cups and circus acts too, card battles untouched. Timing, scoring and rewards stay the same — docs/MINIGAMES.md.
-- [x] [Astra] Minigame background and prop art — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/minigame_ui/`: four calm 1280×1280 window backgrounds (bathroom, brushing, kitchen, park), matching transparent fur tangle states and stirring spoon. Claude to process.
+- [x] [Claude] Minigame clarity (owner 23 Dec 2026) — DONE 23 Dec 2026: bold code-drawn rings, traces, gauges and speed guide, clear hit and miss, Astra's `minigame_ui` art in; bakery touches, cups and circus acts too, card battles untouched. Timing, scoring and rewards stay the same — docs/MINIGAMES.md.
+- [x] [Astra] Minigame background and prop art — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/minigame_ui/`: four calm 1280×1280 window backgrounds (bathroom, brushing, kitchen, park), matching transparent fur tangle states and stirring spoon. PROCESSED (Claude, 23 Dec 2026).
 - [x] [Claude] Circus Acts (done 23 Dec 2026): the Acts button with Pomni's juggling and Jax's hat shuffle, plus Astra's `circus_acts` art and the T4 props in place — DESIGN 7.2.
 - [x] [Astra] T4 polish + circus act props — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/circus_acts/`: 11 transparent sprites, including centred colour-coded act balls and three identical shuffle hats. Processed by Claude 23 Dec 2026.
 - [x] [Claude] Remove stage seats, popcorn cart, string-light post, fountain, café set, bench (owner 22 Dec 2026) — DONE.

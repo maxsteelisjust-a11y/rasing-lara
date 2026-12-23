@@ -3,9 +3,10 @@
 // Positions are shares of the square play area: [0, 0] top-left, [1, 1] bottom-right.
 //
 // Step fields every mechanic understands: mechanic, title, tip (one short line), icon (picture on the tip card).
-// ring:  count rings, ms = how long a ring takes to close, img = thing in the middle, at = its spot, size = ring size,
-//        imgSize = the picture's size (share of the area; leave out to fit it inside the ring).
-// stir:  turns = full circles to stir, speed = [slow, fast] good speed in turns per second, img = the bowl.
+// ring:  count rings, ms = how long a ring takes to close, img = thing inside the ring, imgSize = its size (share of the area; the ring always fits round
+//        it), imgDone = what it turns into after a good tap, at = its place, or on the stage Lara: spot = a name in SPOTS (data/lara.js), spots = a list,
+//        one ring on each in turn; size = ring size when there is no img.
+// stir:  turns = full circles to stir, speed = [slow, fast] good speed in turns per second, img = the bowl (ui/cook_bowl).
 // rub:   mode 'add' (rubbing paints `look` on) or 'clear' (it starts covered, rubbing wipes it off); tool = picture
 //        under the finger (sponge, towel);
 //        look = 'foam' | 'drops' | 'dirt' | 'crumbs'; on = 'lara' (her picture) or an img; goal = share to cover;
@@ -16,7 +17,8 @@
 //        starts, tool = what it comes out of (shower nozzle); steam: true = steam rises from img while holding.
 // trace: paths = lines to follow, each a list of [x, y] points; along = 'lara' draws them over her (brushing);
 //        img = thing under the lines (a carrot to chop).
-// stage: what stands in the play area: lara = { pose, at: [x, y], h: share of the area's height }, bg = colour.
+// stage: what stands in the play area: lara = { pose, at: [x, y], h: share of the area's height }, back = painted
+//        background (ui/mg_bg_*), or bg = a plain colour.
 // Any step: pose = the stage Lara's pose during that step; onLara: true = Lara stays centre stage for it.
 // level: 1 = gentle windows; higher levels tighten them (RATING.tighten). Training plays at the skill's level.
 // grow (any step): { field: change per level above 1 }, e.g. { count: 0.5, ms: -60 } = one more ring every 2 levels, each 60 ms
@@ -41,23 +43,23 @@ export const RATING = {
   comboFrom: 2,        // combo badge shows from this many good-or-better hits in a row
 };
 
-// Cooking games share one stage: Lara watches from the corner, begging with her paw.
-const COOK_STAGE = { lara: { pose: 'paw', at: [0.5, 0.97], h: 0.62 } };
+// Cooking games and the bakery's one touch share one stage: Lara watches from the corner, begging with her paw.
+export const COOK_STAGE = { lara: { pose: 'paw', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_kitchen' };
 // Training games (park mat, data/skills.js): Lara on the lawn.
-const TRAIN_STAGE = { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, bg: 0xf4fbef };
+const TRAIN_STAGE = { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_park' };
 const HURDLE = 'furniture/train_hurdle';
 
 export const MINIGAMES = {
   // Opened from Settings → Test helpers: one step of every mechanic.
   practice: {
     title: 'Practice time', icon: '🎀', ribbon: 'blank',
-    stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 } },
+    stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_brushing' },
     steps: [
-      { mechanic: 'ring', title: 'Tap on the ring', tip: 'Tap when the closing ring meets the middle', count: 4, ms: 1500, img: 'items/biscuit', at: [0.5, 0.36] },
-      { mechanic: 'stir', title: 'Stir', tip: 'Draw circles round the bowl, not too fast', turns: 4, speed: [0.45, 1.5], img: 'ui/cook_stir' },
+      { mechanic: 'ring', title: 'Tap on the ring', tip: 'Tap when the closing ring meets the middle', count: 4, ms: 1500, img: 'items/biscuit', imgSize: 0.26, at: [0.5, 0.44] },
+      { mechanic: 'stir', title: 'Stir', tip: 'Draw circles round the bowl, not too fast', turns: 4, speed: [0.45, 1.5], img: 'ui/cook_bowl' },
       { mechanic: 'rub', title: 'Bubbles', tip: 'Rub Lara all over to make foam', mode: 'add', look: 'foam', on: 'lara', goal: 0.85, secs: 18 },
       { mechanic: 'hold', title: 'Hold and let go', tip: 'Hold to fill, let go in the pink zone', count: 3, fillMs: 1600, zone: [0.62, 0.84], img: 'furniture/water_bowl_rose', spray: 'water', from: [0.75, 0.15] },
-      { mechanic: 'trace', title: 'Follow the dots', tip: 'Drag along the dotted line', paths: [[[0.15, 0.3], [0.85, 0.3]], [[0.15, 0.55], [0.5, 0.42], [0.85, 0.55]]] },
+      { mechanic: 'trace', title: 'Follow the dots', tip: 'Drag from the arrow to the star', paths: [[[0.15, 0.3], [0.85, 0.3]], [[0.15, 0.55], [0.5, 0.42], [0.85, 0.55]]] },
     ],
   },
 
@@ -65,18 +67,18 @@ export const MINIGAMES = {
   cook_pancakes: {
     title: 'Puppy pancakes', icon: '🥞', level: 1, stage: COOK_STAGE,
     steps: [
-      { mechanic: 'ring', title: 'Crack the egg', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1500, img: 'ui/cook_crack_egg', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'ring', title: 'Crack the egg', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1500, img: 'ui/cook_crack_egg', imgSize: 0.42, at: [0.5, 0.46] },
       { mechanic: 'hold', title: 'Pour the milk', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1600, zone: [0.6, 0.84], img: 'ui/cook_pour', size: 0.42 },
-      { mechanic: 'stir', title: 'Mix the batter', tip: 'Stir round and round, not too fast', turns: 3, speed: [0.45, 1.5], img: 'ui/cook_stir' },
-      { mechanic: 'ring', title: 'Flip!', tip: 'Tap to flip when the ring closes', count: 3, ms: 1400, img: 'ui/cook_flip', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'stir', title: 'Mix the batter', tip: 'Stir round and round, not too fast', turns: 3, speed: [0.45, 1.5], img: 'ui/cook_bowl' },
+      { mechanic: 'ring', title: 'Flip!', tip: 'Tap to flip when the ring closes', count: 3, ms: 1400, img: 'ui/cook_flip', imgSize: 0.42, at: [0.5, 0.46] },
     ],
   },
   cook_porridge: {
     title: 'Berry milk porridge', icon: '🥣', level: 1, stage: COOK_STAGE,
     steps: [
       { mechanic: 'hold', title: 'Pour the milk', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1600, zone: [0.6, 0.84], img: 'ui/cook_pour', size: 0.42 },
-      { mechanic: 'stir', title: 'Stir the rice', tip: 'Stir slowly so nothing splashes', turns: 4, speed: [0.45, 1.4], img: 'ui/cook_stir' },
-      { mechanic: 'ring', title: 'Berries on top', tip: 'Tap as each ring closes to drop a berry', count: 3, ms: 1400, img: 'items/food_berries', size: 0.16, imgSize: 0.3, at: [0.5, 0.42] },
+      { mechanic: 'stir', title: 'Stir the rice', tip: 'Stir slowly so nothing splashes', turns: 4, speed: [0.45, 1.4], img: 'ui/cook_bowl' },
+      { mechanic: 'ring', title: 'Berries on top', tip: 'Tap as each ring closes to drop a berry', count: 3, ms: 1400, img: 'items/food_berries', imgSize: 0.3, at: [0.5, 0.46] },
     ],
   },
   cook_stew: {
@@ -84,16 +86,16 @@ export const MINIGAMES = {
     steps: [
       { mechanic: 'trace', title: 'Chop the carrots', tip: 'Slice along each dotted line', img: 'ui/cook_chop', size: 0.72,
         paths: [[[0.4, 0.46], [0.4, 0.74]], [[0.49, 0.46], [0.49, 0.74]], [[0.58, 0.46], [0.58, 0.74]]] },
-      { mechanic: 'stir', title: 'Stir the pot', tip: 'Keep a steady circle', turns: 4, speed: [0.5, 1.4], img: 'ui/cook_stir' },
+      { mechanic: 'stir', title: 'Stir the pot', tip: 'Keep a steady circle', turns: 4, speed: [0.5, 1.4], img: 'ui/cook_bowl' },
       { mechanic: 'hold', title: 'Simmer', tip: 'Hold to heat, let go before it bubbles over', count: 2, fillMs: 1500, zone: [0.58, 0.78], img: 'items/cooking_pot', size: 0.36, steam: true },
-      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1300, img: 'items/dish_stew', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1300, img: 'items/dish_stew', imgSize: 0.42, at: [0.5, 0.46] },
     ],
   },
   cook_cake: {
     title: 'Pumpkin moon cake', icon: '🎂', level: 3, stage: COOK_STAGE,
     steps: [
-      { mechanic: 'ring', title: 'Crack the eggs', tip: 'Tap when the ring meets the bowl', count: 3, ms: 1300, img: 'ui/cook_crack_egg', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
-      { mechanic: 'stir', title: 'Whisk the batter', tip: 'Fast but smooth, no splashes', turns: 5, speed: [0.55, 1.35], img: 'ui/cook_stir' },
+      { mechanic: 'ring', title: 'Crack the eggs', tip: 'Tap when the ring meets the bowl', count: 3, ms: 1300, img: 'ui/cook_crack_egg', imgSize: 0.42, at: [0.5, 0.46] },
+      { mechanic: 'stir', title: 'Whisk the batter', tip: 'Fast but smooth, no splashes', turns: 5, speed: [0.55, 1.35], img: 'ui/cook_bowl' },
       { mechanic: 'hold', title: 'Fill the tin', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1400, zone: [0.62, 0.8], img: 'items/cake_tin', size: 0.42, spray: 'milk', from: [0.5, 0.12] },
       { mechanic: 'hold', title: 'Bake', tip: 'Hold to bake, let go before it burns', count: 2, fillMs: 1400, zone: [0.6, 0.76], img: 'items/cake_tin', size: 0.42, steam: true },
       { mechanic: 'trace', title: 'Decorate', tip: 'Draw the icing along the dots', img: 'items/dish_cake', size: 0.62,
@@ -105,10 +107,10 @@ export const MINIGAMES = {
   cook_pizza: {
     title: 'Moon pizza', icon: '🍕', level: 2, stage: COOK_STAGE,
     steps: [
-      { mechanic: 'stir', title: 'Knead the dough', tip: 'Round and round, nice and even', turns: 3, speed: [0.5, 1.4], img: 'items/food_flour' },
+      { mechanic: 'stir', title: 'Knead the dough', tip: 'Round and round, nice and even', turns: 3, speed: [0.5, 1.4], img: 'ui/cook_bowl' },
       { mechanic: 'trace', title: 'Spread the sauce', tip: 'Follow the dots across the base', img: 'items/dish_pizza', size: 0.62,
         paths: [[[0.25, 0.46], [0.5, 0.38], [0.75, 0.46]], [[0.25, 0.58], [0.5, 0.66], [0.75, 0.58]]] },
-      { mechanic: 'ring', title: 'Cheese!', tip: 'Tap as each ring closes to drop cheese', count: 3, ms: 1300, img: 'items/food_cheese', size: 0.16, imgSize: 0.3, at: [0.5, 0.42] },
+      { mechanic: 'ring', title: 'Cheese!', tip: 'Tap as each ring closes to drop cheese', count: 3, ms: 1300, img: 'items/food_cheese', imgSize: 0.3, at: [0.5, 0.46] },
       { mechanic: 'hold', title: 'Bake', tip: 'Hold to bake, let go before it burns', count: 2, fillMs: 1500, zone: [0.6, 0.78], img: 'items/dish_pizza', size: 0.42, steam: true },
     ],
   },
@@ -118,25 +120,25 @@ export const MINIGAMES = {
       { mechanic: 'hold', title: 'Boil the noodles', tip: 'Hold to heat, let go before it bubbles over', count: 2, fillMs: 1500, zone: [0.6, 0.8], img: 'items/cooking_pot', size: 0.36, steam: true },
       { mechanic: 'trace', title: 'Chop the tomatoes', tip: 'Slice along each dotted line', img: 'items/food_tomato', size: 0.62,
         paths: [[[0.4, 0.44], [0.4, 0.72]], [[0.5, 0.44], [0.5, 0.72]], [[0.6, 0.44], [0.6, 0.72]]] },
-      { mechanic: 'stir', title: 'Toss it in sauce', tip: 'Keep a steady circle', turns: 4, speed: [0.5, 1.35], img: 'ui/cook_stir' },
-      { mechanic: 'ring', title: 'Twirl it up', tip: 'Tap when the ring meets the plate', count: 2, ms: 1300, img: 'items/dish_spaghetti', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'stir', title: 'Toss it in sauce', tip: 'Keep a steady circle', turns: 4, speed: [0.5, 1.35], img: 'ui/cook_bowl' },
+      { mechanic: 'ring', title: 'Twirl it up', tip: 'Tap when the ring meets the plate', count: 2, ms: 1300, img: 'items/dish_spaghetti', imgSize: 0.42, at: [0.5, 0.46] },
     ],
   },
   cook_ramen: {
     title: 'Cosy ramen', icon: '🍜', level: 3, stage: COOK_STAGE,
     steps: [
-      { mechanic: 'stir', title: 'Simmer the broth', tip: 'Slow and smooth', turns: 4, speed: [0.5, 1.3], img: 'ui/cook_stir' },
+      { mechanic: 'stir', title: 'Simmer the broth', tip: 'Slow and smooth', turns: 4, speed: [0.5, 1.3], img: 'ui/cook_bowl' },
       { mechanic: 'hold', title: 'Noodles in', tip: 'Hold to boil, let go in the pink zone', count: 2, fillMs: 1400, zone: [0.62, 0.8], img: 'items/cooking_pot', size: 0.36, steam: true },
-      { mechanic: 'ring', title: 'Crack the egg', tip: 'Tap when the ring meets the bowl', count: 3, ms: 1300, img: 'ui/cook_crack_egg', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'ring', title: 'Crack the egg', tip: 'Tap when the ring meets the bowl', count: 3, ms: 1300, img: 'ui/cook_crack_egg', imgSize: 0.42, at: [0.5, 0.46] },
       { mechanic: 'trace', title: 'Slice the chicken', tip: 'Slice along each dotted line', img: 'items/food_chicken', size: 0.62,
         paths: [[[0.42, 0.44], [0.36, 0.7]], [[0.53, 0.44], [0.47, 0.7]], [[0.64, 0.44], [0.58, 0.7]]] },
-      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1200, img: 'items/dish_ramen', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1200, img: 'items/dish_ramen', imgSize: 0.42, at: [0.5, 0.46] },
     ],
   },
 
   // Care (bathroom tub, Care button; data/care.js).
   bath: {
-    title: 'Bath time', icon: '🛁', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, bg: 0xf4fbfc },
+    title: 'Bath time', icon: '🛁', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_bathroom' },
     steps: [
       { mechanic: 'rub', title: 'Scrub', tip: 'Rub Lara all over to make bubbles', mode: 'add', look: 'foam', on: 'lara', goal: 0.85, secs: 18,
         keep: true, tool: 'items/bath_sponge' },
@@ -144,19 +146,19 @@ export const MINIGAMES = {
         spray: 'water', from: [0.76, 0.42], tool: 'items/shower_nozzle', washes: true, onLara: true, gauge: 0.1 },
       { mechanic: 'rub', title: 'Towel dry', tip: 'Rub the drops away with the towel', mode: 'clear', look: 'drops', on: 'lara', goal: 0.85, secs: 16,
         tool: 'items/towel_rose' },
-      { mechanic: 'ring', title: 'Shake!', tip: 'Tap when the ring closes and she shakes', count: 2, ms: 1400, at: [0.5, 0.62], size: 0.2,
+      { mechanic: 'ring', title: 'Shake!', tip: 'Tap when the ring closes and she shakes', count: 2, ms: 1400, spot: 'back', size: 0.115,
         onLara: true, pose: 'shake', fx: 'rinse_shake' },
     ],
   },
   brush: {
-    title: 'Brushing', icon: '🪮', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 } },
+    title: 'Brushing', icon: '🪮', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_brushing' },
     steps: [
       { mechanic: 'trace', title: 'Brush her fur', tip: 'Brush down along each dotted line', onLara: true, tool: 'items/brush_rose', glint: 'brush_glint',
-        paths: [[[0.3, 0.47], [0.29, 0.66]], [[0.7, 0.47], [0.71, 0.66]], [[0.42, 0.74], [0.44, 0.92]], [[0.58, 0.74], [0.56, 0.92]]] },
-      { mechanic: 'ring', title: 'Tangles', tip: 'Tap the tangle when the ring closes', count: 3, ms: 1300, at: [0.62, 0.8], size: 0.12,
+        paths: [[[0.315, 0.55], [0.275, 0.7]], [[0.725, 0.54], [0.755, 0.71]], [[0.33, 0.75], [0.25, 0.9]], [[0.5, 0.78], [0.52, 0.93]]] },
+      { mechanic: 'ring', title: 'Tangles', tip: 'Tap the tangle when the ring closes', count: 3, ms: 1300, spots: ['hip', 'tail', 'hair'], img: 'ui/mg_tangle', imgDone: 'ui/mg_tangle_smooth', imgSize: 0.13,
         onLara: true, fx: 'brush_glint' },
       { mechanic: 'trace', title: 'Shiny finish', tip: 'One long stroke with the comb', onLara: true, tool: 'items/comb_cream', glint: 'brush_glint',
-        paths: [[[0.36, 0.42], [0.5, 0.38], [0.64, 0.42]]] },
+        paths: [[[0.37, 0.47], [0.44, 0.41], [0.54, 0.41], [0.65, 0.47]]] },
     ],
   },
 
@@ -164,11 +166,11 @@ export const MINIGAMES = {
   train_manners: {
     title: 'Sit, wait, paw', icon: '🐾', stage: TRAIN_STAGE,
     steps: [
-      { mechanic: 'ring', title: 'Sit!', tip: 'Tap when the ring closes and she sits', count: 3, ms: 1500, at: [0.5, 0.74], size: 0.13,
-        onLara: true, pose: 'idle', grow: { count: 0.5, ms: -60 } },
+      { mechanic: 'ring', title: 'Sit!', tip: 'Tap when the ring closes and she sits', count: 3, ms: 1500, spot: 'seat', size: 0.11,
+        onLara: true, pose: 'look', grow: { count: 0.5, ms: -60 } },
       { mechanic: 'hold', title: 'Wait…', tip: 'Hold while she waits, let go in the pink zone', count: 2, fillMs: 1800, zone: [0.62, 0.84],
         onLara: true, pose: 'look', gauge: 0.1, grow: { count: 0.34, fillMs: -80 } },
-      { mechanic: 'ring', title: 'Paw!', tip: 'Tap when the ring meets her paw', count: 3, ms: 1400, at: [0.6, 0.8], size: 0.14,
+      { mechanic: 'ring', title: 'Paw!', tip: 'Tap when the ring meets her paw', count: 3, ms: 1400, spot: 'paw', size: 0.082,
         onLara: true, pose: 'paw', grow: { count: 0.5, ms: -60 } },
     ],
   },
@@ -177,7 +179,7 @@ export const MINIGAMES = {
     steps: [
       { mechanic: 'hold', title: 'Call her', tip: 'Hold to call, let go when she is close', count: 3, fillMs: 1500, zone: [0.6, 0.82],
         pose: 'run', grow: { count: 0.34, fillMs: -70 } },
-      { mechanic: 'ring', title: 'Catch her', tip: 'Tap as she reaches you', count: 3, ms: 1300, at: [0.5, 0.62], size: 0.2,
+      { mechanic: 'ring', title: 'Catch her', tip: 'Tap as she reaches you', count: 3, ms: 1300, spot: 'tummy', size: 0.1,
         onLara: true, pose: 'happy', fx: 'happy_bounce', grow: { count: 0.5, ms: -50 } },
     ],
   },
@@ -187,7 +189,7 @@ export const MINIGAMES = {
       { mechanic: 'trace', title: 'Over she goes', tip: 'Swipe over the hurdle, left to right', img: HURDLE, size: 0.5, pose: 'pounce',
         paths: [[[0.12, 0.62], [0.3, 0.38], [0.5, 0.3], [0.7, 0.38], [0.88, 0.62]], [[0.12, 0.7], [0.32, 0.44], [0.5, 0.36], [0.68, 0.44], [0.88, 0.7]]] },
       { mechanic: 'ring', title: 'Jump!', tip: 'Tap when the ring closes on the hurdle', count: 3, ms: 1400, img: HURDLE, imgSize: 0.4,
-        at: [0.5, 0.45], size: 0.2, pose: 'celebrate', fx: 'landing_poof', grow: { count: 0.5, ms: -60 } },
+        at: [0.5, 0.46], pose: 'celebrate', fx: 'landing_poof', grow: { count: 0.5, ms: -60 } },
     ],
   },
   train_dig: {
@@ -196,7 +198,7 @@ export const MINIGAMES = {
       { mechanic: 'rub', title: 'Dig', tip: 'Rub the soil away with quick strokes', mode: 'clear', look: 'dirt', on: 'items/soil_mound', goal: 0.8, secs: 14,
         size: 0.6, pose: 'pounce' },
       { mechanic: 'ring', title: 'Mind the stone', tip: 'Tap when the ring closes, before the paw hits a stone', count: 3, ms: 1400,
-        img: 'items/soil_mound', imgSize: 0.36, at: [0.5, 0.5], size: 0.18, pose: 'sniff', fx: 'landing_poof', grow: { count: 0.5, ms: -60 } },
+        img: 'items/soil_mound', imgSize: 0.36, at: [0.5, 0.48], pose: 'sniff', fx: 'landing_poof', grow: { count: 0.5, ms: -60 } },
     ],
   },
 };

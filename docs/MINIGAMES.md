@@ -33,6 +33,28 @@ next line of dots, the thing being rubbed) and the praise moves above them, or b
 The combo number sits on the stage frame's top-right corner, outside the play field. Result card appears centred
 only at the end.
 
+## Clear at a glance (owner, 23 Dec 2026) — the look every minigame shares
+Rules, for old and new minigames:
+- **What Daddy must watch is drawn in code** (`look.js`): a fat bright line with a dark plum edge, so it reads on any background. No ornate frames round a target.
+- **Gold = now / good, and gold is always thicker too** (plus a word where it fits), so colour is never the only clue. Pink = the thing to aim for. Blue = too slow or a miss. Orange = too fast.
+- **Never cover Lara's face or the object.** Rings go round the thing, nothing fills their middle, everything stays inside the window.
+- **On the right spot:** a step on Lara names a spot (`spot: 'paw'`, `spots: [...]`) from `SPOTS` in `data/lara.js`; her face comes from the brow line or `FACES`.
+- **Looks never change timing:** windows, scoring and rewards live in `RATING` and the step data. `tools/test_minigames.mjs` guards all of this; run it after any change here.
+
+| Mechanic | What Daddy sees |
+|---|---|
+| ring | white hollow target round the thing, pink ring closing on it, exactly the same size at the perfect moment (`ringPlan.js`); both gold and thicker in the good window. The closing ring leaves out the bit that would cross her face or the window's edge. `imgDone` = what the thing turns into (tangle → smooth) |
+| trace | round arrow button = start, star = end, big dots, a small arrow running along until the finger is down, gold line filling behind the finger |
+| hold | dark gauge, violet fill, fat white needle, pink zone; in the zone it turns gold, the gauge glows and "Let go!" shows. The gauge moves right while Lara watches from the corner |
+| stir | empty bowl (`ui/cook_bowl`), one spoon that follows the finger, an arc round the bowl: blue slow, pink good (gold while in it), orange fast, a marker and a word. It shows the average speed of the last 0.45 s, like the rating |
+| rub | every spot left shows (empty bubbles to fill, drops or clods to wipe); after 60% or a pause they pulse and a ring marks the biggest patch |
+| juggle | the hollow ring sits just off her nose, gold and thicker while a tap counts |
+| hats | gold rings under the hats when it is time to pick |
+
+Every hit: a gold ring with rays where it happened, the frame flashes gold, hearts and a happy Lara (a wiggle when foam or a line lies on her). Every miss: a blue puff with a
+cross, a blue frame, a tiny shake, a head tilt. A mechanic says where with `focus()`, and `mg.oops()` shows a try that does not count. Progress = the thick bar with a heart under the
+window. `stage.back` = the painted background (`ui/mg_bg_kitchen|bathroom|brushing|park`).
+
 ## Mechanics (building blocks)
 | Mechanic | Feels like | Used for |
 |---|---|---|
@@ -100,7 +122,8 @@ For implementation use `assets/incoming/minigame_feedback/` (five replacement la
 Retry, results; `startMinigame(idOrDef, { level, rewards, onDone })`), `rating.js` (the one place that rates),
 `feedback.js` (praise words + where they go, Ready? Go! line, combo number, ripple, sparkle trail, star burst,
 results banner),
-`stage.js` (code-made foam/drop/mud/dot/spoon pictures, ghost hand), `mechanics/*.js` (one file per mechanic: ring,
+`look.js` (colours, bold lines and bars), `stageWindow.js` (frame, background, progress bar, flash), `stageLara.js` (Lara on the stage: spots, face, reactions), `ringPlan.js` (ring sizes, pure),
+`stage.js` (code-made pictures: bubbles, drops, clods, arrows, star, hit and miss marks; ghost hand), `mechanics/*.js` (one file per mechanic: ring,
 stir, rub, hold, trace, juggle, hats so far; register new ones in `mechanics/index.js`). Data: `src/data/minigames.js` (RATING +
 every minigame's steps; the fields each mechanic reads are listed at its top), `src/data/praise.js`, recipes in
 `src/data/recipes.js`, bath/brushing in `src/data/care.js`, star rewards in `src/data/economy.js` (`starBonus`).

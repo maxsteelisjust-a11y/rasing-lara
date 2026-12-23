@@ -37,10 +37,10 @@ export const BERRY_PIECE = 'berry';
 // The one short touch before serving: a single step of the minigame engine (docs/MINIGAMES.md), never the same mechanic twice in a row. img 'base' = whatever
 // was ordered. The bakery star is the level, so it slowly gets trickier.
 export const TOUCHES = [
-  { id: 'stir', label: '🥣 Whisk', title: 'Whisk the glaze', tip: 'Draw circles round the bowl, not too fast', step: { mechanic: 'stir', turns: 3, speed: [0.45, 1.5], img: 'ui/cook_stir' } },
+  { id: 'stir', label: '🥣 Whisk', title: 'Whisk the glaze', tip: 'Draw circles round the bowl, not too fast', step: { mechanic: 'stir', turns: 3, speed: [0.45, 1.5], img: 'ui/cook_bowl' } },
   { id: 'hold', label: '🔥 Bake', title: 'Warm it up', tip: 'Hold, and let go in the pink zone', step: { mechanic: 'hold', count: 1, fillMs: 1700, zone: [0.6, 0.86], img: 'base', steam: true } },
-  { id: 'ring', label: '✨ Decorate', title: 'Pat it into place', tip: 'Tap when the ring meets the middle', step: { mechanic: 'ring', count: 3, ms: 1400, img: 'base', at: [0.5, 0.42] } },
-  { id: 'trace', label: '🍯 Drizzle', title: 'Drizzle on top', tip: 'Drag along the dotted line', step: { mechanic: 'trace', img: 'base', paths: [[[0.2, 0.42], [0.35, 0.3], [0.5, 0.44], [0.65, 0.3], [0.8, 0.42]]] } },
+  { id: 'ring', label: '✨ Decorate', title: 'Pat it into place', tip: 'Tap when the ring meets the middle', step: { mechanic: 'ring', count: 3, ms: 1400, img: 'base', at: [0.5, 0.46] } },
+  { id: 'trace', label: '🍯 Drizzle', title: 'Drizzle on top', tip: 'Drag from the arrow to the star', step: { mechanic: 'trace', img: 'base', paths: [[[0.2, 0.42], [0.35, 0.3], [0.5, 0.44], [0.65, 0.3], [0.8, 0.42]]] } },
 ];
 
 // At most one per shift, from the second shift on. at = the chance a shift has one. who = only once that visitor may be in town (systems/guests.js).

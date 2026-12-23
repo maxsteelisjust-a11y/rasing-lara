@@ -1,12 +1,21 @@
-// Circle stir: draw circles round the bowl at a steady speed. Each full circle is rated by how close its speed was
-// to the middle of the good band (speed meter on top); going much too fast spills a little and costs a tier.
+// Circle stir: draw circles round the bowl at a steady speed; the one spoon follows the finger. The speed guide is the big arc round the bowl: blue = too
+// slow, pink = good (gold while Daddy is in it), orange = too fast, with a marker for the speed right now. Each full circle is rated by how close its
+// speed was to the middle of the good band; going much too fast spills a little and costs a tier.
 // Step: turns (circles to stir), speed = [slow, fast] good band in circles per second, img = the bowl.
 import { rate } from '../rating.js';
+import { LOOK } from '../look.js';
+import { text, popText } from '../feedback.js';
 
 const TAU = Math.PI * 2;
+const ARC = { from: 155, sweep: 230, r: 1.34 };                    // the speed guide: degrees, clockwise, open at the bottom; r = share of the stir circle
+const BATTER = { y: 0.305, rx: 0.375, ry: 0.117 };                 // the batter in the bowl picture (shares of its size, middle of the width)
+const SPOON = { h: 0.42, dip: 0.17, lean: 26 };                    // spoon length (share of the area), how much of its head is under the batter, most lean (degrees)
+const WORDS = ['Too slow', 'Good!', 'Too fast!'], WORD_HUES = ['#8fcfff', '#ffd45e', '#ff9a5c'], HUES = [LOOK.blue, LOOK.pink, LOOK.orange];
+const START_MS = 350;                                              // no "too slow" before the finger has really started
+const SHOW_MS = 450;                                               // the guide shows the average speed over this long: honest at any frame rate, like the rating
 
 export class Stir {
-  static images = [];
+  static images = ['ui/mg_spoon'];
 
   constructor(mg, step) {
     this.mg = mg;
@@ -16,51 +25,86 @@ export class Stir {
     [this.slow, this.fast] = step.speed || [0.45, 1.5];
     this.c = mg.at(0.5, 0.56);
     this.R = s * 0.27;
-    this.guide = sc.add.ellipse(this.c.x, this.c.y, this.R * 2.6, this.R * 2.2).setStrokeStyle(5, 0xe6c8ff, 0.9).setDepth(4);
-    if (step.img) {
-      this.bowl = sc.add.image(this.c.x, this.c.y, step.img).setDepth(5);
-      this.bowl.setScale((this.R * 2.1) / this.bowl.width);
+    this.bowl = sc.add.image(this.c.x, this.c.y, step.img || 'ui/cook_bowl').setDepth(5);
+    this.bowl.setScale((this.R * 1.95) / this.bowl.width);
+    const bw = this.bowl.displayWidth, bh = this.bowl.displayHeight;
+    this.batter = { x: this.c.x, y: this.c.y + (BATTER.y - 0.5) * bh, rx: bw * BATTER.rx, ry: bh * BATTER.ry };
+    this.swirl = sc.add.graphics();
+    this.pool = sc.add.container(this.batter.x, this.batter.y, [this.swirl]).setScale(1, this.batter.ry / this.batter.rx).setDepth(6);   // squashed after it turns, so it stays flat
+    for (let i = 0; i < 3; i++) for (const [w, c] of [[9, 0xe2b98a], [4, 0xffffff]]) {
+      this.swirl.lineStyle(w, c, 0.9).beginPath(); this.swirl.arc(0, 0, this.batter.rx * (0.3 + i * 0.25), i * 2, i * 2 + 2.6); this.swirl.strokePath();
     }
-    this.swirl = sc.add.graphics({ x: this.c.x, y: this.c.y }).setDepth(6);
-    this.swirl.lineStyle(5, 0xffffff, 0.75);
-    for (let i = 0; i < 3; i++) { this.swirl.beginPath(); this.swirl.arc(0, 0, this.R * (0.25 + i * 0.16), i * 2, i * 2 + 2.2); this.swirl.strokePath(); }
-    this.swirl.setScale(1, 0.55);
-    this.spoon = sc.add.image(this.c.x + this.R, this.c.y, 'mg-spoon').setOrigin(0.5, 0.2).setDepth(8).setAngle(20);
-    this.meter = sc.add.graphics().setDepth(7);
+    this.dent = sc.add.ellipse(0, 0, s * 0.12, s * 0.035, 0xd9ab78, 0.9).setDepth(7);
+    this.spoon = sc.add.image(0, 0, 'ui/mg_spoon').setDepth(8);
+    const cut = this.spoon.height * SPOON.dip;                       // the head's tip is in the batter, so it is left out
+    this.spoon.setCrop(0, cut, this.spoon.width, this.spoon.height - cut).setOrigin(0.5, SPOON.dip).setScale((s * SPOON.h) / this.spoon.height);
+    this.moveSpoon({ x: this.c.x + this.R * 0.6, y: this.c.y });
+    this.meter = sc.add.graphics().setDepth(4);
+    this.marker = sc.add.image(0, 0, 'mg-marker').setDepth(9);
+    this.recent = [];
     this.max = this.fast * 1.7;
     this.speed = 0;
     this.done = 0;
     this.acc = 0;
     this.spilt = false;
     this.last = null;
+    this.bands = [0, this.slow / this.max, this.fast / this.max, 1];
+    const top = mg.at(0.5, 0.095), ends = [['slow', 0.06], ['fast', 0.94]].map(([w, share]) => { const at = this.onArc(share, 46); return text(sc, at.x, at.y, w, 25).setDepth(9); });
+    this.word = popText(sc, top.x, top.y, '', 42, WORD_HUES[1]).setDepth(9);     // how the speed is right now, above the guide
+    this.words = [...ends, this.word];
     this.drawMeter();
   }
 
-  /** Where praise must not land: the stirring circle and the speed meter above it. */
-  avoid() {
-    const a = this.mg.area, w = a.s * 0.62;
-    return [{ x: this.c.x - this.R * 1.4, y: this.c.y - this.R * 1.2, w: this.R * 2.8, h: this.R * 2.4 },
-      { x: a.x - w / 2, y: a.y - a.s * 0.38 - 26, w, h: 38 }];
+  /** The point on the guide for a share of the top speed; out = this far outside it. */
+  onArc(share, out = 0) {
+    const a = Phaser.Math.DegToRad(ARC.from + ARC.sweep * share), r = this.R * ARC.r + out;
+    return { x: this.c.x + Math.cos(a) * r, y: this.c.y + Math.sin(a) * r, a };
   }
 
+  /** The spoon's head runs round the batter under the finger, its handle leans with it. */
+  moveSpoon(p) {
+    const b = this.batter, dx = (p.x - this.c.x) / this.R, dy = (p.y - this.c.y) / this.R, d = Math.max(1, Math.hypot(dx, dy));
+    const x = b.x + (dx / d) * b.rx * 0.78, y = b.y + (dy / d) * b.ry * 0.6;
+    this.spoon.setPosition(x, y).setAngle(180 + (dx / d) * SPOON.lean);
+    this.dent.setPosition(x, y + 2);
+  }
+
+  /** Where praise must not land: the bowl, the guide round it and the word above. */
+  avoid() { const r = this.R * ARC.r + 24, top = this.word.y - 30; return [{ x: this.c.x - r, y: top, w: r * 2, h: this.c.y + r * 0.7 - top }]; }
+  focus() { return this.batter; }
+
+  /** How long the finger has been stirring, ms. */
+  get busy() { return this.since == null ? 0 : this.mg.scene.time.now - this.since; }
+
+  /** Which part of the guide the speed is in: 0 slow, 1 good, 2 fast; null while he rests. */
+  get band() { return this.busy > START_MS ? (this.pace < this.slow ? 0 : this.pace > this.fast ? 2 : 1) : null; }
+
+  /** The marker moves every frame, the arc is only drawn again when the band changes. */
   drawMeter() {
-    const a = this.mg.area, w = a.s * 0.62, x0 = a.x - w / 2, y = a.y - a.s * 0.38, m = this.max;
-    const g = this.meter.clear().fillStyle(0xeadcf2, 1).fillRoundedRect(x0, y - 10, w, 20, 10)
-      .fillStyle(0xb7e4b0, 1).fillRect(x0 + (w * this.slow) / m, y - 10, (w * (this.fast - this.slow)) / m, 20)
-      .fillStyle(0xf6c75a, 1).fillRect(x0 + (w * (this.slow + this.fast) / 2) / m - 3, y - 10, 6, 20);
-    const nx = x0 + w * Math.min(1, this.speed / m);
-    g.fillStyle(0x9a5c8c, 1).fillTriangle(nx - 10, y - 24, nx + 10, y - 24, nx, y - 8);
+    const now = this.mg.scene.time.now;
+    while (this.recent.length && now - this.recent[0].t > SHOW_MS) this.recent.shift();
+    this.pace = this.recent.reduce((sum, o) => sum + o.da, 0) / TAU / (Math.min(SHOW_MS, Math.max(120, this.busy)) / 1000);     // circles per second
+    const at = this.onArc(Math.min(1, this.pace / this.max)), band = this.band;
+    this.marker.setPosition(at.x, at.y).setRotation(at.a);
+    if (band === this.shown) return;
+    this.shown = band;
+    const g = this.meter.clear(), rad = (share) => Phaser.Math.DegToRad(ARC.from + ARC.sweep * share), arc = (w, c, a, b) => { g.lineStyle(w, c, 1).beginPath(); g.arc(this.c.x, this.c.y, this.R * ARC.r, rad(a), rad(b)); g.strokePath(); };
+    arc(34, LOOK.edge, -0.012, 1.012);
+    HUES.forEach((c, i) => arc(24, c, this.bands[i], this.bands[i + 1]));
+    if (band !== null) { const a = this.bands[band], b = this.bands[band + 1]; arc(46, LOOK.edge, a - 0.012, b + 0.012); arc(35, band === 1 ? LOOK.gold : HUES[band], a, b); }
+    for (const b of [this.bands[1], this.bands[2]]) arc(34, LOOK.edge, b - 0.006, b + 0.006);
+    this.word.setText(WORDS[band] ?? '').setColor(WORD_HUES[band] ?? WORD_HUES[1]);
   }
 
-  down(p) { this.last = { a: Math.atan2(p.y - this.c.y, p.x - this.c.x), t: this.mg.scene.time.now }; this.turnStart ??= this.last.t; }
-  up() { this.last = null; }
+  down(p) { this.since = this.mg.scene.time.now; this.last = { a: Math.atan2(p.y - this.c.y, p.x - this.c.x), t: this.mg.scene.time.now }; this.turnStart ??= this.last.t; }
+  up() { this.last = null; this.since = null; }
 
   move(p) {
     if (this.over) return;
     const now = this.mg.scene.time.now;
-    this.spoon.setPosition(p.x, p.y);
+    this.moveSpoon(p);
     const dx = p.x - this.c.x, dy = (p.y - this.c.y) * 1.18, d = Math.hypot(dx, dy);
-    if (d < this.R * 0.3 || d > this.R * 2.2) { this.mg.note('Circle round the bowl', { x: this.c.x, y: this.c.y + this.R * 1.5 }); this.last = null; return; }
+    if (d < this.R * 0.3 || d > this.R * 2.2) { this.mg.note('Circle round the bowl', { x: this.c.x, y: this.c.y + this.R * 1.2 }); this.last = null; return; }
     const ang = Math.atan2(dy, dx);
     if (!this.last) { this.last = { a: ang, t: now }; this.turnStart ??= now; return; }
     let da = ang - this.last.a;
@@ -70,8 +114,9 @@ export class Stir {
     const inst = Math.abs(da) / TAU / (dt / 1000);
     this.speed += (inst - this.speed) * 0.25;
     this.acc += Math.abs(da);
+    this.recent.push({ t: now, da: Math.abs(da) });
     this.swirl.rotation += da;
-    this.drawMeter();
+    this.mg.progress((this.done + Math.min(1, this.acc / TAU)) / this.turns);
     if (this.speed > this.fast * 1.35) this.spill(p);
     if (this.acc >= TAU * 0.96) this.turn(now);   // a touch forgiving: a circle needn't close exactly
   }
@@ -101,12 +146,12 @@ export class Stir {
 
   update(dt) {
     if (this.over) return;
-    this.speed *= Math.pow(0.5, dt / 400);   // the needle settles when the finger stops
+    this.speed *= Math.pow(0.5, dt / 400);   // a splash needs real speed, not one quick jerk
     this.drawMeter();
   }
 
   destroy() {
     this.timer?.remove();
-    for (const o of [this.guide, this.bowl, this.swirl, this.spoon, this.meter]) o?.destroy();
+    for (const o of [this.bowl, this.pool, this.dent, this.spoon, this.meter, this.marker, ...this.words]) o.destroy();
   }
 }

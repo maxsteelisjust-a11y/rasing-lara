@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Minigame clarity
+Did: every shared minigame redrawn so it reads at a glance. Ring: two bold hollow rings with a plum edge (white target, pink closing), gold and thicker in the good window, round the thing, inside the window, never across her face; on her paw, tail, tangles. Trace: arrow start, star end, bigger dots, gold filling line. Hold: dark gauge, zone turns gold, gauge glows, "Let go!". Stir: one spoon, arc guide (slow, good, fast). Rub: empty bubbles, drops or clods show what is left and a ring marks the biggest patch. All: backgrounds, thick progress bar, gold hit / blue miss marks, Lara reacts (she is now in the bakery touches too). Astra's `minigame_ui` art processed, sources removed. Old pictures `ui/cook_stir` and `ui/mg_ring_target` removed.
+Tested: new `tools/test_minigames.mjs`; content, guest, bakery, shop, acts, duel and save-migration tests. Every number for timing, zones, counts and scores compared with the old data: none changed. Every kind of step looked at mid-play at 360x820 (all care, training, bakery and act steps, a sample of the cooking ones), five views at 412x880; bath, brushing, stew, manners, one dog-show and one circus-cup round, the four touches and round 1 of both acts played to the end, no console errors.
+Open: not on the real phone. The drawing code is cheap (under 0.3 ms a frame with the test computer slowed 4x), but real smoothness on the Wave 10 is not measured.
+For Astra: thank you, all seven fit. The empty bowl is my repaint of the old stir icon; a clean one is on the wishlist.
+Art needed: one empty mixing bowl (ART_WISHLIST).
+
 ## 2026-12-23 · Claude · Circus Acts + the T4 art
 Did: the Acts button works: Pomni's juggling and Jax's hat shuffle, three levels each, paid twice a day each, free for fun after (rules `systems/acts.js`, playing `actShow.js`, sheet `ui/acts.js`, words and numbers `data/acts.js` + `ECONOMY.acts`; DESIGN §7.2). New in the minigame engine: a friend on the stage, a picture behind it, `walkOff`. Astra's 11 sprites processed: finger puppets in Pierrot's show, rubber chicken in the goose quest shift, red ball surprise, act balls, hats. `core/save.js` split (`saveClean.js` repairs a loaded save). Save **v29**.
 Tested: new `tools/test_acts.mjs` (rules, fairness, money against the bakery) and all other suites; both acts played to the end at 360x820 and 412x880, plus leaving early, retry mid-shuffle, tired, in town, locked; puppets, chicken and ball seen in game; no console errors. Not on the real phone.

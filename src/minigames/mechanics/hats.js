@@ -1,6 +1,7 @@
 // The hat shuffle: a biscuit drops into one of three hats, the friend swaps them about (and cheats), then tap the right hat. One tap a time; a wrong one is
 // "Almost", the right hat shows itself and Lara still gets her biscuit. Everything he does happens in plain sight.
 // Step: count, swaps, ms, tricks, cheats (see data/acts.js); every shuffle is planned by minigames/actPlans.js.
+import { LOOK } from '../look.js';
 import { planShuffle } from '../actPlans.js';
 
 const HAT = 'items/shuffle_hat', TREAT = 'items/biscuit', DUCK = 'items/toy_duck';
@@ -32,6 +33,7 @@ export class Hats {
   rim(slot) { const p = this.spot(slot); return { x: p.x, y: p.y - this.hatH * RIM }; }
   at(slot) { return this.hats.find((h) => h.slot === slot); }
 
+  focus() { return this.tapped; }
   avoid() { const a = this.mg.area; return [{ x: a.x - a.s / 2, y: a.y + (TAP_TOP - 0.5) * a.s, w: a.s, h: (1 - TAP_TOP) * a.s }]; }
 
   async run() {
@@ -119,8 +121,13 @@ export class Hats {
     this.extras.push(t);
   }
 
-  /** Resolves with the slot Daddy taps. The hats breathe while they wait; there is no clock. */
+  /** Resolves with the slot Daddy taps. The hats breathe over gold rings while they wait; there is no clock. */
   choose() {
+    this.hats.forEach((h) => {
+      const p = this.spot(h.slot), w = this.mg.area.s * HAT_W, o = [[20, LOOK.edge], [11, LOOK.gold]].map(([line, c]) => this.mg.scene.add.ellipse(p.x, p.y - 8, w, w * 0.26).setStrokeStyle(line, c).setDepth(5));
+      this.mg.scene.tweens.add({ targets: o, scale: 1.08, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      this.extras.push(...o);
+    });
     this.hats.forEach((h, i) => this.mg.scene.tweens.add({ targets: h.img, angle: { from: -2.5, to: 2.5 }, duration: 520, delay: i * 90, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }));
     return new Promise((done) => { this.picking = done; });
   }
@@ -138,6 +145,7 @@ export class Hats {
   async open(slot, end) {
     const g = this.mg.guest, hit = slot === end;
     this.bump(this.at(slot));
+    this.tapped = this.rim(slot);
     this.mg.hit(hit ? 'perfect' : 'almost');
     if (hit) { g?.pose('sulk', 1700); g?.say('right'); }
     else {

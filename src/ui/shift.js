@@ -12,6 +12,7 @@ import { bakery } from '../systems/bakery.js';
 import { settle } from '../systems/bakeryShift.js';
 import { speakable } from '../systems/guests.js';
 import { startMinigame } from '../minigames/engine.js';
+import { COOK_STAGE } from '../data/minigames.js';
 import { toast } from './toast.js';
 import { shiftEnd } from './shiftEnd.js';
 import { twistFor, guestSurprise } from './shiftTwists.js';
@@ -231,7 +232,7 @@ class Shift {
     this.ready = true;                       // the tray is made up now
     const base = PIECES[this.tray.find((id) => PIECES[id].kind === 'base')].img, step = { ...touch.step, title: touch.title, tip: touch.tip };
     if (step.img === 'base') step.img = base;
-    return new Promise((done) => startMinigame({ title: touch.title, quick: true, stage: { bg: 0xfff6ec }, steps: [step] }, { level: bakery.rank(), onDone: ({ score }) => { this.lock(); done(score); } }));
+    return new Promise((done) => startMinigame({ title: touch.title, quick: true, stage: COOK_STAGE, steps: [step] }, { level: bakery.rank(), onDone: ({ score }) => { this.lock(); done(score); } }));
   }
 
   async bell() {

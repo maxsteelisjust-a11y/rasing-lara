@@ -106,6 +106,18 @@ export class Feedback {
     this.scene.tweens.add({ targets: b, scale: 0.55, alpha: 0, angle: 25, duration: 520, ease: 'Quad.easeOut', onComplete: () => b.destroy() });
   }
 
+  /** What every judged action leaves where it happened: a hit opens a gold ring with rays (bigger for better), a miss is a blue puff with a cross that
+   *  wobbles and sinks. */
+  mark(tier, at) {
+    const sc = this.scene, hit = tier !== 'almost', m = sc.add.image(at.x, at.y, hit ? 'mg-hit' : 'mg-miss').setDepth(this.depth + 1);
+    const big = { perfect: 1.7, great: 1.4, good: 1.15 }[tier];
+    if (hit) sc.tweens.add({ targets: m.setScale(0.5), scale: big, angle: 24, alpha: { from: 1, to: 0, ease: 'Quad.easeIn' }, duration: 460, ease: 'Quad.easeOut', onComplete: () => m.destroy() });
+    else {
+      sc.tweens.add({ targets: m, x: { from: at.x - 12, to: at.x + 12 }, duration: 75, yoyo: true, repeat: 2 });
+      sc.tweens.add({ targets: m, y: at.y + 44, alpha: { from: 1, to: 0, ease: 'Quad.easeIn' }, duration: 700, onComplete: () => m.destroy() });
+    }
+  }
+
   /** A small floating word, e.g. "Too fast!". */
   note(str, at) {
     const now = this.scene.time.now;

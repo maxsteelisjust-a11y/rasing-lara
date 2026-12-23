@@ -54,6 +54,18 @@ export const POSES = {
   sleep_smile: { img: 'lara/sleep_smile', h: 170, faces: 'front', hat: [0.37, 0.45, 0.342, -26], breathe: 2600 },
 };
 
+// Named spots on a pose for the minigames (step `spot`, data/minigames.js): [x, y, r], x and y as shares of the picture, r = size as a share of its height.
+// They must stay clear of her face (tools/test_minigames.mjs).
+export const SPOTS = {
+  idle:  { tail: [0.15, 0.8, 0.12], hip: [0.8, 0.85, 0.12], hair: [0.47, 0.07, 0.12] },
+  paw:   { paw: [0.89, 0.487, 0.1] },
+  look:  { seat: [0.31, 0.7, 0.15] },
+  happy: { tummy: [0.54, 0.83, 0.12] },
+  shake: { back: [0.31, 0.72, 0.14] },
+};
+// Her face (eyes, nose, mouth) as [x, y, half width, half height], shares of the picture, where the brow line does not say it well enough (stageLara.js).
+export const FACES = { paw: [0.58, 0.34, 0.19, 0.11] };
+
 // Where her open eyes are (0..1 of the picture) and how wide a blink lid is (share of the picture width).
 // Poses without a row do not blink. See actors/laraBlink.js.
 export const EYES = { idle: { at: [[0.463, 0.425], [0.70, 0.425]], w: 0.15 } };
