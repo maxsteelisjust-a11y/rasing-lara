@@ -32,6 +32,7 @@ const { MEETINGS, QUEST_SCENES } = await load('src/data/meetings.js');
 const { GUESTS, GUESTS_PER_SHIFT } = await load('src/data/guests.js');
 const { QUEST_ITEMS } = await load('src/data/questItems.js');
 const { guests } = await load('src/systems/guests.js');
+const { JOBS } = await load('src/systems/jobs.js');
 const { state, freshState, replaceState } = await load('src/core/state.js');
 const { ZONES } = await load('src/data/zones.js');
 const { CUPS } = await load('src/data/cups.js');
@@ -210,7 +211,8 @@ for (const [id, g] of Object.entries(GUESTS)) {
   const v = VISITORS[id];
   if (!v) { err(`guest "${id}" is not a visitor`); continue; }
   if (!(g.hours[0] < g.hours[1])) err(`guest ${id}: town hours are backwards`);
-  if (g.hours[0] < v.hours[1] && v.hours[0] < g.hours[1]) err(`guest ${id}: town hours overlap their ${v.zone} hours (they would be in two places)`);
+  for (const h of [g.hours, ...Object.values(g.at || {})]) if (h[0] < v.hours[1] && v.hours[0] < h[1]) err(`guest ${id}: town hours overlap their ${v.zone} hours (they would be in two places)`);
+  for (const place of Object.keys(g.at || {})) if (!JOBS[place]) err(`guest ${id}: hours at "${place}", which is not a job`);
 }
 if (GUESTS_PER_SHIFT !== 2) err('at most 2 visitors may come in one shift');
 replaceState(freshState());

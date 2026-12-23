@@ -24,9 +24,11 @@ export const guests = {
   /** The bakery's stars (systems/bakery.js). */
   stars() { return state.bakery.stars; },
 
-  may(id) {
-    const m = state.clock.minutes;
-    return this.earned(id) && m >= GUESTS[id].hours[0] && m < GUESTS[id].hours[1];
+  /** May this visitor be in town now? place = a job, for the few with other hours there (`at` in data/guests.js). */
+  may(id, place = null) {
+    if (!this.earned(id)) return false;
+    const m = state.clock.minutes, [from, to] = GUESTS[id].at?.[place] || GUESTS[id].hours;
+    return m >= from && m < to;
   },
 
   /** Has this visitor qualified for town, whatever the hour? Their shop things show from here on. */
@@ -36,9 +38,9 @@ export const guests = {
       && heartsOf(f.points) >= rule.hearts && this.stars() >= rule.stars;
   },
 
-  /** The visitors for one bakery shift: those in `first` who may, then a random pick among the others, never more than GUESTS_PER_SHIFT. */
-  forShift(random = Math.random, first = []) {
-    const may = Object.keys(GUESTS).filter((id) => this.may(id) && heartsOf(state.friends[id].points) >= (GUESTS[id].order || 0));
+  /** The visitors for one shift at `place`: those in `first` who may, then a random pick among the others, never more than GUESTS_PER_SHIFT. */
+  forShift(place, random = Math.random, first = []) {
+    const may = Object.keys(GUESTS).filter((id) => this.may(id, place) && heartsOf(state.friends[id].points) >= (GUESTS[id].order || 0));
     const out = may.filter((id) => first.includes(id)).slice(0, GUESTS_PER_SHIFT), pool = may.filter((id) => !out.includes(id));
     while (pool.length && out.length < GUESTS_PER_SHIFT) out.push(...pool.splice(Math.floor(random() * pool.length), 1));
     return out;

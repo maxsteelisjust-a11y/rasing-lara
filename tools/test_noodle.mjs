@@ -80,11 +80,11 @@ for (let h = 18; h < 21; h += 0.5) for (let i = 0; i < 300; i++) {
   assert.ok(guests.length <= 2);
   for (const id of guests) {
     came.add(id);
-    const now = h * 60, [from, to] = GUESTS[id].hours, park = VISITORS[id].hours;
+    const now = h * 60, [from, to] = GUESTS[id].at?.noodle_bar || GUESTS[id].hours, park = VISITORS[id].hours;
     assert.ok(now >= from && now < to && !(now >= park[0] && now < park[1]), `${id} at ${h}h is in town and nowhere else`);
   }
 }
-assert.deepEqual([...came].sort(), Object.keys(GUESTS).filter((id) => GUESTS[id].hours[0] < NOODLE_BAR.hours[1] && GUESTS[id].hours[1] > NOODLE_BAR.hours[0]).sort(), 'everyone with evening hours comes, nobody else');
+assert.deepEqual([...came].sort(), ['gojo', 'smg4', 'vox'], 'the evening visitors, nobody else');
 assert.deepEqual(noodleBar.wants(), {}, 'quests are about the bakery');
 
 // 5. Money: a noodle shift is worth what a bakery shift is (within 8%), for the three players of test_bakery.mjs, with and without evening visitors.
@@ -93,7 +93,7 @@ const shift = (job, p) => { state.clock.day++; return job.plan().customers.reduc
 const rows = [], checks = [];
 for (const friends of [false, true]) for (const p of PLAYERS) for (const star of [4, 5]) {
   const pay = [bakery, noodleBar].map((job) => {
-    reset(star);
+    reset(star, friends ? 20 : 19);
     if (friends) for (const id of Object.keys(GUESTS)) state.friends[id] = { points: 10 * FRIENDSHIP.perHeart, met: true, from: 0 };
     return mean(Array.from({ length: 4000 }, () => shift(job, p)));
   });

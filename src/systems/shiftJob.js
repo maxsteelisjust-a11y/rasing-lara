@@ -92,7 +92,7 @@ export class ShiftJob {
     if (late) return { customers: [this.guestCustomer(late, null, random)], surprise: null, late: true };
     const n = E.customers[this.rank() - 1], specials = this.specials(random), wants = this.wants();
     const asked = Object.keys(wants).filter((id) => wants[id].serve && !wants[id].afterHours);   // a quest wants them served: they come if they may
-    const who = guests.forShift(random, asked).filter((id) => asked.includes(id) || random() < GUEST_CHANCE).map((id) => ({ who: id, guest: true }));
+    const who = guests.forShift(this.def.id, random, asked).filter((id) => asked.includes(id) || random() < GUEST_CHANCE).map((id) => ({ who: id, guest: true }));
     const folk = shuffle(Object.keys(FOLK), random), seen = (id) => this.save.last.includes(id);
     folk.sort((a, b) => seen(a) - seen(b));   // the ones who came last time only fill the gaps
     while (who.length < n) who.push({ who: folk.shift(), guest: false });
@@ -113,7 +113,7 @@ export class ShiftJob {
     const S = this.def.surprises, anyone = () => Math.floor(random() * customers.length);
     if (Object.values(wants).some((need) => need.goose)) return { id: 'goose', at: anyone() };
     if (!this.hired() || random() >= SURPRISE_CHANCE) return null;
-    const id = pick(Object.keys(S).filter((k) => !S[k].who || guests.may(S[k].who)), random);
+    const id = pick(Object.keys(S).filter((k) => !S[k].who || guests.may(S[k].who, this.def.id)), random);
     const at = id === 'juggle' ? customers.findIndex((c) => c.who !== S.juggle.who) : anyone();
     if (id === 'advert') customers[at].double = true;
     return { id, at };

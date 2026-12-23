@@ -57,7 +57,7 @@ One function decides it for the street, the shifts, the stock and the events: `g
 | Visitor | Hearts | Bakery stars | Town hours | Role in town |
 |---|---|---|---|---|
 | Pierrot | met | 1 | 8 to 12 | corner table, watches |
-| SMG4 | 2 | 2 | 9 to 11 | films the bakery |
+| SMG4 | 2 | 2 | 9 to 11, and 20 to 21 at the Noodle Bar | films the bakery |
 | Mahito | 2 | 2 | 9 to 13 | reshapes finds at the Curio Shop; orders at 3 hearts |
 | Gojo | 2 | 2 | 19 to 21 | clears out the sweets |
 | Pomni and Jax | 2 | 3 | 12 to 16 | worst fast-food veterans in town |
@@ -167,7 +167,7 @@ The **Noodle Bar** is the evening job (18 to 21): ramen, spaghetti and pizza wit
 
 **As built (T5, 23 Dec 2026):** hiring from 4 bakery stars: a Help wanted paper hangs under the noodle lantern (cherry tree, right side of the street) until her first shift there. The lantern always hangs: dark when shut, glowing 18:00 to 21:00;
 tap it to go in, or use the Jobs button · shelf: ramen, spaghetti, pizza + egg, chicken, basil, mushrooms, all open from the first shift, no recipe or quest needed · one engine for both jobs (`systems/shiftJob.js`): the 3 paid shifts a day, pay
-(`ECONOMY.bakery`), star points and the daily friendship point per visitor are shared, so neither job is worth more · own daily special · visitors keep their guest-rule hours, so in the evening only Gojo (19 to 21) and Vox (18 to 21) can come;
+(`ECONOMY.bakery`), star points and the daily friendship point per visitor are shared, so neither job is worth more · own daily special · visitors keep their guest-rule hours, so in the evening Gojo (19 to 21) and Vox (18 to 21) can come, plus SMG4 from 20:00 (owner, 23 Dec 2026; `at` in `data/guests.js`: this job only, not the rest of town);
 all seven have noodle lines and their twists, ready if hours ever change · "at the bakery" quests still count at the bakery only · a shift started before 21:00 may be finished · lines live in `data/noodleLines.js`.
 
 **Signature treats** (from the bakery counter, 25 to 35 coins, +7 friendship instead of +5): Gojo = sweet cream mochi · Pierrot = Berry Tart · Mahito = a bun with no agreed shape · Vox = an éclair with his face on it · Pomni = warm milk bun · Jax = a burger bun, "for old times' sake. I hated old times." · SMG4 = spaghetti in bread.

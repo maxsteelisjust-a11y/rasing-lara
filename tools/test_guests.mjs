@@ -20,7 +20,7 @@ const realStars = guests.stars;
 for (const stars of [realStars(), 5]) {
   reset(stars);
   for (let h = 0; h < 24; h += 0.5) { at(h); assert.deepEqual(inTown(), [], `fresh save, ${h}h, ${stars} stars`); }
-  assert.deepEqual(guests.forShift(), [], 'no visitor in a shift');
+  for (const place of ['bakery', 'noodle_bar']) assert.deepEqual(guests.forShift(place), [], 'no visitor in a shift');
   assert.deepEqual(Object.keys(state.friends), [], 'asking changes nothing in the save');
 }
 assert.equal(realStars(), 0, 'nobody has worked yet: no stars');
@@ -49,6 +49,21 @@ for (const [id, g] of Object.entries(GUESTS)) {
 }
 assert.ok(!guests.may('nobody'), 'unknown id');
 
+// 2b. Other hours at one job (`at`): there and nowhere else, and only once the visitor is earned.
+for (const [id, g] of Object.entries(GUESTS)) for (const [place, [from, to]] of Object.entries(g.at || {})) {
+  const come = () => guests.forShift(place).includes(id);
+  reset(g.stars); meet(id, g.hearts);
+  at(from / 60); assert.ok(come() && !guests.may(id) && !guests.forShift('bakery').includes(id), `${id} comes to ${place}, not to the rest of town`);
+  at(to / 60 - 0.5); assert.ok(come(), `${id} stays until closing`);
+  at(to / 60); assert.ok(!come(), `${id} is gone at closing`);
+  at(from / 60 - 0.5); assert.ok(!come(), `${id} is not early at ${place}`);
+  at(from / 60);
+  state.friends[id].met = false; assert.ok(!come(), `${id} not met`);
+  meet(id, g.hearts - 1); assert.ok(!come(), `${id} needs ${g.hearts} hearts`);
+  meet(id, g.hearts); state.friends[id].from = 11; assert.ok(!come(), `${id} starts visiting tomorrow`);
+  state.friends[id].from = 0; guests.stars = () => g.stars - 1; assert.ok(!come(), `${id} needs ${g.stars} bakery stars`);
+}
+
 // 3. An `off` visitor never comes.
 reset(5); meet('pierrot', 10); at(9);
 VISITORS.pierrot.off = true; assert.ok(!guests.may('pierrot'), 'off stays out'); delete VISITORS.pierrot.off;
@@ -58,7 +73,7 @@ reset(5); for (const id of ids) meet(id, 10);
 let most = 0;
 for (let h = 0; h < 24; h += 0.5) {
   at(h);
-  const pick = guests.forShift();
+  const pick = guests.forShift('bakery');
   assert.ok(pick.length <= GUESTS_PER_SHIFT && new Set(pick).size === pick.length && pick.every((id) => guests.may(id)), `shift at ${h}h: ${pick}`);
   most = Math.max(most, inTown().length);
 }
