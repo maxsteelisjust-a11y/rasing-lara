@@ -25,9 +25,8 @@ The owner's other things (decisions, questions) go before or after, kept short. 
 - Be honest about uncertainty (research confidence, what was or was not tested). Flag a concern once, then follow the owner's call.
 - Owner decisions beat earlier docs. When something changes, update the docs the same turn.
 
-## The path we are moving towards (full table: DESIGN section 15)
-Cups, circus small, cleanup, screen fill (done 21 Dec) > portrait backgrounds (now) > Grinch + Max, card characters > approved extras (art first) > card duels (engine, AI, practice with Gojo) > remaining care features (potty, sleep, petting, sickness, egg hatch, ages)
-> garden and cooking > town (shops, jobs, packs) > trails and more visitors > polish and the Android APK. Home stays the heart: everything outside earns things that come back home.
+## The path we are moving towards
+See BRIEF.md (vision, state, next) and DESIGN section 15 (roadmap).
 
 ## Old ideas vs new ideas (checked 21 Dec 2026, nothing conflicts any more)
 - Card elements: scrapped, rarity only. Companion hatching and incubators: scrapped; Lara's own egg hatch stays.
@@ -42,7 +41,7 @@ Cups, circus small, cleanup, screen fill (done 21 Dec) > portrait backgrounds (n
 
 ## Every Code prompt starts the same way
 "Read CLAUDE.md, docs/TEAM.md, pull, read the newest LOG. Claim <task> on the board." and ends with
-"Test with screenshots (sizes per CLAUDE.md rule 8: 360x820 first, then 412x880), commit to main, update Status + LOG + wishlist, end with Art needed."
+"Run all checks, test at 360x820 first then 412x880 (CLAUDE.md rule 8, few screenshots), commit to main, update Status + LOG + wishlist, end with Art needed."
 
 ## Which model for which job (owner confirmed 21 Dec 2026: Opus stays for major mechanics)
 | Job | Model + effort |
@@ -56,12 +55,8 @@ Cups, circus small, cleanup, screen fill (done 21 Dec) > portrait backgrounds (n
 Rules: one task per session. Max is allowed only when the game really demands it (owner, 22 Dec), and the director says why in the prompt. Opus only when the job really invents new rules or logic.
 Note: park Stage E5 (cups) was started on Sonnet; if it turns out buggy, the fix session can be Opus Medium.
 
-## The queue (status 22 Dec 2026, afternoon; BOARD.md wins if they differ)
-**Done 22 Dec:** portrait backgrounds + polish, content safety, voice fixes + sharper lines, potty, small UI fixes, room safe zone, 17 character cards, card battles in the real game (decks, Gojo's lesson, visitors, table mats, banter),
-world Gift cards, card effects, reveals, Friend Packs, spare trading, petting + bedtime. Grinch + Max + Christmas are built and switched OFF.
-**Open now:** Astra: petting/bedtime art, then a Code session (Sonnet, Medium) to process it. Owner play test on real phones (never done).
-**Next big update, not chosen yet** (each Opus High, planned in chat first): egg hatch + ages (the "raising" in Raising Lara, recommended; take care with her existing save), garden + cooking growth, town + shops + jobs, trails + wild duels.
-Smaller, between them (Sonnet): circus growth (Lantern Lane, Willow Bridge art staged), plush quests, decor unlocks, approved extras (DESIGN 18, art first).
+## The queue
+See BRIEF.md "Next". BOARD.md wins for task claims.
 
 ## Decisions the owner has made (so no helper asks again)
 - **Prepare, don't switch on (22 Dec):** new cards and items are made ready in the data but stay off until the owner says go. Nothing may give, ask for or use an item it was not meant for (docs/CONTENT_RULES.md). Animal cards and today's visitor gifts stay live.
@@ -79,7 +74,7 @@ Smaller, between them (Sonnet): circus growth (Lantern Lane, Willow Bridge art s
   Hard lines: nothing sexual, no real harm or cruelty to Lara or animals, no gore, no self-harm, no slurs (docs/CHARACTERS.md golden rule 2).
 - SMG4 was added at someone's request (he is not Mario; Mario is only a running joke).
 - Every visitor gets the same set of poses ("moments"); the older four are not remade.
-- Credits are limited: Sonnet for almost everything, Opus only for the duel engine and AI, one task per Code session, new Claude chat when this one is long.
+- Credits are limited: Sonnet for almost everything, Opus for major mechanics, one task per Code session, new Claude chat when this one is long.
 - How to hand over prompts: **one plain paste-ready prompt per step, in order, with the model and effort, no extra options.**
 
 - **22 Dec, later:** do not soften characters or development (Mahito = puppet master); in battle banter there is no minimum of kind lines. Card battles use normal battle words plus praise for Lara, who loves praise.
@@ -93,7 +88,7 @@ Smaller, between them (Sonnet): circus growth (Lantern Lane, Willow Bridge art s
 - Wave-1 card art is "a little lame": optional redo with more variety.
 
 ## Starting a fresh Claude chat
-Paste: "Raising Lara. Attach the repo `maxsteelisjust-a11y/rasing-lara`. Read CLAUDE.md, docs/director/BRIEF.md and docs/director/PLAYBOOK.md, review git, and tell me the next step."
+Paste: "Raising Lara. Attach the repo `maxsteelisjust-a11y/rasing-lara`. You are my director. Read CLAUDE.md, docs/director/BRIEF.md and docs/director/PLAYBOOK.md, review git, and tell me the next step."
 
 ## Handy things to say to Claude chat
 "review git" · "plan the next step" · "give me the prompt for step N" · "this felt wrong: ..." · "add <character or idea>" · "what art is still missing?"
