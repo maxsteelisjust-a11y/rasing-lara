@@ -23,8 +23,10 @@ const { BANTER, BANTER_RULES } = await load('src/data/banter.js');
 const { MOMENTS, LINE_MAX, BLOCK_MOMENT } = await load('src/data/cardMoments.js');
 const { REVEAL, PACK } = await load('src/data/reveals.js');
 const { packs } = await load('src/systems/packs.js');
-const { PIECES, STARS, TOUCHES, BERRY } = await load('src/data/bakery.js');
-const { FOLK, GUEST_LINES } = await load('src/data/townsfolk.js');
+const { BAKERY, STARS, BERRY } = await load('src/data/bakery.js');
+const { NOODLE_BAR } = await load('src/data/noodleBar.js');
+const { SYMBOLS } = await load('src/data/regulars.js');
+const { FOLK } = await load('src/data/townsfolk.js');
 const { VISITORS } = await load('src/data/visitors.js');
 const { MEETINGS, QUEST_SCENES } = await load('src/data/meetings.js');
 const { GUESTS, GUESTS_PER_SHIFT } = await load('src/data/guests.js');
@@ -181,7 +183,7 @@ for (const { vid, q } of quests) {
   if (!NEEDS_KNOWN.some((k) => q.need?.[k] !== undefined)) err(`quest ${q.id} has no need the game knows`);
   for (const k of Object.keys(q.gate || {})) if (!['hearts', 'hired', 'earned'].includes(k)) err(`quest ${q.id} has an unknown gate "${k}"`);
   if ((q.gate?.earned || q.need?.serve) && !GUESTS[vid]) err(`quest ${q.id} needs ${vid} at the bakery, who has no guest rule`);
-  for (const id of q.need?.order || []) if (!PIECES[id]) err(`quest ${q.id} orders "${id}", which is not on the shelf`);
+  for (const id of q.need?.order || []) if (!BAKERY.pieces[id]) err(`quest ${q.id} orders "${id}", which is not on the shelf`);
   if (q.need?.visit) { if (!ZONES[q.need.visit]) err(`quest ${q.id} asks to visit "${q.need.visit}", which is not a place`); if (!q.found) err(`quest ${q.id}: a visit quest plays a \`found\` scene`); }
   if (q.reward?.food) point(`quest ${q.id}`, 'food', FOODS, q.reward.food, true);
   if (q.reward?.recipe) { point(`quest ${q.id}`, 'recipe', RECIPES, q.reward.recipe, true); if (!RECIPES[q.reward.recipe]?.learn) err(`quest ${q.id} teaches "${q.reward.recipe}", which needs no learning`); }
@@ -202,7 +204,7 @@ for (const [id, item] of Object.entries(QUEST_ITEMS)) if (item.img) art(`quest i
 for (const [id, s] of Object.entries(QUEST_SCENES)) point(`quest scene ${id}`, 'visitor', VISITORS, s.who);
 
 // ---- 6b. town guests: nobody before they are earned ------------------------------------------------------------
-const TOWN = ['town', 'bakery'];
+const TOWN = ['town', 'bakery', 'noodle_bar'];
 for (const [id, v] of Object.entries(VISITORS)) if (TOWN.includes(v.zone)) err(`visitor ${id} stands in the town by zone: town visitors only come through data/guests.js`);
 for (const [id, g] of Object.entries(GUESTS)) {
   const v = VISITORS[id];
@@ -370,31 +372,39 @@ for (let i = 0; i < 2000; i++) {
   if (bad) { err(`Friend Pack ${bad}: ${ids.join(', ')}`); break; }
 }
 
-// ---- the bakery (docs/TOWN_PLAN.md §5): pictures, stars that can be had, customers with short lines, a visitor only with a guest rule -------
-for (const [id, p] of Object.entries(PIECES)) { art(`bakery piece ${id}`, p.img); if (!['base', 'topping', 'extra'].includes(p.kind) || !(p.star >= 1 && p.star <= STARS.length)) err(`bakery piece ${id}: kind or star is wrong`); }
+// ---- her jobs in town (docs/TOWN_PLAN.md §5, §8): pictures, stars that can be had, customers with short lines, a visitor only with a guest rule -------
 for (const [n, s] of STARS.entries()) {
   if (s.need.skill && !SKILLS[s.need.skill.skill]) err(`bakery star ${n + 1}: unknown skill`);
   if (s.need.cup && !CUPS[s.need.cup]) err(`bakery star ${n + 1}: unknown cup`);
 }
 for (const k of ['pay', 'customers', 'points']) if (ECONOMY.bakery[k].length !== STARS.length) err(`ECONOMY.bakery.${k} needs ${STARS.length} numbers`);
-for (const kind of ['base', 'topping']) if (Object.values(PIECES).filter((p) => p.kind === kind && p.star === 1).length < 2) err(`the first shift needs two of kind ${kind}`);
 if (!FINDS[BERRY]?.uses?.includes('cook')) err(`the wild berry (${BERRY}) can not be cooked with`);
-if (new Set(TOUCHES.map((t) => t.step.mechanic)).size < 2) err('the bakery needs two different touches');
-for (const [who, f] of [...Object.entries(FOLK), ...Object.entries(GUEST_LINES)]) {
-  const lines = ['order', 'happy', 'wrong', ...(FOLK[who] ? ['hello'] : [])].flatMap((k) => { if (!f[k]?.length) err(`bakery customer ${who} has no "${k}" line`); return f[k] || []; });
-  if (f.joke) { lines.push(f.joke); if (!['in', 'out'].includes(f.jokeAt)) err(`bakery customer ${who}: the joke needs jokeAt 'in' or 'out'`); }
-  for (const l of lines.map((x) => x.text ?? x)) {
-    if (wordCount(l) > 12) err(`bakery customer ${who}: line is over 12 words: "${l}"`);
-  }
-  if (FOLK[who]) {
-    if (VISITORS[who]) err(`townsfolk ${who} is a visitor: visitors only come through data/guests.js`);
-    for (const m of ['waiting', 'happy', 'grumpy']) art(`townsfolk ${who} ${m}`, `townsfolk/${who}_${m}`);
-    if (f.extra && PIECES[f.extra]?.kind !== 'extra') err(`townsfolk ${who}: unknown extra ${f.extra}`);
-  } else if (!GUESTS[who] || !VISITORS[who]) err(`bakery lines for ${who}, who has no guest rule`);
-  if (VISITORS[who]?.silent) for (const l of lines) if (/\p{L}/u.test(l.replace(/\*[^*]*\*/g, ''))) err(`silent visitor ${who} speaks in the bakery: "${l}"`);
-  leaks(`bakery customer ${who}`, who, lines);
+for (const [who] of Object.entries(FOLK)) {
+  if (VISITORS[who]) err(`townsfolk ${who} is a visitor: visitors only come through data/guests.js`);
+  for (const m of ['waiting', 'happy', 'grumpy']) art(`townsfolk ${who} ${m}`, `townsfolk/${who}_${m}`);
 }
-for (const who of Object.keys(GUESTS)) if (!GUEST_LINES[who]) err(`${who} may come to the bakery but has no lines there`);
+for (const job of [BAKERY, NOODLE_BAR]) {
+  const at = job.id, P = job.pieces;
+  for (const [id, p] of Object.entries(P)) {
+    art(`${at} piece ${id}`, p.img);
+    if (!['base', 'topping', 'extra'].includes(p.kind) || !(p.star >= 1 && p.star <= STARS.length)) err(`${at} piece ${id}: kind or star is wrong`);
+    if (!SYMBOLS[id]) err(`${at} piece ${id} has no symbol for Pierrot to mime (data/regulars.js)`);
+  }
+  for (const kind of ['base', 'topping']) if (Object.values(P).filter((p) => p.kind === kind && p.star === 1).length < 2) err(`the first ${at} shift needs two of kind ${kind}`);
+  if (P[job.cheapest]?.kind !== 'base') err(`${at}: cheapest "${job.cheapest}" is not a base`);
+  if (new Set(job.touches.map((t) => t.step.mechanic)).size < 2) err(`${at} needs two different touches`);
+  for (const k of ['sold', 'shut', 'asleep', 'tired', 'first', 'sign']) if (!job.notes[k]?.length) err(`${at}: B. has no note "${k}"`);
+  for (const who of [...Object.keys(FOLK), ...Object.keys(GUESTS)]) if (!job.lines[who]) err(`${who} may come to ${at} but has no lines there`);
+  for (const [who, f] of Object.entries(job.lines)) {
+    const lines = ['order', 'happy', 'wrong', ...(FOLK[who] ? ['hello'] : [])].flatMap((k) => { if (!f[k]?.length) err(`${at} customer ${who} has no "${k}" line`); return f[k] || []; });
+    if (f.joke) { lines.push(f.joke); if (!['in', 'out'].includes(f.jokeAt)) err(`${at} customer ${who}: the joke needs jokeAt 'in' or 'out'`); }
+    for (const l of lines.map((x) => x.text ?? x)) if (wordCount(l) > 12) err(`${at} customer ${who}: line is over 12 words: "${l}"`);
+    if (FOLK[who]?.extra && P[FOLK[who].extra]?.kind !== 'extra') err(`townsfolk ${who}: ${at} has no extra ${FOLK[who].extra}`);
+    if (!FOLK[who] && (!GUESTS[who] || !VISITORS[who])) err(`${at} lines for ${who}, who has no guest rule`);
+    if (VISITORS[who]?.silent) for (const l of lines) if (/\p{L}/u.test(l.replace(/\*[^*]*\*/g, ''))) err(`silent visitor ${who} speaks in ${at}: "${l}"`);
+    leaks(`${at} customer ${who}`, who, lines);
+  }
+}
 
 // ---- 9. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------
 const { layoutProblems, decorateOptions } = await load('src/core/layout.js');

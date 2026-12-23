@@ -10,8 +10,9 @@ import { TEXT } from '../data/bakery.js';
 import { FONT } from '../minigames/feedback.js';
 import { openHelpWanted } from '../ui/bakerySheet.js';
 import { toast } from '../ui/toast.js';
+import { hangPaper, PAPER } from './helpPaper.js';
 
-const PAPER = 'items/help_wanted', OPEN = 'items/plaque_open', CLOSED = 'items/plaque_closed', FULL = 'items/star_full', EMPTY = 'items/star_empty';
+const OPEN = 'items/plaque_open', CLOSED = 'items/plaque_closed', FULL = 'items/star_full', EMPTY = 'items/star_empty';
 const DEPTH = 60;            // on the wall, over the door's glow, behind everybody
 const SHOW_CUPS = 3;         // as many as fit in the window
 const CHECK_MS = 4000;
@@ -54,13 +55,8 @@ export class TownSigns {
   }
 
   paper() {
-    const sc = this.room, p = this.at.paper, img = this.add(PAPER, p.x, p.y, p.w);
     state.bakery.sign.day ||= state.clock.day;
-    img.setOrigin(0.5, 0.04).setY(p.y - img.displayHeight / 2).setInteractive().setData('tap', () => this.read());
-    sc.tweens.add({ targets: img, angle: { from: -4, to: 4 }, duration: 1500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    const glow = sc.add.image(p.x, p.y, 'glow-big').setTint(0xfff0b8).setBlendMode(Phaser.BlendModes.ADD).setDepth(DEPTH - 1).setScale(p.w / 60).setAlpha(0.35);
-    sc.tweens.add({ targets: glow, alpha: 0.75, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    this.objs.push(glow);
+    this.objs.push(...hangPaper(this.room, this.at.paper, DEPTH, openHelpWanted));
   }
 
   shopFront() {
@@ -69,13 +65,6 @@ export class TownSigns {
     if (top) this.objs.push(this.room.add.text(board.x, board.y - 13, 'Lara’s Bakery', { fontFamily: FONT, fontSize: '25px', fontStyle: 'bold', color: '#b0446f' }).setOrigin(0.5).setDepth(DEPTH));
     for (let i = 0; i < 5; i++) this.add(i < stars ? FULL : EMPTY, board.x + (i - 2) * (top ? 24 : board.gap), board.y + (top ? 17 : 0), top ? 20 : board.star);
     trophies().slice(0, SHOW_CUPS).forEach((key, i) => { if (this.room.textures.exists(key)) this.add(key, c.x + i * c.gap, c.y, c.w); });
-  }
-
-  /** Daddy tapped the paper: she trots over, he reads it out. */
-  read() {
-    const { sniff } = this.at.paper, b = this.room.brain;
-    if (b.sleeping) { openHelpWanted(); return; }
-    b.setPlan([{ walk: { x: sniff[0], y: sniff[1] } }, { pose: 'sniff', ms: 500, call: openHelpWanted }, { pose: 'look', ms: 2500 }]);
   }
 
   /** A day later she finds it herself. */

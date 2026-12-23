@@ -2,6 +2,8 @@
 // room look (laraLook.js), then opens the room.
 import { queue } from '../core/assets.js';
 import { scenes } from '../core/scenes.js';
+import { ROOMS } from '../data/rooms.js';
+import { places } from '../systems/places.js';
 import { state } from '../core/state.js';
 import { POSES } from '../data/lara.js';
 import { ACCESSORIES } from '../data/accessories.js';
@@ -29,7 +31,9 @@ export class BootScene extends Phaser.Scene {
     this.makeTextures();
     prepareLaraLook(this);
     // Leave on the first frame: a scene can't stop itself inside create() (Phaser marks it running after).
-    this.events.once('update', () => scenes.go(state.place));
+    // A place with opening hours that is shut by now (the Noodle Bar) lets her out into the street.
+    const shut = ROOMS[state.place]?.opens?.hours && !places.open(state.place);
+    this.events.once('update', () => scenes.go(shut ? 'town' : state.place));
   }
 
   makeTextures() {

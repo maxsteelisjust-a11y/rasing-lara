@@ -1,6 +1,8 @@
 // Lara's Bakery as data (docs/TOWN_PLAN.md §5): what lies on the shelf, what each bakery star needs and opens, the one short touch per order, the
-// surprises, and B.'s notes (B. owns the place and is always napping). Rules: systems/bakery.js, numbers: ECONOMY.bakery, customers: data/townsfolk.js.
-// PIECES: kind 'base' (one per tray), 'topping' (any number) or 'extra' (on the shelf only while a customer wants it); star = the bakery star that opens it.
+// surprises, and B.'s notes (B. owns the place and is always napping). BAKERY at the end puts it together as a job (what the fields mean: data/shift.js).
+// Rules: systems/shiftJob.js + systems/bakery.js, numbers: ECONOMY.bakery, customers: data/townsfolk.js.
+import { FOLK, GUEST_LINES } from './townsfolk.js';
+
 export const PIECES = {
   bun:       { name: 'Bun', kind: 'base', img: 'items/bake_bun', star: 1 },
   tart:      { name: 'Tart', kind: 'base', img: 'items/bake_tart', star: 1 },
@@ -23,14 +25,10 @@ export const STARS = [
   { need: { shifts: 1 }, ask: 'Finish the first shift', opens: 'Bun, tart, berries and cream' },
   { need: { skill: { skill: 'come', level: 1 } }, ask: 'Learn Come', opens: 'Mochi, honey and her baker’s cap' },
   { need: { skill: { skill: 'manners', level: 3 } }, ask: 'Sit level 3', opens: 'Pizza bread, star sprinkles, a longer queue' },
-  { need: { cup: 'puppy' }, ask: 'Win any Puppy Cup', opens: 'Moon cake and pumpkin' },
+  { need: { cup: 'puppy' }, ask: 'Win any Puppy Cup', opens: 'Moon cake, pumpkin and a job at the Noodle Bar' },
   { need: { cup: 'garden' }, ask: 'Win any Garden Cup', opens: 'Her name on the sign, the longest queue' },
 ];
 
-export const HOURS = [8 * 60, 21 * 60];        // game minutes the bakery is open
-export const EXTRA_FROM = 3;                   // from this star an order may ask for a second topping…
-export const EXTRA_CHANCE = 0.45;              // …this often
-export const GUEST_CHANCE = 0.6;               // a visitor who may come (systems/guests.js) turns up this often
 export const BERRY = 'forage_berry';           // the find (data/loot.js) she can put in for a second special: every order with berries
 export const BERRY_PIECE = 'berry';
 
@@ -43,9 +41,8 @@ export const TOUCHES = [
   { id: 'trace', label: '🍯 Drizzle', title: 'Drizzle on top', tip: 'Drag from the arrow to the star', step: { mechanic: 'trace', img: 'base', paths: [[[0.2, 0.42], [0.35, 0.3], [0.5, 0.44], [0.65, 0.3], [0.8, 0.42]]] } },
 ];
 
-// At most one per shift, from the second shift on. at = the chance a shift has one. who = only once that visitor may be in town (systems/guests.js).
-export const SURPRISE_CHANCE = 0.35;
-export const SURPRISES = {
+// At most one per shift, from the second shift on (data/shift.js). who = only once that visitor may be in town (systems/guests.js).
+const SURPRISES = {
   goose: { barks: 3, shout: 'HONK.', sub: '[armed robbery]', tip: 'Tap the goose to bark! 🐶', done: 'He dropped it. He is not sorry.' },
   dark: { shout: 'click.', sub: '[the power is out]', tip: 'Bake by lantern. Move the light with your finger 🏮', done: 'And there was light. Thanks, whoever kicked the box.' },
   juggle: { who: 'pierrot', shout: 'boing.', sub: '[a juggling ball rolls in]', tip: 'Give it back', done: '*bows, wounded you served someone else first* 🔴 💔' },
@@ -53,9 +50,9 @@ export const SURPRISES = {
   window: { who: 'gojo', shout: 'crunch.', sub: '[Gojo ate the window display]', tip: 'He paid for it. Mostly in compliments. +5 🪙', coins: 5 },
 };
 // At 5 stars the goose has gone honest: when it would have been a robbery, he pays instead.
-export const GOOSE_PAYS = { shout: 'honk.', sub: '[surprisingly polite]', done: 'He paid in buttons. B. swapped them for coins.' };
+const GOOSE_PAYS = { shout: 'honk.', sub: '[surprisingly polite]', done: 'He paid in buttons. B. swapped them for coins.' };
 
-export const B = {
+const B = {
   sign: ['HELP WANTED', 'Must like bread.', 'Must not be the goose.', '—B.'],
   first: 'Gone napping. You’re in charge. —B.',
   sold: 'Sold out. Go home. —B.',
@@ -77,4 +74,11 @@ export const TEXT = {
   notHiring: 'The bakery window is empty. Maybe after the goose is dealt with 🪿',
   sniff: 'Lara keeps sniffing at the paper in the bakery window 🥐',
   morning: 'Lara earns her own coins now, so the morning coins are smaller',
+  diary: (coins) => `Lara worked at the bakery: +${coins} 🪙.`, icon: '🥐',
+  keep: 'Keep baking', points: 'Bakery points',
+};
+
+export const BAKERY = {
+  id: 'bakery', save: 'bakery', hours: [8 * 60, 21 * 60], pieces: PIECES, touches: TOUCHES, surprises: SURPRISES, goosePays: GOOSE_PAYS,
+  notes: B, text: TEXT, lines: { ...FOLK, ...GUEST_LINES }, cheapest: 'bun',
 };

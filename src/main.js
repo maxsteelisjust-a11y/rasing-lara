@@ -27,8 +27,9 @@ import { initCardReveal } from './ui/cardReveal.js';
 import { initVisitorTalk } from './ui/visitorTalk.js';
 import { friends } from './systems/friends.js';
 import { initWallet } from './systems/wallet.js';
-import { initBakery } from './systems/bakeryShift.js';
+import { initBakery } from './systems/shiftPay.js';
 import { initBakerySheet } from './ui/bakerySheet.js';
+import { initNoodleSheet } from './ui/noodleSheet.js';
 import { initShops } from './ui/shopSheet.js';
 import { initMemories } from './systems/memories.js';
 
@@ -52,6 +53,7 @@ initVisitorTalk();
 friends.init();
 initWallet();
 initBakerySheet();
+initNoodleSheet();
 initShops();
 initBakery();
 initMemories();

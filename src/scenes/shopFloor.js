@@ -1,33 +1,36 @@
-// The bakery's world side (zone `bakery` in data/zones.js): the counter's front drawn over whoever stands behind it, the little duck, and for a shift: customers
-// walking in from the street, the tray on the counter, Lara fetching it and handing it over, the goose. The running gags are scenes/bakeryGags.js, the
-// screen and the order of things are ui/shift.js. Every method here just acts something out and resolves when it is done.
+// The world side of a job in town (a zone with a `counter` in data/zones.js: the bakery, the Noodle Bar): the counter's front drawn over whoever stands behind it, the
+// little duck, and for a shift: customers walking in from the street, the tray on the counter, Lara fetching it and handing it over, the goose. The running gags are
+// scenes/shopGags.js, the screen and the order of things are ui/shift.js. Every method here just acts something out and resolves when it is done.
 import { ensure } from '../core/assets.js';
 import { WORLD } from '../data/camera.js';
-import { PIECES } from '../data/bakery.js';
 import { FOLK } from '../data/townsfolk.js';
 import { VISITORS } from '../data/visitors.js';
 import { ACTORS } from '../data/meetings.js';
+import { jobAt } from '../systems/jobs.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 import { standScale } from './visitors.js';
-import { GAGS } from './bakeryGags.js';
+import { GAGS } from './shopGags.js';
 
 const HOLD = { shift: true };
 const DUCK = 'items/toy_duck', TRAY = 'items/tray';
 const TRAY_W = 250, BASE = 104, TOP = 58, EXTRA = 78;                     // sizes on the counter, room units
-const TOPS = [[[0, -40]], [[-24, -36], [26, -38]], [[-34, -30], [34, -32], [0, -56]]];   // where 1, 2 or 3 toppings lie on the base
+const TOPS = [[[0, -40]], [[-24, -36], [26, -38]], [[-34, -30], [34, -32], [0, -56]]];   // where 1, 2 or 3 toppings lie on a flat base…
+const inside = ({ y, spread: s }) => [[[0, y]], [[-s, y], [s, y]], [[-s, y + 5], [s, y + 5], [0, y - 9]]];   // …and in a bowl or on a plate (`lay` of the piece), clear of its rim
 const GUEST_MOODS = { waiting: ['idle'], happy: ['liked', 'celebrate', 'wave'], grumpy: ['disliked', 'annoyed', 'sulk'] };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export const bakeryImages = (def) => (def.counter ? [DUCK, TRAY, ...Object.values(PIECES).map((p) => p.img)] : []);
+export const shopImages = (place) => { const job = jobAt(place); return job ? [DUCK, TRAY, ...Object.values(job.def.pieces).map((p) => p.img)] : []; };
 
-export class BakeryRoom {
+export class ShopFloor {
   constructor(room) {
     this.room = room;
     this.def = room.room.counter;
     if (!this.def) return;
+    this.pieces = jobAt(room.place).def.pieces;
     const { top, bottom } = this.def, d = room.room.duck;
     this.depth = FLOOR_DEPTH + bottom;                                     // in front of everybody on the shop floor
-    this.front = [room.room.day, room.room.night].map((key, i) => {
+    this.front = [...new Set([room.room.day, room.room.night])].map(   // one picture when the light never changes
+      (key, i) => {
       const src = room.textures.get(key).getSourceImage(), k = src.height / WORLD.h;
       return room.add.image(WORLD.w / 2, WORLD.h / 2, key).setDisplaySize(WORLD.w, WORLD.h).setCrop(0, top * k, src.width, (bottom - top) * k).setDepth(this.depth + i * 0.1);
     });
@@ -40,7 +43,7 @@ export class BakeryRoom {
     if (!this.def) return;
     const shell = this.room.backdrop.shellLight(night, tint);
     this.front.forEach((f) => f.setTint(shell));
-    this.front[1].setAlpha(night);
+    this.front[1]?.setAlpha(night);
     this.duck.setTint(tint);
     this.who?.img.setTint(tint);
     this.goose?.setTint(tint);
@@ -131,19 +134,19 @@ export class BakeryRoom {
   // ---- the tray ------------------------------------------------------------------------------
   /** Lay these pieces on the tray (an empty list = an empty tray, null = no tray). */
   tray(pieces) {
-    const sc = this.room, { pick } = sc.room.work;
+    const sc = this.room, { pick } = sc.room.work, P = this.pieces;
     this.plate?.destroy();
     this.plate = null;
     if (!pieces) return;
     const img = (key, x, y, size, wide = false) => { const i = sc.add.image(x, y, key); return i.setScale(size / (wide ? i.width : Math.max(i.width, i.height))); };
-    const tops = pieces.filter((id) => PIECES[id].kind === 'topping'), base = pieces.find((id) => PIECES[id].kind === 'base'), extra = pieces.find((id) => PIECES[id].kind === 'extra');
-    const spots = TOPS[Math.min(tops.length, 3) - 1] || [], dx = extra ? -24 : 0;
+    const tops = pieces.filter((id) => P[id].kind === 'topping'), base = pieces.find((id) => P[id].kind === 'base'), extra = pieces.find((id) => P[id].kind === 'extra');
+    const lay = P[base]?.lay, spots = (lay ? inside(lay) : TOPS)[Math.min(tops.length, 3) - 1] || [], dx = extra ? -24 : 0;
     const all = [img(TRAY, 0, 0, TRAY_W, true)];
-    if (base) all.push(img(PIECES[base].img, dx, -34, BASE));
-    tops.forEach((id, i) => { const [x, y] = spots[i] || [((i % 2) * 2 - 1) * 40, -14]; all.push(img(PIECES[id].img, dx + x, (base ? -18 : 14) + y, TOP)); });
-    if (extra) all.push(img(PIECES[extra].img, 66, -34, EXTRA));
+    if (base) all.push(img(P[base].img, dx, -34, BASE));
+    tops.forEach((id, i) => { const [x, y] = spots[i] || [((i % 2) * 2 - 1) * 40, -14]; all.push(img(P[id].img, dx + x, (lay ? 0 : base ? -18 : 14) + y, lay?.size || TOP)); });
+    if (extra) all.push(img(P[extra].img, 66, -34, EXTRA));
     this.plate = sc.add.container(pick[0], this.def.trayY, all).setDepth(this.depth + 1);
-    this.base = PIECES[base]?.img;
+    this.base = P[base]?.img;
   }
 
   /** Bell: Lara fetches the tray, trots over and hands it to the customer. */

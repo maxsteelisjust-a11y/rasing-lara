@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Town T5, the Noodle Bar
+Did: Lara's evening job. From 4 bakery stars a Help wanted paper hangs under the noodle lantern in town; tap the lantern (18:00 to 21:00) to go in. Ramen, spaghetti and pizza with egg, chicken, basil or mushrooms, all open from the first shift. The bakery's shift code is now shared, not copied: rules `systems/shiftJob.js` (bakery and noodleBar build on it, `jobs.js` lists them), `shiftPay.js`, `scenes/shopFloor.js` + `shopGags.js`, `ui/shift.css` (renamed from the bakery ones). Both jobs share the 3 paid shifts a day, the pay and the star points. New lines for the 8 townsfolk and all 7 visitors (`data/noodleLines.js`). Astra's ten pictures processed, sources removed; the new mixing bowl is in every stir game. Save **v30**.
+Tested: new `tools/test_noodle.mjs` (opening, hours, shared shifts, money: a noodle shift pays within 2% of a bakery one) and all other suites, old saves included. At 360x820: closed and early taps, paper, first visit, whole noodle shifts (visitors, goose, wrong tray, all four touches), a whole bakery shift, job sheets; main views again at 412x880, a noodle and a bakery shift played through. No console errors. Not on the real phone.
+Open: visitors keep their usual town hours, so only Gojo (19 to 21) and Vox (18 to 21) can come in the evening. Asked the owner whether SMG4 may come from 20:00.
+For Astra: thank you, all ten fit without a fix.
+Art needed: none.
+
 ## 2026-12-23 · Astra · Noodle Bar and mixing bowl art
 Did: owner approved the rough room layout with Lara + Gojo, nine transparent sprites and finished evening room. Staged ten lossless WebPs in `assets/incoming/noodle_bar/`: 1080×2400 interior, lantern sign, 768×768 batter bowl (no spoon), plain ramen/spaghetti/pizza bases, egg/chicken/basil/mushroom toppings; README covers positions and matching scales.
 Tested: inspected all approved art and room mockups at 360×820 and 412×880; verified dimensions, transparency, lossless conversion and Git blob hashes. Art only; not run in-game.

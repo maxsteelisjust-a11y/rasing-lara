@@ -1,4 +1,4 @@
-/* Lara's Bakery: the shift screen (ui/shift.js), its end card, the job sheet and B.'s paper notes (ui/bakerySheet.js). Cream, rose and warm gold. */
+/* Lara's jobs in town (bakery, Noodle Bar): the shift screen (ui/shift.js), its end card, the job sheets (ui/bakerySheet.js, noodleSheet.js) and B.'s paper notes (ui/jobPaper.js). Cream, rose and warm gold. */
 .shift-on #hud,.shift-on #dock,.shift-on #ring{display:none}
 .shift{position:absolute;inset:0;z-index:22;overflow:hidden}
 .minigame .shift{display:none}
@@ -78,6 +78,7 @@
 .bk-berry{border:2px dashed var(--rose);background:#fff;border-radius:14px;padding:4px 8px}
 .bk-go{width:100%;height:50px;border:0;border-radius:18px;background:#c25584;color:#fff;font-weight:800;font-size:17px;box-shadow:0 3px 0 #94395f}
 .bk-go:disabled{background:#e9d8e2;color:#8a6680;box-shadow:none}
+.bk-other{display:block;width:100%;min-height:46px;margin-top:10px;border:2px solid #f0d2ae;border-radius:16px;background:#fff3e2;color:var(--plum);font-weight:800;font-size:15px}.bk-other small{display:block;font-weight:600;opacity:.8}
 .bk-left{margin:10px 0 2px;text-align:center}
 @keyframes bkwob{0%,100%{transform:rotate(-7deg) scale(1.06,.94)}50%{transform:rotate(7deg) scale(.94,1.06)}}
 @keyframes bksqueak{from{transform:rotate(-14deg) scaleY(.9)}to{transform:rotate(14deg)}}

@@ -214,6 +214,8 @@ const MIGRATIONS = {
   27: (d) => { d.version = 28; return d; },
   // v29: the Circus Acts. Only a new, empty record.
   28: (d) => { d.version = 29; return d; },
+  // v30: the Noodle Bar. Only a new, empty work sheet; the bakery's stars (which open it) stay as they are.
+  29: (d) => { d.version = 30; return d; },
 };
 
 

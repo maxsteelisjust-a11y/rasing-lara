@@ -85,6 +85,7 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
     if (ex.door) { const d = ex.door; out.push({ kind: 'door', id: name, box: { x0: d.x - d.w / 2 - DOOR_PAD, x1: d.x + d.w / 2 + DOOR_PAD, y0: d.y - d.h / 2 - DOOR_PAD / 2, y1: d.y + d.h / 2 + DOOR_PAD / 2 }, tap: true }); }
   }
   for (const [id, s] of Object.entries(room.shops || {})) out.push({ kind: 'shop', id, box: { x0: s.x - s.w / 2, x1: s.x + s.w / 2, y0: s.y - s.h / 2, y1: s.y + s.h / 2 }, tap: true });
+  if (room.lantern) { const l = room.lantern; out.push({ kind: 'shop', id: 'noodle lantern', box: { x0: l.x - l.w / 2, x1: l.x + l.w / 2, y0: l.y - l.h / 2, y1: l.y + l.h / 2 }, tap: true }); }
   const crack = dims(manifest, 'items/dig_crack');
   (room.digs || []).forEach(([x, y], i) => {
     const w = DIG.size * laraH(room, y), h = w * (crack ? crack.h / crack.w : 0.5) * DIG.flat;

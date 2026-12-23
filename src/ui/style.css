@@ -7,7 +7,7 @@
 @import "./duel.css";
 @import "./cardMoments.css";
 @import "./decks.css";
-@import "./bakery.css";
+@import "./shift.css";
 @import "./shops.css";
 :root{color-scheme:only light;--dock-h:calc(70px + env(safe-area-inset-bottom));--cream:#fff7fb;--pink:#f7c6dc;--rose:#d9789f;--plum:#7a3b66;--lilac:#c9b3f0;--shadow:0 4px 14px #b0507a33}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}

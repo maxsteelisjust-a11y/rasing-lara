@@ -9,17 +9,19 @@
 //     she stands). `gate` = { skill, level, later } from data/skills.js: shut until Lara has it ("Lara needs Track 2"; `later` is said instead while that skill cannot be trained yet);
 //     a place not built yet uses SOON in rooms.js.
 //   opens = a place that is shut until Daddy has earned it (systems/places.js): any of friend: { id, hearts }, day (from this game
-//     day), skill: { skill, level }, meeting: id (that scene has played); text = what the way there and the Map say while it is shut (early = said instead when only the
-//     day is missing), secret = the way in stays hidden until then, appear = said when a friend's hearts open it.
+//     day), skill: { skill, level }, meeting: id (that scene has played), stars: bakery stars, hours: [from, to) game minutes; text = what the way there and the Map say while it is shut (early = said instead when only the
+//     day or the hour is missing), secret = the way in stays hidden until then, appear = said when a friend's hearts open it.
 //   finds = where a quest's lost things lie, per item (data/questItems.js): { flyer: [[x, y], ...] } (scenes/questItems.js).
 //   scenery = props that fill the sides and middle ground, as in rooms.js (never tappable; keep the middle lane free, docs/ROOM_LAYOUT.md).
-//   signs = the bakery's things on the town street; counter / work / duck = the bakery itself (both explained where they stand).
+//   signs = the bakery's things on the town street, lantern = the noodle lantern there; counter / work / duck = a shop she works in (all explained where they stand).
 //   map: false = not listed as a card on the Map (a Friends' place pin goes there).
 //   sky = { night, tint }: one fixed lighting instead of the day/night clock (the Moonlit Circus art is already lit; night only
 //     decides how much the lantern glows show).   exits other than left / right / down are tap-only: sign = where it floats,
 //     door = a doorway drawn in the art that can be tapped, spot = where she stands to go through.
 // Park art: portrait 1080×2400 shown 720×1600. Town path leaves left (y≈690), meadow path right (y≈690), the open back arch leads to the circus, the home path is at the bottom centre.
 // Town art: bakery left, Bow Shop middle, the shuttered third shop right; the path to the park leaves on the right, under the moon arch.
+import { OPENS_AT } from './noodleBar.js';
+
 export const ZONES = {
   park: {
     name: 'Park', icon: '🌳',
@@ -86,7 +88,9 @@ export const ZONES = {
     signs: { paper: { x: 217, y: 590, w: 84, sniff: [217, 785] }, plaque: { x: 105, y: 572, w: 50 }, board: { x: 173, y: 423, star: 30, gap: 36 }, cups: { x: 184, y: 636, w: 36, gap: 34 } },
     // the two shop fronts (scenes/townShops.js): tap box round the window / the third shutter, and where Lara stands to sniff
     shops: { bow: { x: 395, y: 595, w: 116, h: 150, spot: [420, 790] }, curio: { x: 545, y: 562, w: 80, h: 102, spot: [548, 790] } },
-    entries: { bakery: { start: [128, 762], to: [190, 850] } },
+    // the noodle lantern, hanging from the cherry tree over the lane (scenes/noodleLantern.js): its middle and size, the Help wanted paper under it, where Lara stands
+    lantern: { x: 618, y: 304, w: 104, h: 108, spot: [618, 800], paper: { x: 618, y: 392, w: 70 } },
+    entries: { bakery: { start: [128, 762], to: [190, 850] }, noodle_bar: { start: [640, 780], to: [560, 870] } },
     finds: { flyer: [[130, 830], [468, 905], [285, 1235], [505, 1050]] },
     exits: {
       bakery: { to: 'bakery', door: { x: 105, y: 617, w: 66, h: 200 }, spot: [130, 775], sign: [118, 700], label: '🥐 Bakery' },
@@ -95,7 +99,7 @@ export const ZONES = {
   },
 
   // Lara's Bakery (docs/TOWN_PLAN.md §5), seen from behind the counter: she waits on the shop floor, customers come in by the street door and stand at
-  // the counter, whose front is drawn over them (`counter`, scenes/bakeryRoom.js). The way in shows once Pierrot's scene in town has played.
+  // the counter, whose front is drawn over them (`counter`, scenes/shopFloor.js). The way in shows once Pierrot's scene in town has played.
   bakery: {
     name: 'The Bakery', icon: '🥐', map: false,
     day: 'rooms/bakery_day', night: 'rooms/bakery_night',
@@ -119,6 +123,35 @@ export const ZONES = {
     entries: { town: { start: [497, 750], to: [400, 850] } },
     exits: {
       door: { to: 'town', door: { x: 497, y: 570, w: 110, h: 290 }, spot: [497, 760], sign: [497, 610], label: '⌂ Town' },
+    },
+  },
+
+  // The Noodle Bar (docs/TOWN_PLAN.md §8): Lara's evening job, laid out like the bakery, so the same shop floor plays it. One evening picture, always the
+  // same warm light. The way in is the lantern in town; it opens with the bakery's fourth star, evenings only.
+  noodle_bar: {
+    name: 'The Noodle Bar', icon: '🍜', map: false,
+    day: 'rooms/noodle_bar_evening', night: 'rooms/noodle_bar_evening',
+    sky: { night: 0.6, tint: 0xffffff },
+    light: 0xfbe2d4,
+    opens: { stars: OPENS_AT, hours: [18 * 60, 21 * 60], text: `This lantern waits for somebody with ${OPENS_AT} bakery stars 🍜`, early: 'The Noodle Bar is shut. It opens from 18:00 to 21:00 🍜' },
+    slots: {},
+    lanterns: [{ x: 138, y: 435, r: 50 }, { x: 578, y: 428, r: 50 }, { x: 655, y: 590, r: 70, soft: true }],
+    floor: { left: 130, right: 590, top: 760, bottom: 895 },
+    depth: { top: 740, topScale: 0.62, bottom: 935, bottomScale: 0.92 },
+    home: { x: 180, y: 880 },
+    wider: 0.5,             // always the whole shop on screen
+    ambient: {},
+    favourites: [
+      { x: 200, y: 800, poses: ['look', 'tilt'] },          // the window with the moon
+      { x: 565, y: 830, poses: ['sniff', 'happy'] },        // the steaming pots
+      { x: 300, y: 870, poses: ['idle', 'happy'] },
+    ],
+    counter: { top: 916, bottom: 1282, trayY: 1000 },
+    work: { wait: [160, 885], pick: [315, 890], serve: [325, 890], from: [487, 765], at: [540, 935] },
+    duck: { x: 205, y: 611, h: 44 },                        // on the window sill
+    entries: { town: { start: [487, 750], to: [390, 850] } },
+    exits: {
+      door: { to: 'town', door: { x: 487, y: 565, w: 116, h: 290 }, spot: [487, 760], sign: [487, 610], label: '⌂ Town' },
     },
   },
 

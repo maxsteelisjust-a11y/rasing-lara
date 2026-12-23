@@ -17,6 +17,7 @@ import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
 import { MEETINGS } from '../data/meetings.js';
 import { PIECES, STARS, CAP } from '../data/bakery.js';
+import { NOODLE_BAR } from '../data/noodleBar.js';
 import { ACTS } from '../data/acts.js';
 import { FOLK } from '../data/townsfolk.js';
 import { DREAMS, MEMORY_KEEP } from '../data/bedtime.js';
@@ -101,6 +102,11 @@ export function sanitize() {
   for (const [id, day] of Object.entries(b.served)) if (!VISITORS[id] || !Number.isFinite(day)) delete b.served[id];
   if (!PIECES[b.special.id]) b.special = { day: 0, id: null, berry: false };
   if (!Number.isFinite(b.sign.day)) b.sign.day = 0;
+  const nb = state.noodle;
+  nb.shifts = Number.isFinite(nb.shifts) ? Math.max(0, Math.floor(nb.shifts)) : 0;
+  nb.last = (Array.isArray(nb.last) ? nb.last : []).filter((id) => FOLK[id]);
+  if (!NOODLE_BAR.pieces[nb.special.id]) nb.special = { day: 0, id: null, berry: false };
+  for (const k of ['noted', 'told']) nb.sign[k] = nb.sign[k] === true;
   if (!isObj(state.acts)) state.acts = {};
   for (const [id, a] of Object.entries(state.acts)) {
     if (!ACTS[id] || !isObj(a)) { delete state.acts[id]; continue; }

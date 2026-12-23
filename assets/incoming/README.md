@@ -1,6 +1,6 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting (Astra, 23 Dec 2026):** `noodle_bar/` — approved 1080×2400 evening interior, hanging lantern sign, three order bases, four toppings and 768×768 mixing bowl; README gives layout, scale and integration notes.
+**Processed 23 Dec 2026 (Claude, Town T5):** `noodle_bar/` → `rooms/noodle_bar_evening`, `scenery/noodle_lantern_sign`, `items/noodle_base_<ramen|spaghetti|pizza>`, `items/noodle_topping_<egg|chicken|basil|mushrooms>` (trimmed), `ui/cook_bowl` (the spoon-free mixing bowl, replaces the repaint). Sources removed.
 
 **Processed 23 Dec 2026 (Claude):** `minigame_ui/` → `ui/mg_bg_<bathroom|brushing|kitchen|park>` (720 px), `ui/mg_tangle`, `ui/mg_tangle_smooth` (256 px, same canvas and centre), `ui/mg_spoon` (trimmed). Sources removed.
 

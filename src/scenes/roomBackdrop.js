@@ -14,7 +14,7 @@ export class RoomBackdrop {
     this.nightRatio = this.measureNight();
     this.edges = [def.day, def.night].map((key, i) => this.makeEdges(key, i));
     this.dayBg = scene.add.image(WORLD.w / 2, WORLD.h / 2, def.day).setDisplaySize(WORLD.w, WORLD.h).setDepth(0);
-    this.nightBg = scene.add.image(WORLD.w / 2, WORLD.h / 2, def.night).setDisplaySize(WORLD.w, WORLD.h).setDepth(0.5);
+    this.nightBg = scene.add.image(WORLD.w / 2, WORLD.h / 2, def.night).setDisplaySize(WORLD.w, WORLD.h).setDepth(0.5).setVisible(def.night !== def.day);
     // Light over the shell and its edges (furniture and Lara get theirs as a tint, so they can sort by depth).
     this.tint = scene.add.rectangle(WORLD.w / 2, WORLD.h / 2, WORLD.w, WORLD.h + 2400, 0xffffff)
       .setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(2);

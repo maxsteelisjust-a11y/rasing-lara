@@ -86,7 +86,7 @@ Stars: right tray = 2, plus a good touch = 3, wrong tray = 1. Always paid, never
 **As built (T2, 22 Dec 2026), small choices the plan left open:** sprinkles open at 3 stars and pumpkin at 4 · from 3 stars an order may want a second topping · Husk's warm milk
 lies on the shelf only when he is in the queue, and he leaves 2 coins extra · closing early pays who was served and gives fewer points; an app killed mid-shift counts for nothing · surprises
 in T2 are the goose and the power cut (the visitors' ones come with their twists in T4), from the second shift on, in about 1 of 3 · at 5 stars the goose leaves buttons (3 coins) instead of robbing:
-he is never a customer in the queue (owner: no animals) · the baker's cap waits for Batch D · visitors order plainly, their twists are T4 · no Noodle Bar sign at 4 stars yet (T5) · lines = docs/BAKERY_LINES.md
+he is never a customer in the queue (owner: no animals) · the baker's cap waits for Batch D · visitors order plainly, their twists are T4 · lines = docs/BAKERY_LINES.md
 (live in `data/townsfolk.js`) plus a few more per moment; townsfolk may swear mildly and be crude, as in the docs/VOICES.md house rules (owner 22 Dec 2026).
 
 ### Every regular changes the round
@@ -163,7 +163,12 @@ Lara's three favourite meals, cooked at home with the cooking games that exist. 
 | **Spaghetti** | noodles, tomato, cheese | SMG4 | Mario. "If he asks, you never had this." |
 | **Ramen** | noodles, egg, chicken | Gojo | his student loves noodles. He just came for dessert |
 
-Later, the **Noodle Bar** is the evening job (18 to 21): ramen, spaghetti and pizza with the same shift engine and new trays.
+The **Noodle Bar** is the evening job (18 to 21): ramen, spaghetti and pizza with the same shift engine and new trays.
+
+**As built (T5, 23 Dec 2026):** hiring from 4 bakery stars: a Help wanted paper hangs under the noodle lantern (cherry tree, right side of the street) until her first shift there. The lantern always hangs: dark when shut, glowing 18:00 to 21:00;
+tap it to go in, or use the Jobs button · shelf: ramen, spaghetti, pizza + egg, chicken, basil, mushrooms, all open from the first shift, no recipe or quest needed · one engine for both jobs (`systems/shiftJob.js`): the 3 paid shifts a day, pay
+(`ECONOMY.bakery`), star points and the daily friendship point per visitor are shared, so neither job is worth more · own daily special · visitors keep their guest-rule hours, so in the evening only Gojo (19 to 21) and Vox (18 to 21) can come;
+all seven have noodle lines and their twists, ready if hours ever change · "at the bakery" quests still count at the bakery only · a shift started before 21:00 may be finished · lines live in `data/noodleLines.js`.
 
 **Signature treats** (from the bakery counter, 25 to 35 coins, +7 friendship instead of +5): Gojo = sweet cream mochi · Pierrot = Berry Tart · Mahito = a bun with no agreed shape · Vox = an éclair with his face on it · Pomni = warm milk bun · Jax = a burger bun, "for old times' sake. I hated old times." · SMG4 = spaghetti in bread.
 
@@ -241,7 +246,7 @@ The 13 clothes, 4 toys and 3 home pieces in section 6, the Premium Bow, the bake
 | 5 | Astra | Batch D |
 | 6 | Code, Sonnet High | **T3:** Bow Shop, Curio Shop, reshaping |
 | 7 | Code, Sonnet High | **T4:** regulars' twists, all quests, recipes, treats |
-| 8 | Later | **T5:** Noodle Bar |
+| 8 | Code | **T5:** Noodle Bar ✔ built (23 Dec 2026) |
 
 Each step is playable on its own. New content stays `off` until its art and its shop exist. Pierrot's quests 2 and 3 need T2, so they switch on in T4; quest 1 works from T1.
 

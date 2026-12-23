@@ -1,15 +1,14 @@
-// One bakery shift on screen (docs/TOWN_PLAN.md §5): for each customer an order bubble, the shelf to fill the tray from, one short touch (a single minigame step), the
-// bell, and how it went. No timer, never a game over, always paid. The shop floor acts along (scenes/bakeryRoom.js), rules = systems/bakery.js, pay = bakeryShift.js,
+// One shift on screen, at any job in town (docs/TOWN_PLAN.md §5; which one = systems/jobs.js by place): for each customer an order bubble, the shelf to fill the tray from, one short touch (a single minigame step), the
+// bell, and how it went. No timer, never a game over, always paid. The shop floor acts along (scenes/shopFloor.js), rules = systems/shiftJob.js, pay = shiftPay.js,
 // the regulars' twists = ui/shiftTwists.js.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { url } from '../core/assets.js';
-import { B, PIECES, TOUCHES, SURPRISES, GOOSE_PAYS } from '../data/bakery.js';
 import { ECONOMY } from '../data/economy.js';
-import { FOLK, GUEST_LINES, DADDY, JOKE_CHANCE } from '../data/townsfolk.js';
-import { bakery } from '../systems/bakery.js';
-import { settle } from '../systems/bakeryShift.js';
+import { DADDY, JOKE_CHANCE } from '../data/townsfolk.js';
+import { jobAt } from '../systems/jobs.js';
+import { settle } from '../systems/shiftPay.js';
 import { speakable } from '../systems/guests.js';
 import { startMinigame } from '../minigames/engine.js';
 import { COOK_STAGE } from '../data/minigames.js';
@@ -25,20 +24,22 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let shift = null;
 
-/** Start a shift, if the bakery is open and she can work. */
+/** Start a shift in the shop she is in, if it is open and she can work. */
 export function startShift() {
-  const room = scenes.room(), why = bakery.blocked();
-  if (shift || !room?.bakery.def) return;
-  if (why) { toast(B[why], 3000); return; }
-  shift = new Shift(room);
+  const room = scenes.room(), job = jobAt(room?.place), why = job?.blocked();
+  if (shift || !job) return;
+  if (why) { toast(job.def.notes[why], 3000); return; }
+  shift = new Shift(room, job);
   shift.run().finally(() => { shift = null; });
 }
 
 class Shift {
-  constructor(room) {
+  constructor(room, job) {
     this.room = room;
-    this.world = room.bakery;
-    this.plan = bakery.plan();
+    this.job = job;
+    this.pieces = job.def.pieces;
+    this.world = room.shop;
+    this.plan = job.plan();
     this.served = [];
     this.extra = 0;               // coins on top (the goose's buttons, the window)
     this.goosed = false;          // the goose was barked off
@@ -54,8 +55,8 @@ class Shift {
 
   open() {
     const milk = this.plan.customers.some((c) => c.want.includes('milk'));
-    const shelf = (kinds) => kinds.flatMap((k) => bakery.pieces(k)).filter((id) => id !== 'milk' || milk)
-      .map((id) => `<button data-piece="${id}" aria-label="${PIECES[id].name}">${pic(PIECES[id].img)}</button>`).join('');
+    const shelf = (kinds) => kinds.flatMap((k) => this.job.pieces(k)).filter((id) => id !== 'milk' || milk)
+      .map((id) => `<button data-piece="${id}" aria-label="${this.pieces[id].name}">${pic(this.pieces[id].img)}</button>`).join('');
     this.el = document.createElement('div');
     this.el.className = 'shift';
     this.el.innerHTML = `<header><div class="queue">${this.plan.customers.map(() => '<i></i>').join('')}</div><b class="till">🪙 <span>0</span></b><button class="x" aria-label="Close early">✕</button></header>
@@ -86,10 +87,10 @@ class Shift {
       if (e !== CLOSED) { this.close(); throw e; }
     }
     if (!this.room.sys.isActive()) { this.close(); return; }   // left the shop: nothing is counted
-    const result = settle(this.served, this.plan.customers.length, { extra: this.extra, goosed: this.goosed, late: this.plan.late });
+    const result = settle(this.job, this.served, this.plan.customers.length, { extra: this.extra, goosed: this.goosed, late: this.plan.late });
     this.world.clear();
     this.close();
-    if (result && await shiftEnd(result)) setTimeout(startShift, 60);
+    if (result && await shiftEnd(this.job, result)) setTimeout(startShift, 60);
   }
 
   close() {
@@ -104,14 +105,14 @@ class Shift {
     if (this.$('.leave')) return;
     const box = document.createElement('div');
     box.className = 'leave';
-    box.innerHTML = `<p>${this.served.length ? 'Close early? Everyone served so far still pays.' : 'Close already? Nobody has been served, so no shift is used up.'}</p><button data-yes>Close the shop</button><button class="hot">Keep baking</button>`;
+    box.innerHTML = `<p>${this.served.length ? 'Close early? Everyone served so far still pays.' : 'Close already? Nobody has been served, so no shift is used up.'}</p><button data-yes>Close the shop</button><button class="hot">${this.job.def.text.keep}</button>`;
     box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; box.remove(); if ('yes' in b.dataset) this.stop(); });
     this.el.append(box);
   }
 
   // ---- one customer --------------------------------------------------------------------------
   async customer(c, i) {
-    const lines = c.guest ? GUEST_LINES[c.who] : FOLK[c.who], dot = this.el.querySelectorAll('.queue i')[i];
+    const lines = this.job.def.lines[c.who], dot = this.el.querySelectorAll('.queue i')[i];
     const joke = lines.joke && Math.random() < JOKE_CHANCE ? lines.jokeAt : null, surprise = this.plan.surprise?.at === i ? this.plan.surprise.id : null;
     dot.className = 'now';
     this.tray = [];
@@ -119,7 +120,7 @@ class Shift {
     this.marks();
     await this.until(this.world.arrive(c));
     if (surprise === 'dark') await this.lightsOut();
-    else if (surprise && SURPRISES[surprise].who) await guestSurprise(this, surprise);
+    else if (surprise && this.job.def.surprises[surprise].who) await guestSurprise(this, surprise);
     this.want = [...c.want];
     this.slip = false;            // a wrong piece was touched
     this.twist = twistFor(this, c);
@@ -163,7 +164,7 @@ class Shift {
     this.hide();
     await this.until(this.world.serve());
     this.dark(false);
-    const r = bakery.judge({ ...c, want }, this.tray, score);
+    const r = this.job.judge({ ...c, want }, this.tray, score);
     return { r, want };
   }
 
@@ -172,7 +173,7 @@ class Shift {
 
   // ---- the order -----------------------------------------------------------------------------
   show(line) {
-    const o = this.$('.order'), two = bakery.isSpecial(this.want);
+    const o = this.$('.order'), two = this.job.isSpecial(this.want);
     o.innerHTML = `<span class="wants">${this.twist.wants(this.want)}</span><small>${line}</small>${this.twist.badge}${two ? '<em>special · double tip</em>' : ''}`;
     this.fold(false);
   }
@@ -204,8 +205,8 @@ class Shift {
   /** Tap a piece = on the tray, tap again = off. One base at a time. */
   take(id) {
     if (!this.want || this.ready) return;
-    const has = this.tray.includes(id), base = PIECES[id].kind === 'base';
-    this.tray = this.tray.filter((t) => t !== id && !(base && PIECES[t].kind === 'base'));
+    const has = this.tray.includes(id), base = this.pieces[id].kind === 'base';
+    this.tray = this.tray.filter((t) => t !== id && !(base && this.pieces[t].kind === 'base'));
     if (!has) this.tray.push(id);
     if (!has && !this.want.includes(id)) this.slip = true;
     if (!this.$('.order').hidden) this.fold(true);
@@ -216,12 +217,12 @@ class Shift {
   }
   marks() {
     for (const b of this.el.querySelectorAll('[data-piece]')) b.classList.toggle('on', this.tray.includes(b.dataset.piece));
-    this.$('.touch').disabled = !this.tray.some((id) => PIECES[id].kind === 'base');
+    this.$('.touch').disabled = !this.tray.some((id) => this.pieces[id].kind === 'base');
   }
 
   /** Fill the tray, then the one short touch. Resolves with its score. */
   async bake() {
-    const touch = this.twist.touch() || pick(TOUCHES.filter((t) => t.id !== this.lastTouch)), btn = this.$('.touch');
+    const touch = this.twist.touch() || pick(this.job.def.touches.filter((t) => t.id !== this.lastTouch)), btn = this.$('.touch');
     this.lastTouch = touch.id;
     btn.textContent = touch.label;
     this.ready = false;
@@ -230,9 +231,9 @@ class Shift {
     btn.onclick = null;
     btn.disabled = true;
     this.ready = true;                       // the tray is made up now
-    const base = PIECES[this.tray.find((id) => PIECES[id].kind === 'base')].img, step = { ...touch.step, title: touch.title, tip: touch.tip };
+    const base = this.pieces[this.tray.find((id) => this.pieces[id].kind === 'base')].img, step = { ...touch.step, title: touch.title, tip: touch.tip };
     if (step.img === 'base') step.img = base;
-    return new Promise((done) => startMinigame({ title: touch.title, quick: true, stage: COOK_STAGE, steps: [step] }, { level: bakery.rank(), onDone: ({ score }) => { this.lock(); done(score); } }));
+    return new Promise((done) => startMinigame({ title: touch.title, quick: true, stage: COOK_STAGE, steps: [step] }, { level: this.job.rank(), onDone: ({ score }) => { this.lock(); done(score); } }));
   }
 
   async bell() {
@@ -259,7 +260,7 @@ class Shift {
 
   /** He wants the tray. Bark him off it (as slowly as Daddy likes); at five stars he pays instead. */
   async goose() {
-    const s = SURPRISES.goose, w = this.world, asked = Object.values(bakery.wants()).some((n) => n.goose), honest = bakery.stars() >= 5 && !asked;
+    const { surprises, goosePays } = this.job.def, s = surprises.goose, w = this.world, asked = Object.values(this.job.wants()).some((n) => n.goose), honest = this.job.rank() >= 5 && !asked;
     this.hide();
     let guard = null;
     if (asked) {   // Pierrot guards the door with his rubber chicken
@@ -270,12 +271,12 @@ class Shift {
       this.el.append(guard);
     }
     await this.until(w.gooseIn(honest ? 'pay' : 'charge'));
-    this.shout(honest ? GOOSE_PAYS : s);
+    this.shout(honest ? goosePays : s);
     if (honest) {
       await this.until(wait(1600));
       this.extra += ECONOMY.bakery.buttons;
       this.till();
-      toast(GOOSE_PAYS.done, 2600);
+      toast(goosePays.done, 2600);
     } else {
       w.gooseSprite('steal');
       const tip = document.createElement('button');
@@ -297,14 +298,14 @@ class Shift {
   }
 
   async lightsOut() {
-    this.shout(SURPRISES.dark);
+    this.shout(this.job.def.surprises.dark);
     this.dark(true);
     await this.until(wait(900));
-    toast(SURPRISES.dark.tip, 3000);
+    toast(this.job.def.surprises.dark.tip, 3000);
   }
   dark(on) {
     const n = this.$('.night');
-    if (!on && !n.hidden) toast(SURPRISES.dark.done, 2400);
+    if (!on && !n.hidden) toast(this.job.def.surprises.dark.done, 2400);
     n.hidden = !on;
   }
   light(e) {

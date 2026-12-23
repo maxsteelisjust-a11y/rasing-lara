@@ -1,5 +1,5 @@
-// The running gags of the bakery's customers (data/townsfolk.js `gag`), acted out in the shop: one small thing when they reach the counter, one when they are served.
-// w = the BakeryRoom (scenes/bakeryRoom.js): its customer w.who, the duck, the room. Cheap tweens only.
+// The running gags of the customers at her jobs (data/townsfolk.js `gag`), acted out in the shop: one small thing when they reach the counter, one when they are served.
+// w = the ShopFloor (scenes/shopFloor.js): its customer w.who, the duck, the room. Cheap tweens only.
 import { FLOOR_DEPTH } from './roomProps.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -1,7 +1,6 @@
 // The regulars' twists on the shift screen (data/regulars.js): how each visitor's order shows and what they pull at the counter, plus the surprises that
 // belong to one of them (Pierrot's juggling ball, Vox's advert, Gojo and the window). ui/shift.js calls these at its moments.
 import { url } from '../core/assets.js';
-import { PIECES, SURPRISES } from '../data/bakery.js';
 import { REGULARS, SYMBOLS, TWIST_LINES, TWIST_TEXT } from '../data/regulars.js';
 import { toast } from './toast.js';
 
@@ -11,7 +10,7 @@ const SAY_MS = 1700;
 
 /** The hooks for this customer (townsfolk have none). shift = the running Shift. */
 export function twistFor(shift, c) {
-  const kind = (c.guest && REGULARS[c.who]?.twist) || null;
+  const pieces = shift.pieces, kind = (c.guest && REGULARS[c.who]?.twist) || null;
   let extras = [...(c.extras || [])], changed = false, tags = [];
 
   return {
@@ -19,8 +18,8 @@ export function twistFor(shift, c) {
     /** How the order shows: Pierrot mimes symbols one by one, Mahito only shows shapes. */
     wants(want) {
       if (kind === 'mime') return want.map((id, i) => `<b class="sym" style="animation-delay:${i * 0.45}s">${SYMBOLS[id]}</b>`).join('<i>+</i>');
-      const shape = (id) => (kind === 'shape' ? `shape ${PIECES[id].kind}` : '');
-      return want.map((id) => pic(PIECES[id].img, shape(id))).join('<i>+</i>');
+      const shape = (id) => (kind === 'shape' ? `shape ${pieces[id].kind}` : '');
+      return want.map((id) => pic(pieces[id].img, shape(id))).join('<i>+</i>');
     },
     badge: kind === 'live' ? `<em class="live">${TWIST_TEXT.live}</em>` : '',
 
@@ -34,7 +33,7 @@ export function twistFor(shift, c) {
         const from = b === want ? other : b === other ? want : b;
         const tag = document.createElement('small');
         tag.className = 'tag';
-        tag.textContent = PIECES[(from || b).dataset.piece].name;
+        tag.textContent = pieces[(from || b).dataset.piece].name;
         b.append(tag);
         return tag;
       });
@@ -70,9 +69,9 @@ export function twistFor(shift, c) {
   };
 }
 
-/** A regular's surprise (data/bakery.js SURPRISES with `who`). Resolves when it is over; the window pays into shift.extra. */
+/** A regular's surprise (`surprises` of the job with `who`). Resolves when it is over; the window pays into shift.extra. */
 export async function guestSurprise(shift, id) {
-  const s = SURPRISES[id];
+  const s = shift.job.def.surprises[id];
   shift.shout(s);
   if (id === 'juggle') {
     const ball = document.createElement('button');

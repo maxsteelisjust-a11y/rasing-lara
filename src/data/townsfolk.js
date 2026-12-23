@@ -1,6 +1,6 @@
-// The bakery's customers (docs/TOWN_PLAN.md "Parody town"; lines: docs/BAKERY_LINES.md). FOLK = the townsfolk: affectionate parodies of characters from Lara's card binder,
+// The customers of her jobs in town and what they say in the bakery (at the Noodle Bar: data/noodleLines.js) (docs/TOWN_PLAN.md "Parody town"; lines: docs/BAKERY_LINES.md). FOLK = the townsfolk: affectionate parodies of characters from Lara's card binder,
 // never visitors (no hearts, no quests; the owner's rule: no animal townsfolk) mild swearing and crude humour welcome as in the docs/VOICES.md house rules (owner 22 Dec 2026). Every line is original, at most 12 words, and nobody is named on screen.
-// Each: gag = the running joke (scenes/bakeryGags.js acts it out), greedy = always wants another topping, extra = a piece only they order, size = height next to Lara, lines:
+// Each: gag = the running joke (scenes/shopGags.js acts it out), greedy = always wants another topping, extra = a piece only they order, size = height next to Lara, lines:
 // hello (walking in), order (with the picture bubble), happy (2 or 3 stars), wrong (1 star), and rarely `joke`, said instead of hello (jokeAt 'in') or on the way out ('out').
 // GUEST_LINES = the visitors as plain customers, let in by systems/guests.js only (same house rules); a line that names another visitor is
 // { text, needs: id }. Pierrot is silent, so his "lines" are gestures. Pictures: townsfolk/<id>_waiting, _happy, _grumpy.

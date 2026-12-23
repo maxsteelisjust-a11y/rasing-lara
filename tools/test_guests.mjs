@@ -5,6 +5,7 @@ import { guests, speakable } from '../src/systems/guests.js';
 import { GUESTS, GUESTS_PER_SHIFT } from '../src/data/guests.js';
 import { VISITORS, FRIENDSHIP } from '../src/data/visitors.js';
 import { bakery } from '../src/systems/bakery.js';
+import { noodleBar } from '../src/systems/noodleBar.js';
 import { FOLK } from '../src/data/townsfolk.js';
 import { state, freshState, replaceState } from '../src/core/state.js';
 
@@ -26,8 +27,10 @@ assert.equal(realStars(), 0, 'nobody has worked yet: no stars');
 // …and in her first shifts at any hour, only the townsfolk come (never a visitor, never a visitor's line).
 for (let h = 0; h < 24; h += 0.5) for (let i = 0; i < 20; i++) {
   at(h);
-  const { customers } = bakery.plan();
-  assert.ok(customers.length && customers.every((c) => FOLK[c.who] && !c.guest), `fresh shift at ${h}h: ${customers.map((c) => c.who)}`);
+  for (const job of [bakery, noodleBar]) {
+    const { customers } = job.plan();
+    assert.ok(customers.length && customers.every((c) => FOLK[c.who] && !c.guest), `fresh ${job.def.id} shift at ${h}h: ${customers.map((c) => c.who)}`);
+  }
 }
 
 // 2. Each rule row: in only when met, with the hearts, the stars and the hour.

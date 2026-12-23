@@ -2,7 +2,7 @@
 // (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
-// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; the bakery's counter and customers in bakeryRoom.js; the town's signs in townSigns.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
+// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -21,7 +21,8 @@ import { DigSpots, DIG_IMAGES } from './digSpots.js';
 import { Visitors, visitorImages } from './visitors.js';
 import { MeetingScenes } from './meetingScene.js';
 import { QuestItems, itemImages } from './questItems.js';
-import { BakeryRoom, bakeryImages } from './bakeryRoom.js';
+import { ShopFloor, shopImages } from './shopFloor.js';
+import { NoodleLantern, lanternImages } from './noodleLantern.js';
 import { TownSigns, signImages } from './townSigns.js';
 import { TownShops } from './townShops.js';
 import { Strollers } from './strollers.js';
@@ -59,7 +60,7 @@ export class RoomScene extends Phaser.Scene {
 
   preload() {
     const toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null)).filter(Boolean);
-    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place), ...itemImages(this.room), ...bakeryImages(this.room), ...signImages(this.place)]);
+    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place), ...itemImages(this.room), ...shopImages(this.place), ...signImages(this.place), ...lanternImages(this.room)]);
   }
 
   create() {
@@ -73,8 +74,9 @@ export class RoomScene extends Phaser.Scene {
     this.visitors = new Visitors(this);
     this.meetings = new MeetingScenes(this);
     this.questItems = new QuestItems(this);
-    this.bakery = new BakeryRoom(this);
+    this.shop = new ShopFloor(this);
     this.townSigns = new TownSigns(this);
+    this.noodleLantern = new NoodleLantern(this);
     this.townShops = new TownShops(this);
     this.strollers = new Strollers(this);
 
@@ -218,7 +220,7 @@ export class RoomScene extends Phaser.Scene {
     this.props.tint(tint);
     this.plush.tint(tint);
     this.lamp.update(sky.night);
-    this.bakery.applySky(night, tint);
+    this.shop.applySky(night, tint);
     // Lara gets part of the room's light (LOOK.roomTint) times the room's own colour, plus a warm rim.
     const lit = mix(0xffffff, tint, LOOK.roomTint);
     const rim = LOOK.rim.day + (LOOK.rim.night - LOOK.rim.day) * night;

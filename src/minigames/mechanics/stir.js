@@ -8,7 +8,7 @@ import { text, popText } from '../feedback.js';
 
 const TAU = Math.PI * 2;
 const ARC = { from: 155, sweep: 230, r: 1.34 };                    // the speed guide: degrees, clockwise, open at the bottom; r = share of the stir circle
-const BATTER = { y: 0.305, rx: 0.375, ry: 0.117 };                 // the batter in the bowl picture (shares of its size, middle of the width)
+const BATTER = { y: 0.303, rx: 0.4, ry: 0.13 };                    // the batter in the bowl picture (shares of its size, middle of the width)
 const SPOON = { h: 0.42, dip: 0.17, lean: 26 };                    // spoon length (share of the area), how much of its head is under the batter, most lean (degrees)
 const WORDS = ['Too slow', 'Good!', 'Too fast!'], WORD_HUES = ['#8fcfff', '#ffd45e', '#ff9a5c'], HUES = [LOOK.blue, LOOK.pink, LOOK.orange];
 const START_MS = 350;                                              // no "too slow" before the finger has really started

@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import { RATING, MINIGAMES, COOK_STAGE } from '../src/data/minigames.js';
 import { TOUCHES } from '../src/data/bakery.js';
+import { NOODLE_BAR } from '../src/data/noodleBar.js';
 import { POSES, SPOTS } from '../src/data/lara.js';
 import manifest from '../assets/manifest.js';
 import { RING, ringAround, startSize, closingSize, keepClear } from '../src/minigames/ringPlan.js';
@@ -32,7 +33,7 @@ function lara(spec, step) {
     scene: { textures: { get: (id) => ({ getSourceImage: () => { const m = size(id); return { width: m.w, height: m.h }; } }) } } });
   return L;
 }
-const games = { ...MINIGAMES, ...Object.fromEntries(TOUCHES.map((t) => [`bakery ${t.id}`, { stage: COOK_STAGE, steps: [t.step] }])) };
+const games = { ...MINIGAMES, ...Object.fromEntries([['bakery', TOUCHES], ['noodle bar', NOODLE_BAR.touches]].flatMap(([job, list]) => list.map((t) => [`${job} ${t.id}`, { stage: COOK_STAGE, steps: [t.step] }]))) };
 const inFace = (f, x, y, pad = 0) => f && ((x - f.x) / (f.rx + pad)) ** 2 + ((y - f.y) / (f.ry + pad)) ** 2 < 1;
 const circle = (c, r) => Array.from({ length: 90 }, (_, i) => ({ x: c.x + Math.cos((i / 45) * Math.PI) * r, y: c.y + Math.sin((i / 45) * Math.PI) * r }));
 
