@@ -230,7 +230,7 @@ const MIGRATIONS = {
   33: (d) => { d.version = 34; return d; },
   // v35: SMG4's Blooper reel (state.reel) and the friends' places, which open by themselves from the quests already done.
   34: (d) => { d.version = 35; return d; },
-  // v36: the friends' presents (state.presents); hearts reached before get theirs once the game is up (systems/presents.js catchUp).
+  // v36: the friends' presents (state.presents; hearts reached before get theirs once the game is up, systems/presents.js catchUp) and the get-togethers (state.events).
   35: (d) => { d.version = 36; return d; },
 };
 

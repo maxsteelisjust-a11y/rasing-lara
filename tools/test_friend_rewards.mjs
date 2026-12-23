@@ -1,5 +1,6 @@
-// The friends' presents (DESIGN §18.3, §18.4): a house piece at 4 hearts and a costume at 6, once each, old saves too, and the Friends' corners they stand in.
-// Plain Node: `node tools/test_friend_rewards.mjs`. Run after touching data/presents.js, a present in data/furniture.js or data/accessories.js, or systems/decor.js.
+// The friends' presents (DESIGN §18.3, §18.4): a house piece at 4 hearts and a costume at 6, once each, old saves too, and the Friends' corners they stand in. And the get-togethers (§18.6):
+// movie night and the picnic, who may come, when, how often, and what they give. Plain Node: `node tools/test_friend_rewards.mjs`. Run after touching data/presents.js, data/groupEvents.js,
+// ECONOMY.groupEvents, a present in data/furniture.js or data/accessories.js, or systems/decor.js.
 import assert from 'node:assert/strict';
 globalThis.Phaser = { Scene: class {} };
 const { state, freshState, replaceState } = await import('../src/core/state.js');
@@ -7,6 +8,10 @@ const { bus } = await import('../src/core/bus.js');
 const { friends } = await import('../src/systems/friends.js');
 const { presents } = await import('../src/systems/presents.js');
 const { decor } = await import('../src/systems/decor.js');
+const { groupEvents } = await import('../src/systems/groupEvents.js');
+const { nextSteps } = await import('../src/systems/nextSteps.js');
+const { GROUP_EVENTS } = await import('../src/data/groupEvents.js');
+const { ECONOMY } = await import('../src/data/economy.js');
 const { VISITORS } = await import('../src/data/visitors.js');
 const { FURNITURE } = await import('../src/data/furniture.js');
 const { ACCESSORIES } = await import('../src/data/accessories.js');
@@ -59,5 +64,48 @@ assert.ok(decor.choose('lounge', 'friend_right', null)); assert.equal(decor.chos
 assert.deepEqual(swaps, [['bedroom', 'friend_left', 'star_lantern'], ['bedroom', 'friend_left', null], ['lounge', 'friend_right', 'star_lantern'], ['lounge', 'friend_right', null]]);
 assert.ok(!decor.choose('bedroom', 'bed', null) && decor.chosen('bedroom', 'bed'), 'a bed cannot be left out');
 assert.ok(Object.values(FURNITURE).filter((f) => f.slot === 'friend').length === 7 && Object.values(ACCESSORIES).filter((a) => a.unlock?.visitor).every((a) => a.slot === 'head'));
+
+// 5. The get-togethers: three friends at 4 hearts, their place and hours, one invitation; only friends Lara has met come.
+const E = ECONOMY.groupEvents, at = (id, day = state.clock.day) => { state.clock.day = day; state.clock.minutes = GROUP_EVENTS[id].hours[0]; };
+for (const [id, e] of Object.entries(GROUP_EVENTS)) {
+  reset(); at(id); meet('gojo', 40); meet('vox', 40); meet('jax', 39);
+  assert.equal(groupEvents.missing(), 1); assert.deepEqual(groupEvents.here(e.place), [], `${id}: two close friends are not enough`);
+  assert.ok(!nextSteps().some((s) => s.id === id));
+  const invited = []; const stop = bus.on('party:invited', (x) => invited.push(x.ids));
+  groupEvents.init(); friends.addPoints('jax', 1); friends.addPoints('gojo', 20); stop();
+  assert.deepEqual(invited, [['movie', 'picnic']], 'one invitation, once');
+  assert.deepEqual(groupEvents.here(e.place), [id]); assert.deepEqual(groupEvents.here('kitchen'), []);
+  state.clock.minutes = e.hours[0] - 1; assert.deepEqual(groupEvents.here(e.place), []); state.clock.minutes = e.hours[1]; assert.deepEqual(groupEvents.here(e.place), []); at(id);
+  assert.deepEqual(groupEvents.cast().sort(), ['gojo', 'jax', 'vox']);
+  // Nobody else is in any version: not in a seat, not in a line, not by name.
+  for (let n = 0; n < 5; n++) {
+    state.events[id] = { day: 0, count: n, told: true };
+    const steps = groupEvents.steps(id), text = JSON.stringify(steps.map((s) => s.lines || []));
+    for (const who of WHO.filter((w) => !groupEvents.cast().includes(w))) {
+      assert.ok(!steps.some((s) => [s.say, s.actor, s.sprite?.actor, ...(s.over || [])].includes(who)), `${id} ${n}: ${who} is not there`);
+      assert.ok(!text.includes(VISITORS[who].name), `${id} ${n}: ${VISITORS[who].name} is not named`);
+    }
+    assert.ok(steps.filter((s) => s.say).length >= 3);
+    if (e.screen) assert.ok(!steps.some((s) => s.actor === e.screen), `${e.screen} is on the TV, not in a seat`);
+  }
+  // 6. The first time: hearts for everyone there and coins. Then every 7 game days, for hearts only. Missing it for weeks changes nothing.
+  delete state.events[id]; const day = state.clock.day, coins = state.daddy.coins, points = () => groupEvents.cast().map((w) => state.friends[w].points);
+  const before = points(), r = groupEvents.finish(id);
+  assert.deepEqual([r.coins, state.daddy.coins - coins], [E.coins, E.coins]); assert.deepEqual(points(), before.map((p) => p + E.points));
+  assert.ok(!nextSteps().some((s) => s.id === id));
+  for (let d = day; d < day + 7; d++) { at(id, d); assert.deepEqual(groupEvents.here(e.place), [], `not on day ${d}`); }
+  at(id, day + 7); assert.deepEqual(groupEvents.here(e.place), [id], 'again after 7 days');
+  const then = points(), r2 = groupEvents.finish(id);
+  assert.deepEqual([r2.coins, state.daddy.coins - coins], [0, E.coins], 'no coins the second time'); assert.deepEqual(points(), then.map((p) => p + E.pointsAgain));
+  at(id, day + 60); assert.deepEqual(groupEvents.here(e.place), [id]);
+}
+// 7. With all seven: a seat each, and Pierrot never uses words there, whatever quest he is on.
+reset(); for (const who of WHO) meet(who, 60);
+state.friends.pierrot.quest = 5; friends.party = true; state.clock.minutes = 200;
+for (const [id, e] of Object.entries(GROUP_EVENTS)) {
+  const seats = groupEvents.steps(id).filter((s) => VISITORS[s.actor]);
+  assert.equal(seats.length, e.screen ? 6 : 7); assert.equal(new Set(seats.map((s) => s.at.join())).size, seats.length);
+}
+assert.ok(!friends.alone('pierrot')); friends.party = false; assert.ok(friends.alone('pierrot'));
 
 console.log('Friend rewards test passed');

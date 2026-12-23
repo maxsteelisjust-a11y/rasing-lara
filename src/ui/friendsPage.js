@@ -11,6 +11,7 @@ import { meetings } from '../systems/meetings.js';
 import { places } from '../systems/places.js';
 import { bigScenes } from '../systems/bigScenes.js';
 import { battles } from '../systems/battles.js';
+import { partyCard } from './partyNews.js';
 import { battleButton, battleTaps } from './battlePage.js';
 
 const face = (v, mood) => (v.head && info(`${v.head}_${mood}`) ? `${v.head}_${mood}` : v.portrait);   // dialogue head, else the portrait
@@ -43,7 +44,7 @@ export function friendsPage(el) {
         ${bigScene(id)}
         ${battles.blocked(id) ? '' : battleButton(id, '⚔️ Card battle')}
       </div></div>`;
-  }).join('')}
+  }).join('')}${partyCard()}
   <p class="hint">Hearts grow when Lara chats, plays and gets gifts (once a day each) and with quests. More friends visit later.</p>`;
   battleTaps(el, 'friends');
 }

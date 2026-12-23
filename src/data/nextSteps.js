@@ -2,8 +2,9 @@
 // NEXT.steps, in the order they are told: { id, icon, text, when, done }. A step shows once everything in `when` is true and until everything in `done` is. The first
 // NEXT.show of them are on the page. Keys (all optional): day (from this game day), before (until this day), skill { skill, level }, met: visitor id, digs, shifts (bakery), lesson (Gojo's card lesson had),
 // noodle (evening shifts), stars (bakery), open: place id (data/zones.js), cup: ladder id (any skill), quest: [visitor id, how many quests done], asked: quest id (it is running), puppets (Pierrot's stories seen), close (true / false: a friend has their 6-heart quest to give), big (true / false: a friend has an 8 or 10 heart scene for today), bloopers (stills printed).
+// party: get-together id (data/groupEvents.js: enough friends are close), partied (it has been held).
 // NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
-export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'lesson', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets', 'close', 'big', 'bloopers'];
+export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'lesson', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets', 'close', 'big', 'bloopers', 'party', 'partied'];
 
 export const NEXT = {
   show: 3,
@@ -36,6 +37,8 @@ export const NEXT = {
     { id: 'puppets', icon: '🎭', text: 'Pierrot has puppet stories now: a new one each day on the circus stage.', when: { quest: ['pierrot', 4] }, done: { puppets: 1 } },
     { id: 'close', icon: '💗', text: 'A close friend has something to ask. Look for the “!” over their head.', when: { close: true }, done: { close: false } },
     { id: 'big', icon: '💗', text: 'A friend has something to tell her today. Look for the 💗 in the park, at the circus or at their own place (Map).', when: { big: true }, done: { big: false } },
+    { id: 'movie', icon: '🍿', text: 'Movie night! Her friends come to the lounge between 17:00 and 21:30. Tap the 🍿.', when: { party: 'movie' }, done: { partied: 'movie' } },
+    { id: 'picnic', icon: '🧺', text: 'A picnic! Her friends come to the park between 9:00 and 18:00. Tap the 🧺.', when: { party: 'picnic' }, done: { partied: 'picnic' } },
     { id: 'reel', icon: '🎞️', text: 'SMG4 prints one blooper of Lara a day. His Edit Bay is on the Map.', when: { open: 'glitch_studio' }, done: { bloopers: 1 } },
   ],
 };

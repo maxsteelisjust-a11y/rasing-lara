@@ -52,6 +52,7 @@ export function freshState() {
     digs: asMap(),
     friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)
     presents: { got: [], tell: [] },       // the friends' house pieces and costumes (systems/presents.js): handed over; ones an old save got whose words are still to be said
+    events: asMap(),                       // movie night and the picnic (systems/groupEvents.js): { movie: { day: the last one, count, told: the invitation came } }
     meetings: { done: [], again: [] },     // meeting events played (data/meetings.js, systems/meetings.js); again = ones to see once more (their visitor is already known)
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }

@@ -245,7 +245,9 @@ try {
   assert.deepEqual([gifted.version, gifted.presents.got, gifted.presents.tell], [36, ['star_lantern', 'blindfold_ribbon', 'prank_crate'], ['star_lantern', 'blindfold_ribbon', 'prank_crate']], 'v35 upgraded, presents for the hearts she has');
   assert.deepEqual([gifted.bag.furniture, gifted.bag.accessories, gifted.home, gifted.daddy.coins, gifted.friends.gojo.points], [['bed_cloud', 'star_lantern', 'prank_crate'], [...owns.accessories, 'blindfold_ribbon'], { bedroom: { bed: 'bed_cloud' } }, 321, 100], 'nothing lost, nothing moved');
   assert.equal(gifted.notes.filter((n) => n.icon === '💝').length, 1, 'one message for all of them');
+  const kept36 = await boot({ ...v11, version: 36, events: { movie: { day: 'x', count: 2, told: true }, circus: { day: 1 } } });
   const settled = await boot({ ...v11, version: 36, friends: { gojo: full }, bag: { furniture: ['star_lantern'], accessories: ['blindfold_ribbon'] }, presents: { got: ['star_lantern', 'blindfold_ribbon', 'nothing'], tell: 'x' }, notes: [] });
+  assert.deepEqual([gifted.events, kept36.events], [{}, { movie: { day: 0, count: 2, told: true } }], 'get-togethers start empty, one in use is repaired and kept');
   assert.deepEqual([settled.presents, settled.notes.filter((n) => n.icon === '💝').length], [{ got: ['star_lantern', 'blindfold_ribbon'], tell: [] }, 0], 'given once; broken entries repaired');
 
   assert.deepEqual(errors, [], 'no console errors');

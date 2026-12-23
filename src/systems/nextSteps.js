@@ -4,6 +4,7 @@ import { NEXT } from '../data/nextSteps.js';
 import { VISITORS } from '../data/visitors.js';
 import { friends } from './friends.js';
 import { bigScenes } from './bigScenes.js';
+import { groupEvents } from './groupEvents.js';
 import { places } from './places.js';
 import { skills } from './skills.js';
 import { cups } from './cups.js';
@@ -23,6 +24,8 @@ const is = {   // one per NEXT_RULES
   puppets: (n) => state.puppets.count >= n,
   bloopers: (n) => state.reel.got.length >= n,
   close: (yes) => bigScenes.asking() === yes,
+  party: (id) => groupEvents.ready(id),
+  partied: (id) => groupEvents.of(id).count > 0,
   big: (yes) => bigScenes.any() === yes,
   quest: ([who, n]) => (state.friends[who]?.quest || 0) >= n,
   asked: (id) => Object.keys(VISITORS).some((who) => state.friends[who]?.questOn && friends.next(who)?.id === id),

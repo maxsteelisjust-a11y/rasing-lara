@@ -2,7 +2,7 @@
 // it to start; an `auto` one starts by itself), a blocked gate or a tapped TV can start one too. The scene plays its steps:
 // people appear and change pictures, the dialogue panel, Lara poses and trots, two tiny minigames (a paw-print trail to tap,
 // barking a goose away) and the acting bits of scenes/sceneProps.js. A clear layer keeps taps off the room meanwhile.
-// Afterwards the visitor is unlocked (systems/meetings.js). A quest's `found` scene plays the same way and ends in the hand-in; so do the 8 and 10 heart scenes.
+// Afterwards the visitor is unlocked (systems/meetings.js). A quest's `found` scene plays the same way and ends in the hand-in; so do the 8 and 10 heart scenes, and movie night and the picnic.
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { meetings } from '../systems/meetings.js';
@@ -12,12 +12,14 @@ import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 import { standScale, besideGap } from './visitors.js';
 import { openPanel, closePanel, say } from '../ui/dialogue.js';
-import { handIn, heartScenes } from '../ui/visitorTalk.js';
+import { handIn, heartScenes, partyScenes } from '../ui/visitorTalk.js';
 import { addNote } from '../ui/notes.js';
 import { puppetShows } from '../systems/puppetShows.js';
 import { PUPPET_SHOWS } from '../data/puppetShows.js';
 import { bigScenes } from '../systems/bigScenes.js';
 import { BIG_SCENES } from '../data/bigScenes.js';
+import { groupEvents } from '../systems/groupEvents.js';
+import { GROUP_EVENTS, EVENT_TEXT } from '../data/groupEvents.js';
 import { sceneProps, LAMP_POST } from './sceneProps.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { toast } from '../ui/toast.js';
@@ -46,12 +48,13 @@ export class MeetingScenes {
     this.sync();
   }
 
-  /** "!" over each meeting due in this zone, a mask over the Stage while Pierrot has a new puppet story. */
+  /** "!" over each meeting due in this zone, a mask over the Stage while Pierrot has a new puppet story, a get-together's own picture. */
   sync() {
     if (this.running) return;
-    const due = meetings.dueHere(this.room.place), sc = this.room, big = bigScenes.here(sc.place).filter((id) => BIG_SCENES[id].mark), show = !big.length && puppetShows.due(sc.place);
-    for (const id of Object.keys(this.marks)) if (!due.includes(id) && !big.includes(id) && !(show && id === SHOW)) { this.marks[id].destroy(); delete this.marks[id]; }
+    const due = meetings.dueHere(this.room.place), sc = this.room, big = bigScenes.here(sc.place).filter((id) => BIG_SCENES[id].mark), show = !big.length && puppetShows.due(sc.place), parties = groupEvents.here(sc.place);
+    for (const id of Object.keys(this.marks)) if (!due.includes(id) && !big.includes(id) && !parties.includes(id) && !(show && id === SHOW)) { this.marks[id].destroy(); delete this.marks[id]; }
     for (const id of big) this.mark(id, BIG_SCENES[id].mark, () => this.playBig(id), '💗');
+    for (const id of parties) this.mark(id, GROUP_EVENTS[id].mark, () => this.playParty(id), GROUP_EVENTS[id].icon);
     if (show) this.mark(SHOW, PUPPET_SHOWS.mark.at, () => this.playShow(), PUPPET_SHOWS.mark.icon);
     for (const id of due) {
       if (MEETINGS[id].auto && !this.autoSet.has(id)) {
@@ -81,9 +84,12 @@ export class MeetingScenes {
 
   imagesOf(m) {
     const keys = [];
-    for (const s of m.steps) if (s.actor && VISITORS[s.actor]) keys.push(...Object.values(VISITORS[s.actor].sprites), VISITORS[s.actor].portrait);
+    for (const s of m.steps) {   // a visitor's standing picture (it gives the scale) and the ones this scene shows
+      const who = s.actor || s.sprite?.actor, v = VISITORS[who];
+      if (v) keys.push(v.sprites.idle, this.spriteKey(who, s.actor ? s.sprite : s.sprite.name), v.portrait);
+    }
     for (const s of m.steps) if (s.actor && ACTORS[s.actor]) keys.push(...Object.values(ACTORS[s.actor].sprites));
-    for (const s of m.steps) if (s.toss) keys.push(s.toss);
+    for (const s of m.steps) if (s.toss || s.lay) keys.push(s.toss || s.lay);
     for (const s of m.steps) { if (s.fx) keys.push(`fx/${s.fx}`); if (s.item || s.carry) keys.push(QUEST_ITEMS[s.item || s.carry].img); if (s.papers) keys.push(QUEST_ITEMS.flyer.img); if (s.post) keys.push(LAMP_POST); if (s.puppets) keys.push(...s.puppets); }
     return keys;
   }
@@ -136,6 +142,23 @@ export class MeetingScenes {
       this.clearLayer();   // a card reveal needs the screen to itself
       await heartScenes(who, list, friends.voice(who, [show.last])[0], 'happy');
     });
+  }
+
+  /** Movie night or the picnic (data/groupEvents.js): everybody Lara knows is there, so nobody is alone with her. Then friendship for all of them, with any heart scenes and presents it brought. */
+  async playParty(id) {
+    if (this.running || this.room.brain.sleeping || !groupEvents.here(this.room.place).includes(id)) return;
+    const e = GROUP_EVENTS[id], cast = groupEvents.cast();
+    this.marks[id]?.destroy(); delete this.marks[id];
+    friends.party = true;
+    try {
+      await this.stage(id, { steps: groupEvents.steps(id, cast) }, async () => {
+        const r = groupEvents.finish(id, cast);
+        addNote(e.icon, r.first ? e.note.first : e.note.again);
+        toast(EVENT_TEXT.done(e.name, r.coins), 2800);
+        this.clearLayer();   // a reveal needs the screen to itself
+        await partyScenes(r.scenes);
+      });
+    } finally { friends.party = false; }
   }
 
   clearLayer() { this.layer?.remove(); this.layer = null; }
@@ -192,15 +215,15 @@ export class MeetingScenes {
     } else if (s.actor) {
       const [x, y] = s.at === 'beside' ? this.besideLara(s.actor, this.sizeOf(s.actor, s)) : s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
       img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), y)).setTint(sc.props.tintColor ?? 0xffffff);
-      img.setData({ size: this.sizeOf(s.actor, s), kind: s.actor });
+      img.setData({ size: this.sizeOf(s.actor, s), kind: s.actor }).setFlipX(!!s.flip);
       this.actors[s.as || s.actor] = img;
       if (s.fx) sc.fx(s.fx, { x, y: y - img.displayHeight * 0.5 }, 1.4);
       sc.tweens.add({ targets: img, alpha: 1, duration: 500 });
-      await wait(550);
+      await wait(s.quick ? 170 : 550);
     } else if (s.sprite) {
       const a = this.actors[s.sprite.actor];
       if (a) { a.setTexture(this.spriteKey(s.sprite.actor, s.sprite.name)); a.setScale(this.scaleOf(s.sprite.actor, a.getData('size'), a.y)); }
-      await wait(300);
+      await wait(s.quick ? 60 : 300);
     } else if (s.move) {
       const a = this.actors[s.move];
       if (!a) return;

@@ -19,6 +19,7 @@ import { MEETINGS } from '../data/meetings.js';
 import { BIG_SCENES } from '../data/bigScenes.js';
 import { BLOOPERS } from '../data/bloopers.js';
 import { presents } from '../systems/presents.js';
+import { GROUP_EVENTS } from '../data/groupEvents.js';
 import { PIECES, STARS, CAP } from '../data/bakery.js';
 import { NOODLE_BAR } from '../data/noodleBar.js';
 import { ACTS } from '../data/acts.js';
@@ -123,6 +124,12 @@ export function sanitize() {
   if (!Number.isFinite(state.reel.day)) state.reel.day = 0;
   state.reel.got = [...new Set((Array.isArray(state.reel.got) ? state.reel.got : []).filter((id) => BLOOPERS[id]))];
   for (const k of ['got', 'tell']) state.presents[k] = [...new Set((Array.isArray(state.presents[k]) ? state.presents[k] : []).filter((id) => presents.item(id)))];
+  if (!isObj(state.events)) state.events = {};
+  for (const [id, e] of Object.entries(state.events)) {
+    if (!GROUP_EVENTS[id] || !isObj(e)) { delete state.events[id]; continue; }
+    for (const k of ['day', 'count']) e[k] = Number.isFinite(e[k]) ? Math.max(0, Math.floor(e[k])) : 0;
+    e.told = e.told === true;
+  }
   if (!Number.isFinite(state.stories.day)) state.stories.day = 0;
   state.stories.seen = [...new Set((Array.isArray(state.stories.seen) ? state.stories.seen : []).filter((id) => BIG_SCENES[id]))];
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];

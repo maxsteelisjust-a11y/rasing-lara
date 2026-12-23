@@ -1,6 +1,6 @@
 // The acting bits a meeting scene can use besides talking (data/meetings.js steps, played by scenes/meetingScene.js): picture
 // bubbles for someone who doesn't speak, big comic lettering, a thing handed over, flyers scattering, a pecked finger,
-// walking into a lamp, the one tap that gives someone a plaster, lights out, a film title card, a jump, a tumble, a twirl and a bouncing ball. `ms` is the MeetingScenes (its room, actors and tap layer).
+// walking into a lamp, the one tap that gives someone a plaster, lights out, a film title card, a blanket, a jump, a tumble, a twirl and a bouncing ball. `ms` is the MeetingScenes (its room, actors and tap layer).
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { url } from '../core/assets.js';
 import { FLOOR_DEPTH } from './roomProps.js';
@@ -8,6 +8,7 @@ import { FLOOR_DEPTH } from './roomProps.js';
 const wait = (t) => new Promise((r) => setTimeout(r, t));
 const FONT = 'Trebuchet MS, sans-serif';
 const TOP = 21000;          // above every standing thing
+const FLAT_DEPTH = 6;       // on the floor, just over the carpets
 export const LAMP_POST = 'items/lamp_post';
 const handOf = (a) => ({ x: a.x - a.displayWidth * 0.26, y: a.y - a.displayHeight * 0.42 });
 
@@ -139,11 +140,20 @@ export const sceneProps = {
     await wait(700);
   },
 
-  /** A film's title card. */
-  async title(ms, { title, sub, ms: t = 3000 }) {
+  /** A blanket on the floor, under everybody. */
+  async lay(ms, { lay, at: [x, y], w }) {
+    const sc = ms.room, img = sc.add.image(x, y, lay).setOrigin(0.5, 1).setDepth(FLAT_DEPTH).setAlpha(0).setTint(sc.props.tintColor ?? 0xffffff);
+    img.setScale(w / img.width);
+    sc.tweens.add({ targets: img, alpha: 1, duration: 400 });
+    ms.actors[lay] = img;   // cleared away with the actors
+    await wait(350);
+  },
+
+  /** A film's title card, with a picture on it if it has one. */
+  async title(ms, { title, sub, img, ms: t = 3000 }) {
     const el = document.createElement('div');
     el.className = 'filmtitle';
-    el.innerHTML = '<b></b><small></small>';
+    el.innerHTML = `${img ? `<img src="${url(img)}" alt="">` : ''}<b></b><small></small>`;
     el.querySelector('b').textContent = title;
     el.querySelector('small').textContent = sub || '';
     ms.layer.appendChild(el);

@@ -89,4 +89,7 @@ export const ECONOMY = {
 
   // The 8 and 10 heart scenes (systems/bigScenes.js): coins, once each, by hearts.
   stories: { 8: 30, 10: 60 },
+
+  // Movie night and the picnic (systems/groupEvents.js): how many friends at how many hearts it takes; friendship for each friend there and coins the first time, later friendship only; game days between two.
+  groupEvents: { friends: 3, hearts: 4, points: 5, coins: 60, pointsAgain: 3, every: 7 },
 };

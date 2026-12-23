@@ -31,6 +31,7 @@ const { FOLK } = await load('src/data/townsfolk.js');
 const { VISITORS } = await load('src/data/visitors.js');
 const { PRESENTS } = await load('src/data/presents.js');
 const { presents } = await load('src/systems/presents.js');
+const { GROUP_EVENTS } = await load('src/data/groupEvents.js');
 const { MEETINGS, QUEST_SCENES, ACTORS } = await load('src/data/meetings.js');
 const { BIG_SCENES } = await load('src/data/bigScenes.js');
 const { CLOSE_SCENES } = await load('src/data/closeScenes.js');
@@ -296,6 +297,38 @@ for (const [vid, v] of liveEntries(VISITORS)) {
   }
 }
 for (const [id, it] of [...Object.entries(FURNITURE), ...Object.entries(ACCESSORIES)]) if (it.unlock?.visitor) point(`present ${id}`, 'visitor', VISITORS, it.unlock.visitor);
+// The get-togethers (data/groupEvents.js): known places, pictures and people, a seat for everybody, short lines, one swear at most, Pierrot mimes, a line names only friends its step has
+// there (`if`), and with ANY three friends at least three bubbles are left in every version.
+const EVENT_KEYS = ['say', 'actor', 'move', 'leave', 'mime', 'at'];
+for (const [id, e] of liveEntries(GROUP_EVENTS)) {
+  const from0 = `get-together ${id}`, live = liveEntries(VISITORS).map(([v]) => v);
+  if (!ROOMS[e.place]) err(`${from0}: no place "${e.place}"`);
+  if (!(e.hours[0] < e.hours[1])) err(`${from0}: its hours are wrong`);
+  if (e.seats.length < live.filter((v) => v !== e.screen).length) err(`${from0}: not enough seats`);
+  if (!e.invite || !e.note?.first || !e.note?.again || !e.again.length) err(`${from0}: words or later versions are missing`);
+  [e.first, ...e.again].forEach((steps, n) => {
+    const from = `${from0} (${n ? `again ${n}` : 'first'})`, said = steps.filter((s) => s.say).flatMap((s) => s.lines);
+    for (const s of steps) {
+      for (const who of [s.if ?? [], s.unless ?? [], s.over ?? []].flat()) point(from, 'visitor', VISITORS, who);
+      for (const k of EVENT_KEYS) if (typeof s[k] === 'string' && s[k] !== 'lara' && !VISITORS[s[k]] && !ACTORS[s[k]]) err(`${from}: nobody is called "${s[k]}"`);
+      for (const p of [s.img, s.lay, s.toss].filter(Boolean)) art(from, p);
+      if (s.sprite?.actor && !(VISITORS[s.sprite.actor] || ACTORS[s.sprite.actor])?.sprites[s.sprite.name]) err(`${from}: ${s.sprite.actor} has no picture "${s.sprite.name}"`);
+      for (const pose of [s.seats, s.everyone].filter(Boolean)) for (const v of live) if (v !== e.screen && !VISITORS[v].sprites[pose]) err(`${from}: ${v} has no picture "${pose}"`);
+      if (!s.say) continue;
+      for (const l of s.lines) {
+        if (typeof l !== 'string') { err(`${from}: lines are plain text here`); continue; }
+        if (wordCount(l.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${l}"`);
+        if (VISITORS[s.say]?.silent && /\p{L}/u.test(l.replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`${from}: silent visitor speaks: "${l}"`);
+        for (const [other, re] of Object.entries(NAMES)) if (other !== s.say && re.test(l) && ![s.if ?? []].flat().includes(other)) err(`${from}: names ${other} without \`if: '${other}'\`: "${l}"`);
+      }
+    }
+    if (said.filter((l) => SWEARS.test(l)).length > 1) err(`${from}: more than one swear`);
+    for (const a of live) for (const b of live) for (const c of live) if (a < b && b < c) {
+      const cast = [a, b, c], left = steps.filter((s) => s.say && [s.say, s.if ?? []].flat().every((w) => cast.includes(w)) && ![s.unless ?? []].flat().some((w) => cast.includes(w)));
+      if (left.length < 3) err(`${from}: only ${left.length} bubbles with ${cast.join(', ')}`);
+    }
+  });
+}
 // The scenes of the close-friend update (data/closeScenes.js, data/bigScenes.js): everyone in them exists and has the picture, spoken lines are short and leak nobody, one swear at most,
 // Pierrot only mimes in `text`, and nobody has more than one scene per heart step.
 for (const [id, s] of [...Object.entries(CLOSE_SCENES), ...Object.entries(BIG_SCENES)]) {

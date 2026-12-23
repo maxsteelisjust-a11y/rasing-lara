@@ -12,7 +12,7 @@
 //   knew the visitor is shown, once (state.meetings.again).
 //   steps = the little scene, in order:
 //     { prop, state }             a furniture piece shows one of its states (data/furniture.js `states`; state null = normal again)
-//     { actor, sprite, at, fx }   someone appears (sprite = a visitors.js sprite name; the goose = ACTORS below; as: 'duck2' = a name for a second one of the same)
+//     { actor, sprite, at, fx, flip, quick }   someone appears (flip: true = facing right, quick = the next step starts almost at once; sprite = a visitors.js sprite name; the goose = ACTORS below; as: 'duck2' = a name for a second one of the same)
 //     { sprite: { actor, name } } an actor changes picture        { leave: actor, to }   an actor walks off and fades
 //     { say: actor, lines, mood }  dialogue panel (mood = head for the lines, default neutral; '[happy] …' tags one line)                  { lara: pose, ms, line }   Lara poses (and speaks)
 //     { walk: [x, y], run }       Lara trots (or runs) somewhere             { fx, at }   an effect ('lara' = over her)
@@ -22,7 +22,8 @@
 //     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her; still: true = it stays put; word = what she says, default Woof!)
 //     { wait: ms }
 //     { hop: [[x, y], ...], ms }  Lara jumps from point to point (ms each)     { dim: 0..1 }     the lights go down over the room (0 = back up)
-//     { title, sub, ms }          a film title card over everything              { tumble: actor, up }  falls over (up: true = gets up again)
+//     { title, sub, img, ms }     a film title card over everything (img = a picture on it)   { lay: picture, at: [x, y], w }  a blanket on the floor (x, y = the middle of its front edge)
+//     { tumble: actor, up }  falls over (up: true = gets up again)
 //     { twirl: actor }            spins round                                    { toss: picture, over: [actors], words }  a ball bounces from one head to the next
 //     { puppets: [pictures], by: actor, out, ms }   finger puppets up in front of someone (the next list replaces them; out = this one topples off)
 //     { mime: actor, show, ms }   a picture bubble over someone who doesn't talk      { shout: word, sub, ms }  big lettering
@@ -56,6 +57,7 @@ export const ACTORS = {
   tree:  { size: 1.5, sprites: { idle: 'furniture/planter67_light2' } },   // the stolen Christmas tree: PLACEHOLDER picture until Christmas art exists
   duck:  { size: 0.26, sprites: { idle: 'items/toy_duck' } },
   bell:  { size: 0.17, sprites: { idle: 'items/act_ball_gold' } },   // Pomni's lost hat bell: a small gold ball until it has a picture
+  popcorn: { size: 0.34, sprites: { idle: 'items/popcorn_bowl' } },
   hurdle: { size: 0.72, sprites: { idle: 'furniture/train_hurdle' } },
   goose: { size: 0.75, sprites: { honk: 'visitors/goose_honk', waddle: 'visitors/goose_waddle', charge: 'visitors/goose_charge', steal: 'visitors/goose_steal', caught: 'visitors/goose_caught', pay: 'visitors/goose_pay' } },
 };

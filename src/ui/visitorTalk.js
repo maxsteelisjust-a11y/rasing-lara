@@ -45,15 +45,20 @@ function hold(on) {
   else if (room.brain.busyWith(HOLD)) room.brain.setPlan([{ pose: 'happy', ms: 600 }, { pose: 'idle', ms: 2500 }]);
 }
 
-/** Play every heart scene reached (several if more than one heart came at once), then show all their gifts together.
- *  Returns true when a reveal took over the screen (the talk ends there; `before` runs just before it). */
-async function scenesOf(id, list, before, finds = []) {
+/** Say every heart scene and present in the open panel; their gifts go onto `finds`. */
+async function sayScenes(id, list, finds) {
   for (const s of list) {
     await say(s.lines, MOODS.heart);
     setHearts(friends.hearts(id), FRIENDSHIP.max);
     finds.push(...s.finds);
     if (s.present) toast(PRESENT_TEXT.told(presents.item(s.present)), 2800);
   }
+}
+
+/** Play every heart scene reached (several if more than one heart came at once), then show all their gifts together.
+ *  Returns true when a reveal took over the screen (the talk ends there; `before` runs just before it). */
+async function scenesOf(id, list, before, finds = []) {
+  await sayScenes(id, list, finds);
   if (!finds.length) return false;
   closePanel();
   before?.();
@@ -91,6 +96,17 @@ export async function heartScenes(id, list, first = null, mood = 'neutral') {
   panelFor(id);
   if (first) await say([first], mood);
   if (!await scenesOf(id, list)) closePanel();
+}
+
+/** After a get-together: everyone who reached something says it, one after another, then all their gifts are shown together. all = [[id, heart scenes]]. */
+export async function partyScenes(all) {
+  const finds = [];
+  for (const [id, list] of all.filter(([, l]) => l.length)) {
+    panelFor(id);
+    await sayScenes(id, list, finds);
+    closePanel();
+  }
+  if (finds.length) bus.emit('finds:show', finds);
 }
 
 // ---- card battles (ui/duelMenu.js) ----
