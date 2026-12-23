@@ -1,6 +1,8 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Owner-approved sources staged 23 Dec 2026 (Astra, Christmas / mountain Sheet 1):** `christmas_mountain/` → nine transparent WebPs for the decorated tree, three wearable accessories, three present states, sack and chewed sock. README has size/fit notes. Mountain backgrounds are pending owner approval; process Christmas props independently.
+**Owner-approved mountain sources staged 23 Dec 2026 (Astra):** `christmas_mountain/` → `snowy_mountain_ledge.webp`, `mountain_den.webp` (1080×2400) and `handmade_hat.webp` (256×169 transparent). See README floor/exit notes; Claude to process for REFINE_PLAN §2 step 1b and replace gift stand-in.
+
+**Processed 23 Dec 2026 (Claude, Christmas / mountain Sheet 1):** nine Christmas WebPs in the game (tree, three dress-up pieces, neat/badly wrapped/open gift, sack and chewed sock); source history retained.
 
 **Owner-approved sources staged 23 Dec 2026 (Astra, Friend rewards and movie night):** `friend_rewards/` → 22 separate transparent WebPs for seven head costumes, seven house decorations, three group-event props, Pomni's bell, Gojo's throw orb and three dock icons; sizes, fit hints and placement notes in README. Not yet processed.
 

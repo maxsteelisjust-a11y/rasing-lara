@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Mountain home and handmade hat complete
+Did: owner approved the rough layouts, lumpy knitted hat/bowl gift and final original painted snowy ledge/den. Staged `snowy_mountain_ledge.webp`, `mountain_den.webp` (1080×2400 each, one lighting per place) and `handmade_hat.webp` (256×169 RGBA, one hole) in `assets/incoming/christmas_mountain/`; updated README, board and wishlist. Earlier nine Christmas pieces were already processed by Claude.
+Tested: static scale mockups of Lara and Grinch at 360×820 first and 412×880 second, central walking space/exit cues, exact dimensions, transparent hat at half Lara's width. Backgrounds proportionally resized from near-9:20 sources, no stretching. Not tested in game.
+Open: Claude to process the two backgrounds and replace the hat stand-in, then integrate the mountain/quest/scene placement; no game code or manifest changes.
+For Claude: README has estimated source-pixel floor, door, furniture and entry positions. Art task complete; implementation is separate.
+Art needed: none for this requested batch.
+
 ## 2026-12-23 · Claude · The Grinch and Max up to standard (Refine step 1, part 2)
 Did: one card battle against the two of them (`pal` in data/duelFoes.js; Max joins in, but only barks). The Grinch's own game "Absolute silence": three rounds of the hold game; until Vox is met, the third round is a squeaky duck. Max's daily play: a chase or a tug of war with the sock, in turns (`romp` in data/playGames.js, steps in scenes/sceneDogs.js). Heart scenes: 8 the handmade hat or bowl (park), 10 the evening on the sofa (lounge). Closer lines for both from 6 hearts.
 Decided: the 6-heart quest "One guest" is written but `off`, because it needs the mountain. Until then his 8 and 10 heart scenes only wait for hearts. Max's play is a small scene, not the toy basket's fetch: that one is tied to Lara's own toys.

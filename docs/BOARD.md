@@ -4,8 +4,8 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Claude] Refine step 1: the Grinch and Max switched on, "The Present Job", up to standard (owner 23 Dec 2026) — DONE 23 Dec 2026, without step 1b.
-- [ ] [ ] Refine step 1b: the snowy mountain and the quest "One guest" (written in data/visitors.js, `off`) — docs/REFINE_PLAN.md §2. Waits for the two mountain pictures.
-- [ ] [Astra] Christmas pieces and the snowy mountain home — 9 CHRISTMAS SOURCES PROCESSED (Claude, 23 Dec 2026); mountain step 1b CLAIMED by Astra: snowy ledge and mountain den rough-layout approval, 2 original 1080×2400 backgrounds plus transparent lumpy handmade hat/bowl with one hole. Stage in `assets/incoming/christmas_mountain/` — docs/REFINE_PLAN.md §2.
+- [ ] [ ] Refine step 1b: the snowy mountain and the quest "One guest" (written in data/visitors.js, `off`) — docs/REFINE_PLAN.md §2. Mountain pictures + handmade gift OWNER APPROVED and SOURCE STAGED 23 Dec 2026; ready for Claude.
+- [x] [Astra] Christmas pieces and the snowy mountain home — COMPLETE 23 Dec 2026: 9 Christmas sources PROCESSED (Claude); owner approved mountain layout and finished art, two 1080×2400 backgrounds and a transparent 256×169 handmade hat/bowl staged in `assets/incoming/christmas_mountain/`. Claude to process step 1b and replace hat stand-in. — docs/REFINE_PLAN.md §2.
 - [ ] [ ] Refine step 2: friends come to the house — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 3: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §4.
 - [ ] [ ] Refine step 4: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §5 (art list first).
