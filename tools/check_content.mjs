@@ -33,7 +33,7 @@ const { PRESENTS } = await load('src/data/presents.js');
 const { presents } = await load('src/systems/presents.js');
 const { GROUP_EVENTS } = await load('src/data/groupEvents.js');
 const JOB = await load('src/data/presentJob.js');
-const DOG = /^(?:\[[a-z ]+\]|\*[^*]+\*|…|\s|Woof|woof|Arf|arf|Grr|[!?.,♥])+$/i;   // Max: barks, [wag], *acts*, never a word
+const DOG = /^(?:\[[a-z ]+\]|\*[^*]+\*|…|\s|Woof|woof|Arf|arf|Zzz|Grr|[!?.,♥])+$/i;   // Max: barks, [wag], *acts*, never a word
 const { MEETINGS, QUEST_SCENES, ACTORS } = await load('src/data/meetings.js');
 const { BIG_SCENES } = await load('src/data/bigScenes.js');
 const { CLOSE_SCENES } = await load('src/data/closeScenes.js');
@@ -200,7 +200,7 @@ for (const { vid, q } of quests) {
   for (const id of q.need?.order || []) if (!BAKERY.pieces[id]) err(`quest ${q.id} orders "${id}", which is not on the shelf`);
   if (q.gate?.met && !VISITORS[q.gate.met]) err(`quest ${q.id} waits for "${q.gate.met}", who is not a visitor`);
   if (q.need?.act) { if (ACTS[q.need.game]?.who !== vid) err(`quest ${q.id} needs the act "${q.need.game}", which is not ${vid}'s`); if (!(q.need.stars >= 1 && q.need.stars <= 3)) err(`quest ${q.id} needs ${q.need.stars} stars`); if (!q.gate?.earned) err(`quest ${q.id}: an act quest needs gate earned, or the act may still be shut`); }
-  if (q.need?.visit) { if (!ROOMS[q.need.visit]) err(`quest ${q.id} asks to visit "${q.need.visit}", which is not a place`); if (!q.found) err(`quest ${q.id}: a visit quest plays a \`found\` scene`); }
+  if (q.need?.visit && isOn(q)) { if (!ROOMS[q.need.visit]) err(`quest ${q.id} asks to visit "${q.need.visit}", which is not a place`); if (!q.found) err(`quest ${q.id}: a visit quest plays a \`found\` scene`); }
   if (q.reward?.food) point(`quest ${q.id}`, 'food', FOODS, q.reward.food, true);
   if (q.reward?.recipe) { point(`quest ${q.id}`, 'recipe', RECIPES, q.reward.recipe, true); if (!RECIPES[q.reward.recipe]?.learn) err(`quest ${q.id} teaches "${q.reward.recipe}", which needs no learning`); }
 }
@@ -402,9 +402,12 @@ for (const [zid, z] of Object.entries(ZONES)) if (z.opens?.quest && !Object.valu
 // The friends' own games (data/playGames.js): known mechanics, pictures, short lines that leak nobody, an ending for every result.
 for (const [vid, v] of liveEntries(VISITORS)) if (v.play && v.play.kind !== 'orb' && PLAY_GAMES[v.play.kind]?.who !== vid) err(`visitor ${vid} plays "${v.play.kind}", which is not their game`);
 for (const [id, p] of Object.entries(PLAY_GAMES)) {
-  const from = `play game ${id}`, { stage } = p.game, said = [...Object.values(p.lines).flat(), ...(p.ends ? p.ends.map((e) => e.last) : Object.values(p.last))];
-  for (const k of ['back', 'picture']) if (stage[k]) art(from, stage[k]);
-  for (const k of ['rest', 'hit', 'miss']) if (!VISITORS[p.who].sprites[stage.guest[k]]) err(`${from}: ${p.who} has no picture "${stage.guest[k]}"`);
+  const from = `play game ${id}`, stage = p.game?.stage, said = [...Object.values(p.lines || {}).flat(), ...(p.ends ? p.ends.map((e) => e.last) : Object.values(p.last))];
+  if (!p.game && !p.ends) err(`${from}: neither a game nor scenes`);
+  for (const s of p.ends?.flatMap((e) => e.steps) || []) { if (s.img) art(from, s.img); for (const n of [s.actor, s.say, s.chase, s.tug, s.leave].filter(Boolean)) if (!VISITORS[n] && !ACTORS[n]) err(`${from}: nobody is called "${n}"`); }
+  for (const s of p.game?.steps || []) for (const n of [s.needs, s.unless].filter(Boolean)) point(from, 'visitor', VISITORS, n);
+  for (const k of ['back', 'picture']) if (stage?.[k]) art(from, stage[k]);
+  if (stage) for (const k of ['rest', 'hit', 'miss']) if (!VISITORS[p.who].sprites[stage.guest[k]]) err(`${from}: ${p.who} has no picture "${stage.guest[k]}"`);
   if (!p.ends && ![1, 2, 3].every((n) => p.last[n])) err(`${from}: needs a last word for 1, 2 and 3 stars`);
   for (const l of said) if (wordCount((l.text ?? l).replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${l.text ?? l}"`);
   for (const pool of ['playStart', 'playAgain']) if (!VISITORS[p.who].lines[pool]?.length) err(`visitor ${p.who} has a game but no "${pool}" line`);
@@ -479,8 +482,10 @@ const legal = (from, list, size) => {
   if (list.length !== size) err(`${from} has ${list.length} cards, not ${size}`);
   for (const id of new Set(list)) { point(from, 'card', CARDS, id); if (CARDS[id] && list.filter((x) => x === id).length > RARITY[CARDS[id].rarity].limit) err(`${from} has too many "${id}"`); }
 };
-for (const [id] of liveEntries(VISITORS)) { if (!FOES[id]) err(`visitor ${id} has no deck in data/duelFoes.js`); if (!BANTER[id]) err(`visitor ${id} has no lines in data/banter.js`); }
+for (const [id] of liveEntries(VISITORS)) { if (!FOES[id] && !Object.values(FOES).some((f) => f.pal === id)) err(`visitor ${id} has no deck in data/duelFoes.js`); if (!BANTER[id]) err(`visitor ${id} has no lines in data/banter.js`); }
 for (const [id, f] of Object.entries(FOES)) { point('data/duelFoes.js', 'visitor', VISITORS, id); legal(`${id}'s battle deck`, f.cards, RULES.deck); if (!POWERS[f.power]) err(`${id}'s battle deck has unknown hero power "${f.power}"`); if (CARDS[id] && !f.cards.includes(id)) err(`${id}'s battle deck lacks their own card`); }
+for (const [id, f] of Object.entries(FOES)) if (f.pal) { point(`${id}'s battle`, 'visitor', VISITORS, f.pal); if (FOES[f.pal]) err(`${f.pal} fights beside ${id} and may not have a deck too`); if (!f.cards.includes(f.pal)) err(`${id}'s battle deck lacks ${f.pal}'s card`); }
+for (const l of [...Object.values(BANTER.max), ...Object.entries(VISITORS.max.lines).filter(([k]) => k !== 'away').map(([, l]) => l)].flat().concat(Object.values(VISITORS.max.hearts).flatMap((h) => h.lines))) if (!DOG.test(l.text ?? l)) err(`Max only barks: "${l.text ?? l}"`);
 for (const s of [...STEPS, LESSON]) if (!LEVELS[s.level]) err(`battle step has unknown level "${s.level}"`);
 legal('the lesson deck lent to Lara', LESSON.deck, RULES.deck); legal('Gojo’s lesson deck', LESSON.cards, LESSON.cards.length);
 for (const t of ['start', 'picked', 'placed', 'hurt', 'late', ...LESSON.order]) if (!LESSON.tips[t]) err(`Gojo's lesson has no tip "${t}"`);

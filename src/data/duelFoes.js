@@ -3,10 +3,13 @@
 // STEPS: beating one opens the next, and Daddy may always pick an easier one again (a Starter Deck manages step 1, the later ones ask for better cards).
 // hearts = their own Hearts per step, for a foe whose deck is so strong that the usual ones would be unfair. Goal with a small collection (12 finds): Clever is won
 // about half the time or better, Tricky 1 in 4 or better, for everybody.
+// pal = a second visitor who fights beside them and joins in the talking (they have no battle of their own), name = what the two are called on the table.
 // What they say in a battle is in data/banter.js, what a win gives in economy.js `duels`, which table mat it wins in data/duels.js MATS.
 // A new visitor needs one entry here and one in banter.js. tools/test_duel.mjs plays them all and prints how hard each one is.
 // LESSON = the guided first battle with Gojo: lent cards, few Hearts, and a tip the first time each moment comes (ui/duelTalk.js):
 //   start picked placed = Lara's first turn · hurt late = when it happens · then `order`, one a turn.
+import { VISITORS } from './visitors.js';
+
 export const FOE_HEARTS = 2;
 
 export const STEPS = [
@@ -16,6 +19,9 @@ export const STEPS = [
 ];
 /** The three steps against one visitor: STEPS with their own Hearts, if they have some. */
 export const stepsOf = (id) => STEPS.map((s, i) => ({ ...s, hearts: FOES[id].hearts?.[i] ?? s.hearts }));
+
+/** What an opponent is called on the table. */
+export const foeName = (id) => FOES[id]?.name || VISITORS[id].name;
 
 export const FOES = {
   // Jujutsu Kaisen
@@ -29,6 +35,8 @@ export const FOES = {
   pierrot: { power: 'cuddle', hearts: [10, 14, 15], cards: ['gangle', 'gangle', 'ragatha', 'kinger', 'zooble', 'caine', 'pierrot', 'cosy_bow', 'gangle_comedy_mask', 'jingle_bell'] },
   // SMG4
   smg4:    { power: 'cuddle', cards: ['tari', 'tari', 'luigi', 'luigi', 'meggy', 'meggy', 'smg4', 'happy_hop', 'happy_hop', 'smg4_blue_cap'] },
+  // The Grinch and Max fight as one. They have no other cards of their own world, so the rest is "borrowed", from everybody. And the bell, because somebody had to confiscate it.
+  grinch:  { pal: 'max', name: 'The Grinch & Max', power: 'cuddle', hearts: [10, 14, 14], cards: ['tari', 'niffty', 'niffty', 'gangle', 'luigi', 'kinger', 'grinch', 'max', 'jingle_bell', 'cosy_bow'] },
 };
 
 export const LESSON = {

@@ -195,8 +195,8 @@ async function talk(id, play = false) {
         closePanel();
         const orb = v.play.kind === 'orb', r = orb ? null : await playGame(id);
         if (orb) await room?.visitors.playOrb(id);
-        else if (r?.end) await room?.meetings.stage(r.end.id, { who: id, steps: r.end.steps }, () => {});   // who was on the string
-        const s = orb ? friends.played(id) : r?.scenes || [];
+        else if (r?.end) await room?.meetings.stage(r.end.id, { who: id, steps: r.end.steps }, () => {});   // who was on the string, or two dogs playing
+        const s = orb ? friends.played(id) : typeof r?.scenes === 'function' ? r.scenes() : r?.scenes || [];
         hold(true);
         panelFor(id);
         if (!orb && !r) continue;   // she walked off

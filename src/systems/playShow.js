@@ -15,10 +15,12 @@ export const endToday = (kind) => { const e = PLAY_GAMES[kind].ends; return e ? 
 /** The place this visitor's game has moved to, once it is open (data/playGames.js `place`), or null. */
 export function stageOf(id) { const at = PLAY_GAMES[VISITORS[id].play?.kind]?.place; return at && places.open(at.zone) ? at : null; }
 
-/** Resolves with { stars, scenes (heart scenes reached), last (their last word), end } or null when she walked off or it could not start. */
+/** Resolves with { stars, scenes (heart scenes reached; a function when there is no minigame: it counts once the scene has played), last (their last word), end } or null when she walked off or it could not start. */
 export function playGame(id) {
   const { kind } = VISITORS[id].play, p = PLAY_GAMES[kind], at = stageOf(id);
-  const game = at ? { ...p.game, stage: { ...p.game.stage, back: at.back } } : p.game;
+  if (!p.game) { const end = endToday(kind); return Promise.resolve({ scenes: () => friends.played(id), last: end.last, end }); }
+  const met = (who) => !!state.friends[who]?.met, steps = p.game.steps.filter((s) => (!s.needs || met(s.needs)) && !(s.unless && met(s.unless)));
+  const game = { ...p.game, steps, stage: { ...p.game.stage, ...(at ? { back: at.back } : {}) } };
   const lines = Object.fromEntries(Object.entries(p.lines).map(([pool, list]) => [pool, speakable(list)]));
   return new Promise((done) => {
     let result = null;

@@ -1,10 +1,11 @@
 // The acting bits a meeting scene can use besides talking (data/meetings.js steps, played by scenes/meetingScene.js): picture
 // bubbles for someone who doesn't speak, big comic lettering, a thing handed over, flyers scattering, a pecked finger,
-// walking into a lamp, the one tap that gives someone a plaster, lights out, a film title card, a blanket, a jump, a tumble, a twirl, a bouncing ball, a present into the sack and a paper note. `ms` is the MeetingScenes (its room, actors and tap layer).
+// walking into a lamp, the one tap that gives someone a plaster, lights out, a film title card, a blanket, a jump, a tumble, a twirl, a bouncing ball, a present into the sack and a paper note. Chases, tugs and a hat to put on: scenes/sceneDogs.js. `ms` is the MeetingScenes (its room, actors and tap layer).
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { url } from '../core/assets.js';
 import { paperNote } from '../ui/jobPaper.js';
 import { FLOOR_DEPTH } from './roomProps.js';
+import { dogSteps } from './sceneDogs.js';
 
 const wait = (t) => new Promise((r) => setTimeout(r, t));
 const FONT = 'Trebuchet MS, sans-serif';
@@ -30,6 +31,7 @@ export function resting(sc, img, { float, breathe }) {
 }
 
 export const sceneProps = {
+  ...dogSteps,
   async post(ms, { post: [x, y] }) {
     const sc = ms.room;
     const img = sc.add.image(x, y, LAMP_POST).setOrigin(0.5, 0.98).setDepth(FLOOR_DEPTH + y).setAlpha(0).setTint(sc.props.tintColor ?? 0xffffff);

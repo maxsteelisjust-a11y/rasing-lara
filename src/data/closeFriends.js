@@ -4,6 +4,11 @@
 const from = 6;
 
 export const CLOSER = {
+  grinch: [
+    { text: 'I don’t miss you. I counted. Eleven times today.', from },
+    { text: 'Pierrot sat with me. We said nothing. Best talk ever.', from, needs: 'pierrot' },
+    { text: 'Vox asked for an interview. I gave him a door.', from, needs: 'vox' },
+  ],
   gojo: [
     { text: 'I bragged about you at work. For three hours.', from },
     { text: 'Mahito waved at me. I waved harder. I’m watching him.', from, needs: 'mahito' },
@@ -41,7 +46,7 @@ export const CLOSER = {
   ],
 };
 
-export const CLOSE_QUESTS = {
+export const CLOSE_QUESTS = {   // the Grinch's own ("One guest") waits in data/visitors.js, off, for the mountain
   gojo: { id: 'gojo_touch', title: 'Nobody touches me', gate: { hearts: 6 },
     ask: ['Nobody can touch me, kiddo. Physics cries about it.', 'Learn Come to level 2. Then try. You’ll fail. Adorably.'],
     need: { skill: 'come', level: 2 }, found: 'gojo_boop', hint: 'Train Come on the park mat to level 2, then talk to Gojo.',

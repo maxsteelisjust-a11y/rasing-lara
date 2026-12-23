@@ -17,6 +17,11 @@ const { VISITORS } = await import('../src/data/visitors.js');
 const { ACTORS } = await import('../src/data/meetings.js');
 const { JOBS } = await import('../src/data/presentJob.js');
 const { ROOMS } = await import('../src/data/rooms.js');
+const { battles } = await import('../src/systems/battles.js');
+const { bigScenes } = await import('../src/systems/bigScenes.js');
+const { playGame, endToday } = await import('../src/systems/playShow.js');
+const { FOES } = await import('../src/data/duelFoes.js');
+const { PLAY_GAMES } = await import('../src/data/playGames.js');
 const { ECONOMY } = await import('../src/data/economy.js');
 
 const E = ECONOMY.presentJob, ALL = Object.keys(JOBS);
@@ -108,5 +113,17 @@ assert.deepEqual(state.job, { on: false, got: ['gojo', 'baker'], day: 0, today: 
 date(12, 25); const xmas = standOf('grinch', 'park'); assert.equal(xmas.hours[0], 19 * 60); assert.equal(restOf('max'), VISITORS.max.sprites.antlers);
 date(1, 7); assert.equal(standOf('grinch', 'park').hours[0], 22 * 60); assert.equal(restOf('grinch'), VISITORS.grinch.sprites.idle);
 reset(ALL); friends.of('grinch').met = friends.of('max').met = true; assert.ok(!groupEvents.cast().includes('grinch') && !groupEvents.cast().includes('max'));
+
+// 9. Up to standard: one battle for the two of them, a game each once a day, the sock instead of the plush, the later hearts without the quest that waits for the mountain.
+date(1, 7); reset(ALL); for (const id of ['grinch', 'max']) Object.assign(friends.of(id), { met: true, points: 79 });
+state.duels.lesson = true; assert.ok(battles.ids().includes('grinch') && !battles.ids().includes('max') && FOES.grinch.pal === 'max' && !battles.blocked('grinch'));
+assert.equal(VISITORS.grinch.quests.find((q) => q.id === 'grinch_treat').reward.toy, 'chewed_sock'); assert.ok(!state.bag.toys.includes('chewed_sock'), 'a new game has to earn it');
+state.friends.grinch.quest = 3; assert.equal(friends.questState('grinch'), null, '“One guest” is off until the mountain is there'); assert.equal(friends.held('grinch', null), null);
+assert.equal(bigScenes.due('grinch'), null, 'not before 8 hearts'); state.friends.grinch.points = 80; assert.equal(bigScenes.due('grinch'), 'grinch_hat'); assert.equal(bigScenes.place('grinch_hat'), 'park');
+state.friends.grinch.points = 100; assert.equal(bigScenes.due('grinch'), 'grinch_hat', '8 before 10'); assert.ok(bigScenes.finish('grinch_hat') > 0); assert.equal(bigScenes.due('grinch'), null, 'one a day');
+state.clock.day++; assert.equal(bigScenes.due('grinch'), 'grinch_evening'); assert.deepEqual(bigScenes.here('lounge'), ['grinch_evening']);
+for (const id of ['grinch', 'max']) assert.ok(PLAY_GAMES[VISITORS[id].play.kind].who === id && friends.canPlay(id));
+const romp = await playGame('max'), had = pts('max'); assert.ok(romp.end.steps.length && friends.canPlay('max'), 'it counts once they have played'); romp.scenes(); assert.equal(pts('max'), had + 3); assert.ok(!friends.canPlay('max'));
+assert.equal(new Set([1, 2].map((d) => { state.clock.day = 30 + d; return endToday('romp').id; })).size, 2, 'the chase and the tug take turns');
 
 console.log('Christmas test passed.');

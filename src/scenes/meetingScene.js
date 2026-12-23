@@ -96,9 +96,10 @@ export class MeetingScenes {
     for (const s of m.steps) {   // a visitor's standing picture (it gives the scale) and the ones this scene shows
       const who = s.actor || s.sprite?.actor, v = VISITORS[who];
       if (v) keys.push(v.sprites.idle, this.spriteKey(who, s.actor ? s.sprite : s.sprite.name), v.portrait);
+      if (s.chase) keys.push(this.spriteKey(s.chase, 'trot'));
     }
     for (const s of m.steps) if (s.actor && ACTORS[s.actor]) keys.push(...Object.values(ACTORS[s.actor].sprites));
-    for (const s of m.steps) if (s.toss || s.lay || s.img) keys.push(s.toss || s.lay || s.img);
+    for (const s of m.steps) if (s.toss || s.lay || s.don || s.img) keys.push(s.toss || s.lay || s.don || s.img);
     for (const s of m.steps) { if (s.fx) keys.push(`fx/${s.fx}`); if (s.item || s.carry) keys.push(QUEST_ITEMS[s.item || s.carry].img); if (s.papers) keys.push(QUEST_ITEMS.flyer.img); if (s.post) keys.push(LAMP_POST); if (s.puppets) keys.push(...s.puppets); }
     return keys;
   }
@@ -286,6 +287,9 @@ export class MeetingScenes {
       await wait(s.wait);
     }
   }
+
+  /** What Lara does until the next step. */
+  plan(list) { this.room.brain.setPlan(list, HOLD); }
 
   /** Lara turns to an actor. */
   lookAt(name) { const a = this.actors[name], L = this.room.lara; if (a) L.face(a.x - L.x); }

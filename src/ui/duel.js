@@ -23,9 +23,9 @@ const MARK = new RegExp(Object.keys(MARKS).join('|'), 'g');
 export const signs = (html) => html.replace(MARK, (m) => pic(MARKS[m]));
 const wordName = (w) => WORDS[w]?.name || w;
 
-/** Play one duel inside el (the .duel layer). me = { cards, power, hearts }, foe = { name, img, cards, power, hearts, level }, voice / head / lesson: see
+/** Play one duel inside el (the .duel layer). me = { cards, power, hearts }, foe = { name, img, cards, power, hearts, level }, voice / head / pal / lesson: see
  *  ui/duelTalk.js. Resolves { won, hearts: [Lara, foe] }, or null when Daddy leaves. */
-export function playDuel(el, { me, foe, voice = null, head = null, lesson = null }) {
+export function playDuel(el, { me, foe, voice = null, head = null, pal = null, lesson = null }) {
   let finish;
   const result = new Promise((r) => { finish = r; });
   const taps = new AbortController();
@@ -37,7 +37,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, lesson = null
   const end = (r) => { closed = true; taps.abort(); finish(r); };
 
   const duel = new Duel({ cards: CARDS, words: WORDS, powers: POWERS, rules: RULES, sides: [{ name: 'Lara', ...me }, foe] });
-  const talk = makeTalk(el, { voice, name: foe.name, head, lesson, redraw: () => { if (!closed) draw(); } });
+  const talk = makeTalk(el, { voice, name: foe.name, head, pal, lesson, redraw: () => { if (!closed) draw(); } });
   el.classList.remove('late');
   el.innerHTML = `
     <header><div class="du-hero" data-spot="1-${HERO}"></div><span class="du-foe"></span><button class="du-hint" data-hint>${pic('hint')} Hint</button><button class="x" data-x aria-label="Run along">✕</button></header>

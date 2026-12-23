@@ -13,6 +13,7 @@ const { ECONOMY } = await import('../src/data/economy.js');
 
 bigScenes.init();
 const SEVEN = ['gojo', 'mahito', 'vox', 'pierrot', 'pomni', 'jax', 'smg4'];
+const THEIRS = Object.keys(BIG_SCENES).filter((id) => SEVEN.includes(BIG_SCENES[id].who));   // the Grinch's two: tools/test_christmas.mjs
 const chain = (id) => VISITORS[id].quests.length;
 /** Everybody met, with these hearts, their older quests done. */
 const reset = (hearts, day = 20) => {
@@ -74,12 +75,12 @@ for (let day = 21; day <= 60; day++) {
   assert.ok(SEVEN.every((who) => !bigScenes.due(who)), 'one a day for everybody together');
   assert.equal(bigScenes.finish(id), 0, 'never paid twice');
 }
-assert.deepEqual([...seen].sort(), Object.keys(BIG_SCENES).sort()); assert.equal(state.clock.day, 60);
+assert.deepEqual([...seen].sort(), THEIRS.sort()); assert.equal(state.clock.day, 60);
 for (const id of SEVEN) assert.ok(seen.findIndex((s) => BIG_SCENES[s].who === id && BIG_SCENES[s].hearts === 8) < seen.findIndex((s) => BIG_SCENES[s].who === id && BIG_SCENES[s].hearts === 10), `${id}: 8 before 10`);
 assert.equal(state.daddy.coins - before, 7 * (ECONOMY.stories[8] + ECONOMY.stories[10]));
 
 // 6. Where: each one can really be reached at some hour, only where that friend is (never while they are in town).
-for (const id of Object.keys(BIG_SCENES)) {
+for (const id of THEIRS) {
   reset(10); close(); state.stories.seen = Object.keys(BIG_SCENES).filter((x) => x !== id);
   const { who } = BIG_SCENES[id], place = bigScenes.place(id); let hours = 0;
   for (let h = 0; h < 24; h += 0.5) {

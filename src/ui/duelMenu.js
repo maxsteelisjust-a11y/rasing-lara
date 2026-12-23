@@ -10,7 +10,7 @@ import { decks, DECK_SLOTS } from '../systems/decks.js';
 import { VISITORS } from '../data/visitors.js';
 import { NEEDS } from '../data/needs.js';
 import { LEVELS, TEST_DUEL, TALK, CHEER, MENU, MATS } from '../data/duels.js';
-import { FOES, LESSON } from '../data/duelFoes.js';
+import { FOES, LESSON, foeName } from '../data/duelFoes.js';
 import { BANTER } from '../data/banter.js';
 import { bigNumbers, cardHtml, holdToSee } from './cardView.js';
 import { deckPage } from './deckPage.js';
@@ -122,7 +122,7 @@ async function afterPage(t, { name, head, line = null, r, pay, next = null, note
 }
 
 export async function openBattle(id) {
-  const v = VISITORS[id], t = openTable(battles.mat()), reached = [];
+  const v = VISITORS[id], { pal } = FOES[id], name = foeName(id), t = openTable(battles.mat()), reached = [];
   const steps = () => battles.steps(id), level = (s) => LEVELS[steps()[s].level].label;
   let step = steps().filter((s) => s.open).at(-1).i, then = 'change';
   while (then) {
@@ -130,11 +130,11 @@ export async function openBattle(id) {
     const { level: lv, hearts } = steps()[step];
     const r = await playDuel(t.el, {
       me: { cards: decks.forBattle().cards, power: battles.hero(), hearts: battles.hearts() + battles.care().bonus },
-      foe: { ...FOES[id], name: v.name, img: headOf(v.head), level: lv, hearts }, voice: id, head: v.head });
+      foe: { ...FOES[id], name, img: headOf(v.head), level: lv, hearts }, voice: id, head: v.head, pal: pal && { voice: pal, name: VISITORS[pal].name, head: VISITORS[pal].head } });
     if (!r) break;
     const pay = battles.finish(id, step, r.won), more = pay.step && step + 1 < steps().length;
     reached.push(...pay.scenes);
-    then = await afterPage(t, { name: v.name, head: headOf(v.head, r.won ? 'annoyed' : 'happy'), line: banter(id, r.won ? 'lose' : 'win'), r,
+    then = await afterPage(t, { name, head: headOf(v.head, r.won ? 'annoyed' : 'happy'), line: banter(id, r.won ? 'lose' : 'win'), r,
       pay: { ...pay, step: pay.step && MENU.step(level(step)) }, next: more ? MENU.next(level(step + 1)) : null });
     if (then === 'next') step++;
   }

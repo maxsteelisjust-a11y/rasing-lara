@@ -7,7 +7,7 @@ import { friends } from '../systems/friends.js';
 import { VISITORS } from '../data/visitors.js';
 import { NEEDS } from '../data/needs.js';
 import { MATS, MENU } from '../data/duels.js';
-import { FOE_HEARTS, LESSON } from '../data/duelFoes.js';
+import { FOE_HEARTS, LESSON, foeName } from '../data/duelFoes.js';
 import { headOf } from './duelTalk.js';
 import { closeSheet } from './sheet.js';
 import { signs } from './duel.js';
@@ -25,7 +25,7 @@ export function battlePage(el) {
   const row = (id) => {
     const v = VISITORS[id], why = battles.blocked(id), f = battles.of(id), prize = battles.prize(id), mat = MATS[prize];
     if (why === 'meet') return `<div class="foerow off"><img src="${url(headOf(v.head))}" alt=""><div><b>???</b><small>${blockedText(id, why)}</small></div></div>`;
-    return `<div class="foerow${why ? ' off' : ''}"><img src="${url(headOf(v.head, why ? 'neutral' : 'happy'))}" alt=""><div><b>${v.name}</b>
+    return `<div class="foerow${why ? ' off' : ''}"><img src="${url(headOf(v.head, why ? 'neutral' : 'happy'))}" alt=""><div><b>${foeName(id)}</b>
         <i class="stars">${battles.steps(id).map((s) => (s.beaten ? '★' : '☆')).join('')}</i>
         <small>${why ? blockedText(id, why) : f.wins + f.losses ? `Won ${f.wins} · lost ${f.losses}` : 'Not battled yet'}</small></div>
       ${mat ? `<span class="prize${battles.matWon(prize) ? ' won' : ''}"><img src="${url(mat.thumb)}" alt=""><small>${battles.matWon(prize) ? '✓ yours' : 'Win this mat'}</small></span>` : ''}
