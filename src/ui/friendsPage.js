@@ -8,6 +8,7 @@ import { ROOMS } from '../data/rooms.js';
 import { FOODS } from '../data/food.js';
 import { friends } from '../systems/friends.js';
 import { meetings } from '../systems/meetings.js';
+import { bigScenes } from '../systems/bigScenes.js';
 import { battles } from '../systems/battles.js';
 import { battleButton, battleTaps } from './battlePage.js';
 
@@ -16,6 +17,12 @@ const time = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m %
 
 /** Their next quest is held back by a scene still to be seen (quest `after`). */
 const waits = (v, f) => { const after = v.quests?.[f.quest]?.after; return !!after && (meetings.isAgain(after) || !meetings.isDone(after)); };
+
+/** An 8 or 10 heart scene that is waiting: where, or that today already had one. */
+function bigScene(id) {
+  const s = bigScenes.owed(id);
+  return s ? `<p class="quest">💗 ${bigScenes.spent() ? 'Has something to tell Lara, tomorrow' : `Has something to tell Lara: ${ROOMS[bigScenes.place(s)].name}`}</p>` : '';
+}
 
 export function friendsPage(el) {
   el.innerHTML = `<h3>💌 Lara’s friends</h3>${liveEntries(VISITORS).map(([id, v]) => {
@@ -32,6 +39,7 @@ export function friendsPage(el) {
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
         ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>`
           : `<p class="quest">📜 ${waits(v, f) ? meetings.hintFor(id) : friends.held(id) || 'All quests done for now ✨'}</p>`}
+        ${bigScene(id)}
         ${battles.blocked(id) ? '' : battleButton(id, '⚔️ Card battle')}
       </div></div>`;
   }).join('')}

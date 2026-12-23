@@ -4,7 +4,7 @@
 // Each visitor:
 //   name, zone (where they come), hours [from, to] in game minutes, spot [x, y] where they stand, size = height next to
 //   Lara (before the "Visitor size" setting, data/roomFit.js; fixedSize = the setting leaves them as they are), portrait (Friends page fallback), head = dialogue head pictures (head + '_neutral' / '_happy' / '_annoyed'), bubble = their speech bubble tint (docs/VOICES.md), sprites (idle, wave, throw, celebrate, pet: pictures for moments), play = their
-//   activity ({ kind: 'orb', label }: throws an orb Lara fetches), likes / dislikes = food ids (data/food.js) for gifts,
+//   activity ({ kind: 'orb', label, icon }: throws an orb Lara fetches; any other kind = their own game in data/playGames.js), likes / dislikes = food ids (data/food.js) for gifts,
 //   lines = pools in their voice (one is picked at random; follow docs/VOICES.md: about 12 words a bubble). A line that names another
 //   visitor is written { text, needs: id } and is skipped until Lara has met that one (the checker insists). hearts = scenes at 2 / 4 / 6 hearts: lines + reward
 //   ({ card } from data/cards.js), locked = data only (their place doesn't exist yet), quests = their chain in order: id, title, ask (lines), need (one of
@@ -46,7 +46,7 @@ export const VISITORS = {
     name: 'Gojo', zone: 'park', hours: [9 * 60, 19 * 60], spot: [137, 1021], size: 1.9,
     portrait: 'visitors/friend58_gojo', head: 'visitors/head_gojo', bubble: '#e6f2ff',
     sprites: { idle: 'visitors/gojo', sulk: 'visitors/gojo_sulk', shy: 'visitors/gojo_shy', surprised: 'visitors/gojo_surprised', liked: 'visitors/gojo_liked', disliked: 'visitors/gojo_disliked', sit: 'visitors/gojo_sit', wave: 'visitors/gojo_wave', throw: 'visitors/gojo_throw_orb', celebrate: 'visitors/gojo_celebrate', pet: 'visitors/gojo_crouch_pet' },
-    play: { kind: 'orb', label: 'Orb fetch' },
+    play: { kind: 'orb', label: 'Orb fetch', icon: '🔮' },
     likes: ['treats', 'honey', 'biscuit'], dislikes: ['carrot', 'chicken'],
     lines: {
       greet: ['Yo, Lara! Miss me? Don’t answer. I can tell.', 'The strongest has arrived. You may wag now.', 'Relax, kiddo. Nothing touches you while I’m standing here.', 'There’s my favourite student. Shortest, fluffiest, no homework.'],
@@ -99,6 +99,7 @@ export const VISITORS = {
     name: 'Mahito', zone: 'park', hours: [14 * 60, 21 * 60], spot: [280, 720], size: 1.9,
     portrait: 'visitors/friend58_mahito', head: 'visitors/head_mahito', bubble: '#e9f5e6',
     sprites: { idle: 'visitors/mahito_smirk', sulk: 'visitors/mahito_sulk', shy: 'visitors/mahito_shy', surprised: 'visitors/mahito_surprised', liked: 'visitors/mahito_liked', disliked: 'visitors/mahito_disliked', sit: 'visitors/mahito_sit', wave: 'visitors/mahito_laugh', celebrate: 'visitors/mahito_laugh', gift: 'visitors/mahito_offer_gift', plush: 'visitors/mahito_hold_plush' },
+    play: { kind: 'string', label: 'Follow the string', icon: '🧵' },
     likes: ['berries', 'pumpkin', 'bone'], dislikes: ['rice', 'water'],
     lines: {
       greet: ['Hee hee. There you are. I felt your soul coming.', 'Little one! Come closer. I only want to look.', 'My favourite little puppet. Sit. …Oh, you listened!'],
@@ -110,6 +111,8 @@ export const VISITORS = {
       ok: ['Hm. Plain. I’ll twist it into something fun.', 'A present. What a strange habit. Thank you, little one.'],
       disliked: ['Dull shape. Did your Daddy pick it? Hee hee.', 'Ew. Even I can’t squish that into something fun.'],
       giftAgain: ['Only one a day? Rules are such ugly shapes. Boo.'],
+      playStart: ['Everyone has strings, little one. Pull that one.', 'I tied one to somebody. Sniff out who. Hee hee.'],
+      playAgain: ['The strings are resting. So are their owners. Tomorrow.'],
       bye: ['Bye bye, little one. Your strings go home with you.', 'Run along. I’ll be tugging on something. Hee hee.', 'Come back soon. My dolls here are so quiet.'],
       away: ['Mahito likes the park in the afternoon and evening.'],
       treat: ['No shape at all! Hee hee. You get me.', 'It could be anything. Like you, little one.'],
@@ -140,6 +143,7 @@ export const VISITORS = {
     name: 'Vox', zone: 'park', hours: [10 * 60, 17 * 60], spot: [503, 1280], size: 2.0,
     portrait: 'visitors/friend58_vox', head: 'visitors/head_vox', bubble: '#fff1dc',
     sprites: { idle: 'visitors/vox_smug', talk: 'visitors/vox_talk', shy: 'visitors/vox_shy', surprised: 'visitors/vox_surprised', liked: 'visitors/vox_liked', disliked: 'visitors/vox_disliked', sit: 'visitors/vox_sit', wave: 'visitors/vox_smug', celebrate: 'visitors/vox_shop', glitch: 'visitors/vox_glitch', annoyed: 'visitors/vox_angry' },
+    play: { kind: 'live', label: 'Lara Live', icon: '📺' },
     likes: ['honey', 'pupmilk', 'treats'], dislikes: ['flour', 'egg'],
     lines: {
       greet: ['Darling! My favourite guest star. Late, but I’ll allow it.', 'Lara Live starts in five! Smile, darling. Look expensive.', 'There’s my ratings gold. Sit. Sparkle. Say nothing.'],
@@ -149,6 +153,8 @@ export const VISITORS = {
       ok: ['Hm. Acceptable. We’ll fix it in the edit.', 'A gift? Naturally. Stars get gifts. Thank you.'],
       disliked: ['That? Darling, I’m a star, not a pantry.', 'Ahem. Bzzt. Cut that from the broadcast. Permanently.', 'What the hell, darling? On live television?!'],
       giftAgain: ['One gift per episode, darling. Save it for the sequel.'],
+      playStart: ['We’re live in three, two… Sit. Paw. Howl. Don’t blink.', 'Lara Live! Three cues, one star. Two, technically. Smile!'],
+      playAgain: ['One show a day, darling. Scarcity. It’s called business.'],
       bye: ['And that’s a wrap, darling! Do like and subscribe.', 'Stay tuned, my dear. Same time tomorrow. Don’t be late.', 'Off you go. Don’t you dare appear on another channel.'],
       away: ['Vox does his show in the park in the daytime.'],
       treat: ['My own face. Edible. Darling, finally, good taste.', 'I’m delicious. I always suspected it. Thank you.'],
@@ -232,7 +238,7 @@ export const VISITORS = {
       surprised: 'visitors/smg4_surprised', liked: 'visitors/smg4_liked', disliked: 'visitors/smg4_disliked', play: 'visitors/smg4_play',
       throw: 'visitors/smg4_play', pet: 'visitors/smg4_pet', sit: 'visitors/smg4_sit', sleepy: 'visitors/smg4_sleepy', bye: 'visitors/smg4_bye',
       film: 'visitors/smg4_film', filmLow: 'visitors/smg4_film_low', startled: 'visitors/smg4_startled', edit: 'visitors/smg4_edit' },
-    play: { kind: 'orb', label: 'Take two!' },
+    play: { kind: 'orb', label: 'Take two!', icon: '🔮' },
     likes: ['biscuit', 'berries', 'treats'], dislikes: ['carrot', 'flour'],
     lines: {
       greet: ['Lara! Don’t move. Perfect lighting. Aaand… you moved.', 'Oh, hey! You’re in the shot. Stay in the shot.', 'Rolling! Act natural, legend. No, not that natural.', 'Mario’s busy. Spaghetti. Don’t ask. Anyway, hi!'],

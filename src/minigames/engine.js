@@ -2,7 +2,7 @@
 // recipe's steps) one step at a time: tip card with a ghost hand, "Ready? Go!", the step's mechanic, praise + combo
 // for every hit, Skip and Retry buttons, then the results banner with 1–3 stars. There is no game over.
 // A `quick: true` game (one touch at the bakery) has a shorter tip card and no results banner: whoever started it says how it went.
-// A `walkOff: true` game (a circus act) ends at once when Daddy taps Skip, with no result. A stage may have a picture behind it and a friend on it (stageGuest.js).
+// A `walkOff: true` game (a circus act, a friend's own game) ends at once when Daddy taps Skip, with no result. A stage may have a picture behind it and a friend on it (stageGuest.js).
 // startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }), guest + lines (the friend on the stage and what they say) }).
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
@@ -13,6 +13,7 @@ import { windows, scoreOf, mean, starsFor, tierFor } from './rating.js';
 import { makeMinigameTextures, ghostHand } from './stage.js';
 import { StageGuest, stagePicture } from './stageGuest.js';
 import { StageLara } from './stageLara.js';
+import { StageMeter } from './stageMeter.js';
 import { StageWindow } from './stageWindow.js';
 import { MECHANICS } from './mechanics/index.js';
 
@@ -84,6 +85,7 @@ export class MinigameScene extends Phaser.Scene {
     this.her = this.def.stage?.lara ? new StageLara(this, this.def.stage.lara) : null;
     this.kept = [];
     this.guest = this.opts.guest ? new StageGuest(this, this.opts.guest, this.def.stage.guest, this.opts.lines) : null;
+    this.meter = this.def.stage?.meter ? new StageMeter(this, this.def.stage.meter) : null;
     this.makeButtons(a.y + s / 2 + 106);
     this.fb = new Feedback(this);
     this.api = this.makeApi();
@@ -209,6 +211,8 @@ export class MinigameScene extends Phaser.Scene {
     this.fb.mark(tier, { x: spot.x, y: spot.y });
     this.window.flash(tier !== 'almost');
     this.her?.react(tier, this.mech?.holdsLara, this.mech?.reactMs);
+    this.guest?.answer(tier);
+    this.meter?.hit(tier);
     navigator.vibrate?.(tier === 'perfect' ? 18 : 8);
   }
 

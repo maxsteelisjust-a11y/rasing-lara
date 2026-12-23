@@ -235,8 +235,8 @@ try {
   const full = { ...met, points: 100, quest: 4, scenes: [2, 4, 6] };
   const v33 = await boot({ ...v11, version: 33, daddy: { ...v11.daddy, giftDay: 999 }, friends: { gojo: full, vox: { ...full, quest: 3 } } });
   assert.deepEqual([v33.version, v33.stories, v33.daddy.coins, v33.friends.gojo.points, v33.friends.gojo.quest, v33.friends.vox.quest], [34, { day: 0, seen: [] }, 321, 100, 4, 3], 'v33 upgraded, nothing lost');
-  const torn = await boot({ ...v11, version: 34, stories: { day: 'x', seen: ['gojo_quiet', 'nobody', 'gojo_quiet'] } });
-  assert.deepEqual(torn.stories, { day: 0, seen: ['gojo_quiet'] }, 'broken scene entries repaired');
+  const mended = await boot({ ...v11, version: 34, stories: { day: 'x', seen: ['gojo_quiet', 'nobody', 'gojo_quiet'] } });
+  assert.deepEqual(mended.stories, { day: 0, seen: ['gojo_quiet'] }, 'broken scene entries repaired');
 
   assert.deepEqual(errors, [], 'no console errors');
   console.log('Save migration test passed');

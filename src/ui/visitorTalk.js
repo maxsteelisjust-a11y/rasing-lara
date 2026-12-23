@@ -8,6 +8,7 @@ import { scenes } from '../core/scenes.js';
 import { fridge } from '../systems/fridge.js';
 import { friends } from '../systems/friends.js';
 import { battles } from '../systems/battles.js';
+import { playGame } from '../systems/playShow.js';
 import { VISITORS, FRIENDSHIP, MOODS } from '../data/visitors.js';
 import { LESSON, FOE_HEARTS } from '../data/duelFoes.js';
 import { MENU } from '../data/duels.js';
@@ -118,7 +119,7 @@ async function talk(id) {
       const options = [
         { id: 'chat', label: '💬 Chat', off: friends.of(id).talkDay === state.clock.day },
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
-        v.play && { id: 'play', label: `🔮 ${v.play.label}`, off: !friends.canPlay(id) },
+        v.play && { id: 'play', label: `${v.play.icon} ${v.play.label}`, off: !friends.canPlay(id) },
         battles.ids().includes(id) && battleOption(id),
         q && { id: 'quest', label: `📜 ${q.title}`, note: qs === 'new' ? 'New!' : qs === 'ready' ? 'Done!' : 'In progress', hot: qs !== 'active' },
         { id: 'bye', label: '👋 Bye' },
@@ -151,12 +152,15 @@ async function talk(id) {
         if (!friends.canPlay(id)) { await say([friends.line(id, 'playAgain')], MOODS.playAgain); continue; }
         await say([friends.line(id, 'playStart')], MOODS.playStart);
         closePanel();
-        await room?.visitors.playOrb(id);
-        const s = friends.played(id);
+        const orb = v.play.kind === 'orb', r = orb ? null : await playGame(id);
+        if (orb) await room?.visitors.playOrb(id);
+        else if (r?.end) await room?.meetings.stage(r.end.id, { who: id, steps: r.end.steps }, () => {});   // who was on the string
+        const s = orb ? friends.played(id) : r?.scenes || [];
         hold(true);
         panelFor(id);
+        if (!orb && !r) continue;   // she walked off
         room?.visitors.pose(id, 'playDone', 2400);
-        await say([friends.line(id, 'playDone')], MOODS.playDone);
+        await say([r?.last || friends.line(id, 'playDone')], MOODS.playDone);
         if (await scenesOf(id, s)) return;
       }
       if (pick === 'battle') {

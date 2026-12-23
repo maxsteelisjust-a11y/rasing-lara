@@ -1,5 +1,6 @@
 // A friend on the minigame stage (the circus acts, data/acts.js): stands in the play area, changes pose and says things in a speech bubble. Also the room
-// picture behind such a stage. spec = the game's stage.guest: { at: [x, y] of the feet, h (share of the area, standing), rest: usual pose, bubble: [x, y] }.
+// picture behind such a stage. spec = the game's stage.guest: { at: [x, y] of the feet, h (share of the area, standing), rest: usual pose, bubble: [x, y],
+// hit / miss: the picture they answer a hit or a miss with (optional: the circus acts' own mechanics do that themselves) }.
 import { VISITORS } from '../data/visitors.js';
 import { text } from './feedback.js';
 
@@ -35,6 +36,14 @@ export class StageGuest {
     if (!ms) return;
     sc.tweens.add({ targets: this.img, y: this.at.y - 14, duration: 110, yoyo: true, ease: 'Quad.easeOut' });
     this.back = sc.time.delayedCall(ms, () => this.pose(this.spec.rest, 0));
+  }
+
+  /** Their answer to a hit, if the stage gives them one (`hit` / `miss` in the spec): a picture and, now and then, a line. */
+  answer(tier) {
+    const good = tier !== 'almost';
+    if (!this.spec.hit) return;
+    this.pose(good ? this.spec.hit : this.spec.miss, 900);
+    this.say(good ? 'good' : 'miss', { calm: good });
   }
 
   /** Say a line from a pool, never the same one twice running. calm = skip it while an earlier line is still up. */

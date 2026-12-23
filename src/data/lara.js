@@ -62,6 +62,7 @@ export const SPOTS = {
   look:  { seat: [0.31, 0.7, 0.15] },
   happy: { tummy: [0.54, 0.83, 0.12] },
   shake: { back: [0.31, 0.72, 0.14] },
+  howl:  { song: [0.62, 0.65, 0.13] },
 };
 // Her face (eyes, nose, mouth) as [x, y, half width, half height], shares of the picture, where the brow line does not say it well enough (stageLara.js).
 export const FACES = { paw: [0.58, 0.34, 0.19, 0.11] };

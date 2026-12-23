@@ -1,0 +1,74 @@
+// The friends' own little games behind their play button (docs/FRIENDS_PLAN.md §3), once a game day like Gojo's orb: friendship only, no coins. Runner: systems/playShow.js,
+// started from the talk (ui/visitorTalk.js). A visitor points at one with `play: { kind }` (data/visitors.js). Each: who, game = a minigame (fields: data/minigames.js) with
+// the friend on the stage: stage.guest adds hit / miss = the picture they show after a hit or a miss (their `good` / `miss` line comes with it), stage.meter = { label, at } a big
+// number that hits push up. lines = what they say, a pool per moment. Then either last = their last word by stars, or ends = what the game leads to, one after another by
+// day: steps (data/meetings.js) played in the park and `last`, said after them.
+
+const STEP = 0.045;   // length between the points a string is handed over as (area shares): a little more than the gap between two dots (mechanics/trace.js)
+
+/** A smooth string through a few points (Catmull-Rom), as evenly spaced points for a trace step. */
+function string(...pts) {
+  const out = [pts[0]], at = (i) => pts[Math.min(pts.length - 1, Math.max(0, i))];
+  let last = pts[0], run = 0;
+  for (let i = 0; i < pts.length - 1; i++) for (let k = 1; k <= 60; k++) {
+    const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)], t = k / 60;
+    const p = [0, 1].map((n) => 0.5 * (2 * b[n] + (c[n] - a[n]) * t + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * t * t + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * t * t * t));
+    run += Math.hypot(p[0] - last[0], p[1] - last[1]);
+    last = p;
+    if (run >= STEP) { out.push(p); run = 0; }
+  }
+  return out;
+}
+
+const MAHITO = [280, 720], BY_MAHITO = [410, 780];
+const he = (name) => ({ sprite: { actor: 'mahito', name } });
+
+export const PLAY_GAMES = {
+  // Mahito ties an invisible string to someone; Lara sniffs out who is on the other end. Three strings, each more tangled.
+  string: {
+    who: 'mahito',
+    game: {
+      title: 'Follow the string', walkOff: true,
+      stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.6 }, back: 'ui/mg_bg_park', guest: { at: [0.85, 0.985], h: 0.36, rest: 'idle', bubble: [0.68, 0.1], hit: 'wave', miss: 'sulk' } },
+      steps: [
+        { mechanic: 'trace', title: 'A loose string', tip: 'Follow it with your finger, arrow to star', pose: 'sniff', glint: 'magic_twinkle',
+          paths: [string([0.12, 0.6], [0.28, 0.4], [0.46, 0.56], [0.64, 0.38], [0.86, 0.46])] },
+        { mechanic: 'trace', title: 'Somebody pulled', tip: 'Go round the loop, don’t cut it short', pose: 'sniff', glint: 'magic_twinkle',
+          paths: [string([0.12, 0.38], [0.36, 0.56], [0.58, 0.5], [0.54, 0.3], [0.38, 0.32], [0.4, 0.52], [0.62, 0.6], [0.88, 0.4])] },
+        { mechanic: 'trace', title: 'A proper knot', tip: 'Two loops! Keep your nose on the string', pose: 'sniff', glint: 'magic_twinkle',
+          paths: [string([0.12, 0.62], [0.3, 0.6], [0.42, 0.42], [0.3, 0.28], [0.18, 0.4], [0.32, 0.56], [0.56, 0.6], [0.72, 0.44], [0.62, 0.28], [0.5, 0.4], [0.64, 0.54], [0.88, 0.5])] },
+      ],
+    },
+    lines: {
+      good: ['Ooh. Good nose. Closer. Closer…', 'Yes. Pull. Somebody just twitched.', 'You feel it too? How delightful.'],
+      miss: ['Careful. That was somebody’s Tuesday.', 'You dropped it. Now they’re limping. Hee hee.'],
+    },
+    ends: [
+      { id: 'sock', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { lara: 'sniff', ms: 800, line: 'Sniff… sniff!' }, { mime: 'mahito', show: '🧵 ➡️ 🧦', ms: 1700 }, he('wave'), { lara: 'happy', ms: 700, line: 'Daddy’s sock!' }],
+        last: '[happy] Your Daddy’s sock. Such a loud little soul.' },
+      { id: 'goose', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { actor: 'goose', sprite: 'honk', at: [575, 800] }, { shout: 'HONK.', sub: '[it was holding the other end]', ms: 1600 }, he('surprised'), { sprite: { actor: 'goose', name: 'waddle' } }, { leave: 'goose', to: [790, 820] }],
+        last: '[happy] Hee hee. The goose. I would NOT pull that again.' },
+      { id: 'himself', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { lara: 'sniff', ms: 800, line: 'Sniff?' }, { walk: [385, 770] }, { mime: 'mahito', show: '🧵 ➡️ ❓', ms: 1500 }, he('surprised'), { lara: 'happy', ms: 700, line: 'Found you!' }],
+        last: '[surprised] It’s tied to ME? Who did that? …Don’t look at it.' },
+    ],
+  },
+
+  // Vox puts Lara on air: Sit, Paw, Howl on cue. Hits push the ratings up, misses make him glitch.
+  live: {
+    who: 'vox',
+    game: {
+      title: 'Lara Live', walkOff: true,
+      stage: { lara: { pose: 'look', at: [0.69, 0.97], h: 0.5 }, back: 'ui/mg_bg_park', guest: { at: [0.2, 0.97], h: 0.52, rest: 'talk', bubble: [0.28, 0.1], hit: 'liked', miss: 'glitch' }, meter: { label: 'RATINGS', at: [0.76, 0.1] } },
+      steps: [
+        { mechanic: 'ring', title: 'Cue: Sit!', tip: 'We’re on air! Tap when the ring closes', count: 3, ms: 1500, spot: 'seat', size: 0.09, onLara: true, pose: 'look' },
+        { mechanic: 'ring', title: 'Cue: Paw!', tip: 'Camera two! Tap when the ring meets her paw', count: 3, ms: 1400, spot: 'paw', size: 0.072, onLara: true, pose: 'paw' },
+        { mechanic: 'ring', title: 'Cue: Howl!', tip: 'The big finish! Tap when the ring closes', count: 3, ms: 1300, spot: 'song', size: 0.09, onLara: true, pose: 'howl' },
+      ],
+    },
+    lines: {
+      good: ['Yes! The numbers! Look at my numbers!', 'Flawless, darling. I taught you that.', 'Hold it… beautiful. Sell it!', 'They’re weeping at home. I can feel it.'],
+      miss: ['Bzzt! Technical. Technical! Keep smiling!', 'Cut to me. CUT TO ME! Damn it.', '…And we’ll fix that in the edit.'],
+    },
+    last: { 1: '[annoyed] We’ll blame the weather, darling.', 2: 'Decent. For daytime.', 3: '[happy] Record ratings! I’m a genius.' },
+  },
+};

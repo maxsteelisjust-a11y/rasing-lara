@@ -46,6 +46,7 @@ const { FURNITURE } = await load('src/data/furniture.js');
 const { SKILLS, TIERS } = await load('src/data/skills.js');
 const { ECONOMY } = await load('src/data/economy.js');
 const { ACTS } = await load('src/data/acts.js');
+const { PLAY_GAMES } = await load('src/data/playGames.js');
 const { NEXT, NEXT_RULES } = await load('src/data/nextSteps.js');
 const { TREATS } = await load('src/data/ring.js');
 const { CRAFTS, CRAFTER, SHOP_TEXT } = await load('src/data/shops.js');
@@ -307,6 +308,17 @@ for (const [id, s] of Object.entries(BIG_SCENES)) {
   if (bubbles > (s.hearts === 8 ? 4 : 6)) err(`big scene ${id}: ${bubbles} bubbles are too many`);
 }
 
+// The friends' own games (data/playGames.js): known mechanics, pictures, short lines that leak nobody, an ending for every result.
+for (const [vid, v] of liveEntries(VISITORS)) if (v.play && v.play.kind !== 'orb' && PLAY_GAMES[v.play.kind]?.who !== vid) err(`visitor ${vid} plays "${v.play.kind}", which is not their game`);
+for (const [id, p] of Object.entries(PLAY_GAMES)) {
+  const from = `play game ${id}`, { stage } = p.game, said = [...Object.values(p.lines).flat(), ...(p.ends ? p.ends.map((e) => e.last) : Object.values(p.last))];
+  for (const k of ['back', 'picture']) if (stage[k]) art(from, stage[k]);
+  for (const k of ['rest', 'hit', 'miss']) if (!VISITORS[p.who].sprites[stage.guest[k]]) err(`${from}: ${p.who} has no picture "${stage.guest[k]}"`);
+  if (!p.ends && ![1, 2, 3].every((n) => p.last[n])) err(`${from}: needs a last word for 1, 2 and 3 stars`);
+  for (const l of said) if (wordCount((l.text ?? l).replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${l.text ?? l}"`);
+  for (const pool of ['playStart', 'playAgain']) if (!VISITORS[p.who].lines[pool]?.length) err(`visitor ${p.who} has a game but no "${pool}" line`);
+  leaks(from, p.who, said);
+}
 // Circus acts: a friend with a guest rule, known mechanics and cheats, all pictures there, short lines that name nobody she may not know.
 for (const [id, act] of Object.entries(ACTS)) {
   const from = `act ${id}`, { stage, steps } = act.game;

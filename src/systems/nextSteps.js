@@ -3,6 +3,7 @@ import { state } from '../core/state.js';
 import { NEXT } from '../data/nextSteps.js';
 import { VISITORS } from '../data/visitors.js';
 import { friends } from './friends.js';
+import { bigScenes } from './bigScenes.js';
 import { places } from './places.js';
 import { skills } from './skills.js';
 import { cups } from './cups.js';
@@ -20,6 +21,8 @@ const is = {   // one per NEXT_RULES
   open: (place) => places.open(place),
   cup: (id) => Object.keys(state.cups).some((skill) => cups.won(skill, id)),
   puppets: (n) => state.puppets.count >= n,
+  close: (yes) => bigScenes.asking() === yes,
+  big: (yes) => bigScenes.any() === yes,
   quest: ([who, n]) => (state.friends[who]?.quest || 0) >= n,
   asked: (id) => Object.keys(VISITORS).some((who) => state.friends[who]?.questOn && friends.next(who)?.id === id),
 };
