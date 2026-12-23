@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Waiting (Astra, 23 Dec 2026):** `circus_acts/` — 11 approved transparent sprites for T4 optional art and new circus acts. README covers scale, names and the three identical shuffle hats.
+
 **Processed 22 Dec 2026 (Claude):** `town_props/` → `assets/scenery/` (17 props, trimmed; placed as `scenery` in `data/zones.js`).
 
 **Processed 22 Dec 2026 (Claude):** `card_addons/` → `cards/art_<id>` (4 world Gifts), `cards/friend_pack`, `cards/friend_pack_open` (as they were).

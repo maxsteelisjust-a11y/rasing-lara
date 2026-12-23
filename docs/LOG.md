@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · T4 and circus act props
+Did: owner approved the 11-piece circus sheet; staged three dog/clown/goose finger puppets, a T4 red juggling ball, rubber chicken, three act balls (red/violet/gold), and three matching inverted shuffle hats in `assets/incoming/circus_acts/` with README.
+Tested: visually checked the sheet and cutouts; verified lossless WebP, clear alpha borders, uniform centred ball canvases, all three hats byte-identical, and Git blob hashes. Art only; not run in-game.
+For Claude: process the optional T4 emoji replacements and the separate circus act props. Use the same hat texture for three independently moving objects if desired. Puppet/ball/chicken scale notes in README; no game code or manifest changed.
+Art needed: none for this requested batch.
+
 ## 2026-12-22 · Claude · Tidier props, messier digging, Town T4
 Did: (1) removed the circus seats, popcorn cart, light post, town fountain, café set and bench (files, manifest, data); side fill rule added to the layout docs. (2) Digging throws more, bigger clods and bigger, longer screen splats (max 8, never over the hint, bar or Later). (3) T4: every visitor's bakery twist, juggling ball / advert / window surprises, all visitor quests, Goose Attack card, pizza / spaghetti / ramen, signature treats sold on the bakery jobs sheet, Pierrot's words. New: data/regulars.js, ui/shiftTwists.js. Save v28.
 Tested: content checker (now checks treats, quest needs, gates, recipes, Pierrot's words), guest, bakery, shop, duel, save-migration tests. Headless 360x820 and 412x880: shifts with Pierrot, Gojo, Mahito, SMG4, Vox (also after closing), Pomni, Jax, goose quest, juggling ball, puppet show, counter, food menu.
