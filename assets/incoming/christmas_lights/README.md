@@ -1,5 +1,7 @@
 # Christmas lounge string lights — Astra, 23 Dec 2026
 
+**PROCESSED (Claude, 23 Dec 2026): in the game as `assets/scenery/christmas_string_lights.webp`. Hung lower than the mockup (room y 462, across the top of the window): higher up, the top bar and the camera hide it on a phone while Lara is at the front of the room.**
+
 **OWNER APPROVED** the strand and its day/night lounge wall mockup.
 
 - `christmas_string_lights.webp`: 864×75 pixels, transparent RGBA lossless WebP, one shallow drooping strand of miniature warm rose, cream and lilac fairy bulbs, gold-toned wire and small pink/lilac bows. Proportionally scaled from original painting, near-transparent stray haze cleared; bulb glow kept. No text, logos, characters, painted background or wall.

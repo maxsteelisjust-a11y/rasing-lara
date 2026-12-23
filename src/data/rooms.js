@@ -9,6 +9,7 @@
 //   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share. label = its own tab name in Decorate.
 //   type 'friend' = a Friends' corner: empty until Daddy puts a friend's present there (no default).
 // scenery: [{ img, x, y, size, flip }] non-tappable decor that only dresses edges and corners (not in Decorate): x, y = middle of its bottom edge, size = height next to Lara there, unless = a slot: gone while something stands in it.
+// walls: [{ img, x, y, w, season }] decorations hung on the wall (middle + width) while that season is on; part of the picture, never tappable.
 // favourites: [{ x, y, poses }] places she likes to trot to and rest at (rug, window, sunbeam, flowers), unless = as in scenery; beams: soft sunbeams by day { x, y, w, h, angle, alpha }.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
 // (a door with `mark: true` also draws a glowing arch outline, for an archway the art barely shows)
@@ -83,6 +84,7 @@ const HOUSE_ROOMS = {
       friend_right: { type: 'friend', label: 'Right corner', x: 562, y: 1318 },
     },
     lanterns: [{ x: 114, y: 530, r: 58 }, { x: 600, y: 530, r: 58 }],
+    walls: [{ img: 'scenery/christmas_string_lights', x: 360, y: 462, w: 576, season: 'christmas' }],   // fairy lights across the top of the window (any higher and the top bar hides them on a phone)
     floor: { left: 30, right: 690, top: 840, bottom: 1340 },
     depth: { top: 780, topScale: 0.58, bottom: 1340, bottomScale: 1 },
     home: { x: 360, y: 1170 },

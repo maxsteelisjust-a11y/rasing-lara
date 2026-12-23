@@ -32,7 +32,7 @@ function bigScene(id) {
 export function friendsPage(el) {
   el.innerHTML = `<h3>💌 Lara’s friends</h3>${liveEntries(VISITORS).map(([id, v]) => {
     const f = friends.of(id), h = friends.hearts(id), q = friends.quest(id), qs = friends.questState(id);
-    const { hours } = homeOf(id), where = `${ROOMS[v.zone]?.name || v.zone} · ${time(hours[0])}–${time(hours[1])}`;
+    const { zone, hours } = homeOf(id), where = `${ROOMS[zone]?.name || zone} · ${time(hours[0])}–${time(hours[1])}`;
     const starts = f.met && f.from > state.clock.day ? '<p>Visits from tomorrow ✨</p>' : '';
     if (!f.met) return `<div class="scrap friend unmet${v.locked ? ' locked' : ''}"><img src="${url(face(v, 'neutral'))}" alt=""><div><h3>${v.locked ? '???' : v.name}</h3><p>Not met yet</p><p class="hint">${meetings.hintFor(id) || `Comes to the ${where}`}</p></div></div>`;
     const loves = Object.entries(f.given).filter(([, k]) => k === 'liked').map(([food]) => FOODS[food]?.name).filter(Boolean);
@@ -40,7 +40,7 @@ export function friendsPage(el) {
       <div><h3>${v.name}</h3>
         <p class="hearts">${'♥'.repeat(h)}<s>${'♥'.repeat(FRIENDSHIP.max - h)}</s> <small>${h}/${FRIENDSHIP.max}</small></p>
         <i class="bar"><u style="width:${Math.round(friends.toNext(id) * 100)}%"></u></i>
-        <p>${where}</p>${v.den && places.open(v.den.zone) ? `<p>At home: ${ROOMS[v.den.zone].name} (Map)</p>` : ''}${starts}
+        <p>${where}</p>${v.den && zone !== v.den.zone && places.open(v.den.zone) ? `<p>At home: ${ROOMS[v.den.zone].name} (Map)</p>` : ''}${starts}
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
         ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>`
           : `<p class="quest">📜 ${waits(v, f) ? meetings.hintFor(id) : friends.held(id) || 'All quests done for now ✨'}</p>`}

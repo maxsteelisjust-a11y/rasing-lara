@@ -22,7 +22,7 @@ const reset = (hearts, day = 20) => {
   state.bakery.stars = 5; state.bakery.shifts = 9;
   for (const id of SEVEN) Object.assign(friends.of(id), { met: true, points: hearts * FRIENDSHIP.perHeart, quest: chain(id) - 1, scenes: [2, 4, 6] });
 };
-assert.deepEqual(Object.keys(CLOSE_QUESTS).sort(), [...SEVEN].sort(), 'all seven have a quest');
+assert.deepEqual(Object.keys(CLOSE_QUESTS).sort(), [...SEVEN, 'grinch'].sort(), 'all seven have a quest, and the Grinch his (tools/test_christmas.mjs)');
 
 // 1. The 6-heart quest is the last of the chain (a save remembers a number), pays coins and friendship only, and waits for 6 hearts.
 for (const id of SEVEN) {

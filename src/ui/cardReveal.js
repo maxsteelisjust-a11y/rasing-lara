@@ -41,7 +41,7 @@ function show(finds) {
     draw(el, list[i]);
   };
   el.addEventListener('click', (e) => {
-    if (el.dataset.busy) return;
+    if (el.dataset.busy || i >= list.length) return;   // a second tap while the last page fades out
     if (list[i].kind === 'wrapper') return tear(el, next);
     if (list[i].kind !== 'packEnd') return next();
     const act = e.target.closest('[data-act]')?.dataset.act;           // the last page of a pack has buttons, so a stray tap does nothing

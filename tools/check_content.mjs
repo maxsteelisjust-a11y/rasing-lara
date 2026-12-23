@@ -396,9 +396,10 @@ for (const [id, b] of Object.entries(BLOOPERS)) {
   for (const d of b.did || []) if (!KEPT.includes(d)) err(`blooper ${id}: "${d}" is not a memory the game keeps`);
   leaks(`blooper ${id}`, 'smg4', [b.text]);
 }
-for (const [id, p] of Object.entries(PLAY_GAMES)) if (p.place) { point(`play game ${id}`, 'place', ZONES, p.place.zone, true); art(`play game ${id}`, p.place.back); if (wordCount(p.place.words) > 12) err(`play game ${id}: over 12 words: "${p.place.words}"`); }
-for (const [vid, v] of Object.entries(VISITORS)) if (v.den) { point(`visitor ${vid}`, 'den', ZONES, v.den.zone, true); if (!ZONES[v.den.zone]?.opens?.quest) err(`visitor ${vid}: their own place must open with a quest`); }
-for (const [zid, z] of Object.entries(ZONES)) if (z.opens?.quest && !Object.values(VISITORS).some((v) => v.quests?.some((q) => q.id === z.opens.quest))) err(`zone ${zid} opens with "${z.opens.quest}", which is no quest`);
+for (const [id, p] of Object.entries(PLAY_GAMES)) if (p.place) { point(`play game ${id}`, 'place', ZONES, p.place.zone, true); art(`play game ${id}`, p.place.back || p.place.picture); if (wordCount(p.place.words) > 12) err(`play game ${id}: over 12 words: "${p.place.words}"`); }
+for (const [vid, v] of Object.entries(VISITORS)) if (v.den) { point(`visitor ${vid}`, 'den', ZONES, v.den.zone, true); const o = ZONES[v.den.zone]?.opens, way = o?.place ? ZONES[o.place]?.opens : o; if (!way?.quest && !way?.asked) err(`visitor ${vid}: their own place must open with a quest`); if (v.den.moves && !Object.values(VISITORS).some((o) => o.quests?.some((q) => q.id === v.den.moves))) err(`visitor ${vid}: moves house with "${v.den.moves}", which is no quest`); }
+for (const [zid, z] of Object.entries(ZONES)) for (const want of [z.opens?.quest, z.opens?.asked].filter(Boolean)) if (!Object.values(VISITORS).some((v) => v.quests?.some((q) => q.id === want))) err(`zone ${zid} opens with "${want}", which is no quest`);
+for (const [zid, z] of Object.entries(ROOMS)) { if (z.ambient?.snow && !ZONES[zid]) err(`${zid}: it never snows indoors`); for (const w of z.walls || []) art(`room ${zid} wall`, w.img); }
 // The friends' own games (data/playGames.js): known mechanics, pictures, short lines that leak nobody, an ending for every result.
 for (const [vid, v] of liveEntries(VISITORS)) if (v.play && v.play.kind !== 'orb' && PLAY_GAMES[v.play.kind]?.who !== vid) err(`visitor ${vid} plays "${v.play.kind}", which is not their game`);
 for (const [id, p] of Object.entries(PLAY_GAMES)) {
@@ -576,6 +577,8 @@ const { seasons } = await load('src/systems/seasons.js');
 const { SEASONS } = await load('src/data/seasons.js');
 for (const day of [new Date(2026, 5, 1), new Date(2026, SEASONS.christmas.from[0] - 1, SEASONS.christmas.from[1])]) for (const place of Object.keys(ROOMS)) {   // an ordinary day, and Christmas (the Grinch and Max stand elsewhere)
   seasons.today = () => day;
+  // somebody who moves house only stands there once they have asked her: look at their new home as it is then (every other place as before)
+  for (const [vid, v] of Object.entries(VISITORS)) { const at = v.quests?.findIndex((q) => q.id === v.den?.moves) ?? -1; if (at >= 0) state.friends[vid] = { quest: at, questOn: v.den.zone === place }; }
   const base = layoutProblems(manifest, place);
   for (const p of base) err(p);
   // every Decorate option, one slot at a time: only what that option newly breaks is reported

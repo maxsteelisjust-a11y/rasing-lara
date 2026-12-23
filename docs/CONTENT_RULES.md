@@ -26,7 +26,6 @@ an id does not exist · live content points at off content · an item is used so
 ## 4. Waiting to come online
 | What | State | Turn on when |
 |---|---|---|
-| The quest "One guest" (`grinch_guest` in `src/data/visitors.js`) | **written, `off: true`** | the snowy mountain is a zone (REFINE_PLAN step 1b): then also a `found` scene |
 | Seeds, forage finds, `items/` pictures | already found or stored | garden, crafting or shop exists |
 
 ## 5. Odd item uses found on the first pass (22 Dec 2026, for the owner; nothing was changed)

@@ -17,6 +17,7 @@
 //   { goose: n } shifts with the goose barked off | { craft: n } things reshaped | { visit: place } go there, a zone or a room of the house (plays `found`).
 //   { act: n, game (data/acts.js id), stars } n shows of that circus act with at least so many stars.
 //   den = their own place, once it is open (data/zones.js `opens`): { zone, spot, hours }; they are not there while they are in town.
+//   den: moves = a quest id; once it has been asked for they live there and no longer come to the usual spot (season days aside).
 //   festive = where they stand and what they wear while a season is on: { season (data/seasons.js), hours, spot, look: a sprite } (systems/stands.js).
 //   loner = keeps out of big groups: never at movie night or the picnic, no house piece or costume as a present, no present of theirs to steal (the Grinch and Max).
 //   gate = what it waits for before it is offered ({ hearts, day (from this game day), hired (she works at the bakery), earned (they come to town), met (another visitor) }).
@@ -384,6 +385,7 @@ export const VISITORS = {
   grinch: {
     name: 'The Grinch', zone: 'park', hours: [22 * 60, 24 * 60], spot: [503, 1280], size: 2.0, fixedSize: true, loner: true,
     festive: { season: 'christmas', hours: [19 * 60, 24 * 60], spot: [115, 1015], look: 'santa' },
+    den: { zone: 'grinch_den', spot: [180, 1110], hours: [360, 1440], moves: 'grinch_guest' },
     portrait: 'visitors/friend58_grinch', head: 'visitors/head_grinch', bubble: '#e3f5e1',
     sprites: {
       idle: 'visitors/grinch', talk: 'visitors/grinch_talk', celebrate: 'visitors/grinch_celebrate', annoyed: 'visitors/grinch_annoyed', laugh: 'visitors/grinch_laugh',
@@ -406,7 +408,7 @@ export const VISITORS = {
       disliked: ['Hell no. Too sweet. Take it away.', 'Ugh. That tastes like a damn greeting card.'],
       giftAgain: ['One gift a day, pup. I need time to be suspicious.'],
       bye: ['Go. Shoo. …Come back, though. Quietly.', 'Bye, pup. Avoid cheerful people. It’s catching.', 'Leave. Max is getting attached. Only Max.'],
-      away: ['The Grinch visits the park in the evening, with Max.'],
+      away: ['The Grinch is with Max, at home or in the park.'],
     },
     hearts: {
       2: { lines: ['Fine. I’m interested. A little. Don’t touch the sack.', '…What sack? There is no sack.'] },
@@ -428,17 +430,12 @@ export const VISITORS = {
         need: { give: 'biscuit' }, hint: 'Bring the Grinch a bone biscuit (buy one at the fridge Market).',
         done: ['A biscuit! Max, look. …I never said “look”.', 'He’s giving you his sock. It was my sock. I’m furious.'],
         reward: { points: 10, toy: 'chewed_sock' } },
-      // The 6-heart quest. OFF until the snowy mountain is in the game (docs/REFINE_PLAN.md step 1b): it then needs that zone and a `found` scene (data/closeScenes.js). Until then his 8 and 10 heart scenes only wait for hearts.
-      { id: 'grinch_guest', off: true, title: 'One guest', gate: { hearts: 6 },
-        ask: ['I allow one guest a year. Congratulations. It’s exhausting.', 'My mountain. Bring Max’s good stick. And no singing.'],
-        need: { visit: 'grinch_ledge' }, hint: 'Visit the Grinch on his mountain (Map).',
-        done: ['You came. You sat. You left hair. Fine.', '[shy] Same guest next year. I hate paperwork.'],
-        reward: { points: 10, coins: 40 } },
     ],
   },
   max: {
     name: 'Max', zone: 'park', hours: [22 * 60, 24 * 60], spot: [384, 1288], size: 1.25, fixedSize: true, loner: true,
     festive: { season: 'christmas', hours: [19 * 60, 24 * 60], spot: [240, 1035], look: 'antlers' },
+    den: { zone: 'grinch_den', spot: [545, 1070], hours: [360, 1440], moves: 'grinch_guest' },
     portrait: 'visitors/friend58_max', head: 'visitors/head_max', bubble: '#fff1d6',
     sprites: {
       idle: 'visitors/max', celebrate: 'visitors/max_happy', liked: 'visitors/max_happy', wave: 'visitors/max_happy', bye: 'visitors/max_happy', laugh: 'visitors/max_happy',

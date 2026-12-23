@@ -223,9 +223,9 @@ export const BIG_SCENES = {
     ],
   },
 
-  // The Grinch (and Max). The 8 plays where he stands in the park, the 10 on the lounge sofa.
+  // The Grinch (and Max). The 8 plays in his den on the mountain, the 10 on the lounge sofa.
   grinch_hat: {
-    who: 'grinch', hearts: 8, title: 'It’s a hat. Or a bowl.', note: 'The Grinch made Lara a present. By hand. It is a hat, or a bowl, and it is terrible. She loves it.',
+    who: 'grinch', hearts: 8, place: 'grinch_den', title: 'It’s a hat. Or a bowl.', note: 'The Grinch made Lara a present. By hand. It is a hat, or a bowl, and it is terrible. She loves it.',
     steps: [
       { walk: [270, 1200] },
       { actor: 'grinch', sprite: 'gift', at: [480, 1110] },

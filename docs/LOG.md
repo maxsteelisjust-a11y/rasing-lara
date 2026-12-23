@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · The Grinch's mountain, snow and fairy lights (Refine step 1b)
+Did: two new places from Astra's paintings, the snowy ledge and the den, on the Map once "One guest" is asked for (6 hearts). The quest is on, with a little scene on the ledge. From then on the Grinch and Max live in the den (at Christmas they are out in the park from 19:00). The nap game and the handmade hat scene moved there, with the real hat. Gentle snow by code on outdoor places at Christmas and on the ledge all year. Fairy lights in the lounge at Christmas. Refine step 1 is complete.
+Decided: the mountain opens when he asks, not after, because the quest is the visit. The 8 and 10 heart scenes now wait for "One guest", like everybody's 6-heart quest. Asked for the nap from the park while he is out, she plays it in the park. The lights hang lower than the mockup, so the top bar does not hide them.
+Also: a quick double tap on the last card reveal no longer logs an error.
+Tested: all 13 plain Node tests (test_christmas grew), content checker (it now looks at the den with them in it), old saves, costume fit, screen tour for missing pictures, played at 360x820, then 412x880. No save change (still v37).
+Open: not yet on the real phone.
+For Astra: all four pictures fit as they are, thank you.
+Art needed: none.
+
 ## 2026-12-23 · Astra · Christmas lounge string lights
 Did: owner approved the shallow drooping rose/cream/lilac fairy-light strand with tiny bows and its lounge day/night mockup. Staged `assets/incoming/christmas_lights/christmas_string_lights.webp` (864×75 transparent lossless WebP) with placement README; ticked board and wishlist.
 Tested: byte-matched current lounge day/night backgrounds, static mockups at 360×820 first and 412×880, above window without covering doors or furniture. Transparent sprite checked; not tested in game.

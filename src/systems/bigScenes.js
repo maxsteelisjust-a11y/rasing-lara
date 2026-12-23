@@ -17,8 +17,8 @@ const closeIds = Object.values(CLOSE_QUESTS).map((q) => q.id);
 export const bigScenes = {
   init() { bus.on('quest:done', ({ quest }) => { if (closeIds.includes(quest)) state.stories.day = state.clock.day; }); },
 
-  /** Is this friend's 6-heart quest done? (Somebody without one, the Grinch until his mountain is built, only needs the hearts.) */
-  close: (who) => !CLOSE_QUESTS[who] || questDone(who, CLOSE_QUESTS[who].id),
+  /** Is this friend's 6-heart quest done? */
+  close: (who) => questDone(who, CLOSE_QUESTS[who]?.id),
   seen: (id) => state.stories.seen.includes(id),
   /** A friend's next scene in order, whatever it still waits for (null = both played). */
   next(who) { return Object.keys(BIG_SCENES).filter((id) => BIG_SCENES[id].who === who && !this.seen(id)).sort((a, b) => BIG_SCENES[a].hearts - BIG_SCENES[b].hearts)[0] || null; },

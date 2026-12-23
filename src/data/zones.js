@@ -18,12 +18,15 @@
 //   scenery = props that fill the sides and middle ground, as in rooms.js (never tappable; keep the middle lane free, docs/ROOM_LAYOUT.md).
 //   signs = the bakery's things on the town street, lantern = the noodle lantern there; counter / work / duck = a shop she works in (all explained where they stand).
 //   map: false = not listed as a card on the Map (a Friends' place pin goes there).
+//   ambient: day / night = petals, motes, fireflies; snow: true = it snows here all year; seasonal = { season: 'snow' } = only while that season is on. Never snow indoors.
+//   opens also: asked: quest id (that quest has been accepted: an invitation).
 //   sky = { night, tint }: one fixed lighting instead of the day/night clock (the Moonlit Circus art is already lit; night only
 //     decides how much the lantern glows show).   exits other than left / right / down are tap-only: sign = where it floats,
 //     door = a doorway drawn in the art that can be tapped, spot = where she stands to go through.
 // Park art: portrait 1080×2400 shown 720×1600. Town path leaves left (y≈690), meadow path right (y≈690), the open back arch leads to the circus, the home path is at the bottom centre.
 // Town art: bakery left, Bow Shop middle, the shuttered third shop right; the path to the park leaves on the right, under the moon arch.
 import { OPENS_AT } from './noodleBar.js';
+import { FRIEND_ZONES } from './zonesFriends.js';   // the friends' own places and the Grinch's mountain
 
 export const ZONES = {
   park: {
@@ -173,7 +176,7 @@ export const ZONES = {
     depth: { top: 600, topScale: 0.6, bottom: 1400, bottomScale: 1 },
     home: { x: 360, y: 1150 },
     wider: 0.03,
-    ambient: { night: 'fireflies' },
+    ambient: { night: 'fireflies', seasonal: { christmas: 'snow' } },
     creek: {
       far: 692, near: 890, farX: [250, 470],     // she stays between the bridge posts, so none is ever drawn under her
       deck: [[692, 330, 395], [826, 265, 455], [890, 248, 472]],
@@ -221,7 +224,7 @@ export const ZONES = {
     depth: { top: 700, topScale: 0.66, bottom: 1400, bottomScale: 1 },
     home: { x: 360, y: 1150 },
     wider: 0.03,
-    ambient: { night: 'fireflies' },
+    ambient: { night: 'fireflies', seasonal: { christmas: 'snow' } },
     favourites: [
       { x: 180, y: 780, poses: ['look', 'tilt'] },          // by the painted cart
       { x: 580, y: 790, poses: ['sniff'] },                 // the flowers under the lantern
@@ -254,7 +257,7 @@ export const ZONES = {
     depth: { top: 700, topScale: 0.68, bottom: 1400, bottomScale: 1 },
     home: { x: 360, y: 1180 },
     wider: 0.03,
-    ambient: { night: 'fireflies' },
+    ambient: { night: 'fireflies', seasonal: { christmas: 'snow' } },
     scenery: [
       { img: 'scenery/gate_ticket_booth', x: 115, y: 930, size: 1.16 },
       { img: 'scenery/gate_balloon_stand', x: 615, y: 915, size: 1.25 },
@@ -302,66 +305,5 @@ export const ZONES = {
     },
   },
 
-  // ---- Friends' places (docs/FRIENDS_PLAN.md §4): each opens with its friend's 6-heart quest and is reached from the Map only (data/meetings.js HOMES). The friend stands there too (`den` in
-  // data/visitors.js). Everything in the pictures is painted scenery, the glowing orb by the academy door as well: the orb Gojo throws is his own (scenes/visitors.js).
-  gojo_academy: {
-    name: 'Gojo’s academy', icon: '🏯', map: false,
-    day: 'rooms/academy_day', night: 'rooms/academy_night',
-    light: 0xfffaf2,
-    opens: { quest: 'gojo_touch', text: 'he hasn’t invited her yet', appear: 'An invitation from Gojo! His academy is on the Map now.' },
-    slots: {},
-    lanterns: [{ x: 143, y: 528, r: 40 }, { x: 577, y: 528, r: 40 }, { x: 85, y: 718, r: 46 }, { x: 640, y: 718, r: 46 }],
-    floor: { left: 70, right: 650, top: 850, bottom: 1410 },
-    depth: { top: 830, topScale: 0.74, bottom: 1410, bottomScale: 1 },
-    home: { x: 390, y: 1200 },
-    wider: 0.03,
-    orbReach: { x: [330, 440], y: [220, 380] },   // a much longer throw than in the park
-    ambient: { day: 'petals', night: 'fireflies' },
-    favourites: [
-      { x: 360, y: 880, poses: ['look', 'tilt'] },          // before the doors
-      { x: 215, y: 1140, poses: ['sniff'] },                // the glowing crack in the path
-      { x: 570, y: 1180, poses: ['sniff', 'idle'] },        // the flowers
-    ],
-    exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
-  },
-  lara_live: {
-    name: 'Lara Live studio', icon: '📺', map: false,
-    day: 'rooms/lara_live', night: 'rooms/lara_live',
-    sky: { night: 0.4, tint: 0xffffff },
-    light: 0xe6dcf6,
-    opens: { quest: 'vox_dead_air', text: 'he hasn’t invited her yet', appear: 'An invitation from Vox! The Lara Live studio is on the Map now.' },
-    slots: {},
-    lanterns: [{ x: 162, y: 290, r: 34, soft: true }, { x: 282, y: 290, r: 34, soft: true }, { x: 438, y: 290, r: 34, soft: true }, { x: 556, y: 290, r: 34, soft: true }],
-    floor: { left: 60, right: 660, top: 860, bottom: 1410 },
-    depth: { top: 840, topScale: 0.76, bottom: 1410, bottomScale: 1 },
-    home: { x: 420, y: 1200 },
-    wider: 0.03,
-    ambient: {},
-    favourites: [
-      { x: 360, y: 880, poses: ['look', 'tilt'] },          // the swirl on the big screen
-      { x: 580, y: 930, poses: ['look', 'happy'] },         // the mirror
-      { x: 330, y: 1150, poses: ['bow', 'idle'] },
-    ],
-    exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
-  },
-  glitch_studio: {
-    name: 'SMG4’s Edit Bay', icon: '🎬', map: false,
-    day: 'rooms/edit_bay', night: 'rooms/edit_bay',
-    sky: { night: 0.4, tint: 0xffffff },
-    light: 0xdfe0fb,
-    opens: { quest: 'smg4_stunt', text: 'he hasn’t invited her yet', appear: 'An invitation from SMG4! His Edit Bay is on the Map now.' },
-    slots: {},
-    lanterns: [{ x: 126, y: 678, r: 54 }],
-    floor: { left: 60, right: 660, top: 880, bottom: 1410 },
-    depth: { top: 860, topScale: 0.76, bottom: 1410, bottomScale: 1 },
-    home: { x: 330, y: 1200 },
-    wider: 0.03,
-    ambient: {},
-    favourites: [
-      { x: 330, y: 900, poses: ['tilt', 'look'] },          // the duck on the screen
-      { x: 170, y: 960, poses: ['sniff'] },                 // the lamp's warm spot
-      { x: 380, y: 1160, poses: ['idle', 'happy'] },
-    ],
-    exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
-  },
+  ...FRIEND_ZONES,
 };

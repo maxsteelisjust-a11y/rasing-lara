@@ -17,10 +17,11 @@ export function stageOf(id) { const at = PLAY_GAMES[VISITORS[id].play?.kind]?.pl
 
 /** Resolves with { stars, scenes (heart scenes reached; a function when there is no minigame: it counts once the scene has played), last (their last word), end } or null when she walked off or it could not start. */
 export function playGame(id) {
-  const { kind } = VISITORS[id].play, p = PLAY_GAMES[kind], at = stageOf(id);
+  const { kind } = VISITORS[id].play, p = PLAY_GAMES[kind], moved = stageOf(id), at = moved?.zone === state.place ? moved : null;   // else they play where they met
   if (!p.game) { const end = endToday(kind); return Promise.resolve({ scenes: () => friends.played(id), last: end.last, end }); }
   const met = (who) => !!state.friends[who]?.met, steps = p.game.steps.filter((s) => (!s.needs || met(s.needs)) && !(s.unless && met(s.unless)));
-  const game = { ...p.game, steps, stage: { ...p.game.stage, ...(at ? { back: at.back } : {}) } };
+  const own = at && (at.picture ? { back: undefined, picture: at.picture, crop: at.crop } : { back: at.back });
+  const game = { ...p.game, steps, stage: { ...p.game.stage, ...own } };
   const lines = Object.fromEntries(Object.entries(p.lines).map(([pool, list]) => [pool, speakable(list)]));
   return new Promise((done) => {
     let result = null;

@@ -38,7 +38,7 @@ import { ToyPlay } from '../actors/toyPlay.js';
 import { Petting } from '../actors/petting.js';
 import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
-import { RoomBackdrop } from './roomBackdrop.js';
+import { RoomBackdrop, wallsOn } from './roomBackdrop.js';
 import { RoomProps, propImages, FLOOR_DEPTH } from './roomProps.js';
 import { Creek } from './creek.js';
 import { dryPoint, waypoint } from '../core/walk.js';
@@ -62,7 +62,7 @@ export class RoomScene extends Phaser.Scene {
 
   preload() {
     const toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null)).filter(Boolean);
-    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place), ...itemImages(this.room), ...shopImages(this.place), ...signImages(this.place), ...lanternImages(this.room)]);
+    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place), ...itemImages(this.room), ...shopImages(this.place), ...signImages(this.place), ...lanternImages(this.room), ...wallsOn(this.room).map((w) => w.img)]);
   }
 
   create() {

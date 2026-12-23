@@ -185,7 +185,7 @@ async function talk(id, play = false) {
       if (pick === 'play') {
         if (!friends.canPlay(id)) { await say([friends.line(id, 'playAgain')], MOODS.playAgain); continue; }
         const at = stageOf(id);
-        if (at && state.place !== at.zone) {   // their game has its own place now: off they go, and it starts there
+        if (at && state.place !== at.zone && friends.here(id, at.zone)) {   // their game has its own place now (and they are in): off they go, and it starts there
           await say([at.words], MOODS.playStart);
           closePanel();
           scenes.goThen(at.zone, () => scenes.room()?.visitors.tap(id, true));

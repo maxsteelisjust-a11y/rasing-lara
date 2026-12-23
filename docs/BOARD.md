@@ -5,7 +5,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Astra] Christmas string lights — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: one 864×75 transparent drooping festive wall strand in `assets/incoming/christmas_lights/` with placement README. Day/night lounge mockups checked, Claude to process.
 - [x] [Claude] Refine step 1: the Grinch and Max switched on, "The Present Job", up to standard (owner 23 Dec 2026) — DONE 23 Dec 2026, without step 1b.
-- [ ] [Claude] Refine step 1b: the snowy mountain and the quest "One guest" (written in data/visitors.js, `off`) — docs/REFINE_PLAN.md §2. Mountain pictures + handmade gift OWNER APPROVED and SOURCE STAGED 23 Dec 2026; ready for Claude.
+- [x] [Claude] Refine step 1b: the snowy mountain, the quest "One guest", snow and the lounge fairy lights — DONE 23 Dec 2026. docs/REFINE_PLAN.md §2.
 - [x] [Astra] Christmas pieces and the snowy mountain home — COMPLETE 23 Dec 2026: 9 Christmas sources PROCESSED (Claude); owner approved mountain layout and finished art, two 1080×2400 backgrounds and a transparent 256×169 handmade hat/bowl staged in `assets/incoming/christmas_mountain/`. Claude to process step 1b and replace hat stand-in. — docs/REFINE_PLAN.md §2.
 - [ ] [ ] Refine step 2: friends come to the house — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 3: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §4.

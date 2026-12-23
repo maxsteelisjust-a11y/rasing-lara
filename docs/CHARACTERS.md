@@ -203,14 +203,14 @@ about everything cheerful while staying for tea. The "stealing" is a game: nothi
 then a flustered kind line he pretends he did not say. Swearing allowed in his grumbles, sparingly ("damn", "hell", "what the hell", "blasted", "stinking"); the cheerier the moment, the grumpier the word, but never at Lara or Max. Pet name for Lara: **pup**. Never cruel to Lara.
 **Likes** (gifts are always food ids from data/food.js): `egg` (rotten, he hopes), `chicken`, `biscuit` ("for Max"); in flavour lines also quiet evenings and a perfect scheme.
 **Dislikes:** `honey`, `treats` (too sweet, too cheerful); in flavour lines also bells, singing, bright decorations, surprise parties.
-**Where and when:** the park, 22:00 to 24:00, Max beside him; from 20 December to 6 January 19:00 to 24:00. No town visits, no get-togethers (`loner`).
+**Where and when:** until "One guest" the park, 22:00 to 24:00, Max beside him. From then on they live in the den on their mountain (Map), 6:00 to 24:00. From 20 December to 6 January they are in the park 19:00 to 24:00, and at home before that. No town visits, no get-togethers (`loner`).
 **Relationships:** **Max** (his best friend, see section 9). **Pierrot**: approves of the silent one. **Vox**: "turn it down." **Jax**: a contest of who is meaner,
 which Jax wins, and Grinch sulks. **Pomni**: he finds her worry oddly relatable ("welcome to my cave"). **SMG4**: the director keeps offering him the villain role;
 Grinch complains about the script. **Gojo**: "show-off."
 **Never:** really stealing or destroying anything; cruelty to Max or Lara; the plot or ending of any version (the heart-warming turn is only the slow
 heart ladder, never a re-telling); anything scary or adult.
 **Heart ladder:** **2** he stops pretending he is not interested (grudging chat, "don't touch the sack"). **4** Legendary card + a scene: he admits Max likes Lara
-more than him. **6** "One guest": he invites her to his mountain (written, `off` until the mountain is in the game). **8** he gives her a terrible handmade hat, or bowl, and she loves it.
+more than him. **6** "One guest": he invites her to his mountain (the Map opens the mountain as soon as he asks). **8** he gives her a terrible handmade hat, or bowl, and she loves it.
 **10** he sits through a whole cosy evening in the lounge. He counted. His own game: **Absolute silence** (he naps, Lara hushes three noisy things).
 **Quests (3):** "Quiet, please" (Wait skill 2: Lara stays still while he naps), "Something shiny" (dig up 2 sparkly spots, a shiny thing for Max's collar), "Max's treat" (a bone biscuit) → reward:
 Max's chewed sock, a toy to tug with.

@@ -1,4 +1,4 @@
-// The little scenes of the seven 6-heart quests (data/closeFriends.js `found`), played by scenes/meetingScene.js and followed by the hand-in, so each one ends just before
+// The little scenes of the 6-heart quests (data/closeFriends.js `found`), played by scenes/meetingScene.js and followed by the hand-in, so each one ends just before
 // the quest's `done` lines. Steps and fields: data/meetings.js, which adds these to its QUEST_SCENES. The line rules are docs/VOICES.md (12 words, one swear in a scene).
 export const CLOSE_SCENES = {
   // He brags that nothing can touch him. She boops his leg.
@@ -139,6 +139,23 @@ export const CLOSE_SCENES = {
       { sprite: { actor: 'pomni', name: 'celebrate' } },
       { lara: 'happy', ms: 700, line: 'Woof!' },
       { sprite: { actor: 'jax', name: 'shy' } },
+    ],
+  },
+  // The Grinch's one guest: he opens the door and pretends he was not waiting behind it. Ends with her sitting down, for "You came. You sat."
+  grinch_one_guest: {
+    who: 'grinch',
+    steps: [
+      { walk: [360, 1150] },
+      { actor: 'grinch', sprite: 'sneak', at: [355, 900], fx: 'landing_poof' },
+      { move: 'grinch', to: [210, 1040], ms: 1000 },
+      { sprite: { actor: 'grinch', name: 'annoyed' } },
+      { actor: 'max', sprite: 'celebrate', at: [520, 1090], fx: 'landing_poof' },
+      { say: 'grinch', mood: 'surprised', lines: ['You came. Up the whole mountain. On purpose?'] },
+      { lara: 'happy', ms: 1200, line: 'WOOF!' },
+      { say: 'max', mood: 'happy', lines: ['WOOF! [wag]'] },
+      { say: 'grinch', mood: 'annoyed', lines: ['I was not waiting by the door. Get in.'] },
+      { sprite: { actor: 'grinch', name: 'sulk' } },
+      { lara: 'settle', ms: 1400, line: '♥' },
     ],
   },
 };

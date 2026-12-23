@@ -79,7 +79,8 @@ export const meetings = {
 
   /** Homes of the friends Lara has met (Map pins): [{ id, name, icon, zone, spot, note }]. */
   homes() {
-    return state.meetings.done.map((id) => MEETINGS[id]?.result?.home).filter(Boolean).map((h) => ({ id: h, ...HOMES[h] }));
+    const found = state.meetings.done.map((id) => MEETINGS[id]?.result?.home).filter(Boolean);
+    return [...new Set(found)].map((h) => ({ id: h, ...HOMES[h] }));   // two scenes may lead to one home (the Grinch's)
   },
 
   /** What the Friends page says about a visitor not met yet (hintNow = once their place is open). */

@@ -15,6 +15,9 @@ export function questDone(who, quest) {
   return at >= 0 && (state.friends[who]?.quest || 0) > at;
 }
 /** Has a silent visitor said their first words? From the quest `speaks` on (data/visitors.js). */
+/** Has this quest (anybody's) been asked for: running now, or done? */
+export const questAsked = (quest) => Object.keys(VISITORS).some((who) => questDone(who, quest) || (!!state.friends[who]?.questOn && VISITORS[who].quests?.[state.friends[who].quest]?.id === quest));
+
 export const speaks = (id) => questDone(id, VISITORS[id]?.speaks);
 /** speakable() for one visitor: a line with `from` waits for that many hearts, and alone with Lara a visitor who has found their voice says the line's `words`: { text, words }. */
 export const voiced = (id, lines, alone) => {

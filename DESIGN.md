@@ -542,7 +542,8 @@ One dress-up piece per visitor, earned at a heart level (6 by default): Pomni's 
 ### 18.5 Christmas present (small, a surprise gift for the owner; the Grinch plays Santa, owner decision 22 Dec 2026)
 **Built 23 Dec 2026 as "The Present Job"** (owner's new version; story and rules `docs/REFINE_PLAN.md` section 2). Active 20 December to 6 January by the real date (`data/seasons.js`), every year, no switch.
 The Grinch hires Lara, she "steals" one present from each friend she knows (3 a game day), from 24 December he counts them and finds one too many, and it all goes home to the lounge. Data `data/presentJob.js`, rules `systems/presentJob.js`, scenes `scenes/presentJobScenes.js`.
-Gives the Santa hat, scarf, antlers, the lounge tree (a furniture slot that only exists in the season) and 40 coins. A job that has begun can be finished after the season. Whoever misses it meets the Grinch later on the park bench.
+Gives the Santa hat, scarf, antlers, the lounge tree (a furniture slot that only exists in the season) and 40 coins.
+**His mountain** (step 1b, built 23 Dec 2026): a snowy ledge and a den behind it, reached from the Map once the 6-heart quest "One guest" is asked. **Snow** is drawn by code: outdoor places in the season, the ledge all year, never indoors. Fairy lights hang in the lounge in the season. A job that has begun can be finished after the season. Whoever misses it meets the Grinch later on the park bench.
 
 ### 18.6 Group events (movie night and picnic built 23 Dec 2026)
 Visitors can gather for a short scene when enough of them are friends. They are meetings (`data/meetings.js`) with several actors and a condition like "three visitors at heart 4". First ones:

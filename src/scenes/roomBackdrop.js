@@ -1,11 +1,14 @@
 // Room backdrop: the empty shell's day + night portrait art (crossfaded; edge colour carried a little past it for the camera's
-// overshoot), the day/night light over it, lantern glows and ambient petals/fireflies.
+// overshoot), the day/night light over it, lantern glows, seasonal wall decorations and ambient petals / fireflies / snow.
 // Light rule: furniture and carpets are day pictures, so they get the clock's tint as it is. The shell shows
 // its night picture at night, which is already darker, so its light is the tint divided by how much darker
 // the night art is (measured once per room). That way walls, floor, rugs and props always match.
 import { WORLD } from '../data/camera.js';
 import { seasons } from '../systems/seasons.js';
 const GRID = 14;                       // samples per side when measuring the art
+
+/** The wall decorations of a room that are up today (also what has to be loaded). */
+export const wallsOn = (def) => (def.walls || []).filter((w) => !w.season || seasons.active(w.season));
 
 export class RoomBackdrop {
   constructor(scene, def) {
@@ -29,6 +32,8 @@ export class RoomBackdrop {
       scene.tweens.add({ targets: img, x: b.x + (b.drift ?? 14), scaleX: img.scaleX * 1.08, duration: 5200 + i * 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       return img;
     });
+    // Seasonal wall decorations (data `walls`: { img, x, y, w, season }): part of the wall, so they keep their own glow and sit under every prop.
+    for (const w of wallsOn(def)) { const img = scene.add.image(w.x, w.y, w.img).setDepth(2.8); img.setScale(w.w / img.width); }
     this.makeAmbient();
   }
 
@@ -74,10 +79,11 @@ export class RoomBackdrop {
       x: { min: 60, max: 660 }, y: { min: this.def.floor.top, max: this.def.floor.bottom - 150 }, lifespan: 7000, speedY: { min: -10, max: -3 }, speedX: { min: -4, max: 4 },
       scale: { min: 0.08, max: 0.17 }, alpha: { start: 0, end: 0.7, yoyo: true }, frequency: 800, maxAliveParticles: 12, blendMode: 'ADD', tint: 0xfff0c0,
     }).setDepth(2002);
-    // Seasonal weather (data `ambient.seasonal`: { seasonId: 'snow' }): soft snowfall while that season is on.
-    this.snow = Object.entries(amb.seasonal || {}).some(([id, kind]) => kind === 'snow' && seasons.active(id)) && sc.add.particles(0, 0, 'snow', {
-      x: { min: -20, max: 740 }, y: { min: -40, max: 500 }, lifespan: 12000, speedY: { min: 60, max: 110 }, speedX: { min: -18, max: 12 },
-      scale: { min: 0.35, max: 0.8 }, alpha: { start: 1, end: 0.6 }, frequency: 170, maxAliveParticles: 60,
+    // Snow (data `ambient.snow`: all year, `ambient.seasonal`: { seasonId: 'snow' }: while that season is on). Gentle and cheap: one emitter, a few dozen small sprites.
+    const snowing = amb.snow || Object.entries(amb.seasonal || {}).some(([id, kind]) => kind === 'snow' && seasons.active(id));
+    this.snow = snowing && sc.add.particles(0, 0, 'snow', {
+      x: { min: -20, max: 740 }, y: { min: -40, max: 700 }, lifespan: 11000, speedY: { min: 45, max: 85 }, speedX: { min: -14, max: 10 },
+      scale: { min: 0.3, max: 0.75 }, alpha: { start: 0, end: 1, ease: (t) => Math.min(1, t * 6, (1 - t) * 4) }, frequency: 220, maxAliveParticles: 45, advance: 11000,
     }).setDepth(2003);
     this.flies = amb.night === 'fireflies' && sc.add.particles(0, 0, 'glow', {
       x: { min: 40, max: 680 }, y: { min: this.def.floor.top - 150, max: this.def.floor.bottom }, lifespan: 4000, speed: { min: 4, max: 18 },

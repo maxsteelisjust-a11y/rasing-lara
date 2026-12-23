@@ -1,4 +1,4 @@
-// The close-friend update (docs/FRIENDS_PLAN.md §3), words for the seven friends from 6 hearts on. CLOSER = three more everyday lines each ({ text, from: hearts }; needs = another
+// The close-friend update (docs/FRIENDS_PLAN.md §3), words for the seven friends and the Grinch from 6 hearts on. CLOSER = three more everyday lines each ({ text, from: hearts }; needs = another
 // friend Lara has to know first), CLOSE_QUESTS = their 6-heart quest. data/visitors.js puts both in place: a quest always goes at the END of its chain, because a save remembers
 // how far along the chain it is. Fields: data/visitors.js. The little scenes these quests play: data/closeScenes.js; the 8 and 10 heart scenes: data/bigScenes.js.
 const from = 6;
@@ -46,7 +46,12 @@ export const CLOSER = {
   ],
 };
 
-export const CLOSE_QUESTS = {   // the Grinch's own ("One guest") waits in data/visitors.js, off, for the mountain
+export const CLOSE_QUESTS = {
+  grinch: { id: 'grinch_guest', title: 'One guest', gate: { hearts: 6 },
+    ask: ['I allow one guest a year. Congratulations. It’s exhausting.', 'My mountain. Wipe your paws. And no singing.'],
+    need: { visit: 'grinch_ledge' }, found: 'grinch_one_guest', hint: 'Visit the Grinch on his mountain (Map).',
+    done: ['You came. You sat. You left hair. Fine.', '[shy] Same guest next year. I hate paperwork.'],
+    reward: { points: 10, coins: 40 } },
   gojo: { id: 'gojo_touch', title: 'Nobody touches me', gate: { hearts: 6 },
     ask: ['Nobody can touch me, kiddo. Physics cries about it.', 'Learn Come to level 2. Then try. You’ll fail. Adorably.'],
     need: { skill: 'come', level: 2 }, found: 'gojo_boop', hint: 'Train Come on the park mat to level 2, then talk to Gojo.',

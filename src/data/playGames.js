@@ -76,6 +76,7 @@ export const PLAY_GAMES = {
   // The Grinch naps. Three noisy things go past, and none of them may make a sound. `needs` / `unless` = a round only once (or until) Lara has met that friend.
   silence: {
     who: 'grinch',
+    place: { zone: 'grinch_den', picture: 'rooms/mountain_den', crop: 0.33, words: 'Not here. My den. Quietly.' },
     game: {
       title: 'Absolute silence', walkOff: true,
       stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.6 }, back: 'ui/mg_bg_park', guest: { at: [0.8, 0.77], h: 0.44, rest: 'sulk', bubble: [0.66, 0.1], hit: 'sulk', miss: 'annoyed' } },

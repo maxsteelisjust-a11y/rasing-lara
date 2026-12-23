@@ -51,7 +51,7 @@ export const HOMES = {
   prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [560, 960] },   // by the right cherry tree
   lara_live:      { name: 'Lara Live studio', icon: '📺', zone: 'lara_live', spot: [420, 1130] },
   glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: 'glitch_studio', spot: [330, 1130] },
-  grinch_cave:    { name: 'Grinch’s cave', icon: '⛰️', zone: null, note: 'a cave above the town, later' },
+  grinch_cave:    { name: 'Grinch’s mountain', icon: '🏔️', zone: 'grinch_ledge', spot: [360, 1050] },   // opens when "One guest" is asked for (data/zones.js)
   moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: 'circus_gate', spot: [360, 900] },   // opens with Pierrot's 2nd heart (data/zones.js `opens`)
 };
 
