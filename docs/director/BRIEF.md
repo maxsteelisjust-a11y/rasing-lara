@@ -49,7 +49,7 @@ Christmas is built and switched off.
    **Steps A + B DONE** (23 Dec, save v35, node tests pass; not on a real phone yet).
    **Next (prompt given 23 Dec): friend rewards + movie night.** Astra: 7 costumes (18.4), 7 house pieces (18.3), movie night props (18.6), plus Code's optional 5 (hat bell, orb, 3 dock icons). Then Code (Sonnet High): rewards at hearts (house 4, costume 6) and group events. Astra art DONE and checked by eye (18:32, 22 sprites in friend_rewards). Code prompt given 23 Dec: movie night + picnic only (no circus show), three friends at 4 hearts, hearts + coins first time, repeat every 7 game days for hearts only.
    No brand-new friend until the seven are finished. The Grinch + Max are nearly done but off; ask before bringing them up beyond a line.
-   Friend rewards + movie night: Code had pushed all three parts by 18:55 on 23 Dec (save v36); check its LOG before the next step.
+   Friend rewards + movie night: DONE 23 Dec 19:00 (save v36).
 **REFINE PLAN (owner 23 Dec, "take full control"): docs/REFINE_PLAN.md is the roadmap now.** Diagnosis: the world outgrew Lara and her home; link the four pillars (house, training, collecting, friends), don't add.
    Order: 1 Grinch + Max live, "The Present Job" (prompts for Code, Opus High, and Astra given 23 Dec) → 1b his mountain → 2 friends visit the house → 3 tricks and habits → 4 keepsakes. The owner brought Christmas up, so it may be discussed.
 4. **Growing up is parked** (owner, 23 Dec: too big, could mess with the game). Do not push it.
