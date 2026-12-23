@@ -35,6 +35,8 @@ export class MeetingScenes {
       bus.on('prop:tv', () => { const id = meetings.forProp('tv', room.place); if (id) this.run(id); else toast(TV_SHOWS[Math.floor(Math.random() * TV_SHOWS.length)], 2400); }),
     ];
     room.events.once('shutdown', () => { offs.forEach((off) => off()); this.layer?.remove(); closePanel(); });
+    const waiting = friends.visiting(room.place);   // a quest that asked her to come here
+    if (waiting) room.time.delayedCall(AUTO_MS, () => { if (!room.leaving) this.playQuest(waiting); });
     this.sync();
   }
 

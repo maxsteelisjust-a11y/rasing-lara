@@ -29,7 +29,7 @@
 //     { leave, ..., carry: item } takes one along                                      backwards: true           faces away from the way they go
 //   result = { unlock (visitor), acc (an accessory id given with it), from: 'today' | 'tomorrow' (when they start visiting), points (a first heart), coins,
 //     home (a HOMES id: their place, pinned on the Map), quest (true = their first quest starts at once), note (diary line) }.
-// QUEST_SCENES: the little scene a quest plays where its last lost thing is found (quest `found`), then it is handed in right there.
+// QUEST_SCENES: the little scene a quest plays where it comes true (quest `found`: the last lost thing, or the place to visit), then it is handed in right there.
 //   who = the visitor; an actor's at: 'beside' = next to Lara.
 // HOMES: each visitor's home zone. zone = the place it is in (null = not built yet: the Map shows it as "soon"),
 //   spot = where Lara arrives when Daddy jumps there from the Map.
@@ -65,6 +65,25 @@ export const QUEST_SCENES = {
       { mime: 'pierrot', show: '🐾 1 2 3 4', ms: 1800 },
       { sprite: { actor: 'pierrot', name: 'celebrate' } },
       { lara: 'happy', ms: 700, line: 'Woof!' },
+    ],
+  },
+  // Pierrot's smallest show (quest pierrot_friend): finger puppets on the circus stage, for one.
+  pierrot_puppets: {
+    who: 'pierrot',
+    steps: [
+      { walk: [370, 900] },
+      { actor: 'pierrot', sprite: 'wave', at: 'beside', fx: 'magic_twinkle' },
+      { mime: 'pierrot', show: '🎭 🎫 1', ms: 1300 },
+      { lara: 'look', ms: 700, line: '?' },
+      { sprite: { actor: 'pierrot', name: 'idle' } },
+      { mime: 'pierrot', show: '🐶 ✨', ms: 1200 },
+      { mime: 'pierrot', show: '🐶 🤡 ♥', ms: 1300 },
+      { mime: 'pierrot', show: '🪿 ❗', ms: 1100 },
+      { lara: 'howl', ms: 800, line: 'Woof!' },
+      { mime: 'pierrot', show: '🗳️ 🪿 👎', ms: 1500 },
+      { sprite: { actor: 'pierrot', name: 'celebrate' } },
+      { fx: 'confetti', at: 'lara' },
+      { lara: 'happy', ms: 700 },
     ],
   },
 };

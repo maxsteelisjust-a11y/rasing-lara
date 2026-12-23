@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-22 · Claude · Tidier props, messier digging, Town T4
+Did: (1) removed the circus seats, popcorn cart, light post, town fountain, café set and bench (files, manifest, data); side fill rule added to the layout docs. (2) Digging throws more, bigger clods and bigger, longer screen splats (max 8, never over the hint, bar or Later). (3) T4: every visitor's bakery twist, juggling ball / advert / window surprises, all visitor quests, Goose Attack card, pizza / spaghetti / ramen, signature treats sold on the bakery jobs sheet, Pierrot's words. New: data/regulars.js, ui/shiftTwists.js. Save v28.
+Tested: content checker (now checks treats, quest needs, gates, recipes, Pierrot's words), guest, bakery, shop, duel, save-migration tests. Headless 360x820 and 412x880: shifts with Pierrot, Gojo, Mahito, SMG4, Vox (also after closing), Pomni, Jax, goose quest, juggling ball, puppet show, counter, food menu.
+Open: not tried on the real phone. Not every quest was played to its reward by hand (Jax's pizza, SMG4's spaghetti, Mahito's three, Pomni's quiet shift use the same counting as the ones that were).
+Art needed: optional finger puppets, juggling ball, rubber chicken (ART_WISHLIST).
+
 ## 2026-12-22 · Claude · Visitor size 15% + test slider
 Did: all seven visitors now stand 15% over their first size (were 35%); camera, depth, speed, props and spots unchanged. New Journal → Settings → "Visitor size (test)" slider, original to +35%, default +15%; it redraws whoever is standing there at once. Data sizes (data/visitors.js, Vox's small TV entrance) are the first ones again, the multiplier is `VISITORS.size` in data/roomFit.js. Grinch + Max are `fixedSize` (not touched). Safe-zone check tests the biggest setting. Save v27.
 Tested: content checker, guest, bakery, shop, duel, save-migration tests. Headless 360x820 and 412x880 at +15% and +35%: talk with every visitor in park and circus, every first meeting and the flyers quest, the bakery counter for all seven; taps at original, +15% and +35%.

@@ -101,6 +101,39 @@ export const MINIGAMES = {
     ],
   },
 
+  // The quests' recipes (docs/TOWN_PLAN.md §8): her favourites.
+  cook_pizza: {
+    title: 'Moon pizza', icon: '🍕', level: 2, stage: COOK_STAGE,
+    steps: [
+      { mechanic: 'stir', title: 'Knead the dough', tip: 'Round and round, nice and even', turns: 3, speed: [0.5, 1.4], img: 'items/food_flour' },
+      { mechanic: 'trace', title: 'Spread the sauce', tip: 'Follow the dots across the base', img: 'items/dish_pizza', size: 0.62,
+        paths: [[[0.25, 0.46], [0.5, 0.38], [0.75, 0.46]], [[0.25, 0.58], [0.5, 0.66], [0.75, 0.58]]] },
+      { mechanic: 'ring', title: 'Cheese!', tip: 'Tap as each ring closes to drop cheese', count: 3, ms: 1300, img: 'items/food_cheese', size: 0.16, imgSize: 0.3, at: [0.5, 0.42] },
+      { mechanic: 'hold', title: 'Bake', tip: 'Hold to bake, let go before it burns', count: 2, fillMs: 1500, zone: [0.6, 0.78], img: 'items/dish_pizza', size: 0.42, steam: true },
+    ],
+  },
+  cook_spaghetti: {
+    title: 'Spaghetti', icon: '🍝', level: 2, stage: COOK_STAGE,
+    steps: [
+      { mechanic: 'hold', title: 'Boil the noodles', tip: 'Hold to heat, let go before it bubbles over', count: 2, fillMs: 1500, zone: [0.6, 0.8], img: 'items/cooking_pot', size: 0.36, steam: true },
+      { mechanic: 'trace', title: 'Chop the tomatoes', tip: 'Slice along each dotted line', img: 'items/food_tomato', size: 0.62,
+        paths: [[[0.4, 0.44], [0.4, 0.72]], [[0.5, 0.44], [0.5, 0.72]], [[0.6, 0.44], [0.6, 0.72]]] },
+      { mechanic: 'stir', title: 'Toss it in sauce', tip: 'Keep a steady circle', turns: 4, speed: [0.5, 1.35], img: 'ui/cook_stir' },
+      { mechanic: 'ring', title: 'Twirl it up', tip: 'Tap when the ring meets the plate', count: 2, ms: 1300, img: 'items/dish_spaghetti', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+    ],
+  },
+  cook_ramen: {
+    title: 'Cosy ramen', icon: '🍜', level: 3, stage: COOK_STAGE,
+    steps: [
+      { mechanic: 'stir', title: 'Simmer the broth', tip: 'Slow and smooth', turns: 4, speed: [0.5, 1.3], img: 'ui/cook_stir' },
+      { mechanic: 'hold', title: 'Noodles in', tip: 'Hold to boil, let go in the pink zone', count: 2, fillMs: 1400, zone: [0.62, 0.8], img: 'items/cooking_pot', size: 0.36, steam: true },
+      { mechanic: 'ring', title: 'Crack the egg', tip: 'Tap when the ring meets the bowl', count: 3, ms: 1300, img: 'ui/cook_crack_egg', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+      { mechanic: 'trace', title: 'Slice the chicken', tip: 'Slice along each dotted line', img: 'items/food_chicken', size: 0.62,
+        paths: [[[0.42, 0.44], [0.36, 0.7]], [[0.53, 0.44], [0.47, 0.7]], [[0.64, 0.44], [0.58, 0.7]]] },
+      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1200, img: 'items/dish_ramen', size: 0.16, imgSize: 0.6, at: [0.5, 0.42] },
+    ],
+  },
+
   // Care (bathroom tub, Care button; data/care.js).
   bath: {
     title: 'Bath time', icon: '🛁', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, bg: 0xf4fbfc },

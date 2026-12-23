@@ -4,7 +4,8 @@
 // spray: 'water' | 'milk' = a stream while holding, from [x, y] (area shares), washes: true = each try rinses off a
 // share of the foam the last step left on the stage, gauge = the gauge's height (0 top .. 1 bottom of the area),
 // onLara: true = Lara stays centre stage and keeps still. tool = picture the stream comes out of (the shower nozzle),
-// held at `from`; steam: true = steam wisps rise from the thing while Daddy holds (simmering, baking).
+// held at `from`; steam: true = steam wisps rise from the thing while Daddy holds (simmering, baking); wriggle: true =
+// the thing squirms until a finger holds it still.
 import { rate } from '../rating.js';
 
 const rect = (b) => ({ x: b.x, y: b.y, w: b.width, h: b.height });
@@ -36,6 +37,7 @@ export class Hold {
       const at = mg.at(...(step.at || [0.5, 0.38]));
       this.thing = sc.add.image(at.x, at.y, step.img).setDepth(5);
       this.thing.setScale((a.s * (step.size ?? 0.3)) / Math.max(this.thing.width, this.thing.height));
+      if (step.wriggle) this.squirm = sc.tweens.add({ targets: this.thing, angle: { from: -11, to: 11 }, x: { from: at.x - 9, to: at.x + 9 }, duration: 130, yoyo: true, repeat: -1 });
     }
     if (step.spray) {
       const from = mg.at(...(step.from || [0.78, 0.12]));
@@ -63,6 +65,8 @@ export class Hold {
   down() {
     if (this.over || this.holding) return;
     this.holding = true;
+    this.squirm?.pause();
+    this.thing?.setAngle(0);
     this.v = 0;
     this.dir = 1;
     this.spray?.start();
@@ -88,6 +92,7 @@ export class Hold {
   up() {
     if (!this.holding) return;
     this.holding = false;
+    this.squirm?.resume();
     this.spray?.stop();
     this.steamTimer?.remove();
     if (this.tool) { this.mg.scene.tweens.killTweensOf(this.tool); this.tool.setAngle(NOZZLE_ANGLE); }
@@ -107,6 +112,7 @@ export class Hold {
   destroy() {
     this.timer?.remove();
     this.steamTimer?.remove();
+    this.squirm?.remove();
     for (const o of [this.frame, this.g, this.thing, this.spray, this.tool]) o?.destroy();
   }
 }

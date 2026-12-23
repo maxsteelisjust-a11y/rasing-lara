@@ -101,3 +101,6 @@
 - Card battles in the real game (22 Dec 2026, Claude): Journal → Cards = Binder / Decks / Battle (also a Battle button on the Visitors page and in a visitor's talk). Gojo's lesson first, then every visitor with 2 hearts, own world deck, 3 steps (Gentle, Clever, Tricky).
   Data `data/duelFoes.js` + `data/banter.js`, rewards `ECONOMY.duels`, systems `decks.js` + `battles.js`. Care bonus +2 Hearts, mats are won, bigger hand cards. Save **v21**. Details CARDS §13. Tested 360x820, 412x880.
   Before `CHRISTMAS_OFF` is flipped: Grinch + Max need a deck and banter (the checker says so).
+- Cards feel special (22 Dec 2026, Claude): 4 world Gift cards live (Blindfold with the new word **Infinity**, Microphone, Comedy Mask, Blue Cap; binder 37, in the visitors' decks too). Every friend has an own effect + line when played
+  (`data/cardMoments.js`, `ui/cardMoment.js`), reveals grow with rarity (`data/reveals.js`, `ui/cardReveal.js`), **Friend Packs** in the binder (`systems/packs.js`, `ECONOMY.packs`: 60 coins, 3 a day), spare copies are kept and
+  traded in the binder. Clever + Tricky eased (`hearts` per visitor in `data/duelFoes.js`; the duel test now demands about half / 1 in 4 with a small collection). Taunts never cover a lane. Save **v22**. Tested 360x820, 412x880, 360x640.

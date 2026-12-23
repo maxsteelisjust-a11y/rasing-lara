@@ -36,13 +36,14 @@ export const MOMENTS = {
   gojo:     { enter: 'float', tint: '#8fb8ff', sheet: 'gojo_infinity', bits: [['particles/px_sparkle_3'], 6, 'orbit'], lines: ['Relax. I’m here now.', 'Blink and you’ll miss it.'] },
   mahito:   { enter: 'swing', tint: '#a9cdb6', sheet: 'mahito_smoke', bits: [['🪡', '🧶'], 4, 'rain'], lines: ['Ooh, who shall I rearrange?', 'Hee hee. New dolls.'] },
   // ---- The Freak Circus, the moon, Christmas ----
-  pierrot:  { enter: 'bow', tint: '#f08fb0', sheet: 'belly_hearts', bits: [['🌹'], 7, 'rain'], lines: ['*offers a rose, both hands* 🌹', '*deep, silent bow*'] },
+  pierrot:  { enter: 'bow', tint: '#f08fb0', sheet: 'belly_hearts', bits: [['🌹'], 7, 'rain'], lines: [{ text: '*offers a rose, both hands* 🌹', words: '…For you, little star.' }, '*deep, silent bow*'] },
   moon_sprite: { enter: 'float', tint: '#f5dc8c', sheet: 'hatch_glimmer', bits: [['particles/px_moon', 'particles/px_twinkle_1'], 6, 'orbit'], lines: ['Shh… the moon is listening.', '*soft, silvery giggle*'] },
   grinch:   { enter: 'drop', tint: '#a5d68c', sheet: 'steam', bits: [['🔔'], 5, 'burst'], lines: ['Fine. I’m here. Happy?', 'Keep the damn jingling down.'] },
   max:      { enter: 'spring', tint: '#ecd6ad', sheet: 'pawprint_trail', bits: [['particles/px_paws_1'], 4, 'sweep'], lines: ['Woof!', '*wags whole body*'] },
   // ---- Gifts: on the friend who wears them ----
   cosy_bow:           { tint: '#f7a8c8', bits: [['🎀'], 4, 'burst'] },
   jingle_bell:        { tint: '#ffd98a', bits: [['🔔', '🎵'], 5, 'burst'] },
+  goose_attack: { tint: '#f4f0e0', sheet: 'surprise_bubble', bits: [['🪿', '🪶'], 8, 'burst'] },
   golden_collar:      { tint: '#ffd45e', sheet: 'magic_twinkle', bits: [['particles/px_sparkle_1'], 5, 'orbit'] },
   gojo_blindfold:     { tint: '#7d9cf0', sheet: 'gojo_infinity' },
   alastor_microphone: { tint: '#e8707d', sheet: 'door_knock', bits: [['🎤', '⚡'], 5, 'burst'] },

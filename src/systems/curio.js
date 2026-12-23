@@ -61,6 +61,7 @@ export const curio = {
     if (!CRAFTS[id] || this.why(id) || !wallet.spend(ACCESSORIES[id].price)) return false;
     for (const [f, n] of Object.entries(CRAFTS[id])) use(f, n);
     state.bag.accessories.push(id);
+    bus.emit('curio:reshaped', id);
     bus.emit('save:now');
     return true;
   },

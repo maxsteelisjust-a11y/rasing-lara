@@ -43,11 +43,14 @@ export const TOUCHES = [
   { id: 'trace', label: '🍯 Drizzle', title: 'Drizzle on top', tip: 'Drag along the dotted line', step: { mechanic: 'trace', img: 'base', paths: [[[0.2, 0.42], [0.35, 0.3], [0.5, 0.44], [0.65, 0.3], [0.8, 0.42]]] } },
 ];
 
-// At most one per shift, from the second shift on. at = the chance a shift has one.
+// At most one per shift, from the second shift on. at = the chance a shift has one. who = only once that visitor may be in town (systems/guests.js).
 export const SURPRISE_CHANCE = 0.35;
 export const SURPRISES = {
   goose: { barks: 3, shout: 'HONK.', sub: '[armed robbery]', tip: 'Tap the goose to bark! 🐶', done: 'He dropped it. He is not sorry.' },
   dark: { shout: 'click.', sub: '[the power is out]', tip: 'Bake by lantern. Move the light with your finger 🏮', done: 'And there was light. Thanks, whoever kicked the box.' },
+  juggle: { who: 'pierrot', shout: 'boing.', sub: '[a juggling ball rolls in]', tip: 'Give it back 🔴', done: '*bows, wounded you served someone else first* 🔴 💔' },
+  advert: { who: 'vox', shout: 'VOX TV!', sub: '[EAT BREAD. BUY EVERYTHING.]', tip: 'Very loud advert: this customer’s tip is doubled 📺' },
+  window: { who: 'gojo', shout: 'crunch.', sub: '[Gojo ate the window display]', tip: 'He paid for it. Mostly in compliments. +5 🪙', coins: 5 },
 };
 // At 5 stars the goose has gone honest: when it would have been a robbery, he pays instead.
 export const GOOSE_PAYS = { shout: 'honk.', sub: '[surprisingly polite]', done: 'He paid in buttons. B. swapped them for coins.' };
@@ -70,6 +73,7 @@ export const B = {
 export const TEXT = {
   hired: 'Lara has a job! The bakery door is open 🥐',
   star: (n) => (n === 5 ? '🌟 Five stars! It says “Lara’s Bakery” on the sign now!' : `🌟 The bakery has ${n} star${n > 1 ? 's' : ''}!`),
+  late: (name) => `Closed. The door is open just for ${name} 🤫`,
   notHiring: 'The bakery window is empty. Maybe after the goose is dealt with 🪿',
   sniff: 'Lara keeps sniffing at the paper in the bakery window 🥐',
   morning: 'Lara earns her own coins now, so the morning coins are smaller',

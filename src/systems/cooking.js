@@ -12,10 +12,13 @@ import { FOODS } from '../data/food.js';
 import { canUse } from '../core/content.js';
 import { ECONOMY } from '../data/economy.js';
 
+/** Does Daddy know this recipe? The quests' favourites are hidden until one teaches them. */
+export const knows = (id) => !RECIPES[id].learn || state.bag.recipes.includes(id);
+
 /** Cook a recipe whose ingredients are in the fridge. Returns false if they are not (or a game is running). */
 export function cook(id) {
   const r = RECIPES[id];
-  if (!r || !fridge.take(r.needs)) return false;
+  if (!r || !knows(id) || !fridge.take(r.needs)) return false;
   const started = play(r.game, {
     first: '🍖 Tummy full!', gain: r.gain,
     onFinish: (stars) => {

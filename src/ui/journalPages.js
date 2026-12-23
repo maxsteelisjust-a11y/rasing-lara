@@ -8,6 +8,7 @@ import { POSES } from '../data/lara.js';
 import { TOYS } from '../data/toys.js';
 import { liveEntries, liveIds } from '../core/content.js';
 import { RECIPES } from '../data/recipes.js';
+import { knows } from '../systems/cooking.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { diaryPage } from './notes.js';
 import { settingsPage } from './settings.js';
@@ -62,9 +63,9 @@ function collectionPage(el) {
     <div class="grid">${toys.map((id) => card(TOYS[id].img, TOYS[id].name)).join('')}</div>
     <h3>🍳 Recipes</h3>
     <div class="grid">${liveEntries(RECIPES).map(([id, r]) => {
-      const best = state.cooked?.[id] || 0;
+      const best = state.cooked?.[id] || 0, known = knows(id);
       return `<div class="item${best ? '' : ' locked'}"><img src="${url(r.img)}" alt="" loading="lazy">
-        <small>${r.name}</small><i class="love">${best ? stars(best) : 'not cooked yet'}</i></div>`;
+        <small>${known ? r.name : '???'}</small><i class="love">${best ? stars(best) : known ? 'not cooked yet' : 'a friend knows it'}</i></div>`;
     }).join('')}</div>
     <h3>👗 Accessories <span class="hint">${acc.length} of ${liveIds(ACCESSORIES).length}</span></h3>
     <div class="grid">${acc.map((id) => card(ACCESSORIES[id].img, ACCESSORIES[id].name)).join('')}</div>

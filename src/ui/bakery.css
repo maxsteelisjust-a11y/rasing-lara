@@ -17,6 +17,16 @@
 .shift .wants{display:flex;align-items:center;justify-content:center;gap:3px}
 .shift .wants img{width:52px;height:52px;object-fit:contain}.shift .wants i{font-style:normal;font-size:18px;opacity:.55}
 .shift .order small{display:block;margin-top:3px;font-size:13.5px}.shift .order em{display:inline-block;margin-top:4px;background:#f6c75a;color:#6b3d10;border-radius:10px;padding:1px 9px;font-size:11.5px;font-style:normal}
+.shift .wants .sym{font-size:40px;line-height:1.1;animation:bkpop .3s cubic-bezier(.3,1.7,.5,1) backwards}
+.shift .wants img.shape{animation:bkwob 1.1s ease-in-out infinite}
+.shift .wants img.shape.topping,.shift .wants img.shape.extra{filter:brightness(0) invert(.36) sepia(1) saturate(2) hue-rotate(235deg)}
+.shift .wants img.shape.base{filter:grayscale(1) sepia(.5) hue-rotate(230deg) contrast(.85)}
+.shift .order em.live{background:#e5485d;color:#fff;margin-right:4px;animation:cspulse 1.2s ease-in-out infinite}
+.shift [data-piece]{position:relative}
+.shift [data-piece] .tag{position:absolute;left:1px;right:1px;bottom:1px;background:#fff7fbf2;border-radius:8px;font:800 9px/1.15 "Trebuchet MS",sans-serif;color:var(--plum);padding:1px 0;pointer-events:none}
+.shift .juggle{position:absolute;left:12px;top:32%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:10px;animation:bkjuggle 2.6s ease-in-out infinite alternate}
+.shift .juggle b{font-size:52px;line-height:1}
+.shift .juggle span{background:#fff7fbee;border:2px solid var(--pink);border-radius:12px;padding:2px 8px;font-weight:800;font-size:13px;color:var(--plum);white-space:nowrap}
 .shift .line span{display:block;margin-top:2px;color:#a3630c;font-weight:900}.shift .line u,.bk-end .rate u{text-decoration:none;opacity:.25}
 .shift .ticket{position:absolute;left:10px;top:calc(68px + env(safe-area-inset-top));width:52px;height:52px;border:2px solid #f2a9c8;border-radius:14px;background:#fffdfe;font-size:26px;padding:0;box-shadow:var(--shadow);animation:bkpop .3s cubic-bezier(.3,1.7,.5,1)}
 
@@ -67,6 +77,8 @@
 .bk-go{width:100%;height:50px;border:0;border-radius:18px;background:#c25584;color:#fff;font-weight:800;font-size:17px;box-shadow:0 3px 0 #94395f}
 .bk-go:disabled{background:#e9d8e2;color:#8a6680;box-shadow:none}
 .bk-left{margin:10px 0 2px;text-align:center}
+@keyframes bkwob{0%,100%{transform:rotate(-7deg) scale(1.06,.94)}50%{transform:rotate(7deg) scale(.94,1.06)}}
+@keyframes bkjuggle{0%{transform:none}50%{transform:translate(90px,-60px) rotate(180deg)}100%{transform:translate(200px,10px) rotate(360deg)}}
 @keyframes bkpop{from{opacity:0;scale:.5}}
 @keyframes bkfade{from{opacity:0}}
 @keyframes bkring{0%,60%,100%{transform:none}70%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}

@@ -70,64 +70,11 @@ ball, star, moon). When Pierrot does speak, later and alone with Lara, it is sof
 - "*appears behind you without a sound, tips his hat* 🎩 ⭐"
 - "*pats the ground beside him* 🌙"
 
-## Pierrot's saved words (for after quest 2, T4)
-Owner 22 Dec 2026: Pierrot says nothing until quest 2 (`pierrot_table`, alone with Lara in the empty bakery, TOWN_PLAN §8), and after
-that only when alone with her; in public it stays pantomime for good (CHARACTERS §6). These are their old spoken lines, word for
-word, taken out of the game. The *actions* and symbols stayed in the data; T4 adds words back only for alone-with-Lara moments.
-
-**From the park scene** (moved out in T1)
-- Help?
-- Thank you, little star.
-
-**Park talk and hearts** (`data/visitors.js`)
-- *appears behind you without a sound, tips his hat* …Little star.
-- *counts your paws, relieved all four came back* …Good. ✨
-- …Stay. *pats the ground beside him* 🌙
-- *offers a pretend flower, then a real one* 🌸 …Only yours.
-- *steps between you and the others, smiling* …Only me? 💢
-- *bows, and stays bowed until you leave* …Tomorrow. 🌙
-- For me? …I will keep it forever. Forever.
-- *shows it to everyone else, very smug* …Mine. ♥
-- *a tiny hurt frown, forgives you instantly* …Mm.
-- Goodnight, little star. …I will be right here.
-- *still waving long after you turn around* 👋 …Soon?
-- *presents his own card, suddenly nervous* …Keep me? ♥
-
-**Card battles** (`data/banter.js`)
-- *bows, deals the cards, never blinks* …Only us.
-- *places one flower on your side of the table* 🌸 …Now, war.
-- If I win, little star, you stay. Yes?
-- *winces for you, smiling far too widely* …Again?
-- …It hurts me more. *it does not*
-- *counts your Hearts aloud, tenderly* …Fewer now. ♥
-- *tucks your friend in, very neatly* …Stood too close to you.
-- Now there is more room beside you.
-- *mimes a curtain falling* …Finished. 🎭
-- *staggers, hand on heart, delighted* …You noticed me!
-- *catches the hit like a bouquet* 🌸 …Thank you.
-- *grin stays. One juggling ball drops* …Oh.
-- From you? …I will treasure this bruise.
-- …Not needed. Only I am needed.
-- *trembling, still smiling* …Do not let it end.
-- …If I fall, will you look at me?
-- *opens his arms to catch you* …Fall, little star.
-- Nearly mine. *covers his mouth, too late*
-- *steps onto the table and bows* …For you.
-- *steps out from behind his own card* ✨ …Surprise.
-- *sees his card in your paws. Weeps* …You kept me.
-- …I would stand on your side. Always. *does*
-- *a deep bow, holding your paw too long* …Stay.
-- I won. So you stay. …No? …Then again tomorrow. 🌙
-- …I lost to you. I will tell everyone. Everyone.
-- *applauds until his gloves smoke* 👏 …Again?
-
-**Circus stage** (`data/circusCups.js`)
-- *drumroll on his knees* …Ta-da, little star!
-- *tears of joy, mimed very loudly* 🏆 …Bravo, little star!
-- *a deep, proud bow* …Almost, little star.
-
-**Their card being played** (`data/cardMoments.js`)
-- …For you, little star.
+## Pierrot's words (in the game since T4)
+Pierrot says nothing until quest 2 (`pierrot_table`, alone with Lara in the empty bakery, TOWN_PLAN §8), and after that only when alone
+with her: a park talk with nobody else around, the card table, after a shift. In public (shift counter, circus stage, park with others)
+it stays pantomime for good (CHARACTERS §6). In the data such a line is `{ text: the mime, words: what he says alone }`; the checker
+fails on words anywhere else. Lines stay soft and formal, Lara is "little star", and he never swears.
 
 ## SMG4: frazzled director, dry and sarcastic, film-set words, secretly proud of Lara (draft)
 Calls her "Lara" or "legend". Sighs a lot ("Okay, okay."), jokes about himself, never mean. Full pools below are ready for `visitors.js`.

@@ -2,6 +2,7 @@
 // size  = share of Lara's height when she carries it or it lies on the floor.
 // play  = games offered in the toy sheet ('fetch' = Daddy throws, she brings it back; 'tug' = swipe to pull).
 // pending = a reward that has no source yet (the quest is not written): the checker lists it as waiting instead of failing; remove it when the source exists.
+// earn  = not in a new game's basket: it comes with its quest (saves from before keep what they had).
 // plush = lives on a plush pad instead of in the basket; spot = which pad; quest = the quest reward that unlocks it.
 // uses  = 'play' (basket games) and 'place' (a plush on its shelf pad). off: true = finished but invisible (docs/CONTENT_RULES.md).
 // stock = 'bow': sold at the town's Bow Shop for `price` coins (not owned in a new game).
@@ -27,13 +28,13 @@ export const TOYS = {
   // `quest` = the quest that gives it (everything starts owned while we test, see state.js).
   plush_gojo:    { name: 'Gojo plush',    img: 'visitors/gojoPlush',    size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 5, plush: true, spot: 0, quest: 'gojo_friend' },
   plush_duo:     { name: 'Pomni & Jax',   img: 'visitors/duoPlush',     size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 4, plush: true, spot: 1, quest: 'jax_snack' },
-  plush_mahito:  { name: 'Mahito plush',  img: 'visitors/mahitoPlush',  size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 3, plush: true, spot: 2, quest: 'mahito_friend', pending: 'its quest is not written yet' },
-  plush_pierrot: { name: 'Pierrot plush', img: 'visitors/pierrotPlush', size: 0.32, uses: ['play', 'place'], play: ['fetch', 'tug'], love: 3, plush: true, spot: 3, quest: 'pierrot_friend', pending: 'its quest is not written yet' },
+  plush_mahito:  { name: 'Mahito plush',  img: 'visitors/mahitoPlush',  size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 3, plush: true, spot: 2, quest: 'mahito_friend', earn: true },
+  plush_pierrot: { name: 'Pierrot plush', img: 'visitors/pierrotPlush', size: 0.32, uses: ['play', 'place'], play: ['fetch', 'tug'], love: 3, plush: true, spot: 3, quest: 'pierrot_friend', earn: true },
   // SMG4's plush has no pad yet (the shelf has five): it lives in the basket until the shelf gets a sixth pad.
   plush_smg4:    { name: 'SMG4 plush',    img: 'visitors/smg4Plush',    size: 0.3,  uses: ['play'], play: ['fetch', 'tug'], love: 3, quest: 'smg4_props' },
   // The Grinch + Max plush (reward of the quest "Max's treat"). PLACEHOLDER picture: no plush art yet; lives in the basket like SMG4's.
   plush_grinch:  { name: 'Grinch & Max plush', img: 'visitors/grinchMaxPlush', size: 0.3, uses: ['play'], play: ['fetch', 'tug'], love: 3, quest: 'grinch_treat', off: CHRISTMAS_OFF },
-  plush_vox:     { name: 'Vox plush',     img: 'visitors/voxPlush',     size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 2, plush: true, spot: 4, quest: 'vox_friend', pending: 'its quest is not written yet' },
+  plush_vox:     { name: 'Vox plush',     img: 'visitors/voxPlush',     size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 2, plush: true, spot: 4, quest: 'vox_friend', earn: true },
 };
 
 // Needs gained per game and how much fonder she gets of the toy. pulls = swipes to win a tug.

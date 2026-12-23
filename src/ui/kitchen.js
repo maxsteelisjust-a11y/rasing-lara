@@ -10,7 +10,7 @@ import { RECIPES } from '../data/recipes.js';
 import { MINIGAMES } from '../data/minigames.js';
 import { fridge } from '../systems/fridge.js';
 import { wallet } from '../systems/wallet.js';
-import { cook, give } from '../systems/cooking.js';
+import { cook, give, knows } from '../systems/cooking.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 
@@ -59,12 +59,15 @@ function stockHtml() {
   if (!ids.length) return '<p class="hint">The fridge is empty. Buy food at the Market 🛒</p>';
   return `<p class="hint">Snacks are little treats, drinks quench her thirst. Cook a meal to fill her tummy right up.</p>
     <div class="grid food">${ids.map((id) => `<div class="item">${foodPic(id)}<small>${FOODS[id].name}</small><i class="count">×${fridge.count(id)}</i>
-      ${canUse(FOODS[id], 'feed') ? `<button class="go" data-give="${id}">Give</button>` : '<i class="for">for cooking</i>'}</div>`).join('')}</div>
+      ${canUse(FOODS[id], 'feed') ? `<button class="go" data-give="${id}">Give</button>` : `<i class="for">${FOODS[id].kind === 'treat' ? 'a present' : 'for cooking'}</i>`}</div>`).join('')}</div>
     <div class="row-btn"><button data-menu="1">🍳 What shall we cook?</button></div>`;
 }
 
+/** An ingredient only the favourites use stays off the shelf until one of them is learned. */
+const stocked = (id) => { const used = liveIds(RECIPES).filter((r) => RECIPES[r].needs[id]); return !used.length || used.some(knows); };
+
 function marketHtml() {
-  const row = (kind) => liveIds(FOODS).filter((id) => FOODS[id].kind === kind).map((id) => {
+  const row = (kind) => liveIds(FOODS).filter((id) => FOODS[id].kind === kind && stocked(id)).map((id) => {
     const p = fridge.price(id);
     return `<div class="item">${foodPic(id)}<small>${FOODS[id].name}</small><i class="count">${fridge.count(id) ? `×${fridge.count(id)} in fridge` : '&nbsp;'}</i>
       <button class="go" data-buy="${id}" ${wallet.can(p) ? '' : 'disabled'}>${p} 🪙</button></div>`;
@@ -81,7 +84,7 @@ export function openFoodMenu() {
     id: 'food', title: '🍳 What shall we cook?', compact: true,
     build(body, close) {
       body.innerHTML = `<p class="hint">Every meal fills Lara's tummy. Cook well for bonus stars ⭐ · You have <b>${wallet.coins()} 🪙</b></p>
-        <div class="recipes">${liveIds(RECIPES).map(recipeHtml).join('')}</div>`;
+        <div class="recipes">${liveIds(RECIPES).filter(knows).map(recipeHtml).join('')}</div>`;
       body.addEventListener('click', (e) => {
         const b = e.target.closest('button[data-cook]'); if (!b) return;
         const r = RECIPES[b.dataset.cook], miss = fridge.missing(r.needs);

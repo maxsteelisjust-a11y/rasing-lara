@@ -8,9 +8,11 @@ export const ECONOMY = {
 
   // Market prices in coins (ids from data/food.js). Snacks about 10; one recipe's ingredients 20–60 in all.
   prices: {
-    egg: 6, milk: 6, flour: 8, carrot: 5, chicken: 14, rice: 7, berries: 9, honey: 10, pumpkin: 8,
+    egg: 6, milk: 6, flour: 8, carrot: 5, chicken: 14, rice: 7, berries: 9, honey: 10, pumpkin: 8, tomato: 6, cheese: 11, noodles: 8,
     biscuit: 10, bone: 12, treats: 15,
     water: 3, pupmilk: 7,
+    // Signature treats, over the bakery counter (docs/TOWN_PLAN.md §8: 25 to 35).
+    treat_gojo: 30, treat_pierrot: 30, treat_mahito: 25, treat_vox: 35, treat_pomni: 25, treat_jax: 28, treat_smg4: 30,
   },
 
   // What a fresh save finds in the fridge: enough for one pancake breakfast, two biscuits and a drink.

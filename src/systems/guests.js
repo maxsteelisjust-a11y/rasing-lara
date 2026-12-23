@@ -9,6 +9,17 @@ import { GUESTS, GUESTS_PER_SHIFT } from '../data/guests.js';
 /** The lines that may be said now; a line is a string, or { text, needs: visitor id }. */
 export const speakable = (lines) => lines.filter((l) => !l.needs || state.friends[l.needs]?.met).map((l) => l.text ?? l);
 
+/** Has a silent visitor said their first words? From the quest `speaks` on (data/visitors.js). */
+export function speaks(id) {
+  const v = VISITORS[id], at = v?.quests?.findIndex((q) => q.id === v.speaks) ?? -1;
+  return at >= 0 && (state.friends[id]?.quest || 0) > at;
+}
+/** speakable(), but alone with Lara a visitor who has found their voice says the line's `words` too: { text, words }. */
+export const voiced = (id, lines, alone) => {
+  const words = alone && speaks(id);
+  return speakable(lines.map((l) => (words && l.words ? { ...l, text: l.words } : l)));
+};
+
 export const guests = {
   /** The bakery's stars (systems/bakery.js). */
   stars() { return state.bakery.stars; },
@@ -25,9 +36,10 @@ export const guests = {
       && heartsOf(f.points) >= rule.hearts && this.stars() >= rule.stars;
   },
 
-  /** The visitors for one bakery shift: a random pick among those let in, never more than GUESTS_PER_SHIFT. */
-  forShift(random = Math.random) {
-    const pool = Object.keys(GUESTS).filter((id) => this.may(id)), out = [];
+  /** The visitors for one bakery shift: those in `first` who may, then a random pick among the others, never more than GUESTS_PER_SHIFT. */
+  forShift(random = Math.random, first = []) {
+    const may = Object.keys(GUESTS).filter((id) => this.may(id) && heartsOf(state.friends[id].points) >= (GUESTS[id].order || 0));
+    const out = may.filter((id) => first.includes(id)).slice(0, GUESTS_PER_SHIFT), pool = may.filter((id) => !out.includes(id));
     while (pool.length && out.length < GUESTS_PER_SHIFT) out.push(...pool.splice(Math.floor(random() * pool.length), 1));
     return out;
   },

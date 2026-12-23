@@ -5,6 +5,7 @@ import { bus } from './bus.js';
 import { needs } from '../systems/needs.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
+import { RECIPES } from '../data/recipes.js';
 import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
@@ -27,7 +28,7 @@ const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
 const AUTOSAVE_MS = 10000;
 const MAX_AWAY = 24 * 60; // catch-up never simulates more than one game day
-const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, talkDay: 0, giftDay: 0, playDay: 0 };
+const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0 };
 
 // One function per version bump: MIGRATIONS[1] turns a v1 save into v2, etc.
 const MIGRATIONS = {
@@ -222,6 +223,8 @@ const MIGRATIONS = {
   25: (d) => { d.version = 26; return d; },
   // v27: the Visitor size test slider. Only a new setting (null = default).
   26: (d) => { d.version = 27; return d; },
+  // v28: Town T4: new quests count in each friend's `count`, learned recipes in bag.recipes. Only new fields; everything owned stays.
+  27: (d) => { d.version = 28; return d; },
 };
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -246,6 +249,7 @@ function sanitize() {
   state.bag.accessories = state.bag.accessories.filter((id) => ACCESSORIES[id]);
   state.bag.furniture = state.bag.furniture.filter((id) => FURNITURE[id]);
   state.bag.toys = state.bag.toys.filter((id) => TOYS[id]);
+  state.bag.recipes = Array.isArray(state.bag.recipes) ? state.bag.recipes.filter((id) => RECIPES[id]) : [];
   if (state.bakery.stars >= CAP.stars && !state.bag.accessories.includes(CAP.id)) state.bag.accessories.push(CAP.id);   // earned before the cap existed
   const shop = state.shop;
   shop.shelf = Array.isArray(shop.shelf) ? shop.shelf : [];

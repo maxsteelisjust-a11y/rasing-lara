@@ -38,8 +38,7 @@ function hold(on) {
 
 /** Play every heart scene reached (several if more than one heart came at once), then show all their gifts together.
  *  Returns true when a reveal took over the screen (the talk ends there; `before` runs just before it). */
-async function scenesOf(id, list, before) {
-  const finds = [];
+async function scenesOf(id, list, before, finds = []) {
   for (const s of list) {
     await say(s.lines, MOODS.heart);
     setHearts(friends.hearts(id), FRIENDSHIP.max);
@@ -68,7 +67,13 @@ export async function handIn(id, before) {
   addNote('📜', `${v.name}'s quest "${title}" is done. ${r.rewardText}`);
   setHearts(friends.hearts(id), FRIENDSHIP.max);
   room?.visitors.sync();
-  return scenesOf(id, r.scenes, before);
+  return scenesOf(id, r.scenes, before, r.finds);
+}
+
+/** A quest finished away from a talk (a bakery quest, at the end of the shift): the panel opens, it is handed in, it closes. */
+export async function handInHere(id) {
+  panelFor(id);
+  if (!await handIn(id)) closePanel();
 }
 
 /** Heart scenes earned away from a talk (serving them at the bakery): the panel opens, they play, it closes. */
@@ -127,13 +132,13 @@ async function talk(id) {
         if (!friends.canGift(id)) { room?.visitors.pose(id, 'giftAgain', 2200); await say([friends.line(id, 'giftAgain')], MOODS.giftAgain); continue; }
         const foods = liveIds(FOODS).filter((f) => canUse(FOODS[f], 'gift') && fridge.count(f) > 0);
         if (!foods.length) { await say(['(The fridge is empty. Buy something at the Market first!)']); continue; }
-        const gifts = [...foods.map((f) => ({ id: f, label: FOODS[f].name, img: FOODS[f].img, note: `×${fridge.count(f)}${friends.of(id).given[f] === 'liked' ? ' ♥' : ''}` })), { id: 'back', label: '↩ Back' }];
+        const gifts = [...foods.map((f) => ({ id: f, label: FOODS[f].name, img: FOODS[f].img, note: `×${fridge.count(f)}${friends.of(id).given[f] === 'liked' || FOODS[f].for === id ? ' ♥' : ''}` })), { id: 'back', label: '↩ Back' }];
         const food = await choose(gifts, { grid: true, prompt: `Pick a gift for ${v.name} (♥ = loves it)` });
         if (food === 'back') continue;
         const r = friends.gift(id, food);
         if (!r) continue;
         const taste = friends.taste(id, food);
-        if (taste === 'liked' || taste === 'disliked') room?.visitors.pose(id, taste, 2200);
+        if (taste !== 'ok') room?.visitors.pose(id, taste === 'treat' ? 'liked' : taste, 2200);
         await say(r.lines, MOODS[taste]);
         setHearts(friends.hearts(id), FRIENDSHIP.max);
         if (await scenesOf(id, r.scenes)) return;
@@ -161,11 +166,11 @@ async function talk(id) {
       }
       if (pick === 'quest') {
         if (qs === 'new') {
-          await say(q.ask, MOODS.ask);
+          await say(friends.voice(id, q.ask), MOODS.ask);
           const yes = await choose([{ id: 'yes', label: '✨ Okay!', hot: true }, { id: 'no', label: 'Maybe later' }]);
           if (yes === 'yes') { friends.accept(id); toast(`📜 New quest: ${q.title}`, 2200); room?.visitors.sync(); }
         } else if (qs === 'active') {
-          await say([q.nudge || q.hint], MOODS.hint);
+          await say(friends.voice(id, [q.nudge || q.hint]), MOODS.hint);
         } else if (await handIn(id)) return;
       }
     }

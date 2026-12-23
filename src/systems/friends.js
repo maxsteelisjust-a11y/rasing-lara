@@ -7,16 +7,22 @@ import { fridge } from './fridge.js';
 import { skills } from './skills.js';
 import { cards } from './cards.js';
 import { VISITORS, FRIENDSHIP as F, heartsOf } from '../data/visitors.js';
-import { speakable } from './guests.js';
+import { guests, voiced } from './guests.js';
 import { TOYS } from '../data/toys.js';
 import { FOODS } from '../data/food.js';
+import { RECIPES } from '../data/recipes.js';
 import { canUse, isOn } from '../core/content.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const COUNTED = ['serve', 'great', 'clean', 'goose', 'craft'];   // quest needs counted while the quest runs (tally)
+const counted = (need) => COUNTED.find((k) => need[k] !== undefined);
 
 export const friends = {
+  /** Counts what happens elsewhere for a running quest. */
+  init() { bus.on('curio:reshaped', () => this.tally('craft')); },
+
   of(id) {
-    return (state.friends[id] ||= { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {}, questFound: [] });
+    return (state.friends[id] ||= { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {}, questFound: [] });
   },
   hearts(id) { return heartsOf(this.of(id).points); },
   /** Share of the way to the next heart (0..1). */
@@ -28,7 +34,11 @@ export const friends = {
     return isOn(v) && !v.locked && !!f?.met && state.clock.day >= (f.from || 0) && v.zone === place && m >= v.hours[0] && m < v.hours[1];
   },
 
-  line(id, pool) { return pick(speakable(VISITORS[id].lines[pool] || ['…'])); },
+  /** Is nobody else around? Only then does a silent visitor use words. */
+  alone(id) { return !Object.keys(VISITORS).some((other) => other !== id && this.here(other)); },
+  /** These lines as `id` says them right now. */
+  voice(id, lines) { return voiced(id, lines, this.alone(id)); },
+  line(id, pool) { return pick(this.voice(id, VISITORS[id].lines[pool] || ['…'])); },
 
   /** Add points. Returns the heart scenes newly reached ([{ hearts, lines, finds }]) for the talk to play; their gift is Lara's at once,
    *  finds only shows it (ui/cardReveal.js), so nothing is lost when the game closes in between. */
@@ -39,7 +49,7 @@ export const friends = {
     if (after > before) bus.emit('friend:heart', { id, hearts: after });
     const out = [];
     for (const [h, scene] of Object.entries(VISITORS[id].hearts || {})) {
-      if (+h <= after && !f.scenes.includes(+h)) { f.scenes.push(+h); out.push({ hearts: +h, lines: speakable(scene.lines), finds: this.rewardScene(scene) }); }
+      if (+h <= after && !f.scenes.includes(+h)) { f.scenes.push(+h); out.push({ hearts: +h, lines: this.voice(id, scene.lines), finds: this.rewardScene(scene) }); }
     }
     bus.emit('save:now');
     return out;
@@ -56,14 +66,14 @@ export const friends = {
   },
 
   canGift(id) { return this.of(id).giftDay !== state.clock.day; },
-  taste(id, food) { const v = VISITORS[id]; return v.likes.includes(food) ? 'liked' : v.dislikes.includes(food) ? 'disliked' : 'ok'; },
+  taste(id, food) { const v = VISITORS[id]; return FOODS[food].for === id ? 'treat' : v.likes.includes(food) ? 'liked' : v.dislikes.includes(food) ? 'disliked' : 'ok'; },
   /** Give one food from the fridge. Returns { lines, scenes } (or null if it can't be given). */
   gift(id, food) {
     if (!this.canGift(id) || !fridge.count(food) || !canUse(FOODS[food], 'gift')) return null;
     fridge.take({ [food]: 1 });
     const f = this.of(id), kind = this.taste(id, food);
     f.giftDay = state.clock.day;
-    f.given[food] = kind;
+    f.given[food] = kind === 'treat' ? 'liked' : kind;
     return { lines: [this.line(id, kind)], scenes: this.addPoints(id, F.gift[kind]) };
   },
 
@@ -71,12 +81,23 @@ export const friends = {
   played(id) { this.of(id).playDay = state.clock.day; return this.addPoints(id, F.play); },
 
   // ---- quests ------------------------------------------------------------------------------
-  quest(id) {   // an `off` quest ends the chain until it is switched on; one with `after` waits for that meeting's scene
-    const q = VISITORS[id].quests?.[this.of(id).quest];
-    if (!isOn(q) || (q.after && (!state.meetings.done.includes(q.after) || state.meetings.again.includes(q.after)))) return null;
+  /** The next quest in the chain, offered or not. */
+  next(id) { return VISITORS[id].quests?.[this.of(id).quest] || null; },
+  quest(id) {   // an `off` quest ends the chain until it is switched on; one with `after` or `gate` waits for that
+    const q = this.next(id);
+    if (!isOn(q) || (q.after && (!state.meetings.done.includes(q.after) || state.meetings.again.includes(q.after))) || (!this.of(id).questOn && this.held(id, q))) return null;
     return q;
   },
-  /** 'new' (not asked yet) | 'active' | 'ready' (can be handed in) | null (chain finished). */
+  /** What a quest still waits for before it is offered, in words (null = nothing). */
+  held(id, q = this.next(id)) {
+    const g = q?.gate;
+    if (!g) return null;
+    if (g.hearts && this.hearts(id) < g.hearts) return `Next quest at ${g.hearts} ♥`;
+    if (g.hired && !state.bakery.shifts) return 'Next quest once Lara works at the bakery';
+    if (g.earned && !guests.earned(id)) return 'Next quest once they shop at her bakery';
+    return null;
+  },
+  /** 'new' (not asked yet) | 'active' | 'ready' (can be handed in) | null (chain finished or waiting). */
   questState(id) {
     const q = this.quest(id), f = this.of(id);
     if (!q) return null;
@@ -84,7 +105,9 @@ export const friends = {
     return this.questReady(id, q) ? 'ready' : 'active';
   },
   questReady(id, q) {
-    const n = q.need, f = this.of(id);
+    const n = q.need, f = this.of(id), k = counted(n);
+    if (k) return f.count >= n[k] && (!q.alone || this.alone(id));
+    if (n.visit) return state.place === n.visit;
     if (n.skill) return skills.meets({ skill: n.skill, level: n.level });
     if (n.give) return fridge.count(n.give) > 0;
     if (n.dig) return (state.stats.digs || 0) - f.questDigs >= n.dig;
@@ -95,19 +118,40 @@ export const friends = {
   questProgress(id) {
     const q = this.quest(id), f = this.of(id);
     if (!q || !f.questOn) return '';
-    if (q.need.dig) return `${Math.min(q.need.dig, (state.stats.digs || 0) - f.questDigs)} of ${q.need.dig} dug`;
-    if (q.need.find) return `${Math.min(q.need.count, f.questFound?.length || 0)} of ${q.need.count} found`;
-    if (q.need.give) return fridge.count(q.need.give) ? `${FOODS[q.need.give].name} ready to give` : `needs a ${FOODS[q.need.give].name}`;
-    if (q.need.skill) return `${skills.needText(q.need).replace(' 🐾', '')} (now ${skills.level(q.need.skill)})`;
+    const n = q.need, k = counted(n), of = (have, need, word) => `${Math.min(need, have)} of ${need} ${word}`;
+    if (k) return of(f.count, n[k], { serve: 'served', great: 'three-star', clean: 'clean shifts', goose: 'geese chased', craft: 'reshaped' }[k]);
+    if (n.dig) return of((state.stats.digs || 0) - f.questDigs, n.dig, 'dug');
+    if (n.find) return of(f.questFound?.length || 0, n.count, 'found');
+    if (n.give) return fridge.count(n.give) ? `${FOODS[n.give].name} ready to give` : `needs a ${FOODS[n.give].name}`;
+    if (n.skill) return `${skills.needText(n).replace(' 🐾', '')} (now ${skills.level(n.skill)})`;
     return '';
   },
-  accept(id) { const f = this.of(id); f.questOn = true; f.questDigs = state.stats.digs || 0; f.questFound = []; bus.emit('quest:accepted', { id }); bus.emit('save:now'); },
+  accept(id) { const f = this.of(id); f.questOn = true; f.questDigs = state.stats.digs || 0; f.questFound = []; f.count = 0; bus.emit('quest:accepted', { id }); bus.emit('save:now'); },
+
+  /** The counted needs of every running quest: { visitor id: need } (the bakery asks who it should expect). */
+  wants() {
+    return Object.fromEntries(Object.keys(state.friends).filter((id) => isOn(VISITORS[id]) && this.of(id).questOn && this.quest(id))
+      .filter((id) => !this.done(id)).map((id) => [id, this.quest(id).need]));
+  },
+  /** Has a counted quest all it asked for? */
+  done(id) { const q = this.quest(id), k = q && counted(q.need); return !!k && this.of(id).questOn && this.of(id).count >= q.need[k]; },
+  /** Something countable happened: kind = serve ({ who, right, flawless, afterHours }) | great | clean | goose | craft. */
+  tally(kind, what = {}) {
+    for (const id of Object.keys(state.friends)) {
+      const f = this.of(id), n = f.questOn ? this.quest(id)?.need : null;
+      if (!n || n[kind] === undefined) continue;
+      if (kind === 'serve' && (what.who !== id || (n.right && !what.right) || (n.flawless && !what.flawless) || (n.afterHours && !what.afterHours))) continue;
+      f.count++;
+    }
+  },
 
   /** Visitors whose quest has things lying in a zone right now: [{ id, quest, found: [spot numbers picked up] }]. */
   searching() {
     return Object.keys(state.friends).filter((id) => isOn(VISITORS[id]) && this.of(id).questOn && this.quest(id)?.need.find)
       .map((id) => ({ id, quest: this.quest(id), found: this.of(id).questFound || [] }));
   },
+  /** A running quest that is waiting for Lara to come to this place: the visitor's id. */
+  visiting(place) { return Object.keys(state.friends).find((id) => isOn(VISITORS[id]) && this.of(id).questOn && this.quest(id)?.need.visit === place); },
   /** Lara picked up the thing at this spot. Returns how many she has now. */
   pickUp(id, spot) {
     const f = this.of(id);
@@ -116,20 +160,24 @@ export const friends = {
     return f.questFound.length;
   },
 
-  /** Hand the quest in. Returns { lines, rewardText, scenes }. */
+  /** Hand the quest in. Returns { lines, rewardText, finds (a card to reveal), scenes }. */
   complete(id) {
     const q = this.quest(id), f = this.of(id), r = q.reward || {};
     if (q.need.give) fridge.take({ [q.need.give]: 1 });
-    const parts = [];
+    const parts = [], finds = [];
     let coins = r.coins || 0;
     if (r.toy) {
       if (state.bag.toys.includes(r.toy)) coins += F.ownedToyCoins;
       else { state.bag.toys.push(r.toy); parts.push(`🎀 ${TOYS[r.toy].name}`); }
     }
+    if (r.card) { finds.push({ kind: 'card', ...cards.add(r.card) }); parts.push('🃏 A new card'); }
+    if (r.food) { fridge.add({ [r.food]: 1 }); parts.push(`🧁 ${FOODS[r.food].name}`); }
+    if (r.recipe && !state.bag.recipes.includes(r.recipe)) { state.bag.recipes.push(r.recipe); parts.push(`📖 Recipe: ${RECIPES[r.recipe].name}`); }
     if (coins) { wallet.earn(coins); parts.push(`+${coins} 🪙`); }
     f.quest++;
     f.questOn = false;
     bus.emit('quest:done', { id, quest: q.id });
-    return { lines: speakable(q.done), rewardText: parts.join(' · '), scenes: this.addPoints(id, r.points || 0) };
+    const lines = this.voice(id, q.done);
+    return { lines, rewardText: parts.join(' · '), finds, scenes: this.addPoints(id, r.points || 0) };
   },
 };

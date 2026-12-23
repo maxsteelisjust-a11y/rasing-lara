@@ -6,14 +6,17 @@ import { CARDS } from '../data/cards.js';
 import { CHEER } from '../data/duels.js';
 import { BANTER, BANTER_RULES as B } from '../data/banter.js';
 import { HERO } from '../systems/duel.js';
+import { voiced } from '../systems/guests.js';
 
 export const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
+/** One of a visitor's battle lines. The card table is just the two of them, so a silent visitor may use their words. */
+export const banter = (voice, moment) => pickOne(voiced(voice, BANTER[voice][moment], true));
 /** A visitor's head picture for a mood (neutral when that mood has none). */
 export const headOf = (head, mood = 'neutral') => (info(`${head}_${mood}`) ? `${head}_${mood}` : `${head}_neutral`);
 
 /** voice = visitor id with banter (null = silent), head = their head pictures, lesson = data/duelFoes.js LESSON (tips), redraw = draw the table again. */
 export function makeTalk(el, { voice = null, name = '', head = null, lesson = null, redraw }) {
-  const said = new Set(), pool = BANTER[voice];
+  const said = new Set();
   let spoke = -9, cheered = 0, brave = false, faceTimer = 0;
   const talk = { face: null, tip: null };
 
@@ -30,12 +33,12 @@ export function makeTalk(el, { voice = null, name = '', head = null, lesson = nu
   /** The visitor says something from one of their pools, if it is their moment. True when they do. */
   function taunt(moment, view) {
     const round = view.sides[0].turn, once = B.once.includes(moment);
-    if (!pool || (once ? said.has(moment) : round - spoke < B.gap)) return false;
+    if (!BANTER[voice] || (once ? said.has(moment) : round - spoke < B.gap)) return false;
     said.add(moment);
     spoke = round;
     setTimeout(() => {
       if (!el.isConnected) return;
-      bubble('header', 'du-taunt', name, pickOne(pool[moment]), B.ms);
+      bubble('header', 'du-taunt', name, banter(voice, moment), B.ms);
       talk.face = headOf(head, B.mood[moment]);
       redraw();
       clearTimeout(faceTimer);

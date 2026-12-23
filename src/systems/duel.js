@@ -18,6 +18,7 @@ export const TARGETS = {
   friendOrLara: { pick: true, spots: (d, s) => [...d.friends(s), { side: s, lane: HERO }] },
   lara: { spots: (d, s) => [{ side: s, lane: HERO }] },
   allFriends: { spots: (d, s) => d.friends(s) },
+  allEnemies: { spots: (d, s) => d.friends(1 - s) },
   laraAndFriends: { spots: (d, s) => [{ side: s, lane: HERO }, ...d.friends(s)] },
 };
 

@@ -95,6 +95,13 @@ for (const [tname, T] of Object.entries(needUses)) for (const [id, it] of liveEn
 }
 const mustUse = (from, table, id, use) => { if (has(table, id) && !(table[id].uses || []).includes(use)) err(`${from} uses "${id}" for "${use}", but its uses are [${(table[id].uses || []).join(', ')}]`); };
 for (const { q } of quests) if (q.need?.give) mustUse(`quest ${q.id}`, FOODS, q.need.give, 'quest');
+// Signature treats: one present for one visitor, sold at the bakery counter for 25 to 35 coins, with their own words for it.
+for (const [id, f] of liveEntries(FOODS)) if (f.kind === 'treat') {
+  mustUse('the bakery counter', FOODS, id, 'gift');
+  if (!VISITORS[f.for]) err(`treat ${id} is for "${f.for}", who is not a visitor`);
+  else if (!VISITORS[f.for].lines.treat?.length) err(`visitor ${f.for} has a treat but no "treat" line`);
+  if (!(ECONOMY.prices[id] >= 25 && ECONOMY.prices[id] <= 35)) err(`treat ${id} should cost 25 to 35 coins (ECONOMY.prices)`);
+}
 for (const [vid, v] of liveEntries(VISITORS)) for (const f of [...(v.likes || []), ...(v.dislikes || [])]) mustUse(`visitor ${vid} gift taste`, FOODS, f, 'gift');
 for (const f of TREATS) mustUse('ring Treat button', FOODS, f, 'feed');
 for (const [id, r] of liveEntries(RECIPES)) for (const f of Object.keys(r.needs)) mustUse(`recipe ${id}`, FOODS, f, 'cook');
@@ -143,7 +150,7 @@ for (const [vid, v] of Object.entries(VISITORS)) for (const [h, sc] of Object.en
   if (sc.reward?.card) add(`card:${sc.reward.card}`, `${vid} heart ${h}`);
   if (sc.reward?.toy) add(`toy:${sc.reward.toy}`, `${vid} heart ${h}`);
 }
-for (const { q } of quests) { if (q.reward?.toy) add(`toy:${q.reward.toy}`, `quest ${q.id}`); if (q.reward?.card) add(`card:${q.reward.card}`, `quest ${q.id}`); }
+for (const { q } of quests) { if (q.reward?.toy) add(`toy:${q.reward.toy}`, `quest ${q.id}`); if (q.reward?.card) add(`card:${q.reward.card}`, `quest ${q.id}`); if (q.reward?.recipe) add(`recipe:${q.reward.recipe}`, `quest ${q.id}`); }
 for (const [tname, T] of Object.entries(cupTables)) for (const [id, c] of liveEntries(T)) {
   if (c.card) add(`card:${c.card}`, `${tname}.${id} first win`);
   for (const p of c.prize ? (c.prize.acc || c.prize.deco ? [c.prize] : Object.values(c.prize)) : []) { if (p.acc) add(`acc:${p.acc}`, `${tname}.${id}`); if (p.deco) add(`deco:${p.deco}`, `${tname}.${id}`); }
@@ -151,6 +158,7 @@ for (const [tname, T] of Object.entries(cupTables)) for (const [id, c] of liveEn
 const owned = [
   ...liveEntries(TOYS).filter(([, t]) => t.plush || t.quest).map(([id, t]) => ['toy', id, t]),
   ...liveEntries(CARDS).filter(([, c]) => c.rarity === 'legendary').map(([id, c]) => ['card', id, c]),
+  ...liveEntries(RECIPES).filter(([, r]) => r.learn).map(([id, r]) => ['recipe', id, r]),
 ];
 for (const [kind, id, it] of owned) {
   const s = sources[`${kind}:${id}`] || [];
@@ -167,6 +175,16 @@ for (const [id, t] of liveEntries(TOYS)) if (t.quest && !t.pending) {
 }
 
 // ---- 6. quests ask only for what can be had ---------------------------------------------------------------------
+const NEEDS_KNOWN = ['skill', 'give', 'dig', 'find', 'serve', 'great', 'clean', 'goose', 'craft', 'visit'];
+for (const { vid, q } of quests) {
+  if (!NEEDS_KNOWN.some((k) => q.need?.[k] !== undefined)) err(`quest ${q.id} has no need the game knows`);
+  for (const k of Object.keys(q.gate || {})) if (!['hearts', 'hired', 'earned'].includes(k)) err(`quest ${q.id} has an unknown gate "${k}"`);
+  if ((q.gate?.earned || q.need?.serve) && !GUESTS[vid]) err(`quest ${q.id} needs ${vid} at the bakery, who has no guest rule`);
+  for (const id of q.need?.order || []) if (!PIECES[id]) err(`quest ${q.id} orders "${id}", which is not on the shelf`);
+  if (q.need?.visit) { if (!ZONES[q.need.visit]) err(`quest ${q.id} asks to visit "${q.need.visit}", which is not a place`); if (!q.found) err(`quest ${q.id}: a visit quest plays a \`found\` scene`); }
+  if (q.reward?.food) point(`quest ${q.id}`, 'food', FOODS, q.reward.food, true);
+  if (q.reward?.recipe) { point(`quest ${q.id}`, 'recipe', RECIPES, q.reward.recipe, true); if (!RECIPES[q.reward.recipe]?.learn) err(`quest ${q.id} teaches "${q.reward.recipe}", which needs no learning`); }
+}
 for (const { q } of quests) if (q.need?.give && !ECONOMY.prices[q.need.give]) err(`quest ${q.id} asks for "${q.need.give}", which the Market does not sell`);
 for (const [id, v] of liveEntries(VISITORS)) for (const f of [...(v.likes || [])]) if (FOODS[f] && !ECONOMY.prices[f]) err(`visitor ${id} likes "${f}", which the Market does not sell`);
 
@@ -205,9 +223,11 @@ for (const [id, m] of Object.entries(MEETINGS)) if (m.trigger.zone && TOWN.inclu
 for (const [vid, v] of liveEntries(VISITORS)) {
   if (!v.silent) continue;
   const { away, ...pools } = v.lines;
-  const said = [...Object.values(pools).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.nudge].filter(Boolean)),
+  if (v.speaks && !v.quests.some((q) => q.id === v.speaks)) err(`visitor ${vid} speaks from "${v.speaks}", which is not their quest`);
+  const said = [...Object.values(pools).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...(q.id === v.speaks ? [] : q.done), q.nudge].filter(Boolean)),
     ...Object.values(BANTER[vid] || {}).flat(), ...(MOMENTS[vid]?.lines || []), ...(CIRCUS_SHOW.judge.name === v.name ? [CIRCUS_SHOW.open, CIRCUS_SHOW.round, ...Object.values(CIRCUS_SHOW.after), ...Object.values(CIRCUS_SHOW.verdict)].flat() : [])];
   for (const l of said.map((x) => x.text ?? x)) if (/\p{L}/u.test(l.replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`silent visitor ${vid} speaks: "${l}"`);
+  for (const x of said) if (x.words && wordCount(x.words) > 12) err(`visitor ${vid}: words are over 12 words: "${x.words}"`);
 }
 
 const NAMES = { gojo: /\bGojo\b/, mahito: /\bMahito\b/, vox: /\bVox\b/, pierrot: /\bPierrot\b/, smg4: /\bSMG4\b/, pomni: /\bPomni\b/, jax: /\bJax\b/, grinch: /\bGrinch\b/, max: /\bMax\b/ };
@@ -290,7 +310,7 @@ const wordsIn = (line) => line.split(/[\s*]+/).filter((w) => /[\p{L}\d]/u.test(w
 for (const [id, pools] of Object.entries(BANTER)) for (const moment of Object.keys(BANTER_RULES.mood)) {
   const min = BANTER_RULES.once.includes(moment) ? 2 : 3;
   if (!(pools[moment]?.length >= min)) err(`banter ${id}.${moment} needs at least ${min} lines`);
-  for (const line of pools[moment] || []) if (wordsIn(line) > 12) err(`banter ${id}.${moment} is ${wordsIn(line)} words, 12 is the most: "${line}"`);
+  for (const line of (pools[moment] || []).flatMap((x) => [x.text ?? x, x.words || []].flat())) if (wordsIn(line) > 12) err(`banter ${id}.${moment} is ${wordsIn(line)} words, 12 is the most: "${line}"`);
 }
 const checkEffects = (from, effects = []) => { for (const e of effects) {
   const k = KINDS[e.kind];

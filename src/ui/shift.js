@@ -1,5 +1,6 @@
 // One bakery shift on screen (docs/TOWN_PLAN.md §5): for each customer an order bubble, the shelf to fill the tray from, one short touch (a single minigame step), the
-// bell, and how it went. No timer, never a game over, always paid. The shop floor acts along (scenes/bakeryRoom.js), rules = systems/bakery.js, pay = bakeryShift.js.
+// bell, and how it went. No timer, never a game over, always paid. The shop floor acts along (scenes/bakeryRoom.js), rules = systems/bakery.js, pay = bakeryShift.js,
+// the regulars' twists = ui/shiftTwists.js.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
@@ -13,6 +14,8 @@ import { speakable } from '../systems/guests.js';
 import { startMinigame } from '../minigames/engine.js';
 import { toast } from './toast.js';
 import { shiftEnd } from './shiftEnd.js';
+import { twistFor, guestSurprise } from './shiftTwists.js';
+import { TWIST_TEXT } from '../data/regulars.js';
 
 const CLOSED = Symbol('closed early');
 const HELLO_MS = 1300, REACT_MS = 1900, JOKE_MS = 1500, CHEER_CHANCE = 0.35;
@@ -36,7 +39,8 @@ class Shift {
     this.world = room.bakery;
     this.plan = bakery.plan();
     this.served = [];
-    this.extra = 0;               // coins on top (the goose's buttons)
+    this.extra = 0;               // coins on top (the goose's buttons, the window)
+    this.goosed = false;          // the goose was barked off
     this.lastTouch = null;
     this.quit = new Promise((_, no) => { this.stop = () => no(CLOSED); });
     this.quit.catch(() => {});
@@ -81,7 +85,7 @@ class Shift {
       if (e !== CLOSED) { this.close(); throw e; }
     }
     if (!this.room.sys.isActive()) { this.close(); return; }   // left the shop: nothing is counted
-    const result = settle(this.served, this.plan.customers.length, this.extra);
+    const result = settle(this.served, this.plan.customers.length, { extra: this.extra, goosed: this.goosed, late: this.plan.late });
     this.world.clear();
     this.close();
     if (result && await shiftEnd(result)) setTimeout(startShift, 60);
@@ -114,21 +118,34 @@ class Shift {
     this.marks();
     await this.until(this.world.arrive(c));
     if (surprise === 'dark') await this.lightsOut();
-    this.want = c.want;
+    else if (surprise && SURPRISES[surprise].who) await guestSurprise(this, surprise);
+    this.want = [...c.want];
+    this.slip = false;            // a wrong piece was touched
+    this.twist = twistFor(this, c);
     const hello = joke === 'in' ? lines.joke : lines.hello && pick(speakable(lines.hello));
     if (hello) { this.say(hello); await this.until(wait(HELLO_MS)); this.say(null); }
-    this.show(c, pick(speakable(lines.order)));
-    const score = await this.until(this.bake());
-    if (surprise === 'goose') await this.goose();
-    await this.until(this.bell());
-    this.hide();
-    await this.until(this.world.serve());
-    this.dark(false);
-    const r = bakery.judge(c, this.tray, score);
-    this.served.push({ who: c.who, guest: c.guest, ...r });
+    this.show(pick(speakable(lines.order)));
+    this.twist.start();
+    let { want, r } = await this.order(c, surprise);
+    const again = this.twist.retake(r.stars);
+    if (again) {                  // "take two": the better take counts
+      this.world.mood('grumpy');
+      this.say(again);
+      await this.until(wait(REACT_MS));
+      this.say(null);
+      this.world.mood('waiting');
+      this.tray = [];
+      this.world.tray([]);
+      this.want = [...want];
+      this.show(pick(speakable(lines.order)));
+      const second = await this.order(c, null);
+      if (second.r.stars > r.stars) r = second.r;
+    }
+    this.twist.end();
+    this.served.push({ who: c.who, guest: c.guest, flawless: r.right && !this.slip, ...r });
     dot.className = `s${r.stars}`;
     this.till();
-    this.say(pick(speakable(r.right ? lines.happy : lines.wrong)), r);
+    this.say(this.twist.review(r.stars) || pick(speakable(r.right ? lines.happy : lines.wrong)), r);
     await this.until(Promise.all([this.world.react(r.stars), wait(REACT_MS)]));
     if (joke === 'out' && r.right) { this.say(lines.joke); await this.until(wait(JOKE_MS)); }
     this.say(null);
@@ -136,13 +153,26 @@ class Shift {
     await this.until(this.world.leave());
   }
 
+  /** One order from the tray to their paws: { r (what it earns), want (the order as it ended up) }. */
+  async order(c, surprise) {
+    const score = await this.until(this.bake());
+    if (surprise === 'goose') await this.goose();
+    const want = [...this.want];
+    await this.until(this.bell());
+    this.hide();
+    await this.until(this.world.serve());
+    this.dark(false);
+    const r = bakery.judge({ ...c, want }, this.tray, score);
+    return { r, want };
+  }
+
   daddy(lines) { this.room.lara.say(pick(lines), 1700, true); }
   till() { this.$('.till span').textContent = this.served.reduce((t, s) => t + s.coins + s.tip, this.extra); }
 
   // ---- the order -----------------------------------------------------------------------------
-  show(c, line) {
-    const o = this.$('.order'), two = bakery.isSpecial(c.want);
-    o.innerHTML = `<span class="wants">${c.want.map((id) => pic(PIECES[id].img)).join('<i>+</i>')}</span><small>${line}</small>${two ? '<em>special · double tip</em>' : ''}`;
+  show(line) {
+    const o = this.$('.order'), two = bakery.isSpecial(this.want);
+    o.innerHTML = `<span class="wants">${this.twist.wants(this.want)}</span><small>${line}</small>${this.twist.badge}${two ? '<em>special · double tip</em>' : ''}`;
     this.fold(false);
   }
   /** The bubble folds into a small ticket; tap it to look again, as often as Daddy likes. */
@@ -176,10 +206,12 @@ class Shift {
     const has = this.tray.includes(id), base = PIECES[id].kind === 'base';
     this.tray = this.tray.filter((t) => t !== id && !(base && PIECES[t].kind === 'base'));
     if (!has) this.tray.push(id);
+    if (!has && !this.want.includes(id)) this.slip = true;
     if (!this.$('.order').hidden) this.fold(true);
     navigator.vibrate?.(6);
     this.world.tray(this.tray);
     this.marks();
+    this.twist.took();
   }
   marks() {
     for (const b of this.el.querySelectorAll('[data-piece]')) b.classList.toggle('on', this.tray.includes(b.dataset.piece));
@@ -188,12 +220,12 @@ class Shift {
 
   /** Fill the tray, then the one short touch. Resolves with its score. */
   async bake() {
-    const touch = pick(TOUCHES.filter((t) => t.id !== this.lastTouch)), btn = this.$('.touch');
+    const touch = this.twist.touch() || pick(TOUCHES.filter((t) => t.id !== this.lastTouch)), btn = this.$('.touch');
     this.lastTouch = touch.id;
     btn.textContent = touch.label;
     this.ready = false;
     this.marks();
-    await new Promise((done) => { btn.onclick = done; });
+    do { await new Promise((done) => { btn.onclick = done; }); } while (this.twist.more());
     btn.onclick = null;
     btn.disabled = true;
     this.ready = true;                       // the tray is made up now
@@ -226,8 +258,9 @@ class Shift {
 
   /** He wants the tray. Bark him off it (as slowly as Daddy likes); at five stars he pays instead. */
   async goose() {
-    const s = SURPRISES.goose, w = this.world, honest = bakery.stars() >= 5;
+    const s = SURPRISES.goose, w = this.world, asked = Object.values(bakery.wants()).some((n) => n.goose), honest = bakery.stars() >= 5 && !asked;
     this.hide();
+    if (asked) toast(TWIST_TEXT.chicken, 3000);
     await this.until(w.gooseIn(honest ? 'pay' : 'charge'));
     this.shout(honest ? GOOSE_PAYS : s);
     if (honest) {
@@ -244,6 +277,7 @@ class Shift {
       try {
         await this.until(new Promise((done) => { let n = 0; tip.addEventListener('pointerdown', () => { w.bark(); if (++n >= s.barks) done(); }); }));
       } finally { tip.remove(); }
+      this.goosed = true;
       w.gooseSprite('caught');
       await this.until(wait(900));
       toast(s.done, 2200);

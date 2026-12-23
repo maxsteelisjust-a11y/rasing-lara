@@ -200,6 +200,8 @@ New quest needs: `find`, `serve`, `craft`, `shifts`, plus `hearts` as a gate. Th
 | **SMG4** | `smg4_pasta` Prop food | serve him 2 orders | Spaghetti recipe |
 | **Gojo** | `gojo_secret` The strongest dessert | serve him with all his extras | Ramen recipe |
 
+**As built (T4, 22 Dec 2026), small choices the plan left open:** all of §10 plus Gojo's and Pierrot's quests are live; save v28. A quest guest always comes to a shift when they may. Pierrot pays the normal price and leaves a rose once a day (once the Curio Shop is open). "Serve him a wriggling cake" is any right order (every Mahito order wriggles). Mahito orders at 3 hearts, reshapes from 2. SMG4's "Take two!" keeps the better take. Vox's late visit is from 21:00, costs no shift of the day. Recipes and their ingredients stay hidden until taught. Plushes for Mahito, Pierrot and Vox are no longer in a new game's basket (old saves keep them). Goose Attack is a Legendary move, cost 4: every enemy friend is Stunned, draw 1.
+
 ## 11. How it grows
 | Later update | What it adds to town |
 |---|---|

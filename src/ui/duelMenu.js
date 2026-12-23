@@ -14,7 +14,7 @@ import { FOES, LESSON } from '../data/duelFoes.js';
 import { BANTER } from '../data/banter.js';
 import { bigNumbers, cardHtml, holdToSee } from './cardView.js';
 import { deckPage } from './deckPage.js';
-import { headOf, pickOne } from './duelTalk.js';
+import { headOf, pickOne, banter } from './duelTalk.js';
 import { playDuel, signs } from './duel.js';
 
 const img = (key, cls = '') => `<img class="${cls}" src="${url(key)}" alt="">`;
@@ -77,7 +77,7 @@ const deckFan = (cards) => `<div class="fan10">${cards.map((id) => `<div>${cardH
 
 /** Before a battle: resolves with the step to play, or null. */
 async function beforePage(t, id, step) {
-  const v = VISITORS[id], line = pickOne(BANTER[id].start);
+  const v = VISITORS[id], line = banter(id, 'start');
   const html = () => {
     const { low, bonus } = battles.care(), { cards, lent } = decks.forBattle();
     return `${says(headOf(v.head, 'happy'), v.name, line)}
@@ -134,7 +134,7 @@ export async function openBattle(id) {
     if (!r) break;
     const pay = battles.finish(id, step, r.won), more = pay.step && step + 1 < steps().length;
     reached.push(...pay.scenes);
-    then = await afterPage(t, { name: v.name, head: headOf(v.head, r.won ? 'annoyed' : 'happy'), line: pickOne(BANTER[id][r.won ? 'lose' : 'win']), r,
+    then = await afterPage(t, { name: v.name, head: headOf(v.head, r.won ? 'annoyed' : 'happy'), line: banter(id, r.won ? 'lose' : 'win'), r,
       pay: { ...pay, step: pay.step && MENU.step(level(step)) }, next: more ? MENU.next(level(step + 1)) : null });
     if (then === 'next') step++;
   }
@@ -170,7 +170,7 @@ export async function openTestDuel() {
     const foe = foes[fid], voice = BANTER[fid] ? fid : null, head = voice && VISITORS[voice].head;
     const r = await playDuel(t.el, { me: { cards: lent[deck.v].cards, power: 'cuddle', hearts: battles.hearts() }, foe, voice, head });
     if (!r) break;
-    then = await afterPage(t, { name: foe.name, head: foe.img, line: voice && pickOne(BANTER[voice][r.won ? 'lose' : 'win']), r, pay: null });
+    then = await afterPage(t, { name: foe.name, head: foe.img, line: voice && banter(voice, r.won ? 'lose' : 'win'), r, pay: null });
   }
   t.close();
 }

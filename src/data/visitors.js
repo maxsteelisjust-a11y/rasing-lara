@@ -11,23 +11,29 @@
 //   { skill, level } | { give: foodId } | { dig: count } dug while the quest runs | { find: item (data/questItems.js), count }
 //   lost in a zone while the quest runs), hint (what to do, shown in the Journal; nudge = said instead in the talk by someone
 //   who doesn't speak), done (lines), reward ({ points, coins, toy }: a toy already owned turns into coins), after (a meeting id:
-//   the quest waits until that scene has played), found (a data/meetings.js QUEST_SCENES id, played where the last thing is found).
+//   the quest waits until that scene has played), found (a data/meetings.js QUEST_SCENES id, played where the quest comes true).
+//   Other needs, counted while the quest runs: { serve: n } that visitor at the bakery (right: the right tray; flawless: and no wrong
+//   piece touched; order: exactly that; afterHours) | { great: n } three-star customers | { clean: n } shifts without a wrong tray |
+//   { goose: n } shifts with the goose barked off | { craft: n } things reshaped | { visit: place } go there (plays `found`).
+//   gate = what it waits for before it is offered ({ hearts, hired (she works at the bakery), earned (they come to town) }).
+//   alone = handed in only when nobody else is around. reward may also hold { card, food, recipe }.
+//   A silent visitor (silent) has `speaks`: the quest after which they talk, but only alone with her; a line is then { text: the mime, words: said alone }.
 // MOMENTS / MOMENT_FALLBACK: which standing picture a kind of line shows (scenes/visitors.js pose()). A visitor's `sprites` may hold
 //   any of the standard moments: idle talk wave celebrate sulk gift laugh shy surprised liked disliked play pet sit sleepy bye
 //   (+ their own signatures). A moment a visitor has no picture for falls back along MOMENT_FALLBACK, then stays standing.
 // MOODS: which dialogue head (head_<id>_<mood>, ui/dialogue.js) each kind of line shows. A single line can pick its own
 // mood with a tag at its start: '[annoyed] Ugh, the signal…'. Moods: neutral happy annoyed surprised shy (= sad); neutral when a mood has no picture.
-export const MOODS = { greet: 'happy', chat: 'neutral', again: 'neutral', hungry: 'surprised', sleepy: 'neutral', liked: 'happy', ok: 'neutral',
+export const MOODS = { greet: 'happy', chat: 'neutral', again: 'neutral', hungry: 'surprised', sleepy: 'neutral', liked: 'happy', ok: 'neutral', treat: 'happy',
   disliked: 'annoyed', giftAgain: 'shy', playStart: 'happy', playDone: 'happy', playAgain: 'neutral', bye: 'happy', away: 'neutral',
   ask: 'neutral', hint: 'neutral', done: 'happy', heart: 'happy' };
 
 export const MOMENTS = { greet: 'wave', chat: 'talk', again: 'shy', giftAgain: 'shy', sleepy: 'sleepy', hungry: 'surprised',
-  liked: 'liked', disliked: 'disliked', playDone: 'laugh', bye: 'bye', done: 'celebrate', heart: 'celebrate' };
+  liked: 'liked', treat: 'liked', disliked: 'disliked', playDone: 'laugh', bye: 'bye', done: 'celebrate', heart: 'celebrate' };
 export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'sulk'], laugh: ['celebrate'], bye: ['wave'], play: ['throw'], talk: ['wave'], sleepy: ['sit'] };
 
 import { CHRISTMAS_OFF } from './seasons.js';
 
-export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
+export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { treat: 7, liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
 
 /** Friendship points as hearts. */
 export const heartsOf = (points) => Math.min(FRIENDSHIP.max, Math.floor(points / FRIENDSHIP.perHeart));
@@ -54,6 +60,7 @@ export const VISITORS = {
       playAgain: ['My arm’s resting. Even legends rest the arm. Tomorrow.'],
       bye: ['Later, kiddo. Try not to miss me too hard.', 'Stay out of trouble. Or call me first. Then enjoy it.', 'Go on. Nothing bad happens while I’m around.'],
       away: ['Gojo comes to the park in the daytime.'],
+      treat: ['Sweet cream mochi?! Kiddo, you absolute genius.', 'This is why you’re my favourite. Don’t tell the panda.'],
     },
     hearts: {
       2: { lines: ['You’re fun, kiddo. That’s rare. Don’t waste it.', 'Meet my student. He’s a panda. Yes, really.'], reward: { card: 'panda' } },
@@ -76,6 +83,11 @@ export const VISITORS = {
         need: { dig: 2 }, hint: 'Dig up 2 sparkly cracks in the park, then talk to Gojo.',
         done: ['Two treasures! Genius nose. Clearly my training.', 'And this is a Gojo plush. You’re welcome.'],
         reward: { points: 10, toy: 'plush_gojo' } },
+      { id: 'gojo_secret', title: 'The strongest dessert', gate: { earned: true },
+        ask: ['I’m ordering the strongest dessert known to man.', 'Get every extra right. No pressure. Okay, some.'],
+        need: { serve: 1, right: true }, hint: 'Serve Gojo at the bakery (19:00–21:00), with every one of his extras.',
+        done: ['Every extra. Flawless. I’m almost proud. Almost.', 'Ramen recipe. Top secret. Tell nobody, kiddo.'],
+        reward: { points: 10, recipe: 'ramen' } },
     ],
   },
 
@@ -97,12 +109,29 @@ export const VISITORS = {
       giftAgain: ['Only one a day? Rules are such ugly shapes. Boo.'],
       bye: ['Bye bye, little one. Your strings go home with you.', 'Run along. I’ll be tugging on something. Hee hee.', 'Come back soon. My dolls here are so quiet.'],
       away: ['Mahito likes the park in the afternoon and evening.'],
+      treat: ['No shape at all! Hee hee. You get me.', 'It could be anything. Like you, little one.'],
     },
     hearts: {
       2: { lines: ['I hid your ball. You found it. Your soul sparkled!', 'He only says rice-ball words. Hee hee. Keep him.'], reward: { card: 'toge' } },
       4: { lines: ['Little one… what’s a heart for, anyway?', 'Yours makes your tail go. Mine just… sits there.', 'Maybe it’s for this. A card of me. Hee hee.'], reward: { card: 'mahito' } },
     },
-    quests: [],
+    quests: [
+      { id: 'mahito_shapes', title: 'What is it really?', gate: { earned: true },
+        ask: ['Show me what things could be, little one.', 'Reshape two finds at my bench. Hee hee.'],
+        need: { craft: 2 }, hint: 'Reshape 2 finds at Mahito’s bench in the Curio Shop (he works 9:00–13:00).',
+        done: ['Two little transformations. You’re learning. How dreadful.', 'Coins. Go and shape yourself something nice.'],
+        reward: { points: 10, coins: 25 } },
+      { id: 'mahito_cake', title: 'It moved', gate: { earned: true, hearts: 3 },
+        ask: ['I want a cake that squirms. Make it for me.', 'At your bakery. And hold it still, little one.'],
+        need: { serve: 1, right: true }, hint: 'Serve Mahito the right shape at the bakery (9:00–13:00).',
+        done: ['It wriggled the whole way down. Delicious.', 'You held it still. Poor thing. Good puppet.'],
+        reward: { points: 10, coins: 30 } },
+      { id: 'mahito_friend', title: 'Better this way', gate: { hearts: 4 },
+        ask: ['Bring me a pumpkin. I’ll make it better.', 'Trust me. Nothing is best the way it started.'],
+        need: { give: 'pumpkin' }, hint: 'Bring Mahito a Pumpkin (buy one at the fridge Market).',
+        done: ['Better this way. See? Now it smiles back.', 'A little me. Hee hee. It blinks once.'],
+        reward: { points: 10, toy: 'plush_mahito' } },
+    ],
   },
   vox: {
     name: 'Vox', zone: 'park', hours: [10 * 60, 17 * 60], spot: [503, 1280], size: 2.0,
@@ -119,41 +148,75 @@ export const VISITORS = {
       giftAgain: ['One gift per episode, darling. Save it for the sequel.'],
       bye: ['And that’s a wrap, darling! Do like and subscribe.', 'Stay tuned, my dear. Same time tomorrow. Don’t be late.', 'Off you go. Don’t you dare appear on another channel.'],
       away: ['Vox does his show in the park in the daytime.'],
+      treat: ['My own face. Edible. Darling, finally, good taste.', 'I’m delicious. I always suspected it. Thank you.'],
     },
     hearts: {
       2: { lines: ['Darling, you’re invited to a taping! Wear something famous.', 'Every star needs a grumpy sidekick. Take the bartender.'], reward: { card: 'husk' } },
       4: { lines: ['Lara Live, episode one! And the star is… you. Fine.', 'I never share top billing. Don’t make it a habit.', 'A collector’s card. Of me. You’re welcome, darling.'], reward: { card: 'vox' } },
     },
-    quests: [],
+    quests: [
+      { id: 'vox_advert', title: 'Thirty seconds of fame',
+        ask: ['Darling, I need a dog who sits on cue. Prime time.', 'Sit level 2. Don’t make me replace you.'],
+        need: { skill: 'manners', level: 2 }, hint: 'Train Sit / Wait / Paw on the park mat to level 2, then talk to Vox.',
+        done: ['Perfect hold. Thirty seconds of pure me. And you.', 'Your fee. Don’t spend it all on dignity.'],
+        reward: { points: 10, coins: 30 } },
+      { id: 'vox_ratings', title: 'Numbers don’t lie', gate: { hired: true },
+        ask: ['Your bakery has ratings. Low ones. I checked, darling.', 'Five three-star services. Live, obviously.'],
+        need: { great: 5 }, hint: 'Give 5 customers a 3-star service at the bakery.',
+        done: ['Numbers up! I take full credit, naturally.', 'A cut of the profits. A tiny, tiny cut.'],
+        reward: { points: 10, coins: 40 } },
+      { id: 'vox_friend', title: 'One viewer', gate: { earned: true, hearts: 4 },
+        ask: ['Darling… the bakery. After closing. No cameras.', 'Just serve me. Nobody else needs to know.'],
+        need: { serve: 1, afterHours: true }, hint: 'After 21:00, start a shift at the bakery and serve Vox.',
+        done: ['My only viewer tonight was you. …Don’t print that.', 'A plush of me. Limited edition. Yours, obviously.'],
+        reward: { points: 10, toy: 'plush_vox' } },
+    ],
   },
   pierrot: {
-    name: 'Pierrot', silent: true, zone: 'park',   // silent: actions and picture symbols only until quest 2 (docs/VOICES.md)
+    name: 'Pierrot', silent: true, speaks: 'pierrot_table', zone: 'park',   // mime only; after quest 2 words too, but only alone with her (docs/VOICES.md)
     hours: [17 * 60, 22 * 60], spot: [529, 1256], size: 1.9,
     portrait: 'visitors/friend58_pierrot', head: 'visitors/head_pierrot', bubble: '#ffe8ee',
     sprites: { idle: 'visitors/pierrot', sulk: 'visitors/pierrot_sulk', shy: 'visitors/pierrot_shy', surprised: 'visitors/pierrot_surprised', liked: 'visitors/pierrot_liked', disliked: 'visitors/pierrot_disliked', sit: 'visitors/pierrot_sit', wave: 'visitors/pierrot_bow', celebrate: 'visitors/pierrot_juggle', gift: 'visitors/pierrot_offer_gift', bye: 'visitors/pierrot_farewell', flyers: 'visitors/pierrot_flyers', plaster: 'visitors/pierrot_plaster' },
     likes: ['berries', 'biscuit', 'honey'], dislikes: ['chicken', 'carrot'],
     lines: {
-      greet: ['*appears behind you without a sound, tips his hat* 🎩 ⭐', '*bows very low, never once looking away* 🌸 ♥', '*counts your paws, relieved all four came back* ✨'],
-      chat: ['*juggles three balls, then four, watching only you* 🎈🎈🎈', '*pats the ground beside him* 🌙', '*mimes a dog chasing its tail, then points at you* 🐶 ♥', '*offers a pretend flower, then a real one* 🌸', '*winds an invisible music box, gives you the handle* 🎵', '*steps between you and the others, smiling* 💢 ❓', '*draws your picture in the air, then guards it* ✨'],
-      again: ['*bows, and stays bowed until you leave* 🌙'],
-      liked: ['*presses the gift to his heart, eyes shining* ♥ ♥', '*holds it, looks at you, holds it tighter* 🎁 ♾️', '*shows it to everyone else, very smug* ♥'],
+      greet: [{ text: '*appears behind you without a sound, tips his hat* 🎩 ⭐', words: '*tips his hat, very close* …Little star.' }, '*bows very low, never once looking away* 🌸 ♥', { text: '*counts your paws, relieved all four came back* ✨', words: '*counts your paws, relieved* …Good. ✨' }],
+      chat: ['*juggles three balls, then four, watching only you* 🎈🎈🎈', { text: '*pats the ground beside him* 🌙', words: '…Stay. *pats the ground beside him* 🌙' }, '*mimes a dog chasing its tail, then points at you* 🐶 ♥', { text: '*offers a pretend flower, then a real one* 🌸', words: '*offers a flower, then a real one* 🌸 …Only yours.' }, '*winds an invisible music box, gives you the handle* 🎵', { text: '*steps between you and the others, smiling* 💢 ❓', words: '*steps between you and the others* …Only me? 💢' }, '*draws your picture in the air, then guards it* ✨'],
+      again: [{ text: '*bows, and stays bowed until you leave* 🌙', words: '*stays bowed until you leave* …Tomorrow. 🌙' }],
+      liked: [{ text: '*presses the gift to his heart, eyes shining* ♥ ♥', words: 'For me? …I will keep it forever. Forever.' }, '*holds it, looks at you, holds it tighter* 🎁 ♾️', { text: '*shows it to everyone else, very smug* ♥', words: '*shows it to everyone, very smug* …Mine. ♥' }],
       ok: ['*bows, hides it somewhere only he knows* 🌸'],
-      disliked: ['*a tiny hurt frown, forgives you instantly* 🥺 ♥', '*pretends it weighs a ton, smiling too hard* 💦'],
+      disliked: [{ text: '*a tiny hurt frown, forgives you instantly* 🥺 ♥', words: '*a tiny frown, forgives you instantly* …Mm. ♥' }, '*pretends it weighs a ton, smiling too hard* 💦'],
       giftAgain: ['*shakes his head, then offers one back to you* 🌙'],
-      bye: ['*a long, slow bow, watching until you’re gone* 🌙 ✨', '*tucks an invisible blanket, then sits to wait* 🌙 ⭐', '*still waving long after you turn around* 👋 ❓'],
+      bye: ['*a long, slow bow, watching until you’re gone* 🌙 ✨', { text: '*tucks an invisible blanket, then sits to wait* 🌙 ⭐', words: 'Goodnight, little star. …I will be right here.' }, { text: '*still waving long after you turn around* 👋 ❓', words: '*still waving after you turn around* 👋 …Soon?' }],
       away: ['Pierrot comes to the park in the evening.'],
+      treat: [{ text: '*holds the tart like it is your paw* ♥ ♾️', words: 'For me. I will never eat it.' }, { text: '*sets a tiny table, saves you the chair* 🥧 ♥', words: 'Sit with me, little star.' }],
     },
     hearts: {
       2: { lines: ['*leaves one flower by your paws, then eleven more* 🌸', '*hands you a card with a flourish* ✨'], reward: { card: 'caine' } },
-      4: { lines: ['*a juggling show with one seat: yours* 🎈 ✨', '*presents his own card, suddenly nervous* 🃏 ♥ ❓'], reward: { card: 'pierrot' } },
+      4: { lines: ['*a juggling show with one seat: yours* 🎈 ✨', { text: '*presents his own card, suddenly nervous* 🃏 ♥ ❓', words: '*presents his own card, nervous* …Keep me? ♥' }], reward: { card: 'pierrot' } },
     },
-    quests: [   // silent in public: his quest is all pantomime (his first spoken words come in quest 2, T4)
+    quests: [
       { id: 'pierrot_flyers', title: 'Lost flyers', after: 'pierrot',
         ask: ['*shows four fingers, then points all around the street* 📄 ❓'],
         need: { find: 'flyer', count: 4 }, found: 'pierrot_count',
         hint: 'Find 4 lost flyers around the town street.', nudge: '*shows four fingers, then points down the street* 📄 ❓',
         done: ['*counts the flyers, then counts them all again* 📄 ✨', '*counts your paws too. Four. Such relief.* 🐾 ♥'],
         reward: { points: 10, coins: 25 } },
+      { id: 'pierrot_table', title: 'A table for one', gate: { hired: true }, alone: true,
+        ask: ['*sets a tiny table with one chair, looks at you* 🍽️ ♥', '*mimes a little tart with berries, hopes* 🥧 🍓'],
+        need: { serve: 1, order: ['tart', 'berry'], right: true },
+        hint: 'Serve Pierrot a Berry Tart at the bakery (he comes 8:00–12:00).', nudge: '*mimes a berry tart, glances at the bakery* 🥧 🍓',
+        done: ['*the shop empties. He sits, very still* 🕯️', 'You came back.', 'They never come back.', 'Thank you, little star.'],
+        reward: { points: 10, coins: 25, food: 'treat_pierrot' } },
+      { id: 'pierrot_goose', title: 'It returns', gate: { hired: true },
+        ask: [{ text: '*mimes a goose honking, points at the door* 🪿', words: 'It will come back. The goose.' }, { text: '*holds up a rubber chicken, very serious* 🐔 ⚔️', words: 'I will protect you. With this.' }],
+        need: { goose: 2 }, hint: 'Chase the goose off in 2 bakery shifts. Pierrot “guards” the door.', nudge: '*practises with the rubber chicken. It squeaks* 🐔',
+        done: [{ text: '*waves the rubber chicken at the empty door* 🐔 ✨', words: 'I was magnificent. You saw.' }, { text: '*presents a goose card like a trophy* 🪿 🃏', words: 'For you. He will not need it.' }],
+        reward: { points: 10, card: 'goose_attack' } },
+      { id: 'pierrot_friend', title: 'The smallest show', gate: { hearts: 4 },
+        ask: [{ text: '*mimes curtains, one seat, the circus tent* 🎭 ♥', words: 'Come to the circus stage. One seat. Yours.' }],
+        need: { visit: 'circus_stage' }, found: 'pierrot_puppets', hint: 'Visit the Circus Stage while this quest runs.', nudge: '*taps one little ticket, points at the tent* 🎫 🎪',
+        done: [{ text: '*three finger puppets bow to you alone* 🐶 🤡 🪿', words: 'The goose is voted out. Unanimously.' }, { text: '*gives you a tiny stuffed clown* 🧸 ♥', words: 'Keep me close, little star.' }],
+        reward: { points: 10, toy: 'plush_pierrot' } },
     ],
   },
   // Met through data/meetings.js (the park buffers, day 6 + 2 digs). Lines: docs/VOICES.md SMG4; hearts + quests: docs/CHARACTERS.md §7.
@@ -183,6 +246,7 @@ export const VISITORS = {
       playAgain: ['That’s enough footage. The editor is me. Tomorrow!'],
       bye: ['That’s a wrap! Same time tomorrow, Lara.', 'Gotta edit. Wish me luck. See ya, legend!', 'Cut! Print it! …Okay, actually bye!'],
       away: ['SMG4 films in the park in the afternoon.'],
+      treat: ['Spaghetti. In BREAD. Mario would commit crimes.', 'This is the best prop I’ve ever eaten. Thanks!'],
     },
     hearts: {
       2: { lines: ['Can I film you? Don’t answer, I’m filming.', 'First blooper: you, mid-sneeze. That’s pure gold.', 'Here, my co-star. She insists she’s the lead.'], reward: { card: 'meggy' } },
@@ -204,6 +268,11 @@ export const VISITORS = {
         need: { dig: 2 }, hint: 'Dig up 2 sparkly cracks in the park, then talk to SMG4.',
         done: ['Two props! Under budget. Under the ground, even.', 'And this is an SMG4 plush. Don’t ask who made it.'],
         reward: { points: 10, toy: 'plush_smg4' } },
+      { id: 'smg4_pasta', title: 'Prop food', gate: { earned: true },
+        ask: ['I need food for a shot. Mario ate the prop.', 'Serve me twice at the bakery. Continuity, legend.'],
+        need: { serve: 2 }, hint: 'Serve SMG4 two orders at the bakery (9:00–11:00).',
+        done: ['Two takes, and Mario ate neither. Incredible work.', 'The spaghetti recipe. Guard it with your life.'],
+        reward: { points: 10, recipe: 'spaghetti' } },
     ],
   },
 
@@ -231,6 +300,7 @@ export const VISITORS = {
       giftAgain: ['You already gave me one today! Am I allowed two?'],
       bye: ['Bye, Lara! Um, thanks for staying. Nobody does that.', 'See you soon? Sorry. I mean, see you soon!', 'Watch the third tent pole. It moves. Bye!'],
       away: ['Pomni comes to the circus in the evening.'],
+      treat: ['A warm milk bun… okay. I’m okay. Thank you.', 'It’s warm and it’s normal. I love it so much.'],
     },
     hearts: {
       2: { lines: ['Can I tell you something? I’m less scared of the tent now.', 'It’s mostly your fault. Sorry! The good kind of fault.'] },
@@ -241,6 +311,11 @@ export const VISITORS = {
         ask: ['Um… could you teach me calm? Like, actually calm?', 'Learn Sit / Wait / Paw to level 2. I’ll copy you.'],
         need: { skill: 'manners', level: 2 }, hint: 'Train Sit / Wait / Paw on the park mat to level 2, then talk to Pomni.',
         done: ['You stayed so still. So did I! For whole seconds!', 'Here, a thank-you. Please don’t tell Jax I cried.'],
+        reward: { points: 10, coins: 25 } },
+      { id: 'pomni_quiet', title: 'Just a normal shift', gate: { hired: true },
+        ask: ['Can you do one shift where nothing goes wrong?', 'No wrong trays. Please. I need to see one.'],
+        need: { clean: 1 }, hint: 'Finish a bakery shift with every order right.',
+        done: ['Nothing went wrong. NOTHING. Is that allowed?', 'For the most normal dog alive. Thank you.'],
         reward: { points: 10, coins: 25 } },
     ],
   },
@@ -266,6 +341,7 @@ export const VISITORS = {
       giftAgain: ['One a day, dummy. Fine, you’re keen. Tomorrow.'],
       bye: ['Later, fluffball. Don’t miss me. Or do.', 'Yeah, yeah, bye. Close the flap. Not that I care.', 'Off you go. Check your tail later. No reason.'],
       away: ['Jax hangs around the circus in the evening.'],
+      treat: ['A burger bun. For old times. I hated old times.', 'Heh. Who told you? …Shut up. Thanks, fluffball.'],
     },
     hearts: {
       2: { lines: ['Stop sniffing my shoes, fluffball. They’re new.', '…Fine. One sniff. You’re lucky I’m bored.'] },
@@ -277,6 +353,11 @@ export const VISITORS = {
         need: { give: 'bone' }, hint: 'Bring Jax a Chew bone (buy one at the fridge Market).',
         done: ['Heh. Not bad. Mine now. Touch it and regret it.', 'Also, a plush of me and Pomni. She made it. Whatever.'],
         reward: { points: 10, toy: 'plush_duo' } },
+      { id: 'jax_shift', title: 'Employee of the month', gate: { earned: true },
+        ask: ['I’m gonna swap your labels. For science.', 'Serve me right first try. I dare you, fluffball.'],
+        need: { serve: 1, right: true, flawless: true }, hint: 'Serve Jax at the bakery (12:00–16:00): right tray, no wrong taps.',
+        done: ['First try? Ugh, disgusting. Employee of the month.', 'Pizza recipe. Stole it. Don’t ask from who.'],
+        reward: { points: 10, recipe: 'pizza' } },
     ],
   },
 

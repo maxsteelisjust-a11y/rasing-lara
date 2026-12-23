@@ -3,6 +3,8 @@
 // game = its cooking minigame in data/minigames.js (3–5 steps; harder recipes have more steps and a higher
 // level, so tighter timing). img = picture of the dish (food menu, Journal collection). gain = extra needs the dish adds.
 // say = what Lara says after eating it (one at random).
+// favourite: true = she adores it (extra fun in `gain`, her happiest lines). learn: true = hidden until a quest teaches it
+// (reward { recipe } in data/visitors.js, kept in state.bag.recipes).
 export const RECIPES = {
   pancakes: {
     name: 'Puppy pancakes', img: 'items/dish_pancakes', needs: { flour: 1, egg: 1, milk: 1 },
@@ -19,5 +21,17 @@ export const RECIPES = {
   cake: {
     name: 'Pumpkin moon cake', img: 'items/dish_cake', needs: { pumpkin: 1, flour: 1, egg: 1, honey: 1 },
     game: 'cook_cake', gain: { fun: 10 }, say: ['A cake just for me?!', '*sparkly eyes* Moon cake!'],
+  },
+  pizza: {
+    name: 'Moon pizza', img: 'items/dish_pizza', needs: { flour: 1, tomato: 1, cheese: 1 }, learn: true, favourite: true,
+    game: 'cook_pizza', gain: { fun: 18, affection: 6 }, say: ['PIZZA! Daddy, it stretches!', 'Cheese on my nose. Worth it.'],
+  },
+  spaghetti: {
+    name: 'Meatball-free spaghetti', img: 'items/dish_spaghetti', needs: { noodles: 1, tomato: 2, cheese: 1 }, learn: true, favourite: true,
+    game: 'cook_spaghetti', gain: { fun: 18, affection: 6 }, say: ['*slurrrp* Best. Noodle. Ever.', 'I got sauce on my bow! Again?'],
+  },
+  ramen: {
+    name: 'Cosy ramen', img: 'items/dish_ramen', needs: { noodles: 1, egg: 1, chicken: 1 }, learn: true, favourite: true,
+    game: 'cook_ramen', gain: { fun: 18, affection: 8 }, say: ['Warm all the way to my tail!', 'Can we have this every day? Please?'],
   },
 };

@@ -3,6 +3,7 @@
 import { url } from '../core/assets.js';
 import { MOMENTS, MOMENT_MS } from '../data/cardMoments.js';
 import { CARDS } from '../data/cards.js';
+import { voiced } from '../systems/guests.js';
 
 const FX_MS = 1300;
 const isPic = (b) => b.startsWith('particles/');
@@ -49,7 +50,7 @@ export function sayLine(lane, id) {
   lane.querySelector('.cm-say')?.remove();
   const p = document.createElement('p');
   p.className = 'cm-say';
-  p.textContent = pick(lines);
+  p.textContent = pick(voiced(id, lines, true));   // the table is just the two of them
   p.style.animationDuration = `${MOMENT_MS}ms`;
   lane.append(p);
   setTimeout(() => p.remove(), MOMENT_MS);
