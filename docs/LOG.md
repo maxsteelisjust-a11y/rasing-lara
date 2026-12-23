@@ -18,7 +18,7 @@ Decided: the mountain opens when he asks, not after, because the quest is the vi
 Also: a quick double tap on the last card reveal no longer logs an error.
 Tested: all 13 plain Node tests (test_christmas grew), content checker (it now looks at the den with them in it), old saves, costume fit, screen tour for missing pictures, played at 360x820, then 412x880. No save change (still v37).
 Open: not yet on the real phone.
-For Astra: all four pictures fit as they are, thank you.
+For Astra: all four pictures fit as they are, thank you. For your lounge repaint: the fairy lights hang across the room at y 462 room units (art y 693), x 72 to 648, so keep the top of the window about there, or tell me the new height.
 Art needed: none.
 
 ## 2026-12-23 · Astra · Christmas lounge string lights
