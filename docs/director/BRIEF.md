@@ -27,6 +27,7 @@ The long arc still missing is the **raising**: egg, then growing up.
 
 ## What the owner has taught us (taste)
 - Disliked and removed: big floor furniture in town and circus (seats, popcorn stand, light posts, fountain, café set, bench) and the market stall. Fill sides with small, tasteful edge details.
+- **Shops belong to the town only**, unless the owner decides on something special (23 Dec). No cart or counter in Lantern Lane.
 - "Visitors too small" then "too big": change sizes in small steps with a way to try them.
 - Liked: busier, messier digging; faster walking; bold clear minigame rings; characters with real personality (do not soften them).
 - Do not bring up the Christmas present event unless they do.
@@ -39,8 +40,8 @@ Christmas is built and switched off.
 **Never tried properly on a real phone** (owner play test is the best next feedback).
 
 ## Next
-1. **Astra (prompt given 23 Dec, check git to see if it ran):** tall 1080x2400 versions of Willow Bridge and Lantern Lane (square sources in `assets/incoming/moonlit_circus_approaches/`), approval sheet first.
-2. **Code (after the art):** circus growth, scenes 1 and 2 (DESIGN 7.2): Jump-gate tutorial at the bridge, Lantern Lane cart as a second shop counter. Opus High. Check with the owner that they want the cart (they disliked the stall).
+1. **Astra (claimed 23 Dec 12:13, not staged yet at 12:33; told to paint the lane without its vendor cart):** tall 1080x2400 versions of Willow Bridge and Lantern Lane (square sources in `assets/incoming/moonlit_circus_approaches/`), approval sheet first.
+2. **Code (after the art):** circus growth, scenes 1 and 2 (DESIGN 7.2): Jump-gate tutorial at the bridge, Lantern Lane with no shop (owner, 23 Dec). Its something-to-tap is not decided: ask the owner. Opus High. The same Code prompt must remove the cart from DESIGN 7.2, TOWN_PLAN (circus growth row) and ART_WISHLIST.
 3. **Then the growing-up update:** egg at the start of a new game, ages (DESIGN 3.3). Opus High, plan in chat first; protect the existing save.
 Later: approved extras (DESIGN 18, art first), garden, trails, sound, APK.
 
