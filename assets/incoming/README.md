@@ -28,7 +28,7 @@ Never use the DARK versions on any sheet (Light Lara only).
 **Processed 22 Dec 2026 (Claude, Town T2):** `town/bakery_*` → `rooms/bakery_day|night`; `bakery_customers/` → `townsfolk/<id>_waiting|happy|grumpy` (24, trimmed, same scale); `bakery_items/` → `items/help_wanted`,
 `plaque_open|closed|stars`, `star_empty|full`, `service_bell`, `tray`, `bake_*` (10), `treat_*` (7, for T4), `food_tomato|cheese|noodles`, `dish_pizza|spaghetti|ramen` (T4), `flyer`, `plaster`, `lamp_post`, `visitors/goose_charge|steal|caught|pay`, `visitors/pierrot_flyers|plaster`.
 
-**Waiting:** `moonlit_circus_approaches/` (Lantern Lane + Willow Bridge, for the medium / full circus). Other previously staged sources are processed/removed (git history keeps them).
+**Waiting (Astra, owner approved 23 Dec 2026):** `moonlit_circus_approaches/` — new 1080×2400 `willow_bridge_evening.webp` + `lantern_lane_evening.webp` for the connected circus route. Process the portrait WebPs; old square PNGs are reference only. README covers route and scenery. Other previously staged sources are processed/removed (git history keeps them).
 
 ### Processed (Portrait rooms, 22 Dec 2026, Claude)
 14 backgrounds (1080×2400 webp, copied as they were) → `rooms/<place>_day` + `rooms/<place>_night` for bedroom, lounge, kitchen, bathroom, park, circus_gate, circus_stage. The old square shells, `circus_tent_gate` and `circus_stage` pictures were removed; the source folder was deleted (git history keeps it).

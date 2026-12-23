@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Portrait Moonlit Circus approaches
+Did: owner approved the connected Willow Bridge → Lantern Lane → existing Gate sheet, with Lara and Pierrot for scale. Staged two 1080×2400 lossless WebP warm-evening scenes in `assets/incoming/moonlit_circus_approaches/`, with route/placement README. Original square source paintings are retained as references only; gate and stage art unchanged.
+Tested: visually compared both scenes and the gate; checked static character mockups at 360×820 and 412×880, exact dimensions, lossless conversion and Git blob hashes. Art only; not run in-game.
+For Claude: process the two portrait WebPs, not old square PNGs; match entries/exit routes, bridge deck and creek bounds. Lane cart and lantern are scenery only. No game code or manifest changed.
+Art needed: none for this requested batch.
+
 ## 2026-12-23 · Claude · Playthrough decisions
 Did: owner's answers to "For you to decide" (`docs/PLAYTHROUGH.md`). Gojo's card lesson opens on day 2 (button says "From day 2" before that; new What next? hint). Circus tent from day 4; its sign and toast come when it really appears, and a place that has appeared stays. New quest for Pomni, "Looking for the exit" (dig 2, 30 coins), from day 8, after her first two; Pierrot's show quest also waits for day 4. Once the Noodle Bar hires, the bakery gets 2 of the day's 3 shifts. New games lack the Gojo, Pomni & Jax and SMG4 plushes. Gojo no longer names "Track 2" while Track can't be trained. Save **v32**: old saves keep plushes and an open circus.
 Tested: all plain Node tests, content and fit checks, old saves (new cases for v32). At 360x820 then 412x880: lesson button on day 1, tent on day 3/4, Pomni's quest on day 8, bakery after two shifts. No console errors. A whole new game was not replayed; not on the real phone.

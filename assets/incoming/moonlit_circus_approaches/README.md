@@ -1,15 +1,15 @@
-# Moonlit Circus approaches — Astra, 20 December 2026
+# Moonlit Circus approaches — portrait revision, owner approved 23 Dec 2026
 
-Two native 1254×1254 RGB source-only backgrounds, scenes 1 and 2. They match the owner-approved wine-red, antique gold, cool blue-violet moonlight and warm amber lantern lighting of the remade Tent Gate/Stage (now `rooms/circus_tent_gate` and `rooms/circus_stage`). One fixed lighting; no night/day pair.
+Two new 1080×2400 lossless WebP sources in the approved wine-red, antique gold, blue-violet and golden evening lighting of `rooms/circus_gate_night`. One fixed lighting each, no day/night pair. The original 1254×1254 `willow_bridge.png` and `lantern_lane.png` remain here only as historical design references; process the new portrait files, not those old square pictures.
 
-| File | Dimensions | Scene / use |
-|---|---|---|
-| willow_bridge.png | 1254×1254 | Scene 1: creek, large willow, wooden footbridge, separate stepping-stones for Jump gate |
-| lantern_lane.png | 1254×1254 | Scene 2: approach to the big top, vendor cart shop spot, lantern post, distant tent |
+| File | Dimensions | Scene |
+|---|---:|---|
+| `willow_bridge_evening.webp` | 1080×2400 | Willow, stream, wooden footbridge, stepping stones at right. |
+| `lantern_lane_evening.webp` | 1080×2400 | Grassy approach toward distant big top; small fixed scenic cart, lantern, bunting. |
 
-## Walking and placement notes (source pixels)
-- **Willow Bridge**: enter/exit lower edge x≈627 from park; bridge spans the stream near x=350–870, y=450–675. Path continues toward center/back at x≈650, y≈410 (Lane). Stepping stones are on the right, approximately x≈910–1130, y≈580–700, so the Jump route can be a separate hotspot/animation. Keep water non-walkable except bridge or stone animation.
-- **Lantern Lane**: arrive at lower center x≈627, path curves toward distant tent x≈745, y≈410; Gate connection near that forward path. Vendor cart at left midground, roughly x=105–480, y=300–710; tap spot in front of cart, not on wheels. Lantern at right, keep fixed. Both cart and lantern are baked background decorations, not isolated sprites.
-- The full chain is Willow Bridge → Lantern Lane → Tent Gate → Stage; small = scenes 3+4, medium = scenes 2+3+4. Adjust world-coordinate anchors to actual camera, scale and floor bounds; test at 412×880. Preserve the existing lit effects, do not apply a second night tint.
-- Suggested IDs `rooms/circus_willow_bridge`, `rooms/circus_lantern_lane` (or actual zone IDs). Convert to WebP and regenerate manifest during normal inbox processing. No code or asset manifest modified by Astra.
-- Separate shop cart/lantern/other props still on wishlist if necessary; request clean background plates to avoid duplicating baked art.
+## For Claude — suggested layout (source pixels, origin top-left)
+- **Route:** Park → Willow Bridge → Lantern Lane → existing Tent Gate → Stage. Enter both new scenes from the lower centre (x≈540). The forward route stays near centre and gently curves toward the next scene. Return transitions use the same path. Gate picture unchanged; its golden grassy centre is the continuation of the Lane.
+- **Willow Bridge:** main bridge deck spans approximately x=285–790 at the front threshold (y≈1230), narrowing to x≈405–660 at rear threshold (y≈1000). Keep the deck and centred path traversable; keep the creek and rails non-walkable. Right-bank stepping stones x≈860–1060, y≈1070–1340 are scenery/possible later route only; do not make a new interaction or gate just from this art. Forward path around x≈540, y≈850–1000.
+- **Lantern Lane:** path enters x≈540 and leads toward the tent entrance near x≈600, y≈820; use a clear forward transition spot on the open path before the distant tent. Scenic cart and lantern sit at the outer edges (cart x≈20–345, lantern x≈900–1060). They are decoration only, not a shop, tap target or new activity. The central open grass is for walking and visitor placement.
+- Suggested IDs `rooms/circus_willow_bridge` and `rooms/circus_lantern_lane` or actual zone IDs. Adapt world units/entries/exits, walk limits and interaction bounds to the painted features. Preserve existing evening light, avoid double night tint. Do not duplicate painted decor with runtime props.
+- The original approved layouts were repainted at 841×1870 and proportionally resized/cropped by at most a pixel to 1080×2400, without stretching. Compared with the existing gate and actual Lara/Pierrot sprites at both phone sizes (360×820, 412×880). Art only; not run in-game. No code, gate picture or manifest changes.

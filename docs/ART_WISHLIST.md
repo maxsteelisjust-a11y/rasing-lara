@@ -110,6 +110,7 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [ ] Later, low priority: a gold **director's chair** decoration (heart 10 reward) and the **Edit Bay** zone (a cosy studio of glowing monitors, one lighting).
 
 ## Moonlit Circus zone (owner mockup 20 Dec 2026, see DESIGN §7.2; small zone BUILT 21 Dec 2026: Tent Gate + Stage processed)
+- [x] Portrait approach revision (owner 23 Dec 2026): Willow Bridge + Lantern Lane, 1080×2400, one warm evening each, continuous centre path into the existing gate. **SOURCE STAGED** in `assets/incoming/moonlit_circus_approaches/` as `willow_bridge_evening.webp` and `lantern_lane_evening.webp`; original 1254×1254 PNGs are reference only. Claude to process.
 - [x] Tent Gate + Stage backgrounds — **processed** (21 Dec 2026, `rooms/circus_tent_gate`, `rooms/circus_stage`). Lantern Lane + Willow Bridge are staged in `assets/incoming/moonlit_circus_approaches/` for the medium / full zone.
 - [ ] **Circus small, what would make it prettier (all optional, placeholders work now):**
   - **Park circus marker**: a small striped tent or a lantern-lit path marker for the park, so the "🎪 Circus" sign has something to hang on. About 1.3× Lara's height, burgundy/gold, day + night version (the park has both). Appears once Pierrot has 2 hearts. Park place: left of the mat, near x 212 y 322.
