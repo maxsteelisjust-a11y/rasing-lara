@@ -78,7 +78,7 @@ const HOUSE_ROOMS = {
       sofa:        { x: 420, y: 910, default: 'sofa_lilac' },
       plush_shelf: { x: 545, y: 1010, default: 'plush_shelf_rose', tap: 'toys' },
       card_binder: { x: 290, y: 985, default: 'binder_moon', tap: 'cards' },
-      tree:        { x: 172, y: 1215, default: 'tree_christmas', season: 'christmas' },   // only exists while the season is on (and switched on)
+      tree:        { x: 192, y: 1215, season: 'christmas' },   // only while the season is on; empty until she has a tree
       friend_left:  { type: 'friend', label: 'Left corner', x: 160, y: 1328 },
       friend_right: { type: 'friend', label: 'Right corner', x: 562, y: 1318 },
     },

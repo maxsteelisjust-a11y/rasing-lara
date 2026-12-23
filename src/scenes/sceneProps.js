@@ -1,8 +1,9 @@
 // The acting bits a meeting scene can use besides talking (data/meetings.js steps, played by scenes/meetingScene.js): picture
 // bubbles for someone who doesn't speak, big comic lettering, a thing handed over, flyers scattering, a pecked finger,
-// walking into a lamp, the one tap that gives someone a plaster, lights out, a film title card, a blanket, a jump, a tumble, a twirl and a bouncing ball. `ms` is the MeetingScenes (its room, actors and tap layer).
+// walking into a lamp, the one tap that gives someone a plaster, lights out, a film title card, a blanket, a jump, a tumble, a twirl, a bouncing ball, a present into the sack and a paper note. `ms` is the MeetingScenes (its room, actors and tap layer).
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { url } from '../core/assets.js';
+import { paperNote } from '../ui/jobPaper.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 
 const wait = (t) => new Promise((r) => setTimeout(r, t));
@@ -12,9 +13,20 @@ const FLAT_DEPTH = 6;       // on the floor, just over the carpets
 export const LAMP_POST = 'items/lamp_post';
 const handOf = (a) => ({ x: a.x - a.displayWidth * 0.26, y: a.y - a.displayHeight * 0.42 });
 
-function sizedItem(sc, item, at, width) {
-  const img = sc.add.image(at.x, at.y, QUEST_ITEMS[item].img).setDepth(TOP - 1);
+function sizedItem(sc, item, at, width, pic = QUEST_ITEMS[item].img) {
+  const img = sc.add.image(at.x, at.y, pic).setDepth(TOP - 1);
   return img.setScale(width / img.width);
+}
+
+/** A picture's own colour in the light of the hour. */
+export function tinted(sc, tint) {
+  const light = sc.props.tintColor ?? 0xffffff, part = (shift) => Math.round((((tint ?? 0xffffff) >> shift) & 255) * (((light >> shift) & 255) / 255)) << shift;
+  return part(16) | part(8) | part(0);
+}
+/** A thing that hangs in the air ({ float }) or breathes ({ breathe }) while it waits. */
+export function resting(sc, img, { float, breathe }) {
+  if (float) sc.tweens.add({ targets: img, y: img.y - 14, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  if (breathe) sc.tweens.add({ targets: img, scaleX: img.scaleX * 1.12, scaleY: img.scaleY * 0.92, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 }
 
 export const sceneProps = {
@@ -80,11 +92,32 @@ export const sceneProps = {
     await wait(t);
   },
 
+  /** A present hops over to Lara and is in the sack. */
+  async bag(ms, { bag }) {
+    const sc = ms.room, a = ms.actors[bag], L = sc.lara, o = { p: 0 };
+    if (!a) return;
+    delete ms.actors[bag];
+    sc.tweens.killTweensOf(a);
+    const from = { x: a.x, y: a.y, sx: a.scaleX, sy: a.scaleY }, to = { x: L.x, y: L.y - 60 * sc.scaleAt(L.y) };
+    a.setDepth(TOP);
+    sc.tweens.add({ targets: o, p: 1, duration: 620, ease: 'Sine.easeInOut', onUpdate: () => {
+      const small = 1 - 0.55 * o.p;
+      a.setPosition(from.x + (to.x - from.x) * o.p, from.y + (to.y - from.y) * o.p - Math.sin(o.p * Math.PI) * 90).setScale(from.sx * small, from.sy * small).setAngle(o.p * 40);
+    }, onComplete: () => a.destroy() });
+    await wait(640);
+    sc.fx('landing_poof', { x: L.x, y: to.y }, 0.9);
+    navigator.vibrate?.(15);
+    await wait(250);
+  },
+
+  /** A paper note to read; a tap goes on. */
+  async paper(ms, { paper, button }) { await paperNote(paper, [{ id: 'ok', label: button, hot: true }]); },
+
   /** It floats from them to Lara. */
-  async hand(ms, { hand, item }) {
+  async hand(ms, { hand, item, img: pic }) {
     const sc = ms.room, a = ms.actors[hand], L = sc.lara;
     if (!a) return;
-    const img = sizedItem(sc, item, handOf(a), a.displayHeight * 0.2);
+    const img = sizedItem(sc, item, handOf(a), a.displayHeight * 0.2, pic);
     sc.tweens.add({ targets: img, x: L.x, y: L.y - 80 * sc.scaleAt(L.y), angle: 360, duration: 800, ease: 'Sine.easeInOut' });
     await wait(850);
     sc.fx('magic_twinkle', L, 1);

@@ -20,6 +20,7 @@ import { BIG_SCENES } from '../data/bigScenes.js';
 import { BLOOPERS } from '../data/bloopers.js';
 import { presents } from '../systems/presents.js';
 import { GROUP_EVENTS } from '../data/groupEvents.js';
+import { JOBS } from '../data/presentJob.js';
 import { PIECES, STARS, CAP } from '../data/bakery.js';
 import { NOODLE_BAR } from '../data/noodleBar.js';
 import { ACTS } from '../data/acts.js';
@@ -130,6 +131,10 @@ export function sanitize() {
     for (const k of ['day', 'count']) e[k] = Number.isFinite(e[k]) ? Math.max(0, Math.floor(e[k])) : 0;
     e.told = e.told === true;
   }
+  const j = state.job;
+  for (const k of ['on', 'turned', 'done']) j[k] = j[k] === true;
+  for (const k of ['day', 'today']) j[k] = Number.isFinite(j[k]) ? Math.max(0, Math.floor(j[k])) : 0;
+  j.got = [...new Set((Array.isArray(j.got) ? j.got : []).filter((id) => JOBS[id] || id === 'baker'))];
   if (!Number.isFinite(state.stories.day)) state.stories.day = 0;
   state.stories.seen = [...new Set((Array.isArray(state.stories.seen) ? state.stories.seen : []).filter((id) => BIG_SCENES[id]))];
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];

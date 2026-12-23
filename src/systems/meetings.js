@@ -8,6 +8,7 @@ import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
 import { friends } from './friends.js';
 import { places } from './places.js';
+import { presentJob } from './presentJob.js';
 import { MEETINGS, HOMES } from '../data/meetings.js';
 import { VISITORS } from '../data/visitors.js';
 import { seasons } from './seasons.js';
@@ -17,10 +18,10 @@ export const meetings = {
   isDone(id) { return state.meetings.done.includes(id); },
   isAgain(id) { return state.meetings.again.includes(id); },
 
-  /** Meetings that can still happen (not played and their visitor not met another way, or owed once more; never a locked one). */
+  /** Meetings that can still happen (not played and their visitor not met another way (`always`: met or not), or owed once more; never a locked one). */
   waiting() {
     return liveIds(MEETINGS).filter((id) => !MEETINGS[id].locked && isOn(VISITORS[MEETINGS[id].who])
-      && (this.isAgain(id) || (!this.isDone(id) && !state.friends[MEETINGS[id].who]?.met)));
+      && (this.isAgain(id) || (!this.isDone(id) && (MEETINGS[id].always || !state.friends[MEETINGS[id].who]?.met))));
   },
 
   /** True when every condition of the trigger holds. ctx = { place, gate, prop } for the moment being checked. */
@@ -32,7 +33,7 @@ export const meetings = {
     if (t.zone && t.zone !== (ctx.place ?? state.place)) return false;
     if (t.gate && t.gate !== ctx.gate) return false;
     if (t.prop && t.prop !== ctx.prop) return false;
-    if (t.season && !seasons.sceneOpen(t.season)) return false;
+    if (t.season && !seasons.active(t.season)) return false;
     if (t.offSeason && seasons.active(t.offSeason)) return false;
     return true;
   },
@@ -70,6 +71,7 @@ export const meetings = {
     if (r.coins) wallet.earn(r.coins);
     if (r.acc && !state.bag.accessories.includes(r.acc)) state.bag.accessories.push(r.acc);
     if (r.quest) this.startQuest(m.who);
+    if (r.job) presentJob.start();
     bus.emit('meeting:done', { id, note: r.note });
     bus.emit('save:now');
     return { coins: r.coins || 0, scenes };
@@ -82,7 +84,8 @@ export const meetings = {
 
   /** What the Friends page says about a visitor not met yet (hintNow = once their place is open). */
   hintFor(who) {
-    const m = Object.values(MEETINGS).find((x) => x.who === who || x.also === who);
+    const all = Object.values(MEETINGS).filter((x) => x.who === who || x.also === who), fits = (t) => (!t.season || seasons.active(t.season)) && !(t.offSeason && seasons.active(t.offSeason));
+    const m = all.find((x) => fits(x.trigger)) || all[0];   // the Grinch: hired at Christmas, or the bench
     if (!m) return null;
     return (m.hintNow && places.open(m.trigger.zone) && m.hintNow) || m.hint;
   },

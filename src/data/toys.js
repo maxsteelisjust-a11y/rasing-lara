@@ -8,7 +8,6 @@
 // stock = 'bow': sold at the town's Bow Shop for `price` coins (not owned in a new game).
 // love  = how fond she is of it at the start; her favourite is the toy she loves most, and it changes
 //         slowly as she plays (PLAY.*.love is added each game). squeak = squeaks when she pounces on it.
-import { CHRISTMAS_OFF } from './seasons.js';
 
 export const TOYS = {
   ball:  { name: 'Moon ball',    img: 'items/toy_ball',  size: 0.2,  uses: ['play'], play: ['fetch'],        love: 6 },
@@ -32,8 +31,8 @@ export const TOYS = {
   plush_pierrot: { name: 'Pierrot plush', img: 'visitors/pierrotPlush', size: 0.32, uses: ['play', 'place'], play: ['fetch', 'tug'], love: 3, plush: true, spot: 3, quest: 'pierrot_friend', earn: true },
   // SMG4's plush has no pad yet (the shelf has five): it lives in the basket until the shelf gets a sixth pad.
   plush_smg4:    { name: 'SMG4 plush',    img: 'visitors/smg4Plush',    size: 0.3,  uses: ['play'], play: ['fetch', 'tug'], love: 3, quest: 'smg4_props', earn: true },
-  // The Grinch + Max plush (reward of the quest "Max's treat"). PLACEHOLDER picture: no plush art yet; lives in the basket like SMG4's.
-  plush_grinch:  { name: 'Grinch & Max plush', img: 'visitors/grinchMaxPlush', size: 0.3, uses: ['play'], play: ['fetch', 'tug'], love: 3, quest: 'grinch_treat', off: CHRISTMAS_OFF },
+  // Max's own sock, which was the Grinch's (reward of the quest "Max's treat").
+  chewed_sock:   { name: 'Max’s chewed sock', img: 'items/toy_chewed_sock', size: 0.26, uses: ['play'], play: ['tug', 'fetch'], love: 4, quest: 'grinch_treat', earn: true },
   plush_vox:     { name: 'Vox plush',     img: 'visitors/voxPlush',     size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 2, plush: true, spot: 4, quest: 'vox_friend', earn: true },
 };
 

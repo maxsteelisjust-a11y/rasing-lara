@@ -9,6 +9,7 @@ import { meetings } from '../systems/meetings.js';
 import { friends } from '../systems/friends.js';
 import { MEETINGS, ACTORS, TV_SHOWS, QUEST_SCENES } from '../data/meetings.js';
 import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
+import { JOB_TEXT } from '../data/presentJob.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 import { standScale, besideGap } from './visitors.js';
 import { openPanel, closePanel, say } from '../ui/dialogue.js';
@@ -20,8 +21,9 @@ import { bigScenes } from '../systems/bigScenes.js';
 import { BIG_SCENES } from '../data/bigScenes.js';
 import { groupEvents } from '../systems/groupEvents.js';
 import { GROUP_EVENTS, EVENT_TEXT } from '../data/groupEvents.js';
-import { sceneProps, LAMP_POST } from './sceneProps.js';
+import { sceneProps, resting, tinted, LAMP_POST } from './sceneProps.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
+import { jobMarks } from './presentJobScenes.js';
 import { toast } from '../ui/toast.js';
 
 const CHECK_MS = 3000;
@@ -48,21 +50,28 @@ export class MeetingScenes {
     this.sync();
   }
 
-  /** "!" over each meeting due in this zone, a mask over the Stage while Pierrot has a new puppet story, a get-together's own picture. */
+  /** "!" over each meeting due in this zone, a mask over the Stage while Pierrot has a new puppet story, a get-together's own picture, the Present Job. */
   sync() {
     if (this.running) return;
-    const due = meetings.dueHere(this.room.place), sc = this.room, big = bigScenes.here(sc.place).filter((id) => BIG_SCENES[id].mark), show = !big.length && puppetShows.due(sc.place), parties = groupEvents.here(sc.place);
-    for (const id of Object.keys(this.marks)) if (!due.includes(id) && !big.includes(id) && !parties.includes(id) && !(show && id === SHOW)) { this.marks[id].destroy(); delete this.marks[id]; }
-    for (const id of big) this.mark(id, BIG_SCENES[id].mark, () => this.playBig(id), '💗');
-    for (const id of parties) this.mark(id, GROUP_EVENTS[id].mark, () => this.playParty(id), GROUP_EVENTS[id].icon);
-    if (show) this.mark(SHOW, PUPPET_SHOWS.mark.at, () => this.playShow(), PUPPET_SHOWS.mark.icon);
-    for (const id of due) {
-      if (MEETINGS[id].auto && !this.autoSet.has(id)) {
+    const sc = this.room, want = this.wanted();
+    for (const id of Object.keys(this.marks)) if (!want[id]) { this.marks[id].destroy(); delete this.marks[id]; }
+    for (const [id, m] of Object.entries(want)) {
+      if (m.auto && !this.autoSet.has(id)) {
         this.autoSet.add(id);
-        sc.time.delayedCall(AUTO_MS, () => { if (!sc.leaving && !sc.brain.sleeping && meetings.dueHere(sc.place).includes(id)) this.run(id); });
+        sc.time.delayedCall(AUTO_MS, () => { if (!sc.leaving && !sc.brain.sleeping) this.wanted()[id]?.go(); });
       }
-      this.mark(id, MEETINGS[id].at, () => this.run(id));
+      this.mark(id, m.at, m.go, m.icon);
     }
+  }
+
+  /** What is waiting in this place now: { id: { at, go, icon ("!" when it has none), auto } }. */
+  wanted() {
+    const { place } = this.room, big = bigScenes.here(place).filter((id) => BIG_SCENES[id].mark), out = {};
+    for (const id of big) out[id] = { at: BIG_SCENES[id].mark, go: () => this.playBig(id), icon: '💗' };
+    for (const id of groupEvents.here(place)) out[id] = { at: GROUP_EVENTS[id].mark, go: () => this.playParty(id), icon: GROUP_EVENTS[id].icon };
+    if (!big.length && puppetShows.due(place)) out[SHOW] = { at: PUPPET_SHOWS.mark.at, go: () => this.playShow(), icon: PUPPET_SHOWS.mark.icon };
+    for (const id of meetings.dueHere(place)) out[id] = { at: MEETINGS[id].at, go: () => this.run(id), auto: MEETINGS[id].auto };
+    return Object.assign(out, jobMarks(this));
   }
 
   /** A bobbing mark at a spot: tap it and Lara trots over, then `go`. */
@@ -89,7 +98,7 @@ export class MeetingScenes {
       if (v) keys.push(v.sprites.idle, this.spriteKey(who, s.actor ? s.sprite : s.sprite.name), v.portrait);
     }
     for (const s of m.steps) if (s.actor && ACTORS[s.actor]) keys.push(...Object.values(ACTORS[s.actor].sprites));
-    for (const s of m.steps) if (s.toss || s.lay) keys.push(s.toss || s.lay);
+    for (const s of m.steps) if (s.toss || s.lay || s.img) keys.push(s.toss || s.lay || s.img);
     for (const s of m.steps) { if (s.fx) keys.push(`fx/${s.fx}`); if (s.item || s.carry) keys.push(QUEST_ITEMS[s.item || s.carry].img); if (s.papers) keys.push(QUEST_ITEMS.flyer.img); if (s.post) keys.push(LAMP_POST); if (s.puppets) keys.push(...s.puppets); }
     return keys;
   }
@@ -99,10 +108,12 @@ export class MeetingScenes {
     const m = MEETINGS[id];
     this.marks[id]?.destroy(); delete this.marks[id];
     if (meetings.isAgain(id)) toast(m.again.title, 2200);
+    const known = friends.of(m.who).met;
     await this.stage(id, m, async () => {
       const r = meetings.finish(id);
       const names = [m.who, m.also].filter(Boolean).map((who) => VISITORS[who].name).join(' and ');
-      if (!r.again) toast(`💗 Lara met ${names}! First heart${r.coins ? ` · +${r.coins} 🪙` : ''}`, 2800);
+      if (!r.again) toast(`💗 ${known ? `Lara and ${names}` : `Lara met ${names}! First heart`}${r.coins ? ` · +${r.coins} 🪙` : ''}`, 2800);
+      if (m.result?.job) setTimeout(() => toast(JOB_TEXT.start, 3800), 2900);
       const q = m.result?.quest && friends.quest(m.who);
       if (q) setTimeout(() => toast(`📜 New quest: ${q.title}. ${q.hint}`, 3800), r.again ? 0 : 2900);
     });
@@ -214,11 +225,12 @@ export class MeetingScenes {
       await sceneProps[act](this, s);
     } else if (s.actor) {
       const [x, y] = s.at === 'beside' ? this.besideLara(s.actor, this.sizeOf(s.actor, s)) : s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
-      img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), y)).setTint(sc.props.tintColor ?? 0xffffff);
+      img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), y)).setTint(tinted(sc, s.tint));
       img.setData({ size: this.sizeOf(s.actor, s), kind: s.actor }).setFlipX(!!s.flip);
       this.actors[s.as || s.actor] = img;
       if (s.fx) sc.fx(s.fx, { x, y: y - img.displayHeight * 0.5 }, 1.4);
       sc.tweens.add({ targets: img, alpha: 1, duration: 500 });
+      resting(sc, img, s);
       await wait(s.quick ? 170 : 550);
     } else if (s.sprite) {
       const a = this.actors[s.sprite.actor];

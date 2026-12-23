@@ -2,9 +2,9 @@
 // NEXT.steps, in the order they are told: { id, icon, text, when, done }. A step shows once everything in `when` is true and until everything in `done` is. The first
 // NEXT.show of them are on the page. Keys (all optional): day (from this game day), before (until this day), skill { skill, level }, met: visitor id, digs, shifts (bakery), lesson (Gojo's card lesson had),
 // noodle (evening shifts), stars (bakery), open: place id (data/zones.js), cup: ladder id (any skill), quest: [visitor id, how many quests done], asked: quest id (it is running), puppets (Pierrot's stories seen), close (true / false: a friend has their 6-heart quest to give), big (true / false: a friend has an 8 or 10 heart scene for today), bloopers (stills printed).
-// party: get-together id (data/groupEvents.js: enough friends are close), partied (it has been held).
+// party: get-together id (data/groupEvents.js: enough friends are close), partied (it has been held). job: how far the Present Job is (systems/presentJob.js stage); a text may say {job} = who is still to be visited.
 // NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
-export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'lesson', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets', 'close', 'big', 'bloopers', 'party', 'partied'];
+export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'lesson', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets', 'close', 'big', 'bloopers', 'party', 'partied', 'job'];
 
 export const NEXT = {
   show: 3,
@@ -15,6 +15,12 @@ export const NEXT = {
     note: ['🐾', 'Lara moved in today! Her page in this Journal says what to do next.'],
   },
   steps: [
+    { id: 'job_hire', icon: '🎁', text: 'Somebody in a bad Santa coat is lurking in the park. Look for the “!”.', when: { job: 'hire' }, done: { job: 'over' } },
+    { id: 'job_take', icon: '🎁', text: 'The Present Job: {job}. Tap the 🎁.', when: { job: 'take' }, done: { job: 'over' } },
+    { id: 'job_more', icon: '🎁', text: 'Three presents a day is the limit. The Present Job goes on tomorrow.', when: { job: 'tomorrow' }, done: { job: 'over' } },
+    { id: 'job_wait', icon: '🎁', text: 'The sack is full. The Grinch counts the presents in the park from 24 December.', when: { job: 'wait' }, done: { job: 'over' } },
+    { id: 'job_turn', icon: '🎁', text: 'The Grinch is counting the presents in the park. Look for the “!”.', when: { job: 'turn' }, done: { job: 'over' } },
+    { id: 'job_home', icon: '🎁', text: 'The presents are going home. Take Lara to the lounge.', when: { job: 'home' }, done: { job: 'over' } },
     { id: 'sit', icon: '🐾', text: 'Teach her Sit: tap the training mat in the park.', done: { skill: { skill: 'manners', level: 1 } } },
     { id: 'dig', icon: '⛏️', text: 'Something is buried in the park. Tap the crack in the grass.', done: { digs: 1 } },
     { id: 'gojo', icon: '🌼', text: 'Try the meadow path on the right of the park. Somebody guards it.', done: { met: 'gojo' } },

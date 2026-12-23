@@ -20,7 +20,7 @@ export const groupEvents = {
 
   of(id) { return state.events[id] || { day: 0, count: 0, told: false }; },
   /** Everyone who comes: the friends Lara has met. */
-  cast() { return liveIds(VISITORS).filter((id) => { const f = state.friends[id]; return !VISITORS[id].locked && f?.met && state.clock.day >= (f.from || 0); }); },
+  cast() { return liveIds(VISITORS).filter((id) => { const f = state.friends[id]; return !VISITORS[id].locked && !VISITORS[id].loner && f?.met && state.clock.day >= (f.from || 0); }); },
   /** How many close friends are still missing (0 = enough). */
   missing() { return Math.max(0, E.friends - this.cast().filter((id) => heartsOf(state.friends[id].points) >= E.hearts).length); },
   /** The first game day it can be held (again). */

@@ -9,9 +9,13 @@ import { friends } from '../systems/friends.js';
 import { bigScenes } from '../systems/bigScenes.js';
 import { BIG_SCENES } from '../data/bigScenes.js';
 import { state } from '../core/state.js';
-import { VISITORS, MOMENTS, MOMENT_FALLBACK, standOf } from '../data/visitors.js';
+import { VISITORS, MOMENTS, MOMENT_FALLBACK } from '../data/visitors.js';
+import { standOf, restOf } from '../systems/stands.js';
+import { presentJob } from '../systems/presentJob.js';
+import { JOB_TEXT } from '../data/presentJob.js';
 import { VISITORS as FIT } from '../data/roomFit.js';
 import { FLOOR_DEPTH } from './roomProps.js';
+import { playTake } from './presentJobScenes.js';
 
 const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are checked
 const LARA_HALF = 0.5;       // half of Lara's width, as a share of her height there
@@ -75,7 +79,7 @@ export class Visitors {
   arrive(id) {
     const v = VISITORS[id], sc = this.room, [x, y] = standOf(id, sc.place).spot;
     if (!sc.textures.exists(v.sprites.idle)) { ensure(sc, [...Object.values(v.sprites), v.portrait]).then(() => sc.sys.isActive() && this.sync()); return; }
-    const img = sc.add.image(x, y, v.sprites.idle).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y);
+    const img = sc.add.image(x, y, restOf(id)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y);
     img.setInteractive({ pixelPerfect: true, alphaTolerance: 60 }).setData('tap', () => this.tap(id));
     const shadow = sc.add.image(x, y - 2, 'contact-shadow').setAlpha(0.35).setDepth(FLOOR_DEPTH + y - 1);
     this.list[id] = { img, shadow, mark: null };
@@ -87,7 +91,7 @@ export class Visitors {
   /** Standing picture at the current size, with its shadow and its breathing. */
   fit(id) {
     const { img, shadow } = this.list[id], v = VISITORS[id], sc = this.room;
-    img.setTexture(v.sprites.idle).setScale(standScale(sc, id, v.size, img.y));
+    img.setTexture(restOf(id)).setScale(standScale(sc, id, v.size, img.y));
     shadow.setDisplaySize(img.displayWidth * 0.8, img.displayWidth * 0.16);
     sc.tweens.add({ targets: img, scaleY: img.scaleY * 1.015, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
@@ -115,11 +119,11 @@ export class Visitors {
   /** The 8 or 10 heart scene that starts with a tap on this friend, or null. */
   bigScene(id) { const s = bigScenes.due(id); return s && !BIG_SCENES[s].mark && bigScenes.place(s) === this.room.place ? s : null; }
 
-  /** "!" above their head while a quest waits (new or ready to hand in), 💗 while a big scene does. */
+  /** "!" above their head while a quest waits (new or ready to hand in), 💗 while a big scene does, 🎁 while the Present Job wants theirs. */
   mark(id) {
     const it = this.list[id];
     if (!it) return;
-    const st = friends.questState(id), want = this.bigScene(id) ? '💗' : st === 'new' || st === 'ready' ? '!' : null;
+    const st = friends.questState(id), want = presentJob.can(id) ? JOB_TEXT.icon : this.bigScene(id) ? '💗' : st === 'new' || st === 'ready' ? '!' : null;
     if (it.mark && it.mark.text !== want) { it.mark.destroy(); it.mark = null; }
     if (want && !it.mark) {
       const sc = this.room;
@@ -136,10 +140,10 @@ export class Visitors {
     if (!it) return;
     const moment = MOMENTS[name] || name;
     const key = [moment, ...(MOMENT_FALLBACK[moment] || [])].map((n) => v.sprites[n]).find(Boolean);
-    if (!key || key === v.sprites.idle || !this.room.textures.exists(key)) return;
+    if (!key || key === restOf(id) || !this.room.textures.exists(key)) return;
     it.img.setTexture(key).setScale(standScale(this.room, id, v.size, it.img.y));
     clearTimeout(it.back);
-    it.back = setTimeout(() => { if (it.img.active) it.img.setTexture(v.sprites.idle).setScale(standScale(this.room, id, v.size, it.img.y)); }, ms);
+    it.back = setTimeout(() => { if (it.img.active) it.img.setTexture(restOf(id)).setScale(standScale(this.room, id, v.size, it.img.y)); }, ms);
   }
 
   /** p on the floor, kept far enough from the walls that all of her stays on screen. */
@@ -166,7 +170,7 @@ export class Visitors {
     return this.cover(spots[1]) < this.cover(spots[0]) ? spots[1] : spots[0];
   }
 
-  /** Lara walks over and it starts: their big scene, or the talk. play = straight to their game (the dock of their own place, or on the way from the park). */
+  /** Lara walks over and it starts: the Present Job, their big scene, or the talk. play = straight to their game (the dock of their own place, or on the way from the park). */
   tap(id, play = false) {
     const sc = this.room, it = this.list[id];
     if (!it || it.busy || sc.brain.sleeping) return;
@@ -174,6 +178,7 @@ export class Visitors {
     const p = this.besidePoint(id);
     sc.brain.setPlan([{ walk: p }, { pose: 'happy', ms: 300, call: () => {
       sc.lara.face(it.img.x - sc.lara.x);
+      if (!play && presentJob.can(id)) { playTake(sc.meetings, id).finally(() => { it.busy = false; this.sync(); }); return; }
       const big = !play && this.bigScene(id);
       if (big) { sc.meetings.playBig(big).finally(() => { it.busy = false; this.sync(); }); return; }
       bus.emit('visitor:talk', { id, play, done: () => { it.busy = false; this.sync(); } });

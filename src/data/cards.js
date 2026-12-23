@@ -9,7 +9,6 @@
 // LAYOUT = where things sit on the frame pictures (all four are aligned on one 487×694 canvas), in % of the card. The
 //   picture is drawn over the frame's (cream-painted) window.
 import { CHARACTER_CARDS } from './characterCards.js';
-import { CHRISTMAS_OFF } from './seasons.js';
 
 export const RARITY = {
   common:    { label: 'Common',    frame: 'cards/frame_common',    gem: 'cards/gem_common',    limit: 2, spare: 3,  dig: true, nameTop: 18.4 },
@@ -73,9 +72,9 @@ const MOVES_GIFTS_AND_VISITORS = {
     effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] },
   pierrot:            { name: 'Pierrot', rarity: 'legendary', type: 'friend', cost: 4, power: 4, heart: 5, text: 'Start of your turn: a friend gets +1 Heart.', wave: 2, source: 'Pierrot’s friendship (4 hearts)',
     effects: [{ when: 'startTurn', kind: 'boost', heart: 1, target: 'friend' }] },
-  grinch:             { name: 'The Grinch', rarity: 'legendary', type: 'friend', cost: 4, power: 4, heart: 4, keywords: ['Duo'], duo: 'max', text: 'When played: an enemy friend is Stunned, and draw 1. “Not in the mood.”', wave: 2, source: 'The Grinch’s friendship (4 hearts)', off: CHRISTMAS_OFF,
+  grinch:             { name: 'The Grinch', rarity: 'legendary', type: 'friend', cost: 4, power: 4, heart: 4, keywords: ['Duo'], duo: 'max', text: 'When played: an enemy friend is Stunned, and draw 1. “Not in the mood.”', wave: 2, source: 'The Grinch’s friendship (4 hearts)',
     effects: [{ when: 'onPlay', kind: 'sleepy', target: 'enemy' }, { when: 'onPlay', kind: 'draw', amount: 1 }] },
-  max:                { name: 'Max', rarity: 'legendary', type: 'friend', cost: 2, power: 2, heart: 3, keywords: ['Zoomies', 'Fluffy', 'Duo'], duo: 'grinch', text: 'Barks, never talks.', wave: 2, source: 'Max’s friendship (4 hearts)', off: CHRISTMAS_OFF },
+  max:                { name: 'Max', rarity: 'legendary', type: 'friend', cost: 2, power: 2, heart: 3, keywords: ['Zoomies', 'Fluffy', 'Duo'], duo: 'grinch', text: 'Barks, never talks.', wave: 2, source: 'Max’s friendship (4 hearts)' },
   goose_attack:       { name: 'Goose Attack', rarity: 'legendary', type: 'move', cost: 4, text: 'HONK. Every enemy friend is Stunned, and draw 1.', wave: 1, source: 'Pierrot’s quest "It returns"',
     effects: [{ when: 'onPlay', kind: 'sleepy', target: 'allEnemies' }, { when: 'onPlay', kind: 'draw', amount: 1 }] },
   daddys_hug:         { name: 'Daddy’s Got You', rarity: 'legendary', type: 'move', cost: 5, text: 'Heal 4 to Lara and every friend you have.', wave: 2, source: 'Care for Lara 7 days in a row', pending: 'the 7-day care streak quest is not built yet',

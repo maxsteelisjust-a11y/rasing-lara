@@ -10,11 +10,10 @@
 // sleep  = (beds) where she curls up: [x, y] as a share of the bed's width / height, measured from
 //          the middle of its bottom edge (y goes up). shadow = soft shadow width as a share of the picture.
 // unlock = how Daddy gets it: { start: true } | { shop: coins } | { friend: 'Gojo', level: 2 } | { cup: true } (a dog-show prize, data/cups.js) |
-//          { quest: 'id' } | { explore: 'meadow' } | { visitor: id, hearts } (that friend's present, systems/presents.js). For testing, every piece starts owned (state.js), except
-//          { shop } (the town's Bow Shop sells those) and { visitor }.
+//          { quest: 'id' } | { explore: 'meadow' } | { visitor: id, hearts } (that friend's present, systems/presents.js) | { job } (the Present Job at Christmas). For testing, every piece
+//          starts owned (state.js), except { shop } (the town's Bow Shop sells those), { visitor } and { job }.
 // stock  = 'bow': new with the town (no older save is given it for free).
 // SLOT_TYPES once = one piece stands in one slot at a time (choosing it here takes it away there) and the slot may stay empty.
-import { CHRISTMAS_OFF } from './seasons.js';
 import { VISITORS } from './visitors.js';
 
 export const SLOT_TYPES = {
@@ -115,8 +114,8 @@ export const FURNITURE = {
   // Bathroom: tap the tub for a bath. It shows its foam while a bath runs (and a little after).
   tub_rose: { name: 'Bubble tub', slot: 'tub', img: 'furniture/tub_empty', states: { foam: 'furniture/tub_foam' }, size: 1.05, unlock: { start: true } },
 
-  // Christmas (data/seasons.js): the lounge tree + gift pile, only there while the season is on. PLACEHOLDER picture (a planter) until Christmas art exists.
-  tree_christmas: { name: 'Christmas tree', slot: 'tree', img: 'furniture/planter67_light2', size: 1.5, unlock: { start: true }, off: CHRISTMAS_OFF },
+  // Christmas: the lounge tree, from the end of The Present Job (data/presentJob.js); it stands there while the season is on.
+  tree_christmas: { name: 'Christmas tree', slot: 'tree', img: 'furniture/tree_christmas', size: 1.5, unlock: { job: 'end' } },
 
   // Bathroom: tap the toilet for a potty trip (systems/potty.js). Lara sits on its seat.
   toilet_rose: { name: 'Rose toilet', slot: 'toilet', img: 'furniture/toilet', size: 0.9, unlock: { start: true } },
@@ -147,6 +146,7 @@ export function unlockText(u = {}) {
   if (u.visitor) return `${VISITORS[u.visitor].name} · ${u.hearts} ♥`;
   if (u.cup) return 'Cup prize';
   if (u.quest) return 'Quest reward';
+  if (u.job) return 'The Present Job';
   if (u.explore) return `Found in the ${u.explore}`;
   return '';
 }

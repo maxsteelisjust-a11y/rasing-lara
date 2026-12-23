@@ -4,10 +4,11 @@
 //   who = the visitor (data/visitors.js), kind = 'event' | 'found' | 'arrives', hint = what the Friends page says before
 //   they are met (hintNow = said instead once their zone is open), locked = not playable yet (its place doesn't exist), at = where in the zone it happens.
 //   trigger = everything that must be true (all keys optional):
-//     season (a data/seasons.js event whose scene day has come), offSeason (that event is NOT on), day (from this game day), digs (dug at least this many times), zone (Daddy is in this place: a "!" marks `at`
+//     season (a data/seasons.js event that is on today), offSeason (that event is NOT on), day (from this game day), digs (dug at least this many times), zone (Daddy is in this place: a "!" marks `at`
 //     and tapping it starts the scene), gate (Lara was stopped at the exit to this place), prop (Daddy tapped this
 //     furniture action, e.g. 'tv'), friend ({ id, hearts }: another visitor's friendship).
 //   (the Moonlit Circus is a place that opens: data/zones.js `opens`, systems/places.js; its pin shows what to do until then)
+//   always = it plays even when Lara knows its visitor already (once all the same); result.job = The Present Job begins (data/presentJob.js).
 //   auto = it starts by itself when Lara walks in (no tap on the "!" needed). again = { title, note }: what a save that already
 //   knew the visitor is shown, once (state.meetings.again).
 //   steps = the little scene, in order:
@@ -27,8 +28,9 @@
 //     { twirl: actor }            spins round                                    { toss: picture, over: [actors], words }  a ball bounces from one head to the next
 //     { puppets: [pictures], by: actor, out, ms }   finger puppets up in front of someone (the next list replaces them; out = this one topples off)
 //     { mime: actor, show, ms }   a picture bubble over someone who doesn't talk      { shout: word, sub, ms }  big lettering
-//     { hand: actor, item }       a lost thing (data/questItems.js) floats over to Lara                          { papers: [x, y], n }     flyers scatter
+//     { hand: actor, item | img } a lost thing (data/questItems.js) or a picture floats over to Lara                          { papers: [x, y], n }     flyers scatter
 //     { sting: actor }            a sore red finger and stars                          { bonk: actor, word }     bumped (word over their head, default bonk)
+//     { bag: actor }              a present hops to Lara and is gone     { paper: [lines], button }  a paper note to read and tap away
 //     { post: [x, y] }            a lamp post to walk into
 //     { offer: actor, img, tip } Daddy taps once to give them something
 //     { leave, ..., carry: item } takes one along                                      backwards: true           faces away from the way they go
@@ -38,9 +40,9 @@
 //   who = the visitor; an actor's at: 'beside' = next to Lara.
 // HOMES: each visitor's home zone. zone = the place it is in (null = not built yet: the Map shows it as "soon"),
 //   spot = where Lara arrives when Daddy jumps there from the Map.
-// ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left.
+// ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left. A step may add tint (a colour), float (it hangs in the air) or breathe.
 // TV_SHOWS: what the lounge TV shows when nothing special happens.
-import { CHRISTMAS_OFF } from './seasons.js';
+import { JOB_TEXT } from './presentJob.js';
 import { SKILLS } from './skills.js';
 import { CLOSE_SCENES } from './closeScenes.js';
 
@@ -54,7 +56,11 @@ export const HOMES = {
 };
 
 export const ACTORS = {
-  tree:  { size: 1.5, sprites: { idle: 'furniture/planter67_light2' } },   // the stolen Christmas tree: PLACEHOLDER picture until Christmas art exists
+  tree:  { size: 1.5, sprites: { idle: 'furniture/tree_christmas' } },
+  present: { size: 0.36, sprites: { idle: 'items/present_neat' } },
+  opened: { size: 0.34, sprites: { idle: 'items/present_open' } },
+  odd:   { size: 0.36, sprites: { idle: 'items/present_badly_wrapped' } },
+  loot:  { size: 0.62, sprites: { idle: 'items/present_sack' } },
   duck:  { size: 0.26, sprites: { idle: 'items/toy_duck' } },
   bell:  { size: 0.17, sprites: { idle: 'items/hat_bell' } },   // Pomni's lost hat bell
   popcorn: { size: 0.34, sprites: { idle: 'items/popcorn_bowl' } },
@@ -259,33 +265,32 @@ export const MEETINGS = {
     result: { unlock: 'pomni', also: 'jax', from: 'today', points: 10, coins: 20, note: 'Lara crept up on shy Pomni at the circus, and Jax dropped in off the tent roof. Pomni and Jax visit the circus in the evening.' },
   },
 
-  // The Grinch + Max (DESIGN §18.5, CHARACTERS 8 and 9). Both are off with the Christmas batch (data/seasons.js); the scene is built and waits.
-  // From Christmas Eve to 6 Jan: the "stolen" tree. Outside the season: a short sulk on the park bench (no bench picture yet: he sits on the grass).
-  grinch_christmas: {
-    who: 'grinch', also: 'max', kind: 'event', off: CHRISTMAS_OFF, hint: 'Something goes missing at Christmas…', at: [250, 1250],
+  // The Grinch + Max (CHARACTERS 8 and 9). At Christmas: The Present Job begins (data/presentJob.js has the rest), whether Lara knows him already or not. Outside the season: a short sulk in the park.
+  grinch_job: {
+    who: 'grinch', also: 'max', kind: 'event', always: true, hint: 'Somebody in a bad Santa coat is lurking in the park…', at: [250, 1250],
     trigger: { zone: 'park', season: 'christmas' },
     steps: [
-      { lara: 'sniff', ms: 900, line: 'Daddy! Our tree is gone!' },
-      { trail: [[250, 1250], [310, 1180], [370, 1110], [430, 1040]], tip: 'Follow the green fur! Tap each tuft 🌿', icon: '🌿' },
-      { actor: 'tree', sprite: 'idle', at: [500, 940] },
-      { actor: 'max', sprite: 'antlers', at: [440, 1135] },
-      { actor: 'grinch', sprite: 'santa', at: [525, 1010] },
+      { lara: 'sniff', ms: 900, line: 'Sniff… dog?' },
+      { actor: 'grinch', sprite: 'sneak', at: [525, 1040], fx: 'landing_poof' },
+      { actor: 'max', sprite: 'antlers', at: [415, 1105] },
+      { walk: [270, 1170] },
       { lara: 'tilt', ms: 700, line: '?!' },
-      { say: 'grinch', mood: 'annoyed', lines: ['Nothing to see here. Just a… hat. A Santa hat. For reasons.', 'Go away, pup. This is a very serious scheme.'] },
+      { say: 'grinch', lines: ['You. Small. Quiet. Nobody suspects a cushion.'] },
+      { sprite: { actor: 'grinch', name: 'santa' } },
+      { say: 'grinch', lines: ['I’m the Grinch. Criminal mastermind. That’s Max. He’s the muscle.'] },
       { sprite: { actor: 'max', name: 'sulk' } },
-      { say: 'max', lines: ['[sigh] Woof…'] },
-      { walk: [350, 1100] },
-      { bark: 3, at: 'grinch', turn: false, tip: 'Tap to bark! Make the Grinch give in 🐶' },
+      { say: 'max', mood: 'shy', lines: ['[sigh] …Woof.'] },
+      { say: 'grinch', mood: 'happy', lines: ['We’re taking their presents. All of them. It’s a statement.', '[neutral] One from each friend. Three a day. I need naps.'] },
+      { hand: 'grinch', img: 'accessories/santa_hat' },
+      { say: 'grinch', lines: ['Your disguise. You’re hired. Tell no one. Wag less.'] },
       { sprite: { actor: 'max', name: 'celebrate' } },
-      { move: 'max', to: [425, 1130], ms: 700 },
-      { say: 'max', mood: 'happy', lines: ['[wag] Woof woof!'] },
-      { sprite: { actor: 'grinch', name: 'santagift' } },
-      { say: 'grinch', mood: 'surprised', lines: ['Max! Traitor. …Fine. FINE.', 'Take it all back. The tree. The gifts. Damn tinsel.', '[happy] And this. A gift. Badly wrapped. Don\'t open it near me.', 'I\'m the Grinch. That\'s Max. Merry whatever, pup.'] },
+      { lara: 'happy', ms: 900, line: 'Woof!' },
+      { say: 'max', mood: 'happy', lines: ['[wag] Woof!'] },
     ],
-    result: { unlock: 'grinch', also: 'max', from: 'today', points: 10, coins: 20, acc: 'santa_hat', home: 'grinch_cave', note: 'Lara followed green fur and found the Grinch with the Christmas tree. Max picked her side. The Grinch grumbled, gave everything back and met Lara.' },
+    result: { unlock: 'grinch', also: 'max', from: 'today', points: 10, coins: 20, job: true, home: 'grinch_cave', note: JOB_TEXT.hired },
   },
   grinch_bench: {
-    who: 'grinch', also: 'max', kind: 'found', off: CHRISTMAS_OFF, hint: 'A grump with a sack sulks in the park sometimes…', at: [330, 1250],
+    who: 'grinch', also: 'max', kind: 'found', hint: 'A grump with a sack sulks in the park sometimes…', at: [330, 1250],
     trigger: { zone: 'park', offSeason: 'christmas', day: 4 },
     steps: [
       { actor: 'grinch', sprite: 'sulk', at: [525, 1010] },

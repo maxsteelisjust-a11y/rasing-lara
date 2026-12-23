@@ -32,6 +32,8 @@ const { VISITORS } = await load('src/data/visitors.js');
 const { PRESENTS } = await load('src/data/presents.js');
 const { presents } = await load('src/systems/presents.js');
 const { GROUP_EVENTS } = await load('src/data/groupEvents.js');
+const JOB = await load('src/data/presentJob.js');
+const DOG = /^(?:\[[a-z ]+\]|\*[^*]+\*|…|\s|Woof|woof|Arf|arf|Grr|[!?.,♥])+$/i;   // Max: barks, [wag], *acts*, never a word
 const { MEETINGS, QUEST_SCENES, ACTORS } = await load('src/data/meetings.js');
 const { BIG_SCENES } = await load('src/data/bigScenes.js');
 const { CLOSE_SCENES } = await load('src/data/closeScenes.js');
@@ -284,7 +286,7 @@ function leaks(from, who, lines) {
 for (const [vid, v] of Object.entries(VISITORS)) leaks(`visitor ${vid}`, vid, [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.hint, q.nudge].filter(Boolean))]);
 const SWEARS = /\b(damn|hell|shit|ass|god)\b/i;
 // The friends' presents: every friend gives one house piece at 4 hearts and one costume at 6, once, with their own words (short, leaking nobody, Pierrot miming).
-for (const [vid, v] of liveEntries(VISITORS)) {
+for (const [vid, v] of liveEntries(VISITORS).filter(([, x]) => !x.loner)) {
   const mine = presents.list.filter((p) => p.who === vid), at = mine.map((p) => `${p.bag} ${p.hearts}`).join(', ');
   if (at !== 'furniture 4, accessories 6') err(`visitor ${vid} gives "${at}", not a house piece at 4 hearts and a costume at 6`);
   for (const p of mine) {
@@ -301,7 +303,7 @@ for (const [id, it] of [...Object.entries(FURNITURE), ...Object.entries(ACCESSOR
 // there (`if`), and with ANY three friends at least three bubbles are left in every version.
 const EVENT_KEYS = ['say', 'actor', 'move', 'leave', 'mime', 'at'];
 for (const [id, e] of liveEntries(GROUP_EVENTS)) {
-  const from0 = `get-together ${id}`, live = liveEntries(VISITORS).map(([v]) => v);
+  const from0 = `get-together ${id}`, live = liveEntries(VISITORS).filter(([, v]) => !v.loner).map(([v]) => v);
   if (!ROOMS[e.place]) err(`${from0}: no place "${e.place}"`);
   if (!(e.hours[0] < e.hours[1])) err(`${from0}: its hours are wrong`);
   if (e.seats.length < live.filter((v) => v !== e.screen).length) err(`${from0}: not enough seats`);
@@ -328,6 +330,33 @@ for (const [id, e] of liveEntries(GROUP_EVENTS)) {
       if (left.length < 3) err(`${from}: only ${left.length} bubbles with ${cast.join(', ')}`);
     }
   });
+}
+// The Present Job (data/presentJob.js): a job for every friend who can have one, scenes that work for any three of them, short lines that leak nobody, one swear a scene, Pierrot mimes, pictures exist.
+{
+  const who = liveEntries(VISITORS).filter(([, v]) => !v.loner).map(([v]) => v), J = JOB;
+  for (const id of who) if (!J.JOBS[id]) err(`the Present Job has nothing for ${id}`);
+  for (const id of Object.keys(J.JOBS)) point('the Present Job', 'visitor', VISITORS, id);
+  if (J.PROUD.length < who.length) err('the Present Job: the Grinch runs out of proud lines');
+  const scenes = [...Object.entries(J.JOBS).map(([id, j]) => [`job ${id}`, id, j.gag]), ['job turn', 'grinch', [...J.TURN.start, ...J.TURN.count, ...J.TURN.end]], ['job home', 'grinch', [...J.HOME.start, ...J.HOME.drop, ...J.HOME.baker, ...J.HOME.gifts]], ['job hired', 'grinch', MEETINGS.grinch_job.steps]];
+  for (const [from, main, steps] of scenes) {
+    const said = steps.flatMap((s) => (s.say ? s.lines : []));
+    if (said.filter((l) => SWEARS.test(l)).length > 1) err(`${from}: more than one swear`);
+    for (const s of steps) {
+      for (const n of [s.actor, s.say, s.sprite?.actor, s.leave, s.move, s.mime, s.bag, s.hand].filter(Boolean)) if (!VISITORS[n] && !ACTORS[n]) err(`${from}: nobody is called "${n}"`);
+      for (const [n, pic] of [[s.actor, s.actor && s.sprite], [s.sprite?.actor, s.sprite?.name]]) if (n && pic && !(VISITORS[n] || ACTORS[n]).sprites[pic]) err(`${from}: ${n} has no picture "${pic}"`);
+      if (s.fx) art(from, `fx/${s.fx}`);
+      if (s.lay || (s.img && s.img !== 'toy')) art(from, s.lay || s.img);
+      for (const l of s.say ? s.lines : []) {
+        if (wordCount(l.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${l}"`);
+        if (VISITORS[s.say].silent && /\p{L}/u.test(l.replace(/\*[^*]*\*/g, ''))) err(`${from}: silent visitor speaks: "${l}"`);
+        if (s.say === 'max' && !DOG.test(l)) err(`${from}: Max only barks: "${l}"`);
+      }
+    }
+    for (const n of [main, 'grinch', 'max']) leaks(from, n, steps.filter((s) => s.say === n).flatMap((s) => s.lines));
+  }
+  for (const [id, j] of Object.entries(J.JOBS)) { leaks(`job ${id} back`, id, [j.back]); if (wordCount(j.back) > 12) err(`job ${id}: its last line is over 12 words: "${j.back}"`); }
+  leaks('job proud lines', 'grinch', J.PROUD);
+  for (const l of J.PROUD) if (wordCount(l.replace(/^\[\w+\]\s*/, '')) > 12) err(`job: proud line over 12 words: "${l}"`);
 }
 // The scenes of the close-friend update (data/closeScenes.js, data/bigScenes.js): everyone in them exists and has the picture, spoken lines are short and leak nobody, one swear at most,
 // Pierrot only mimes in `text`, and nobody has more than one scene per heart step.
@@ -538,7 +567,10 @@ for (const job of [BAKERY, NOODLE_BAR]) {
 
 // ---- 9. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------
 const { layoutProblems, decorateOptions } = await load('src/core/layout.js');
-for (const place of Object.keys(ROOMS)) {
+const { seasons } = await load('src/systems/seasons.js');
+const { SEASONS } = await load('src/data/seasons.js');
+for (const day of [new Date(2026, 5, 1), new Date(2026, SEASONS.christmas.from[0] - 1, SEASONS.christmas.from[1])]) for (const place of Object.keys(ROOMS)) {   // an ordinary day, and Christmas (the Grinch and Max stand elsewhere)
+  seasons.today = () => day;
   const base = layoutProblems(manifest, place);
   for (const p of base) err(p);
   // every Decorate option, one slot at a time: only what that option newly breaks is reported

@@ -20,7 +20,7 @@ const { liveIds } = await import('../src/core/content.js');
 const reset = () => { replaceState(freshState()); state.clock.day = 20; };
 const meet = (who, points = 0) => { state.friends[who] = { ...friends.of(who), met: true, points }; };
 const owned = () => [...state.bag.furniture, ...state.bag.accessories];
-const WHO = liveIds(VISITORS);
+const WHO = liveIds(VISITORS).filter((id) => !VISITORS[id].loner);   // the Grinch and Max keep out of this
 
 // 1. Fourteen presents, two per friend, and a new game owns none of them.
 reset();

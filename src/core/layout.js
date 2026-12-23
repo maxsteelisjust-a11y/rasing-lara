@@ -3,7 +3,8 @@
 // changes its numbers, change them here too. Each box is { x0, y0, x1, y1 } with y growing downward.
 import { ROOMS } from '../data/rooms.js';
 import { FURNITURE, SLOT_TYPES } from '../data/furniture.js';
-import { VISITORS, standOf } from '../data/visitors.js';
+import { VISITORS } from '../data/visitors.js';
+import { standOf } from '../systems/stands.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { POSES, SIZE } from '../data/lara.js';
 import { WORLD, ZOOM, FOLLOW } from '../data/camera.js';

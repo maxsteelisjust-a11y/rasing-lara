@@ -7,6 +7,7 @@ import { bigScenes } from './bigScenes.js';
 import { groupEvents } from './groupEvents.js';
 import { places } from './places.js';
 import { skills } from './skills.js';
+import { presentJob } from './presentJob.js';
 import { cups } from './cups.js';
 
 const is = {   // one per NEXT_RULES
@@ -26,6 +27,7 @@ const is = {   // one per NEXT_RULES
   close: (yes) => bigScenes.asking() === yes,
   party: (id) => groupEvents.ready(id),
   partied: (id) => groupEvents.of(id).count > 0,
+  job: (stage) => presentJob.stage() === stage,
   big: (yes) => bigScenes.any() === yes,
   quest: ([who, n]) => (state.friends[who]?.quest || 0) >= n,
   asked: (id) => Object.keys(VISITORS).some((who) => state.friends[who]?.questOn && friends.next(who)?.id === id),
@@ -33,4 +35,5 @@ const is = {   // one per NEXT_RULES
 const all = (rules = {}) => Object.entries(rules).every(([k, v]) => is[k](v));
 
 /** The hints to show now, first things first. */
-export const nextSteps = () => NEXT.steps.filter((s) => all(s.when) && !all(s.done)).slice(0, NEXT.show);
+export const nextSteps = () => NEXT.steps.filter((s) => all(s.when) && !all(s.done)).slice(0, NEXT.show)
+  .map((s) => (s.text.includes('{job}') ? { ...s, text: s.text.replace('{job}', presentJob.who()) } : s));

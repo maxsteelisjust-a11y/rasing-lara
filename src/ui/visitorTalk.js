@@ -8,6 +8,8 @@ import { scenes } from '../core/scenes.js';
 import { fridge } from '../systems/fridge.js';
 import { friends } from '../systems/friends.js';
 import { battles } from '../systems/battles.js';
+import { presentJob } from '../systems/presentJob.js';
+import { JOB_TEXT } from '../data/presentJob.js';
 import { playGame, stageOf } from '../systems/playShow.js';
 import { presents } from '../systems/presents.js';
 import { PRESENT_TEXT } from '../data/presents.js';
@@ -148,6 +150,7 @@ async function talk(id, play = false) {
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
         v.play && { id: 'play', label: `${v.play.icon} ${v.play.label}`, off: !friends.canPlay(id) },
         id === 'smg4' && state.place === v.den.zone && { id: 'reel', label: '🎞️ Blooper reel' },
+        id === 'grinch' && presentJob.ask().length && { id: 'job', label: JOB_TEXT.label },
         battles.ids().includes(id) && battleOption(id),
         q && { id: 'quest', label: `📜 ${q.title}`, note: qs === 'new' ? 'New!' : qs === 'ready' ? 'Done!' : 'In progress', hot: qs !== 'active' },
         { id: 'bye', label: '👋 Bye' },
@@ -156,6 +159,7 @@ async function talk(id, play = false) {
       first = null;
       if (pick === 'reel') { closePanel(); openReel(); return; }
       if (pick === 'bye') { room?.visitors.pose(id, 'bye', 2600); await say([friends.line(id, 'bye')], MOODS.bye); break; }
+      if (pick === 'job') await say(presentJob.ask());
       if (pick === 'chat') {
         const r = friends.chat(id);
         room?.visitors.pose(id, r.again ? 'again' : 'chat', 3000);

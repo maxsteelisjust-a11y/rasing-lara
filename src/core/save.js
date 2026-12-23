@@ -10,8 +10,8 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-// "Everything owned while testing" in the old steps below never means the town's later goods (`stock`) or a friend's present.
-const owned = (table) => Object.keys(table).filter((id) => !table[id].stock && !table[id].unlock?.visitor);
+// "Everything owned while testing" in the old steps below never means the town's later goods (`stock`), a friend's present or the Present Job's tree.
+const owned = (table) => Object.keys(table).filter((id) => !table[id].stock && !table[id].unlock?.visitor && !table[id].unlock?.job);
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
 const AUTOSAVE_MS = 10000;
@@ -232,6 +232,17 @@ const MIGRATIONS = {
   34: (d) => { d.version = 35; return d; },
   // v36: the friends' presents (state.presents; hearts reached before get theirs once the game is up, systems/presents.js catchUp) and the get-togethers (state.events).
   35: (d) => { d.version = 36; return d; },
+  // v37: Christmas is on: the Present Job (state.job), nothing of it owned yet. The Grinch's quest gives Max's chewed sock now, not a plush without a picture.
+  36: (d) => {
+    const sock = (id) => (id === 'plush_grinch' ? 'chewed_sock' : id);
+    if (Array.isArray(d.bag?.toys)) d.bag.toys = [...new Set(d.bag.toys.map(sock))];
+    if (d.lara) {
+      d.lara.favToy = sock(d.lara.favToy);
+      if (d.lara.toyLove?.plush_grinch) { d.lara.toyLove.chewed_sock = d.lara.toyLove.plush_grinch; delete d.lara.toyLove.plush_grinch; }
+    }
+    d.version = 37;
+    return d;
+  },
 };
 
 

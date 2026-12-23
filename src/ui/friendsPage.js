@@ -8,6 +8,9 @@ import { ROOMS } from '../data/rooms.js';
 import { FOODS } from '../data/food.js';
 import { friends } from '../systems/friends.js';
 import { meetings } from '../systems/meetings.js';
+import { presentJob } from '../systems/presentJob.js';
+import { JOB_TEXT } from '../data/presentJob.js';
+import { homeOf } from '../systems/stands.js';
 import { places } from '../systems/places.js';
 import { bigScenes } from '../systems/bigScenes.js';
 import { battles } from '../systems/battles.js';
@@ -29,7 +32,7 @@ function bigScene(id) {
 export function friendsPage(el) {
   el.innerHTML = `<h3>💌 Lara’s friends</h3>${liveEntries(VISITORS).map(([id, v]) => {
     const f = friends.of(id), h = friends.hearts(id), q = friends.quest(id), qs = friends.questState(id);
-    const where = `${ROOMS[v.zone]?.name || v.zone} · ${time(v.hours[0])}–${time(v.hours[1])}`;
+    const { hours } = homeOf(id), where = `${ROOMS[v.zone]?.name || v.zone} · ${time(hours[0])}–${time(hours[1])}`;
     const starts = f.met && f.from > state.clock.day ? '<p>Visits from tomorrow ✨</p>' : '';
     if (!f.met) return `<div class="scrap friend unmet${v.locked ? ' locked' : ''}"><img src="${url(face(v, 'neutral'))}" alt=""><div><h3>${v.locked ? '???' : v.name}</h3><p>Not met yet</p><p class="hint">${meetings.hintFor(id) || `Comes to the ${where}`}</p></div></div>`;
     const loves = Object.entries(f.given).filter(([, k]) => k === 'liked').map(([food]) => FOODS[food]?.name).filter(Boolean);
@@ -41,6 +44,7 @@ export function friendsPage(el) {
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
         ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>`
           : `<p class="quest">📜 ${waits(v, f) ? meetings.hintFor(id) : friends.held(id) || 'All quests done for now ✨'}</p>`}
+        ${presentJob.can(id) ? `<p class="quest">${JOB_TEXT.page}</p>` : ''}
         ${bigScene(id)}
         ${battles.blocked(id) ? '' : battleButton(id, '⚔️ Card battle')}
       </div></div>`;

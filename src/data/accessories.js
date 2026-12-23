@@ -6,10 +6,10 @@
 // stock  = sold in town: 'bow' = the Bow Shop's daily stock, 'vox' = Vox's Premium rack there. No stock = a gift, prize or starter piece.
 // made   = not sold: Mahito reshapes it from finds (data/shops.js CRAFTS). earned = given by the game (the baker's cap, data/bakery.js).
 // unlock = { visitor: id, hearts }: that friend's present (systems/presents.js, their words: data/presents.js).
+// job    = given by The Present Job at Christmas: when (data/presentJob.js REWARDS).
 // withCollar = different fit used while a collar is worn (charms hang from the collar).
 // Only pastel pieces that match Light Lara belong here (the dark collars were removed from assets).
 
-import { CHRISTMAS_OFF } from './seasons.js';
 
 export const SLOTS = {
   neck:  { label: 'Collars', icon: '🎀', anchor: 'bib', layer: 2 },
@@ -89,10 +89,10 @@ export const ACCESSORIES = {
   charm_moon:    { name: 'Moon Charm',    slot: 'charm', img: 'accessories/charm_moon',    fit: 0.4,  oy: 0.35, price: 15, made: true },
   charm_locket:  { name: 'Locket',        slot: 'charm', img: 'accessories/charm_locket',  fit: 0.55, oy: 0.4,  price: 15, made: true },
 
-  // Christmas (data/seasons.js, off with the whole batch). PLACEHOLDER pictures: other pieces' art until the Santa hat, scarf and antlers exist.
-  santa_hat:     { name: 'Santa Hat',       slot: 'head', img: 'accessories/ribbon',        fit: 0.52, oy: 0.95, price: 0, off: CHRISTMAS_OFF },
-  winter_scarf:  { name: 'Winter Scarf',    slot: 'neck', img: 'accessories/collar13',      fit: 1.3, oy: 0.5, cut: 0.27, price: 0, off: CHRISTMAS_OFF },
-  reindeer_antlers: { name: 'Reindeer Antlers', slot: 'head', img: 'accessories/blossomClip', fit: 0.55, oy: 1, price: 0, off: CHRISTMAS_OFF },
+  // Christmas: given by The Present Job (data/presentJob.js), each with its day in the story.
+  santa_hat:        { name: 'Santa Hat',         slot: 'head', img: 'accessories/santa_hat',        fit: 0.86, oy: 1.05, price: 0, job: 'hired' },
+  winter_scarf:     { name: 'Winter Scarf',      slot: 'neck', img: 'accessories/winter_scarf',     fit: 1.2, oy: 0.2, price: 0, job: 'third' },
+  reindeer_antlers: { name: 'Reindeer Antlers',  slot: 'head', img: 'accessories/reindeer_antlers', fit: 1.02, oy: 1.0, price: 0, job: 'end' },
 
   fur_front: { name: 'Fluffy Ruff',     slot: 'fur', img: 'accessories/fur_front', fit: 1.75, oy: 0.18, price: 60 },
   fur_side:  { name: 'Swept Ruff',      slot: 'fur', img: 'accessories/fur_side',  fit: 1.75, oy: 0.18, price: 60 },

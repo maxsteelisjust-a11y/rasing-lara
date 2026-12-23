@@ -1,5 +1,7 @@
 # Christmas and mountain art — Astra (23 Dec 2026)
 
+**PROCESSED (Claude, 23 Dec 2026): all nine Christmas pieces are in the game (`assets/`), the source files are in the git history. Still open: the two mountain backgrounds.**
+
 Owner approved Sheet 1. Nine isolated transparent lossless WebP sprites from the approved original painted pixel-storybook atlas. Near-transparent stray haze cleared; proportionally cropped/resized, no stretching. No characters, readable words or logos. The two mountain backgrounds are pending layout and painting approval.
 
 | File | Dimensions | Purpose / scale |

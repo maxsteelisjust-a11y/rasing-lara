@@ -17,6 +17,8 @@
 //   { goose: n } shifts with the goose barked off | { craft: n } things reshaped | { visit: place } go there, a zone or a room of the house (plays `found`).
 //   { act: n, game (data/acts.js id), stars } n shows of that circus act with at least so many stars.
 //   den = their own place, once it is open (data/zones.js `opens`): { zone, spot, hours }; they are not there while they are in town.
+//   festive = where they stand and what they wear while a season is on: { season (data/seasons.js), hours, spot, look: a sprite } (systems/stands.js).
+//   loner = keeps out of big groups: never at movie night or the picnic, no house piece or costume as a present, no present of theirs to steal (the Grinch and Max).
 //   gate = what it waits for before it is offered ({ hearts, day (from this game day), hired (she works at the bakery), earned (they come to town), met (another visitor) }).
 //   A line may also wait for hearts: { text, from: 6 }. The seven friends' 6-heart quests and closer lines: data/closeFriends.js, added at the bottom.
 //   alone = handed in only when nobody else is around. reward may also hold { card, food, recipe }.
@@ -34,15 +36,12 @@ export const MOMENTS = { greet: 'wave', chat: 'talk', again: 'shy', giftAgain: '
   liked: 'liked', treat: 'liked', disliked: 'disliked', playDone: 'laugh', bye: 'bye', done: 'celebrate', heart: 'celebrate' };
 export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'sulk'], laugh: ['celebrate'], bye: ['wave'], play: ['throw'], talk: ['wave'], sleepy: ['sit'] };
 
-import { CHRISTMAS_OFF } from './seasons.js';
 import { CLOSER, CLOSE_QUESTS } from './closeFriends.js';
 
 export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { treat: 7, liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
 
 /** Friendship points as hearts. */
 export const heartsOf = (points) => Math.min(FRIENDSHIP.max, Math.floor(points / FRIENDSHIP.perHeart));
-/** Where this visitor stands in a place: { zone, spot, hours } (their usual spot, or their own place), or null. */
-export const standOf = (id, place) => [VISITORS[id], VISITORS[id].den].find((s) => s?.zone === place) || null;
 
 export const VISITORS = {
   gojo: {
@@ -381,9 +380,10 @@ export const VISITORS = {
     ],
   },
 
-  // The Grinch + Max (docs/CHARACTERS.md 8 and 9; met in the Christmas scene or the park bench, data/meetings.js). All off with the Christmas batch (data/seasons.js).
+  // The Grinch + Max (docs/CHARACTERS.md 8 and 9; met when the Present Job starts at Christmas, data/presentJob.js, or on the park bench, data/meetings.js).
   grinch: {
-    name: 'The Grinch', zone: 'park', hours: [22 * 60, 24 * 60], spot: [503, 1280], size: 2.0, fixedSize: true, off: CHRISTMAS_OFF,
+    name: 'The Grinch', zone: 'park', hours: [22 * 60, 24 * 60], spot: [503, 1280], size: 2.0, fixedSize: true, loner: true,
+    festive: { season: 'christmas', hours: [19 * 60, 24 * 60], spot: [115, 1015], look: 'santa' },
     portrait: 'visitors/friend58_grinch', head: 'visitors/head_grinch', bubble: '#e3f5e1',
     sprites: {
       idle: 'visitors/grinch', talk: 'visitors/grinch_talk', celebrate: 'visitors/grinch_celebrate', annoyed: 'visitors/grinch_annoyed', laugh: 'visitors/grinch_laugh',
@@ -422,12 +422,13 @@ export const VISITORS = {
       { id: 'grinch_treat', title: 'Max\'s treat',
         ask: ['Max deserves a treat. Not me. Max. Obviously.', 'Bring a bone biscuit. The fridge Market sells them.'],
         need: { give: 'biscuit' }, hint: 'Bring the Grinch a bone biscuit (buy one at the fridge Market).',
-        done: ['A biscuit! Max, look. …I never said “look”.', 'And a plush of us. Max insisted. I’m furious.'],
-        reward: { points: 10, toy: 'plush_grinch' } },
+        done: ['A biscuit! Max, look. …I never said “look”.', 'He’s giving you his sock. It was my sock. I’m furious.'],
+        reward: { points: 10, toy: 'chewed_sock' } },
     ],
   },
   max: {
-    name: 'Max', zone: 'park', hours: [22 * 60, 24 * 60], spot: [384, 1288], size: 1.25, fixedSize: true, off: CHRISTMAS_OFF,
+    name: 'Max', zone: 'park', hours: [22 * 60, 24 * 60], spot: [384, 1288], size: 1.25, fixedSize: true, loner: true,
+    festive: { season: 'christmas', hours: [19 * 60, 24 * 60], spot: [240, 1035], look: 'antlers' },
     portrait: 'visitors/friend58_max', head: 'visitors/head_max', bubble: '#fff1d6',
     sprites: {
       idle: 'visitors/max', celebrate: 'visitors/max_happy', liked: 'visitors/max_happy', wave: 'visitors/max_happy', bye: 'visitors/max_happy', laugh: 'visitors/max_happy',

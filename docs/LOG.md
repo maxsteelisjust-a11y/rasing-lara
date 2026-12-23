@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Christmas is on: The Present Job (Refine step 1, part 1)
+Did: the Christmas switch is gone; the season runs by itself, 20 December to 6 January. The Grinch hires Lara in the park, she "steals" one present from each friend she knows (3 a game day, 🎁 over their head), from 24 December he counts them and finds one too many, then it all goes home to the lounge. Data `data/presentJob.js`, rules `systems/presentJob.js`, scenes `scenes/presentJobScenes.js`. The old stolen-tree scene is removed; the park bench meeting stays for the rest of the year.
+Rewards: Santa hat (hired), scarf (third present, or at the end with fewer friends), antlers and the lounge tree (end), 40 coins, friendship. Nothing can be missed once it has begun, also after 6 January. A new "What next?" hint and "The Job" in the Grinch's talk say what is left.
+Art: Astra's nine Christmas pictures are all in the game (thank you!). README and mountain notes stay in the inbox.
+Decided: with fewer than two friends the bakery's bread is a job too; while the town is shut it hangs by the town path, so day-1 players can finish. The Grinch and Max stand in the park 19:00 to 24:00 at Christmas, not from the afternoon: the lawn is full until Gojo goes home. Five figures at most in the lounge: two friends stand, Vox is on the TV, the diary says who waved. They keep out of movie night and picnics.
+Tested: new `tools/test_christmas.mjs` (dates, 0 to 7 friends, rewards once, old saves), all older tests, old saves v11 to v36, hats and scarf on all 29 poses, played start to finish at 360x820, then 412x880. Save v37.
+Open: their card decks, own games and later hearts come next (part 2), so the content checker still lists 4 missing-deck lines.
+Art needed: the two mountain pictures (already asked).
+
 ## 2026-12-23 · Astra · Christmas and mountain art (Sheet 1)
 Did: owner approved the 9-piece original painted Christmas sprite sheet. Staged separate lossless transparent WebPs for the tree and gift pile, Santa hat, scarf, antlers, neat/badly wrapped/open gifts, sack and chewed sock; README contains dimensions and scale/fitting suggestions. No game code or manifest changed.
 Tested: checked transparency, individual crops and dimensions, static idle pose placement of three accessories; not runtime-tested or fitted across all poses. Scarf may need existing bare patch to hide a bow edge.
