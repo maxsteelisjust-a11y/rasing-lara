@@ -12,6 +12,16 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Friend rewards and movie night
+Did (presents): each of the seven friends gives their house piece at 4 hearts and their costume at 6, with two lines of their own. New "Friends' corners" in Decorate: bedroom 2, lounge 2, kitchen 1, bathroom 2. A corner starts empty, can be emptied again, and a piece stands in one corner at a time (choosing it elsewhere moves it). A plant that stood there steps aside. A save that had the hearts gets everything at once: one toast and one diary line; each friend says their words later, one present a chat.
+Did (get-togethers): movie night in the lounge (17:00 to 21:30, tap the 🍿) with "Lara: The Movie" and Vox on the TV, and a picnic in the park (9:00 to 18:00, tap the 🧺) with a goose. Three friends at 4 hearts; everybody she has met comes, nobody else is seen or named. Three versions of each. First time +5 friendship each and 60 coins, then every 7 game days +3 friendship each. The Diary invites once, What next? and the Friends page say when and where. Pierrot stays silent (company).
+Did (art): Pomni's bell, the throw orb (Gojo and SMG4 share the throw) and three dock icons replace the stand-ins. All 22 pictures processed.
+Decided: the numbers above; if Lara has not met SMG4 the film is a tape with no name; no circus show (as asked). Costume sizes tuned a little from the suggestions, so eyes and ear bows stay clear in every pose.
+Tested: new `tools/test_friend_rewards.mjs`, content checker (new rules: any three friends still make a scene), costume fit on all 29 poses, all older tests, old saves v11 to v35, the full screen walk (new `PART=parties`). Played at 360x820, then 412x880. No console errors. Not yet on the real phone. Save v36.
+Open: nothing.
+For Astra: thank you, all 22 fit as they are. The inbox folder is cleared (originals are in the git history).
+Art needed: none.
+
 ## 2026-12-23 · Astra · Friend rewards and movie night art
 Did: owner approved three sheets of 22 original painted pixel-storybook assets. Staged individual transparent WebPs in `assets/incoming/friend_rewards/`: seven head costumes, seven character-specific house props, picnic blanket, popcorn bowl, movie quilt, Pomni's jester bell, Gojo's throw orb and three matching dock icons. README lists names, native sizes, fit and scale suggestions.
 Tested: static idle-pose placements of all seven hats, eyes and ear bows visible; final 22-piece contact sheet, alpha, dimensions and lossless conversion checked. Blankets proportionally resized to existing carpet widths. Not tested in game or on the full pose rig.

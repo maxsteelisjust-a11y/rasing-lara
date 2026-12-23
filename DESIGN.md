@@ -531,11 +531,13 @@ The six park animals (bunny, hedgehog, duckling, fox, owl, stag) live in the par
 They wander and nap, keep their distance, and come closer if Lara is calm and Daddy offers their favourite treat. Three trust steps (watching, sniffing, friend). Becoming friends gives that animal's **Move or Gift card** once (Claude's suggestion, not yet confirmed by the owner; Warm Cuddle, the seventh Move/Gift card, stays a normal find: bunny = Happy Hop, hedgehog = Cosy Bow, duckling = Jingle Bell, fox = Tickle Time, owl = Wishing Star, stag = Golden Collar; owner can change it). No fighting, no fleeing forever, nothing is hurt.
 Uses the visitors' actor code (idle, walk, sleep, a heart pop). Critters never talk in the dialogue panel; they use an emoji bubble.
 
-### 18.3 Visitor decorations (friendship rewards for the house)
+### 18.3 Visitor decorations (friendship rewards for the house) (built 23 Dec 2026)
 One furniture piece per visitor, earned at a heart level (4 by default) and placed through Decorate like any other style: Pierrot's circus corner, SMG4's director's chair, Vox's mini TV studio, Mahito's patchwork cushion, Gojo's star lantern, Pomni's juggling-ball bowl, Jax's carrot-and-prank crate. Data only: add to `data/furniture.js` with `unlock: { visitor, hearts }`.
+**As built:** they stand in the **Friends' corners** (slot type `friend` in `data/furniture.js`; seven corners in `data/rooms.js`: bedroom 2, lounge 2, kitchen 1, bathroom 2). A corner starts empty, can be emptied again, and each piece stands in one corner at a time. Words `data/presents.js`, rules `systems/presents.js`.
 
-### 18.4 Visitor costumes for Lara
+### 18.4 Visitor costumes for Lara (built 23 Dec 2026)
 One dress-up piece per visitor, earned at a heart level (6 by default): Pomni's jester hat, Jax's bunny ears, Gojo's blindfold-style ribbon, Mahito's patch bow, Vox's TV-glow headset, Pierrot's star hat, SMG4's blue cap. Data only: add to `data/accessories.js` with `unlock: { visitor, hearts }`, pinned on the head anchor for every pose like other accessories. Pastel and cute, matching Light Lara.
+**As built:** all seven are head pieces, given with two lines at 6 hearts. A save that had the hearts gets everything at once with one message; each friend then says their words in the next chats.
 
 ### 18.5 Christmas present (small, a surprise gift for the owner; the Grinch plays Santa, owner decision 22 Dec 2026)
 Active 20 Dec to 6 Jan from the real date (data: `data/seasons.js` `{ id, from, to, ... }`, so it is the first of many seasonal events). Santa is replaced by **the Grinch** (with Max), who fits the game's humour. Contents, kept small:
@@ -545,7 +547,8 @@ If the player misses the season the scene waits, and later plays as a short park
 **BUILT, SWITCHED OFF (22 Dec 2026):** everything above exists as data behind the single switch `CHRISTMAS_OFF` in `data/seasons.js` (`systems/seasons.js` reads the real date; meetings take `season` / `offSeason`, results `acc`; the lounge `tree` slot and the park snow only exist while the season is on). The scene is simplified until the sled and tree art exist: green-fur trail, the Grinch in the Santa coat guarding a placeholder tree, bark 3 times to make him give in, Max picks Lara's side, Santa hat reward. Tree, scarf, hat, antlers and the plush use placeholder pictures. To go live: owner says go, flip the switch.
 Art: see ART_WISHLIST "Grinch + Max" (half pose pass for him, small set for Max) and the Christmas block.
 
-### 18.6 Group events
+### 18.6 Group events (movie night and picnic built 23 Dec 2026)
 Visitors can gather for a short scene when enough of them are friends. They are meetings (`data/meetings.js`) with several actors and a condition like "three visitors at heart 4". First ones:
 **movie night** in the lounge (everyone sits, SMG4's film, Vox on the TV), **picnic** in the park, a small **circus show** (after the circus). Rewards: hearts for everyone, coins, one card or costume.
 Uses the existing visitor `sit`, `happy`, `laugh` poses; the only new art is props (blanket, popcorn bowl). Quarrels between visitors are playful teasing only (duo dynamics in docs/CHARACTERS.md).
+**As built** (`data/groupEvents.js`, rules `systems/groupEvents.js`, numbers `ECONOMY.groupEvents`): **movie night** (lounge, 17:00–21:30, 🍿) and the **picnic** (park, 9:00–18:00, 🧺). Three friends at 4 hearts; every friend Lara has met comes, nobody else. First time: +5 friendship each and 60 coins. After that every 7 game days, +3 friendship each, no coins. Three versions of each. The circus show is not built (owner).

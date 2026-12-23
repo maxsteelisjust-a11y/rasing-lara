@@ -94,4 +94,4 @@ Each opens when that friend's 6-heart quest is done, with an invitation, and is 
 Mahito keeps his burrow in the park. Pierrot, Pomni and Jax have the circus.
 
 ## 5. Later
-Costumes and house pieces from each friend (DESIGN 18.3, 18.4, art first), then movie night with everyone (DESIGN 18.6). No brand-new friend until these seven are finished.
+Costumes and house pieces from each friend (DESIGN 18.3, 18.4), then movie night with everyone (DESIGN 18.6): DONE 23 Dec 2026. No brand-new friend until these seven are finished.

@@ -7,7 +7,7 @@
 // Output: SHOTS dir (default /tmp/lara_shots, set SHOTS=…) gets one PNG per screen; dist/trace.json (git-ignored) has a row per manifest
 //   image { key, file, loaded (fetched in the tour), named (its key is written in src/), mention (its bare name appears) }, the new images
 //   per step, failed steps, console errors and 404s. Findings are written up by hand in docs/CLEANUP_REPORT.md.
-// PART=screens or PART=meetings walks only that half (run both side by side for a quick --check; the full comparison needs one whole run).
+// PART=screens, PART=meetings or PART=parties walks only that part (run them side by side for a quick --check; the full comparison needs one whole run).
 // Nothing in the repo is changed. `node tools/trace_assets.mjs --check` exits 1 if any image the game asked for returned 404.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -100,7 +100,7 @@ await ev(async () => {
   state.cards.starter = true;
 });
 
-if (PART !== 'meetings') {
+if (PART === 'all' || PART === 'screens') {
 // ---- 1. every place, day and night ---------------------------------------------------------------------------
 const places = await ev(async () => { const { ROOMS } = await import('/src/data/rooms.js'); return Object.keys(ROOMS); });
 for (const pl of places) {
@@ -248,7 +248,7 @@ await ev(() => document.querySelectorAll('.card-view,.reveal').forEach((e) => e.
 
 }
 
-if (PART !== 'screens') {
+if (PART === 'all' || PART === 'meetings') {
 // ---- 8. meetings (each plays once; auto-tap the dialogue so they run to the end) --------------------------------
 const mids = await ev(async () => Object.keys((await import('/src/data/meetings.js')).MEETINGS));
 for (const id of mids) {
@@ -275,6 +275,20 @@ for (const id of mids) {
   await page.reload();
   await page.waitForFunction(() => window.__lara?.scenes.room(), null, { timeout: 20000 });
   await sleep(1200);
+}
+}
+
+if (PART === 'all' || PART === 'parties') {
+// The get-togethers (data/groupEvents.js), every version, with everybody.
+for (const [id, place, at, versions] of await ev(async () => Object.entries((await import('/src/data/groupEvents.js')).GROUP_EVENTS).map(([id, e]) => [id, e.place, e.hours[0] + 60, 1 + e.again.length]))) for (let v = 0; v < versions; v++) {
+  await S(`party_${id}_${v}`, async () => {
+    await ev(async ([i, n]) => { const { state } = await import('/src/core/state.js'); state.events[i] = { day: 0, count: n, told: true }; }, [id, v]);
+    await goTo(place, at);
+    await ev((i) => { window.__party = false; window.__lara.scenes.room().meetings.playParty(i).then(() => { window.__party = true; }); }, id);
+    for (let t = 0; t < 200 && !(await ev(() => window.__party)); t++) { await page.mouse.click(206, 640).catch(() => {}); await sleep(220); }
+    const count = await ev(async (i) => (await import('/src/core/state.js')).state.events[i].count, id);
+    if (count !== v + 1) problems.push(`get-together ${id} (${v}): did not reach its end in the tour`);
+  });
 }
 
 }

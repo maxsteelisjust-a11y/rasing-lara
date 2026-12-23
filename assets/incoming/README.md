@@ -84,6 +84,10 @@ Use the timing/heat/power/ring art as decorative skins; draw the live fill, need
 Blank praise bubbles get runtime text from `src/data/praise.js`; `ui/fb_good_girl_hero` is the owner's preferred Good girl!
 popup. The old pink kit is archived in `docs/reference/art_sources/minigame_feedback_v1/` and is not used in the game.
 
+## Processed: friend rewards (Claude, 23 Dec 2026)
+`friend_rewards/` (22 pictures) became: 7 head costumes in `assets/accessories/`, 7 house pieces in `assets/furniture/`, `items/picnic_blanket`, `movie_quilt`, `popcorn_bowl`, `hat_bell`, `throw_orb`,
+and `ui/icon_orb`, `icon_tv`, `icon_film`. The lossless originals are in the git history.
+
 ## Processed: town stock (Claude, T3, 22 Dec 2026)
 `town_stock/` became: 15 wearables in `assets/accessories/`, 4 toys in `assets/items/toy_*`, 3 home pieces in `assets/furniture/`
 (`bed_bread_loaf`, `bakery_wall_art`, `food_bowl_noodle` + `_empty`; the full bowl is the empty one with `dish_ramen`'s soup laid in),
