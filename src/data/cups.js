@@ -23,6 +23,8 @@ export const CUPS = {
 export const TROPHY = {
   manners: 'ui/champ55_obedience', come: 'ui/champ55_performance', jump: 'ui/champ55_agility', dig: 'ui/champ55_scent',
 };
+// SHELF = the little cup of each skill on the lounge shelf (a circus cup's: `shelf` in data/circusCups.js).
+export const SHELF = { manners: 'items/trophy_manners', come: 'items/trophy_come', jump: 'items/trophy_jump', dig: 'items/trophy_dig' };
 
 export const SHOW = {
   judge: { name: 'Judge Biscuit', icon: '🐰' },

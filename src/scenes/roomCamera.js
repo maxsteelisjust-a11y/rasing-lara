@@ -39,7 +39,7 @@ export class RoomCamera {
   clampY(y) { const h = this.halfH(); return h >= WORLD.h / 2 ? WORLD.h / 2 : Phaser.Math.Clamp(y, h, WORLD.h - h); }
 
   /** A sheet may lift the room until the camera looks FOLLOW.overshoot past the bottom of the picture, no further. */
-  lowestY(y) { return this.halfH() >= WORLD.h / 2 ? WORLD.h / 2 : Math.min(y, WORLD.h - this.halfH() + FOLLOW.overshoot); }
+  lowestY(y) { return Math.min(y, WORLD.h - this.halfH() + FOLLOW.overshoot); }
 
   /** Where the camera wants to look: Lara (or the focus spot) sits a little below the middle of the screen. */
   lookY() { return (this.focus || this.target).y - this.halfH() * FOLLOW.lift; }

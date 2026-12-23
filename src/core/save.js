@@ -251,6 +251,17 @@ const MIGRATIONS = {
     d.version = 38;
     return d;
   },
+  // v39: the kitchen repaint: fridge, stove, table and a cushion are part of the room now, so the loose pieces and stools leave the bag. The rose stool came from the Bow Shop: its 40 coins come back.
+  38: (d) => {
+    const gone = ['fridge_rose', 'stove_cream', 'kitchen_table', 'stool_sage', 'stool_rose'];
+    if (Array.isArray(d.bag?.furniture)) {
+      if (d.bag.furniture.includes('stool_rose') && Number.isFinite(d.daddy?.coins)) d.daddy.coins += 40;
+      d.bag.furniture = d.bag.furniture.filter((id) => !gone.includes(id));
+    }
+    for (const slot of ['fridge', 'stove', 'table', 'stool']) delete d.home?.kitchen?.[slot];
+    d.version = 39;
+    return d;
+  },
 };
 
 

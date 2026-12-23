@@ -107,7 +107,8 @@ export class RoomBackdrop {
     this.night = night; this.tintColor = tint; this.hush = hush;
     this.nightBg.setAlpha(night);
     for (const g of this.edges[1]) g.setAlpha(night);
-    this.tint.setFillStyle(this.shellLight(night, tint), 1);
+    this.light = this.shellLight(night, tint);
+    this.tint.setFillStyle(this.light, 1);
     // Lanterns sit on the walls, under furniture and Lara, so their glow never haloes a prop.
     for (const g of this.glows) g.setAlpha(Math.max(0, night - 0.15) * (g.getData('soft') ? 0.45 : 0.85) * (1 - hush));
     for (const b of this.beams) b.setAlpha(Math.max(0, 1 - night * 1.6) * b.getData('a'));

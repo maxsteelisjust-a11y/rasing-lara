@@ -8,16 +8,17 @@ import { FOODS } from '../data/food.js';
 
 const EAT_MS = { meal: 3800, snack: 1900, drink: 2600 };
 const STEAM_MS = 900;        // a new steam wisp over the stove this often while it is lit
+const STEAM_SIZE = 1.5;
 const FOAM_AFTER_MS = 4000;  // the tub keeps its foam this long after the bath
 
 export class RoomCare {
   constructor(room) {
     this.room = room;
     const offs = [
-      bus.on('sheet:opened', (id) => { if (id === 'fridge') room.props.setState('fridge', 'open'); }),
-      bus.on('sheet:closed', (id) => { if (id === 'fridge') room.props.setState('fridge', null); }),
-      bus.on('cook:start', () => { room.props.setState('stove', 'lit'); this.steam(true); }),
-      bus.on('cook:end', () => room.time.delayedCall(2500, () => { room.props.setState('stove', null); this.steam(false); })),
+      bus.on('sheet:opened', (id) => { if (id === 'fridge') room.painted.setState('fridge', 'open'); }),
+      bus.on('sheet:closed', (id) => { if (id === 'fridge') room.painted.setState('fridge', null); }),
+      bus.on('cook:start', () => { room.painted.setState('stove', 'lit'); this.steam(true); }),
+      bus.on('cook:end', () => room.time.delayedCall(2500, () => { room.painted.setState('stove', null); this.steam(false); })),
       bus.on('care:start', (id) => { if (id === 'bath') room.props.setState('tub', 'foam'); }),
       bus.on('minigame:closed', () => room.time.delayedCall(FOAM_AFTER_MS, () => room.props.setState('tub', null))),
       bus.on('lara:eat', (e) => this.eat(e)),
@@ -46,9 +47,9 @@ export class RoomCare {
     const { room } = this;
     this.steamTimer?.remove();
     this.steamTimer = null;
-    const st = on && room.props.spot('stove');
-    if (!st) return;
-    const puff = () => room.fx('steam', { x: st.x + Phaser.Math.Between(-12, 12), y: st.y - st.h * 0.62 }, st.h / 150, 1);
+    const at = on && room.painted.defs.stove?.steam;
+    if (!at) return;
+    const puff = () => room.fx('steam', { x: at[0] + Phaser.Math.Between(-30, 30), y: at[1] }, STEAM_SIZE, 1);
     puff();
     this.steamTimer = room.time.addEvent({ delay: STEAM_MS, loop: true, callback: puff });
   }
@@ -59,7 +60,7 @@ export class RoomCare {
     if (room.leaving) return;
     if (brain.sleeping) brain.wake(true);
     const tub = id === 'bath' && room.props.spot('tub');
-    if (tub) { brain.stopWalk(); L.setPosition(tub.x - tub.w * 0.1, Math.min(room.room.floor.bottom, tub.y + 50)); }
+    if (tub) { brain.stopWalk(); L.setPosition(tub.x - tub.w * 0.1, Phaser.Math.Clamp(tub.y + 50, room.room.floor.top, room.room.floor.bottom)); }
     brain.setPlan([
       id === 'bath' && { pose: 'shake', ms: 1500, call: () => room.fx('rinse_shake', L, 1.2) },
       { pose: 'happy', ms: 2000, say, call: () => { L.hop(30); room.fx('magic_twinkle', L, 1.2); } },

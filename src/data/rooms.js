@@ -1,17 +1,18 @@
 // Rooms: an empty shell (day + night art) plus furniture slots filled from data/furniture.js.
 // All positions are in the room's units: the portrait picture (1080x2400 art) is 720 wide x 1600 tall (WORLD in data/camera.js). light = the room's own colour laid over Lara (props get the
-// day/night light only, like the walls). floor = walkable box. depth = perspective: at y=top she is
+// day/night light only, like the walls). floor = walkable box. wider = how much more of the room's width is on screen (added to the Zoom setting). depth = perspective: at y=top she is
 // drawn at topScale, at y=bottom at full size. home = where she trots back to (front middle).
 // slots: key = slot type (or give `type` for a second slot of the same kind). x, y = middle of the
 //   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
-//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu, 'bath').
+//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'bath', 'potty').
 //   Carpets: w = width in room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share. label = its own tab name in Decorate.
 //   type 'friend' = a Friends' corner: empty until Daddy puts a friend's present there (no default).
 // scenery: [{ img, x, y, size, flip }] non-tappable decor that only dresses edges and corners (not in Decorate): x, y = middle of its bottom edge, size = height next to Lara there, unless = a slot: gone while something stands in it.
 // painted: { id: { box: [x0, y0, x1, y1] = tap area } } big pieces that are part of the picture (scenes/roomPainted.js), never in Decorate. An id of data/homeSpots.js = a cosy spot of Lara's
 //   (scenes/cosySpots.js): stand = where she goes, seat = up on it, beside = { slot, stand }: her place while something stands in that slot, den: true = where she sleeps in a room without a bed.
-//   tap = an action instead: 'cards' (the binder), 'trophies', 'photos', 'tv' (a meeting, data/meetings.js, or else a show). The TV: screen = [x, y, width] of the glass, states = pictures for it (a scene's
-//   { prop: 'tv', state }). photos.frames = the inside of each frame, trophies.boards = [x0, x1, y, height of a cup] per board.
+//   tap = an action instead: 'cards' (the binder), 'fridge' (stock + Market), 'cook' (food menu), 'trophies', 'photos', 'tv' (a meeting, data/meetings.js, or else a show). The TV: screen = [x, y, width] of the glass, states = pictures for it (a scene's
+//   { prop: 'tv', state }). looks = pictures laid over a piece while something happens ({ open: { img, at: [left, top, width], glows } }); front = a cut-out of it ({ img, at, y }) for a piece that stands out on the
+//   floor at y, so she can walk behind it. Both have a `_day` and a `_night` picture (glows: one picture with its own light). steam = where the stove steams. photos.frames = the inside of each frame, trophies.boards = [x0, x1, y, height of a cup] per board.
 // walls: [{ img, x, y, w, season }] decorations hung on the wall (middle + width) while that season is on; part of the picture, never tappable.
 // favourites: [{ x, y, poses }] places she likes to trot to and rest at (rug, window, sunbeam, flowers), unless = as in scenery; beams: soft sunbeams by day { x, y, w, h, angle, alpha }.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
@@ -90,7 +91,7 @@ const HOUSE_ROOMS = {
       tv:       { box: [64, 692, 210, 802], tap: 'tv', stand: [92, 990], screen: [149, 748, 96.67], states: { vox: 'furniture/lounge_tv_vox_screen' } },   // she sits left of it: her `look` goes up to the right
       fire:     { box: [64, 808, 248, 938], stand: [166, 1004], beside: { slot: 'tree', stand: [345, 1006] }, den: true },
       photos:   { box: [82, 345, 232, 432], tap: 'photos', frames: [[91, 365, 144, 421], [169, 365, 221, 421]] },
-      trophies: { box: [80, 446, 232, 576], tap: 'trophies', boards: [[93, 223, 495, 34], [93, 223, 550, 41]] },
+      trophies: { box: [80, 446, 232, 576], tap: 'trophies', boards: [[93, 223, 495, 29], [93, 223, 550, 35]] },
       binder:   { box: [568, 530, 646, 578], tap: 'cards' },   // the two boards above it stay empty for keepsakes (docs/REFINE_PLAN.md)
     },
     lanterns: [{ x: 233, y: 318, r: 58 }, { x: 563, y: 329, r: 58 }, { x: 150, y: 884, r: 78, soft: true }],   // the last one is the fire
@@ -113,58 +114,60 @@ const HOUSE_ROOMS = {
     },
   },
 
+  // Kitchen: one fitted wall. The fridge, sink, stove, table and cushion are part of the picture (`painted`); the mat, her bowls and the Friends' corner are separate. The whole width is on
+  // screen (`wider`), because the fridge and the stove reach the picture's edges. The exit signs hang over the open floor, below the painted pieces.
   kitchen: {
     name: 'Kitchen', icon: '🍳',
     day: 'rooms/kitchen_day',
     night: 'rooms/kitchen_night',
     light: 0xfff6ea,
+    wider: 0.15,
     slots: {
-      mat:    { x: 350, y: 1100, w: 380, tilt: 0.34, taper: 0.86, default: 'mat_butter' },
-      fridge: { x: 275, y: 840, default: 'fridge_rose', tap: 'fridge' },
-      stove:  { x: 570, y: 840, default: 'stove_cream', tap: 'cook' },
-      table:  { x: 350, y: 1030, default: 'kitchen_table', tap: 'cook' },
-      stool:  { x: 535, y: 1090, default: 'stool_sage' },
-      friend_right: { type: 'friend', label: 'Right corner', x: 562, y: 1318 },
+      mat:        { x: 375, y: 1000, w: 300, tilt: 0.32, taper: 0.86, default: 'mat_butter' },
+      food_bowl:  { x: 375, y: 1285, default: 'food_bowl_rose', tap: 'bowl' },
+      water_bowl: { x: 458, y: 1281, default: 'water_bowl_rose', tap: 'bowl' },
+      friend_right: { type: 'friend', label: 'Right corner', x: 605, y: 1075 },
     },
-    meal: [350, 1210],
-    lanterns: [{ x: 172, y: 462, r: 60 }, { x: 596, y: 470, r: 60 }],
-    floor: { left: 30, right: 690, top: 780, bottom: 1340 },
-    depth: { top: 720, topScale: 0.58, bottom: 1340, bottomScale: 1 },
-    home: { x: 450, y: 1180 },
+    painted: {
+      fridge: { box: [18, 490, 206, 886], tap: 'fridge', looks: { open: { img: 'furniture/kitchen_fridge_open', at: [9.3, 646.7, 277.3] } } },
+      stove:  { box: [502, 582, 702, 886], tap: 'cook', looks: { lit: { img: 'furniture/kitchen_stove_lit', at: [500, 623.3, 220], glows: true } }, steam: [609, 640] },
+      table:  { box: [67, 966, 255, 1110], tap: 'cook', front: { img: 'furniture/kitchen_table_front', at: [67.3, 966.7, 187.3], y: 1102 } },
+    },
+    meal: [300, 1125],
+    lanterns: [{ x: 206, y: 246, r: 62 }, { x: 515, y: 246, r: 62 }, { x: 95, y: 408, r: 58 }, { x: 636, y: 408, r: 58 }],
+    floor: { left: 40, right: 680, top: 930, bottom: 1300 },
+    depth: { top: 905, topScale: 0.674, bottom: 1340, bottomScale: 1 },   // the lounge's scale
+    home: { x: 360, y: 1190 },
     ambient: { day: 'motes' },
-    beams: [{ x: 350, y: 1000, w: 320, h: 520, angle: 12, alpha: 0.15 }],
-    scenery: [
-      { img: 'furniture/kitchen_basket', x: 62, y: 1300, size: 0.42, flip: true },
-      { img: 'furniture/planter67_lightberry', x: 652, y: 1300, size: 0.85, unless: 'friend_right' },
-      { img: 'furniture/kitchen_treat_jar', x: 440, y: 835, size: 0.4 },
-    ],
     favourites: [
-      { x: 350, y: 880, poses: ['look', 'tilt'] },          // under the window
-      { x: 330, y: 1180, poses: ['stretch', 'idle'] },      // the sunbeam
-      { x: 540, y: 1235, poses: ['sniff'], unless: 'friend_right' },   // the plant
+      { x: 350, y: 945, poses: ['look', 'tilt'] },          // under the window
+      { x: 410, y: 1130, poses: ['stretch', 'idle'] },      // the sunny floor
+      { x: 575, y: 1285, poses: ['sniff'] },                // the flowers by the towel basket
+      { x: 250, y: 940, poses: ['look', 'happy'] },         // in front of the fridge, hoping
     ],
     exits: {
-      left:  { to: 'lounge', sign: [70, 520], label: 'Lounge' },
-      right: { to: 'bathroom', sign: [650, 520], label: 'Bathroom' },
+      left:  { to: 'lounge', sign: [70, 1200], label: 'Lounge' },
+      right: { to: 'bathroom', sign: [650, 1200], label: 'Bathroom' },
     },
   },
 
-  // Bathroom: bath, potty and brushing (§4.8). The tub stands in the right alcove area; Lara walks round it. The alcove is not an exit.
+  // Bathroom: bath, potty and brushing (§4.8). The tub stands against the wall under the window, the toilet up on the ledge of the tiled nook.
+  // The floor starts in front of both, so Lara never stands in one of them.
   bathroom: {
     name: 'Bathroom', icon: '🛁',
     day: 'rooms/bathroom_day',
     night: 'rooms/bathroom_night',
     light: 0xf6f2ff,
     slots: {
-      tub: { x: 495, y: 960, default: 'tub_rose', tap: 'bath' },
-      toilet: { x: 118, y: 1150, default: 'toilet_rose', tap: 'potty' },
+      tub: { x: 396, y: 780, default: 'tub_rose', tap: 'bath' },
+      toilet: { x: 603, y: 730, default: 'toilet_rose', tap: 'potty' },
       friend_left:  { type: 'friend', label: 'Left corner', x: 160, y: 1335 },
       friend_right: { type: 'friend', label: 'Right corner', x: 530, y: 1318 },
     },
     lanterns: [{ x: 34, y: 520, r: 50 }, { x: 270, y: 520, r: 50 }],
-    floor: { left: 40, right: 690, top: 820, bottom: 1340 },
+    floor: { left: 40, right: 690, top: 835, bottom: 1340 },
     depth: { top: 760, topScale: 0.6, bottom: 1340, bottomScale: 1 },
-    home: { x: 330, y: 1180 },
+    home: { x: 360, y: 1180 },
     ambient: { day: 'motes' },
     beams: [{ x: 260, y: 1080, w: 300, h: 560, angle: -10, alpha: 0.15 }],
     scenery: [
@@ -172,12 +175,12 @@ const HOUSE_ROOMS = {
       { img: 'furniture/planter58_light2', x: 652, y: 1300, size: 0.95, unless: 'friend_right' },
     ],
     favourites: [
-      { x: 360, y: 860, poses: ['look', 'tilt'] },          // by the window
+      { x: 400, y: 850, poses: ['look', 'tilt'] },          // by the tub, under the window
       { x: 260, y: 1100, poses: ['stretch', 'idle'] },      // the sunbeam
       { x: 205, y: 1240, poses: ['sniff'], unless: 'friend_left' },   // the plant
     ],
     exits: {
-      left: { to: 'kitchen', door: { x: 155, y: 590, w: 190, h: 340 }, spot: [170, 830], label: 'Kitchen' },
+      left: { to: 'kitchen', door: { x: 152, y: 590, w: 176, h: 340 }, spot: [170, 840], label: 'Kitchen' },
     },
   },
 };

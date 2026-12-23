@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · Kitchen repaint in, bathroom re-laid, lounge cups
+Did: the kitchen pair is live (saved at quality 90). Fridge, stove, table and cushion are painted in and tappable (Market, food menu, food menu); the loose fridge, stove, table, stools, corner plant, basket and jar are out of the room. From the old sprites and the new painting I made: the fridge's lower door open (day + night), the lit stove, a cut-out of the table so Lara walks behind it. Kitchen: whole room width on screen, exit signs over the open floor, her two bowls front middle, the Friends' corner under the stove, she eats beside the table.
+Bathroom, same art: tub against the wall under the window, toilet (bigger) on the ledge of the tiled nook, the floor starts in front of both. Lounge shelf: Astra's seven cups and medals (also in the "Lara's cups" sheet; the cup shows keep the old pictures).
+Decided: the floor mat stays loose, because Daddy can own three. The Bow Shop's rose stool is gone, so its 40 coins come back. A sheet now lifts the room in places that show the whole picture too (kitchen, shops), so the open fridge is visible.
+Tested: new `tools/test_house.mjs`, all plain Node tests, content checker, costume fit, old saves (v11 to v38 → v39), screen tour (no missing pictures), a whole cooked meal, potty trip, bath and brush, all exits; played at 360x820, then 412x880, day and night.
+Open: not yet on the real phone.
+For Astra: every bound in your kitchen README fitted. Bathroom revamp: the tub now stands under the window and the toilet in the nook (room units: tub x 292-500, bottom y 780; toilet x 552-654, bottom y 730), so please paint them there or leave those spots free.
+Art needed: the bathroom revamp, day and night (already on the board).
+
 ## 2026-12-24 · Astra · Kitchen revamp, full-width day and night
 Did: owner approved the final close-scale cream/sage kitchen, matching the lounge. Removed both painted archways at owner's request to fit the large fridge, sink counter, stove and large window across the back wall; replaced dotted spotlights with two warm pendants; kept roses, moon, bows, left table/cushion and corner towel baskets. Staged both 1080×2400 WebPs in `assets/incoming/kitchen_revamp/` with placement README. Bedroom stays paused.
 Tested: visually compared day and night, plus the finished lounge and kitchen with the same 200×199 Lara sprite at the same floor point. Checked image dimensions and exact uploaded Git blob checksums. Not tested in-game; day/night are close matched paintings, not guaranteed pixel-identical.

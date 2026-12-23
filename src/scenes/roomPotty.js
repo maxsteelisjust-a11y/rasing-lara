@@ -34,9 +34,10 @@ export class RoomPotty {
     if (room.leaving || !t) return;
     if (brain.sleeping) brain.wake(true);
     const sit = { x: t.x + t.w * 0.02, y: t.y - t.h * 0.26 };   // her feet on the seat
+    const by = { x: t.x - t.w * 0.45, y: Phaser.Math.Clamp(t.y + 40, room.room.floor.top, room.room.floor.bottom) };   // on the floor in front of it
     const daddy = (lines, ms = 1900) => () => L.say(pick(lines), ms, true);
     brain.setPlan([
-      { walk: { x: t.x + t.w * 0.55, y: Math.min(room.room.floor.bottom, t.y + 40) }, call: daddy(S.coax, 2200) },
+      { walk: by, call: daddy(S.coax, 2200) },
       { pose: 'idle', ms: 800, call: () => { brain.stopWalk(); L.hop(34); L.setPosition(sit.x, sit.y); this.seatDepth = FLOOR_DEPTH + t.y + 2; } },
       { pose: 'tilt', ms: 2000, call: daddy(S.hold) },
       { pose: 'idle', ms: 1600, call: () => { daddy(S.go, 1500)(); room.fx('magic_twinkle', { x: t.x, y: t.y - t.h * 0.5 }, 0.8); } },
@@ -48,7 +49,7 @@ export class RoomPotty {
       } },
       { pose: 'happy', ms: 1500, call: () => {   // hop down with a little flush splash
         room.fx('water_splash', { x: t.x, y: t.y - t.h * 0.35 }, 0.7);
-        L.hop(30); L.setPosition(t.x + t.w * 0.55, Math.min(room.room.floor.bottom, t.y + 40)); this.seatDepth = null;
+        L.hop(30); L.setPosition(by.x, by.y); this.seatDepth = null;
       } },
     ], 'potty');
   }

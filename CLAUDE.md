@@ -81,6 +81,7 @@ tools/test_friend_places.mjs  the three friends' places (opening, who is home, w
 tools/test_friend_rewards.mjs  friends' presents, Friends' corners, movie night and picnic (who, when, 7 days, coins once), plain Node: `node tools/test_friend_rewards.mjs`
 tools/test_christmas.mjs  season dates, The Present Job (0 to 7 friends, rewards once), the Grinch and Max, plain Node: `node tools/test_christmas.mjs`
 tools/test_lounge.mjs    her lounge spots (favourites, hours, tree), TV shows, trophies, photos, old saves, plain Node: `node tools/test_lounge.mjs`
+tools/test_house.mjs     kitchen + bathroom (painted taps, open fridge, lit stove, on screen, tub and toilet out of her way), shelf cups, plain Node: `node tools/test_house.mjs`
 tools/test_minigames.mjs  rings (meet exactly, inside the window, off her face), lines on her fur, tuned numbers unchanged, plain Node: `node tools/test_minigames.mjs`
 tools/check_fit.py      every wearable on every pose: painted bow hidden, eyes + ear bows clear (marks in tools/lara_marks.json)
 tools/make_bare.py      makes assets/bare/<pose>.webp, the fur patch over her painted neck bow (run after new pose art)
@@ -108,9 +109,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Playthrough + puppet stories (23 Dec 2026, Claude): a new save played to day 11, findings and owner decisions in `docs/PLAYTHROUGH.md`. New games say hello and the Journal's Lara page has **What next?** (`data/nextSteps.js`: add a step for every new unlock).
-  **Pierrot's puppet stories**: 5 short shows on the circus Stage, one a game day after `pierrot_friend` (`data/puppetShows.js`, rules `systems/puppetShows.js`, played by `scenes/meetingScene.js`, card in the Acts sheet `ui/puppetTheatre.js`). A new story = data only.
-  After any change run `node tools/test_puppets.mjs`. Save **v31**. Tested 360x820 + 412x880, not yet on the real phone.
 - Playthrough decisions (23 Dec 2026, Claude): Gojo's card lesson from day 2 (`LESSON.day`); the circus tent from day 4 (a place that has appeared stays, `state.unlocked.rooms`); Pomni's quest "Looking for the exit" from day 8
   (quest gate `day`); once the Noodle Bar hires, one of the 3 shifts is only for it (`keeps` in data/noodleBar.js); new games don't own the three plush prizes. Egg: waits for the growing-up update. Save **v32**. Tested 360x820 + 412x880, not yet on the real phone.
 - Circus growth (23 Dec 2026, Claude): the circus is now Park ⇄ **Willow Bridge** ⇄ **Lantern Lane** ⇄ Tent Gate. Water is not walkable (`creek` in data/zones.js, `core/walk.js`); stepping stones hop at Jump 3 with a one-time skill gate hint (`scenes/creek.js`).
@@ -129,5 +127,9 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Lounge overhaul (23 Dec 2026, Claude; Refine step 2, first room): Astra's repaint with the furniture painted in. `painted` in data/rooms.js = tap boxes, played by `scenes/roomPainted.js` (TV picture, trophies, photos); loose sofa, TV and shelf binder removed.
   Her spots: `data/homeSpots.js` (sofa, TV, fire, window), rules `systems/cosy.js` (goes alone, prefers what Daddy uses, `state.cosy`), played by `scenes/cosySpots.js`. A new show = data only (`data/tvShows.js`). Meeting step `{ up: 'sofa' }` seats someone.
   Left shelf = cups won, frames = two closest friends (hearts), right small shelf stays empty for keepsakes. Rug slot, two fairy-light strands. Run `node tools/test_lounge.mjs` after changes. Save **v38**. Tested 360x820 + 412x880, not yet on the real phone.
-- Next: `docs/REFINE_PLAN.md` step 2, the next room of the house (owner picks, art first); then friends visiting, tricks and habits, keepsakes last; the extras left in DESIGN §18 after that.
+- Kitchen repaint + bathroom move (24 Dec 2026, Claude; Refine step 2): Astra's fitted kitchen, fridge, sink, stove, table and cushion painted in (`painted` in data/rooms.js); the loose copies and stools are gone. The whole width is on screen (`wider: 0.15`).
+  New for painted pieces: `looks` = pictures over the painting (fridge `open`, stove `lit`), `front` = a cut-out Lara can walk behind (the table); both crossfade day / night (`scenes/roomPainted.js`). Her bowls also stand in the kitchen (same food as the bedroom's).
+  Bathroom (old art until its revamp): tub under the window, toilet in the nook, the floor starts in front of both. Seven little cups on the lounge shelf (`SHELF` in data/cups.js, `shelf` in data/circusCups.js).
+  Run `node tools/test_house.mjs` after changes there. Save **v39**. Tested 360x820 + 412x880, not yet on the real phone.
+- Next: `docs/REFINE_PLAN.md` step 2: the bathroom revamp when its art is there (bedroom paused by the owner); then friends visiting, tricks and habits, keepsakes last; the extras left in DESIGN §18 after that.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

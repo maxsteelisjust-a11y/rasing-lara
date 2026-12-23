@@ -2,9 +2,9 @@
 // Adding a new carpet = one picture + one line here, no code.
 // slot   = which kind of slot it fits (SLOT_TYPES; flat = laid on the floor like a carpet; fills = the need a bowl
 //          tops up, see systems/bowls.js). img = picture. empty = picture when used up (bowls).
-// states = other pictures for the same piece ({ on: '…' } lamp lit, { open: '…' } fridge door open); they keep
+// states = other pictures for the same piece ({ on: '…' } lamp lit, { foam: '…' } bath running); they keep
 //          the piece's size. origin = { state: x } where the piece's middle is in that picture (0..1), for
-//          pictures that grow to one side (the open fridge door). wall = hangs on the wall (no floor shadow).
+//          pictures that grow to one side. wall = hangs on the wall (no floor shadow).
 // size   = how tall it is next to Lara standing at the same spot (2.5 = two and a half Laras tall).
 //          Carpets use the slot's width instead (they are flattened to the floor, never resized by hand).
 // sleep  = (beds) where she curls up: [x, y] as a share of the bed's width / height, measured from
@@ -25,10 +25,6 @@ export const SLOT_TYPES = {
   plush_shelf: { label: 'Plush display', icon: '🎀' },
   lamp:       { label: 'Lamp',       icon: '💡' },
   wall_art:   { label: 'Wall art',   icon: '🖼️' },
-  fridge:     { label: 'Fridge',     icon: '🧊' },
-  stove:      { label: 'Stove',      icon: '🍳' },
-  table:      { label: 'Table',      icon: '🍽️' },
-  stool:      { label: 'Stool',      icon: '🪑' },
   mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
   tub:        { label: 'Bathtub',    icon: '🛁' },
   toilet:     { label: 'Toilet',     icon: '🚽' },
@@ -91,13 +87,7 @@ export const FURNITURE = {
   bedroom_art_paw:   { name: 'Paw hoop',    slot: 'wall_art', img: 'furniture/bedroom_art_paw',   size: 0.55, wall: true, unlock: { friend: 'Pomni', level: 1 } },
   bakery_wall_art:   { name: 'Bakery picture', slot: 'wall_art', img: 'furniture/bakery_wall_art', size: 0.5, wall: true, unlock: { shop: 160 }, stock: 'bow' },
 
-  // Kitchen (DESIGN §4.8): tap the fridge for the Market, the stove or table for the food menu.
-  fridge_rose: { name: 'Rose fridge', slot: 'fridge', img: 'furniture/fridge_closed', states: { open: 'furniture/fridge_open' },
-    origin: { open: 0.31 }, size: 1.75, unlock: { start: true } },
-  stove_cream: { name: 'Cream stove', slot: 'stove', img: 'furniture/stove_off', states: { lit: 'furniture/stove_lit' }, size: 1.3, unlock: { start: true } },
-  kitchen_table: { name: 'Lace table', slot: 'table', img: 'furniture/kitchen_table', size: 0.8, unlock: { start: true } },
-  stool_sage:  { name: 'Sage stool', slot: 'stool', img: 'furniture/kitchen_stool_sage', size: 0.5, unlock: { start: true } },
-  stool_rose:  { name: 'Rose bow stool', slot: 'stool', img: 'furniture/kitchen_stool', size: 0.5, unlock: { shop: 40 } },
+  // Kitchen floor mats (the fridge, stove and table are part of the room's picture: `painted` in data/rooms.js).
   mat_butter:  { name: 'Butter moon mat', slot: 'mat', img: 'furniture/kitchen_mat_butter', unlock: { start: true } },
   mat_cream:   { name: 'Cream rose mat',  slot: 'mat', img: 'furniture/kitchen_mat_cream',  unlock: { shop: 40 } },
   mat_sage:    { name: 'Sage bow mat',    slot: 'mat', img: 'furniture/kitchen_mat_sage',   unlock: { shop: 40 } },
@@ -109,7 +99,7 @@ export const FURNITURE = {
   tree_christmas: { name: 'Christmas tree', slot: 'tree', img: 'furniture/tree_christmas', size: 1.5, unlock: { job: 'end' } },
 
   // Bathroom: tap the toilet for a potty trip (systems/potty.js). Lara sits on its seat.
-  toilet_rose: { name: 'Rose toilet', slot: 'toilet', img: 'furniture/toilet', size: 0.9, unlock: { start: true } },
+  toilet_rose: { name: 'Rose toilet', slot: 'toilet', img: 'furniture/toilet', size: 1.2, unlock: { start: true } },
 
   // Park training spot (Stage E2). The mat is painted already foreshortened, so it is laid flat with little taper.
   train_mat:      { name: 'Paw training mat', slot: 'train_mat', img: 'furniture/train_mat', unlock: { start: true } },

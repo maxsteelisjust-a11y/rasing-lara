@@ -55,7 +55,8 @@ A home that looks lived in, where Lara does things by herself. A room is done wh
 - Every scene that plays there is replayed, day and night.
 
 **Lounge: DONE 23 Dec 2026.** Sofa cuddles, nine TV shows, naps by the fire, the garden window, trophies on the left shelf, her two closest friends in the frames, a rug. The small right shelf stays empty for step 5.
-**Then** kitchen, bathroom and last the bedroom (paused by the owner, 24 Dec 2026). The painting comes first.
+**Kitchen: painting in, 24 Dec 2026.** Everything painted can be tapped, the fridge opens, the stove lights, her bowls stand there too. Still open for later: spots she goes to alone, and something that remembers.
+**Then** bathroom and last the bedroom (paused by the owner, 24 Dec 2026). The painting comes first. Until the bathroom's painting is there: tub under the window, toilet in the nook.
 
 **Bedroom (owner, 24 Dec 2026): revamp the original, don't replace it.** The new designs we tried are dropped: they lost what made the room special.
 - Start from `assets/rooms/bedroom_day.webp` and `bedroom_night.webp`. **Keep:** the angled front door on the left wall, the two back corners and the right wall coming towards us, the thick flowering vines, the lanterns, the hanging moon and stars, the curtained window, the shelf with its ivy.

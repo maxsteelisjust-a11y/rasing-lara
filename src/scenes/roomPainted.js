@@ -1,18 +1,21 @@
 // The pieces that are part of a room's picture (data/rooms.js `painted`): a tap area over each (a cosy spot of Lara's, scenes/cosySpots.js, or a `tap` action like any furniture), the TV's
-// screen (a colour with a picture on it, or one of its `states`: Vox), her cups on the shelf and her closest friends in the frames. Nothing here can be moved in Decorate.
+// screen (a colour with a picture on it, or one of its `states`: Vox), her cups on the shelf and her closest friends in the frames, the fridge's open door and the lit oven (`looks`), and a cut-out of a piece
+// that stands out on the floor (`front`: the kitchen table), so Lara can walk behind it. Nothing here can be moved in Decorate.
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { cosy } from '../systems/cosy.js';
 import { HOME_SPOTS } from '../data/homeSpots.js';
 import { VISITORS } from '../data/visitors.js';
+import { FLOOR_DEPTH } from './roomProps.js';
 
 const TAP_DEPTH = 1, WALL_DEPTH = 2.9;   // under carpets, furniture and Lara, so whatever stands in front is tapped first
+const partsOf = (d) => (d.glows ? [d.img] : [`${d.img}_day`, `${d.img}_night`]);   // a look or a front: like the room, a day and a night picture
 const headOf = (id) => `${VISITORS[id].head}_happy`;
 
 /** Pictures the painted pieces of a room need now. */
 export function paintedImages(def) {
   const p = def.painted || {};
-  return [...Object.values(p).flatMap((d) => Object.values(d.states || {})), ...(p.trophies ? cosy.trophies().map((t) => t.img) : []), ...(p.photos ? cosy.closest().map(headOf) : [])];
+  return [...Object.values(p).flatMap((d) => Object.values(d.states || {})), ...Object.values(p).flatMap((d) => [...Object.values(d.looks || {}), d.front].filter(Boolean).flatMap(partsOf)), ...(p.trophies ? cosy.trophies().map((t) => t.img) : []), ...(p.photos ? cosy.closest().map(headOf) : [])];
 }
 
 export class RoomPainted {
@@ -21,10 +24,14 @@ export class RoomPainted {
     this.defs = room.room.painted || {};
     this.things = [];      // cups and photos: day pictures, so they take the room's light
     this.photos = [];
+    this.looks = {};       // piece id -> { name: its pictures }
+    this.parts = [];       // every look and front, [day, night]: they take the picture's own light
     this.tintColor = 0xffffff;
     for (const [id, d] of Object.entries(this.defs)) {
       const [x0, y0, x1, y1] = d.box;
       room.add.zone((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0).setDepth(TAP_DEPTH).setInteractive().setData('tap', () => this.tap(id));
+      if (d.front) this.lay(d.front, FLOOR_DEPTH + d.front.y);
+      this.looks[id] = Object.fromEntries(Object.entries(d.looks || {}).map(([name, l]) => [name, this.lay(l, WALL_DEPTH).map((o) => o.setVisible(false))]));
     }
     if (this.defs.tv) this.buildScreen(this.defs.tv);
     if (this.defs.trophies) this.fillShelf(this.defs.trophies);
@@ -43,6 +50,24 @@ export class RoomPainted {
     if (d.tap) bus.emit(`prop:${d.tap}`, { slot: id }); else if (HOME_SPOTS[id]) room.cosy.daddy(id);
   }
 
+  // ---- pictures over the picture ----------------------------------------------------------------
+  /** Lay a look or a front exactly over the painting: { img, at: [left, top, width] }. */
+  lay(d, depth) {
+    const list = partsOf(d).map((key, i) => { const o = this.room.add.image(d.at[0], d.at[1], key).setOrigin(0).setDepth(depth + i * 0.001); return o.setScale(d.at[2] / o.width); });
+    if (!d.glows) this.parts.push(list);
+    return list;
+  }
+
+  /** The room's day and night pictures crossfade; the pieces laid over them do the same. */
+  shell(night, light) {
+    if (night === this.night && light === this.shellTint) return;
+    this.night = night; this.shellTint = light;
+    for (const [day, dark] of this.parts) { day.setTint(light); dark.setTint(light).setAlpha(night); }
+  }
+
+  /** Is this floor point inside a piece that stands out on the floor? */
+  blocks({ x, y }) { return Object.values(this.defs).some((d) => d.front && x > d.box[0] - 30 && x < d.box[2] + 30 && y > d.box[1] && y < d.front.y + 12); }
+
   // ---- the TV ------------------------------------------------------------------------------
   buildScreen({ screen: [x, y, w], states }) {
     const sc = this.room, key = Object.values(states)[0];   // every state picture has the shape of the glass
@@ -52,9 +77,9 @@ export class RoomPainted {
     this.shine = sc.add.image(x, y + 20, 'glow-big').setBlendMode(Phaser.BlendModes.ADD).setDepth(WALL_DEPTH + 0.01).setScale(1.9, 1.5).setVisible(false);
   }
 
-  /** One of the TV's own screen pictures (`states`), or null = off. */
+  /** Show one of a piece's looks ('open', 'lit'), or one of the TV's own screen pictures (`states`); null = as painted / off. */
   setState(id, name) {
-    if (id !== 'tv') return;
+    if (id !== 'tv') { for (const [n, list] of Object.entries(this.looks[id] || {})) list.forEach((o) => o.setVisible(n === name)); return; }
     const key = this.defs.tv.states[name];
     this.onAir.setVisible(false);
     this.glass.setVisible(!!key).clearTint();

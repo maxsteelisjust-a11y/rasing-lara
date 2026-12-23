@@ -162,7 +162,7 @@ export class RoomScene extends Phaser.Scene {
     let p;
     for (let i = 0; i < 10; i++) {
       p = this.clampToFloor({ x: Phaser.Math.Between(f.left, f.right), y: Phaser.Math.Between(f.top, f.bottom) });
-      if (!this.props.blocks(p)) break;
+      if (!this.props.blocks(p) && !this.painted.blocks(p)) break;
     }
     return p;
   }
@@ -231,6 +231,7 @@ export class RoomScene extends Phaser.Scene {
     this.backdrop.applySky(night, tint, hush);
     this.props.tint(tint);
     this.painted.tint(tint);
+    this.painted.shell(night, this.backdrop.light);
     this.plush.tint(tint);
     this.lamp.update(sky.night);
     this.shop.applySky(night, tint);

@@ -1,6 +1,8 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting for Claude right now:** `kitchen_revamp/` and `lounge_trophies/`. The other folders keep just their placement README. Everything below is history: new helpers can skip it.
+**Waiting for Claude right now:** nothing. The folders keep just their placement README. Everything below is history: new helpers can skip it.
+
+**Processed 24 Dec 2026 (Claude):** `kitchen_revamp/` → `rooms/kitchen_day`, `rooms/kitchen_night` (quality 90), plus `furniture/kitchen_table_front_*`, `kitchen_fridge_open_*`, `kitchen_stove_lit` made from it. `lounge_trophies/` → `items/trophy_<name>` (trimmed). Sources removed, the placement READMEs stay.
 
 **Owner-approved kitchen revamp staged 24 Dec 2026 (Astra):** `kitchen_revamp/` → `kitchen_day.webp`, `kitchen_night.webp` (1080×2400). Large full-width fitted fridge, sink counter and stove, large curtained window, cosy pendant lamps, no painted archways, low table/cushion left. Claude to process; placement and edge-exit notes in README.
 

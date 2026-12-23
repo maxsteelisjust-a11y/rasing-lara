@@ -6,7 +6,7 @@ import { isOn } from '../core/content.js';
 import { HOME_SPOTS, COSY } from '../data/homeSpots.js';
 import { TV_SHOWS } from '../data/tvShows.js';
 import { ROOMS } from '../data/rooms.js';
-import { CUPS, TROPHY } from '../data/cups.js';
+import { CUPS, SHELF } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { SKILLS } from '../data/skills.js';
 import { ECONOMY } from '../data/economy.js';
@@ -62,11 +62,11 @@ export const cosy = {
   /** The cups she has won: one trophy per skill, then one per circus cup: [{ img, circus, cups: [names] }]. Empty until the first. */
   trophies() {
     const won = (ladder, cup) => (state.cups[ladder]?.[cup]?.best || 0) >= ECONOMY.cups.winRosettes, out = [];
-    for (const [skill, img] of Object.entries(TROPHY)) {
+    for (const [skill, img] of Object.entries(SHELF)) {
       const cups = Object.keys(CUPS).filter((c) => won(skill, c)).map((c) => CUPS[c].name);
       if (cups.length) out.push({ img, circus: false, title: SKILLS[skill].short, cups });
     }
-    for (const [id, c] of Object.entries(CIRCUS_CUPS)) if (won(CIRCUS_ID, id)) out.push({ img: c.trophy, circus: true, title: 'Circus', cups: [c.name] });
+    for (const [id, c] of Object.entries(CIRCUS_CUPS)) if (won(CIRCUS_ID, id)) out.push({ img: c.shelf, circus: true, title: 'Circus', cups: [c.name] });
     return out;
   },
   /** The friends she is closest to, closest first (a tie keeps the order of data/visitors.js). */
