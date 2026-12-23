@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Waiting (Astra, 23 Dec 2026):** `minigame_ui/` — four approved square 1280×1280 window backgrounds and three transparent props (knotted/smooth fur, wooden spoon). README covers fitting and shared anchors.
+
 **Waiting (Astra, 23 Dec 2026):** `circus_acts/` — 11 approved transparent sprites for T4 optional art and new circus acts. README covers scale, names and the three identical shuffle hats.
 
 **Processed 22 Dec 2026 (Claude):** `town_props/` → `assets/scenery/` (17 props, trimmed; placed as `scenery` in `data/zones.js`).
