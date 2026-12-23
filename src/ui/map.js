@@ -12,18 +12,19 @@ import { toast } from './toast.js';
 import { addNote } from './notes.js';
 
 export function initMap() {
-  // A new heart or a new day can open a secret place: say so once, after whatever that moment already says, and keep it in the bell.
+  // A new heart, a finished quest or a new day can open a secret place: say so once, after whatever that moment already says, and keep it in the bell.
   const appear = () => {
     for (const [id, r] of Object.entries(ROOMS)) {
       const text = r.opens?.appear;
       if (!text || state.unlocked.rooms.includes(id) || !places.open(id)) continue;
       state.unlocked.rooms.push(id);
-      addNote('🎪', text);
+      addNote(r.icon, text);
       setTimeout(() => toast(text, 3600), 3200);
       bus.emit('save:now');
     }
   };
   bus.on('friend:heart', appear);
+  bus.on('quest:done', appear);
   bus.on('clock:newDay', appear);
   appear();   // the day may have turned while the game was closed
   bus.on('place:changed', (place) => { const r = ROOMS[place]; if (r) setTimeout(() => toast(`${r.icon || '🏠'} ${r.name}`, 1400), 450); });

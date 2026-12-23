@@ -6,7 +6,7 @@ import { wallet } from './wallet.js';
 import { fridge } from './fridge.js';
 import { skills } from './skills.js';
 import { cards } from './cards.js';
-import { VISITORS, FRIENDSHIP as F, heartsOf } from '../data/visitors.js';
+import { VISITORS, FRIENDSHIP as F, heartsOf, standOf } from '../data/visitors.js';
 import { guests, voiced } from './guests.js';
 import { CRAFTS } from '../data/shops.js';
 import { TOYS } from '../data/toys.js';
@@ -31,8 +31,8 @@ export const friends = {
 
   /** Is the visitor in their zone right now? Only once met (data/meetings.js) and from the day they start visiting. */
   here(id, place = state.place) {
-    const v = VISITORS[id], m = state.clock.minutes, f = state.friends[id];
-    return isOn(v) && !v.locked && !!f?.met && state.clock.day >= (f.from || 0) && v.zone === place && m >= v.hours[0] && m < v.hours[1];
+    const v = VISITORS[id], m = state.clock.minutes, f = state.friends[id], stand = standOf(id, place);
+    return !!stand && isOn(v) && !v.locked && !!f?.met && state.clock.day >= (f.from || 0) && m >= stand.hours[0] && m < stand.hours[1] && !(stand === v.den && guests.may(id));   // never at home and in town at once
   },
 
   /** Is nobody else around? Only then does a silent visitor use words. */

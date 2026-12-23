@@ -2,7 +2,7 @@
 // Daddy is in. ZONE_OF = which zone each place belongs to. Each middle slot: img = its picture (icon = emoji used
 // until a picture exists), label (tiny, under the icon), act = what it opens (the actions live in ui/dock.js), or
 // soon = what it says until that part of the game exists (later-zone pictures come when those areas are built).
-export const ZONE_OF = { bedroom: 'home', lounge: 'lounge', kitchen: 'kitchen', bathroom: 'bathroom', park: 'park', town: 'town', bakery: 'bakery', noodle_bar: 'noodle_bar', trails: 'trails', circus_willow_bridge: 'circus', circus_lantern_lane: 'circus', circus_gate: 'circus', circus_stage: 'circus' };
+export const ZONE_OF = { bedroom: 'home', lounge: 'lounge', kitchen: 'kitchen', bathroom: 'bathroom', park: 'park', town: 'town', bakery: 'bakery', noodle_bar: 'noodle_bar', trails: 'trails', circus_willow_bridge: 'circus', circus_lantern_lane: 'circus', circus_gate: 'circus', circus_stage: 'circus', gojo_academy: 'gojo_academy', lara_live: 'lara_live', glitch_studio: 'glitch_studio' };
 
 export const DOCK_ENDS = {
   home: { img: 'ui/icon_home', label: 'Home' },
@@ -53,6 +53,21 @@ export const ZONE_DOCKS = {
   noodle_bar: [
     { img: 'items/service_bell', label: 'Shift', act: 'shift' },
     { img: 'items/noodle_base_ramen', label: 'Job', act: 'jobs' },
+    { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
+  ],
+  gojo_academy: [
+    { icon: '🔮', label: 'Orb', act: 'friendGame' },
+    { img: 'ui/icon_dress', label: 'Dress', act: 'wardrobe' },
+    { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
+  ],
+  lara_live: [
+    { icon: '📺', label: 'On air', act: 'friendGame' },
+    { img: 'ui/icon_dress', label: 'Dress', act: 'wardrobe' },
+    { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
+  ],
+  glitch_studio: [
+    { icon: '🎞️', label: 'Bloopers', act: 'reel' },
+    { img: 'ui/icon_dress', label: 'Dress', act: 'wardrobe' },
     { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
   ],
   trails: [

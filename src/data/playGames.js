@@ -1,7 +1,7 @@
 // The friends' own little games behind their play button (docs/FRIENDS_PLAN.md §3), once a game day like Gojo's orb: friendship only, no coins. Runner: systems/playShow.js,
 // started from the talk (ui/visitorTalk.js). A visitor points at one with `play: { kind }` (data/visitors.js). Each: who, game = a minigame (fields: data/minigames.js) with
 // the friend on the stage: stage.guest adds hit / miss = the picture they show after a hit or a miss (their `good` / `miss` line comes with it), stage.meter = { label, at } a big
-// number that hits push up. lines = what they say, a pool per moment. Then either last = their last word by stars, or ends = what the game leads to, one after another by
+// number that hits push up. place = { zone, back, words }: once that place is open the game is played there: the words said on the way, and its picture behind the stage. lines = what they say, a pool per moment. Then either last = their last word by stars, or ends = what the game leads to, one after another by
 // day: steps (data/meetings.js) played in the park and `last`, said after them.
 
 const STEP = 0.045;   // length between the points a string is handed over as (area shares): a little more than the gap between two dots (mechanics/trace.js)
@@ -56,6 +56,7 @@ export const PLAY_GAMES = {
   // Vox puts Lara on air: Sit, Paw, Howl on cue. Hits push the ratings up, misses make him glitch.
   live: {
     who: 'vox',
+    place: { zone: 'lara_live', back: 'ui/mg_bg_live', words: 'To the studio, darling! The real stage. My stage. Ours. Mine.' },
     game: {
       title: 'Lara Live', walkOff: true,
       stage: { lara: { pose: 'look', at: [0.69, 0.97], h: 0.5 }, back: 'ui/mg_bg_park', guest: { at: [0.2, 0.97], h: 0.52, rest: 'talk', bubble: [0.28, 0.1], hit: 'liked', miss: 'glitch' }, meter: { label: 'RATINGS', at: [0.76, 0.1] } },

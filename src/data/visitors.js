@@ -16,6 +16,7 @@
 //   piece touched; order: exactly that; afterHours) | { great: n } three-star customers | { clean: n } shifts without a wrong tray |
 //   { goose: n } shifts with the goose barked off | { craft: n } things reshaped | { visit: place } go there, a zone or a room of the house (plays `found`).
 //   { act: n, game (data/acts.js id), stars } n shows of that circus act with at least so many stars.
+//   den = their own place, once it is open (data/zones.js `opens`): { zone, spot, hours }; they are not there while they are in town.
 //   gate = what it waits for before it is offered ({ hearts, day (from this game day), hired (she works at the bakery), earned (they come to town), met (another visitor) }).
 //   A line may also wait for hearts: { text, from: 6 }. The seven friends' 6-heart quests and closer lines: data/closeFriends.js, added at the bottom.
 //   alone = handed in only when nobody else is around. reward may also hold { card, food, recipe }.
@@ -40,6 +41,8 @@ export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { tre
 
 /** Friendship points as hearts. */
 export const heartsOf = (points) => Math.min(FRIENDSHIP.max, Math.floor(points / FRIENDSHIP.perHeart));
+/** Where this visitor stands in a place: { zone, spot, hours } (their usual spot, or their own place), or null. */
+export const standOf = (id, place) => [VISITORS[id], VISITORS[id].den].find((s) => s?.zone === place) || null;
 
 export const VISITORS = {
   gojo: {
@@ -47,6 +50,7 @@ export const VISITORS = {
     portrait: 'visitors/friend58_gojo', head: 'visitors/head_gojo', bubble: '#e6f2ff',
     sprites: { idle: 'visitors/gojo', sulk: 'visitors/gojo_sulk', shy: 'visitors/gojo_shy', surprised: 'visitors/gojo_surprised', liked: 'visitors/gojo_liked', disliked: 'visitors/gojo_disliked', sit: 'visitors/gojo_sit', wave: 'visitors/gojo_wave', throw: 'visitors/gojo_throw_orb', celebrate: 'visitors/gojo_celebrate', pet: 'visitors/gojo_crouch_pet' },
     play: { kind: 'orb', label: 'Orb fetch', icon: '🔮' },
+    den: { zone: 'gojo_academy', spot: [190, 960], hours: [360, 1440] },
     likes: ['treats', 'honey', 'biscuit'], dislikes: ['carrot', 'chicken'],
     lines: {
       greet: ['Yo, Lara! Miss me? Don’t answer. I can tell.', 'The strongest has arrived. You may wag now.', 'Relax, kiddo. Nothing touches you while I’m standing here.', 'There’s my favourite student. Shortest, fluffiest, no homework.'],
@@ -144,6 +148,7 @@ export const VISITORS = {
     portrait: 'visitors/friend58_vox', head: 'visitors/head_vox', bubble: '#fff1dc',
     sprites: { idle: 'visitors/vox_smug', talk: 'visitors/vox_talk', shy: 'visitors/vox_shy', surprised: 'visitors/vox_surprised', liked: 'visitors/vox_liked', disliked: 'visitors/vox_disliked', sit: 'visitors/vox_sit', wave: 'visitors/vox_smug', celebrate: 'visitors/vox_shop', glitch: 'visitors/vox_glitch', annoyed: 'visitors/vox_angry' },
     play: { kind: 'live', label: 'Lara Live', icon: '📺' },
+    den: { zone: 'lara_live', spot: [235, 980], hours: [360, 1440] },
     likes: ['honey', 'pupmilk', 'treats'], dislikes: ['flour', 'egg'],
     lines: {
       greet: ['Darling! My favourite guest star. Late, but I’ll allow it.', 'Lara Live starts in five! Smile, darling. Look expensive.', 'There’s my ratings gold. Sit. Sparkle. Say nothing.'],
@@ -239,6 +244,7 @@ export const VISITORS = {
       throw: 'visitors/smg4_play', pet: 'visitors/smg4_pet', sit: 'visitors/smg4_sit', sleepy: 'visitors/smg4_sleepy', bye: 'visitors/smg4_bye',
       film: 'visitors/smg4_film', filmLow: 'visitors/smg4_film_low', startled: 'visitors/smg4_startled', edit: 'visitors/smg4_edit' },
     play: { kind: 'orb', label: 'Take two!', icon: '🔮' },
+    den: { zone: 'glitch_studio', spot: [530, 990], hours: [360, 1440] },
     likes: ['biscuit', 'berries', 'treats'], dislikes: ['carrot', 'flour'],
     lines: {
       greet: ['Lara! Don’t move. Perfect lighting. Aaand… you moved.', 'Oh, hey! You’re in the shot. Stay in the shot.', 'Rolling! Act natural, legend. No, not that natural.', 'Mario’s busy. Spaghetti. Don’t ask. Anyway, hi!'],

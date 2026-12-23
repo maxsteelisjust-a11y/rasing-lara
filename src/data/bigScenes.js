@@ -4,12 +4,12 @@
 // 8 = quiet, 3 or 4 bubbles. 10 = the finale, up to 6 bubbles. Coins: ECONOMY.stories.
 export const BIG_SCENES = {
   gojo_quiet: {
-    who: 'gojo', hearts: 8, title: 'Five minutes', note: 'Gojo sat down for five whole minutes. Lara kept him company. It is a secret.',
+    who: 'gojo', hearts: 8, place: 'gojo_academy', title: 'Five minutes', note: 'Gojo sat down for five whole minutes. Lara kept him company. It is a secret.',
     steps: [
-      { walk: [285, 1050] },
-      { actor: 'gojo', sprite: 'sit', at: [160, 1030] },
+      { walk: [450, 930] },
+      { actor: 'gojo', sprite: 'sit', at: [300, 808] },   // on his own steps
       { say: 'gojo', lines: ['Being the strongest is great. Ten out of ten.', '[shy] Bit quiet up here, though.'] },
-      { walk: [262, 1040] },
+      { walk: [415, 858] },
       { lara: 'settle', ms: 2600, line: '♥' },
       { say: 'gojo', mood: 'shy', lines: ['…Five minutes. Then I’m cool again.'] },
     ],
@@ -81,10 +81,10 @@ export const BIG_SCENES = {
     ],
   },
   vox_duet: {
-    who: 'vox', hearts: 10, title: 'Second billing', note: 'Vox gave Lara the light and kept time while she howled. He was “featuring”.',
+    who: 'vox', hearts: 10, place: 'lara_live', title: 'Second billing', note: 'Vox gave Lara the light and kept time while she howled. He was “featuring”.',
     steps: [
-      { walk: [325, 1290] },
-      { actor: 'vox', sprite: 'talk', at: [503, 1280] },
+      { walk: [300, 1000] },
+      { actor: 'vox', sprite: 'talk', at: [475, 990] },
       { say: 'vox', lines: ['Ladies and gentlemen… Lara. And, fine, featuring Vox.'] },
       { bark: 5, at: 'vox', turn: false, still: true, word: 'Awoooo!', tip: 'Tap to sing! He keeps time 🎵' },
       { fx: 'confetti', at: 'lara' },
@@ -92,7 +92,7 @@ export const BIG_SCENES = {
       { lara: 'happy', ms: 700 },
       { say: 'vox', mood: 'shy', lines: ['That’s second billing. I’ve never said that out loud.'] },
       { sprite: { actor: 'vox', name: 'glitch' } },
-      { fx: 'vox_glitch', at: [503, 1180] },
+      { fx: 'vox_glitch', at: [475, 890] },
       { say: 'vox', mood: 'shy', lines: ['Ahem. Bzzt. There’s dust in my circuits.'] },
     ],
   },

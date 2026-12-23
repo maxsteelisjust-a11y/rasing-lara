@@ -8,7 +8,7 @@ import { scenes } from '../core/scenes.js';
 import { fridge } from '../systems/fridge.js';
 import { friends } from '../systems/friends.js';
 import { battles } from '../systems/battles.js';
-import { playGame } from '../systems/playShow.js';
+import { playGame, stageOf } from '../systems/playShow.js';
 import { VISITORS, FRIENDSHIP, MOODS } from '../data/visitors.js';
 import { LESSON, FOE_HEARTS } from '../data/duelFoes.js';
 import { MENU } from '../data/duels.js';
@@ -17,13 +17,14 @@ import { canUse, liveIds } from '../core/content.js';
 import { openPanel, closePanel, say, choose, setHearts } from './dialogue.js';
 import { openBattle, openLesson } from './duelMenu.js';
 import { openJournal } from './journal.js';
+import { openReel } from './reel.js';
 import { addNote } from './notes.js';
 import { toast } from './toast.js';
 
 const HOLD = { talk: true };   // brain plan owner while talking
 
 export function initVisitorTalk() {
-  bus.on('visitor:talk', ({ id, done }) => talk(id).finally(done));
+  bus.on('visitor:talk', ({ id, play, done }) => talk(id, play).finally(done));
   bus.on('battle:open', fromJournal);
   bus.on('meeting:done', ({ note }) => { if (note) addNote('✨', note); });
   bus.on('friend:heart', ({ id, hearts }) => addNote('💗', `${VISITORS[id].name} and Lara: ${hearts} heart${hearts === 1 ? '' : 's'} of friendship!`));
@@ -103,28 +104,33 @@ async function fromJournal({ id, back }) {
   if (!await scenesOf(id, reached)) closePanel();
 }
 
-async function talk(id) {
+/** first = 'play' when the talk only starts their game (no hello). */
+async function talk(id, play = false) {
   const v = VISITORS[id];
   hold(true);
   panelFor(id);
   const room = scenes.room();
+  let first = play ? 'play' : null;
   try {
     room?.visitors.pose(id, 'wave', 1500);
     const n = state.lara.needs;
     const pool = n.hunger < 30 && v.lines.hungry ? 'hungry' : n.energy < 25 && v.lines.sleepy ? 'sleepy' : 'greet';
     if (pool !== 'greet') room?.visitors.pose(id, pool, 2600);
-    await say([friends.line(id, pool)], MOODS[pool]);
+    if (!first) await say([friends.line(id, pool)], MOODS[pool]);
     for (;;) {
       const q = friends.quest(id), qs = friends.questState(id);
       const options = [
         { id: 'chat', label: '💬 Chat', off: friends.of(id).talkDay === state.clock.day },
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
         v.play && { id: 'play', label: `${v.play.icon} ${v.play.label}`, off: !friends.canPlay(id) },
+        id === 'smg4' && state.place === v.den.zone && { id: 'reel', label: '🎞️ Blooper reel' },
         battles.ids().includes(id) && battleOption(id),
         q && { id: 'quest', label: `📜 ${q.title}`, note: qs === 'new' ? 'New!' : qs === 'ready' ? 'Done!' : 'In progress', hot: qs !== 'active' },
         { id: 'bye', label: '👋 Bye' },
       ].filter(Boolean);
-      const pick = await choose(options, { prompt: `What shall we do with ${v.name}?` });
+      const pick = first || await choose(options, { prompt: `What shall we do with ${v.name}?` });
+      first = null;
+      if (pick === 'reel') { closePanel(); openReel(); return; }
       if (pick === 'bye') { room?.visitors.pose(id, 'bye', 2600); await say([friends.line(id, 'bye')], MOODS.bye); break; }
       if (pick === 'chat') {
         const r = friends.chat(id);
@@ -150,6 +156,13 @@ async function talk(id) {
       }
       if (pick === 'play') {
         if (!friends.canPlay(id)) { await say([friends.line(id, 'playAgain')], MOODS.playAgain); continue; }
+        const at = stageOf(id);
+        if (at && state.place !== at.zone) {   // their game has its own place now: off they go, and it starts there
+          await say([at.words], MOODS.playStart);
+          closePanel();
+          scenes.goThen(at.zone, () => scenes.room()?.visitors.tap(id, true));
+          return;
+        }
         await say([friends.line(id, 'playStart')], MOODS.playStart);
         closePanel();
         const orb = v.play.kind === 'orb', r = orb ? null : await playGame(id);

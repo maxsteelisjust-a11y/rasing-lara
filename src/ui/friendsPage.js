@@ -8,6 +8,7 @@ import { ROOMS } from '../data/rooms.js';
 import { FOODS } from '../data/food.js';
 import { friends } from '../systems/friends.js';
 import { meetings } from '../systems/meetings.js';
+import { places } from '../systems/places.js';
 import { bigScenes } from '../systems/bigScenes.js';
 import { battles } from '../systems/battles.js';
 import { battleButton, battleTaps } from './battlePage.js';
@@ -35,7 +36,7 @@ export function friendsPage(el) {
       <div><h3>${v.name}</h3>
         <p class="hearts">${'♥'.repeat(h)}<s>${'♥'.repeat(FRIENDSHIP.max - h)}</s> <small>${h}/${FRIENDSHIP.max}</small></p>
         <i class="bar"><u style="width:${Math.round(friends.toNext(id) * 100)}%"></u></i>
-        <p>${where}</p>${starts}
+        <p>${where}</p>${v.den && places.open(v.den.zone) ? `<p>At home: ${ROOMS[v.den.zone].name} (Map)</p>` : ''}${starts}
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
         ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>`
           : `<p class="quest">📜 ${waits(v, f) ? meetings.hintFor(id) : friends.held(id) || 'All quests done for now ✨'}</p>`}

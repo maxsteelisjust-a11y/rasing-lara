@@ -3,7 +3,7 @@
 // changes its numbers, change them here too. Each box is { x0, y0, x1, y1 } with y growing downward.
 import { ROOMS } from '../data/rooms.js';
 import { FURNITURE, SLOT_TYPES } from '../data/furniture.js';
-import { VISITORS } from '../data/visitors.js';
+import { VISITORS, standOf } from '../data/visitors.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { POSES, SIZE } from '../data/lara.js';
 import { WORLD, ZOOM, FOLLOW } from '../data/camera.js';
@@ -100,9 +100,10 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
     out.push({ kind: 'find', id: `${item}${i}@${x},${y}`, box: { x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 }, tap: true, at: [x, y] });
   });
   for (const [vid, v] of Object.entries(VISITORS)) {
-    if (v.zone !== placeId) continue;
+    const stand = standOf(vid, placeId);
+    if (!stand) continue;
     const m = dims(manifest, v.sprites.idle);
-    if (m) out.push({ kind: 'visitor', id: vid, box: inkBox(m, v.spot[0], v.spot[1], (v.size * (v.fixedSize ? 1 : FIT.size.max) * FIT.scale * laraH(room, v.spot[1])) / m.h), tap: true, hours: v.hours });
+    if (m) out.push({ kind: 'visitor', id: vid, box: inkBox(m, stand.spot[0], stand.spot[1], (v.size * (v.fixedSize ? 1 : FIT.size.max) * FIT.scale * laraH(room, stand.spot[1])) / m.h), tap: true, hours: stand.hours });
   }
   for (const [i, d] of (room.scenery || []).entries()) {   // dressing only, not tappable: signs and cracks must not sit on it
     const m = dims(manifest, d.img);

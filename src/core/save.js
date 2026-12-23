@@ -228,6 +228,8 @@ const MIGRATIONS = {
   32: (d) => { d.version = 33; return d; },
   // v34: the 8 and 10 heart scenes (state.stories). Nobody has seen one, so a save that already has the hearts gets them one by one.
   33: (d) => { d.version = 34; return d; },
+  // v35: SMG4's Blooper reel (state.reel) and the friends' places, which open by themselves from the quests already done.
+  34: (d) => { d.version = 35; return d; },
 };
 
 

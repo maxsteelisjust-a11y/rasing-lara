@@ -22,7 +22,9 @@ import { potty } from '../systems/potty.js';
 import { openJobs } from './bakerySheet.js';
 import { openShops } from './shopSheet.js';
 import { startShift } from './shift.js';
+import { openReel } from './reel.js';
 import { iconHtml } from './icon.js';
+import { VISITORS } from '../data/visitors.js';
 
 // What each dock `act` opens.
 const ACTS = {
@@ -48,7 +50,16 @@ const ACTS = {
   jobs: openJobs,
   shops: openShops,
   shift: () => startShift(),
+  friendGame,
+  reel: openReel,
 };
+
+/** A friend's own place: straight to their game, when they are home. */
+function friendGame() {
+  const who = Object.keys(VISITORS).find((id) => VISITORS[id].den?.zone === state.place), room = scenes.room();
+  if (room?.visitors.list[who]) room.visitors.tap(who, true);
+  else toast(`${VISITORS[who].name} is out right now. Try again later ✨`, 2200);
+}
 
 function goHome() {
   closeSheet();

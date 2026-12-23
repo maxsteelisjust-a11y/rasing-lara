@@ -5,6 +5,7 @@
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
 // the bakery: pictures, reachable stars, short lines, no visitor without a guest rule · the circus acts: guest rule, pictures, short lines · town guests (docs/TOWN_PLAN.md §4): a fresh save lets nobody in, town hours never meet park / circus hours, no line names a friend Lara may not have met ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -47,6 +48,7 @@ const { SKILLS, TIERS } = await load('src/data/skills.js');
 const { ECONOMY } = await load('src/data/economy.js');
 const { ACTS } = await load('src/data/acts.js');
 const { PLAY_GAMES } = await load('src/data/playGames.js');
+const { BLOOPERS } = await load('src/data/bloopers.js');
 const { NEXT, NEXT_RULES } = await load('src/data/nextSteps.js');
 const { TREATS } = await load('src/data/ring.js');
 const { CRAFTS, CRAFTER, SHOP_TEXT } = await load('src/data/shops.js');
@@ -308,6 +310,17 @@ for (const [id, s] of Object.entries(BIG_SCENES)) {
   if (bubbles > (s.hearts === 8 ? 4 : 6)) err(`big scene ${id}: ${bubbles} bubbles are too many`);
 }
 
+// SMG4's Blooper reel: her own pictures, short captions without friends' names, and only memories the game keeps.
+const KEPT = [...readFileSync(new URL('../src/systems/memories.js', import.meta.url), 'utf8').matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
+for (const [id, b] of Object.entries(BLOOPERS)) {
+  art(`blooper ${id}`, b.img);
+  if (wordCount(b.text) > 12) err(`blooper ${id}: over 12 words: "${b.text}"`);
+  for (const d of b.did || []) if (!KEPT.includes(d)) err(`blooper ${id}: "${d}" is not a memory the game keeps`);
+  leaks(`blooper ${id}`, 'smg4', [b.text]);
+}
+for (const [id, p] of Object.entries(PLAY_GAMES)) if (p.place) { point(`play game ${id}`, 'place', ZONES, p.place.zone, true); art(`play game ${id}`, p.place.back); if (wordCount(p.place.words) > 12) err(`play game ${id}: over 12 words: "${p.place.words}"`); }
+for (const [vid, v] of Object.entries(VISITORS)) if (v.den) { point(`visitor ${vid}`, 'den', ZONES, v.den.zone, true); if (!ZONES[v.den.zone]?.opens?.quest) err(`visitor ${vid}: their own place must open with a quest`); }
+for (const [zid, z] of Object.entries(ZONES)) if (z.opens?.quest && !Object.values(VISITORS).some((v) => v.quests?.some((q) => q.id === z.opens.quest))) err(`zone ${zid} opens with "${z.opens.quest}", which is no quest`);
 // The friends' own games (data/playGames.js): known mechanics, pictures, short lines that leak nobody, an ending for every result.
 for (const [vid, v] of liveEntries(VISITORS)) if (v.play && v.play.kind !== 'orb' && PLAY_GAMES[v.play.kind]?.who !== vid) err(`visitor ${vid} plays "${v.play.kind}", which is not their game`);
 for (const [id, p] of Object.entries(PLAY_GAMES)) {

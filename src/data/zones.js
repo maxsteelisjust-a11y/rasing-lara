@@ -10,7 +10,8 @@
 //     a place not built yet uses SOON in rooms.js.
 //   creek = water across the floor that she cannot walk in (core/walk.js): the banks' edges and the bridge's planks; creek.stones = stepping stones over it
 //     behind a skill gate (scenes/creek.js): gate, path (near bank to far bank), tap box, sign spot and words.
-//   opens = a place that is shut until Daddy has earned it (systems/places.js): any of place: id (open whenever that place is), friend: { id, hearts }, day (from this game
+//   orbReach = how far an orb is thrown here, { x: [from, to], y: [from, to] } (scenes/visitors.js has the usual one).
+//   opens = a place that is shut until Daddy has earned it (systems/places.js): any of place: id (open whenever that place is), quest: id (that quest is done), friend: { id, hearts }, day (from this game
 //     day), skill: { skill, level }, meeting: id (that scene has played), stars: bakery stars, hours: [from, to) game minutes; text = what the way there and the Map say while it is shut (early = said instead when only the
 //     day or the hour is missing), secret = the way in stays hidden until then, appear = said once, when it first opens (ui/map.js); such a place then stays open (state.unlocked.rooms).
 //   finds = where a quest's lost things lie, per item (data/questItems.js): { flyer: [[x, y], ...] } (scenes/questItems.js).
@@ -49,7 +50,7 @@ export const ZONES = {
       { x: 470, y: 1060, poses: ['stretch', 'idle'] },      // a sunny patch of grass
       { x: 440, y: 740, poses: ['look', 'tilt'] },          // under the open arch
     ],
-    entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] } },
+    entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, gojo_academy: { start: [300, 1490], to: [300, 1340] }, lara_live: { start: [300, 1490], to: [300, 1340] }, glitch_studio: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] } },
     digs: [[450, 1350], [313, 816], [272, 934], [332, 760], [286, 1086]],   // where a sparkle crack can appear (one at a time)
     finds: { duck: [[540, 748], [280, 1230], [604, 1372]] },   // Mahito's extra ducks
     exits: {
@@ -299,5 +300,68 @@ export const ZONES = {
     exits: {
       down: { to: 'circus_gate', sign: [360, 1330], spot: [360, 1400], label: '⌂ Gate' },
     },
+  },
+
+  // ---- Friends' places (docs/FRIENDS_PLAN.md §4): each opens with its friend's 6-heart quest and is reached from the Map only (data/meetings.js HOMES). The friend stands there too (`den` in
+  // data/visitors.js). Everything in the pictures is painted scenery, the glowing orb by the academy door as well: the orb Gojo throws is his own (scenes/visitors.js).
+  gojo_academy: {
+    name: 'Gojo’s academy', icon: '🏯', map: false,
+    day: 'rooms/academy_day', night: 'rooms/academy_night',
+    light: 0xfffaf2,
+    opens: { quest: 'gojo_touch', text: 'he hasn’t invited her yet', appear: 'An invitation from Gojo! His academy is on the Map now.' },
+    slots: {},
+    lanterns: [{ x: 143, y: 528, r: 40 }, { x: 577, y: 528, r: 40 }, { x: 85, y: 718, r: 46 }, { x: 640, y: 718, r: 46 }],
+    floor: { left: 70, right: 650, top: 850, bottom: 1410 },
+    depth: { top: 830, topScale: 0.74, bottom: 1410, bottomScale: 1 },
+    home: { x: 390, y: 1200 },
+    wider: 0.03,
+    orbReach: { x: [330, 440], y: [220, 380] },   // a much longer throw than in the park
+    ambient: { day: 'petals', night: 'fireflies' },
+    favourites: [
+      { x: 360, y: 880, poses: ['look', 'tilt'] },          // before the doors
+      { x: 215, y: 1140, poses: ['sniff'] },                // the glowing crack in the path
+      { x: 570, y: 1180, poses: ['sniff', 'idle'] },        // the flowers
+    ],
+    exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
+  },
+  lara_live: {
+    name: 'Lara Live studio', icon: '📺', map: false,
+    day: 'rooms/lara_live', night: 'rooms/lara_live',
+    sky: { night: 0.4, tint: 0xffffff },
+    light: 0xe6dcf6,
+    opens: { quest: 'vox_dead_air', text: 'he hasn’t invited her yet', appear: 'An invitation from Vox! The Lara Live studio is on the Map now.' },
+    slots: {},
+    lanterns: [{ x: 162, y: 290, r: 34, soft: true }, { x: 282, y: 290, r: 34, soft: true }, { x: 438, y: 290, r: 34, soft: true }, { x: 556, y: 290, r: 34, soft: true }],
+    floor: { left: 60, right: 660, top: 860, bottom: 1410 },
+    depth: { top: 840, topScale: 0.76, bottom: 1410, bottomScale: 1 },
+    home: { x: 420, y: 1200 },
+    wider: 0.03,
+    ambient: {},
+    favourites: [
+      { x: 360, y: 880, poses: ['look', 'tilt'] },          // the swirl on the big screen
+      { x: 580, y: 930, poses: ['look', 'happy'] },         // the mirror
+      { x: 330, y: 1150, poses: ['bow', 'idle'] },
+    ],
+    exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
+  },
+  glitch_studio: {
+    name: 'SMG4’s Edit Bay', icon: '🎬', map: false,
+    day: 'rooms/edit_bay', night: 'rooms/edit_bay',
+    sky: { night: 0.4, tint: 0xffffff },
+    light: 0xdfe0fb,
+    opens: { quest: 'smg4_stunt', text: 'he hasn’t invited her yet', appear: 'An invitation from SMG4! His Edit Bay is on the Map now.' },
+    slots: {},
+    lanterns: [{ x: 126, y: 678, r: 54 }],
+    floor: { left: 60, right: 660, top: 880, bottom: 1410 },
+    depth: { top: 860, topScale: 0.76, bottom: 1410, bottomScale: 1 },
+    home: { x: 330, y: 1200 },
+    wider: 0.03,
+    ambient: {},
+    favourites: [
+      { x: 330, y: 900, poses: ['tilt', 'look'] },          // the duck on the screen
+      { x: 170, y: 960, poses: ['sniff'] },                 // the lamp's warm spot
+      { x: 380, y: 1160, poses: ['idle', 'happy'] },
+    ],
+    exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
   },
 };

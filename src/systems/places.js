@@ -1,14 +1,16 @@
 // Places that must be earned (data/zones.js `opens`): the town needs a few days and a Sit, the Moonlit Circus opens once
-// Pierrot is a good friend, the bakery hires after the goose scene, the Noodle Bar only opens in the evening. One answer for the way in (scenes/roomExits.js), the Map card and pin and the Friends' places:
+// Pierrot is a good friend, the bakery hires after the goose scene, the Noodle Bar only opens in the evening, a friend's own place opens with their 6-heart quest. One answer for the way in (scenes/roomExits.js), the Map card and pin and the Friends' places:
 // is it open, and what does it say while it is shut.
 import { ROOMS } from '../data/rooms.js';
 import { state } from '../core/state.js';
-import { heartsOf } from '../data/visitors.js';
+import { VISITORS, heartsOf } from '../data/visitors.js';
+import { questDone } from './guests.js';
 import { skills } from './skills.js';
 
 const has = {
   place: (id) => places.open(id),   // the circus approaches open with the Tent Gate
   friend: (f) => heartsOf(state.friends[f.id]?.points || 0) >= f.hearts,   // only looks: friends.of() would start a record
+  quest: (id) => Object.keys(VISITORS).some((who) => questDone(who, id)),
   day: (d) => state.clock.day >= d,
   skill: (s) => skills.meets(s),
   stars: (n) => state.bakery.stars >= n,

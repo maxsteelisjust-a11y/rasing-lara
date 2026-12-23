@@ -1,5 +1,8 @@
 // Journal pages (ui/journal.js): Lara's profile (with her skills), the Skills page, the Cards page (ui/cardsPage.js), the
 // Collection (plush dolls, toys, recipes, accessories, finds) The Diary page lives in notes.js, Settings in settings.js.
+import { REEL } from '../data/bloopers.js';
+import { filmStrip, reelCount } from './reel.js';
+import { places } from '../systems/places.js';
 import { NEXT } from '../data/nextSteps.js';
 import { nextSteps } from '../systems/nextSteps.js';
 import { state } from '../core/state.js';
@@ -73,6 +76,7 @@ function collectionPage(el) {
     }).join('')}</div>
     <h3>👗 Accessories <span class="hint">${acc.length} of ${liveIds(ACCESSORIES).length}</span></h3>
     <div class="grid">${acc.map((id) => card(ACCESSORIES[id].img, ACCESSORIES[id].name)).join('')}</div>
+    ${state.reel.got.length || places.open('glitch_studio') ? `<h3>🎞️ ${REEL.title} <span class="hint">${reelCount()} · ${REEL.locked}</span></h3>${filmStrip()}` : ''}
     <h3>🌱 Finds <span class="hint">dug up in the park</span></h3>
     ${finds.length ? `<div class="grid">${finds.map((id) => `<div class="item"><img src="${url(FINDS[id].img)}" alt="" loading="lazy"><small>${FINDS[id].name}</small><i class="count">×${state.bag.finds[id]}</i></div>`).join('')}</div>`
       : '<div class="scrap soon small"><p>Seeds and little treasures Lara digs up show here. Cards live on the Cards page.</p></div>'}`;

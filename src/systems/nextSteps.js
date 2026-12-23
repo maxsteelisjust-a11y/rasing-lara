@@ -21,6 +21,7 @@ const is = {   // one per NEXT_RULES
   open: (place) => places.open(place),
   cup: (id) => Object.keys(state.cups).some((skill) => cups.won(skill, id)),
   puppets: (n) => state.puppets.count >= n,
+  bloopers: (n) => state.reel.got.length >= n,
   close: (yes) => bigScenes.asking() === yes,
   big: (yes) => bigScenes.any() === yes,
   quest: ([who, n]) => (state.friends[who]?.quest || 0) >= n,

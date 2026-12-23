@@ -9,7 +9,7 @@ import { CLOSE_QUESTS } from '../data/closeFriends.js';
 import { VISITORS, heartsOf } from '../data/visitors.js';
 import { ECONOMY } from '../data/economy.js';
 import { friends } from './friends.js';
-import { guests } from './guests.js';
+import { guests, questDone } from './guests.js';
 import { wallet } from './wallet.js';
 
 const closeIds = Object.values(CLOSE_QUESTS).map((q) => q.id);
@@ -18,10 +18,7 @@ export const bigScenes = {
   init() { bus.on('quest:done', ({ quest }) => { if (closeIds.includes(quest)) state.stories.day = state.clock.day; }); },
 
   /** Is this friend's 6-heart quest done? */
-  close(who) {
-    const at = VISITORS[who]?.quests?.findIndex((q) => q.id === CLOSE_QUESTS[who]?.id) ?? -1;
-    return at >= 0 && (state.friends[who]?.quest || 0) > at;
-  },
+  close: (who) => questDone(who, CLOSE_QUESTS[who]?.id),
   seen: (id) => state.stories.seen.includes(id),
   /** A friend's next scene in order, whatever it still waits for (null = both played). */
   next(who) { return Object.keys(BIG_SCENES).filter((id) => BIG_SCENES[id].who === who && !this.seen(id)).sort((a, b) => BIG_SCENES[a].hearts - BIG_SCENES[b].hearts)[0] || null; },

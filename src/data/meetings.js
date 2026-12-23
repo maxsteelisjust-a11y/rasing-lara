@@ -44,10 +44,10 @@ import { SKILLS } from './skills.js';
 import { CLOSE_SCENES } from './closeScenes.js';
 
 export const HOMES = {
-  gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: null, note: 'deep in the woods, later' },
+  gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: 'gojo_academy', spot: [390, 1130] },
   prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [560, 960] },   // by the right cherry tree
-  lara_live:      { name: 'Lara Live studio', icon: '📺', zone: null, note: 'a TV-set place, later' },
-  glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: null, note: 'a studio of glowing screens, later' },
+  lara_live:      { name: 'Lara Live studio', icon: '📺', zone: 'lara_live', spot: [420, 1130] },
+  glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: 'glitch_studio', spot: [330, 1130] },
   grinch_cave:    { name: 'Grinch’s cave', icon: '⛰️', zone: null, note: 'a cave above the town, later' },
   moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: 'circus_gate', spot: [360, 900] },   // opens with Pierrot's 2nd heart (data/zones.js `opens`)
 };
