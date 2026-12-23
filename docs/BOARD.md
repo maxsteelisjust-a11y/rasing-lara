@@ -3,10 +3,12 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [ ] Friends update, step A: heart quests and scenes 6 / 8 / 10 for the seven friends, closer talk, Mahito's and Vox's activity (owner 23 Dec 2026) — docs/FRIENDS_PLAN.md §2 and §3. No art needed.
+- [ ] [ ] Friends update, step B: Gojo's academy, Lara Live studio, SMG4's Edit Bay — docs/FRIENDS_PLAN.md §4, after step A and Astra's pictures.
 - [x] [Claude] Circus growth: Willow Bridge and Lantern Lane (owner 23 Dec 2026) — DONE 23 Dec 2026 — circus scenes 1 and 2 from Astra's portrait pictures, Park → Willow Bridge → Lantern Lane → Tent Gate, Jump 3 stepping stones — DESIGN 7.2.
 - [x] [Astra] Moonlit Circus approach portrait backgrounds — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/moonlit_circus_approaches/`: 1080×2400 warm evening Willow Bridge + Lantern Lane with connected centre path into existing Circus Gate. Claude to process; older square sources are references only.
 - [x] [Claude] Playthrough decisions (owner 23 Dec 2026): card lesson day 2 + tent from day 4, a day-8 visitor quest, one Noodle-Bar-only shift, no plush prizes in new games, Track question hidden — docs/PLAYTHROUGH.md "For you to decide". Egg waits for the growing-up update. DONE 23 Dec 2026.
-- [ ] Growing-up update: must include the egg at the start of a new game (owner 23 Dec 2026) — DESIGN §3.
+- [ ] LATER, parked by the owner 23 Dec 2026 — Growing-up update: must include the egg at the start of a new game (owner 23 Dec 2026) — DESIGN §3.
 - [x] [Claude] Full playthrough from a new save (owner 23 Dec 2026) — DONE 23 Dec 2026: egg to Noodle Bar and circus, fix clear bugs and missing hints, no price, reward or unlock changes — writes docs/PLAYTHROUGH.md.
 - [x] [Claude] Pierrot's puppet stories (owner 23 Dec 2026) — DONE 23 Dec 2026: 5 short shows at the circus after his puppet quest, one a game day — CHARACTERS §6, DESIGN §7.2.
 - [x] [Claude] Town T5: the Noodle Bar (owner 23 Dec 2026) — DONE 23 Dec 2026 — evening job 18:00–21:00 from 4 bakery stars, shared shift engine, shared 3 paid shifts a day, Astra's `noodle_bar` art + spoon-free mixing bowl — docs/TOWN_PLAN.md §5, §7, §8, §13.

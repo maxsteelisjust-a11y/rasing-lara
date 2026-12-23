@@ -45,7 +45,9 @@ Christmas is built and switched off.
    **Now:** owner play test on the phone before anything else.
 3. **Friendship update (owner chose it 23 Dec):** better story, friends and quests, plus the missing friends' places.
    Gap found: heart scenes stop at 4 (Gojo 6) though hearts go to 10; ladders for 6/8/10 are written in CHARACTERS. Places still "later" in `HOMES`: Gojo's academy, Lara Live studio, SMG4's Edit Bay (Mahito's burrow is only a hole in the park; inside = maybe after).
-   a. Astra (prompt given 23 Dec): 4 pictures: academy day + night, Lara Live, Edit Bay. b. Code: heart scenes 6/8/10 + one story quest each (WAITING for the owner's yes to the plan: 6 = invite + place opens, 8 = quiet moment, 10 = finale). c. Code: the three places. d. Astra then Code: costumes + house pieces (DESIGN 18.3, 18.4), then movie night (18.6).
+   **The plan is docs/FRIENDS_PLAN.md** (owner 23 Dec: "you are in charge, do what makes sense, don't do too much"; true to character, crude and sweary where it lands, never forced).
+   a. Astra (prompt given 23 Dec): 4 pictures: academy day + night, Lara Live, Edit Bay. b. Code step A (prompt given 23 Dec, Sonnet High): stories, no art. c. Code step B: the three places. d. Costumes + house pieces (18.3, 18.4), then movie night (18.6).
+   No brand-new friend until the seven are finished. The Grinch + Max are nearly done but off; ask before bringing them up beyond a line.
 4. **Growing up is parked** (owner, 23 Dec: too big, could mess with the game). Do not push it.
 Later: approved extras (DESIGN 18, art first), garden, trails, sound, APK.
 
