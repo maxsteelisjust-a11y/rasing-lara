@@ -34,7 +34,7 @@ Joke: he turned her rubber duck into three and lost count. The prank gets him.
 - Need: find 3 ducks in the park (picture: the rubber duck toy). Scene: he steps back to admire them, onto a fourth. SQUEAK. He falls over.
 - Done: "[surprised] Oh! So THAT'S what it feels like!" / "Being the toy. Awful. Do it again." No apology, only delight. The extra ducks pop and are gone; her own duck stays hers.
 - **8:** "I could change you, you know. One little squeeze." / "I looked for the bit to fix." / "[annoyed] There isn't one. It's very irritating."
-- **10:** he holds out his hand, stops, puts it behind his back. "I decided not to reshape you. Do you know how rare that is?" / "Everyone else is clay. You're just… Lara." / "Ugh. Horrible feeling. Come back tomorrow."
+- **10:** he holds out his hand, stops, puts it behind his back. "I decided not to reshape you." / "Do you know how rare that is?" / "Everyone else is clay. You're just… Lara." / "Ugh. Horrible feeling. Come back tomorrow."
 - **His activity, "Follow the string"** (once a day, his play button): he ties an invisible string to someone and Lara sniffs out who is on the end. The existing **trace** mechanic, three strings, each more tangled. At the end: Daddy's sock, the goose, or Mahito himself. "Everyone has strings, little one. Pull that one."
 
 ### Vox · quest "Dead air" (6 ♥)
@@ -44,7 +44,7 @@ Joke: the biggest show on earth has one viewer, and she is asleep on the sofa.
 - Done: "[annoyed] That was a technical rehearsal. Nobody saw a damn thing." / "You stayed on my channel, darling. Good taste. That's all."
 - **8:** the lights go off after a show. "They always leave when the lights go off." / "You didn't. Is something wrong with you?" / "Don't answer. Stay. Free of charge. I never say that."
 - **10:** a duet. He steps out of the light and gives it to her: she howls, he keeps time. "Ladies and gentlemen… Lara. And, fine, featuring Vox." / "That's second billing. I've never said that out loud." / "Ahem. Bzzt. There's dust in my circuits."
-- **His activity, "Lara Live"** (once a day, his play button): three cues on air, Sit, Paw and Spin. The existing **ring** mechanic; hits push a big "RATINGS" number up, misses make him glitch. The end line depends on the stars: "Record ratings! I'm a genius." / "Decent. For daytime." / "We'll blame the weather, darling."
+- **His activity, "Lara Live"** (once a day, his play button): three cues on air, Sit, Paw and Howl (poses she has). The existing **ring** mechanic; hits push a big "RATINGS" number up, misses make him glitch. The end line depends on the stars: "Record ratings! I'm a genius." / "Decent. For daytime." / "We'll blame the weather, darling."
 
 ### Pierrot · quest "Under one moon" (6 ♥)
 Joke: he plans the perfect evening alone with her. The moon keeps watching, so he is jealous of it.
