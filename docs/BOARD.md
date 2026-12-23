@@ -3,7 +3,8 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Bedroom repaint — CLAIMED 23 Dec 2026 (owner): matching 1080×2400 day/night bedroom, painted wardrobe and bedside table, movable bed/rug/lamp/bowls/basket/presents at specified spots; rough layout then day and night approval. Also 7 small pastel lounge trophies. Stage `assets/incoming/bedroom_repaint/` after approval — docs/REFINE_PLAN.md §3 and docs/ART_WISHLIST.md.
+- [ ] [Astra] Bedroom repaint — CLAIMED 23 Dec 2026, REVISED owner brief: dream bedroom with fixed deep open den, separate front rose-gold bars/drapes overlay, wardrobe, moon lamp, toy chest and feeding stand; bed/rug/bowls/wall picture/presents remain loose. New rough layout approval before painting; 1080×2400 day/night. Stage `assets/incoming/bedroom_repaint/` after approval — docs/REFINE_PLAN.md §3.
+- [x] [Astra] Small lounge trophies — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: 7 transparent 256×256 pastel cups and circus medals in `assets/incoming/lounge_trophies/`, shelf placement README; Claude to process.
 - [x] [Claude] DONE 23 Dec 2026. Lounge overhaul (owner 23 Dec 2026): Astra's repaint in, painted sofa / TV / fireplace / shelves alive, trophies and friends' photos, rug slot, Lara lives in the room — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 2, the rest of the house: bedroom, kitchen, bathroom, one at a time (owner picks the next room; painting first) — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 3: friends come to the house — docs/REFINE_PLAN.md §4.

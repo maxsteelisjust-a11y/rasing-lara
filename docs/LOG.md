@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Seven small lounge trophies
+Did: owner approved the four pastel show cups and three circus medal designs and asked to upload them separately. Staged seven 256×256 RGBA WebPs in `assets/incoming/lounge_trophies/` with shelf README; ticked trophy board/wishlist and updated inbox. Bedroom brief revised to deep built-in dream den with separate front overlay, moon lamp, fixed toy chest and feeding stand; bedroom stays claimed and no bedroom art staged.
+Tested: checked transparency, size, and static placement on the actual lounge shelf; not tested in-game.
+For Claude: trophy source order Manners, Come, Jump, Dig (upper shelf), Ticket, Big Top, Starlit Gala (lower shelf); reuse existing earned awards without changing rewards or saves. Code and manifest untouched.
+Art needed: revised bedroom rough layout approval before painting.
+
 ## 2026-12-23 · Claude · Lounge overhaul (Refine step 2, first room)
 Did: Astra's repaint is the lounge. Everything painted can be tapped: sofa (she hops up for a cuddle), TV (nine short silly shows; Vox uses the new screen picture), fireplace (evening nap), window, left shelf (cups she won), frames (her two closest friends), binder. She does the first four alone too, and picks the ones Daddy uses most. New rug slot with the carpets Daddy already has. The loose sofa, TV and shelf binder are gone.
 Decided: the right small shelf stays empty until the keepsakes. By the fire she naps beside the tree while it is up. Two fairy-light strands (over the curtain, along the sill), because one across the top slid under the top bar. A loose piece may cover up to half of a painted one. House overhaul is now step 2 of the refine plan; friends visiting, tricks and habits, keepsakes follow.

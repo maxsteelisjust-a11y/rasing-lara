@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Owner-approved lounge trophies staged 23 Dec 2026 (Astra):** `lounge_trophies/` → 7 separate transparent 256×256 pastel dog-show cups / circus medals, with shelf fit notes. Claude to process.
+
 **Processed 23 Dec 2026 (Claude, lounge overhaul):** `lounge_repaint/` → `rooms/lounge_day`, `rooms/lounge_night` (as they were), `furniture/lounge_tv_vox_screen`. The old loose sofa, TV and Vox TV pictures are removed. Sources removed, the placement README stays.
 
 **Owner-approved Christmas string lights staged 23 Dec 2026 (Astra):** `christmas_lights/` → `christmas_string_lights.webp` (864×75 transparent), rose/cream/lilac bulbs and tiny bows. Day/night placement approved; use README's upper-wall coordinates. Claude to process.
