@@ -3,6 +3,8 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Claude] Full playthrough from a new save (owner 23 Dec 2026): egg to Noodle Bar and circus, fix clear bugs and missing hints, no price, reward or unlock changes — writes docs/PLAYTHROUGH.md.
+- [ ] [Claude] Pierrot's puppet stories (owner 23 Dec 2026): 5 short shows at the circus after his puppet quest, one a game day — CHARACTERS §6, DESIGN §7.2.
 - [x] [Claude] Town T5: the Noodle Bar (owner 23 Dec 2026) — DONE 23 Dec 2026 — evening job 18:00–21:00 from 4 bakery stars, shared shift engine, shared 3 paid shifts a day, Astra's `noodle_bar` art + spoon-free mixing bowl — docs/TOWN_PLAN.md §5, §7, §8, §13.
 - [x] [Astra] Noodle Bar art + empty mixing bowl — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/noodle_bar/`: warm evening 1080×2400 interior, hanging noodle lantern sign, three order bases, four toppings and spoon-free mixing bowl. Claude to process.
 - [x] [Claude] Minigame clarity (owner 23 Dec 2026) — DONE 23 Dec 2026: bold code-drawn rings, traces, gauges and speed guide, clear hit and miss, Astra's `minigame_ui` art in; bakery touches, cups and circus acts too, card battles untouched. Timing, scoring and rewards stay the same — docs/MINIGAMES.md.
