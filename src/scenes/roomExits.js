@@ -19,6 +19,19 @@ const ZONE = 80;          // open rooms: pointing this far in from the floor edg
 const DOOR_PAD = 36;      // doorways can be tapped this far outside the painted door
 const STEP_IN = 110;      // how far she walks into a room after coming in
 
+/** The little rounded label of a sign, centred on 0,0 (also the stepping stones' sign, scenes/creek.js). `fit` redraws it for new words. */
+export function signPill(sc, label) {
+  const t = sc.add.text(0, 0, label, { fontFamily: FONT, fontSize: '19px', fontStyle: 'bold', color: '#7a3b66' }).setOrigin(0.5);
+  const bg = sc.add.graphics();
+  const fit = (words = label) => {
+    t.setText(words);
+    bg.clear().fillStyle(0xfff7fb, 0.88).fillRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17)
+      .lineStyle(2, 0xe8b8d2, 1).strokeRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17);
+  };
+  fit();
+  return { t, bg, fit };
+}
+
 export class RoomExits {
   constructor(room) {
     this.room = room;
@@ -64,9 +77,7 @@ export class RoomExits {
     const sc = this.room, f = sc.room.floor, side = sideOf(name);
     const label = side < 0 ? `‹ ${ex.label}` : side > 0 ? `${ex.label} ›` : ex.label;
     const at = ex.sign ? { x: ex.sign[0], y: ex.sign[1] } : ex.door ? { x: ex.door.x, y: ex.door.y + ex.door.h * 0.18 } : { x: side < 0 ? f.left + 34 : f.right - 34, y: f.top + (f.bottom - f.top) * 0.42 };
-    const t = sc.add.text(0, 0, label, { fontFamily: FONT, fontSize: '19px', fontStyle: 'bold', color: '#7a3b66' }).setOrigin(0.5);
-    const bg = sc.add.graphics().fillStyle(0xfff7fb, 0.88).fillRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17)
-      .lineStyle(2, 0xe8b8d2, 1).strokeRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17);
+    const { t, bg } = signPill(sc, label);
     // A soft pulsing glow behind the label, and for edge exits a chevron that drifts toward the way out.
     const glow = sc.add.image(0, 0, 'glow-big').setTint(0xffd6ec).setBlendMode(Phaser.BlendModes.ADD).setScale((t.width + 60) / 128, 0.45).setAlpha(0.45);
     sc.tweens.add({ targets: glow, scaleX: glow.scaleX * EXITS.pulse[1], scaleY: glow.scaleY * EXITS.pulse[1], alpha: 0.85, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
@@ -102,7 +113,7 @@ export class RoomExits {
   /** Daddy tapped a sign or doorway: she trots there and through. */
   walkOut(name) {
     const b = this.room.brain;
-    if (b.sleeping) return;
+    if (b.sleeping || b.hopping) return;
     const p = this.spotFor(name);
     b.command(p);
     this.room.tapMark(p);

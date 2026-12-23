@@ -302,14 +302,19 @@ silly); every meeting gives a small reward and a first heart; the first meeting 
 
 ### 7.2 The Moonlit Circus (zone idea from owner's mockup, 20 Dec 2026)
 A magical place found by following a trail from the park, **always warm evening** (one lighting, so it needs no day/night
-art pair). Four scenes in a chain: (1) **Willow Bridge**: a stream with stepping stones, a gate needing **Jump 3** or the
-bridge (tutorial for skill gates), (2) **Lantern Lane**: a vendor cart (premium shop items) and a path to the tent,
+art pair). Four scenes in a chain, walkable both ways: (1) **Willow Bridge**: a stream Lara cannot walk in, crossed by the wooden
+bridge (always) or by the stepping stones (need **Jump 3**; this teaches skill gates), (2) **Lantern Lane**: a path to the tent,
+decoration only (the cart and the lantern are scenery: shops belong to the town),
 (3) **Tent Gate**: the entrance and Pierrot's greeting spot, (4) **The Stage**: the **Performance cups** and the circus
 minigames with Pomni and Jax, plus Pierrot's puppet stories. Art uses the owner's approved circus-specific wine-red/burgundy and antique gold reference: cool moonlit violet shadows,
 warm amber lantern pools, focused stage spotlights, and rich pixel-storybook detail. The earlier pastel restyle is superseded;
 this is a cosy theatrical night setting, not a dark/gothic theme. The scenes flow into one another (owner's numbering 1 to 4), so the zone can **grow in three sizes**: **small = 3 + 4** (Tent Gate and Stage;
-enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (adds Lantern Lane and its shop cart), **full = 1 + 2 + 3 + 4**
+enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (adds Lantern Lane), **full = 1 + 2 + 3 + 4**
 (adds the Willow Bridge approach with its skill gate). Build small first. Phase: after E5 (cups) and once Pierrot's meeting is built.
+**Built (full, 23 Dec 2026):** `circus_willow_bridge` + `circus_lantern_lane` in `data/zones.js`, one warm evening picture each. The park's Circus way now
+arrives at Willow Bridge; the three open together (`opens: { place: 'circus_gate' }`), so an open circus stays open. The water: `creek` in the zone, walked round by `core/walk.js`
+(a tap in it lands on the nearest bank; walking across goes over the bridge). The stones: `creek.stones` (`scenes/creek.js`): a sign, a hint the first time Daddy arrives,
+a tap that hops her over at Jump 3. Nothing is paid for it. The Map's friends' pin still jumps straight to the Tent Gate. Test `tools/test_creek.mjs`.
 **Built (small, 21 Dec 2026):** `circus_gate` + `circus_stage` in `data/zones.js` (fixed warm lighting `sky`, no day/night pair, `map: false`). It **opens when Pierrot has 2 hearts**, from game day 4 at the earliest
 (`opens` in the zone data, `systems/places.js`): a "🎪 Circus" sign appears in the park, the Map pin says what is missing until then. Pomni + Jax are met at the Tent Gate
 (`pomni_jax` in `data/meetings.js`: a quiet moon trail to coax Pomni out, Jax dropping off the tent roof) and visit it 17-22h. The Stage hosts the **circus cups**
@@ -482,7 +487,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 | **2 Care loop** | feeding, bowls, bath, brushing, kitchen + cooking, rooms and decorating | ✔ done. **Still to do:** potty, sleep via the lamp, petting zones, sickness/conditions, egg hatch + ages, daily wish |
 | **3 Skills** | training framework, Sit/Wait/Paw, Come, Jump | ✔ done (Track, Agility, Dig levels, Swim, Performance later) |
 | **4 Park & visitors** | park, dig spots + card collecting, visitor system, meeting events, seven visitors with poses and head icons (the Grinch and Max join later, so nine) | ✔ done, incl. E5 dog-show cups (Pomni + Jax wait for the circus) |
-| **4b Moonlit Circus** | small zone (Tent Gate + Stage), Pomni + Jax meeting, circus cups ✔ built (21 Dec 2026); circus minigames with Pomni + Jax ✔ and Pierrot's puppet stories ✔ built (23 Dec 2026); Lantern Lane + Willow Bridge later | small ✔ done, rest later |
+| **4b Moonlit Circus** | small zone (Tent Gate + Stage), Pomni + Jax meeting, circus cups ✔ built (21 Dec 2026); circus minigames with Pomni + Jax ✔, Pierrot's puppet stories ✔, Willow Bridge + Lantern Lane ✔ built (23 Dec 2026) | done ✔ |
 | **4c Living world** | park animals as friends, visitor costumes + decorations, group events (DESIGN 18) | approved, after the circus |
 | **5 Card duels** | B1 duel engine, B2 AI + practice with Gojo, wild duels and cups (B3 packs need the town) | after the circus |
 | **6 Garden & cooking** | crops, tools, recipes; house upgrades (attic, library nook, balcony garden, DESIGN 18.1) | planned |

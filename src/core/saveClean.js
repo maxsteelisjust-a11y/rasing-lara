@@ -106,6 +106,7 @@ export function sanitize() {
   nb.shifts = Number.isFinite(nb.shifts) ? Math.max(0, Math.floor(nb.shifts)) : 0;
   for (const k of ['day', 'today']) nb[k] = Number.isFinite(nb[k]) ? Math.max(0, Math.floor(nb[k])) : 0;
   if (!Array.isArray(state.unlocked.rooms)) state.unlocked.rooms = ['bedroom'];
+  state.skillHint = state.skillHint === true;
   nb.last = (Array.isArray(nb.last) ? nb.last : []).filter((id) => FOLK[id]);
   if (!NOODLE_BAR.pieces[nb.special.id]) nb.special = { day: 0, id: null, berry: false };
   for (const k of ['noted', 'told']) nb.sign[k] = nb.sign[k] === true;

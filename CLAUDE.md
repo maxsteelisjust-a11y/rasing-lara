@@ -41,7 +41,7 @@ Full design lives in DESIGN.md — read only the section you need. The town and 
 ```
 index.html            loads lib + src/main.js, holds UI overlay root
 src/main.js           boots Phaser, registers scenes
-src/core/             state, save (+ saveClean = repairs a loaded save), clock (day/night), event bus, asset loader, scene manager, content (the `off` switch + item `uses`, see docs/CONTENT_RULES.md), layout (room safe-zone geometry for the checker, docs/ROOM_LAYOUT.md), random (weighted luck)
+src/core/             state, save (+ saveClean = repairs a loaded save), clock (day/night), event bus, asset loader, scene manager, walk (dry ground round water), content (the `off` switch + item `uses`, see docs/CONTENT_RULES.md), layout (room safe-zone geometry for the checker, docs/ROOM_LAYOUT.md), random (weighted luck)
 src/systems/          seasons (today's season, data/seasons.js: the one Christmas switch), needs, decor (furniture per slot), wallet (coins), nextSteps (the Journal's What next? hints, data/nextSteps.js), fridge, cooking, bowls, care (bath/brush),
                       rewards (star bonus for care minigames), skills (XP, levels, gates, training), cards (owned, new,
                       spares, trading), packs (Friend Packs), dig (crack per zone, loot rolls, starter chest), friends (hearts, quests), meetings
@@ -52,7 +52,7 @@ src/scenes/           Boot (loading), Room (every home room, from data/rooms.js;
                       next room slides in) + roomCamera, roomInput (touch), roomProps (furniture in slots),
                       roomBackdrop (shell, lanterns, particles), roomExits (doors/edges), roomLamp, roomBedtime (lights out) + dreamBubble, roomBowls, roomPotty (potty trip + oops),
                       roomCare (eating, fridge door, stove, after-bath), plushShelf, needBubble (low need by Lara),
-                      digSpots (sparkle crack outside), digAction (tap-to-dig), visitors (friends in a zone),
+                      digSpots (sparkle crack outside), creek (Willow Bridge's stepping stones), digAction (tap-to-dig), visitors (friends in a zone),
                       meetingScene + sceneProps (meeting and quest scenes), questItems (lost things to find), shopFloor + shopGags (any job's counter, customers, goose), townSigns (stars on the street) + helpPaper (Help wanted) + noodleLantern (the way into the Noodle Bar), townShops (the two shop windows + markers), strollers (customers walking past in town); the Moonlit Circus (Tent Gate + Stage)
                       the Town street, the bakery and the Noodle Bar are room-shaped zones in data/zones.js; Trails… get their own scene later
 src/minigames/        shared minigame engine (overlay scene), rating, feedback kit, look (colours + bold lines), stageWindow (frame, background, progress bar), stageLara (her spots, face, reactions), ringPlan (ring sizes, pure), mechanics/ (ring, stir, rub,
@@ -74,6 +74,7 @@ tools/test_bakery.mjs   bakery rules + money table test, plain Node: `node tools
 tools/test_noodle.mjs   Noodle Bar (opening, hours, shared shifts, same pay), plain Node: `node tools/test_noodle.mjs`
 tools/test_shops.mjs    town shop rules (no repeats, owned never, hold, nothing before earned), plain Node: `node tools/test_shops.mjs`
 tools/test_acts.mjs     circus acts (locks, paid shows, fairness, money against the bakery), plain Node: `node tools/test_acts.mjs`
+tools/test_creek.mjs    Willow Bridge water and bridge walk, stepping stones, the circus chain both ways + opening, plain Node: `node tools/test_creek.mjs`
 tools/test_puppets.mjs  Pierrot's puppet stories (one a day, silent on stage), plain Node: `node tools/test_puppets.mjs`
 tools/test_minigames.mjs  rings (meet exactly, inside the window, off her face), lines on her fur, tuned numbers unchanged, plain Node: `node tools/test_minigames.mjs`
 tools/check_fit.py      every wearable on every pose: painted bow hidden, eyes + ear bows clear (marks in tools/lara_marks.json)
@@ -102,8 +103,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Full town and circus (22 Dec 2026, Claude): 17 floor props (`assets/scenery/`, `scenery` in data/zones.js), camera closer and far end bigger in the town and circus, Lara walks + runs 30% faster,
-  parody customers stroll in town (`scenes/strollers.js`, `STROLL` in data/townsfolk.js, not tappable). New meeting step `look` (camera looks up, used for Jax on the roof). Fill rule in docs/ROOM_LAYOUT.md. Tested 360x820 + 412x880, not yet on the real phone.
 - Visitor size (22 Dec 2026, Claude): the seven now stand 15% over their first size (the 35% was too big; camera, depth, speed, props kept). Journal → Settings → **Visitor size (test)**, original to +35%: `VISITORS.size` in `data/roomFit.js`,
   data sizes are the first ones again, Grinch + Max `fixedSize`. The safe-zone check uses +35%. Save **v27**. Tested 360x820 + 412x880, not yet on the real phone. When the owner picks a number, lock it in and remove the slider.
 - Town T4 (22 Dec 2026, Claude): the visitors' **bakery twists** (`data/regulars.js`, `ui/shiftTwists.js`), 3 new surprises, **all visitor quests** (needs `serve`, `great`, `clean`, `goose`, `craft`, `visit`; `gate`), the **Goose Attack** card,
@@ -121,5 +120,7 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   After any change run `node tools/test_puppets.mjs`. Save **v31**. Tested 360x820 + 412x880, not yet on the real phone.
 - Playthrough decisions (23 Dec 2026, Claude): Gojo's card lesson from day 2 (`LESSON.day`); the circus tent from day 4 (a place that has appeared stays, `state.unlocked.rooms`); Pomni's quest "Looking for the exit" from day 8
   (quest gate `day`); once the Noodle Bar hires, one of the 3 shifts is only for it (`keeps` in data/noodleBar.js); new games don't own the three plush prizes. Egg: waits for the growing-up update. Save **v32**. Tested 360x820 + 412x880, not yet on the real phone.
-- Next: the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged).
+- Circus growth (23 Dec 2026, Claude): the circus is now Park ⇄ **Willow Bridge** ⇄ **Lantern Lane** ⇄ Tent Gate. Water is not walkable (`creek` in data/zones.js, `core/walk.js`); stepping stones hop at Jump 3 with a one-time skill gate hint (`scenes/creek.js`).
+  Lantern Lane is decoration only. All three open with the gate (`opens: { place }`). Save **v33**. Run `node tools/test_creek.mjs` after circus zone changes. Tested 360x820 + 412x880, not yet on the real phone.
+- Next: the approved extras in DESIGN §18 (art first).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

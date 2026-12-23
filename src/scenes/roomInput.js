@@ -91,7 +91,7 @@ export class RoomInput {
   }
 
   hush() {
-    if (this.room.time.now - this.hushAt < 4000) return;
+    if (!this.room.brain.sleeping || this.room.time.now - this.hushAt < 4000) return;   // mid-hop she just finishes it
     this.hushAt = this.room.time.now;
     toast('Shh… Lara is sleeping 💤 Tap her to wake her up', 2600);
   }

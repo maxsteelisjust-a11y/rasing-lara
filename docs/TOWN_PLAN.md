@@ -215,7 +215,6 @@ New quest needs: `find`, `serve`, `craft`, `shifts`, plus `hearts` as a gate. Th
 | Trails | rare ingredients and rare finds for reshaping |
 | House upgrades | plans and paint at the Bow Shop |
 | Sickness | a small clinic window |
-| Circus growth | Lantern Lane's cart uses the Bow Shop code |
 | New jobs | Noodle Bar, flower shop, Vox's studio: one Help wanted sign each |
 
 **Dropped:** the town Arena. Cups already live in the park and the circus, so it would be the same thing twice.

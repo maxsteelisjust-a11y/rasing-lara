@@ -118,3 +118,5 @@
   patched out (`assets/bare/`, `tools/make_bare.py`); after any anchor or fit change run `python3 tools/check_fit.py`. Save **v26**. Tested 360x820 + 412x880, not yet on the real phone.
 - Visitors 35% bigger (22 Dec 2026, Claude): all seven (Grinch + Max unchanged). Park re-laid for them (spots, training corner, dig spots), meeting scenes re-blocked so Lara stands beside, never in front;
   talk and play distances now come from the picture's width (`besideGap` in scenes/visitors.js); the talk panel moves to the top when the visitor stands low. Grinch + Max now come 22:00–24:00. Tested 360x820 + 412x880, not yet on the real phone.
+- Full town and circus (22 Dec 2026, Claude): 17 floor props (`assets/scenery/`, `scenery` in data/zones.js), camera closer and far end bigger in the town and circus, Lara walks + runs 30% faster,
+  parody customers stroll in town (`scenes/strollers.js`, `STROLL` in data/townsfolk.js, not tappable). New meeting step `look` (camera looks up, used for Jax on the roof). Fill rule in docs/ROOM_LAYOUT.md. Tested 360x820 + 412x880, not yet on the real phone.

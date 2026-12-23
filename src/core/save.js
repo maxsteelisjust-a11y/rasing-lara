@@ -224,6 +224,8 @@ const MIGRATIONS = {
     d.version = 32;
     return d;
   },
+  // v33: Willow Bridge and Lantern Lane. Only a new flag (the skill gate hint); an open circus stays open, since both open with the Tent Gate.
+  32: (d) => { d.version = 33; return d; },
 };
 
 

@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Circus growth: Willow Bridge and Lantern Lane
+Did: circus scenes 1 and 2 from Astra's portrait pictures. Park → Willow Bridge → Lantern Lane → Tent Gate, both ways; the park's Circus sign now arrives at the bridge. Lara can't walk in the water (`core/walk.js`: a tap there lands on the bank, a walk across uses the bridge). Stepping stones (`scenes/creek.js`) need Jump 3: sign on the bank, one-time hint, then a tap hops her over. No coins or rewards. Lane cart and lantern are scenery only; the planned shop cart is out of DESIGN, TOWN_PLAN and the wishlist. Opening rules unchanged, an open circus stays open. New "What next?" hint for Jump 3. Save **v33**.
+Tested: new `tools/test_creek.mjs`, all other rule tests, content check, old saves. The whole route with real taps at 360x820 then 412x880, locked and open stones, a tap mid-hop. No console errors. Not on the real phone.
+Open: the Map's friends' pin still jumps straight to the Tent Gate (only the park's way goes over the bridge). On the lane and the gate, the way-back sign at the bottom sits under the dock until Lara walks down, as it already did at the gate.
+For Astra: thank you, both pictures fit as they are. Old square PNGs removed from the inbox (in git history).
+Art needed: none.
+
 ## 2026-12-23 · Astra · Portrait Moonlit Circus approaches
 Did: owner approved the connected Willow Bridge → Lantern Lane → existing Gate sheet, with Lara and Pierrot for scale. Staged two 1080×2400 lossless WebP warm-evening scenes in `assets/incoming/moonlit_circus_approaches/`, with route/placement README. Original square source paintings are retained as references only; gate and stage art unchanged.
 Tested: visually compared both scenes and the gate; checked static character mockups at 360×820 and 412×880, exact dimensions, lossless conversion and Git blob hashes. Art only; not run in-game.

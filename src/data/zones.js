@@ -8,7 +8,9 @@
 //   exits: left / right as in rooms.js; `down` = a sign at the bottom edge, tap only (sign = where it floats, spot = where
 //     she stands). `gate` = { skill, level, later } from data/skills.js: shut until Lara has it ("Lara needs Track 2"; `later` is said instead while that skill cannot be trained yet);
 //     a place not built yet uses SOON in rooms.js.
-//   opens = a place that is shut until Daddy has earned it (systems/places.js): any of friend: { id, hearts }, day (from this game
+//   creek = water across the floor that she cannot walk in (core/walk.js): the banks' edges and the bridge's planks; creek.stones = stepping stones over it
+//     behind a skill gate (scenes/creek.js): gate, path (near bank to far bank), tap box, sign spot and words.
+//   opens = a place that is shut until Daddy has earned it (systems/places.js): any of place: id (open whenever that place is), friend: { id, hearts }, day (from this game
 //     day), skill: { skill, level }, meeting: id (that scene has played), stars: bakery stars, hours: [from, to) game minutes; text = what the way there and the Map say while it is shut (early = said instead when only the
 //     day or the hour is missing), secret = the way in stays hidden until then, appear = said once, when it first opens (ui/map.js); such a place then stays open (state.unlocked.rooms).
 //   finds = where a quest's lost things lie, per item (data/questItems.js): { flyer: [[x, y], ...] } (scenes/questItems.js).
@@ -47,13 +49,13 @@ export const ZONES = {
       { x: 470, y: 1060, poses: ['stretch', 'idle'] },      // a sunny patch of grass
       { x: 440, y: 740, poses: ['look', 'tilt'] },          // under the open arch
     ],
-    entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, circus_gate: { start: [450, 650], to: [450, 790] } },
+    entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] } },
     digs: [[450, 1350], [313, 816], [272, 934], [332, 760], [286, 1086]],   // where a sparkle crack can appear (one at a time)
     exits: {
       left:  { to: 'town', spot: [24, 700], sign: [64, 640], label: 'Town' },
       right: { to: 'meadow', spot: [696, 700], sign: [656, 640], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
       down:  { to: 'bedroom', sign: [300, 1360], spot: [300, 1430], label: '⌂ Home' },
-      circus: { to: 'circus_gate', sign: [442, 614], spot: [442, 694], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
+      circus: { to: 'circus_willow_bridge', sign: [442, 614], spot: [442, 694], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
     },
   },
 
@@ -155,8 +157,87 @@ export const ZONES = {
     },
   },
 
-  // Moonlit Circus, small zone (DESIGN §7.2): the Tent Gate and the Stage. Always warm evening (`sky` is fixed; the day and night pictures
-  // both exist, but the clock does not switch them until the director decides). Pierrot's friendship opens it; Pomni + Jax are met here (data/meetings.js) and visit in the evening.
+  // Moonlit Circus (DESIGN §7.2), a chain from the park: Willow Bridge, Lantern Lane, the Tent Gate, the Stage. Always warm evening (`sky` is fixed).
+  // The whole chain opens when the Tent Gate does (`opens: { place }`). Art: one evening picture each.
+  circus_willow_bridge: {
+    name: 'Willow Bridge', icon: '🌉', map: false,
+    day: 'rooms/circus_willow_bridge_evening', night: 'rooms/circus_willow_bridge_evening',
+    sky: { night: 0.6, tint: 0xffffff },
+    light: 0xf4dccf,
+    opens: { place: 'circus_gate', secret: true },
+    slots: {},
+    lanterns: [{ x: 521, y: 510, r: 58 }, { x: 290, y: 520, r: 36, soft: true }, { x: 430, y: 505, r: 36, soft: true }],
+    floor: { left: 40, right: 680, top: 600, bottom: 1400 },
+    depth: { top: 600, topScale: 0.6, bottom: 1400, bottomScale: 1 },
+    home: { x: 360, y: 1150 },
+    wider: 0.03,
+    ambient: { night: 'fireflies' },
+    creek: {
+      far: 692, near: 890, farX: [250, 470],     // she stays between the bridge posts, so none is ever drawn under her
+      deck: [[692, 330, 395], [826, 265, 455], [890, 248, 472]],
+      // The second way over: hop stone to stone (path = near bank, the four stones, far bank). The bridge is always there.
+      stones: {
+        gate: { skill: 'jump', level: 3 },
+        path: [[588, 894], [592, 822], [618, 787], [648, 751], [678, 720], [645, 688]],
+        tap: { x: 624, y: 772, w: 88, h: 150 },
+        sign: [592, 905],
+        text: {
+          locked: '🐾 Jump 3', open: '🌟 Hop!',
+          hint: '🌟 Skill gate: the stones need Jump 3. Train Jump in the park. The bridge is always open!',
+          ready: '🌟 Skill gate: Lara knows Jump 3, so tap the stones to hop across!',
+          blocked: 'the bridge is always open 🌉',
+          go: ['Watch me!', 'Ready… set…'],
+          says: ['I did it!', 'No splash!', 'Wheee!'],
+        },
+      },
+    },
+    favourites: [
+      { x: 365, y: 770, poses: ['look', 'tilt'] },          // on the bridge, watching the water
+      { x: 160, y: 930, poses: ['sniff'] },                 // the flowers on the bank
+      { x: 520, y: 950, poses: ['look', 'tilt'] },          // by the stepping stones
+      { x: 360, y: 1100, poses: ['idle', 'happy'] },
+    ],
+    entries: {
+      park:                { start: [360, 1480], to: [360, 1280] },
+      circus_lantern_lane: { start: [360, 620], to: [360, 665] },
+    },
+    exits: {
+      lane: { to: 'circus_lantern_lane', sign: [360, 505], spot: [360, 625], label: '🏮 Lantern Lane' },
+      down: { to: 'park', sign: [360, 1330], spot: [360, 1400], label: '⌂ Park' },
+    },
+  },
+  // Lantern Lane: scenery only (the cart and the lantern are painted; nothing to tap but the ways on and back).
+  circus_lantern_lane: {
+    name: 'Lantern Lane', icon: '🏮', map: false,
+    day: 'rooms/circus_lantern_lane_evening', night: 'rooms/circus_lantern_lane_evening',
+    sky: { night: 0.6, tint: 0xffffff },
+    light: 0xf4dccf,
+    opens: { place: 'circus_gate', secret: true },
+    slots: {},
+    lanterns: [{ x: 645, y: 488, r: 62 }, { x: 188, y: 555, r: 34, soft: true }, { x: 400, y: 450, r: 70, soft: true }],
+    floor: { left: 40, right: 680, top: 720, bottom: 1400 },
+    depth: { top: 700, topScale: 0.66, bottom: 1400, bottomScale: 1 },
+    home: { x: 360, y: 1150 },
+    wider: 0.03,
+    ambient: { night: 'fireflies' },
+    favourites: [
+      { x: 180, y: 780, poses: ['look', 'tilt'] },          // by the painted cart
+      { x: 580, y: 790, poses: ['sniff'] },                 // the flowers under the lantern
+      { x: 390, y: 760, poses: ['look', 'happy'] },         // looking at the big top
+      { x: 360, y: 1080, poses: ['idle', 'happy'] },
+    ],
+    entries: {
+      circus_willow_bridge: { start: [360, 1480], to: [360, 1280] },
+      circus_gate:          { start: [390, 720], to: [380, 850] },
+    },
+    exits: {
+      gate: { to: 'circus_gate', sign: [390, 640], spot: [390, 720], label: '🎪 Tent Gate' },
+      down: { to: 'circus_willow_bridge', sign: [360, 1330], spot: [360, 1400], label: '⌂ Bridge' },
+    },
+  },
+
+  // The Tent Gate and the Stage. Both day and night pictures exist, but the clock does not switch them until the director decides.
+  // Pierrot's friendship opens the circus; Pomni + Jax are met here (data/meetings.js) and visit in the evening.
   circus_gate: {
     name: 'Moonlit Circus', icon: '🎪', map: false,
     day: 'rooms/circus_gate_day', night: 'rooms/circus_gate_night',
@@ -184,12 +265,12 @@ export const ZONES = {
       { x: 360, y: 1000, poses: ['idle', 'happy'] },
     ],
     entries: {
-      park:         { start: [360, 1480], to: [360, 1280] },
-      circus_stage: { start: [370, 700], to: [370, 820] },
+      circus_lantern_lane: { start: [360, 1480], to: [360, 1280] },
+      circus_stage:        { start: [370, 700], to: [370, 820] },
     },
     exits: {
       stage: { to: 'circus_stage', door: { x: 370, y: 570, w: 130, h: 200 }, spot: [370, 710], label: '🎭 Stage' },
-      down:  { to: 'park', sign: [360, 1330], spot: [360, 1400], label: '⌂ Park' },
+      down:  { to: 'circus_lantern_lane', sign: [360, 1330], spot: [360, 1400], label: '⌂ Lane' },
     },
   },
   circus_stage: {

@@ -63,6 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #game canvas{display:block;touch-action:none}
 #toast{position:absolute;left:50%;bottom:calc(var(--dock-h) + 14px);transform:translate(-50%,20px);opacity:0;background:#fff7fbee;border:2px solid var(--pink);padding:9px 16px;border-radius:18px;font-weight:700;box-shadow:var(--shadow);transition:.3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;max-width:92%;text-align:center;z-index:30}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.wide{width:max-content}
 
 /* ---- bottom dock: Home, 3 zone slots, Map (fades while Daddy steers) ---- */
 #dock{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:22;display:flex;gap:2px;padding:4px;background:#fff7fbd9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid #fbd9e8aa;border-radius:24px;box-shadow:var(--shadow);transition:opacity .25s,transform .25s}

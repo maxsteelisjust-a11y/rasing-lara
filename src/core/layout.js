@@ -86,6 +86,10 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
   }
   for (const [id, s] of Object.entries(room.shops || {})) out.push({ kind: 'shop', id, box: { x0: s.x - s.w / 2, x1: s.x + s.w / 2, y0: s.y - s.h / 2, y1: s.y + s.h / 2 }, tap: true });
   if (room.lantern) { const l = room.lantern; out.push({ kind: 'shop', id: 'noodle lantern', box: { x0: l.x - l.w / 2, x1: l.x + l.w / 2, y0: l.y - l.h / 2, y1: l.y + l.h / 2 }, tap: true }); }
+  if (room.creek?.stones) {   // stepping stones and their sign: one thing to tap (scenes/creek.js)
+    const { tap: t, sign } = room.creek.stones, w = SAFE.signChar * 9 + 24;
+    out.push({ kind: 'shop', id: 'stepping stones', tap: true, box: { x0: Math.min(t.x - t.w / 2, sign[0] - w / 2), x1: Math.max(t.x + t.w / 2, sign[0] + w / 2), y0: t.y - t.h / 2, y1: Math.max(t.y + t.h / 2, sign[1] + 17) } });
+  }
   const crack = dims(manifest, 'items/dig_crack');
   (room.digs || []).forEach(([x, y], i) => {
     const w = DIG.size * laraH(room, y), h = w * (crack ? crack.h / crack.w : 0.5) * DIG.flat;

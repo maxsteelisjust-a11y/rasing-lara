@@ -281,6 +281,8 @@ for (const id of mids) {
 
 // ---- 9. the pictures the dock icons and need rings use, one last look at the HUD in the park at night ------------
 await S('park_night_dock', async () => { await goTo('park', 22 * 60); });
+await S('circus_willow_bridge', async () => { await goTo('circus_willow_bridge', 20 * 60); });
+await S('circus_lantern_lane', async () => { await goTo('circus_lantern_lane', 20 * 60); });
 await S('circus_gate_dock', async () => { await goTo('circus_gate', 20 * 60); });
 
 fs.writeFileSync(`dist/trace_raw${PART === 'all' ? '' : `_${PART}`}.json`, JSON.stringify({ seen: [...seen.keys()], steps: bySteps, problems, errors: [...new Set(errors)], notFound: [...new Set(notFound)], shots: n }));

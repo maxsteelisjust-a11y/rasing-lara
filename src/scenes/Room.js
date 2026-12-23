@@ -40,6 +40,8 @@ import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
 import { RoomBackdrop } from './roomBackdrop.js';
 import { RoomProps, propImages, FLOOR_DEPTH } from './roomProps.js';
+import { Creek } from './creek.js';
+import { dryPoint, waypoint } from '../core/walk.js';
 
 const FX_FRAMES = 16;
 const ch = (c, s) => (c >> s) & 255;
@@ -79,6 +81,7 @@ export class RoomScene extends Phaser.Scene {
     this.noodleLantern = new NoodleLantern(this);
     this.townShops = new TownShops(this);
     this.strollers = new Strollers(this);
+    this.creek = new Creek(this);
 
     const start = state.place === this.place && !this.enter ? state.lara : r.home;
     const way = this.enter && this.exits.entry({ ...this.enter, y: state.lara.y });
@@ -153,7 +156,7 @@ export class RoomScene extends Phaser.Scene {
     const f = this.room.floor;
     let p;
     for (let i = 0; i < 10; i++) {
-      p = { x: Phaser.Math.Between(f.left, f.right), y: Phaser.Math.Between(f.top, f.bottom) };
+      p = this.clampToFloor({ x: Phaser.Math.Between(f.left, f.right), y: Phaser.Math.Between(f.top, f.bottom) });
       if (!this.props.blocks(p)) break;
     }
     return p;
@@ -166,11 +169,11 @@ export class RoomScene extends Phaser.Scene {
   homePoint() { return { ...this.room.home }; }
   denPoint() { return this.props.denPoint(); }
 
-  /** Nearest walkable point (taps on the wall send her to the floor below). */
-  clampToFloor({ x, y }) {
-    const f = this.room.floor;
-    return { x: Phaser.Math.Clamp(x, f.left, f.right), y: Phaser.Math.Clamp(y, f.top, f.bottom) };
-  }
+  /** Nearest walkable point (taps on the wall send her to the floor below, taps in water to the bank or the bridge). */
+  clampToFloor(p) { return dryPoint(this.room.floor, this.room.creek, p); }
+
+  /** The next step on the way to `to` (round water: over the bridge). */
+  via(from, to) { return waypoint(this.room.creek, from, to); }
 
   /** Where a room point shows on the page (CSS px from the app's top-left), for HTML pieces that follow Lara. */
   screenPoint({ x, y }) {

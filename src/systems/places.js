@@ -7,6 +7,7 @@ import { heartsOf } from '../data/visitors.js';
 import { skills } from './skills.js';
 
 const has = {
+  place: (id) => places.open(id),   // the circus approaches open with the Tent Gate
   friend: (f) => heartsOf(state.friends[f.id]?.points || 0) >= f.hearts,   // only looks: friends.of() would start a record
   day: (d) => state.clock.day >= d,
   skill: (s) => skills.meets(s),
@@ -26,6 +27,7 @@ export const places = {
   lockText(id) {
     if (this.open(id)) return '';
     const o = ROOMS[id].opens;
+    if (o.place) return this.lockText(o.place);
     return o.early && missing(o).every((k) => k === 'day' || k === 'hours') ? o.early : o.text;
   },
   /** True while the way in should not even show. */

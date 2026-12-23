@@ -8,7 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 32;
+export const SAVE_VERSION = 33;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -57,6 +57,7 @@ export function freshState() {
     // on first tap; zoom = share of the room's width on screen (data/camera.js); laraSize = test slider (null = SIZE.base); visitorSize = test slider (null = data/roomFit.js base)
     place: 'bedroom',
     unlocked: { rooms: ['bedroom'] },
+    skillHint: false,                   // the stepping stones have explained skill gates once (scenes/creek.js)
     memories: [],                       // what happened lately, for her dreams: { id, key, day } (systems/memories.js)
     notes: [],                          // bell notifications, newest first
     notesSeen: 0,                       // time Daddy last opened the bell

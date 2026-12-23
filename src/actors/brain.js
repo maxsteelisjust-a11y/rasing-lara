@@ -22,6 +22,7 @@ export class Brain {
     this.timer = 600;     // ms left on the current step
     this.goal = null;     // where she is walking to right now { x, y, run }
     this.following = null; // Daddy's finger while he holds the floor
+    this.hopping = null;   // a hop from stone to stone under way (nothing steers her until she lands)
     this.sleeping = false;
     this.wokenAt = -Infinity;
     this.talkCd = 6000;
@@ -35,6 +36,7 @@ export class Brain {
     this.talkCd -= dt;
     const L = this.lara;
     state.lara.x = Math.round(L.x); state.lara.y = Math.round(L.y); state.lara.facing = L.facing;
+    if (this.hopping) return this.hopTick(dt);
     if (this.following) return this.followTick(dt);
     if (this.goal) return this.moveTick(dt);
     if (this.sleeping) return this.sleepTick(dt);
@@ -114,11 +116,11 @@ export class Brain {
   }
 
   moveTick(dt) {
-    const L = this.lara, g = this.goal;
-    const dx = g.x - L.x, dy = g.y - L.y, d = Math.hypot(dx, dy);
+    const L = this.lara, g = this.goal, w = this.room.via(L, g);   // w = g, or a bridge end on the way there
+    const dx = w.x - L.x, dy = w.y - L.y, d = Math.hypot(dx, dy);
     const step = (g.run ? STEER.run : STEER.walk) * this.room.scaleAt(L.y) * dt / 1000;
     if (Math.abs(dx) > 3) L.face(dx);
-    if (d <= step) { L.setPosition(g.x, g.y); this.stopWalk(); return; }
+    if (d <= step) { L.setPosition(w.x, w.y); if (w === g) this.stopWalk(); return; }
     L.setPosition(L.x + (dx / d) * step, L.y + (dy / d) * step);
   }
 
@@ -128,10 +130,39 @@ export class Brain {
     this.lara.trot(false);
   }
 
+  // ---- hopping over stepping stones (scenes/creek.js) ------------------------------------
+  /** Hop through `points` one by one; `done` once she has landed on the last. */
+  hopAcross(points, ms, done) {
+    this.stopWalk();
+    this.following = null;
+    this.hopping = { points: [...points], ms, t: 0, from: null, done };
+  }
+
+  hopTick(dt) {
+    const h = this.hopping, L = this.lara, to = h.points[0];
+    if (!h.from) {
+      h.from = { x: L.x, y: L.y };
+      L.face(to.x >= L.x ? 1 : -1);
+      L.setPose('run');
+      L.hop(36);
+    }
+    h.t += dt;
+    const k = Math.min(1, Math.max(0, (h.t / h.ms - 0.15) / 0.6));   // crouch, fly, land
+    L.setPosition(h.from.x + (to.x - h.from.x) * k, h.from.y + (to.y - h.from.y) * k);
+    if (h.t < h.ms) return;
+    h.points.shift();
+    h.from = null;
+    h.t = 0;
+    if (h.points.length) return;
+    this.hopping = null;
+    L.setPose('idle');
+    h.done?.();
+  }
+
   // ---- Daddy steering -------------------------------------------------------------------
   /** Daddy tapped the floor: trot there, wait a moment, then carry on with her own ideas. */
   command(p) {
-    if (this.sleeping) return false;
+    if (this.sleeping || this.hopping) return false;
     const far = dist(this.lara, p) > STEER.runFrom * 1.5;
     const say = this.talkCd <= 0 && Math.random() < STEER.comeChance ? SPEECH.come : null;
     this.setPlan([{ walk: p, run: far, say }, { pose: 'idle', ms: STEER.resumeMs }]);
@@ -140,7 +171,7 @@ export class Brain {
 
   /** Daddy is holding the floor: follow the finger (called every frame while held). */
   followTo(p) {
-    if (this.sleeping) return false;
+    if (this.sleeping || this.hopping) return false;
     if (!this.following) { this.plan = []; this.planOwner = null; this.stopWalk(); }
     this.following = p;
     return true;
