@@ -43,7 +43,10 @@ Christmas is built and switched off.
 1. **Astra: done** (23 Dec, checked): portrait Willow Bridge + Lantern Lane staged as `*_evening.webp`. The owner is fine with the painted cart as decoration (no shop).
 2. **Code: done** (23 Dec, checked: log, git, all node tests pass; screens not re-checked by the director): circus growth, save v33. Small leftovers: Map friends' pin jumps straight to the Tent Gate; way-back sign hides under the dock until Lara walks down (lane and gate).
    **Now:** owner play test on the phone before anything else.
-3. **Then the growing-up update:** egg at the start of a new game, ages (DESIGN 3.3). Opus High, plan in chat first; protect the existing save.
+3. **Friendship update (owner chose it 23 Dec):** better story, friends and quests, plus the missing friends' places.
+   Gap found: heart scenes stop at 4 (Gojo 6) though hearts go to 10; ladders for 6/8/10 are written in CHARACTERS. Places still "later" in `HOMES`: Gojo's academy, Lara Live studio, SMG4's Edit Bay (Mahito's burrow is only a hole in the park; inside = maybe after).
+   a. Astra (prompt given 23 Dec): 4 pictures: academy day + night, Lara Live, Edit Bay. b. Code: heart scenes 6/8/10 + one story quest each (WAITING for the owner's yes to the plan: 6 = invite + place opens, 8 = quiet moment, 10 = finale). c. Code: the three places. d. Astra then Code: costumes + house pieces (DESIGN 18.3, 18.4), then movie night (18.6).
+4. **Growing up is parked** (owner, 23 Dec: too big, could mess with the game). Do not push it.
 Later: approved extras (DESIGN 18, art first), garden, trails, sound, APK.
 
 ## Open
