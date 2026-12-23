@@ -81,7 +81,7 @@ One function decides it for the street, the shifts, the stock and the events: `g
 Stars: right tray = 2, plus a good touch = 3, wrong tray = 1. Always paid, never a game over, **no countdown timer**. The only new mechanic is `tray` (tap to pick). Everything else exists.
 
 **Daily special:** one item a day tips double. If she has a Wild berry from digging, it can be used for a second special.
-**Limits:** 3 paid shifts per game day, 12 energy each, open 8 to 21. After the third: "Sold out. Go home. —B."
+**Limits:** 3 paid shifts per game day, 12 energy each, open 8 to 21. After the third: "Sold out. Go home. —B." Once the Noodle Bar hires, one of the three can only be worked there (owner, 23 Dec 2026).
 
 **As built (T2, 22 Dec 2026), small choices the plan left open:** sprinkles open at 3 stars and pumpkin at 4 · from 3 stars an order may want a second topping · Husk's warm milk
 lies on the shelf only when he is in the queue, and he leaves 2 coins extra · closing early pays who was served and gives fewer points; an app killed mid-shift counts for nothing · surprises

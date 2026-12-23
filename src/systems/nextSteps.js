@@ -12,6 +12,7 @@ const is = {   // one per NEXT_RULES
   before: (d) => state.clock.day < d,
   skill: (gate) => skills.meets(gate),
   met: (id) => !!state.friends[id]?.met,
+  lesson: (had) => state.duels.lesson === had,
   digs: (n) => (state.stats.digs || 0) >= n,
   shifts: (n) => state.bakery.shifts >= n,
   noodle: (n) => state.noodle.shifts >= n,

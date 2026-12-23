@@ -37,6 +37,7 @@
 // ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left.
 // TV_SHOWS: what the lounge TV shows when nothing special happens.
 import { CHRISTMAS_OFF } from './seasons.js';
+import { SKILLS } from './skills.js';
 
 export const HOMES = {
   gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: null, note: 'deep in the woods, later' },
@@ -103,7 +104,7 @@ export const MEETINGS = {
     steps: [
       { walk: [375, 820] },
       { actor: 'gojo', sprite: 'idle', at: [530, 800], fx: 'gojo_infinity' },
-      { say: 'gojo', lines: ['Whoa there, kiddo. Nope. Not that way.', 'That meadow needs a nose. Track 2. Yours is decorative.', 'I’m Gojo. The strongest. Annoyingly great with puppies, too.', '[happy] Want training? I’m in the park in the daytime.'] },
+      { say: 'gojo', lines: ['Whoa there, kiddo. Nope. Not that way.', SKILLS.track.soon ? 'That meadow needs a nose. Yours is decorative.' : 'That meadow needs a nose. Track 2. Yours is decorative.', 'I’m Gojo. The strongest. Annoyingly great with puppies, too.', '[happy] Want training? I’m in the park in the daytime.'] },
       { sprite: { actor: 'gojo', name: 'wave' } },
       { lara: 'happy', ms: 600, line: 'Woof!' },
       { say: 'gojo', mood: 'happy', lines: ['Ha! I’ll take that as “yes please, sensei”.'] },

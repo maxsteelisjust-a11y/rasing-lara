@@ -28,7 +28,7 @@ export class RoomExits {
     this.signs = [];
     for (const [name, ex] of Object.entries(room.room.exits || {})) this.build(name, ex);
     this.refresh();
-    const offs = ['friend:heart', 'meeting:done'].map((e) => bus.on(e, () => this.refresh()));
+    const offs = ['friend:heart', 'meeting:done', 'clock:newDay'].map((e) => bus.on(e, () => this.refresh()));
     room.events.once('shutdown', () => offs.forEach((off) => off()));
   }
 

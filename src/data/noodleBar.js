@@ -32,6 +32,7 @@ const SURPRISES = {
 };
 
 export const NOODLE_BAR = {
+  keeps: 1,   // of the day's paid shifts (ECONOMY.bakery.perDay), once it is hiring, this many can only be worked here
   id: 'noodle_bar', save: 'noodle', hours: [18 * 60, 21 * 60], pieces: PIECES, touches: TOUCHES, surprises: SURPRISES,
   goosePays: { shout: 'honk.', sub: '[table for one]', done: 'He paid in buttons. B. swapped them for coins.' },
   notes: {   // B. owns this one too

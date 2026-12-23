@@ -55,7 +55,11 @@ With two shifts a day instead of three, star 4 comes around day 13 by the number
 **Meetings and quests:** all seven friends were met. In the long game all of Pierrot's quests, three of Gojo's, two of Pomni's, two of SMG4's and one of Jax's were finished. On the second save, set up just before them,
 the bakery quests of Gojo, Jax, Mahito and Vox (after closing time) were finished in real shifts; Vox's ratings (3 of 5) and SMG4's pasta (1 of 2) counted up correctly in one shift. Not played: SMG4's digging, Mahito's pumpkin and Vox's first quest, which work the same way as quests that were.
 
-## For you to decide
+## Owner's decisions (23 Dec 2026), built the same day
+1 the egg is not built now: **it goes with the growing-up update**. 2 card lesson from day 2, circus tent from day 4 at the earliest. 3 new games don't start with the three plush prizes. 4 Gojo's Track words hidden until Track can be trained.
+5 one of the three shifts is only for the Noodle Bar once it hires. 6 Pierrot's speed, his line after the puppet show and prices stay. 7 Pomni's quest "Looking for the exit" opens on day 8 (after her first two). The table above is from before these changes.
+
+## For you to decide (as asked then)
 1. **The egg.** A new game starts with Lara already a puppy. The egg from the design was never built. Build it, or drop it?
 2. **Day 3 is packed, day 2 is empty.** I would let the circus tent appear one day later (day 4), and give day 2 something small: Gojo's card lesson would fit.
 3. **Test gifts.** A new game still owns nearly all furniture and some toys, because we were testing. So three plush quest prizes (Gojo, Pomni with Jax, SMG4) are already in the bag and pay 30 coins instead. I would take those three out of a new game.

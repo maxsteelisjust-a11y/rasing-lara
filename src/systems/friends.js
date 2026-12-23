@@ -93,6 +93,7 @@ export const friends = {
   held(id, q = this.next(id)) {
     const g = q?.gate;
     if (!g) return null;
+    if (g.day && state.clock.day < g.day) return `Next quest on day ${g.day}`;
     if (g.hearts && this.hearts(id) < g.hearts) return `Next quest at ${g.hearts} ♥`;
     if (g.hired && !state.bakery.shifts) return 'Next quest once Lara works at the bakery';
     if (g.earned && !guests.earned(id)) return 'Next quest once they shop at her bakery';

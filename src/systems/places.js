@@ -3,11 +3,11 @@
 // is it open, and what does it say while it is shut.
 import { ROOMS } from '../data/rooms.js';
 import { state } from '../core/state.js';
-import { friends } from './friends.js';
+import { heartsOf } from '../data/visitors.js';
 import { skills } from './skills.js';
 
 const has = {
-  friend: (f) => friends.hearts(f.id) >= f.hearts,
+  friend: (f) => heartsOf(state.friends[f.id]?.points || 0) >= f.hearts,   // only looks: friends.of() would start a record
   day: (d) => state.clock.day >= d,
   skill: (s) => skills.meets(s),
   stars: (n) => state.bakery.stars >= n,
@@ -20,7 +20,7 @@ export const places = {
   /** True when nothing stops Daddy going there. */
   open(id) {
     const o = ROOMS[id]?.opens;
-    return !o || !missing(o).length;
+    return !o || state.unlocked.rooms.includes(id) || !missing(o).length;   // a place that has appeared stays
   },
   /** What the way there says while it is shut (empty when open). */
   lockText(id) {

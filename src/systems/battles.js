@@ -7,7 +7,7 @@ import { needs } from './needs.js';
 import { wallet } from './wallet.js';
 import { friends } from './friends.js';
 import { VISITORS } from '../data/visitors.js';
-import { FOES, FOE_HEARTS, stepsOf } from '../data/duelFoes.js';
+import { FOES, FOE_HEARTS, LESSON, stepsOf } from '../data/duelFoes.js';
 import { LARA_HEARTS, MATS, POWERS } from '../data/duels.js';
 import { ECONOMY } from '../data/economy.js';
 
@@ -19,6 +19,8 @@ export const battles = {
   ids() { return liveIds(VISITORS).filter((id) => FOES[id]); },
   met(id) { return !!state.friends[id]?.met; },
   lessonDone() { return state.duels.lesson; },
+  /** May the lesson be had yet? Not on her first day, which is full already. */
+  lessonOpen() { return this.lessonDone() || state.clock.day >= LESSON.day; },
   /** Why this visitor can't be battled yet: 'meet' | 'lesson' | 'hearts', or null when they can. */
   blocked(id) {
     if (!isOn(VISITORS[id]) || !FOES[id] || !this.met(id)) return 'meet';

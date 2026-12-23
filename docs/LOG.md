@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Playthrough decisions
+Did: owner's answers to "For you to decide" (`docs/PLAYTHROUGH.md`). Gojo's card lesson opens on day 2 (button says "From day 2" before that; new What next? hint). Circus tent from day 4; its sign and toast come when it really appears, and a place that has appeared stays. New quest for Pomni, "Looking for the exit" (dig 2, 30 coins), from day 8, after her first two; Pierrot's show quest also waits for day 4. Once the Noodle Bar hires, the bakery gets 2 of the day's 3 shifts. New games lack the Gojo, Pomni & Jax and SMG4 plushes. Gojo no longer names "Track 2" while Track can't be trained. Save **v32**: old saves keep plushes and an open circus.
+Tested: all plain Node tests, content and fit checks, old saves (new cases for v32). At 360x820 then 412x880: lesson button on day 1, tent on day 3/4, Pomni's quest on day 8, bakery after two shifts. No console errors. A whole new game was not replayed; not on the real phone.
+Open: **the egg** belongs to the growing-up update. Pomni's quest waits for her first two, so a slow player meets it after day 8.
+For Astra: nothing needed.
+Art needed: none.
+
 ## 2026-12-23 · Claude · Pierrot's puppet stories
 Did: from the day after "The smallest show" Pierrot plays one new story a game day on the circus Stage: The Rose Thief, One Ticket, The Jealous Moon, Two's Company, The Longest Night, then round again. Way in: a card in the Acts sheet or the mask over the Stage. No new engine: the meeting scenes play the steps in `data/puppetShows.js`. +2 friendship, nothing else. Lara now has a front-row seat (his quest show too), so the puppets are never hidden behind her. Save v31.
 Tested: new `tools/test_puppets.mjs`, all other rule tests, old saves. Stories 1 to 3 watched at 360x820, 4 and 5 at 412x880, his quest show again, leaving halfway, the locked, in-town and seen states; story 1 also from the day 11 save of the playthrough. Not on the real phone.

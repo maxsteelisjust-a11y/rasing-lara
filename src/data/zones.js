@@ -10,7 +10,7 @@
 //     a place not built yet uses SOON in rooms.js.
 //   opens = a place that is shut until Daddy has earned it (systems/places.js): any of friend: { id, hearts }, day (from this game
 //     day), skill: { skill, level }, meeting: id (that scene has played), stars: bakery stars, hours: [from, to) game minutes; text = what the way there and the Map say while it is shut (early = said instead when only the
-//     day or the hour is missing), secret = the way in stays hidden until then, appear = said when a friend's hearts open it.
+//     day or the hour is missing), secret = the way in stays hidden until then, appear = said once, when it first opens (ui/map.js); such a place then stays open (state.unlocked.rooms).
 //   finds = where a quest's lost things lie, per item (data/questItems.js): { flyer: [[x, y], ...] } (scenes/questItems.js).
 //   scenery = props that fill the sides and middle ground, as in rooms.js (never tappable; keep the middle lane free, docs/ROOM_LAYOUT.md).
 //   signs = the bakery's things on the town street, lantern = the noodle lantern there; counter / work / duck = a shop she works in (all explained where they stand).
@@ -162,7 +162,8 @@ export const ZONES = {
     day: 'rooms/circus_gate_day', night: 'rooms/circus_gate_night',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf4dccf,
-    opens: { friend: { id: 'pierrot', hearts: 2 }, secret: true, text: 'Pierrot knows a place… be better friends first (2 💗)',
+    opens: { friend: { id: 'pierrot', hearts: 2 }, day: 4, secret: true, text: 'Pierrot knows a place… be better friends first (2 💗)',
+      early: 'The striped tent isn’t up yet. Come back on day 4 🎪',
       appear: '🎪 A striped tent has appeared past the park’s back arch!' },
     slots: {},
     lanterns: [{ x: 234, y: 470, r: 64 }, { x: 486, y: 470, r: 64 }, { x: 360, y: 560, r: 70, soft: true }],

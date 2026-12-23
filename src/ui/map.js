@@ -12,13 +12,20 @@ import { toast } from './toast.js';
 import { addNote } from './notes.js';
 
 export function initMap() {
-  // A friend's new heart can open a secret place: say so once, after whatever that moment already says, and keep it in the bell.
-  bus.on('friend:heart', ({ id, hearts }) => {
-    for (const r of Object.values(ROOMS)) {
-      const o = r.opens;
-      if (o?.appear && o.friend?.id === id && o.friend.hearts === hearts) { addNote('🎪', o.appear); setTimeout(() => toast(o.appear, 3600), 3200); }
+  // A new heart or a new day can open a secret place: say so once, after whatever that moment already says, and keep it in the bell.
+  const appear = () => {
+    for (const [id, r] of Object.entries(ROOMS)) {
+      const text = r.opens?.appear;
+      if (!text || state.unlocked.rooms.includes(id) || !places.open(id)) continue;
+      state.unlocked.rooms.push(id);
+      addNote('🎪', text);
+      setTimeout(() => toast(text, 3600), 3200);
+      bus.emit('save:now');
     }
-  });
+  };
+  bus.on('friend:heart', appear);
+  bus.on('clock:newDay', appear);
+  appear();   // the day may have turned while the game was closed
   bus.on('place:changed', (place) => { const r = ROOMS[place]; if (r) setTimeout(() => toast(`${r.icon || '🏠'} ${r.name}`, 1400), 450); });
 }
 

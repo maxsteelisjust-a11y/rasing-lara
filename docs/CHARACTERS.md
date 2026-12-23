@@ -95,6 +95,7 @@ you are gentle. Calls her "Lara". Her jokes are nervous and self-deprecating.
 **Edge allowed:** panic spirals, dark-funny dread ("this is fine, right? Right?"), snapping at Jax, nervous breakdown-lite moments that Lara calms. **Never:** real despair, getting hurt, being laughed at with real cruelty.
 **Heart ladder:** 2 keeps a careful distance. 4 Legendary card; they just sit together. 6 laughs for the first time, surprised
 at herself. 8 tells Lara about a quieter life she half remembers. 10 says she feels safe, and does a happy little twirl.
+**Added quest (owner, 23 Dec 2026):** from day 8, after her first two, *Looking for the exit*: maybe it is underground (dig two sparkly spots). No door, and she is glad to stay a while.
 
 ## 5. Jax (The Amazing Digital Circus): the smug prankster with a soft core
 **Canon core:** a lazy, smug, sarcastic prankster who teases and bullies others to cope. He hates feeling vulnerable, is

@@ -218,6 +218,12 @@ const MIGRATIONS = {
   29: (d) => { d.version = 30; return d; },
   // v31: Pierrot's puppet stories. Only a new, empty count.
   30: (d) => { d.version = 31; return d; },
+  // v32: the circus tent waits for day 4. A save that already had it (Pierrot at 2 hearts, or Pomni met) keeps it.
+  31: (d) => {
+    if ((d.friends?.pierrot?.points || 0) >= 20 || d.friends?.pomni?.met) d.unlocked = { ...d.unlocked, rooms: [...new Set([...(d.unlocked?.rooms || ['bedroom']), 'circus_gate'])] };
+    d.version = 32;
+    return d;
+  },
 };
 
 

@@ -46,6 +46,10 @@ export function settle(job, served, planned, { extra = 0, goosed = false, late =
     b.today = b.day === state.clock.day ? b.today + 1 : 1;
     b.day = state.clock.day;
     own.last = served.filter((s) => !s.guest).map((s) => s.who);
+    if (own !== b) {   // a second job also counts its own shifts of the day, for what is kept for it
+      own.today = own.day === state.clock.day ? own.today + 1 : 1;
+      own.day = state.clock.day;
+    }
   }
   own.shifts++;
   b.points += points;

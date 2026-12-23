@@ -25,13 +25,13 @@ export const TOYS = {
   toy_goose:     { name: 'Honking goose',      img: 'items/toy_honking_goose',      size: 0.28, uses: ['play'], play: ['fetch', 'tug'], love: 3, squeak: true, price: 160, stock: 'bow' },
 
   // Plushies sit on their pads of the lounge plush display (furniture.js pads[spot]) and are quest rewards:
-  // `quest` = the quest that gives it (everything starts owned while we test, see state.js).
-  plush_gojo:    { name: 'Gojo plush',    img: 'visitors/gojoPlush',    size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 5, plush: true, spot: 0, quest: 'gojo_friend' },
-  plush_duo:     { name: 'Pomni & Jax',   img: 'visitors/duoPlush',     size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 4, plush: true, spot: 1, quest: 'jax_snack' },
+  // `quest` = the quest that gives it; earn = not owned in a new game (state.js).
+  plush_gojo:    { name: 'Gojo plush',    img: 'visitors/gojoPlush',    size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 5, plush: true, spot: 0, quest: 'gojo_friend', earn: true },
+  plush_duo:     { name: 'Pomni & Jax',   img: 'visitors/duoPlush',     size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 4, plush: true, spot: 1, quest: 'jax_snack', earn: true },
   plush_mahito:  { name: 'Mahito plush',  img: 'visitors/mahitoPlush',  size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 3, plush: true, spot: 2, quest: 'mahito_friend', earn: true },
   plush_pierrot: { name: 'Pierrot plush', img: 'visitors/pierrotPlush', size: 0.32, uses: ['play', 'place'], play: ['fetch', 'tug'], love: 3, plush: true, spot: 3, quest: 'pierrot_friend', earn: true },
   // SMG4's plush has no pad yet (the shelf has five): it lives in the basket until the shelf gets a sixth pad.
-  plush_smg4:    { name: 'SMG4 plush',    img: 'visitors/smg4Plush',    size: 0.3,  uses: ['play'], play: ['fetch', 'tug'], love: 3, quest: 'smg4_props' },
+  plush_smg4:    { name: 'SMG4 plush',    img: 'visitors/smg4Plush',    size: 0.3,  uses: ['play'], play: ['fetch', 'tug'], love: 3, quest: 'smg4_props', earn: true },
   // The Grinch + Max plush (reward of the quest "Max's treat"). PLACEHOLDER picture: no plush art yet; lives in the basket like SMG4's.
   plush_grinch:  { name: 'Grinch & Max plush', img: 'visitors/grinchMaxPlush', size: 0.3, uses: ['play'], play: ['fetch', 'tug'], love: 3, quest: 'grinch_treat', off: CHRISTMAS_OFF },
   plush_vox:     { name: 'Vox plush',     img: 'visitors/voxPlush',     size: 0.3,  uses: ['play', 'place'], play: ['fetch', 'tug'], love: 2, plush: true, spot: 4, quest: 'vox_friend', earn: true },

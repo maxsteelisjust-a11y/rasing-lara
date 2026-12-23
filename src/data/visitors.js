@@ -15,7 +15,7 @@
 //   Other needs, counted while the quest runs: { serve: n } that visitor at the bakery (right: the right tray; flawless: and no wrong
 //   piece touched; order: exactly that; afterHours) | { great: n } three-star customers | { clean: n } shifts without a wrong tray |
 //   { goose: n } shifts with the goose barked off | { craft: n } things reshaped | { visit: place } go there (plays `found`).
-//   gate = what it waits for before it is offered ({ hearts, hired (she works at the bakery), earned (they come to town) }).
+//   gate = what it waits for before it is offered ({ hearts, day (from this game day), hired (she works at the bakery), earned (they come to town) }).
 //   alone = handed in only when nobody else is around. reward may also hold { card, food, recipe }.
 //   A silent visitor (silent) has `speaks`: the quest after which they talk, but only alone with her; a line is then { text: the mime, words: said alone }.
 // MOMENTS / MOMENT_FALLBACK: which standing picture a kind of line shows (scenes/visitors.js pose()). A visitor's `sprites` may hold
@@ -212,7 +212,7 @@ export const VISITORS = {
         need: { goose: 2 }, hint: 'Chase the goose off in 2 bakery shifts. Pierrot “guards” the door.', nudge: '*practises with the rubber chicken. It squeaks* 🐔',
         done: [{ text: '*waves the rubber chicken at the empty door* 🐔 ✨', words: 'I was magnificent. You saw.' }, { text: '*presents a goose card like a trophy* 🪿 🃏', words: 'For you. He will not need it.' }],
         reward: { points: 10, card: 'goose_attack' } },
-      { id: 'pierrot_friend', title: 'The smallest show', gate: { hearts: 4 },
+      { id: 'pierrot_friend', title: 'The smallest show', gate: { hearts: 4, day: 4 },
         ask: [{ text: '*mimes curtains, one seat, the circus tent* 🎭 ♥', words: 'Come to the circus stage. One seat. Yours.' }],
         need: { visit: 'circus_stage' }, found: 'pierrot_puppets', hint: 'Visit the Circus Stage while this quest runs.', nudge: '*taps one little ticket, points at the tent* 🎫 🎪',
         done: [{ text: '*three finger puppets bow to you alone* 🐶 🤡 🪿', words: 'The goose is voted out. Unanimously.' }, { text: '*gives you a tiny stuffed clown* 🧸 ♥', words: 'Keep me close, little star.' }],
@@ -317,6 +317,11 @@ export const VISITORS = {
         need: { clean: 1 }, hint: 'Finish a bakery shift with every order right.',
         done: ['Nothing went wrong. NOTHING. Is that allowed?', 'For the most normal dog alive. Thank you.'],
         reward: { points: 10, coins: 25 } },
+      { id: 'pomni_exit', title: 'Looking for the exit', gate: { day: 8 },
+        ask: ['I had a thought. What if the exit’s… underground?', 'Could you dig two sparkly spots? Just checking. Very casually.'],
+        need: { dig: 2 }, hint: 'Dig up 2 sparkly cracks in the park, then talk to Pomni.',
+        done: ['No door? No tunnel? Oh. Okay. That’s… fine. Totally fine.', 'Actually, I’m sort of glad. I’d have missed you.'],
+        reward: { points: 10, coins: 30 } },
     ],
   },
   jax: {

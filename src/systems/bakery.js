@@ -6,10 +6,12 @@ import { canUse } from '../core/content.js';
 import { ECONOMY } from '../data/economy.js';
 import { FINDS } from '../data/loot.js';
 import { BAKERY, STARS, BERRY, BERRY_PIECE, CAP } from '../data/bakery.js';
+import { NOODLE_BAR, OPENS_AT } from '../data/noodleBar.js';
 import { guests } from './guests.js';
 import { ShiftJob } from './shiftJob.js';
 
 const cupWon = (cup) => Object.values(state.cups).some((rec) => (rec?.[cup]?.best || 0) >= ECONOMY.cups.winRosettes);
+const E = ECONOMY.bakery;
 const meets = {
   shifts: (n) => state.bakery.shifts >= n,
   skill: ({ skill, level }) => (state.skills[skill]?.level || 0) >= level,
@@ -20,6 +22,14 @@ class Bakery extends ShiftJob {
   stars() { return state.bakery.stars; }
   /** She may work here: Pierrot's scene in town has played (and is not owed again). */
   hiring() { return state.meetings.done.includes('pierrot') && !state.meetings.again.includes('pierrot'); }
+  /** Once the Noodle Bar is hiring it keeps a shift of the day for itself (`keeps` in data/noodleBar.js). */
+  left() {
+    const all = super.left();
+    if (state.bakery.stars < OPENS_AT) return all;
+    const evening = state.noodle.day === state.clock.day ? state.noodle.today : 0, here = E.perDay - all - evening;
+    return Math.max(0, Math.min(all, E.perDay - NOODLE_BAR.keeps - here));
+  }
+  soldWhy() { return super.left() > 0 ? 'kept' : 'sold'; }
   /** Somebody a quest wants served after closing time: the door opens just for them (not one of the day's shifts). Returns their id. */
   lateGuest() {
     if (state.clock.minutes < this.def.hours[1]) return null;

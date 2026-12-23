@@ -310,7 +310,7 @@ warm amber lantern pools, focused stage spotlights, and rich pixel-storybook det
 this is a cosy theatrical night setting, not a dark/gothic theme. The scenes flow into one another (owner's numbering 1 to 4), so the zone can **grow in three sizes**: **small = 3 + 4** (Tent Gate and Stage;
 enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (adds Lantern Lane and its shop cart), **full = 1 + 2 + 3 + 4**
 (adds the Willow Bridge approach with its skill gate). Build small first. Phase: after E5 (cups) and once Pierrot's meeting is built.
-**Built (small, 21 Dec 2026):** `circus_gate` + `circus_stage` in `data/zones.js` (fixed warm lighting `sky`, no day/night pair, `map: false`). It **opens when Pierrot has 2 hearts**
+**Built (small, 21 Dec 2026):** `circus_gate` + `circus_stage` in `data/zones.js` (fixed warm lighting `sky`, no day/night pair, `map: false`). It **opens when Pierrot has 2 hearts**, from game day 4 at the earliest
 (`opens` in the zone data, `systems/places.js`): a "🎪 Circus" sign appears in the park, the Map pin says what is missing until then. Pomni + Jax are met at the Tent Gate
 (`pomni_jax` in `data/meetings.js`: a quiet moon trail to coax Pomni out, Jax dropping off the tent roof) and visit it 17-22h. The Stage hosts the **circus cups**
 (`data/circusCups.js`, Circus cups on the circus dock): Ticket / Big Top / Starlit Gala, each three acts = the Sit, Come and Jump minigames, gated by those skills at 3 / 6 / 8 and by winning the cup before; Pierrot judges in pantomime.

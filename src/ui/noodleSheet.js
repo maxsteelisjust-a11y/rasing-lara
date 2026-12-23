@@ -33,7 +33,7 @@ function jobSheet(body, close) {
     <p class="hint bk-next">The evening job. It pays like the bakery and earns the same star points.</p>
     <div class="bk-day"><div><b>Today’s special</b><small>double tips</small></div>${pieceTag(pieces[noodleBar.special().id])}</div>
     <button class="bk-go"${why && (here || why === 'shut') ? ' disabled' : ''}>${here ? '🔔 Start a shift' : '🚪 To the Noodle Bar'}</button>
-    <p class="hint bk-left">${why ? notes[why] : `${noodleBar.left()} of ${perDay} shifts left today, both jobs · ⚡ ${energy} each`}</p>`;
+    <p class="hint bk-left">${why ? notes[why] : `${noodleBar.left()} of ${perDay} shifts left today, both jobs (${noodleBar.def.keeps} is kept for here) · ⚡ ${energy} each`}</p>`;
   body.querySelector('.bk-go').addEventListener('click', () => { close(); if (here) startShift(); else if (places.open(BAR)) scenes.go(BAR); else toast(places.lockText(BAR), 3000); });
 }
 

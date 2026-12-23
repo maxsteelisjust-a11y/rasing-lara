@@ -31,7 +31,7 @@ export function battlePage(el) {
       ${mat ? `<span class="prize${battles.matWon(prize) ? ' won' : ''}"><img src="${url(mat.thumb)}" alt=""><small>${battles.matWon(prize) ? '✓ yours' : 'Win this mat'}</small></span>` : ''}
       ${why ? '' : battleButton(id, 'Battle')}</div>`;
   };
-  el.innerHTML = `${done ? '' : `<div class="scrap lesson"><h3>★ ${LESSON.title}</h3>${battles.met(teacher) ? `<p>${LESSON.note}</p>${battleButton(teacher, MENU.lesson)}` : `<p>${MENU.noGojo}</p>`}</div>`}
+  el.innerHTML = `${done ? '' : `<div class="scrap lesson"><h3>★ ${LESSON.title}</h3>${!battles.met(teacher) ? `<p>${MENU.noGojo}</p>` : `<p>${LESSON.note}</p>${battles.lessonOpen() ? battleButton(teacher, MENU.lesson) : `<p>${MENU.blocked.lessonSoon}</p>`}`}</div>`}
     <p class="hint">${signs(bonus ? MENU.care(bonus) : MENU.careLow(`${NEEDS[low].icon} ${NEEDS[low].label}`, battles.CARE))}</p>
     ${battles.ids().map(row).join('')}
     ${done ? `<p class="hint">Losing never costs anything. <button class="link" data-battle="lesson">Gojo’s lesson again</button></p>` : ''}`;

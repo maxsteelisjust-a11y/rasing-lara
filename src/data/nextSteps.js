@@ -1,9 +1,9 @@
 // What to do next: the small guide on the Journal's Lara page, for a new player who wonders where to go (rules: systems/nextSteps.js). Only hints, never a reward.
 // NEXT.steps, in the order they are told: { id, icon, text, when, done }. A step shows once everything in `when` is true and until everything in `done` is. The first
-// NEXT.show of them are on the page. Keys (all optional): day (from this game day), before (until this day), skill { skill, level }, met: visitor id, digs, shifts (bakery),
+// NEXT.show of them are on the page. Keys (all optional): day (from this game day), before (until this day), skill { skill, level }, met: visitor id, digs, shifts (bakery), lesson (Gojo's card lesson had),
 // noodle (evening shifts), stars (bakery), open: place id (data/zones.js), cup: ladder id (any skill), quest: [visitor id, how many quests done], asked: quest id (it is running), puppets (Pierrot's stories seen).
 // NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
-export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets'];
+export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'lesson', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets'];
 
 export const NEXT = {
   show: 3,
@@ -17,6 +17,7 @@ export const NEXT = {
     { id: 'sit', icon: '🐾', text: 'Teach her Sit: tap the training mat in the park.', done: { skill: { skill: 'manners', level: 1 } } },
     { id: 'dig', icon: '⛏️', text: 'Something is buried in the park. Tap the crack in the grass.', done: { digs: 1 } },
     { id: 'gojo', icon: '🌼', text: 'Try the meadow path on the right of the park. Somebody guards it.', done: { met: 'gojo' } },
+    { id: 'lesson', icon: '🃏', text: 'Gojo can teach her card battles now. Talk to him in the park.', when: { day: 2, met: 'gojo' }, done: { lesson: true } },
     { id: 'wait_town', icon: '🏘️', text: 'The town opens on day 3. Until then: cook, play and train.', when: { before: 3, skill: { skill: 'manners', level: 1 } }, done: { day: 3 } },
     { id: 'town', icon: '🏘️', text: 'The town is open! Take the path on the left of the park.', when: { open: 'town' }, done: { met: 'pierrot' } },
     { id: 'job', icon: '🥐', text: 'The bakery is hiring. Tap Jobs in town.', when: { open: 'bakery' }, done: { shifts: 1 } },
@@ -29,7 +30,8 @@ export const NEXT = {
     { id: 'cup', icon: '🏆', text: 'She knows Sit 3: ready for the Puppy Cup! Tap Cups in the park.', when: { skill: { skill: 'manners', level: 3 } }, done: { cup: 'puppy' } },
     { id: 'sit3', icon: '🐾', text: 'Train Sit to level 3. The bakery and the cups both ask for it.', when: { shifts: 1 }, done: { skill: { skill: 'manners', level: 3 } } },
     { id: 'stars', icon: '⭐', text: 'Four bakery stars open an evening job. Tap Stars in the bakery to see what is missing.', when: { shifts: 1 }, done: { stars: 4 } },
-    { id: 'noodle', icon: '🍜', text: 'The Noodle Bar is hiring. Tap its lantern in town, 18:00 to 21:00, and keep one of the day’s three shifts for it.', when: { stars: 4 }, done: { noodle: 1 } },
+    { id: 'noodle', icon: '🍜', text: 'The Noodle Bar is hiring. Tap its lantern in town, 18:00 to 21:00, and one of the day’s three shifts is kept for it.', when: { stars: 4 }, done: { noodle: 1 } },
+    { id: 'exit', icon: '🎪', text: 'Pomni has something to ask. Visit the circus in the evening.', when: { day: 8, quest: ['pomni', 2] }, done: { quest: ['pomni', 3] } },
     { id: 'puppets', icon: '🎭', text: 'Pierrot has puppet stories now: a new one each day on the circus stage.', when: { quest: ['pierrot', 4] }, done: { puppets: 1 } },
   ],
 };

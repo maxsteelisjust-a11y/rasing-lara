@@ -51,11 +51,13 @@ assert.deepEqual([...asked].sort(), Object.keys(P).sort(), 'everything on the sh
 
 // 3. Three paid shifts a day, however they are mixed; each job keeps its own special and shift count, stars and points are shared.
 const serve = (job) => { const { customers } = job.plan(); return settle(job, customers.map((c) => ({ ...c, ...job.judge(c, c.want, 1) })), customers.length); };
-for (const mix of [[bakery, noodleBar, noodleBar], [noodleBar, noodleBar, noodleBar], [bakery, bakery, noodleBar]]) {
+// Once the Noodle Bar is hiring one of the three can only be worked there; before that the bakery has all of them.
+for (const mix of [[bakery, noodleBar, noodleBar], [noodleBar, noodleBar, noodleBar], [bakery, bakery, noodleBar], [noodleBar, bakery, bakery]]) {
   reset(4);
   const before = { b: state.bakery.shifts, n: state.noodle.shifts, coins: state.daddy.coins };
   mix.forEach((job, i) => {
-    assert.deepEqual([bakery.left(), noodleBar.left()], [3 - i, 3 - i], 'both count the same shifts');
+    const day = mix.slice(0, i).filter((j) => j === bakery).length;
+    assert.deepEqual([bakery.left(), noodleBar.left()], [Math.min(3 - i, 2 - day), 3 - i], 'one is kept for the evening');
     state.lara.needs.energy = 100;
     const r = serve(job);
     assert.equal(r.points, 3, 'the same star points');
@@ -68,6 +70,10 @@ for (const mix of [[bakery, noodleBar, noodleBar], [noodleBar, noodleBar, noodle
   state.clock.day++;
   assert.deepEqual([bakery.blocked(), noodleBar.blocked()], [null, null], 'a new day');
 }
+reset(4); serve(bakery); state.lara.needs.energy = 100; serve(bakery);
+assert.deepEqual([bakery.left(), bakery.blocked(), bakery.doorOpen(), noodleBar.left()], [0, 'kept', false, 1], 'the last one waits for the evening');
+reset(3); for (let i = 0; i < 3; i++) { state.lara.needs.energy = 100; assert.equal(bakery.blocked(), null, 'no Noodle Bar yet: the bakery has all three'); serve(bakery); state.bakery.stars = 3; }
+assert.equal(bakery.blocked(), 'sold');
 reset(4); noodleBar.special(); assert.equal(state.bakery.special.id, null, 'its own special'); assert.ok(P[state.noodle.special.id]);
 reset(4); state.lara.needs.energy = E.energyMin - 1; assert.equal(noodleBar.blocked(), 'tired');
 

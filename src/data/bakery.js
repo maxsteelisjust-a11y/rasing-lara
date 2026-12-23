@@ -56,6 +56,7 @@ const B = {
   sign: ['HELP WANTED', 'Must like bread.', 'Must not be the goose.', '—B.'],
   first: 'Gone napping. You’re in charge. —B.',
   sold: 'Sold out. Go home. —B.',
+  kept: 'Enough bread. Your last shift is at the Noodle Bar. —B.',
   shut: 'Shut. Even bread sleeps. Open 8 to 21. —B.',
   asleep: 'The staff is asleep. Fair. —B.',
   tired: 'Too tired to carry a bun. Nap first. —B.',

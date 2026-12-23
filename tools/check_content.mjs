@@ -183,7 +183,7 @@ for (const [id, t] of liveEntries(TOYS)) if (t.quest && !t.pending) {
 const NEEDS_KNOWN = ['skill', 'give', 'dig', 'find', 'serve', 'great', 'clean', 'goose', 'craft', 'visit'];
 for (const { vid, q } of quests) {
   if (!NEEDS_KNOWN.some((k) => q.need?.[k] !== undefined)) err(`quest ${q.id} has no need the game knows`);
-  for (const k of Object.keys(q.gate || {})) if (!['hearts', 'hired', 'earned'].includes(k)) err(`quest ${q.id} has an unknown gate "${k}"`);
+  for (const k of Object.keys(q.gate || {})) if (!['hearts', 'day', 'hired', 'earned'].includes(k)) err(`quest ${q.id} has an unknown gate "${k}"`);
   if ((q.gate?.earned || q.need?.serve) && !GUESTS[vid]) err(`quest ${q.id} needs ${vid} at the bakery, who has no guest rule`);
   for (const id of q.need?.order || []) if (!BAKERY.pieces[id]) err(`quest ${q.id} orders "${id}", which is not on the shelf`);
   if (q.need?.visit) { if (!ZONES[q.need.visit]) err(`quest ${q.id} asks to visit "${q.need.visit}", which is not a place`); if (!q.found) err(`quest ${q.id}: a visit quest plays a \`found\` scene`); }

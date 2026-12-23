@@ -20,7 +20,7 @@ export async function shiftEnd(job, { coins, tips, points, star, first, flower, 
     ${star ? `<div class="new">${starRow(star)}<b>${TEXT.star(star)}</b><small>Opens: ${STARS[star - 1].opens}</small></div>` : next?.met.points ? `<p class="need">⭐ Next star: ${next.ask}</p>` : ''}
     ${flower ? `<p class="need">${TWIST_TEXT.flower}</p>` : ''}
     <p class="dad">💬 ${DADDY.end}</p>
-    <p class="b">${(why === 'sold' ? notes.sold : pick(notes.end[points])).replace('—B.', '<nobr>—B.</nobr>')}</p>
+    <p class="b">${(why === 'sold' || why === 'kept' ? notes[why] : pick(notes.end[points])).replace('—B.', '<nobr>—B.</nobr>')}</p>
     <div class="btns">${again ? '<button data-again>🔔 Another shift</button>' : ''}<button class="hot">Done</button></div></section>`;
   document.getElementById('app').append(el);
   const more = await new Promise((done) => el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) done('again' in b.dataset); }));

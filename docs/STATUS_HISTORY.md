@@ -116,3 +116,5 @@
 - Town T3 (22 Dec 2026, Claude): **Bow Shop** (tap its window; opens after her first shift; 4 things a day, hold one) and **Curio Shop** (third shutter; opens on her first dig find; sells finds, Mahito's reshaping once Mahito qualifies,
   Friend Packs). Rules `systems/bowShop.js` + `curio.js`, data `data/shops.js`, test `node tools/test_shops.mjs`. New games no longer start with the 15 shop pieces. Every wearable refitted: under a collar or ruff the painted bow is
   patched out (`assets/bare/`, `tools/make_bare.py`); after any anchor or fit change run `python3 tools/check_fit.py`. Save **v26**. Tested 360x820 + 412x880, not yet on the real phone.
+- Visitors 35% bigger (22 Dec 2026, Claude): all seven (Grinch + Max unchanged). Park re-laid for them (spots, training corner, dig spots), meeting scenes re-blocked so Lara stands beside, never in front;
+  talk and play distances now come from the picture's width (`besideGap` in scenes/visitors.js); the talk panel moves to the top when the visitor stands low. Grinch + Max now come 22:00–24:00. Tested 360x820 + 412x880, not yet on the real phone.

@@ -1,6 +1,6 @@
 // The rules of any job in town (docs/TOWN_PLAN.md §5): may she work now, today's special, who comes in and what they order, what a tray earns. One ShiftJob per job:
 // systems/bakery.js (adds the stars) and systems/noodleBar.js; what a job looks like as data = data/shift.js. Pay, customers per shift, energy and the paid shifts
-// a day are ECONOMY.bakery for all of them, and the day's shifts are counted together (state.bakery.day / today), so a second job never means more money.
+// a day are ECONOMY.bakery for all of them, and the day's shifts are counted together (state.bakery.day / today), so a second job never means more money. A job may keep some of them for itself (`keeps` in its data).
 // Customers = FOLK in data/townsfolk.js, visitors = systems/guests.js, their twists = data/regulars.js. Only reads and writes `state`, so plain Node can play it
 // (tools/test_bakery.mjs, tools/test_noodle.mjs). Coins, energy and friendship of a finished shift are given in systems/shiftPay.js; the screen is ui/shift.js.
 import { state } from '../core/state.js';
@@ -35,17 +35,19 @@ export class ShiftJob {
   /** Paid shifts left today, all jobs together. */
   left() { return E.perDay - (state.bakery.day === state.clock.day ? state.bakery.today : 0); }
   inHours() { const m = state.clock.minutes, [from, to] = this.def.hours; return m >= from && m < to; }
-  /** Why no shift can start now: 'sold' | 'shut' | 'asleep' | 'tired', or null. */
+  /** Why no shift can start now: 'sold' | 'kept' | 'shut' | 'asleep' | 'tired', or null. */
   blocked() {
     if (!this.lateGuest()) {
-      if (this.left() <= 0) return 'sold';
+      if (this.left() <= 0) return this.soldWhy();
       if (!this.inHours()) return 'shut';
     }
     if (state.lara.activity === 'sleeping') return 'asleep';
     return state.lara.needs.energy < E.energyMin ? 'tired' : null;
   }
+  /** Why there is no paid shift left: 'sold' (the day is used up) or 'kept' (the rest is another job's). */
+  soldWhy() { return 'sold'; }
   /** The sign on the door. */
-  doorOpen() { return !['sold', 'shut'].includes(this.blocked()); }
+  doorOpen() { return !['sold', 'kept', 'shut'].includes(this.blocked()); }
 
   // ---- shelf + special -----------------------------------------------------------------------
   pieces(kind) { const P = this.def.pieces; return Object.keys(P).filter((id) => P[id].kind === kind && P[id].star <= this.rank()); }

@@ -88,7 +88,10 @@ const isLesson = (id) => id === 'lesson' || (id === LESSON.who && !battles.lesso
 const battle = (id) => (isLesson(id) ? openLesson() : openBattle(id));
 /** The battle button in the talk: always there, so Daddy sees what comes with more hearts. */
 function battleOption(id) {
-  if (isLesson(id)) return { id: 'battle', label: '🃏 Learn card battles', note: 'New!', hot: true };
+  if (isLesson(id)) {
+    const open = battles.lessonOpen();
+    return { id: 'battle', label: '🃏 Learn card battles', off: !open, note: open ? 'New!' : MENU.blocked.lessonDay(LESSON.day), hot: open };
+  }
   const why = battles.blocked(id);
   return { id: 'battle', label: '⚔️ Card battle', off: !!why, note: why === 'hearts' ? `${FOE_HEARTS} ♥` : why === 'lesson' ? MENU.blocked.lesson : '' };
 }
@@ -157,6 +160,7 @@ async function talk(id) {
         if (await scenesOf(id, s)) return;
       }
       if (pick === 'battle') {
+        if (isLesson(id) && !battles.lessonOpen()) { await say([MENU.blocked.lessonSoon]); continue; }
         const why = isLesson(id) ? null : battles.blocked(id);
         if (why) { await say([why === 'hearts' ? MENU.blocked.heartsLine(FOE_HEARTS) : MENU.blocked.lessonLine]); continue; }
         closePanel();

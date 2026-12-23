@@ -102,8 +102,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Visitors 35% bigger (22 Dec 2026, Claude): all seven (Grinch + Max unchanged). Park re-laid for them (spots, training corner, dig spots), meeting scenes re-blocked so Lara stands beside, never in front;
-  talk and play distances now come from the picture's width (`besideGap` in scenes/visitors.js); the talk panel moves to the top when the visitor stands low. Grinch + Max now come 22:00–24:00. Tested 360x820 + 412x880, not yet on the real phone.
 - Full town and circus (22 Dec 2026, Claude): 17 floor props (`assets/scenery/`, `scenery` in data/zones.js), camera closer and far end bigger in the town and circus, Lara walks + runs 30% faster,
   parody customers stroll in town (`scenes/strollers.js`, `STROLL` in data/townsfolk.js, not tappable). New meeting step `look` (camera looks up, used for Jax on the roof). Fill rule in docs/ROOM_LAYOUT.md. Tested 360x820 + 412x880, not yet on the real phone.
 - Visitor size (22 Dec 2026, Claude): the seven now stand 15% over their first size (the 35% was too big; camera, depth, speed, props kept). Journal → Settings → **Visitor size (test)**, original to +35%: `VISITORS.size` in `data/roomFit.js`,
@@ -121,5 +119,7 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Playthrough + puppet stories (23 Dec 2026, Claude): a new save played to day 11, findings and owner decisions in `docs/PLAYTHROUGH.md`. New games say hello and the Journal's Lara page has **What next?** (`data/nextSteps.js`: add a step for every new unlock).
   **Pierrot's puppet stories**: 5 short shows on the circus Stage, one a game day after `pierrot_friend` (`data/puppetShows.js`, rules `systems/puppetShows.js`, played by `scenes/meetingScene.js`, card in the Acts sheet `ui/puppetTheatre.js`). A new story = data only.
   After any change run `node tools/test_puppets.mjs`. Save **v31**. Tested 360x820 + 412x880, not yet on the real phone.
+- Playthrough decisions (23 Dec 2026, Claude): Gojo's card lesson from day 2 (`LESSON.day`); the circus tent from day 4 (a place that has appeared stays, `state.unlocked.rooms`); Pomni's quest "Looking for the exit" from day 8
+  (quest gate `day`); once the Noodle Bar hires, one of the 3 shifts is only for it (`keeps` in data/noodleBar.js); new games don't own the three plush prizes. Egg: waits for the growing-up update. Save **v32**. Tested 360x820 + 412x880, not yet on the real phone.
 - Next: the approved extras in DESIGN §18 (art first), circus growth (Lantern Lane, Willow Bridge art is staged).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

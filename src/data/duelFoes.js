@@ -33,6 +33,7 @@ export const FOES = {
 
 export const LESSON = {
   who: 'gojo', level: 'gentle', hearts: 10, power: 'cuddle',
+  day: 2,   // the first game day he teaches it
   cards: ['tari', 'niffty', 'gangle', 'gangle', 'luigi', 'luigi', 'kinger', 'cosy_bow'],
   deck: ['tari', 'tari', 'niffty', 'niffty', 'luigi', 'luigi', 'yuji', 'megumi', 'happy_hop', 'cosy_bow'],      // lent to Lara, so the tips always fit
   title: 'Lesson with Gojo',
