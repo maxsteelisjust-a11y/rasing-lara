@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Lounge repaint and fitted Vox screen
+Did: owner approved the pink/lilac scalloped sofa with paw cushions, smaller wall lanterns, final day/night pair and the screen-only Vox overlay. Staged `assets/incoming/lounge_repaint/lounge_day.webp`, `lounge_night.webp` (1080×2400) and `lounge_tv_vox_screen.webp` (145×94 RGBA) with placement README; ticked board and updated art inbox index.
+Tested: static day/night comparison, Vox mask fitted on both screens, furnished night mockup at 360×820 then 412×880, exact dimensions and alpha. Night lighting has slight painterly variations, but furniture anchors align. Not tested in game.
+Open: Claude to process and check phone HUD/camera, baked furniture interaction/nap/sofa scenes and separate prop slots. No game code, manifest or active room assets changed.
+For Claude: screen top-left art (151,1075), size 145×94, same on both. New owner-approved lights top-left art (108,382), size 864×75 (room x72 y254.67, not old y462 units); test HUD clearance. README lists seat, fire, mantel, each shelf bay, both frames and separate piece anchors; former floor card binder spot stays empty. Rug stays separate.
+Art needed: none for this requested batch; rug is not part of this repaint.
+
 ## 2026-12-23 · Claude · The Grinch's mountain, snow and fairy lights (Refine step 1b)
 Did: two new places from Astra's paintings, the snowy ledge and the den, on the Map once "One guest" is asked for (6 hearts). The quest is on, with a little scene on the ledge. From then on the Grinch and Max live in the den (at Christmas they are out in the park from 19:00). The nap game and the handmade hat scene moved there, with the real hat. Gentle snow by code on outdoor places at Christmas and on the ledge all year. Fairy lights in the lounge at Christmas. Refine step 1 is complete.
 Decided: the mountain opens when he asks, not after, because the quest is the visit. The 8 and 10 heart scenes now wait for "One guest", like everybody's 6-heart quest. Asked for the nap from the park while he is out, she plays it in the park. The lights hang lower than the mockup, so the top bar does not hide them.

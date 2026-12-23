@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Lounge repaint — CLAIMED 23 Dec 2026 (owner new brief supersedes earlier repaint): complete painted-in lounge furniture, original garden window/side archways/beams, reserved separate-item spaces and empty shelf/frame/screen faces; rough layout approval before matching 1080×2400 day/night paintings, then owner approval and staging `assets/incoming/lounge_repaint/`.
+- [x] [Astra] Lounge repaint — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: matching 1080×2400 pastel day/night paintings (built-in lilac sofa, fireplace and pink TV, empty frames and shelves, painted wall binder), plus transparent 145×94 Vox screen overlay, in `assets/incoming/lounge_repaint/`. Placement README; Claude to process. No game code changed.
 - [x] [Astra] Christmas string lights — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: one 864×75 transparent drooping festive wall strand in `assets/incoming/christmas_lights/` with placement README. Day/night lounge mockups checked, Claude to process.
 - [x] [Claude] Refine step 1: the Grinch and Max switched on, "The Present Job", up to standard (owner 23 Dec 2026) — DONE 23 Dec 2026, without step 1b.
 - [x] [Claude] Refine step 1b: the snowy mountain, the quest "One guest", snow and the lounge fairy lights — DONE 23 Dec 2026. docs/REFINE_PLAN.md §2.

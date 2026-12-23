@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Owner-approved lounge repaint staged 23 Dec 2026 (Astra):** `lounge_repaint/` → `lounge_day.webp`, `lounge_night.webp` (1080×2400 matching painted-in furniture) and `lounge_tv_vox_screen.webp` (145×94 transparent, screen only). See placement README for seat, fire, screen, shelves, frames, mantel, lights and separate props. Claude to process.
+
 **Owner-approved Christmas string lights staged 23 Dec 2026 (Astra):** `christmas_lights/` → `christmas_string_lights.webp` (864×75 transparent), rose/cream/lilac bulbs and tiny bows. Day/night placement approved; use README's upper-wall coordinates. Claude to process.
 
 **Owner-approved mountain sources staged 23 Dec 2026 (Astra):** `christmas_mountain/` → `snowy_mountain_ledge.webp`, `mountain_den.webp` (1080×2400) and `handmade_hat.webp` (256×169 transparent). See README floor/exit notes; Claude to process for REFINE_PLAN §2 step 1b and replace gift stand-in.
