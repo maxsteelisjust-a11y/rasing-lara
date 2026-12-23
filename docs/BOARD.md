@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] Moonlit Circus approach portrait backgrounds (owner 23 Dec 2026) — remake the approved Willow Bridge and Lantern Lane sources as 1080×2400 fixed warm evening pictures; continuous path into the existing Circus Gate; owner sheet approval before staging.
 - [x] [Claude] Playthrough decisions (owner 23 Dec 2026): card lesson day 2 + tent from day 4, a day-8 visitor quest, one Noodle-Bar-only shift, no plush prizes in new games, Track question hidden — docs/PLAYTHROUGH.md "For you to decide". Egg waits for the growing-up update. DONE 23 Dec 2026.
 - [ ] Growing-up update: must include the egg at the start of a new game (owner 23 Dec 2026) — DESIGN §3.
 - [x] [Claude] Full playthrough from a new save (owner 23 Dec 2026) — DONE 23 Dec 2026: egg to Noodle Bar and circus, fix clear bugs and missing hints, no price, reward or unlock changes — writes docs/PLAYTHROUGH.md.
