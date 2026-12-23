@@ -3,10 +3,12 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] **Bedroom revamp** (free for the new Astra session; the only open art task) — revamp the ORIGINAL bedroom, `assets/rooms/bedroom_day.webp`, from a reference picture the owner gives in the chat. All earlier bedroom drafts are cancelled. Brief: docs/REFINE_PLAN.md §3 "Bedroom". Stage in `assets/incoming/bedroom_revamp/`.
+- [ ] [Astra] **Kitchen revamp** (do this first) — edit the ORIGINAL `assets/rooms/kitchen_day.webp`, day approved first, then night. The owner gives the brief in the chat. Stage in `assets/incoming/kitchen_revamp/`.
+- [ ] [Astra] **Bathroom revamp** (after the kitchen) — edit the ORIGINAL `assets/rooms/bathroom_day.webp`, same way. Stage in `assets/incoming/bathroom_revamp/`.
+- [ ] PAUSED by the owner 24 Dec 2026: Bedroom revamp. Don't work on it until the owner asks. Brief for later: docs/REFINE_PLAN.md §3 "Bedroom".
 - [x] [Astra] Small lounge trophies — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: 7 transparent 256×256 pastel cups and circus medals in `assets/incoming/lounge_trophies/`, shelf placement README; Claude to process.
 - [x] [Claude] DONE 23 Dec 2026. Lounge overhaul (owner 23 Dec 2026): Astra's repaint in, painted sofa / TV / fireplace / shelves alive, trophies and friends' photos, rug slot, Lara lives in the room — docs/REFINE_PLAN.md §3.
-- [ ] [ ] Refine step 2, the rest of the house: the bedroom (after its art), then kitchen, then bathroom — docs/REFINE_PLAN.md §3.
+- [ ] [ ] Refine step 2, the rest of the house: kitchen, then bathroom, then the bedroom, each after its art — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 3: friends come to the house — docs/REFINE_PLAN.md §4.
 - [ ] [ ] Refine step 4: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §5.
 - [ ] [ ] Refine step 5, last: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §6 (art list first).

@@ -30,7 +30,7 @@ Playable from start to a long way in:
 - **Friends:** Gojo, Mahito, Vox, Pierrot, Pomni, Jax, SMG4, the Grinch and Max, with hearts, quests, presents and get-togethers.
 - **Cards:** collecting, packs, decks and battles.
 
-Now: `docs/REFINE_PLAN.md`. The house is being redone one room at a time. The lounge is finished; the bedroom is next.
+Now: `docs/REFINE_PLAN.md`. The house is being redone one room at a time. The lounge is finished; the kitchen is next, then the bathroom.
 Not built: egg and growing up (parked), garden, meadow and trails, sound, the APK.
 
 Where to play it: download `RaisingLara.html` from the repo's `play-build` Release (built by a GitHub
