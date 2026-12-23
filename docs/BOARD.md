@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] **Kitchen revamp** (do this first) — edit the ORIGINAL `assets/rooms/kitchen_day.webp`, day approved first, then night. The owner gives the brief in the chat. Stage in `assets/incoming/kitchen_revamp/`.
+- [x] [Astra] **Kitchen revamp** — OWNER APPROVED + SOURCE STAGED 24 Dec 2026: matching full-width 1080×2400 kitchen day/night paintings, larger fridge/sink/stove and window, warm pendants, no archways (owner's final decision), left table and cushion. In `assets/incoming/kitchen_revamp/`; Claude to process and re-place exit/tap zones.
 - [ ] [Astra] **Bathroom revamp** (after the kitchen) — edit the ORIGINAL `assets/rooms/bathroom_day.webp`, same way. Stage in `assets/incoming/bathroom_revamp/`.
 - [ ] PAUSED by the owner 24 Dec 2026: Bedroom revamp. Don't work on it until the owner asks. Brief for later: docs/REFINE_PLAN.md §3 "Bedroom".
 - [x] [Astra] Small lounge trophies — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: 7 transparent 256×256 pastel cups and circus medals in `assets/incoming/lounge_trophies/`, shelf placement README; Claude to process.

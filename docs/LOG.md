@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Astra · Kitchen revamp, full-width day and night
+Did: owner approved the final close-scale cream/sage kitchen, matching the lounge. Removed both painted archways at owner's request to fit the large fridge, sink counter, stove and large window across the back wall; replaced dotted spotlights with two warm pendants; kept roses, moon, bows, left table/cushion and corner towel baskets. Staged both 1080×2400 WebPs in `assets/incoming/kitchen_revamp/` with placement README. Bedroom stays paused.
+Tested: visually compared day and night, plus the finished lounge and kitchen with the same 200×199 Lara sprite at the same floor point. Checked image dimensions and exact uploaded Git blob checksums. Not tested in-game; day/night are close matched paintings, not guaranteed pixel-identical.
+For Claude: owner approved the baked-in furniture and removal of painted archways. Process both images together; keep the existing care actions and edge exits working with adjusted tap zones, remove duplicate loose furniture and check day/night crossfade and phone safe zones. No code, live art or manifest changed by Astra.
+Art needed: bathroom revamp next; bedroom still paused.
+
 ## 2026-12-24 · Claude (director chat) · Docs tidied for a new Astra account
 Did: the owner dropped all the new bedroom drafts and wants the original bedroom revamped from a reference (REFINE_PLAN §3 "Bedroom"). Brought AGENTS.md, TEAM.md, ART_GUIDE.md, the board and the art inbox note up to date: they still described the game as only a bedroom. No game code or pictures changed.
 For Astra: start with AGENTS.md. Your one open task is the bedroom revamp; the owner gives you the reference picture in the chat.

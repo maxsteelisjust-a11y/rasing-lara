@@ -1,6 +1,8 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting for Claude right now:** only `lounge_trophies/`. The other folders keep just their placement README. Everything below is history: new helpers can skip it.
+**Waiting for Claude right now:** `kitchen_revamp/` and `lounge_trophies/`. The other folders keep just their placement README. Everything below is history: new helpers can skip it.
+
+**Owner-approved kitchen revamp staged 24 Dec 2026 (Astra):** `kitchen_revamp/` → `kitchen_day.webp`, `kitchen_night.webp` (1080×2400). Large full-width fitted fridge, sink counter and stove, large curtained window, cosy pendant lamps, no painted archways, low table/cushion left. Claude to process; placement and edge-exit notes in README.
 
 **Owner-approved lounge trophies staged 23 Dec 2026 (Astra):** `lounge_trophies/` → 7 separate transparent 256×256 pastel dog-show cups / circus medals, with shelf fit notes. Claude to process.
 
