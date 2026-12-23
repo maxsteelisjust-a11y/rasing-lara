@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Noodle Bar art + empty mixing bowl (owner 23 Dec 2026) — warm evening interior (1080×2400, bakery counter geometry), hanging noodle lantern sign, three order bases and four toppings; separate transparent props; owner approval then `assets/incoming/noodle_bar/`.
+- [x] [Astra] Noodle Bar art + empty mixing bowl — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/noodle_bar/`: warm evening 1080×2400 interior, hanging noodle lantern sign, three order bases, four toppings and spoon-free mixing bowl. Claude to process.
 - [x] [Claude] Minigame clarity (owner 23 Dec 2026) — DONE 23 Dec 2026: bold code-drawn rings, traces, gauges and speed guide, clear hit and miss, Astra's `minigame_ui` art in; bakery touches, cups and circus acts too, card battles untouched. Timing, scoring and rewards stay the same — docs/MINIGAMES.md.
 - [x] [Astra] Minigame background and prop art — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/minigame_ui/`: four calm 1280×1280 window backgrounds (bathroom, brushing, kitchen, park), matching transparent fur tangle states and stirring spoon. PROCESSED (Claude, 23 Dec 2026).
 - [x] [Claude] Circus Acts (done 23 Dec 2026): the Acts button with Pomni's juggling and Jax's hat shuffle, plus Astra's `circus_acts` art and the T4 props in place — DESIGN 7.2.

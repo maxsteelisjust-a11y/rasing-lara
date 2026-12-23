@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Noodle Bar and mixing bowl art
+Did: owner approved the rough room layout with Lara + Gojo, nine transparent sprites and finished evening room. Staged ten lossless WebPs in `assets/incoming/noodle_bar/`: 1080×2400 interior, lantern sign, 768×768 batter bowl (no spoon), plain ramen/spaghetti/pizza bases, egg/chicken/basil/mushroom toppings; README covers positions and matching scales.
+Tested: inspected all approved art and room mockups at 360×820 and 412×880; verified dimensions, transparency, lossless conversion and Git blob hashes. Art only; not run in-game.
+For Claude: process the sources for T5 and replace the temporary `ui/cook_bowl`. Align the counter surface, doorway, tray, walkable areas, sign and topping layers to the final pictures. No game code or manifest changed.
+Art needed: none for this requested batch.
+
 ## 2026-12-23 · Claude · Minigame clarity
 Did: every shared minigame redrawn so it reads at a glance. Ring: two bold hollow rings with a plum edge (white target, pink closing), gold and thicker in the good window, round the thing, inside the window, never across her face; on her paw, tail, tangles. Trace: arrow start, star end, bigger dots, gold filling line. Hold: dark gauge, zone turns gold, gauge glows, "Let go!". Stir: one spoon, arc guide (slow, good, fast). Rub: empty bubbles, drops or clods show what is left and a ring marks the biggest patch. All: backgrounds, thick progress bar, gold hit / blue miss marks, Lara reacts (she is now in the bakery touches too). Astra's `minigame_ui` art processed, sources removed. Old pictures `ui/cook_stir` and `ui/mg_ring_target` removed.
 Tested: new `tools/test_minigames.mjs`; content, guest, bakery, shop, acts, duel and save-migration tests. Every number for timing, zones, counts and scores compared with the old data: none changed. Every kind of step looked at mid-play at 360x820 (all care, training, bakery and act steps, a sample of the cooking ones), five views at 412x880; bath, brushing, stew, manners, one dog-show and one circus-cup round, the four touches and round 1 of both acts played to the end, no console errors.
