@@ -56,17 +56,17 @@ export const ZONE_DOCKS = {
     { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
   ],
   gojo_academy: [
-    { icon: '🔮', label: 'Orb', act: 'friendGame' },
+    { img: 'ui/icon_orb', label: 'Orb', act: 'friendGame' },
     { img: 'ui/icon_dress', label: 'Dress', act: 'wardrobe' },
     { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
   ],
   lara_live: [
-    { icon: '📺', label: 'On air', act: 'friendGame' },
+    { img: 'ui/icon_tv', label: 'On air', act: 'friendGame' },
     { img: 'ui/icon_dress', label: 'Dress', act: 'wardrobe' },
     { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
   ],
   glitch_studio: [
-    { icon: '🎞️', label: 'Bloopers', act: 'reel' },
+    { img: 'ui/icon_film', label: 'Bloopers', act: 'reel' },
     { img: 'ui/icon_dress', label: 'Dress', act: 'wardrobe' },
     { img: 'ui/icon_visitors', label: 'Visitors', act: 'visitors' },
   ],

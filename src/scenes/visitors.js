@@ -17,6 +17,7 @@ const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are 
 const LARA_HALF = 0.5;       // half of Lara's width, as a share of her height there
 const AIR = 8;               // room units between a visitor and Lara standing beside them
 const ORB_REACH = { x: [220, 320], y: [40, 160] };   // a place can have its own (data/zones.js orbReach)
+const ORB = 'items/throw_orb', ORB_SIZE = 0.25;   // its picture, and its height next to Lara
 
 export const visitorImages = (place) => liveEntries(VISITORS).filter(([id]) => standOf(id, place))
   .flatMap(([, v]) => [...Object.values(v.sprites), v.portrait]);
@@ -180,18 +181,21 @@ export class Visitors {
   }
 
   /** Gojo's orb fetch: he throws, she runs to it, brings it back; resolves when she is back beside him. */
-  playOrb(id) {
-    const sc = this.room, it = this.list[id], L = sc.lara;
-    if (!it) return Promise.resolve();
-    return new Promise((done) => {
+  async playOrb(id) {
+    const sc = this.room, L = sc.lara;
+    await ensure(sc, [ORB]);
+    const it = this.list[id];
+    if (!it || !sc.sys.isActive()) return;
+    await new Promise((done) => {
       const f = sc.room.floor, from = { x: it.img.x, y: it.img.y - it.img.displayHeight * 0.6 };
       const dir = it.img.x > (f.left + f.right) / 2 ? -1 : 1;
       const reach = sc.room.orbReach || ORB_REACH;
       const landings = Array.from({ length: 12 }, () => this.inside({ x: it.img.x + dir * Phaser.Math.Between(...reach.x), y: it.img.y + Phaser.Math.Between(...reach.y) }));
       const to = landings.reduce((a, b) => (this.cover(b) < this.cover(a) ? b : a));
       this.pose(id, 'throw', 900);
-      const orb = sc.add.image(from.x, from.y, 'glow').setTint(0x9fc8ff).setScale(0.5).setDepth(20000).setBlendMode(Phaser.BlendModes.ADD);
-      sc.tweens.add({ targets: orb, x: to.x, duration: 700, ease: 'Sine.easeOut' });
+      const orb = sc.add.image(from.x, from.y, ORB).setDepth(20000);
+      orb.setScale((this.heightAt(to.y) * ORB_SIZE) / orb.height);
+      sc.tweens.add({ targets: orb, x: to.x, angle: dir * 360, duration: 700, ease: 'Sine.easeOut' });
       sc.tweens.add({ targets: orb, y: { from: from.y, to: to.y - 8 }, duration: 700, ease: 'Quad.easeIn' });
       const back = this.besidePoint(id);
       sc.brain.setPlan([

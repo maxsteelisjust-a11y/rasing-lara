@@ -56,7 +56,7 @@ export const HOMES = {
 export const ACTORS = {
   tree:  { size: 1.5, sprites: { idle: 'furniture/planter67_light2' } },   // the stolen Christmas tree: PLACEHOLDER picture until Christmas art exists
   duck:  { size: 0.26, sprites: { idle: 'items/toy_duck' } },
-  bell:  { size: 0.17, sprites: { idle: 'items/act_ball_gold' } },   // Pomni's lost hat bell: a small gold ball until it has a picture
+  bell:  { size: 0.17, sprites: { idle: 'items/hat_bell' } },   // Pomni's lost hat bell
   popcorn: { size: 0.34, sprites: { idle: 'items/popcorn_bowl' } },
   hurdle: { size: 0.72, sprites: { idle: 'furniture/train_hurdle' } },
   goose: { size: 0.75, sprites: { honk: 'visitors/goose_honk', waddle: 'visitors/goose_waddle', charge: 'visitors/goose_charge', steal: 'visitors/goose_steal', caught: 'visitors/goose_caught', pay: 'visitors/goose_pay' } },
