@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Owner-approved Christmas string lights staged 23 Dec 2026 (Astra):** `christmas_lights/` → `christmas_string_lights.webp` (864×75 transparent), rose/cream/lilac bulbs and tiny bows. Day/night placement approved; use README's upper-wall coordinates. Claude to process.
+
 **Owner-approved mountain sources staged 23 Dec 2026 (Astra):** `christmas_mountain/` → `snowy_mountain_ledge.webp`, `mountain_den.webp` (1080×2400) and `handmade_hat.webp` (256×169 transparent). See README floor/exit notes; Claude to process for REFINE_PLAN §2 step 1b and replace gift stand-in.
 
 **Processed 23 Dec 2026 (Claude, Christmas / mountain Sheet 1):** nine Christmas WebPs in the game (tree, three dress-up pieces, neat/badly wrapped/open gift, sack and chewed sock); source history retained.

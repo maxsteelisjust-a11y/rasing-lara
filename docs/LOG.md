@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Christmas lounge string lights
+Did: owner approved the shallow drooping rose/cream/lilac fairy-light strand with tiny bows and its lounge day/night mockup. Staged `assets/incoming/christmas_lights/christmas_string_lights.webp` (864×75 transparent lossless WebP) with placement README; ticked board and wishlist.
+Tested: byte-matched current lounge day/night backgrounds, static mockups at 360×820 first and 412×880, above window without covering doors or furniture. Transparent sprite checked; not tested in game.
+For Claude: upper wall position at source x108 y382, native 864×75; room-unit top-left (72,254.7), size 576×50. One non-tappable, background-aligned seasonal sprite. No game code or manifest changed.
+Art needed: none for this requested batch.
+
 ## 2026-12-23 · Astra · Mountain home and handmade hat complete
 Did: owner approved the rough layouts, lumpy knitted hat/bowl gift and final original painted snowy ledge/den. Staged `snowy_mountain_ledge.webp`, `mountain_den.webp` (1080×2400 each, one lighting per place) and `handmade_hat.webp` (256×169 RGBA, one hole) in `assets/incoming/christmas_mountain/`; updated README, board and wishlist. Earlier nine Christmas pieces were already processed by Claude.
 Tested: static scale mockups of Lara and Grinch at 360×820 first and 412×880 second, central walking space/exit cues, exact dimensions, transparent hat at half Lara's width. Backgrounds proportionally resized from near-9:20 sources, no stretching. Not tested in game.

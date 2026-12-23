@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Christmas string lights — CLAIMED 23 Dec 2026: one transparent drooping festive wall strand in the lounge, owner mockup approval first; stage in `assets/incoming/christmas_lights/` with placement README.
+- [x] [Astra] Christmas string lights — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: one 864×75 transparent drooping festive wall strand in `assets/incoming/christmas_lights/` with placement README. Day/night lounge mockups checked, Claude to process.
 - [x] [Claude] Refine step 1: the Grinch and Max switched on, "The Present Job", up to standard (owner 23 Dec 2026) — DONE 23 Dec 2026, without step 1b.
 - [ ] [ ] Refine step 1b: the snowy mountain and the quest "One guest" (written in data/visitors.js, `off`) — docs/REFINE_PLAN.md §2. Mountain pictures + handmade gift OWNER APPROVED and SOURCE STAGED 23 Dec 2026; ready for Claude.
 - [x] [Astra] Christmas pieces and the snowy mountain home — COMPLETE 23 Dec 2026: 9 Christmas sources PROCESSED (Claude); owner approved mountain layout and finished art, two 1080×2400 backgrounds and a transparent 256×169 handmade hat/bowl staged in `assets/incoming/christmas_mountain/`. Claude to process step 1b and replace hat stand-in. — docs/REFINE_PLAN.md §2.
