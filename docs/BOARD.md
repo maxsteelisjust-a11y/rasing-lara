@@ -3,6 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
+- [ ] [Astra] Friends' places backgrounds (owner 23 Dec 2026) — Gojo's academy day/night matching pair, Lara Live studio and SMG4's Edit Bay single lighting, four 1080×2400 open-floor backgrounds; layout/owner approval then `assets/incoming/friends_places/` — docs/FRIENDS_PLAN.md §4.
 - [ ] [ ] Friends update, step A: heart quests and scenes 6 / 8 / 10 for the seven friends, closer talk, Mahito's and Vox's activity (owner 23 Dec 2026) — docs/FRIENDS_PLAN.md §2 and §3. No art needed.
 - [ ] [ ] Friends update, step B: Gojo's academy, Lara Live studio, SMG4's Edit Bay — docs/FRIENDS_PLAN.md §4, after step A and Astra's pictures.
 - [x] [Claude] Circus growth: Willow Bridge and Lantern Lane (owner 23 Dec 2026) — DONE 23 Dec 2026 — circus scenes 1 and 2 from Astra's portrait pictures, Park → Willow Bridge → Lantern Lane → Tent Gate, Jump 3 stepping stones — DESIGN 7.2.
