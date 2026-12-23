@@ -110,7 +110,7 @@ export class RoomScene extends Phaser.Scene {
       bus.on('lara:showoff', () => this.brain.showOff()),
       bus.on('view:cover', (el) => this.cam.setCover(el)),
       bus.on('view:zoom', () => this.cam.fit()),
-      bus.on('view:focus', (slot) => this.cam.setFocus(slot && this.props.items[slot]?.slot)),
+      bus.on('view:focus', (slot) => this.cam.setFocus(slot && this.room.slots[slot])),
       bus.on('lara:size', () => this.lara.setLaraSize(state.settings.laraSize)),
       bus.on('home:here', () => this.comeHome()),
       bus.on('daddy:say', (text) => hear(this, text)),

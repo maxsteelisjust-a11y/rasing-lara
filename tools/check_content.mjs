@@ -29,6 +29,8 @@ const { NOODLE_BAR } = await load('src/data/noodleBar.js');
 const { SYMBOLS } = await load('src/data/regulars.js');
 const { FOLK } = await load('src/data/townsfolk.js');
 const { VISITORS } = await load('src/data/visitors.js');
+const { PRESENTS } = await load('src/data/presents.js');
+const { presents } = await load('src/systems/presents.js');
 const { MEETINGS, QUEST_SCENES, ACTORS } = await load('src/data/meetings.js');
 const { BIG_SCENES } = await load('src/data/bigScenes.js');
 const { CLOSE_SCENES } = await load('src/data/closeScenes.js');
@@ -279,9 +281,23 @@ function leaks(from, who, lines) {
   }
 }
 for (const [vid, v] of Object.entries(VISITORS)) leaks(`visitor ${vid}`, vid, [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.hint, q.nudge].filter(Boolean))]);
+const SWEARS = /\b(damn|hell|shit|ass|god)\b/i;
+// The friends' presents: every friend gives one house piece at 4 hearts and one costume at 6, once, with their own words (short, leaking nobody, Pierrot miming).
+for (const [vid, v] of liveEntries(VISITORS)) {
+  const mine = presents.list.filter((p) => p.who === vid), at = mine.map((p) => `${p.bag} ${p.hearts}`).join(', ');
+  if (at !== 'furniture 4, accessories 6') err(`visitor ${vid} gives "${at}", not a house piece at 4 hearts and a costume at 6`);
+  for (const p of mine) {
+    const said = PRESENTS[vid]?.[p.hearts] || [], from = `present ${p.id}`;
+    if (!said.length) err(`${from} has no words in data/presents.js`);
+    if (said.filter((l) => SWEARS.test(l.words ?? l.text ?? l)).length > 1) err(`${from}: more than one swear`);
+    for (const l of said) for (const t of [l.text ?? l, l.words].filter(Boolean)) if (wordCount(t.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${t}"`);
+    if (v.silent) for (const l of said) if (!l.text || /\p{L}/u.test(l.text.replace(/\*[^*]*\*/g, ''))) err(`${from}: silent visitor speaks: "${l.text ?? l}"`);
+    leaks(from, vid, said);
+  }
+}
+for (const [id, it] of [...Object.entries(FURNITURE), ...Object.entries(ACCESSORIES)]) if (it.unlock?.visitor) point(`present ${id}`, 'visitor', VISITORS, it.unlock.visitor);
 // The scenes of the close-friend update (data/closeScenes.js, data/bigScenes.js): everyone in them exists and has the picture, spoken lines are short and leak nobody, one swear at most,
 // Pierrot only mimes in `text`, and nobody has more than one scene per heart step.
-const SWEARS = /\b(damn|hell|shit|ass|god)\b/i;
 for (const [id, s] of [...Object.entries(CLOSE_SCENES), ...Object.entries(BIG_SCENES)]) {
   const from = `scene ${id}`, there = new Set(), cast = [];
   point(from, 'visitor', VISITORS, s.who);

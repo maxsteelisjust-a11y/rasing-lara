@@ -5,6 +5,7 @@
 // layer  = draw order on Lara (higher = in front). price = coins (at the Bow Shop when `stock`).
 // stock  = sold in town: 'bow' = the Bow Shop's daily stock, 'vox' = Vox's Premium rack there. No stock = a gift, prize or starter piece.
 // made   = not sold: Mahito reshapes it from finds (data/shops.js CRAFTS). earned = given by the game (the baker's cap, data/bakery.js).
+// unlock = { visitor: id, hearts }: that friend's present (systems/presents.js, their words: data/presents.js).
 // withCollar = different fit used while a collar is worn (charms hang from the collar).
 // Only pastel pieces that match Light Lara belong here (the dark collars were removed from assets).
 
@@ -25,6 +26,7 @@ const piece = (slot, id, name, price, fit, oy, extra = {}) =>
   ({ name, slot, img: `accessories/${id}`, fit, oy, price, stock: 'bow', ...extra });
 const neck = (...a) => piece('neck', ...a);
 const hat = (...a) => piece('head', ...a);
+const gift = (id, name, visitor, fit, oy, extra = {}) => ({ name, slot: 'head', img: `accessories/${id}`, fit, oy, unlock: { visitor, hearts: 6 }, ...extra });
 
 export const ACCESSORIES = {
   collar12: collar(12, 'Sweet Pink Bow', 30),
@@ -71,6 +73,15 @@ export const ACCESSORIES = {
   premium_bow:          neck('premium_bow',         'Premium Bow',          777, 1.3,  0.25, { stock: 'vox' }),
   // Hers for free at two bakery stars.
   bakers_cap:           hat('bakers_cap',           'Baker’s Cap',            0, 0.82, 1.3,  { stock: undefined, earned: true }),
+
+  // The friends' costumes (DESIGN §18.4): one each at 6 hearts.
+  blindfold_ribbon: gift('blindfold_ribbon', 'Gojo’s Blindfold Ribbon', 'gojo',    0.84, 1.12),
+  patch_bow:        gift('patch_bow',        'Mahito’s Patch Bow',      'mahito',  0.62, 1.12),
+  tv_headset:       gift('tv_headset',       'Vox’s TV Headset',        'vox',     0.86, 1.08),
+  star_hat:         gift('star_hat',         'Pierrot’s Star Hat',      'pierrot', 0.86, 1.2),
+  blue_cap:         gift('blue_cap',         'SMG4’s Blue Cap',         'smg4',    0.86, 1.16),
+  jester_hat:       gift('jester_hat',       'Pomni’s Jester Hat',      'pomni',   0.88, 1.25),
+  bunny_ears:       gift('bunny_ears',       'Jax’s Bunny Ears',        'jax',     0.72, 1.14),
 
   // Reshaped finds (charms).
   charm_feather: { name: 'Feather Charm', slot: 'charm', img: 'accessories/charm_feather', fit: 0.34, oy: 0.35, price: 15, made: true },

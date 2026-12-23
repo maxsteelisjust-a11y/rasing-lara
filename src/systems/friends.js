@@ -8,6 +8,8 @@ import { skills } from './skills.js';
 import { cards } from './cards.js';
 import { VISITORS, FRIENDSHIP as F, heartsOf, standOf } from '../data/visitors.js';
 import { guests, voiced } from './guests.js';
+import { presents } from './presents.js';
+import { PRESENTS } from '../data/presents.js';
 import { CRAFTS } from '../data/shops.js';
 import { TOYS } from '../data/toys.js';
 import { FOODS } from '../data/food.js';
@@ -19,8 +21,12 @@ const COUNTED = ['serve', 'great', 'clean', 'goose', 'craft', 'act'];   // quest
 const counted = (need) => COUNTED.find((k) => need[k] !== undefined);
 
 export const friends = {
-  /** Counts what happens elsewhere for a running quest. */
-  init() { bus.on('curio:reshaped', () => this.tally('craft')); },
+  /** Counts what happens elsewhere for a running quest; presents a loaded save is owed arrive together, with one message (ui/visitorTalk.js). */
+  init() {
+    bus.on('curio:reshaped', () => this.tally('craft'));
+    const owed = presents.catchUp();
+    if (owed.length) { bus.emit('presents:owed', owed); bus.emit('save:now'); }
+  },
 
   of(id) {
     return (state.friends[id] ||= { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {}, questFound: [] });
@@ -35,13 +41,14 @@ export const friends = {
     return !!stand && isOn(v) && !v.locked && !!f?.met && state.clock.day >= (f.from || 0) && m >= stand.hours[0] && m < stand.hours[1] && !(stand === v.den && guests.may(id));   // never at home and in town at once
   },
 
+  party: false,   // true while a get-together plays (scenes/meetingScene.js): everybody is around then
   /** Is nobody else around? Only then does a silent visitor use words. */
-  alone(id) { return !Object.keys(VISITORS).some((other) => other !== id && this.here(other)); },
+  alone(id) { return !this.party && !Object.keys(VISITORS).some((other) => other !== id && this.here(other)); },
   /** These lines as `id` says them right now. */
   voice(id, lines) { return voiced(id, lines, this.alone(id)); },
   line(id, pool) { return pick(this.voice(id, VISITORS[id].lines[pool] || ['…'])); },
 
-  /** Add points. Returns the heart scenes newly reached ([{ hearts, lines, finds }]) for the talk to play; their gift is Lara's at once,
+  /** Add points. Returns the heart scenes and presents newly reached ([{ hearts, lines, finds }]) for the talk to play; their gift is Lara's at once,
    *  finds only shows it (ui/cardReveal.js), so nothing is lost when the game closes in between. */
   addPoints(id, n) {
     const f = this.of(id), before = this.hearts(id);
@@ -52,6 +59,7 @@ export const friends = {
     for (const [h, scene] of Object.entries(VISITORS[id].hearts || {})) {
       if (+h <= after && !f.scenes.includes(+h)) { f.scenes.push(+h); out.push({ hearts: +h, lines: this.voice(id, scene.lines), finds: this.rewardScene(scene) }); }
     }
+    for (const p of presents.give(id)) out.push({ hearts: p.hearts, lines: this.voice(id, PRESENTS[id][p.hearts]), finds: [{ kind: 'present', id: p.id }] });
     bus.emit('save:now');
     return out;
   },
@@ -63,7 +71,9 @@ export const friends = {
     const f = this.of(id), day = state.clock.day;
     if (f.talkDay === day) return { lines: [this.line(id, 'again')], scenes: [], again: true };
     f.talkDay = day;
-    return { lines: [this.line(id, 'chat')], scenes: this.addPoints(id, F.talk) };
+    const scenes = this.addPoints(id, F.talk), old = presents.tell(id);   // one that came with an old save: they still say their words about it, one a chat
+    if (old) scenes.push({ hearts: old.hearts, lines: this.voice(id, PRESENTS[id][old.hearts]), finds: [], present: old.id });
+    return { lines: [this.line(id, 'chat')], scenes };
   },
 
   canGift(id) { return this.of(id).giftDay !== state.clock.day; },

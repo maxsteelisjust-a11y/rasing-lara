@@ -7,6 +7,7 @@ import { liveEntries } from '../core/content.js';
 import { guests } from '../systems/guests.js';
 import { CRAFTER } from '../data/shops.js';
 import { CAP } from '../data/bakery.js';
+import { VISITORS } from '../data/visitors.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 
@@ -14,9 +15,9 @@ let tab = 'neck';
 
 /** Nothing of a visitor's (a reshaped charm, their rack) shows before they qualify, unless she has it already. */
 const shown = (id, a) => state.bag.accessories.includes(id)
-  || (a.made ? guests.earned(CRAFTER) : !a.stock || a.stock === 'bow' || guests.earned(a.stock));
+  || (a.unlock ? !!state.friends[a.unlock.visitor]?.met : a.made ? guests.earned(CRAFTER) : !a.stock || a.stock === 'bow' || guests.earned(a.stock));
 /** A locked piece: the word under its picture, and what a tap on it says. */
-const locked = (a) => (a.stock ? [`${a.price} 🪙`, 'sold at the Bow Shop in town 🎀'] : a.made ? ['Curio', 'made at the Curio Shop 🔮']
+const locked = (a) => (a.unlock ? [`${VISITORS[a.unlock.visitor].name} · ${a.unlock.hearts} ♥`, `a present from ${VISITORS[a.unlock.visitor].name} at ${a.unlock.hearts} hearts 💝`] : a.stock ? [`${a.price} 🪙`, 'sold at the Bow Shop in town 🎀'] : a.made ? ['Curio', 'made at the Curio Shop 🔮']
   : a.earned ? [`${CAP.stars} 🌟`, `hers at ${CAP.stars} bakery stars`] : ['Prize', 'a prize or a present 🎁']);
 
 export function openWardrobe() {

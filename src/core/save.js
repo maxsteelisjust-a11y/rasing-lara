@@ -10,8 +10,8 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-// "Everything owned while testing" in the old steps below never means the town's later goods (`stock`).
-const owned = (table) => Object.keys(table).filter((id) => !table[id].stock);
+// "Everything owned while testing" in the old steps below never means the town's later goods (`stock`) or a friend's present.
+const owned = (table) => Object.keys(table).filter((id) => !table[id].stock && !table[id].unlock?.visitor);
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
 const AUTOSAVE_MS = 10000;
@@ -230,6 +230,8 @@ const MIGRATIONS = {
   33: (d) => { d.version = 34; return d; },
   // v35: SMG4's Blooper reel (state.reel) and the friends' places, which open by themselves from the quests already done.
   34: (d) => { d.version = 35; return d; },
+  // v36: the friends' presents (state.presents); hearts reached before get theirs once the game is up (systems/presents.js catchUp).
+  35: (d) => { d.version = 36; return d; },
 };
 
 

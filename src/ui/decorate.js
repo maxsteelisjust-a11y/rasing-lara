@@ -19,7 +19,7 @@ export function initDecorate() {
 
 export function openDecorate(slot = null) {
   const roomId = state.place, room = ROOMS[roomId];
-  const slots = Object.entries(room?.slots || {}).filter(([, d]) => !d.season || seasons.active(d.season)).map(([id]) => id);   // seasonal slots only while their season is on
+  const slots = Object.entries(room?.slots || {}).filter(([id, d]) => (!d.season || seasons.active(d.season)) && decor.options(roomId, id).length).map(([id]) => id);   // seasonal slots only while their season is on, a Friends' corner once there is a friend
   if (!slots.length) { toast('Nothing to decorate here yet ✨'); return; }
   if (slots.includes(slot)) tab = slot;
   if (!slots.includes(tab)) tab = slots[0];
@@ -28,7 +28,7 @@ export function openDecorate(slot = null) {
     build(body) {
       body.innerHTML = `<nav class="tabs">${slots.map((s) => {
         const t = SLOT_TYPES[decor.type(roomId, s)] || { label: s, icon: '✨' };
-        return `<button data-tab="${s}">${t.icon} ${t.label}</button>`;
+        return `<button data-tab="${s}">${t.icon} ${room.slots[s].label || t.label}</button>`;
       }).join('')}</nav><div class="grid decor"></div>`;
       body.querySelector('.tabs').addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;
@@ -36,12 +36,13 @@ export function openDecorate(slot = null) {
       });
       body.querySelector('.grid').addEventListener('click', (e) => {
         const c = e.target.closest('.item'); if (!c) return;
-        const id = c.dataset.id;
-        if (!decor.owns(id)) { toast(`${FURNITURE[id].name} · ${unlockText(FURNITURE[id].unlock)} 🔒`, 2400); return; }
+        const id = c.dataset.id || null;
+        if (id && !decor.owns(id)) { toast(`${FURNITURE[id].name} · ${unlockText(FURNITURE[id].unlock)} 🔒`, 2400); return; }
         if (decor.chosen(roomId, tab) !== id) decor.choose(roomId, tab, id);
         render(body, roomId);
       });
       render(body, roomId);
+      requestAnimationFrame(() => body.querySelector('.tabs .on')?.scrollIntoView({ inline: 'center', block: 'nearest' }));   // opened on a piece far along the row
     },
     onClose: () => bus.emit('view:focus', null),
   });
@@ -51,9 +52,10 @@ function render(body, roomId) {
   for (const b of body.querySelectorAll('.tabs button')) b.classList.toggle('on', b.dataset.tab === tab);
   bus.emit('view:focus', tab);
   const on = decor.chosen(roomId, tab);
-  body.querySelector('.grid').innerHTML = decor.options(roomId, tab).map((id) => {
-    const f = FURNITURE[id], has = decor.owns(id);
+  const empty = decor.once(roomId, tab) ? `<button class="item none${on ? '' : ' on'}" data-id=""><span class="nothing">∅</span><small>Empty</small></button>` : '';
+  body.querySelector('.grid').innerHTML = empty + decor.options(roomId, tab).map((id) => {
+    const f = FURNITURE[id], has = decor.owns(id), at = decor.once(roomId, tab) && id !== on && decor.standing(id);
     return `<button class="item${on === id ? ' on' : ''}${has ? '' : ' locked'}" data-id="${id}">
-      <img src="${url(f.img)}" alt="" loading="lazy"><small>${has ? f.name : `🔒 ${unlockText(f.unlock)}`}</small></button>`;
+      <img src="${url(f.img)}" alt="" loading="lazy"><small>${at ? `${f.name} · ${ROOMS[at[0]].name}` : has ? f.name : `🔒 ${unlockText(f.unlock)}`}</small></button>`;
   }).join('');
 }

@@ -8,7 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 35;
+export const SAVE_VERSION = 36;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -30,8 +30,8 @@ export function freshState() {
       favToy: null,                 // favourite toy picked in the house toy sheet (null = the most loved one)
     },
     daddy: { coins: ECONOMY.startCoins, level: 1, xp: 0, giftDay: 1 }, // giftDay = last game day the morning coins came
-    // furniture + toys: everything starts owned while we test (later: only unlock.start ones), except what the town's Bow Shop sells.
-    bag: { accessories: [...STARTER_ACCESSORIES], furniture: liveIds(FURNITURE).filter((id) => !FURNITURE[id].unlock.shop),
+    // furniture + toys: everything starts owned while we test (later: only unlock.start ones), except what the town's Bow Shop sells and what friends give.
+    bag: { accessories: [...STARTER_ACCESSORIES], furniture: liveIds(FURNITURE).filter((id) => !FURNITURE[id].unlock.shop && !FURNITURE[id].unlock.visitor),
       toys: liveIds(TOYS).filter((id) => !TOYS[id].stock && !TOYS[id].earn), finds: asMap(), recipes: [] }, // finds = seeds + forage (data/loot.js); recipes = learned from quests
     shop: { day: 0, shelf: [], hold: null, seen: [], curio: false }, // the Bow Shop's shelf of game day `day`, the held thing, what has been shown; curio = that shop is open
     fridge: asMap({ ...ECONOMY.starterFridge }),  // food in stock: { egg: 2, biscuit: 1 } (data/food.js ids)
@@ -51,6 +51,7 @@ export function freshState() {
     reel: { day: 0, got: [] },             // SMG4's Blooper reel (systems/bloopers.js): the last print's game day, stills printed
     digs: asMap(),
     friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)
+    presents: { got: [], tell: [] },       // the friends' house pieces and costumes (systems/presents.js): handed over; ones an old save got whose words are still to be said
     meetings: { done: [], again: [] },     // meeting events played (data/meetings.js, systems/meetings.js); again = ones to see once more (their visitor is already known)
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }

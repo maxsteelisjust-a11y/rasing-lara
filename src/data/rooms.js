@@ -6,9 +6,10 @@
 //   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
 //   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu, 'bath',
 //   'cards' = card binder, 'tv' = the TV: a show, or a meeting, data/meetings.js). Carpets: w = width in
-//   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share.
-// scenery: [{ img, x, y, size, flip }] non-tappable decor that only dresses edges and corners (not in Decorate): x, y = middle of its bottom edge, size = height next to Lara there.
-// favourites: [{ x, y, poses }] places she likes to trot to and rest at (rug, window, sunbeam, flowers); beams: soft sunbeams by day { x, y, w, h, angle, alpha }.
+//   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share. label = its own tab name in Decorate.
+//   type 'friend' = a Friends' corner: empty until Daddy puts a friend's present there (no default).
+// scenery: [{ img, x, y, size, flip }] non-tappable decor that only dresses edges and corners (not in Decorate): x, y = middle of its bottom edge, size = height next to Lara there, unless = a slot: gone while something stands in it.
+// favourites: [{ x, y, poses }] places she likes to trot to and rest at (rug, window, sunbeam, flowers), unless = as in scenery; beams: soft sunbeams by day { x, y, w, h, angle, alpha }.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
 // (a door with `mark: true` also draws a glowing arch outline, for an archway the art barely shows)
 // exits: one per side ('left' / 'right'): to = the room next door (a place not in ROOMS yet says its SOON line). Walking her to
@@ -40,6 +41,8 @@ const HOUSE_ROOMS = {
       toy_basket: { x: 170, y: 1270, default: 'basket_rose', tap: 'toys' },
       food_bowl:  { x: 500, y: 1250, default: 'food_bowl_rose', tap: 'bowl' },
       water_bowl: { x: 590, y: 1246, default: 'water_bowl_rose', tap: 'bowl' },
+      friend_left:  { type: 'friend', label: 'Left corner', x: 136, y: 1000 },
+      friend_right: { type: 'friend', label: 'Right corner', x: 580, y: 1098 },
     },
     lanterns: [
       { x: 40, y: 452, r: 72 }, { x: 194, y: 454, r: 64 },
@@ -76,6 +79,8 @@ const HOUSE_ROOMS = {
       plush_shelf: { x: 545, y: 1010, default: 'plush_shelf_rose', tap: 'toys' },
       card_binder: { x: 290, y: 985, default: 'binder_moon', tap: 'cards' },
       tree:        { x: 172, y: 1215, default: 'tree_christmas', season: 'christmas' },   // only exists while the season is on (and switched on)
+      friend_left:  { type: 'friend', label: 'Left corner', x: 160, y: 1328 },
+      friend_right: { type: 'friend', label: 'Right corner', x: 562, y: 1318 },
     },
     lanterns: [{ x: 114, y: 530, r: 58 }, { x: 600, y: 530, r: 58 }],
     floor: { left: 30, right: 690, top: 840, bottom: 1340 },
@@ -86,8 +91,8 @@ const HOUSE_ROOMS = {
     scenery: [
       { img: 'furniture/planter67_light1', x: 262, y: 850, size: 0.75 },
       { img: 'furniture/planter67_light2', x: 548, y: 850, size: 0.8 },
-      { img: 'furniture/art67_light_chest', x: 70, y: 1300, size: 0.5 },
-      { img: 'furniture/planter58_light2', x: 655, y: 1300, size: 0.9 },
+      { img: 'furniture/art67_light_chest', x: 70, y: 1300, size: 0.5, unless: 'friend_left' },
+      { img: 'furniture/planter58_light2', x: 655, y: 1300, size: 0.9, unless: 'friend_right' },
     ],
     favourites: [
       { x: 262, y: 915, poses: ['look', 'tilt'] },          // by the big window
@@ -111,6 +116,7 @@ const HOUSE_ROOMS = {
       stove:  { x: 570, y: 840, default: 'stove_cream', tap: 'cook' },
       table:  { x: 350, y: 1030, default: 'kitchen_table', tap: 'cook' },
       stool:  { x: 535, y: 1090, default: 'stool_sage' },
+      friend_right: { type: 'friend', label: 'Right corner', x: 562, y: 1318 },
     },
     meal: [350, 1210],
     lanterns: [{ x: 172, y: 462, r: 60 }, { x: 596, y: 470, r: 60 }],
@@ -121,13 +127,13 @@ const HOUSE_ROOMS = {
     beams: [{ x: 350, y: 1000, w: 320, h: 520, angle: 12, alpha: 0.15 }],
     scenery: [
       { img: 'furniture/kitchen_basket', x: 62, y: 1300, size: 0.42, flip: true },
-      { img: 'furniture/planter67_lightberry', x: 652, y: 1300, size: 0.85 },
+      { img: 'furniture/planter67_lightberry', x: 652, y: 1300, size: 0.85, unless: 'friend_right' },
       { img: 'furniture/kitchen_treat_jar', x: 440, y: 835, size: 0.4 },
     ],
     favourites: [
       { x: 350, y: 880, poses: ['look', 'tilt'] },          // under the window
       { x: 330, y: 1180, poses: ['stretch', 'idle'] },      // the sunbeam
-      { x: 540, y: 1235, poses: ['sniff'] },                // the plant
+      { x: 540, y: 1235, poses: ['sniff'], unless: 'friend_right' },   // the plant
     ],
     exits: {
       left:  { to: 'lounge', sign: [70, 520], label: 'Lounge' },
@@ -144,6 +150,8 @@ const HOUSE_ROOMS = {
     slots: {
       tub: { x: 495, y: 960, default: 'tub_rose', tap: 'bath' },
       toilet: { x: 118, y: 1150, default: 'toilet_rose', tap: 'potty' },
+      friend_left:  { type: 'friend', label: 'Left corner', x: 160, y: 1335 },
+      friend_right: { type: 'friend', label: 'Right corner', x: 530, y: 1318 },
     },
     lanterns: [{ x: 34, y: 520, r: 50 }, { x: 270, y: 520, r: 50 }],
     floor: { left: 40, right: 690, top: 820, bottom: 1340 },
@@ -152,13 +160,13 @@ const HOUSE_ROOMS = {
     ambient: { day: 'motes' },
     beams: [{ x: 260, y: 1080, w: 300, h: 560, angle: -10, alpha: 0.15 }],
     scenery: [
-      { img: 'furniture/planter58_lightberry', x: 62, y: 1300, size: 0.85 },
-      { img: 'furniture/planter58_light2', x: 652, y: 1300, size: 0.95 },
+      { img: 'furniture/planter58_lightberry', x: 62, y: 1300, size: 0.85, unless: 'friend_left' },
+      { img: 'furniture/planter58_light2', x: 652, y: 1300, size: 0.95, unless: 'friend_right' },
     ],
     favourites: [
       { x: 360, y: 860, poses: ['look', 'tilt'] },          // by the window
       { x: 260, y: 1100, poses: ['stretch', 'idle'] },      // the sunbeam
-      { x: 205, y: 1240, poses: ['sniff'] },                // the plant
+      { x: 205, y: 1240, poses: ['sniff'], unless: 'friend_left' },   // the plant
     ],
     exits: {
       left: { to: 'kitchen', door: { x: 155, y: 590, w: 190, h: 340 }, spot: [170, 830], label: 'Kitchen' },

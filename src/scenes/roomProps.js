@@ -53,6 +53,7 @@ export class RoomProps {
     this.tintColor = 0xffffff;
     for (const slotId of Object.keys(room.room.slots || {})) this.build(slotId);
     this.scenery = (room.room.scenery || []).map((d) => this.buildScenery(d)).filter(Boolean);
+    this.makeRoom();
     const off = bus.on('decor:changed', ({ room: r, slot, id }) => { if (r === room.place) this.swap(slot, id); });
     room.events.once('shutdown', off);
   }
@@ -92,7 +93,7 @@ export class RoomProps {
     this.items[slotId] = it;
   }
 
-  /** Decor that only dresses the room (data/rooms.js `scenery`): { img, x, y, size, flip } stands at x, y (middle of its bottom edge), `size` times
+  /** Decor that only dresses the room (data/rooms.js `scenery`): { img, x, y, size, flip, unless } stands at x, y (middle of its bottom edge), `size` times
    *  Lara's height there. Not tappable, not in Decorate, takes the room light, and wandering keeps off it. */
   buildScenery(d) {
     const { room } = this;
@@ -102,19 +103,22 @@ export class RoomProps {
     if (d.flip) img.setFlipX(true);
     const sw = img.displayWidth * 0.8;
     const shadow = room.add.image(d.x, d.y - 2, 'contact-shadow').setDisplaySize(sw, sw * 0.2).setTint(LOOK.shadow.color).setAlpha(PROP_SHADOW).setDepth(FLOOR_DEPTH + d.y - 1);
-    return { img, shadow, x: d.x, y: d.y, w: img.displayWidth, h: img.displayHeight };
+    return { img, shadow, unless: d.unless, x: d.x, y: d.y, w: img.displayWidth, h: img.displayHeight };
   }
 
-  /** Swap a slot's piece (Decorate): load the picture, replace, then a pop + sparkle. */
+  /** A dressing piece steps aside while something stands in its corner (`unless`). */
+  makeRoom() { for (const d of this.scenery) for (const o of [d.img, d.shadow]) o.setVisible(!this.items[d.unless]); }
+
+  /** Swap a slot's piece (Decorate; null = the slot is empty now): load the picture, replace, then a pop + sparkle. */
   swap(slotId, id) {
     const def = FURNITURE[id];
-    if (!def) return;
     ensure(this.room, pieceImages(def)).then(() => {
       if (!this.room.scene.isActive()) return;
       const old = this.items[slotId];
       old?.img.destroy(); old?.shadow?.destroy();
       delete this.items[slotId];
       this.build(slotId);
+      this.makeRoom();
       const it = this.items[slotId];
       if (!it) return;
       this.bounce(it, 1.12);
@@ -190,6 +194,6 @@ export class RoomProps {
   blocks({ x, y }) {
     const piece = (cx, cy, w, h) => Math.abs(x - cx) < w * 0.5 && y < cy + 12 && y > cy - Math.max(30, h * 0.35);
     return Object.values(this.items).some((it) => !isFlat(it.def) && piece(it.slot.x, it.slot.y, it.w, it.h))
-      || (this.scenery || []).some((d) => piece(d.x, d.y, d.w, d.h));
+      || (this.scenery || []).some((d) => d.img.visible && piece(d.x, d.y, d.w, d.h));
   }
 }

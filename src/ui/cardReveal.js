@@ -1,4 +1,4 @@
-// Finds shown one at a time (bus 'finds:show': what a dig brought up, systems/dig.js; a visitor's card gift, systems/friends.js; a Friend Pack, systems/packs.js),
+// Finds shown one at a time (bus 'finds:show': what a dig brought up, systems/dig.js; a visitor's card gift or present, systems/friends.js; a Friend Pack, systems/packs.js),
 // tap to go on:
 // a card waits face down in the light of its rarity, then turns over and sparkles: the rarer, the bigger the show (data/reveals.js). Coins and finds pop up, the very
 // first dig opens the buried chest with the Starter Deck, and a pack is torn open first and ends with its cards side by side. Styles in ui/reveal.css.
@@ -6,6 +6,8 @@
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
 import { packs } from '../systems/packs.js';
+import { presents } from '../systems/presents.js';
+import { PRESENT_TEXT } from '../data/presents.js';
 import { CARDS, RARITY } from '../data/cards.js';
 import { FINDS } from '../data/loot.js';
 import { REVEAL, PACK, SPARE } from '../data/reveals.js';
@@ -112,6 +114,10 @@ const DRAW = {
   },
   coins(el, s) {
     el.innerHTML = `<div class="stage"><span class="coin">🪙</span></div><h3>+${s.amount} coins</h3><p>Lara dug up some shiny coins!</p>${tap}`;
+  },
+  present(el, s) {
+    const p = presents.item(s.id);
+    el.innerHTML = `<div class="stage">${glow()}<img class="find present" src="${url(p.img)}" alt=""></div><h3>${p.name}</h3><p>${PRESENT_TEXT.where[p.bag]}</p>${tap}`;
   },
   find(el, s) {
     const f = FINDS[s.id];

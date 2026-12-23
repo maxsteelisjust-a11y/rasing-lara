@@ -10,9 +10,12 @@
 // sleep  = (beds) where she curls up: [x, y] as a share of the bed's width / height, measured from
 //          the middle of its bottom edge (y goes up). shadow = soft shadow width as a share of the picture.
 // unlock = how Daddy gets it: { start: true } | { shop: coins } | { friend: 'Gojo', level: 2 } | { cup: true } (a dog-show prize, data/cups.js) |
-//          { quest: 'id' } | { explore: 'meadow' }. For testing, every piece starts owned (state.js), except { shop }: the town's Bow Shop sells those.
+//          { quest: 'id' } | { explore: 'meadow' } | { visitor: id, hearts } (that friend's present, systems/presents.js). For testing, every piece starts owned (state.js), except
+//          { shop } (the town's Bow Shop sells those) and { visitor }.
 // stock  = 'bow': new with the town (no older save is given it for free).
+// SLOT_TYPES once = one piece stands in one slot at a time (choosing it here takes it away there) and the slot may stay empty.
 import { CHRISTMAS_OFF } from './seasons.js';
+import { VISITORS } from './visitors.js';
 
 export const SLOT_TYPES = {
   bed:        { label: 'Bed',        icon: '🛏️' },
@@ -37,6 +40,7 @@ export const SLOT_TYPES = {
   train_mat:  { label: 'Training mat', icon: '🏅', flat: true },
   training:   { label: 'Training kit', icon: '🚧' },
   burrow:     { label: 'Prank Burrow', icon: '🕳️' },
+  friend:     { label: 'Friends’ corner', icon: '💝', once: true },
 };
 
 export const FURNITURE = {
@@ -124,6 +128,15 @@ export const FURNITURE = {
   train_tunnel:   { name: 'Lilac tunnel',     slot: 'training', img: 'furniture/train_tunnel',   size: 0.85, unlock: { start: true } },
   train_cones:    { name: 'Paw cones',        slot: 'training', img: 'furniture/train_cones',    size: 0.45, unlock: { start: true } },
   train_signpost: { name: 'Moon signpost',    slot: 'training', img: 'furniture/train_signpost', size: 1.3, unlock: { start: true } },
+
+  // The friends' presents for the house (DESIGN §18.3): one each at 4 hearts, for any Friends' corner. Their words: data/presents.js.
+  star_lantern:      { name: 'Gojo’s star lantern',        slot: 'friend', img: 'furniture/star_lantern',      size: 0.8,  unlock: { visitor: 'gojo', hearts: 4 } },
+  patchwork_cushion: { name: 'Mahito’s patchwork cushion', slot: 'friend', img: 'furniture/patchwork_cushion', size: 0.5,  unlock: { visitor: 'mahito', hearts: 4 } },
+  mini_tv_studio:    { name: 'Vox’s mini TV studio',       slot: 'friend', img: 'furniture/mini_tv_studio',    size: 0.86, unlock: { visitor: 'vox', hearts: 4 } },
+  circus_corner:     { name: 'Pierrot’s circus corner',    slot: 'friend', img: 'furniture/circus_corner',     size: 0.92, unlock: { visitor: 'pierrot', hearts: 4 } },
+  directors_chair:   { name: 'SMG4’s director’s chair',    slot: 'friend', img: 'furniture/directors_chair',   size: 0.88, unlock: { visitor: 'smg4', hearts: 4 } },
+  juggling_bowl:     { name: 'Pomni’s juggling-ball bowl', slot: 'friend', img: 'furniture/juggling_bowl',     size: 0.5,  unlock: { visitor: 'pomni', hearts: 4 } },
+  prank_crate:       { name: 'Jax’s prank crate',          slot: 'friend', img: 'furniture/prank_crate',       size: 0.8,  unlock: { visitor: 'jax', hearts: 4 } },
 };
 
 /** Words for the Decorate screen: how a locked piece is unlocked. */
@@ -131,6 +144,7 @@ export function unlockText(u = {}) {
   if (u.start) return 'Starter';
   if (u.shop) return `Bow Shop · ${u.shop} 🪙`;
   if (u.friend) return `${u.friend} · friend ${u.level}`;
+  if (u.visitor) return `${VISITORS[u.visitor].name} · ${u.hearts} ♥`;
   if (u.cup) return 'Cup prize';
   if (u.quest) return 'Quest reward';
   if (u.explore) return `Found in the ${u.explore}`;

@@ -9,6 +9,8 @@ import { fridge } from '../systems/fridge.js';
 import { friends } from '../systems/friends.js';
 import { battles } from '../systems/battles.js';
 import { playGame, stageOf } from '../systems/playShow.js';
+import { presents } from '../systems/presents.js';
+import { PRESENT_TEXT } from '../data/presents.js';
 import { VISITORS, FRIENDSHIP, MOODS } from '../data/visitors.js';
 import { LESSON, FOE_HEARTS } from '../data/duelFoes.js';
 import { MENU } from '../data/duels.js';
@@ -22,11 +24,16 @@ import { addNote } from './notes.js';
 import { toast } from './toast.js';
 
 const HOLD = { talk: true };   // brain plan owner while talking
+const PARCEL_AFTER = 4200;     // ms after the room is up: the welcome comes first
 
 export function initVisitorTalk() {
   bus.on('visitor:talk', ({ id, play, done }) => talk(id, play).finally(done));
   bus.on('battle:open', fromJournal);
   bus.on('meeting:done', ({ note }) => { if (note) addNote('✨', note); });
+  bus.on('presents:owed', (list) => {
+    addNote('💝', PRESENT_TEXT.parcel(list.map((p) => p.name)));
+    const off = bus.on('room:ready', () => { off(); setTimeout(() => toast(PRESENT_TEXT.parcelToast(list.length), 3400), PARCEL_AFTER); });
+  });
   bus.on('friend:heart', ({ id, hearts }) => addNote('💗', `${VISITORS[id].name} and Lara: ${hearts} heart${hearts === 1 ? '' : 's'} of friendship!`));
 }
 
@@ -45,6 +52,7 @@ async function scenesOf(id, list, before, finds = []) {
     await say(s.lines, MOODS.heart);
     setHearts(friends.hearts(id), FRIENDSHIP.max);
     finds.push(...s.finds);
+    if (s.present) toast(PRESENT_TEXT.told(presents.item(s.present)), 2800);
   }
   if (!finds.length) return false;
   closePanel();
