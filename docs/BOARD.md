@@ -4,8 +4,8 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Astra] Friends' places backgrounds (owner 23 Dec 2026) — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: Gojo academy day/night, SMG4 Edit Bay and owner's chosen fandom-inspired Lara Live studio, four 1080×2400 backgrounds in `assets/incoming/friends_places/` — docs/FRIENDS_PLAN.md §4; Claude to process.
-- [ ] [Claude] Friends update, step A: heart quests and scenes 6 / 8 / 10 for the seven friends, closer talk, Mahito's and Vox's activity (owner 23 Dec 2026) — docs/FRIENDS_PLAN.md §2 and §3. No art needed.
-- [ ] [Claude] Friends update, step B: Gojo's academy, Lara Live studio, SMG4's Edit Bay — docs/FRIENDS_PLAN.md §4, after step A and Astra's pictures.
+- [x] [Claude] DONE 23 Dec 2026. Friends update, step A: heart quests and scenes 6 / 8 / 10 for the seven friends, closer talk, Mahito's and Vox's activity (owner 23 Dec 2026) — docs/FRIENDS_PLAN.md §2 and §3. No art needed.
+- [x] [Claude] DONE 23 Dec 2026. Friends update, step B: Gojo's academy, Lara Live studio, SMG4's Edit Bay — docs/FRIENDS_PLAN.md §4, after step A and Astra's pictures.
 - [x] [Claude] Circus growth: Willow Bridge and Lantern Lane (owner 23 Dec 2026) — DONE 23 Dec 2026 — circus scenes 1 and 2 from Astra's portrait pictures, Park → Willow Bridge → Lantern Lane → Tent Gate, Jump 3 stepping stones — DESIGN 7.2.
 - [x] [Astra] Moonlit Circus approach portrait backgrounds — OWNER APPROVED + SOURCE STAGED 23 Dec 2026 in `assets/incoming/moonlit_circus_approaches/`: 1080×2400 warm evening Willow Bridge + Lantern Lane with connected centre path into existing Circus Gate. Claude to process; older square sources are references only.
 - [x] [Claude] Playthrough decisions (owner 23 Dec 2026): card lesson day 2 + tent from day 4, a day-8 visitor quest, one Noodle-Bar-only shift, no plush prizes in new games, Track question hidden — docs/PLAYTHROUGH.md "For you to decide". Egg waits for the growing-up update. DONE 23 Dec 2026.

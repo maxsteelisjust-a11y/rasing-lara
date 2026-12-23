@@ -1,4 +1,5 @@
 # Friends update: the plan (23 Dec 2026)
+Steps A and B are built (23 Dec 2026); what was made simpler is in `docs/LOG.md`. §5 is still open.
 For Code (building) and Astra (art). Read only the part your task names. Voices: `docs/CHARACTERS.md` + `docs/VOICES.md` (read before writing any line).
 
 ## 1. What was missing

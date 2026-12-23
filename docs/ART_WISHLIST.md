@@ -108,8 +108,8 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [x] Plush toy: SMG4 plush, same size and style as the Gojo plush (`visitors/gojoPlush`). — **processed** (21 Dec 2026, in the game).
 - [ ] Plush shelf: SMG4's plush has no pad (the shelf has five), so it sits in the toy basket. Needs a 6th pad on the plush shelf (new shelf art or a second piece) — lounge.
 - [ ] Later, low priority: a gold **director's chair** decoration (heart 10 reward).
-- [x] Gojo's academy day/night pair and SMG4's **Edit Bay** (one lighting), three 1080×2400 open-floor portraits — **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026), `assets/incoming/friends_places/`; Claude to process.
-- [x] Lara Live studio background — **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): owner's chosen fandom-inspired TV studio, one lighting, 1080×2400, `assets/incoming/friends_places/lara_live.webp` (FRIENDS_PLAN §4); Claude to process.
+- [x] Gojo's academy day/night pair and SMG4's **Edit Bay** (one lighting), three 1080×2400 open-floor portraits — **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026), processed 23 Dec 2026 (`rooms/academy_day`, `academy_night`, `edit_bay`).
+- [x] Lara Live studio background — **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): owner's chosen fandom-inspired TV studio, one lighting, 1080×2400, processed 23 Dec 2026 as `rooms/lara_live` + `ui/mg_bg_live` (FRIENDS_PLAN §4); Claude to process.
 
 ## Moonlit Circus zone (owner mockup 20 Dec 2026, see DESIGN §7.2; small zone BUILT 21 Dec 2026: Tent Gate + Stage processed)
 - [x] Portrait approach revision (owner 23 Dec 2026): Willow Bridge + Lantern Lane, 1080×2400, one warm evening each, continuous centre path into the existing gate. **PROCESSED** (Claude, 23 Dec 2026): `rooms/circus_willow_bridge_evening`, `rooms/circus_lantern_lane_evening`, in the game; the sources (old square PNGs too) were removed from the inbox.
@@ -234,3 +234,8 @@ Made by Astra, PROCESSED and in the game (Claude, 22 Dec 2026).
 
 ## Strolling customers (nice to have, 22 Dec 2026)
 - [ ] A walking pose for each of the 8 bakery customers (side or three-quarter view, same size as their standing pictures, nothing to do with bread in hand). 8 pictures. Until then they hop along in their standing picture.
+
+## Friends update (after steps A and B, 23 Dec 2026; all optional, stand-ins work)
+- [ ] 1 small hat bell for Pomni (gold jester bell, transparent, about 256x256, shown about a sixth of Lara's height). Today the small gold juggling ball plays it in Jax's quest scene.
+- [ ] 1 orb for Gojo's throw (round, soft blue, transparent, about 256x256, about a quarter of Lara's height), clearly different from the orb painted by the academy door. Today it is a blue glow drawn by code.
+- [ ] 3 dock icons in the same pink style as the others: orb, TV set, film strip. Today they are emoji.

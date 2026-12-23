@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Friends update, steps A and B
+Did (A): all seven friends now have a 6-heart quest with its own little scene, an 8 and a 10 heart scene, and three closer lines from 6 hearts. One big scene a game day for everybody together; a 💗 over a friend's head (or on the empty circus stage for Pierrot) starts it. A finished 6-heart quest is that day's big moment too. Mahito's "Follow the string" (three strings, three endings that take turns) and Vox's "Lara Live" (Sit, Paw, Howl, a ratings number, he glitches on a miss), once a day, friendship only. The Journal says when a friend is waiting.
+Did (B): Gojo's academy (day and night), the Lara Live studio and SMG4's Edit Bay, from Astra's four pictures (143 to 295 KB each). Each opens with its friend's 6-heart quest, sends an invitation, and is on the Map; no walking way in. The friend is home when not in town. Gojo's 8-heart scene and a much longer throw moved to the academy; Lara Live and the duet to the studio (from the park Vox takes her there); the Blooper reel prints one still a day from what she did that day (20 stills, Journal → Collection).
+Made simpler, or decided: 6-heart quests sit at the end of each chain, because a save counts how many are done, so older quests come first (some need the bakery). Pomni's also waits until her act can be open. Pierrot's 8 and 10 play on the empty circus stage, because in the park he is hardly ever alone. Pomni stands beside the flowers in Lantern Lane, not behind them (no picture to put in front of her). Her lost bell is the small gold juggling ball. The bloopers are her normal pose pictures in a frame, no camera. The orb by the academy door is only painted.
+Tested: two new plain Node tests, all older ones, the content checker, old saves v11 to v34; all 21 scenes, both games and all places played through in headless Chrome at 360x820, the places, both hand-in ways and a few scenes again at 412x880. Not yet on the real phone. Save v35.
+Open: FRIENDS_PLAN §5 is not started, as asked.
+For Astra: lovely pictures, nothing had to be changed. The inbox folder is cleared (originals are in the git history).
+Art needed: optional: a hat bell, an orb to throw, 3 dock icons (docs/ART_WISHLIST.md, at the bottom).
+
 ## 2026-12-23 · Astra · Friends' places backgrounds complete
 Did: owner explicitly chose the newest fandom-inspired Lara Live studio alternative. Staged `assets/incoming/friends_places/lara_live.webp` (1080×2400 lossless WebP): original gold-framed TV stage, red/cyan screens, static, hypnotic spiral, shark-themed display, TV trophies, vanity light, and discarded radio gag. Mid blue-violet open walking floor. The three previously approved backgrounds are unchanged. Updated README, art wishlist and task board; all four sources now staged.
 Tested: checked clean painting, exact dimensions, lossless conversion and static sprite placement. Not tested in game.

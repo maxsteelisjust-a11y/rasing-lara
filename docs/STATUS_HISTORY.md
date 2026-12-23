@@ -120,3 +120,5 @@
   talk and play distances now come from the picture's width (`besideGap` in scenes/visitors.js); the talk panel moves to the top when the visitor stands low. Grinch + Max now come 22:00–24:00. Tested 360x820 + 412x880, not yet on the real phone.
 - Full town and circus (22 Dec 2026, Claude): 17 floor props (`assets/scenery/`, `scenery` in data/zones.js), camera closer and far end bigger in the town and circus, Lara walks + runs 30% faster,
   parody customers stroll in town (`scenes/strollers.js`, `STROLL` in data/townsfolk.js, not tappable). New meeting step `look` (camera looks up, used for Jax on the roof). Fill rule in docs/ROOM_LAYOUT.md. Tested 360x820 + 412x880, not yet on the real phone.
+- Visitor size (22 Dec 2026, Claude): the seven now stand 15% over their first size (the 35% was too big; camera, depth, speed, props kept). Journal → Settings → **Visitor size (test)**, original to +35%: `VISITORS.size` in `data/roomFit.js`,
+  data sizes are the first ones again, Grinch + Max `fixedSize`. The safe-zone check uses +35%. Save **v27**. Tested 360x820 + 412x880, not yet on the real phone. When the owner picks a number, lock it in and remove the slider.
