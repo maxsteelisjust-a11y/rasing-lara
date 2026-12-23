@@ -3,7 +3,7 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Astra] Friend rewards and movie night art (owner 23 Dec 2026) — seven head costumes, seven house decorations, picnic/movie night props, Pomni bell, Gojo throw orb and three dock icons; owner approval sheets then `assets/incoming/friend_rewards/` — DESIGN §18.3, §18.4, §18.6 and docs/ART_WISHLIST.md.
+- [x] [Astra] Friend rewards and movie night art (owner 23 Dec 2026) — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: 22 separate transparent WebPs (seven head costumes, seven house decorations, three group-event props, Pomni bell, Gojo throw orb and three dock icons) in `assets/incoming/friend_rewards/` — DESIGN §18.3, §18.4, §18.6 and docs/ART_WISHLIST.md; Claude to process.
 - [x] [Astra] Friends' places backgrounds (owner 23 Dec 2026) — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: Gojo academy day/night, SMG4 Edit Bay and owner's chosen fandom-inspired Lara Live studio, four 1080×2400 backgrounds in `assets/incoming/friends_places/` — docs/FRIENDS_PLAN.md §4; Claude to process.
 - [x] [Claude] DONE 23 Dec 2026. Friends update, step A: heart quests and scenes 6 / 8 / 10 for the seven friends, closer talk, Mahito's and Vox's activity (owner 23 Dec 2026) — docs/FRIENDS_PLAN.md §2 and §3. No art needed.
 - [x] [Claude] DONE 23 Dec 2026. Friends update, step B: Gojo's academy, Lara Live studio, SMG4's Edit Bay — docs/FRIENDS_PLAN.md §4, after step A and Astra's pictures.

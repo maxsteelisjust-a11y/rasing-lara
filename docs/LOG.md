@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Astra · Friend rewards and movie night art
+Did: owner approved three sheets of 22 original painted pixel-storybook assets. Staged individual transparent WebPs in `assets/incoming/friend_rewards/`: seven head costumes, seven character-specific house props, picnic blanket, popcorn bowl, movie quilt, Pomni's jester bell, Gojo's throw orb and three matching dock icons. README lists names, native sizes, fit and scale suggestions.
+Tested: static idle-pose placements of all seven hats, eyes and ear bows visible; final 22-piece contact sheet, alpha, dimensions and lossless conversion checked. Blankets proportionally resized to existing carpet widths. Not tested in game or on the full pose rig.
+Open: Claude to process, fit on all poses, integrate friendship rewards, scene props and dock icons.
+For Claude: accessories are 306px wide, bell/orb on 256×256 canvases, icons 160px longest edge. No code or manifest changed.
+Art needed: none for this requested batch.
+
 ## 2026-12-23 · Claude · Friends update, steps A and B
 Did (A): all seven friends now have a 6-heart quest with its own little scene, an 8 and a 10 heart scene, and three closer lines from 6 hearts. One big scene a game day for everybody together; a 💗 over a friend's head (or on the empty circus stage for Pierrot) starts it. A finished 6-heart quest is that day's big moment too. Mahito's "Follow the string" (three strings, three endings that take turns) and Vox's "Lara Live" (Sit, Paw, Howl, a ratings number, he glitches on a miss), once a day, friendship only. The Journal says when a friend is waiting.
 Did (B): Gojo's academy (day and night), the Lara Live studio and SMG4's Edit Bay, from Astra's four pictures (143 to 295 KB each). Each opens with its friend's 6-heart quest, sends an invitation, and is on the Map; no walking way in. The friend is home when not in town. Gojo's 8-heart scene and a much longer throw moved to the academy; Lara Live and the duet to the studio (from the park Vox takes her there); the Blooper reel prints one still a day from what she did that day (20 stills, Journal → Collection).

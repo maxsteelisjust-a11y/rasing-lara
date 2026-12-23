@@ -107,7 +107,7 @@ overalls over a blue shirt, big expressive eyes, a camera or laptop in hand. Rec
 - [x] FX sheets (8 frames 96x96 each): a blue **buffering ring** (a soft spinning loading circle) and a **camera flash** pop. — **processed** (21 Dec 2026, in the game).
 - [x] Plush toy: SMG4 plush, same size and style as the Gojo plush (`visitors/gojoPlush`). — **processed** (21 Dec 2026, in the game).
 - [ ] Plush shelf: SMG4's plush has no pad (the shelf has five), so it sits in the toy basket. Needs a 6th pad on the plush shelf (new shelf art or a second piece) — lounge.
-- [ ] Later, low priority: a gold **director's chair** decoration (heart 10 reward).
+- [x] **Director's chair** decoration: owner chose the taped-up blue-canvas chair; **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026) in `assets/incoming/friend_rewards/reward_smg4_directors_chair.webp`; Claude to process under DESIGN §18.3.
 - [x] Gojo's academy day/night pair and SMG4's **Edit Bay** (one lighting), three 1080×2400 open-floor portraits — **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026), processed 23 Dec 2026 (`rooms/academy_day`, `academy_night`, `edit_bay`).
 - [x] Lara Live studio background — **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): owner's chosen fandom-inspired TV studio, one lighting, 1080×2400, processed 23 Dec 2026 as `rooms/lara_live` + `ui/mg_bg_live` (FRIENDS_PLAN §4); Claude to process.
 
@@ -190,11 +190,11 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 
 ## Approved extras (owner yes 21 Dec 2026, see DESIGN section 18). NOT started: Astra waits for the owner to say which block. Same style, sizes as a share of Lara's height
 **Christmas present (first, small; the game already has data + PLACEHOLDER pictures for it, all switched off with `CHRISTMAS_OFF` in `src/data/seasons.js`: tree = a planter, the 3 dress-up pieces = other pieces' pictures, plush = none, so swap the `img` lines when the art arrives):** 1 decorated tree with gift pile (furniture, about Lara's height x1.6), 3 dress-up pieces (santa hat, scarf, reindeer antlers, same format as other accessories), 1 wrapped gift box (item) + open version, snow overlay (soft flakes, tileable), optional string lights on the lounge wall.
-**Visitor costumes (7 pieces, one per visitor):** jester hat, bunny ears, ribbon, patch bow, TV-glow headset, star hat, blue cap. Same format and head anchor as existing accessories.
-**Visitor decorations (7 furniture pieces):** circus corner, director's chair, mini TV studio, patchwork cushion, star lantern, juggling-ball bowl, prank crate. Furniture format with one style each.
+**Visitor costumes (7 pieces, one per visitor):** jester hat, bunny ears, ribbon, patch bow, TV-glow headset, star hat, blue cap. Same format and head anchor as existing accessories. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/costume_*.webp`; Claude to process/fit.
+**Visitor decorations (7 furniture pieces):** circus corner, director's chair, mini TV studio, patchwork cushion, star lantern, juggling-ball bowl, prank crate. Furniture format with one style each. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/reward_*.webp`; Claude to process.
 **Park animals (6 critters):** bunny, hedgehog, duckling, fox, owl, stag. Each: idle, walk or hop (2 frames), sleep, plus one tiny heart-pop fx shared by all. Small (about 0.5 to 0.8 of Lara).
 **House upgrades:** attic nursery and library nook first (day + night shell each, 4 images), then balcony garden (2 images); the bigger kitchen is a shell restyle (2 images). Furniture for each room later, via the normal slot list.
-**Group events:** only props: picnic blanket, popcorn bowl, a cosy movie-night blanket. The visitors' existing poses do the rest.
+**Group events:** only props: picnic blanket, popcorn bowl, a cosy movie-night blanket. The visitors' existing poses do the rest. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/event_*.webp`; Claude to process.
 
 
 ## Card add-ons (owner yes 22 Dec 2026, CARDS.md §14)
@@ -236,6 +236,6 @@ Made by Astra, PROCESSED and in the game (Claude, 22 Dec 2026).
 - [ ] A walking pose for each of the 8 bakery customers (side or three-quarter view, same size as their standing pictures, nothing to do with bread in hand). 8 pictures. Until then they hop along in their standing picture.
 
 ## Friends update (after steps A and B, 23 Dec 2026; all optional, stand-ins work)
-- [ ] 1 small hat bell for Pomni (gold jester bell, transparent, about 256x256, shown about a sixth of Lara's height). Today the small gold juggling ball plays it in Jax's quest scene.
-- [ ] 1 orb for Gojo's throw (round, soft blue, transparent, about 256x256, about a quarter of Lara's height), clearly different from the orb painted by the academy door. Today it is a blue glow drawn by code.
-- [ ] 3 dock icons in the same pink style as the others: orb, TV set, film strip. Today they are emoji.
+- [x] 1 small hat bell for Pomni (gold jester bell, transparent, 256×256, shown about a sixth of Lara's height). **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/pomni_hat_bell.webp`; Claude to process (currently small gold juggling ball).
+- [x] 1 orb for Gojo's throw (round, soft blue, transparent, 256×256, about a quarter of Lara's height), clearly different from the orb painted by the academy door. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/gojo_throw_orb.webp`; Claude to process (currently code-drawn glow).
+- [x] 3 dock icons in the same pink style as the others: orb, TV set, film strip. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/icon_orb.webp`, `icon_tv.webp`, `icon_film_strip.webp`; Claude to process (currently emoji).

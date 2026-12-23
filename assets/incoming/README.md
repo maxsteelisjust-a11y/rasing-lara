@@ -1,5 +1,7 @@
 # Art inbox (from the owner, Dec 2026)
 
+**Owner-approved sources staged 23 Dec 2026 (Astra, Friend rewards and movie night):** `friend_rewards/` → 22 separate transparent WebPs for seven head costumes, seven house decorations, three group-event props, Pomni's bell, Gojo's throw orb and three dock icons; sizes, fit hints and placement notes in README. Not yet processed.
+
 **Owner-approved sources staged 23 Dec 2026 (Astra, Friends' places):** `friends_places/` → four clean 1080×2400 WebP backgrounds for academy day/night, Edit Bay and the owner's chosen fandom-inspired Lara Live studio, with placement README. Not yet processed.
 
 **Processed 23 Dec 2026 (Claude, circus approaches):** `moonlit_circus_approaches/` → `rooms/circus_willow_bridge_evening`, `rooms/circus_lantern_lane_evening` (1080×2400, re-saved at quality 90). Sources and the old square PNGs removed.
