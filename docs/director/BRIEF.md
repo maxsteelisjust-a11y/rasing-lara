@@ -33,15 +33,16 @@ The long arc still missing is the **raising**: egg, then growing up.
 - Do not bring up the Christmas present event unless they do.
 - Accessories stay wholesome puppy things: pet-play or DDLG styling was asked for once and declined.
 
-## State on 23 Dec 2026 (save v32)
+## State on 23 Dec 2026 (save v33)
 **Built:** house and care, cooking, training, cups, cards and card battles, visitors and meetings, Moonlit Circus (Tent Gate + Stage, circus cups, two Acts, Pierrot's daily puppet stories),
-town T1 to T5 (street, bakery job, Bow and Curio shops, visitor twists and quests, Noodle Bar), clear minigames, a short hello + "What next?" list, and the playthrough fixes and pacing decisions.
+Willow Bridge and Lantern Lane, town T1 to T5 (street, bakery job, Bow and Curio shops, visitor twists and quests, Noodle Bar), clear minigames, a short hello + "What next?" list, and the playthrough fixes and pacing decisions.
 Christmas is built and switched off.
 **Never tried properly on a real phone** (owner play test is the best next feedback).
 
 ## Next
 1. **Astra: done** (23 Dec, checked): portrait Willow Bridge + Lantern Lane staged as `*_evening.webp`. The owner is fine with the painted cart as decoration (no shop).
-2. **Code (prompt given 23 Dec):** circus growth, scenes 1 and 2 (DESIGN 7.2): Jump 3 stepping stones or the bridge, Lantern Lane decoration only (nothing to tap; lighting lanterns could suit another zone later). Sonnet High (a zone on existing systems, no shop). Includes removing the cart shop from the docs.
+2. **Code: done** (23 Dec, checked: log, git, all node tests pass; screens not re-checked by the director): circus growth, save v33. Small leftovers: Map friends' pin jumps straight to the Tent Gate; way-back sign hides under the dock until Lara walks down (lane and gate).
+   **Now:** owner play test on the phone before anything else.
 3. **Then the growing-up update:** egg at the start of a new game, ages (DESIGN 3.3). Opus High, plan in chat first; protect the existing save.
 Later: approved extras (DESIGN 18, art first), garden, trails, sound, APK.
 
