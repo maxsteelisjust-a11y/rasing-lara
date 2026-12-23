@@ -1,6 +1,6 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Owner-approved lounge repaint staged 23 Dec 2026 (Astra):** `lounge_repaint/` → `lounge_day.webp`, `lounge_night.webp` (1080×2400 matching painted-in furniture) and `lounge_tv_vox_screen.webp` (145×94 transparent, screen only). See placement README for seat, fire, screen, shelves, frames, mantel, lights and separate props. Claude to process.
+**Processed 23 Dec 2026 (Claude, lounge overhaul):** `lounge_repaint/` → `rooms/lounge_day`, `rooms/lounge_night` (as they were), `furniture/lounge_tv_vox_screen`. The old loose sofa, TV and Vox TV pictures are removed. Sources removed, the placement README stays.
 
 **Owner-approved Christmas string lights staged 23 Dec 2026 (Astra):** `christmas_lights/` → `christmas_string_lights.webp` (864×75 transparent), rose/cream/lilac bulbs and tiny bows. Day/night placement approved; use README's upper-wall coordinates. Claude to process.
 

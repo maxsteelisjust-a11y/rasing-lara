@@ -151,7 +151,7 @@ for (const [id, r] of Object.entries(ROOMS)) {
   assert.equal(r.ambient?.seasonal?.christmas === 'snow', OUTDOOR.includes(id), `${id}: Christmas snow only outdoors`);
   assert.equal(!!r.ambient?.snow, id === 'grinch_ledge', `${id}: only the ledge snows all year`);
 }
-date(12, 25); assert.equal(wallsOn(ROOMS.lounge).length, 1); date(2, 1); assert.equal(wallsOn(ROOMS.lounge).length, 0);
+date(12, 25); assert.equal(wallsOn(ROOMS.lounge).length, 2); date(2, 1); assert.equal(wallsOn(ROOMS.lounge).length, 0);
 assert.ok(Object.entries(ROOMS).every(([id, r]) => id === 'lounge' || !r.walls));
 
 console.log('Christmas test passed.');

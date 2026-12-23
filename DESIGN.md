@@ -165,6 +165,7 @@ Each room has ONE clear purpose, so the house has a daily rhythm:
 - **Lounge (owner: a cosy place):** the comfort room. Sofa for cuddles (raises Bond and happiness), TV for
   cosy shows, the **plush dolls** display and the **card binder**: the lounge is the **collection area** (§8).
   Training is NOT here: it is outside in the park (§5).
+  **As built (23 Dec 2026):** the big furniture is painted in and every piece can be tapped (`painted` in `data/rooms.js`): sofa = cuddle, TV = a short show, fire = evening nap, window = garden watching, left shelf = cups won, frames = her two closest friends. She does these alone too, more often the ones Daddy uses (`data/homeSpots.js`, `systems/cosy.js`).
 
 ### 4.9 Minigames & feedback (Dec 2026)
 All care, cooking, training, cup and garden minigames share one engine and a shared rating

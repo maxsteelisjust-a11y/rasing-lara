@@ -4,11 +4,14 @@
 // drawn at topScale, at y=bottom at full size. home = where she trots back to (front middle).
 // slots: key = slot type (or give `type` for a second slot of the same kind). x, y = middle of the
 //   piece's bottom edge on the floor. default = piece used until Daddy picks another in Decorate.
-//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu, 'bath',
-//   'cards' = card binder, 'tv' = the TV: a show, or a meeting, data/meetings.js). Carpets: w = width in
-//   room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share. label = its own tab name in Decorate.
+//   tap = what tapping it does ('toys' opens the toy sheet, 'bowl', 'bed', 'lamp', 'fridge' = Market, 'cook' = food menu, 'bath').
+//   Carpets: w = width in room pixels, tilt = how flat the floor makes it (height ÷ width), taper = far edge width share. label = its own tab name in Decorate.
 //   type 'friend' = a Friends' corner: empty until Daddy puts a friend's present there (no default).
 // scenery: [{ img, x, y, size, flip }] non-tappable decor that only dresses edges and corners (not in Decorate): x, y = middle of its bottom edge, size = height next to Lara there, unless = a slot: gone while something stands in it.
+// painted: { id: { box: [x0, y0, x1, y1] = tap area } } big pieces that are part of the picture (scenes/roomPainted.js), never in Decorate. An id of data/homeSpots.js = a cosy spot of Lara's
+//   (scenes/cosySpots.js): stand = where she goes, seat = up on it, beside = { slot, stand }: her place while something stands in that slot, den: true = where she sleeps in a room without a bed.
+//   tap = an action instead: 'cards' (the binder), 'trophies', 'photos', 'tv' (a meeting, data/meetings.js, or else a show). The TV: screen = [x, y, width] of the glass, states = pictures for it (a scene's
+//   { prop: 'tv', state }). photos.frames = the inside of each frame, trophies.boards = [x0, x1, y, height of a cup] per board.
 // walls: [{ img, x, y, w, season }] decorations hung on the wall (middle + width) while that season is on; part of the picture, never tappable.
 // favourites: [{ x, y, poses }] places she likes to trot to and rest at (rug, window, sunbeam, flowers), unless = as in scenery; beams: soft sunbeams by day { x, y, w, h, angle, alpha }.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
@@ -66,44 +69,47 @@ const HOUSE_ROOMS = {
     },
   },
 
-  // Lounge: the cosy room and the collection area (§4.8): sofa under the gingham window, the TV on the left, the plush
-  // dolls display on the right and the card binder leaning on the sofa's arm (opens when cards exist, §8). Open archways at both
-  // sides (no doors): left to the bedroom, right to the kitchen.
+  // Lounge: the cosy room and the collection area (§4.8). The sofa, fireplace, TV, frames, trophy shelf and keepsake shelf (with the card binder) are part of the
+  // picture (`painted`); the plush display, tree, rug and Friends' corners are separate. The floor starts in front of the hearth and the sofa; whoever sits up on the sofa keeps the
+  // size of someone right in front of it (`depth.top`). Open archways at both sides: left to the bedroom, right to the kitchen.
   lounge: {
     name: 'Lounge', icon: '🛋️',
     day: 'rooms/lounge_day',
     night: 'rooms/lounge_night',
     light: 0xfff2f6,
     slots: {
-      tv:          { x: 150, y: 940, default: 'tv_rose', tap: 'tv' },
-      sofa:        { x: 420, y: 910, default: 'sofa_lilac' },
+      carpet:      { x: 372, y: 1128, w: 430, tilt: 0.36, taper: 0.84, default: 'carpet_rose', label: 'Rug' },
       plush_shelf: { x: 545, y: 1010, default: 'plush_shelf_rose', tap: 'toys' },
-      card_binder: { x: 290, y: 985, default: 'binder_moon', tap: 'cards' },
       tree:        { x: 192, y: 1215, season: 'christmas' },   // only while the season is on; empty until she has a tree
       friend_left:  { type: 'friend', label: 'Left corner', x: 160, y: 1328 },
       friend_right: { type: 'friend', label: 'Right corner', x: 562, y: 1318 },
     },
-    lanterns: [{ x: 114, y: 530, r: 58 }, { x: 600, y: 530, r: 58 }],
-    walls: [{ img: 'scenery/christmas_string_lights', x: 360, y: 462, w: 576, season: 'christmas' }],   // fairy lights across the top of the window (any higher and the top bar hides them on a phone)
-    floor: { left: 30, right: 690, top: 840, bottom: 1340 },
-    depth: { top: 780, topScale: 0.58, bottom: 1340, bottomScale: 1 },
+    painted: {
+      sofa:     { box: [256, 690, 590, 930], stand: [370, 966], seat: [364, 842] },
+      window:   { box: [262, 440, 545, 578], stand: [330, 966], seat: [322, 842] },
+      tv:       { box: [64, 692, 210, 802], tap: 'tv', stand: [92, 990], screen: [149, 748, 96.67], states: { vox: 'furniture/lounge_tv_vox_screen' } },   // she sits left of it: her `look` goes up to the right
+      fire:     { box: [64, 808, 248, 938], stand: [166, 1004], beside: { slot: 'tree', stand: [345, 1006] }, den: true },
+      photos:   { box: [82, 345, 232, 432], tap: 'photos', frames: [[91, 365, 144, 421], [169, 365, 221, 421]] },
+      trophies: { box: [80, 446, 232, 576], tap: 'trophies', boards: [[93, 223, 495, 34], [93, 223, 550, 41]] },
+      binder:   { box: [568, 530, 646, 578], tap: 'cards' },   // the two boards above it stay empty for keepsakes (docs/REFINE_PLAN.md)
+    },
+    lanterns: [{ x: 233, y: 318, r: 58 }, { x: 563, y: 329, r: 58 }, { x: 150, y: 884, r: 78, soft: true }],   // the last one is the fire
+    walls: [   // fairy lights over the curtain and along the window sill: the top bar would hide anything higher on a phone
+      { img: 'scenery/christmas_string_lights', x: 404, y: 412, w: 335, season: 'christmas' },
+      { img: 'scenery/christmas_string_lights', x: 404, y: 666, w: 326, season: 'christmas' },
+    ],
+    floor: { left: 30, right: 690, top: 955, bottom: 1340 },
+    depth: { top: 905, topScale: 0.674, bottom: 1340, bottomScale: 1 },
     home: { x: 360, y: 1170 },
     ambient: { day: 'motes', night: 'fireflies' },
-    beams: [{ x: 340, y: 1050, w: 340, h: 560, angle: -14, alpha: 0.16 }],
-    scenery: [
-      { img: 'furniture/planter67_light1', x: 262, y: 850, size: 0.75 },
-      { img: 'furniture/planter67_light2', x: 548, y: 850, size: 0.8 },
-      { img: 'furniture/art67_light_chest', x: 70, y: 1300, size: 0.5, unless: 'friend_left' },
-      { img: 'furniture/planter58_light2', x: 655, y: 1300, size: 0.9, unless: 'friend_right' },
-    ],
     favourites: [
-      { x: 262, y: 915, poses: ['look', 'tilt'] },          // by the big window
-      { x: 300, y: 1070, poses: ['stretch', 'idle'] },      // the sunbeam
-      { x: 545, y: 905, poses: ['sniff'] },                 // the plant
+      { x: 380, y: 1130, poses: ['idle', 'happy'] },        // the rug
+      { x: 310, y: 1050, poses: ['stretch', 'idle'] },      // the light from the window
+      { x: 425, y: 1035, poses: ['sniff'] },                // the plushies
     ],
     exits: {
-      left:  { to: 'bedroom', sign: [70, 640], label: 'Bedroom' },
-      right: { to: 'kitchen', sign: [650, 640], label: 'Kitchen' },
+      left:  { to: 'bedroom', sign: [70, 637], label: 'Bedroom' },
+      right: { to: 'kitchen', sign: [650, 637], label: 'Kitchen' },
     },
   },
 

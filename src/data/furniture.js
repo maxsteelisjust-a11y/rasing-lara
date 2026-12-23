@@ -23,9 +23,6 @@ export const SLOT_TYPES = {
   water_bowl: { label: 'Water bowl', icon: '💧', fills: 'thirst' },
   toy_basket: { label: 'Toy basket', icon: '🧺' },
   plush_shelf: { label: 'Plush display', icon: '🎀' },
-  card_binder: { label: 'Card binder', icon: '🃏' },
-  sofa:       { label: 'Sofa',       icon: '🛋️' },
-  tv:         { label: 'TV',         icon: '📺' },
   lamp:       { label: 'Lamp',       icon: '💡' },
   wall_art:   { label: 'Wall art',   icon: '🖼️' },
   fridge:     { label: 'Fridge',     icon: '🧊' },
@@ -81,13 +78,7 @@ export const FURNITURE = {
   plush_shelf_lilac: { name: 'Rose bookcase', slot: 'plush_shelf', img: 'furniture/plush_shelf_lilac', size: 1.7, unlock: { shop: 150 },
     pads: [[0.5, 0.35], [0.5, 0.53], [0.5, 0.715], [0.36, 0.9], [0.64, 0.9]] },
 
-  // Lounge sofa and TV (just for looks for now).
-  sofa_lilac: { name: 'Paw cushion sofa', slot: 'sofa', img: 'furniture/lounge_sofa', size: 1.0, unlock: { start: true } },
-  tv_rose:    { name: 'Bow TV',           slot: 'tv',   img: 'furniture/lounge_tv',   states: { vox: 'furniture/lounge_tv_vox' }, size: 0.95, unlock: { start: true } },   // vox = Vox on screen (his meeting)
   burrow_prank: { name: 'Prank Burrow', slot: 'burrow', img: 'furniture/prank_burrow', size: 0.85, unlock: { start: true } },   // Mahito's home in the park
-
-  // Card binder (leans on the sofa): opens when the card game exists (§8).
-  binder_moon: { name: 'Moon card binder', slot: 'card_binder', img: 'furniture/card_binder', size: 0.5, unlock: { start: true } },
 
   // Bedside lamps: lit at night by themselves, tap to switch. glow = where the light sits ([x, y] of the picture).
   lamp_rose:  { name: 'Rose petal lamp', slot: 'lamp', img: 'furniture/lamp_rose_off',  states: { on: 'furniture/lamp_rose_on' },  size: 0.95, glow: [0.5, 0.28], unlock: { start: true } },

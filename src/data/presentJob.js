@@ -174,9 +174,9 @@ export const TURN = {
 // The return, in the lounge: everybody she took something from is there. At most two stand about (`seats`), Vox is on the TV, the rest wave (the diary says so).
 export const HOME = {
   mark: [360, 1130],
-  seats: [[545, 1040], [568, 1262]],   // with the Grinch, Max and Lara that is five, the most this room holds
+  seats: [[505, 1034], [590, 1122]],   // with the Grinch, Max and Lara that is five, the most this room holds
   start: [
-    { walk: [320, 1285] },
+    { walk: [290, 1262] },
   ],
   drop: [
     { actor: 'grinch', sprite: 'sneak', at: [365, 1090], fx: 'landing_poof' },
@@ -184,7 +184,7 @@ export const HOME = {
     { actor: 'loot', at: [270, 1120], fx: 'landing_poof' },
     { sprite: { actor: 'grinch', name: 'santa' } },
     { say: 'grinch', lines: ['I found these. In my sack. Where I put them.'] },
-    { actor: 'opened', at: [500, 1325], fx: 'magic_twinkle' },
+    { actor: 'opened', at: [410, 1325], fx: 'magic_twinkle' },
     { everyone: 'celebrate' },
   ],
   baker: [
@@ -203,14 +203,14 @@ export const HOME = {
     { sprite: { actor: 'max', name: 'celebrate' } },
     { actor: 'tree', at: [192, 1215], fx: 'magic_twinkle' },
     { say: 'grinch', lines: ['And that. It was in my way. In my cave.'] },
-    { lay: 'items/movie_quilt', at: [462, 1325], w: 270 },
-    { move: 'max', to: [462, 1310], ms: 700 },
+    { lay: 'items/movie_quilt', at: [420, 1318], w: 230 },
+    { move: 'max', to: [420, 1300], ms: 700 },
     { sprite: { actor: 'max', name: 'sleepy' } },
-    { walk: [330, 1010] },
+    { up: 'sofa' },
     { lara: 'happy', ms: 900, line: 'Sofa! Woof!' },
     { sprite: { actor: 'grinch', name: 'annoyed' } },
     { say: 'grinch', mood: 'annoyed', lines: ['I’m not staying.'] },
-    { move: 'grinch', to: [430, 935], ms: 900, backwards: true },
+    { move: 'grinch', to: [474, 850], ms: 900, backwards: true },
     { sprite: { actor: 'grinch', name: 'sulk' } },
     { dim: 0.6 },
     { title: 'One hour later', sub: 'He is still not staying.', ms: 2600 },

@@ -130,7 +130,7 @@ export const presentJob = {
     stand.forEach((id, i) => out.push({ actor: id, sprite: 'idle', at: HOME.seats[i], flip: HOME.seats[i][0] < 360, quick: true }));
     for (const s of HOME.drop) if (s.everyone) out.push(...stand.map((id) => ({ sprite: { actor: id, name: s.everyone }, quick: true }))); else out.push(s);
     for (const id of stand) out.push(VISITORS[id].silent ? { say: id, lines: [JOBS[id].back] } : { say: id, mood: 'happy', lines: [JOBS[id].back] });
-    if (tv) out.push({ prop: 'tv', state: 'vox' }, { fx: 'vox_glitch', at: [150, 880] }, { say: 'vox', mood: 'happy', lines: [JOBS.vox.back] }, { prop: 'tv', state: null });
+    if (tv) out.push({ prop: 'tv', state: 'vox' }, { fx: 'vox_glitch', at: [149, 748] }, { say: 'vox', mood: 'happy', lines: [JOBS.vox.back] }, { prop: 'tv', state: null });
     if (state.job.got.includes('baker')) out.push({ paper: BAKER.home, button: '♥' }, ...HOME.baker);
     out.push(...HOME.gifts.map((s) => (s.img === 'toy' ? { ...s, img: toy } : s)));
     return out;

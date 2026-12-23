@@ -1,5 +1,5 @@
 // Room scene (any home room from data/rooms.js): the empty shell (roomBackdrop.js), furniture in its slots
-// (roomProps.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
+// (roomProps.js), the big pieces painted into the picture (roomPainted.js) and what Lara does at them (cosySpots.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
 // roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
@@ -28,6 +28,7 @@ import { TownShops } from './townShops.js';
 import { Strollers } from './strollers.js';
 import { STEER } from '../data/behaviours.js';
 import { state } from '../core/state.js';
+import { cosy } from '../systems/cosy.js';
 import { ROOMS } from '../data/rooms.js';
 import { LOOK } from '../data/lara.js';
 import { TOYS } from '../data/toys.js';
@@ -40,6 +41,8 @@ import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
 import { RoomBackdrop, wallsOn } from './roomBackdrop.js';
 import { RoomProps, propImages, FLOOR_DEPTH } from './roomProps.js';
+import { RoomPainted, paintedImages } from './roomPainted.js';
+import { CosySpots } from './cosySpots.js';
 import { Creek } from './creek.js';
 import { dryPoint, waypoint } from '../core/walk.js';
 
@@ -62,12 +65,13 @@ export class RoomScene extends Phaser.Scene {
 
   preload() {
     const toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null)).filter(Boolean);
-    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place), ...itemImages(this.room), ...shopImages(this.place), ...signImages(this.place), ...lanternImages(this.room), ...wallsOn(this.room).map((w) => w.img)]);
+    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place), ...itemImages(this.room), ...shopImages(this.place), ...signImages(this.place), ...lanternImages(this.room), ...wallsOn(this.room).map((w) => w.img), ...paintedImages(this.room)]);
   }
 
   create() {
     const r = this.room;
     this.backdrop = new RoomBackdrop(this, r);
+    this.painted = new RoomPainted(this);
     this.props = new RoomProps(this);
     this.plush = new PlushShelf(this);
     this.lamp = new RoomLamp(this);
@@ -95,6 +99,7 @@ export class RoomScene extends Phaser.Scene {
     this.bedtime = new RoomBedtime(this);
     this.dreams = new DreamBubble(this);
     this.touch = new RoomInput(this);
+    this.cosy = new CosySpots(this);
     this.play = new ToyPlay(this);
     this.care = new RoomCare(this);
     this.potty = new RoomPotty(this);
@@ -163,11 +168,15 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /** Things she does on her own that need the room (behaviours with `act`). */
-  canAct(kind) { return kind === 'toy' ? this.play.canSolo() : this.bowls.canGo(kind); }
-  act(kind) { if (kind === 'toy') this.play.solo(); else this.bowls.goTo(kind); }
+  canAct(kind) { return kind === 'toy' ? this.play.canSolo() : kind === 'cosy' ? this.cosy.canGo() : this.bowls.canGo(kind); }
+  act(kind) { if (kind === 'toy') this.play.solo(); else if (kind === 'cosy') this.cosy.goOwn(); else this.bowls.goTo(kind); }
 
   homePoint() { return { ...this.room.home }; }
-  denPoint() { return this.props.denPoint(); }
+  /** Where she sleeps: the bed, or in a room without one its cosy den (by the lounge fire). */
+  denPoint() {
+    const bed = this.props.denPoint(), den = !bed && cosy.den(this.place);
+    return den ? { x: den[0], y: den[1], depth: FLOOR_DEPTH + den[1] + 0.5 } : bed;
+  }
 
   /** Nearest walkable point (taps on the wall send her to the floor below, taps in water to the bank or the bridge). */
   clampToFloor(p) { return dryPoint(this.room.floor, this.room.creek, p); }
@@ -221,6 +230,7 @@ export class RoomScene extends Phaser.Scene {
     const { night, tint, hush } = this.bedtime.light(sky);   // lights out in the bedroom
     this.backdrop.applySky(night, tint, hush);
     this.props.tint(tint);
+    this.painted.tint(tint);
     this.plush.tint(tint);
     this.lamp.update(sky.night);
     this.shop.applySky(night, tint);
@@ -237,6 +247,7 @@ export class RoomScene extends Phaser.Scene {
     this.touch.update();
     this.exits.update();
     this.brain.update(dt);
+    this.cosy.update();
     this.petting.update(dt);
     this.dreams.update(dt);
     this.play.update();

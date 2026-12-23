@@ -12,10 +12,11 @@
 //   auto = it starts by itself when Lara walks in (no tap on the "!" needed). again = { title, note }: what a save that already
 //   knew the visitor is shown, once (state.meetings.again).
 //   steps = the little scene, in order:
-//     { prop, state }             a furniture piece shows one of its states (data/furniture.js `states`; state null = normal again)
+//     { prop, state }             a furniture piece (or the painted TV) shows one of its states (data/furniture.js, data/rooms.js `states`; state null = normal again)
 //     { actor, sprite, at, fx, flip, quick }   someone appears (flip: true = facing right, quick = the next step starts almost at once; sprite = a visitors.js sprite name; the goose = ACTORS below; as: 'duck2' = a name for a second one of the same)
 //     { sprite: { actor, name } } an actor changes picture        { leave: actor, to }   an actor walks off and fades
 //     { say: actor, lines, mood }  dialogue panel (mood = head for the lines, default neutral; '[happy] …' tags one line)                  { lara: pose, ms, line }   Lara poses (and speaks)
+//     { up: 'sofa' }              Lara hops up on a painted piece with a seat (data/rooms.js `painted`)
 //     { walk: [x, y], run }       Lara trots (or runs) somewhere             { fx, at }   an effect ('lara' = over her)
 //     { look: [x, y] }            the camera looks up at something high (a roof); { look: null } = back to Lara
 //     { trail: [[x, y], ...], tip, icon }   tiny minigame: tap each mark (icon, default a paw print) in turn, Lara sniffs along the trail
@@ -41,7 +42,6 @@
 // HOMES: each visitor's home zone. zone = the place it is in (null = not built yet: the Map shows it as "soon"),
 //   spot = where Lara arrives when Daddy jumps there from the Map.
 // ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left. A step may add tint (a colour), float (it hangs in the air) or breathe.
-// TV_SHOWS: what the lounge TV shows when nothing special happens.
 import { JOB_TEXT } from './presentJob.js';
 import { SKILLS } from './skills.js';
 import { CLOSE_SCENES } from './closeScenes.js';
@@ -110,9 +110,6 @@ export const QUEST_SCENES = {
   },
 };
 
-export const TV_SHOWS = ['📺 A cooking show. Lara drools a little.', '📺 Cartoon puppies! Lara tilts her head.', '📺 The weather: sunny, with a chance of treats.',
-  '📺 A nature show about very fluffy sheep.'];
-
 export const MEETINGS = {
   gojo: {
     who: 'gojo', kind: 'event', hint: 'Someone keeps an eye on the meadow gate…', at: [630, 780],
@@ -146,14 +143,14 @@ export const MEETINGS = {
   },
 
   vox: {
-    who: 'vox', kind: 'arrives', hint: 'The lounge TV has been fuzzy lately…', at: [150, 880],
+    who: 'vox', kind: 'arrives', hint: 'The lounge TV has been fuzzy lately…', at: [149, 748],
     trigger: { zone: 'lounge', prop: 'tv', day: 4 },
     steps: [
       { prop: 'tv', state: 'vox' },
       { wait: 700 },
-      { fx: 'vox_glitch', at: [150, 880] },
-      { walk: [450, 1045] },
-      { actor: 'vox', sprite: 'glitch', at: [255, 1035], size: 1.1 },
+      { fx: 'vox_glitch', at: [149, 748] },
+      { walk: [465, 1060] },
+      { actor: 'vox', sprite: 'glitch', at: [320, 1040], size: 1.1 },
       { lara: 'tilt', ms: 800, line: '?!' },
       { say: 'vox', lines: ['[surprised] Bzzt! Testing, testing… oh, hello. You’re live, darling.', 'Look at that face. Do you know what that’s worth?', 'I’m Vox. Congratulations, you’re on Lara Live!', 'Park. Tomorrow. Bring your good side. All of it.'] },
       { sprite: { actor: 'vox', name: 'idle' } },

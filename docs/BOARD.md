@@ -3,15 +3,16 @@ Claim a task by putting your name in brackets, push that change, then start. Tic
 Format: `- [ ] [Name] task — where it's described`. No name = free to take. Owner can reorder anything.
 
 ## Now (owner decisions waiting to be built on top of step 1)
-- [ ] [Claude] Lounge overhaul (owner 23 Dec 2026): Astra's repaint in, painted sofa / TV / fireplace / shelves alive, trophies and friends' photos, rug slot, Lara lives in the room — assets/incoming/lounge_repaint/README.md.
-- [x] [Astra] Lounge repaint — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: matching 1080×2400 pastel day/night paintings (built-in lilac sofa, fireplace and pink TV, empty frames and shelves, painted wall binder), plus transparent 145×94 Vox screen overlay, in `assets/incoming/lounge_repaint/`. Placement README; Claude to process. No game code changed.
+- [x] [Claude] DONE 23 Dec 2026. Lounge overhaul (owner 23 Dec 2026): Astra's repaint in, painted sofa / TV / fireplace / shelves alive, trophies and friends' photos, rug slot, Lara lives in the room — docs/REFINE_PLAN.md §3.
+- [ ] [ ] Refine step 2, the rest of the house: bedroom, kitchen, bathroom, one at a time (owner picks the next room; painting first) — docs/REFINE_PLAN.md §3.
+- [ ] [ ] Refine step 3: friends come to the house — docs/REFINE_PLAN.md §4.
+- [ ] [ ] Refine step 4: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §5.
+- [ ] [ ] Refine step 5, last: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §6 (art list first).
+- [x] [Astra] Lounge repaint — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: matching 1080×2400 pastel day/night paintings (built-in lilac sofa, fireplace and pink TV, empty frames and shelves, painted wall binder), plus transparent 145×94 Vox screen overlay, in `assets/incoming/lounge_repaint/`. PROCESSED (Claude, 23 Dec 2026).
 - [x] [Astra] Christmas string lights — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: one 864×75 transparent drooping festive wall strand in `assets/incoming/christmas_lights/` with placement README. Day/night lounge mockups checked, Claude to process.
 - [x] [Claude] Refine step 1: the Grinch and Max switched on, "The Present Job", up to standard (owner 23 Dec 2026) — DONE 23 Dec 2026, without step 1b.
 - [x] [Claude] Refine step 1b: the snowy mountain, the quest "One guest", snow and the lounge fairy lights — DONE 23 Dec 2026. docs/REFINE_PLAN.md §2.
 - [x] [Astra] Christmas pieces and the snowy mountain home — COMPLETE 23 Dec 2026: 9 Christmas sources PROCESSED (Claude); owner approved mountain layout and finished art, two 1080×2400 backgrounds and a transparent 256×169 handmade hat/bowl staged in `assets/incoming/christmas_mountain/`. Claude to process step 1b and replace hat stand-in. — docs/REFINE_PLAN.md §2.
-- [ ] [ ] Refine step 2: friends come to the house — docs/REFINE_PLAN.md §3.
-- [ ] [ ] Refine step 3: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §4.
-- [ ] [ ] Refine step 4: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §5 (art list first).
 - [x] [Claude] DONE 23 Dec 2026. Friend rewards and movie night (owner 23 Dec 2026): seven house pieces (4 hearts) and costumes (6 hearts), movie night + picnic, the new bell, throw orb and dock icons — DESIGN §18.3, §18.4, §18.6.
 - [x] [Astra] Friend rewards and movie night art (owner 23 Dec 2026) — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: 22 separate transparent WebPs (seven head costumes, seven house decorations, three group-event props, Pomni bell, Gojo throw orb and three dock icons) in `assets/incoming/friend_rewards/` — DESIGN §18.3, §18.4, §18.6 and docs/ART_WISHLIST.md. PROCESSED (Claude, 23 Dec 2026).
 - [x] [Astra] Friends' places backgrounds (owner 23 Dec 2026) — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: Gojo academy day/night, SMG4 Edit Bay and owner's chosen fandom-inspired Lara Live studio, four 1080×2400 backgrounds in `assets/incoming/friends_places/` — docs/FRIENDS_PLAN.md §4; Claude to process.

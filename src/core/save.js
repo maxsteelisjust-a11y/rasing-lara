@@ -243,6 +243,14 @@ const MIGRATIONS = {
     d.version = 37;
     return d;
   },
+  // v38: the lounge repaint: sofa, TV and card binder are part of the room now, so they are no longer pieces in the bag. Everything else stays where it was put; the cosy spots (state.cosy) start empty.
+  37: (d) => {
+    const painted = ['sofa_lilac', 'tv_rose', 'binder_moon'];
+    if (Array.isArray(d.bag?.furniture)) d.bag.furniture = d.bag.furniture.filter((id) => !painted.includes(id));
+    for (const slot of ['sofa', 'tv', 'card_binder']) delete d.home?.lounge?.[slot];
+    d.version = 38;
+    return d;
+  },
 };
 
 

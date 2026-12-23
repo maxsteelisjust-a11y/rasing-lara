@@ -25,6 +25,7 @@ import { PIECES, STARS, CAP } from '../data/bakery.js';
 import { NOODLE_BAR } from '../data/noodleBar.js';
 import { ACTS } from '../data/acts.js';
 import { FOLK } from '../data/townsfolk.js';
+import { HOME_SPOTS, COSY } from '../data/homeSpots.js';
 import { DREAMS, MEMORY_KEEP } from '../data/bedtime.js';
 
 const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0 };
@@ -130,6 +131,11 @@ export function sanitize() {
     if (!GROUP_EVENTS[id] || !isObj(e)) { delete state.events[id]; continue; }
     for (const k of ['day', 'count']) e[k] = Number.isFinite(e[k]) ? Math.max(0, Math.floor(e[k])) : 0;
     e.told = e.told === true;
+  }
+  if (!isObj(state.cosy)) state.cosy = {};
+  for (const [id, c] of Object.entries(state.cosy)) {
+    if (!HOME_SPOTS[id] || !isObj(c) || !(c.n > 0) || !Number.isFinite(c.day)) { delete state.cosy[id]; continue; }
+    c.n = Math.min(COSY.most, c.n);
   }
   const j = state.job;
   for (const k of ['on', 'turned', 'done']) j[k] = j[k] === true;

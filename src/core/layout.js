@@ -61,7 +61,7 @@ export function pieceBox(manifest, room, slot, def) {
 }
 
 /** Everything tappable (and every standing piece, since a piece in front blocks taps behind it) of a place.
- *  pick = { slotId: furnitureId } to try other Decorate options. Returns [{ kind, id, box, tap }]: kind = prop | flat | exit | door | dig | find | visitor | shop. */
+ *  pick = { slotId: furnitureId } to try other Decorate options. Returns [{ kind, id, box, tap }]: kind = prop | flat | painted | exit | door | dig | find | visitor | shop. */
 export function placeItems(manifest, placeId, pick = {}, envelope = false) {
   const room = ROOMS[placeId], out = [];
   for (const [sid, slot] of Object.entries(room.slots || {})) {
@@ -75,6 +75,7 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
     }
     if (b) out.push({ kind: SLOT_TYPES[def.slot]?.flat ? 'flat' : 'prop', id: `${sid}:${pick[sid] || slot.default}`, box: b, tap: !!slot.tap, wall: !!def.wall });
   }
+  for (const [id, p] of Object.entries(room.painted || {})) { const [x0, y0, x1, y1] = p.box; out.push({ kind: 'painted', id, box: { x0, y0, x1, y1 }, tap: true }); }
   const f = room.floor;
   for (const [name, ex] of Object.entries(room.exits || {})) {
     const side = name === 'left' ? -1 : name === 'right' ? 1 : 0;
@@ -168,6 +169,12 @@ export function layoutProblems(manifest, placeId, pick = {}, envelope = false) {
   return bad;
 }
 
+/** Does a standing piece hide more than half of a painted one? (It may stand in front of a part of it: the piece in front is tapped first.) */
+function covers(p, b) {
+  const w = Math.min(p.x1, b.x1) - Math.max(p.x0, b.x0), h = Math.min(p.y1, b.y1) - Math.max(p.y0, b.y0);
+  return w > 0 && h > 0 && w * h > 0.5 * (p.x1 - p.x0) * (p.y1 - p.y0);
+}
+
 /** Every pair that clashes: two tappable things; a dressing prop in front of a visitor, a lost thing, a shop or a doorway; a crack under a standing piece or a sign; a sign on a standing piece or on scenery; a visitor in front of a standing piece (hold = Decorate). Visitors only
  *  clash while both are there (their hours meet); a doorway and its own sign belong together; a plain carpet lies under everything. Returns [{ a, b, depth }]. */
 export function clashes(items, v0, gap = SAFE.gap) {
@@ -185,6 +192,7 @@ export function clashes(items, v0, gap = SAFE.gap) {
     if (a.it.kind === 'door' && c.it.kind === 'exit' && a.it.id === c.it.id) continue;
     if (a.it.kind === 'exit' && c.it.kind === 'door' && a.it.id === c.it.id) continue;
     if (a.it.wall && c.it.wall) continue;
+    if (has('painted') && has('prop') && !covers(a.it.kind === 'painted' ? a.b : c.b, a.it.kind === 'painted' ? c.b : a.b)) continue;
     if (!overlap(a.b, c.b, gap)) continue;
     const dx = Math.min(a.b.x1, c.b.x1) - Math.max(a.b.x0, c.b.x0) + gap, dy = Math.min(a.b.y1, c.b.y1) - Math.max(a.b.y0, c.b.y0) + gap;
     out.push({ a: a.it, b: c.it, depth: Math.min(dx, dy) });

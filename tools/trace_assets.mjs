@@ -140,6 +140,13 @@ for (const pl of ['bedroom', 'lounge', 'kitchen', 'bathroom', 'park']) {
     await allTabs();
   }, { wait: 600 });
 }
+// The lounge's painted pieces: every tap does something
+for (const id of ['sofa', 'window', 'tv', 'fire', 'photos', 'trophies', 'binder']) {
+  await S(`lounge_${id}`, async () => {
+    await goTo('lounge', id === 'fire' ? 20 * 60 : 12 * 60);
+    await ev((i) => { const r = window.__lara.scenes.room(); r.brain.wake?.(false); r.painted.tap(i); }, id);
+  }, { wait: 4200 });
+}
 // Wardrobe: every tab
 await S('wardrobe_tabs', async () => {
   await closeAll();

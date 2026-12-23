@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-23 · Claude · Lounge overhaul (Refine step 2, first room)
+Did: Astra's repaint is the lounge. Everything painted can be tapped: sofa (she hops up for a cuddle), TV (nine short silly shows; Vox uses the new screen picture), fireplace (evening nap), window, left shelf (cups she won), frames (her two closest friends), binder. She does the first four alone too, and picks the ones Daddy uses most. New rug slot with the carpets Daddy already has. The loose sofa, TV and shelf binder are gone.
+Decided: the right small shelf stays empty until the keepsakes. By the fire she naps beside the tree while it is up. Two fairy-light strands (over the curtain, along the sill), because one across the top slid under the top bar. A loose piece may cover up to half of a painted one. House overhaul is now step 2 of the refine plan; friends visiting, tricks and habits, keepsakes follow.
+Scenes replayed and moved: the Grinch's evening (now really on the sofa), presents coming home, movie night, Vox's arrival, his broadcast quest.
+Tested: new `tools/test_lounge.mjs`, all other plain Node tests, content checker, old saves (v11 to v37 → v38), costume fit, screen tour for missing pictures, played at 360x820, then 412x880.
+Open: not yet on the real phone.
+For Astra: every spot in your README fitted, thank you. Next painting: whichever room the owner picks.
+Art needed: optional, 7 small pastel trophies for the shelf (see wishlist).
+
 ## 2026-12-23 · Astra · Lounge repaint and fitted Vox screen
 Did: owner approved the pink/lilac scalloped sofa with paw cushions, smaller wall lanterns, final day/night pair and the screen-only Vox overlay. Staged `assets/incoming/lounge_repaint/lounge_day.webp`, `lounge_night.webp` (1080×2400) and `lounge_tv_vox_screen.webp` (145×94 RGBA) with placement README; ticked board and updated art inbox index.
 Tested: static day/night comparison, Vox mask fitted on both screens, furnished night mockup at 360×820 then 412×880, exact dimensions and alpha. Night lighting has slight painterly variations, but furniture anchors align. Not tested in game.

@@ -7,7 +7,7 @@ import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { meetings } from '../systems/meetings.js';
 import { friends } from '../systems/friends.js';
-import { MEETINGS, ACTORS, TV_SHOWS, QUEST_SCENES } from '../data/meetings.js';
+import { MEETINGS, ACTORS, QUEST_SCENES } from '../data/meetings.js';
 import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { JOB_TEXT } from '../data/presentJob.js';
 import { FLOOR_DEPTH } from './roomProps.js';
@@ -15,6 +15,7 @@ import { standScale, besideGap } from './visitors.js';
 import { openPanel, closePanel, say } from '../ui/dialogue.js';
 import { handIn, heartScenes, partyScenes } from '../ui/visitorTalk.js';
 import { addNote } from '../ui/notes.js';
+import { cosy } from '../systems/cosy.js';
 import { puppetShows } from '../systems/puppetShows.js';
 import { PUPPET_SHOWS } from '../data/puppetShows.js';
 import { bigScenes } from '../systems/bigScenes.js';
@@ -42,7 +43,7 @@ export class MeetingScenes {
     this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => this.sync() });
     const offs = [
       bus.on('gate:blocked', ({ to }) => { const id = meetings.forGate(to, room.place); if (id) this.run(id); }),
-      bus.on('prop:tv', () => { const id = meetings.forProp('tv', room.place); if (id) this.run(id); else toast(TV_SHOWS[Math.floor(Math.random() * TV_SHOWS.length)], 2400); }),
+      bus.on('prop:tv', () => { const id = meetings.forProp('tv', room.place); if (id) this.run(id); else room.cosy.daddy('tv'); }),
     ];
     room.events.once('shutdown', () => { offs.forEach((off) => off()); this.layer?.remove(); closePanel(); });
     const waiting = friends.visiting(room.place);   // a quest that asked her to come here
@@ -199,7 +200,7 @@ export class MeetingScenes {
       this.clearLayer();
       closePanel();
       sc.cam.setFocus(null);
-      for (const s of scene.steps) if (s.prop) sc.props.setState(s.prop, null);
+      for (const s of scene.steps) if (s.prop) this.propState(s.prop, null);
       for (const [name, a] of Object.entries(this.actors)) { delete this.actors[name]; sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() }); }
       if (sc.brain.busyWith(HOLD)) sc.brain.setPlan([{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 2000 }]);
       this.running = null;
@@ -209,6 +210,9 @@ export class MeetingScenes {
       this.sync();
     }
   }
+
+  /** A piece of furniture, or one painted into the room (the lounge TV). */
+  propState(id, name) { const { painted, props } = this.room; (painted.has(id) ? painted : props).setState(id, name); }
 
   spriteKey(actor, name) { const sp = (VISITORS[actor] || ACTORS[actor])?.sprites; return sp?.[name] || sp?.idle; }
 
@@ -258,7 +262,7 @@ export class MeetingScenes {
       sc.tweens.add({ targets: a, x: s.to?.[0] ?? a.x, y: s.to?.[1] ?? a.y, alpha: 0, duration: s.to ? 1300 : 500, onComplete: () => a.destroy() });
       await wait(s.to ? 900 : 500);
     } else if (s.prop) {
-      sc.props.setState(s.prop, s.state);
+      this.propState(s.prop, s.state);
       await wait(200);
     } else if (s.say) {
       this.openFor(s.say);
@@ -270,6 +274,11 @@ export class MeetingScenes {
       sc.brain.setPlan([{ pose: s.lara, ms: 1e9 }], HOLD);
       if (s.line) L.say(s.line);
       await wait(s.ms ?? 600);
+    } else if (s.up) {              // up on a painted piece (the sofa) next to whoever sits there
+      const at = cosy.place(sc.place, s.up);
+      await this.walk({ x: at.stand[0], y: at.stand[1] });
+      this.plan([{ pose: 'idle', ms: 1e9 }]);
+      await new Promise((done) => { sc.cosy.hopOn(at, done); setTimeout(done, 1500); });
     } else if (s.walk) {
       await this.walk({ x: s.walk[0], y: s.walk[1] }, s.run);
       this.lookAt(scene.who);

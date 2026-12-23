@@ -46,7 +46,18 @@ Switch the Christmas batch on. It runs 20 Dec to 6 Jan by the real date. The Job
 
 **Step 1b, his mountain (after Astra's art):** two scenes, a snowy ledge outside and his den inside, reached from the Map after "One guest". Our own design, not the one from his films. The nap game and his 8-heart scene move there. Snow light all year.
 
-## 3. Step 2: friends come to the house
+## 3. Step 2: the house overhaul, one room at a time (owner, 23 Dec 2026)
+A home that looks lived in, where Lara does things by herself. A room is done when it has all of this:
+- **One painting** by Astra, day and night, with the big furniture painted in (owner approves it first). Pieces Daddy can change stay loose: rug, beds, bowls, friends' presents, the tree.
+- **Everything painted can be tapped** and does something. Old loose copies are removed; no save loses anything Daddy could still use.
+- **She lives in it:** a few spots she goes to alone, at fitting hours, and more often the ones Daddy uses most (`data/homeSpots.js`). Existing poses first.
+- **It remembers:** something on the walls or shelves shows what she did.
+- Every scene that plays there is replayed, day and night.
+
+**Lounge: DONE 23 Dec 2026.** Sofa cuddles, nine TV shows, naps by the fire, the garden window, trophies on the left shelf, her two closest friends in the frames, a rug. The small right shelf stays empty for step 5.
+**Then** bedroom, kitchen and bathroom. The owner picks which is next; the painting comes first.
+
+## 4. Step 3: friends come to the house
 - At most **one knock a game day**, from 2 hearts, when Lara is home and awake, never in the first three days or during a scene. A knock, then "Let them in" or "Not now" (no penalty, no sulking).
 - They stay about one game hour, then leave by themselves. Nobody lives there. A friend who is at the house is not in the park. Pick those not seen lately first.
 - Each has a room, a bit of trouble and **one thing to tap**. Two versions each, so it does not repeat. Nothing is ever taken, broken or moved for good.
@@ -64,17 +75,17 @@ Switch the Christmas batch on. It runs 20 Dec to 6 Jan by the real date. The Job
 
 - **They notice things** (also in the park): their own present placed or worn, a new trick, a cup won, a dirty Lara. Two lines each per thing. This also freshens talk that is getting familiar.
 
-## 4. Step 3: Lara you can watch growing
+## 5. Step 4: Lara you can watch growing (tricks and habits)
 No ages and no new size: growing up stays parked.
 - **Tricks are learned.** Asked for something she has not trained, she has a go and gets it wrong, sweetly. Level 1 is wobbly, 3 is neat, 6 is showing off. She practises by herself now and then, more when happy.
 - **Each friend teaches one trick** at 4 hearts, where they stand, with poses she already has: Gojo "Untouchable" (she dodges one tap, then boops), Mahito "Puppet" (one stiff paw), Vox "Star pose", Pierrot "The bow", Pomni "Big breath", Jax "Wasn't me" (innocent head tilt), SMG4 "Take two" (the same sneeze again), Grinch "Grumble". Do them from the talk menu; friends react to each other's.
-- **Habits.** What Daddy did most in the last seven game days tints her idle behaviour: cuddles, training, digging, playing or cooking. Small weights on `data/behaviours.js`, one line on her Journal page ("Lately: a proper little digger"). It drifts back; nothing is ever lost or locked.
+- **Habits.** What Daddy did most in the last seven game days tints her idle behaviour: cuddles, training, digging, playing or cooking. Small weights on `data/behaviours.js` (the lounge spots already count which ones Daddy uses: `systems/cosy.js`, build on that), one line on her Journal page ("Lately: a proper little digger"). It drifts back; nothing is ever lost or locked.
 
-## 5. Step 4: collecting with a story
-- **Keepsakes:** three small, silly things from each friend, found where that friend lives or stands, by sniffing or digging. Shown on one lounge shelf, each with a one-line story in their voice. Needs art: do the list with Astra first.
+## 6. Step 5, last: collecting with a story
+- **Keepsakes:** three small, silly things from each friend, found where that friend lives or stands, by sniffing or digging. Shown on the lounge's small right shelf (above the binder, kept empty for them), each with a one-line story in their voice. Needs art: do the list with Astra first.
 - **Dig spots** in more places than the park (circus grass, academy garden), each with its own finds.
 - **New games earn their furniture** instead of owning it. Existing saves keep it all.
 - Then, on its own: the **meadow** and the Track lesson.
 
-## 6. Order
-1 (now) → 1b when the mountain art is in → 2 → 3 → 4. A play test on the real phone goes in as soon as the owner has time; its fixes come before the next step.
+## 7. Order
+1 and 1b (done) → 2 the house (lounge done, then the other rooms) → 3 friends visiting → 4 tricks and habits → 5 keepsakes, last. A play test on the real phone goes in as soon as the owner has time; its fixes come before the next step.

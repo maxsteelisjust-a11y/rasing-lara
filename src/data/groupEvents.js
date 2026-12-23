@@ -8,7 +8,7 @@
 //   { seats: sprite }   everybody takes a seat        { everyone: sprite }   everybody seated changes picture        if: id or [ids], unless: id   only with (without) these friends there
 // A step about a friend who is not there is left out by itself, so every version must work with any three of them. A line that names a friend stands in a step with `if` for them.
 // About one line each, two at most: the scenes stay short with all seven. They tease each other, never for real (docs/CHARACTERS.md). Pierrot mimes: there is always company.
-const POPCORN = { actor: 'popcorn', at: [470, 1262] };
+const POPCORN = { actor: 'popcorn', at: [452, 1262] };
 const START_FILM = [
   { lay: 'items/movie_quilt', at: [372, 1252], w: 560 },
   { seats: 'sit' },
@@ -32,7 +32,7 @@ const START_PICNIC = [
 export const GROUP_EVENTS = {
   movie: {
     name: 'Movie night', icon: '🍿', place: 'lounge', hours: [1020, 1290], mark: [400, 1120], screen: 'vox',
-    seats: [[300, 1080], [440, 1075], [590, 1095], [150, 1120], [610, 1245], [105, 1245]],
+    seats: [[314, 850], [402, 850], [490, 850], [592, 1095], [352, 1078], [474, 1098]],   // three up on the sofa, nobody behind the tree or a Friends' corner
     invite: 'Movie night! Her friends come to the lounge, 17:00 to 21:30. Look for the 🍿.',
     note: { first: 'Movie night in the lounge: “Lara: The Movie”. Everybody watched it to the end.', again: 'Another movie night in the lounge. The popcorn is gone.' },
     first: [
