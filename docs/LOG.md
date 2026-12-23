@@ -19,6 +19,12 @@ Open: how fast the juggling feels on the Wave 10 (`gap` and `fall` in data/acts.
 For Astra: thank you, everything fitted. The hats are open at the top, so the biscuit drops in.
 Art needed: none.
 
+## 2026-12-23 · Astra · Minigame window backgrounds and props
+Did: owner approved the seven-piece sheet; staged four calm, edge-decorated 1280×1280 backgrounds (bathroom, brushing, kitchen counter, park training lawn), two matching transparent fur tangle states and a clean wooden stirring spoon in `assets/incoming/minigame_ui/` with README. No words, rings or gauges painted into the assets.
+Tested: inspected all approved art; checked exact dimensions, transparent padding, lossless WebP conversion against the PNG sources and Git blob hashes. Art only; not run in-game.
+For Claude: process the square backgrounds under `assets/ui/`; keep the centre clear for existing controls, preserve the two fur states' shared canvas/anchor and align the spoon's bowl with stirring. No game code or manifest changed.
+Art needed: none for this requested batch.
+
 ## 2026-12-23 · Astra · T4 and circus act props
 Did: owner approved the 11-piece circus sheet; staged three dog/clown/goose finger puppets, a T4 red juggling ball, rubber chicken, three act balls (red/violet/gold), and three matching inverted shuffle hats in `assets/incoming/circus_acts/` with README.
 Tested: visually checked the sheet and cutouts; verified lossless WebP, clear alpha borders, uniform centred ball canvases, all three hats byte-identical, and Git blob hashes. Art only; not run in-game.

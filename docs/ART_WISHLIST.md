@@ -2,6 +2,7 @@
 Format: - [ ] what (count, notes) — needed for (roadmap step)
 
 ## Needed soon (care loop, house)
+- [x] Minigame window backgrounds and props (owner 23 Dec 2026): four quiet 1280×1280 square backgrounds for bath, brushing, kitchen counter and park training; matched knotted/smooth fur sprites and clean wooden spoon (transparent). **SOURCE STAGED** in `assets/incoming/minigame_ui/`; Claude to process.
 - [x] Minigame feedback kit: praise bubbles (blank in 4 colour tiers, 2-3 shapes; plus lettered hero bubbles "Good girl!", "Perfect!"), combo badge, star burst, sparkle trail, tap ripple, 1-3 star result banner, rosettes, ring/lane/gauge UI pieces, Ready/Go bubbles, step icons (list in docs/MINIGAMES.md) — minigame engine. Updated by Astra to owner's approved pearly lavender theme: 44 pieces plus the exact standalone `good_girl_hero.png`. PROCESSED (Dec 2026): in `assets/ui/` (praise_*, fb_*, award_*, mg_*, cook_*); used when the minigame engine is built. Earlier pink-theme sheets are superseded in `docs/reference/art_sources/minigame_feedback_v1/` (do not use in game).
 - [x] Bowl EMPTY versions (food + water, 3 styles each) to pair with Astra's filled ones, since bowls only restore 50% and show empty/full. PROCESSED: `furniture/*_bowl_*_empty`, loaded with each bowl; shown once the care loop fills/empties bowls.
 - [x] Bedroom decor variants, 3 per slot (each a separate transparent sprite, room's thin outline): food bowl x3, water bowl x3, carpet x3, toy basket x3, den/bed x3 — IN GAME (Dec 2026): bedroom slots, swappable in Decorate.
