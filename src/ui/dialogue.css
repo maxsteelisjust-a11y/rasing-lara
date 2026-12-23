@@ -48,3 +48,9 @@
 .cutscene .shout b{font-size:64px;line-height:1;color:#fff;-webkit-text-stroke:10px var(--plum);paint-order:stroke fill;letter-spacing:1px}
 .cutscene .shout small{margin-top:4px;background:#fff7fbee;border:2px solid var(--pink);border-radius:12px;padding:2px 10px;font-size:14px;font-weight:800;color:var(--plum);white-space:nowrap}
 @keyframes shoutin{from{opacity:0;scale:.3}}
+/* lights out over the room, and a film's title card (data/bigScenes.js) */
+.cutscene .dimmer{position:absolute;inset:0;background:#170f33;opacity:0;transition:opacity .7s;pointer-events:none}
+.cutscene .filmtitle{position:absolute;left:0;right:0;top:24%;padding:26px 14px;text-align:center;pointer-events:none;background:#140c24f2;border-block:4px solid #ffd98a;box-shadow:0 0 60px #ffd98a55;animation:titlein .9s ease-out both}
+.cutscene .filmtitle b{display:block;font-size:clamp(28px,9vw,40px);letter-spacing:3px;color:#ffe9b8;text-shadow:0 0 18px #ffb85a}
+.cutscene .filmtitle small{display:block;margin-top:8px;font-size:15px;color:#f6cfe2}
+@keyframes titlein{from{opacity:0;scale:1.15}}

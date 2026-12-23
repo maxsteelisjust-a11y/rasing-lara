@@ -8,7 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 33;
+export const SAVE_VERSION = 34;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -47,6 +47,7 @@ export function freshState() {
     noodle: { shifts: 0, day: 0, today: 0, special: { day: 0, id: null, berry: false }, last: [], sign: { noted: false, told: false } }, // the Noodle Bar (systems/noodleBar.js): the same things for her evening job; the day's shifts, points and stars are the bakery's; day/today = how many of them were here. told = Daddy knows it is hiring
     acts: asMap(),                         // circus acts (systems/acts.js): { juggle: { day, today: paid shows that day, friendDay, best: [stars per level] } }
     puppets: { day: 0, count: 0 },         // Pierrot's puppet stories (systems/puppetShows.js): the last show's game day, shows seen
+    stories: { day: 0, seen: [] },         // the 8 and 10 heart scenes (systems/bigScenes.js): the last one's game day, scenes seen
     digs: asMap(),
     friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)
     meetings: { done: [], again: [] },     // meeting events played (data/meetings.js, systems/meetings.js); again = ones to see once more (their visitor is already known)

@@ -1,11 +1,13 @@
 // Visitors in a zone (data/visitors.js, systems/friends.js): each one whose hours it is stands at their spot, lit like
-// the zone, breathing gently, with a "!" above their head when they have a quest to give or to hand in. They come and
+// the zone, breathing gently, with a "!" above their head when they have a quest to give or to hand in and a 💗 when a big heart scene waits (a tap plays that one first). They come and
 // go with the clock. Tap one: Lara trots over and the talk starts (ui/visitorTalk.js). Their activity runs here too
 // (Gojo's orb fetch: he throws, she runs to it and brings it back).
 import { bus } from '../core/bus.js';
 import { ensure, info } from '../core/assets.js';
 import { liveEntries, liveValues } from '../core/content.js';
 import { friends } from '../systems/friends.js';
+import { bigScenes } from '../systems/bigScenes.js';
+import { BIG_SCENES } from '../data/bigScenes.js';
 import { state } from '../core/state.js';
 import { VISITORS, MOMENTS, MOMENT_FALLBACK } from '../data/visitors.js';
 import { VISITORS as FIT } from '../data/roomFit.js';
@@ -109,17 +111,21 @@ export class Visitors {
     sc.tweens.add({ targets: [it.img, it.shadow], alpha: 0, duration: 600, onComplete: () => { it.img.destroy(); it.shadow.destroy(); } });
   }
 
-  /** "!" above their head while a quest waits (new or ready to hand in). */
+  /** The 8 or 10 heart scene that starts with a tap on this friend, or null. */
+  bigScene(id) { const s = bigScenes.due(id); return s && !BIG_SCENES[s].mark && bigScenes.place(s) === this.room.place ? s : null; }
+
+  /** "!" above their head while a quest waits (new or ready to hand in), 💗 while a big scene does. */
   mark(id) {
     const it = this.list[id];
     if (!it) return;
-    const st = friends.questState(id), want = st === 'new' || st === 'ready';
+    const st = friends.questState(id), want = this.bigScene(id) ? '💗' : st === 'new' || st === 'ready' ? '!' : null;
+    if (it.mark && it.mark.text !== want) { it.mark.destroy(); it.mark = null; }
     if (want && !it.mark) {
       const sc = this.room;
-      it.mark = sc.add.text(it.img.x, it.img.y - it.img.displayHeight - 14, '!', { fontFamily: 'Trebuchet MS', fontSize: '34px', fontStyle: 'bold', color: '#ffffff', stroke: '#d9789f', strokeThickness: 8 })
+      it.mark = sc.add.text(it.img.x, it.img.y - it.img.displayHeight - 14, want, { fontFamily: 'Trebuchet MS', fontSize: '34px', fontStyle: 'bold', color: '#ffffff', stroke: '#d9789f', strokeThickness: 8 })
         .setOrigin(0.5, 1).setDepth(20000);
       sc.tweens.add({ targets: it.mark, y: it.mark.y - 8, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    } else if (!want && it.mark) { it.mark.destroy(); it.mark = null; }
+    }
   }
 
   /** Show a moment picture for ms, then back to standing. `name` is a moment (wave, liked, bye…) or a kind of line
@@ -166,6 +172,8 @@ export class Visitors {
     const p = this.besidePoint(id);
     sc.brain.setPlan([{ walk: p }, { pose: 'happy', ms: 300, call: () => {
       sc.lara.face(it.img.x - sc.lara.x);
+      const big = this.bigScene(id);
+      if (big) { sc.meetings.playBig(big).finally(() => { it.busy = false; this.sync(); }); return; }
       bus.emit('visitor:talk', { id, done: () => { it.busy = false; this.sync(); } });
     } }]);
   }

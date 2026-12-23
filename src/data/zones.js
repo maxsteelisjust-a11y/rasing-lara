@@ -51,6 +51,7 @@ export const ZONES = {
     ],
     entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] } },
     digs: [[450, 1350], [313, 816], [272, 934], [332, 760], [286, 1086]],   // where a sparkle crack can appear (one at a time)
+    finds: { duck: [[540, 748], [280, 1230], [604, 1372]] },   // Mahito's extra ducks
     exits: {
       left:  { to: 'town', spot: [24, 700], sign: [64, 640], label: 'Town' },
       right: { to: 'meadow', spot: [696, 700], sign: [656, 640], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },

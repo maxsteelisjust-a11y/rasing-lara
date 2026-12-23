@@ -226,6 +226,8 @@ const MIGRATIONS = {
   },
   // v33: Willow Bridge and Lantern Lane. Only a new flag (the skill gate hint); an open circus stays open, since both open with the Tent Gate.
   32: (d) => { d.version = 33; return d; },
+  // v34: the 8 and 10 heart scenes (state.stories). Nobody has seen one, so a save that already has the hearts gets them one by one.
+  33: (d) => { d.version = 34; return d; },
 };
 
 

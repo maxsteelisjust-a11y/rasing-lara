@@ -14,8 +14,10 @@
 //   the quest waits until that scene has played), found (a data/meetings.js QUEST_SCENES id, played where the quest comes true).
 //   Other needs, counted while the quest runs: { serve: n } that visitor at the bakery (right: the right tray; flawless: and no wrong
 //   piece touched; order: exactly that; afterHours) | { great: n } three-star customers | { clean: n } shifts without a wrong tray |
-//   { goose: n } shifts with the goose barked off | { craft: n } things reshaped | { visit: place } go there (plays `found`).
-//   gate = what it waits for before it is offered ({ hearts, day (from this game day), hired (she works at the bakery), earned (they come to town) }).
+//   { goose: n } shifts with the goose barked off | { craft: n } things reshaped | { visit: place } go there, a zone or a room of the house (plays `found`).
+//   { act: n, game (data/acts.js id), stars } n shows of that circus act with at least so many stars.
+//   gate = what it waits for before it is offered ({ hearts, day (from this game day), hired (she works at the bakery), earned (they come to town), met (another visitor) }).
+//   A line may also wait for hearts: { text, from: 6 }. The seven friends' 6-heart quests and closer lines: data/closeFriends.js, added at the bottom.
 //   alone = handed in only when nobody else is around. reward may also hold { card, food, recipe }.
 //   A silent visitor (silent) has `speaks`: the quest after which they talk, but only alone with her; a line is then { text: the mime, words: said alone }.
 // MOMENTS / MOMENT_FALLBACK: which standing picture a kind of line shows (scenes/visitors.js pose()). A visitor's `sprites` may hold
@@ -32,6 +34,7 @@ export const MOMENTS = { greet: 'wave', chat: 'talk', again: 'shy', giftAgain: '
 export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'sulk'], laugh: ['celebrate'], bye: ['wave'], play: ['throw'], talk: ['wave'], sleepy: ['sit'] };
 
 import { CHRISTMAS_OFF } from './seasons.js';
+import { CLOSER, CLOSE_QUESTS } from './closeFriends.js';
 
 export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { treat: 7, liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
 
@@ -439,3 +442,6 @@ export const VISITORS = {
     quests: [],
   },
 };
+
+for (const [id, lines] of Object.entries(CLOSER)) VISITORS[id].lines.chat.push(...lines);
+for (const [id, quest] of Object.entries(CLOSE_QUESTS)) VISITORS[id].quests.push(quest);

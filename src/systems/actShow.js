@@ -17,6 +17,7 @@ export function playAct(id, level, onEnd) {
   const started = startMinigame(act.game, {
     level: level + 1, lines, guest: act.who,
     rewards: (stars) => {
+      friends.tally('act', { game: id, stars });
       const r = acts.record(id, level, stars), pool = lines[`end${stars}`];
       if (r.coins) wallet.earn(r.coins);
       if (r.energy) needs.add('energy', r.energy);

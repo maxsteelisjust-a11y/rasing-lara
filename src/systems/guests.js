@@ -14,10 +14,10 @@ export function speaks(id) {
   const v = VISITORS[id], at = v?.quests?.findIndex((q) => q.id === v.speaks) ?? -1;
   return at >= 0 && (state.friends[id]?.quest || 0) > at;
 }
-/** speakable(), but alone with Lara a visitor who has found their voice says the line's `words` too: { text, words }. */
+/** speakable() for one visitor: a line with `from` waits for that many hearts, and alone with Lara a visitor who has found their voice says the line's `words`: { text, words }. */
 export const voiced = (id, lines, alone) => {
-  const words = alone && speaks(id);
-  return speakable(lines.map((l) => (words && l.words ? { ...l, text: l.words } : l)));
+  const words = alone && speaks(id), hearts = heartsOf(state.friends[id]?.points || 0);
+  return speakable(lines.filter((l) => !l.from || hearts >= l.from).map((l) => (words && l.words ? { ...l, text: l.words } : l)));
 };
 
 export const guests = {

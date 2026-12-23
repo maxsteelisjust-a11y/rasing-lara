@@ -86,4 +86,7 @@ export const ECONOMY = {
 
   // Pierrot's puppet stories (systems/puppetShows.js): friendship with him for watching, one show a game day. Small on purpose, like a chat.
   puppets: { friend: 2 },
+
+  // The 8 and 10 heart scenes (systems/bigScenes.js): coins, once each, by hearts.
+  stories: { 8: 30, 10: 60 },
 };

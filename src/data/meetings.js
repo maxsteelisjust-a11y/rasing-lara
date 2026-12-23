@@ -12,19 +12,22 @@
 //   knew the visitor is shown, once (state.meetings.again).
 //   steps = the little scene, in order:
 //     { prop, state }             a furniture piece shows one of its states (data/furniture.js `states`; state null = normal again)
-//     { actor, sprite, at, fx }   someone appears (sprite = a visitors.js sprite name; the goose = ACTORS below)
+//     { actor, sprite, at, fx }   someone appears (sprite = a visitors.js sprite name; the goose = ACTORS below; as: 'duck2' = a name for a second one of the same)
 //     { sprite: { actor, name } } an actor changes picture        { leave: actor, to }   an actor walks off and fades
 //     { say: actor, lines, mood }  dialogue panel (mood = head for the lines, default neutral; '[happy] …' tags one line)                  { lara: pose, ms, line }   Lara poses (and speaks)
-//     { walk: [x, y] }            Lara trots somewhere             { fx, at }   an effect ('lara' = over her)
+//     { walk: [x, y], run }       Lara trots (or runs) somewhere             { fx, at }   an effect ('lara' = over her)
 //     { look: [x, y] }            the camera looks up at something high (a roof); { look: null } = back to Lara
 //     { trail: [[x, y], ...], tip, icon }   tiny minigame: tap each mark (icon, default a paw print) in turn, Lara sniffs along the trail
-//     { move: actor, to: [x, y], ms }   an actor hops / walks to a spot
-//     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her)
+//     { move: actor, to: [x, y], ms, go }   an actor hops / walks to a spot (go: true = the next step starts at once)
+//     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her; still: true = it stays put; word = what she says, default Woof!)
 //     { wait: ms }
+//     { hop: [[x, y], ...], ms }  Lara jumps from point to point (ms each)     { dim: 0..1 }     the lights go down over the room (0 = back up)
+//     { title, sub, ms }          a film title card over everything              { tumble: actor, up }  falls over (up: true = gets up again)
+//     { twirl: actor }            spins round                                    { toss: picture, over: [actors], words }  a ball bounces from one head to the next
 //     { puppets: [pictures], by: actor, out, ms }   finger puppets up in front of someone (the next list replaces them; out = this one topples off)
 //     { mime: actor, show, ms }   a picture bubble over someone who doesn't talk      { shout: word, sub, ms }  big lettering
 //     { hand: actor, item }       a lost thing (data/questItems.js) floats over to Lara                          { papers: [x, y], n }     flyers scatter
-//     { sting: actor }            a sore red finger and stars                          { bonk: actor }           walks into something
+//     { sting: actor }            a sore red finger and stars                          { bonk: actor, word }     bumped (word over their head, default bonk)
 //     { post: [x, y] }            a lamp post to walk into
 //     { offer: actor, img, tip } Daddy taps once to give them something
 //     { leave, ..., carry: item } takes one along                                      backwards: true           faces away from the way they go
@@ -38,6 +41,7 @@
 // TV_SHOWS: what the lounge TV shows when nothing special happens.
 import { CHRISTMAS_OFF } from './seasons.js';
 import { SKILLS } from './skills.js';
+import { CLOSE_SCENES } from './closeScenes.js';
 
 export const HOMES = {
   gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: null, note: 'deep in the woods, later' },
@@ -50,10 +54,14 @@ export const HOMES = {
 
 export const ACTORS = {
   tree:  { size: 1.5, sprites: { idle: 'furniture/planter67_light2' } },   // the stolen Christmas tree: PLACEHOLDER picture until Christmas art exists
+  duck:  { size: 0.26, sprites: { idle: 'items/toy_duck' } },
+  bell:  { size: 0.17, sprites: { idle: 'items/act_ball_gold' } },   // Pomni's lost hat bell: a small gold ball until it has a picture
+  hurdle: { size: 0.72, sprites: { idle: 'furniture/train_hurdle' } },
   goose: { size: 0.75, sprites: { honk: 'visitors/goose_honk', waddle: 'visitors/goose_waddle', charge: 'visitors/goose_charge', steal: 'visitors/goose_steal', caught: 'visitors/goose_caught', pay: 'visitors/goose_pay' } },
 };
 
 export const QUEST_SCENES = {
+  ...CLOSE_SCENES,
   pierrot_count: {
     who: 'pierrot',
     steps: [

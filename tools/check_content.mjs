@@ -28,7 +28,11 @@ const { NOODLE_BAR } = await load('src/data/noodleBar.js');
 const { SYMBOLS } = await load('src/data/regulars.js');
 const { FOLK } = await load('src/data/townsfolk.js');
 const { VISITORS } = await load('src/data/visitors.js');
-const { MEETINGS, QUEST_SCENES } = await load('src/data/meetings.js');
+const { MEETINGS, QUEST_SCENES, ACTORS } = await load('src/data/meetings.js');
+const { BIG_SCENES } = await load('src/data/bigScenes.js');
+const { CLOSE_SCENES } = await load('src/data/closeScenes.js');
+const { CLOSE_QUESTS } = await load('src/data/closeFriends.js');
+const { ROOMS } = await load('src/data/rooms.js');
 const { GUESTS, GUESTS_PER_SHIFT } = await load('src/data/guests.js');
 const { QUEST_ITEMS } = await load('src/data/questItems.js');
 const { guests } = await load('src/systems/guests.js');
@@ -180,13 +184,15 @@ for (const [id, t] of liveEntries(TOYS)) if (t.quest && !t.pending) {
 }
 
 // ---- 6. quests ask only for what can be had ---------------------------------------------------------------------
-const NEEDS_KNOWN = ['skill', 'give', 'dig', 'find', 'serve', 'great', 'clean', 'goose', 'craft', 'visit'];
+const NEEDS_KNOWN = ['skill', 'give', 'dig', 'find', 'serve', 'great', 'clean', 'goose', 'craft', 'visit', 'act'];
 for (const { vid, q } of quests) {
   if (!NEEDS_KNOWN.some((k) => q.need?.[k] !== undefined)) err(`quest ${q.id} has no need the game knows`);
-  for (const k of Object.keys(q.gate || {})) if (!['hearts', 'day', 'hired', 'earned'].includes(k)) err(`quest ${q.id} has an unknown gate "${k}"`);
+  for (const k of Object.keys(q.gate || {})) if (!['hearts', 'day', 'hired', 'earned', 'met'].includes(k)) err(`quest ${q.id} has an unknown gate "${k}"`);
   if ((q.gate?.earned || q.need?.serve) && !GUESTS[vid]) err(`quest ${q.id} needs ${vid} at the bakery, who has no guest rule`);
   for (const id of q.need?.order || []) if (!BAKERY.pieces[id]) err(`quest ${q.id} orders "${id}", which is not on the shelf`);
-  if (q.need?.visit) { if (!ZONES[q.need.visit]) err(`quest ${q.id} asks to visit "${q.need.visit}", which is not a place`); if (!q.found) err(`quest ${q.id}: a visit quest plays a \`found\` scene`); }
+  if (q.gate?.met && !VISITORS[q.gate.met]) err(`quest ${q.id} waits for "${q.gate.met}", who is not a visitor`);
+  if (q.need?.act) { if (ACTS[q.need.game]?.who !== vid) err(`quest ${q.id} needs the act "${q.need.game}", which is not ${vid}'s`); if (!(q.need.stars >= 1 && q.need.stars <= 3)) err(`quest ${q.id} needs ${q.need.stars} stars`); if (!q.gate?.earned) err(`quest ${q.id}: an act quest needs gate earned, or the act may still be shut`); }
+  if (q.need?.visit) { if (!ROOMS[q.need.visit]) err(`quest ${q.id} asks to visit "${q.need.visit}", which is not a place`); if (!q.found) err(`quest ${q.id}: a visit quest plays a \`found\` scene`); }
   if (q.reward?.food) point(`quest ${q.id}`, 'food', FOODS, q.reward.food, true);
   if (q.reward?.recipe) { point(`quest ${q.id}`, 'recipe', RECIPES, q.reward.recipe, true); if (!RECIPES[q.reward.recipe]?.learn) err(`quest ${q.id} teaches "${q.reward.recipe}", which needs no learning`); }
 }
@@ -270,6 +276,37 @@ function leaks(from, who, lines) {
   }
 }
 for (const [vid, v] of Object.entries(VISITORS)) leaks(`visitor ${vid}`, vid, [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.hint, q.nudge].filter(Boolean))]);
+// The scenes of the close-friend update (data/closeScenes.js, data/bigScenes.js): everyone in them exists and has the picture, spoken lines are short and leak nobody, one swear at most,
+// Pierrot only mimes in `text`, and nobody has more than one scene per heart step.
+const SWEARS = /\b(damn|hell|shit|ass|god)\b/i;
+for (const [id, s] of [...Object.entries(CLOSE_SCENES), ...Object.entries(BIG_SCENES)]) {
+  const from = `scene ${id}`, there = new Set(), cast = [];
+  point(from, 'visitor', VISITORS, s.who);
+  for (const step of s.steps) {
+    if (step.actor) { cast.push(step.actor); there.add(step.as || step.actor); const sp = (VISITORS[step.actor] || ACTORS[step.actor])?.sprites; if (!sp) err(`${from}: nobody is called "${step.actor}"`); else if (step.sprite && !sp[step.sprite]) err(`${from}: ${step.actor} has no picture "${step.sprite}"`); }
+    if (step.sprite?.actor) { if (!there.has(step.sprite.actor)) err(`${from}: ${step.sprite.actor} changes picture before appearing`); if (!VISITORS[step.sprite.actor]?.sprites[step.sprite.name]) err(`${from}: ${step.sprite.actor} has no picture "${step.sprite.name}"`); }
+    for (const who of [step.move, step.leave, step.mime, step.tumble, step.twirl, ...(step.over || [])].filter(Boolean)) if (!there.has(who)) err(`${from}: ${who} is not there yet`);
+    if (step.toss) art(from, step.toss);
+    if (step.fx) art(from, `fx/${step.fx}`);
+    if (!step.say) continue;
+    for (const l of step.lines) {
+      for (const t of [l.text ?? l, l.words].filter(Boolean)) if (wordCount(t.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${t}"`);
+      if (VISITORS[step.say]?.silent && /\p{L}/u.test((l.text ?? l).replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`${from}: silent visitor speaks: "${l.text ?? l}"`);
+    }
+  }
+  const said = s.steps.flatMap((x) => (x.say ? x.lines : [])), done = Object.values(CLOSE_QUESTS).find((q) => q.found === id)?.done || [];
+  if ([...said, ...done].filter((l) => SWEARS.test(l.words ?? l.text ?? l)).length > 1) err(`${from}: more than one swear in one scene`);
+  for (const who of new Set([s.who, ...cast.filter((c) => VISITORS[c])])) leaks(from, who, s.steps.filter((x) => x.say === who).flatMap((x) => x.lines));
+}
+for (const [id, s] of Object.entries(BIG_SCENES)) {
+  if (![8, 10].includes(s.hearts) || !(ECONOMY.stories[s.hearts] > 0)) err(`big scene ${id}: hearts must be 8 or 10, with coins in ECONOMY.stories`);
+  if (Object.values(BIG_SCENES).filter((x) => x.who === s.who && x.hearts === s.hearts).length > 1) err(`big scene ${id}: ${s.who} has two scenes at ${s.hearts} hearts`);
+  if (s.place && !ROOMS[s.place]) err(`big scene ${id}: "${s.place}" is not a place`);
+  if (!s.title || !s.note) err(`big scene ${id} needs a title and a diary note`);
+  const bubbles = s.steps.flatMap((x) => (x.say ? x.lines : [])).length;
+  if (bubbles > (s.hearts === 8 ? 4 : 6)) err(`big scene ${id}: ${bubbles} bubbles are too many`);
+}
+
 // Circus acts: a friend with a guest rule, known mechanics and cheats, all pictures there, short lines that name nobody she may not know.
 for (const [id, act] of Object.entries(ACTS)) {
   const from = `act ${id}`, { stage, steps } = act.game;
@@ -427,7 +464,6 @@ for (const job of [BAKERY, NOODLE_BAR]) {
 
 // ---- 9. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------
 const { layoutProblems, decorateOptions } = await load('src/core/layout.js');
-const { ROOMS } = await load('src/data/rooms.js');
 for (const place of Object.keys(ROOMS)) {
   const base = layoutProblems(manifest, place);
   for (const p of base) err(p);

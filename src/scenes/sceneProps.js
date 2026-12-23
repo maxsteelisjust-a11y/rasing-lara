@@ -1,6 +1,6 @@
 // The acting bits a meeting scene can use besides talking (data/meetings.js steps, played by scenes/meetingScene.js): picture
 // bubbles for someone who doesn't speak, big comic lettering, a thing handed over, flyers scattering, a pecked finger,
-// walking into a lamp, and the one tap that gives someone a plaster. `ms` is the MeetingScenes (its room, actors and tap layer).
+// walking into a lamp, the one tap that gives someone a plaster, lights out, a film title card, a jump, a tumble, a twirl and a bouncing ball. `ms` is the MeetingScenes (its room, actors and tap layer).
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { url } from '../core/assets.js';
 import { FLOOR_DEPTH } from './roomProps.js';
@@ -119,16 +119,74 @@ export const sceneProps = {
     dot.destroy();
   },
 
-  async bonk(ms, { bonk }) {
+  async bonk(ms, { bonk, word: said = 'bonk' }) {
     const sc = ms.room, a = ms.actors[bonk];
     if (!a) return;
-    const word = sc.add.text(a.x + 20, a.y - a.displayHeight * 0.95, 'bonk', { fontFamily: FONT, fontSize: '34px', fontStyle: 'bold', color: '#ffffff', stroke: '#7a3b66', strokeThickness: 8 }).setOrigin(0.5).setDepth(TOP);
+    const word = sc.add.text(a.x + 20, a.y - a.displayHeight * 0.95, said, { fontFamily: FONT, fontSize: '34px', fontStyle: 'bold', color: '#ffffff', stroke: '#7a3b66', strokeThickness: 8 }).setOrigin(0.5).setDepth(TOP);
     sc.tweens.add({ targets: word, y: word.y - 30, alpha: 0, delay: 500, duration: 600, onComplete: () => word.destroy() });
     sc.fx('landing_poof', { x: a.x + 30, y: a.y - a.displayHeight * 0.6 }, 1);
     sc.tweens.add({ targets: a, angle: { from: -9, to: 0 }, duration: 500, ease: 'Bounce.easeOut' });
     sc.cameras.main.shake(180, 0.004);
     navigator.vibrate?.(30);
     await wait(800);
+  },
+
+  /** The lights go down over the room (0 = back up); they are always up again when the scene ends. */
+  async dim(ms, { dim }) {
+    const el = ms.layer.querySelector('.dimmer') || ms.layer.appendChild(Object.assign(document.createElement('div'), { className: 'dimmer' }));
+    void el.offsetWidth;   // so the first one fades too
+    el.style.opacity = dim;
+    await wait(700);
+  },
+
+  /** A film's title card. */
+  async title(ms, { title, sub, ms: t = 3000 }) {
+    const el = document.createElement('div');
+    el.className = 'filmtitle';
+    el.innerHTML = '<b></b><small></small>';
+    el.querySelector('b').textContent = title;
+    el.querySelector('small').textContent = sub || '';
+    ms.layer.appendChild(el);
+    await wait(t);
+    el.remove();
+  },
+
+  /** Lara jumps from point to point. */
+  hop(ms, { hop, ms: t = 520 }) {
+    return new Promise((done) => { ms.room.brain.hopAcross(hop.map(([x, y]) => ({ x, y })), t, () => setTimeout(done, 150)); });
+  },
+
+  /** Falls over, or gets up again. */
+  async tumble(ms, { tumble, up = false }) {
+    const sc = ms.room, a = ms.actors[tumble];
+    if (!a) return;
+    if (!up) { sc.cameras.main.shake(180, 0.004); navigator.vibrate?.(30); }
+    sc.tweens.add({ targets: a, angle: up ? 0 : 82, x: a.x + (up ? 1 : -1) * a.displayHeight * 0.35, duration: up ? 500 : 620, ease: up ? 'Back.easeOut' : 'Bounce.easeOut' });
+    await wait(up ? 600 : 1300);
+  },
+
+  async twirl(ms, { twirl }) {
+    const sc = ms.room, a = ms.actors[twirl], w = a?.scaleX;
+    if (!a) return;
+    await new Promise((done) => { sc.tweens.add({ targets: a, scaleX: -w, duration: 170, yoyo: true, repeat: 2, ease: 'Sine.easeInOut', onComplete: done }); setTimeout(done, 1600); });
+    a.setScale(w, a.scaleY);
+  },
+
+  /** A ball bounces from one head to the next and lands on the last; words = what each bounce sounds like. */
+  async toss(ms, { toss, over, words = [] }) {
+    const sc = ms.room, top = (name) => { const a = ms.actors[name]; return a && { x: a.x, y: a.y - a.displayHeight * 0.92 }; }, stops = over.map(top).filter(Boolean);
+    if (stops.length < 2) return;
+    const ball = sc.add.image(stops[0].x, stops[0].y, toss).setDepth(TOP);
+    ball.setScale((sc.props.laraHeightAt(1080) * 0.24) / ball.width);
+    for (let i = 1; i < stops.length; i++) {
+      const [a, b] = [stops[i - 1], stops[i]], o = { p: 0 };
+      sc.tweens.add({ targets: o, p: 1, duration: 620, onUpdate: () => ball.setPosition(a.x + (b.x - a.x) * o.p, a.y + (b.y - a.y) * o.p - Math.sin(o.p * Math.PI) * 130).setAngle(o.p * 300) });
+      await wait(640);
+      const word = sc.add.text(b.x, b.y - 26, words[i - 1] || '', { fontFamily: FONT, fontSize: '30px', fontStyle: 'bold', color: '#ffffff', stroke: '#7a3b66', strokeThickness: 8 }).setOrigin(0.5).setDepth(TOP);
+      sc.tweens.add({ targets: word, y: word.y - 34, alpha: 0, delay: 350, duration: 500, onComplete: () => word.destroy() });
+    }
+    sc.tweens.add({ targets: ball, scale: 0, duration: 260, onComplete: () => ball.destroy() });
+    await wait(300);
   },
 
   /** One tap: Daddy gives them the thing (a button on their hand). */

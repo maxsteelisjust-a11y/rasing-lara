@@ -16,6 +16,7 @@ import { FOES, STEPS } from '../data/duelFoes.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
 import { MEETINGS } from '../data/meetings.js';
+import { BIG_SCENES } from '../data/bigScenes.js';
 import { PIECES, STARS, CAP } from '../data/bakery.js';
 import { NOODLE_BAR } from '../data/noodleBar.js';
 import { ACTS } from '../data/acts.js';
@@ -117,5 +118,7 @@ export function sanitize() {
     a.best = ACTS[id].levels.map((_, i) => (Number.isFinite(a.best?.[i]) ? Math.min(3, Math.max(0, Math.floor(a.best[i]))) : 0));
   }
   for (const k of ['day', 'count']) state.puppets[k] = Number.isFinite(state.puppets[k]) ? Math.max(0, Math.floor(state.puppets[k])) : 0;
+  if (!Number.isFinite(state.stories.day)) state.stories.day = 0;
+  state.stories.seen = [...new Set((Array.isArray(state.stories.seen) ? state.stories.seen : []).filter((id) => BIG_SCENES[id]))];
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
 }

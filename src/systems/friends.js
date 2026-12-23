@@ -15,7 +15,7 @@ import { RECIPES } from '../data/recipes.js';
 import { canUse, isOn } from '../core/content.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const COUNTED = ['serve', 'great', 'clean', 'goose', 'craft'];   // quest needs counted while the quest runs (tally)
+const COUNTED = ['serve', 'great', 'clean', 'goose', 'craft', 'act'];   // quest needs counted while the quest runs (tally)
 const counted = (need) => COUNTED.find((k) => need[k] !== undefined);
 
 export const friends = {
@@ -95,6 +95,7 @@ export const friends = {
     if (!g) return null;
     if (g.day && state.clock.day < g.day) return `Next quest on day ${g.day}`;
     if (g.hearts && this.hearts(id) < g.hearts) return `Next quest at ${g.hearts} ♥`;
+    if (g.met && !state.friends[g.met]?.met) return `Next quest once Lara has met ${VISITORS[g.met].name}`;
     if (g.hired && !state.bakery.shifts) return 'Next quest once Lara works at the bakery';
     if (g.earned && !guests.earned(id)) return 'Next quest once they shop at her bakery';
     return null;
@@ -122,7 +123,7 @@ export const friends = {
     const q = this.quest(id), f = this.of(id);
     if (!q || !f.questOn) return '';
     const n = q.need, k = counted(n), of = (have, need, word) => `${Math.min(need, have)} of ${need} ${word}`;
-    if (k) return of(f.count, n[k], { serve: 'served', great: 'three-star', clean: 'clean shifts', goose: 'geese chased', craft: 'reshaped' }[k]);
+    if (k) return of(f.count, n[k], { serve: 'served', great: 'three-star', clean: 'clean shifts', goose: 'geese chased', craft: 'reshaped', act: 'good shows' }[k]);
     if (n.dig) return of((state.stats.digs || 0) - f.questDigs, n.dig, 'dug');
     if (n.find) return of(f.questFound?.length || 0, n.count, 'found');
     if (n.give) return fridge.count(n.give) ? `${FOODS[n.give].name} ready to give` : `needs a ${FOODS[n.give].name}`;
@@ -138,12 +139,13 @@ export const friends = {
   },
   /** Has a counted quest all it asked for? */
   done(id) { const q = this.quest(id), k = q && counted(q.need); return !!k && this.of(id).questOn && this.of(id).count >= q.need[k]; },
-  /** Something countable happened: kind = serve ({ who, right, flawless, afterHours }) | great | clean | goose | craft. */
+  /** Something countable happened: kind = serve ({ who, right, flawless, afterHours }) | great | clean | goose | craft | act ({ game, stars }). */
   tally(kind, what = {}) {
     for (const id of Object.keys(state.friends)) {
       const f = this.of(id), n = f.questOn ? this.quest(id)?.need : null;
       if (!n || n[kind] === undefined) continue;
       if (kind === 'serve' && (what.who !== id || (n.right && !what.right) || (n.flawless && !what.flawless) || (n.afterHours && !what.afterHours))) continue;
+      if (kind === 'act' && (what.game !== n.game || what.stars < n.stars)) continue;
       f.count++;
     }
   },

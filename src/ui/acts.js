@@ -7,6 +7,7 @@ import { ACTS, ACT_TEXT as T } from '../data/acts.js';
 import { ECONOMY } from '../data/economy.js';
 import { VISITORS } from '../data/visitors.js';
 import { acts } from '../systems/acts.js';
+import { friends } from '../systems/friends.js';
 import { playAct } from '../systems/actShow.js';
 import { openSheet } from './sheet.js';
 import { puppetRow, enterPuppets } from './puppetTheatre.js';
@@ -63,4 +64,5 @@ async function after(id, { stars, line, scenes: list, opened }) {
   const act = ACTS[id];
   if (opened) addNote(act.icon, `${act.name}: 3 stars! "${opened}" is open now.`);
   await heartScenes(act.who, list, line, MOOD[stars]);
+  if (friends.quest(act.who)?.found && friends.questState(act.who) === 'ready') await scenes.room()?.meetings.playQuest(act.who);   // the show was what a quest asked for
 }

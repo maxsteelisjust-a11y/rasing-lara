@@ -176,7 +176,8 @@ async function talk(id) {
           if (yes === 'yes') { friends.accept(id); toast(`📜 New quest: ${q.title}`, 2200); room?.visitors.sync(); }
         } else if (qs === 'active') {
           await say(friends.voice(id, [q.nudge || q.hint]), MOODS.hint);
-        } else if (await handIn(id)) return;
+        } else if (q.found && room) { closePanel(); await room.meetings.playQuest(id); return; }   // its little scene ends in the hand-in
+        else if (await handIn(id)) return;
       }
     }
   } finally {
