@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · Night plan, part 8: every quest
+Did: played all 34 quests of the eight friends and their sixteen 8 and 10 heart scenes by taps, closing the game in between. Fixed what broke (the list is in docs/NIGHT_PLAN.md under "Decisions"): a duck under the picnic basket, a little scene in the wrong place, Pierrot's invitation while Lara already stood on the Stage, hours in hints. A quest that ends somewhere else now says where.
+Tested: new tools/test_quests.mjs, all plain Node tests, content checker; at Christmas and in a normal month, at 360x820.
+Open: not yet on the real phone. Parts 9 to 13 of Run 2 wait until after the cards.
+Art needed: none.
+
 ## 2026-12-24 · Claude · Night plan, Run 1
 Did: all seven parts of docs/NIGHT_PLAN.md; every choice is under its "Decisions". Moving between places never gets stuck. Three quarters of the playing time is light, a long absence ends in daylight, and "Sleep until morning" skips the night. Bedroom and park have clear middles. Friends live by a timetable, stay in one place at a time, walk about in the park and in town, and leave a note on the door. Help cards stop after a few times. Card battles let you swap your first hand once.
 Fixed on the way: a friend who stayed invisible while two "!" marks waited in the park, B.'s first note over an open Map, coins behind the Done button of a minigame.

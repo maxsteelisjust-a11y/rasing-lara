@@ -62,7 +62,7 @@ Run every test, the content check and the old-save test. Play by tapping: a new 
 
 ## Run 2: make it better
 **Not in the first night.** The owner plays Run 1 first, then the cards are built (docs/REFINE_PLAN.md §8), then parts 9 to 13. Only part 8 may be done early, when Run 1 is finished.
-### [ ] 8. Every quest, start to finish
+### [x] 8. Every quest, start to finish
 The owner can't test these. Play every quest of Gojo, Mahito, Vox, Pierrot, Pomni, Jax, SMG4 and the Grinch with Max, up to 10 hearts. Each must start, be possible to finish, give its reward once, survive closing and reopening, and never block another. Speeding up time or setting hearts to reach a quest is fine; skipping the quest itself is not. Fix every real bug, with a test where it helps.
 
 ### [ ] 9. Progression and money
@@ -123,6 +123,10 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 6: measured in 200 battles per opponent and step. All opponents together are won 97, 68 and 43 of 100 times on steps 1 to 3; before it was 97, 69 and 44. So no numbers had to change.
 - Part 7: a robot player that only taps (tools/play_bot.mjs) played a new game for five days (pet, cook, bath, potty, train, dig, Gojo, Pierrot, Vox, Mahito, the first bakery shift, the card lesson, the nights) and a finished game with every friend, a cup, shifts and shops.
 - Part 7, found and fixed: with two "!" marks waiting in the park a third friend stayed out of sight although the Map said they were there; B.'s first note could pop up over an open Map and the shift then played under it; and in the result card of a minigame the coins could hide behind the Done button.
+- Part 8: all 34 quests of the eight and their sixteen 8 and 10 heart scenes were played by taps, one friend at a time, with the game closed and opened again in between. Hearts were set, and practice points filled up to just before the next level, to get there; the quests themselves were really done. The new test `tools/test_quests.mjs` also runs everybody's quests at the same time by the rules.
+- Part 8, found and fixed: one of Mahito's three ducks lay under the picnic basket since the park moved (it could not be seen or tapped while a picnic was on offer); with all ducks or flyers found, their little scene could start in the wrong place; Pierrot asked Lara to come to the Stage while she stood on it, and then nothing happened by itself; a scene that waited for Lara in a room was lost if she slept when Daddy came in; the Mahito hints named hours at which they are not always there.
+- Part 8: a finished quest that ends in a little scene is only handed in where that scene plays. The talk and the Friends page now say where. Pierrot has one new mimed line for when his tart is served but others are around.
+- Part 8: Pierrot's goose card is a legendary, so a save that already has one gets no second one. That was so before and stays.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

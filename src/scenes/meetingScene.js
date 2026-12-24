@@ -12,7 +12,7 @@ import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
 import { JOB_TEXT } from '../data/presentJob.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 import { standScale, besideGap } from './visitors.js';
-import { openPanel, closePanel, say } from '../ui/dialogue.js';
+import { openPanel, closePanel, panelOpen, say } from '../ui/dialogue.js';
 import { handIn, heartScenes, partyScenes } from '../ui/visitorTalk.js';
 import { addNote } from '../ui/notes.js';
 import { cosy } from '../systems/cosy.js';
@@ -40,15 +40,20 @@ export class MeetingScenes {
     this.actors = {};
     this.running = null;
     this.autoSet = new Set();   // `auto` meetings already timed to start in this room
-    this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => this.sync() });
+    this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => { this.sync(); this.arrived(); } });
     const offs = [
       bus.on('gate:blocked', ({ to }) => { const id = meetings.forGate(to, room.place); if (id) this.run(id); }),
       bus.on('prop:tv', () => { const id = meetings.forProp('tv', room.place); if (id) this.run(id); else room.cosy.daddy('tv'); }),
     ];
     room.events.once('shutdown', () => { offs.forEach((off) => off()); this.layer?.remove(); closePanel(); });
-    const waiting = friends.visiting(room.place);   // a quest that asked her to come here
-    if (waiting) room.time.delayedCall(AUTO_MS, () => { if (!room.leaving) this.playQuest(waiting); });
+    room.time.delayedCall(AUTO_MS, () => this.arrived());
     this.sync();
+  }
+
+  /** A quest asked her to come here: its scene plays once she has walked in, or as soon as she is awake and nothing else is on the screen. */
+  arrived() {
+    const who = friends.visiting(this.room.place);
+    if (who && !this.room.leaving && !panelOpen() && !document.querySelector('.sheet, .reveal, .duel, body.minigame')) this.playQuest(who);
   }
 
   /** "!" over each meeting due in this zone, a mask over the Stage while Pierrot has a new puppet story, a get-together's own picture, the Present Job. */

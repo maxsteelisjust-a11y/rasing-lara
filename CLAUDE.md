@@ -70,6 +70,7 @@ tools/rig.html        dev page: every pose wearing accessories, to tune anchors 
 tools/test_save_migration.mjs  loads an old save in headless Chrome and checks it upgrades (see its header)
 tools/game_page.mjs   helper of the browser tests: opens the game at phone size with a chosen save, taps, waits (starts its own server and Chrome)
 tools/play_bot.mjs    a player who taps: talks, every minigame move, card battles (Hint), shifts, cups, scenes, the Map; for browser tests, on top of game_page.mjs
+tools/test_quests.mjs   every quest of every friend by the rules: asked, done bit by bit, closed and opened at each step, paid once, all of them together, hours in hints, nothing under a mark: `node tools/test_quests.mjs`, run after touching quests, friends.js, timetables or zones
 tools/test_whereabouts.mjs  friends' days (one place at a time, at most three together, room for all of them in the park and in town, door notes), plain Node: `node tools/test_whereabouts.mjs`, run after touching timetables, zones or meetings
 tools/test_moves.mjs   moving between places in headless Chrome: quick double moves, every exit, slow or missing pictures, a room that breaks: `node tools/test_moves.mjs`, run after touching core/scenes.js, core/assets.js, Room.js or exits
 tools/test_day.mjs    day and night (light share, coming back after a long time away, sleep until morning), plain Node: `node tools/test_day.mjs`
@@ -138,9 +139,9 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   Rules `systems/visits.js` + `systems/atHome.js` (at the house = not in the park or town), played by `scenes/roomVisit.js`, knock card and sign `ui/visitSign.js`, numbers `ECONOMY.visits`. Jax leaves the lid at once for a potty trip (`way`).
   They notice their presents, a new trick, a cup, a dirty Lara: `data/notices.js`, `systems/notices.js`, at the start of a talk and during a visit. A new friend needs a visit and two lines per thing (the checker looks).
   Run `node tools/test_visits.mjs` after changes there (it also checks nobody blocks the fridge, bed, potty, bath, bowls or an exit). Save **v43**. Tested 360x820 + 412x880, not yet on the real phone.
-- Night plan, Run 1 (24 Dec 2026, Claude; docs/NIGHT_PLAN.md, all choices under its "Decisions"): moving never gets stuck; bright 7:00 to 19:00, daylight after a long absence, **Sleep until morning** (`data/sky.js`); bedroom and park rearranged with clear middles.
+- Night plan, Run 1 and the quests (24 Dec 2026, Claude; docs/NIGHT_PLAN.md, all choices under its "Decisions"): moving never gets stuck; bright 7:00 to 19:00, daylight after a long absence, **Sleep until morning** (`data/sky.js`); bedroom and park rearranged with clear middles.
   Friends live by a timetable (`data/timetables.js`, `systems/whereabouts.js`, never in two places, at most three together) and **walk about** in the park and in town (`stroll` in data/zones.js, `scenes/strolls.js`); a note on the door when nobody is home, faces on the Map.
   Help cards and how-to lines stop after a few times (`data/help.js`; Settings: "Show help again"). Card battles: choose your first hand once (`duel.swap`).
-  Run `node tools/test_whereabouts.mjs`, `test_moves`, `test_day` after changes there. Save **v45**. Tested 360x820 + 412x880, not yet on the real phone.
-- Next: the order in `docs/REFINE_PLAN.md` §7. Run 1 of `docs/NIGHT_PLAN.md` is done; after the owner has played it: cards you win (§8), then Run 2. The meadow and trails are dropped.
+  Part 8, the quests: all played through; a quest with a scene is handed in at `friends.sceneAt`. Run `node tools/test_whereabouts.mjs`, `test_quests`, `test_moves`, `test_day` after changes there. Save **v45**. Tested 360x820 + 412x880, not yet on the real phone.
+- Next: the order in `docs/REFINE_PLAN.md` §7. Run 1 and part 8 of `docs/NIGHT_PLAN.md` are done; after the owner has played it: cards you win (§8), then Run 2. The meadow and trails are dropped.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.
