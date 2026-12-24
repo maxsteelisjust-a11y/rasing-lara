@@ -137,7 +137,7 @@ If a rule is not fun or can't be made fair, simplify it and say so in the LOG.
 Old saves keep every card, copy, deck, mat and win. Art: up to four small trophies; until then reuse the ones on the shelf in other colours.
 
 ## 9. The Jester and the Ticket Master (owner, 24 Dec 2026)
-Two circus residents who give the circus a boss, a gatekeeper and a story, and make Pierrot jealous. Art: `assets/incoming/circus_residents/`. Personality and sample lines: CHARACTERS.md sections 10 and 11. **Residents, not friends:** no hearts, gifts, battles, house visits, town jobs or get-togethers, and they never count as one of the friends in any rule, list or test about friends.
+Two circus residents who give the circus a boss, a gatekeeper and a story, and make Pierrot jealous. Art: `assets/incoming/circus_residents/`. Personality and sample lines: CHARACTERS.md sections 10 and 11. **Their full line pools are written in docs/VOICES.md (last three sections): use those, then add more in the same voice where a pool is short.** **Residents, not friends:** no hearts, gifts, battles, house visits, town jobs or get-togethers, and they never count as one of the friends in any rule, list or test about friends.
 
 **Being there**
 - The **Ticket Master** stands at the Tent Gate, day and night (sits on his stool late). Tap to talk. Once a day he punches Lara's ticket, with a line that is true about her day: last place, last meal, a cup, a new trick, a card she won, a lost battle, how long Daddy was away. At least 15 such lines, 10 others.

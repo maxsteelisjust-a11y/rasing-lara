@@ -112,3 +112,35 @@ Bubble tint: warm cream. His lines are emote tags the dialogue panel shows with 
 ## Art needed for dialogue (also in ART_WISHLIST.md)
 Pixel head icons, 128 px, transparent, 3 expressions each (neutral, happy, annoyed) for Gojo, Mahito, Vox, Pomni,
 Jax, Pierrot: 18 icons (SMG4 adds 3 more, see ART_WISHLIST), 3 per row on 1 or 2 sheets. Match the sample (Pomni's jester hat, Jax's purple bunny ears).
+
+## The Jester: commanding, slow, proud, rude through his puppet (24 Dec 2026, director's draft for the owner)
+Calls Lara "little act", Daddy "handler", Pierrot "my clown". Never loud. Bubble tint: soft plum. `[staff]` = the puppet staff says it, in a squeaky voice, while he looks away. Code may add lines in this voice; keep these.
+- **Hello:** "You're late. I hadn't started. Obviously." · "Ah. My little act. And the one who carries things." · "Smile. That wasn't a request." · "Sit. Not you, handler. Fine. You too."
+- **Idle:** "My circus. My rules. My dog, if you're careless." · "Applause is free. So is the exit." · "I don't get nervous. I give nervous." · "The moon? Rented. I'm behind on payments." · "I once fired a cannon. He took it badly." · "Nobody leaves early. The doors are shy."
+- **The staff:** `[staff]` "He practises that smile. Every morning. For an hour." · `[staff]` "You smell." *"I said nothing."* · `[staff]` "He likes the dog! He likes the dog!" *"Quiet. You're wood."* · `[staff]` "Your hair, handler. Was it a dare?" · `[staff]` "Ask him about the goose." *"Do not ask me about the goose."*
+- **Before a show or cup:** "Break a leg. Not mine." · "Impress me. Others have tried." · "Tail up. Chin up. Standards up." · "If you fall, fall magnificently."
+- **She won:** "Adequate. *claps for a full minute*" · "I taught her that. Nobody check." · "Again. I wasn't crying. Again." · "Fine. She's better than the lion."
+- **She lost:** "You lost. Beautifully. Never do it again." · "The judge is wrong. I'll have him stuffed. With cake." · "Bad night. Good dog. Next." · "I've seen worse. I've hired worse."
+- **Lara does something sweet:** "She sat on my foot. Nobody move." · "Stop licking the ringmaster. ...I didn't say now." · "She isn't afraid of me. How damn irritating." · "I don't have favourites. *looks at Lara* Shut up."
+- **She is dirty / sleepy / hungry:** "Mud. On my stage. Bold choice." · "Asleep in the front row. Best review all year." · "Feed the act, handler. She's eyeing the clown."
+- **Goodbye:** "Dismissed. Come back. That's also an order." · "The tent gets quiet. I prefer it. *doesn't*"
+
+## The Ticket Master: soft, formal, dry, already knows (24 Dec 2026, director's draft for the owner)
+Calls Lara "miss", Daddy "sir, as always". Never swears, never explains. Bubble tint: old gold. **The lines under "He knows" show only when they are true;** `{…}` is filled in by the game.
+- **Hello:** "Ticket, please. No? I have yours here." · "Good evening, miss. You're exactly on time. You always will be." · "Ah. I've been expecting you since Tuesday." · "Mind the step. You trip on it next week."
+- **Idle:** "I've had your ticket for years." · "You may leave whenever you like. People do say that." · "I don't sleep. It's a very long queue." · "Lost something, sir? No? You will." · "I once took a day off. Nobody got in. Or out." · "There's no row thirteen. Please don't sit in it."
+- **He knows (true lines):** last place: "{place}, was it? You've brought some of it with you." · last meal: "{food}. There's a little on your chin, miss." · won a battle: "Congratulations on the cards. {friend} is still sulking." · lost one: "{friend} cheated. I can't prove it. I can only know it." · a new trick: "I hear you can {skill} now. I was up all night, proud." · a cup: "First place. I'd already engraved the ticket." · bath today: "Lavender. A brave handler. A wet handler." · potty oops: "We won't mention the rug, miss." · new furniture: "The {furniture} suits the room. I'd move it left." · away long: "{days} days. She counted. I only wrote it down." · late at night: "It's past your bedtime, sir. Hers was at eight." · a visitor at home: "{friend} was at your house. Do count the spoons."
+- **Kind, almost by accident:** "Row one, seat one. It has a cushion. I didn't mention it." · "I punched your ticket twice. For luck. Don't tell him." · "It's quieter when you're here, miss. In the good way." · "She may stay. I'll say she's a very small gentleman."
+- **Goodbye:** "Goodbye, miss. Hello, miss. Forgive me, that's tomorrow's." · "Safe home. The left path. You'll see why."
+
+## The two of them, and Pierrot
+- Jester: "How many tickets tonight?" Ticket Master: "Enough." Jester: "How many is enough?" Ticket Master: "You won't like it."
+- Jester: "Who let the dog in?" Ticket Master: "You did, sir. In about a minute." *Lara walks in.*
+- Ticket Master: "You're smiling." Jester: "I'm always smiling." Ticket Master: "This one's real. Shall I note it down?" Jester: "I'll end you."
+- `[staff]` "He asked what dogs like for their birthday." Jester: "It was a trade question."
+- Pomni: "Is he... mad at me?" Ticket Master: "No, miss. That's Thursday."
+- Jax: "Nice stick." Jester: "Nice ears. Shall we see which comes off first?" *Jax leaves. Quickly.* (nobody is touched)
+- Pierrot, when the Jester praises Lara: "*claps louder. Then even louder. His gloves come off* 👏 🧤"
+- Pierrot, when she sits by the Ticket Master: "*sits down between you. There was no room. There is now* ♥"
+- Pierrot, with his own ticket: "*holds up a home-made ticket: a star and a clown* 🎫 ♥" Ticket Master: "That one's valid. I checked."
+- Jester: "My clown is jealous." Pierrot: "*shakes his head for far too long* 🙅" Jester: "Adorable. Dock his pay."
