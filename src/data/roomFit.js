@@ -15,3 +15,5 @@ export const EXITS = { near: 170, inset: 6, tap: [132, 96], pulse: [0.9, 1.25], 
 //   bob = how far a sign floats up and down. padTop = room units of free air above a prop's top that Lara's head may need (not used for signs).
 export const SAFE = { inset: 8, gap: 4, topPx: 70, bottomPx: 84, phones: [[360, 820], [412, 880]], signChar: 11.5, bob: 6 };
 
+// NOTE: the paper on the door while everybody who lives there is out (scenes/doorNote.js), room units; small = only when they are back, a tap says the rest.
+export const NOTE = { w: 196, h: 104, small: { w: 168, h: 44 } };

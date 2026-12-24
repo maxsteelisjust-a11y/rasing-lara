@@ -17,8 +17,8 @@ export const BIG_SCENES = {
   gojo_race: {
     who: 'gojo', hearts: 10, title: 'As equals. Mostly.', note: 'Lara raced Gojo across the park. He cheated, looked back, and waited for her.',
     steps: [
-      { walk: [250, 1330] },
-      { actor: 'gojo', sprite: 'idle', at: [400, 1330] },
+      { walk: [285, 1330] },
+      { actor: 'gojo', sprite: 'idle', at: [435, 1330] },
       { say: 'gojo', mood: 'happy', lines: ['Race you to the arch, kiddo. Fair and square.'] },
       { shout: 'GO!', ms: 600 },
       { leave: 'gojo', fx: 'gojo_infinity' },
@@ -27,7 +27,7 @@ export const BIG_SCENES = {
       { say: 'gojo', mood: 'happy', lines: ['Teleporting is cardio. Look it up.'] },
       { sprite: { actor: 'gojo', name: 'idle' } },
       { move: 'gojo', to: [450, 800], ms: 1200, go: true },
-      { walk: [345, 850], run: true },
+      { walk: [370, 850], run: true },
       { sprite: { actor: 'gojo', name: 'celebrate' } },
       { fx: 'confetti', at: 'lara' },
       { lara: 'happy', ms: 700, line: 'Woof!' },
@@ -38,8 +38,8 @@ export const BIG_SCENES = {
   mahito_perfect: {
     who: 'mahito', hearts: 8, title: 'Nothing to fix', note: 'Mahito looked for the bit of Lara to fix. There isn’t one. He is very annoyed.',
     steps: [
-      { actor: 'mahito', sprite: 'sit', at: [280, 760] },
-      { walk: [400, 780] },
+      { actor: 'mahito', sprite: 'sit', at: [450, 900] },
+      { walk: [338, 925] },
       { say: 'mahito', lines: ['I could change you, you know. One little squeeze.', 'I looked for the bit to fix.'] },
       { lara: 'tilt', ms: 900, line: '?' },
       { sprite: { actor: 'mahito', name: 'sulk' } },
@@ -50,8 +50,8 @@ export const BIG_SCENES = {
   mahito_hands: {
     who: 'mahito', hearts: 10, title: 'Just Lara', note: 'Mahito decided not to reshape Lara. Everyone else is clay. She is just Lara.',
     steps: [
-      { actor: 'mahito', sprite: 'idle', at: [280, 760] },
-      { walk: [405, 780] },
+      { actor: 'mahito', sprite: 'idle', at: [450, 900] },
+      { walk: [335, 925] },
       { sprite: { actor: 'mahito', name: 'wave' } },
       { mime: 'mahito', show: '🫳 🐶', ms: 1300 },
       { wait: 700 },
@@ -59,7 +59,7 @@ export const BIG_SCENES = {
       { mime: 'mahito', show: '…', ms: 1100 },
       { sprite: { actor: 'mahito', name: 'idle' } },
       { say: 'mahito', lines: ['I decided not to reshape you.', 'Do you know how rare that is?', '[shy] Everyone else is clay. You’re just… Lara.'] },
-      { walk: [380, 775] },
+      { walk: [356, 920] },
       { lara: 'pet', ms: 1000, line: '♥' },
       { sprite: { actor: 'mahito', name: 'sulk' } },
       { say: 'mahito', mood: 'annoyed', lines: ['Ugh. Horrible feeling. Come back tomorrow.'] },
@@ -137,8 +137,8 @@ export const BIG_SCENES = {
   smg4_review: {
     who: 'smg4', hearts: 8, title: 'Best review ever', note: 'SMG4 asked if his videos are any good. Lara wagged. She would also wag at a sock.',
     steps: [
-      { walk: [270, 1412] },
-      { actor: 'smg4', sprite: 'edit', at: [130, 1400] },
+      { walk: [400, 1412] },
+      { actor: 'smg4', sprite: 'edit', at: [262, 1400] },
       { say: 'smg4', mood: 'shy', lines: ['Can I ask you something? Are my videos any good?'] },
       { lara: 'happy', ms: 1300, line: 'Woof! Woof!' },
       { sprite: { actor: 'smg4', name: 'sit' } },
@@ -148,8 +148,8 @@ export const BIG_SCENES = {
   smg4_movie: {
     who: 'smg4', hearts: 10, title: 'Lara: The Movie', note: 'SMG4 made a film. Starring Lara, directed by him, ruined by Mario. It is his favourite.',
     steps: [
-      { walk: [305, 1360] },
-      { actor: 'smg4', sprite: 'wave', at: [140, 1350] },
+      { walk: [425, 1360] },
+      { actor: 'smg4', sprite: 'wave', at: [262, 1350] },
       { say: 'smg4', mood: 'happy', lines: ['Sit down, legend. Front row. Okay. Don’t breathe.'] },
       { dim: 0.6 },
       { title: 'LARA: THE MOVIE', sub: 'a film with a very good dog', ms: 3400 },

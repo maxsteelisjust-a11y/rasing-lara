@@ -71,7 +71,7 @@ export const ACT_TEXT = {
   unmet: 'Someone at the Tent Gate runs this one',
   hearts: (n, name, now) => `${n} ♥ with ${name} (now ${now})`,
   stars: (n, now) => `${n} bakery stars (now ${now})`,
-  town: (name, until) => `${name} is in town until ${until}`,
+  town: (name, back) => `${name} is out. Back at the circus at ${back}`,
   left: (n, of, energy) => `${n} of ${of} paid shows left today · ⚡ ${energy} each`,
   sold: 'No paid shows left today. Play on for fun, free',
   tired: 'Too tired for a paid show. Play for fun, free',

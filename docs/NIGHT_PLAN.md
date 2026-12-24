@@ -30,14 +30,14 @@ It feels dark all the time. Light fades from 17:30 to 08:00 (src/data/sky.js), a
 - At bedtime offer "Sleep until morning", if there is no button for it yet.
 - Fix every opening hour, meal, shift, event, Lara's daily rhythm and test that depends on the old times.
 
-### [ ] 3. Tidy the bedroom and park
+### [x] 3. Tidy the bedroom and park
 - Bedroom: remove the glowing arch line at the exit to the lounge (`mark: true` in data/rooms.js), and its code if nothing else uses it. Keep the Lounge sign.
 - Bedroom: remove the loose wall hanging (moon plates) and the bedroom's wall art spot. Give back the coins for bought pieces that can't be used anywhere else.
 - Bedroom spacing: the bed is the main piece, the middle is clear, and bowls, basket and lamp each have their own space at the edges.
 - Park: training mat, hurdle, cones and Mahito's burrow are bundled together on the right while the rest is empty. Make clear areas: training with room around it, the burrow by itself near the trees, an open middle for Lara, clear paths to every exit.
 - Move everything tied to those spots: quests, scenes, digs, ducks, picnic, Lara's favourite places.
 
-### [ ] 4. Friends with a daily life
+### [x] 4. Friends with a daily life
 Their own places feel empty: the owner never finds them there. First find out why, then fix the real cause.
 - Every friend has a simple daily timetable in data: their own place, the park, town, away. It varies a little from day to day and fits each one. The Grinch still avoids town and get-togethers.
 - Each friend with a place is there for a good, regular part of every day, including daytime. Pomni and Jax are at the circus by day too.
@@ -107,6 +107,14 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 2: bright 07:00 to 19:00, sunset to about 20:30, sunrise from 06:00; night is lighter and lilac. A whole day still takes 2.4 real hours at normal speed, 1.8 of them light. All opening hours stay as they were: the Noodle Bar's evening is even a little longer in real minutes.
 - Part 2: after about half an hour away or more Daddy comes back to daylight. If the evening had only just begun, the clock waited for him at 17:30, so that evening is not lost. Never more than one day goes by, and being away never brings a need below 30.
 - Part 2: new button "Sleep until morning", shown while Lara sleeps after dark. She wakes at about 07:05, rested, with nothing urgent. Only the window lines about the moon had to move to later in the evening.
+- Part 3, bedroom: the arch line and the wall hanging are gone. Coins back: 160 for the bakery wall picture, 70 for the roses picture. Bowls on the right, basket on the left, lamp by the shelf, the middle is clear.
+- Part 3, park: hurdle, cones and mat stand together on the left, the burrow alone on the right near the tree, the middle is open. Town and Meadow signs a little higher, the Home sign bottom left. Digs, ducks, picnic, favourite spots and every scene that plays there moved along. Built together with part 4: four fixed standing spots for friends did not fit beside the new layout, so friends walk about there now.
+- Part 4, why their places felt empty: Pomni and Jax were only at the circus from 17:00 to 22:00 and nobody ever stood on the Stage; nobody at all was home from midnight to 6:00, and it was night a lot; Gojo's, Vox's and SMG4's places stay shut until their 6-heart quest; and those three could be in the park and at home at the same time.
+- Part 4: three day plans in turn (data/timetables.js), one place at a time for everybody (systems/whereabouts.js). Pierrot lives on the Stage now, Mahito by his burrow, Pomni and Jax at the Tent Gate day and night. Never more than three in one place, whatever is open yet.
+- Part 4: while friends are in town they walk down the street too, not only at the counter. Tap a friend who walks and they stop. A quest that ends in a little scene is handed in where that scene plays; everything else anywhere.
+- Part 4: if you go from the park to a friend's own place to play, they come along and stay as long as Lara is there.
+- Part 4: Vox leaves his armchair in the studio: in the park and in town he uses his standing picture.
+- Part 4: with the Visitor size slider at its very biggest, three big friends in the park stand a little in front of each other. At the normal size never.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

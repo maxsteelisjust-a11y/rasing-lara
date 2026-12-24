@@ -5,13 +5,13 @@ export const CLOSE_SCENES = {
   gojo_boop: {
     who: 'gojo',
     steps: [
-      { walk: [470, 1180] },
-      { actor: 'gojo', sprite: 'idle', at: [215, 1010] },
+      { walk: [470, 1290] },
+      { actor: 'gojo', sprite: 'idle', at: [215, 1140] },
       { say: 'gojo', mood: 'happy', lines: ['Come, kiddo! Run right at me. You’ll stop. Everyone stops.'] },
-      { fx: 'gojo_infinity', at: [215, 930] },
-      { walk: [335, 1030] },
+      { fx: 'gojo_infinity', at: [215, 1050] },
+      { walk: [350, 1165] },
       { lara: 'sniff', ms: 700 },
-      { walk: [285, 1022] },
+      { walk: [296, 1155] },
       { lara: 'pet', ms: 300, line: 'Boop.' },
       { bonk: 'gojo', word: 'boop' },
       { sprite: { actor: 'gojo', name: 'surprised' } },

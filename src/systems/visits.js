@@ -12,6 +12,7 @@ import { HOUSE } from '../data/rooms.js';
 import { ECONOMY } from '../data/economy.js';
 import { friends } from './friends.js';
 import { needs } from './needs.js';
+import { whereabouts } from './whereabouts.js';
 import { visitNow, castNow } from './atHome.js';
 
 const V = ECONOMY.visits;
@@ -27,10 +28,12 @@ export const visits = {
 
   of(id) { return (state.visits.who[id] ||= { asked: 0, seen: 0, n: 0 }); },
 
+  /** Is this friend at a loose end: not in town, not asleep? */
+  free(id) { const now = whereabouts.at(id); return !!now && now.zone !== 'town' && now.why !== 'away'; },
   /** Would this friend come by now? */
   able(id) {
     const f = state.friends[id], v = VISITORS[id], def = VISITS[id], m = state.clock.minutes;
-    return !!f?.met && isOn(v) && !v.locked && state.clock.day >= (f.from || 0) && friends.hearts(id) >= V.hearts && m >= def.hours[0] && m < def.hours[1]
+    return !!f?.met && isOn(v) && !v.locked && state.clock.day >= (f.from || 0) && friends.hearts(id) >= V.hearts && m >= def.hours[0] && m < def.hours[1] && this.free(id)
       && !HOUSE.some((room) => f.questOn && friends.quest(id)?.need.visit === room);   // a quest scene of theirs is waiting in the house: that comes first
   },
   /** The last game day Lara had anything to do with them. */

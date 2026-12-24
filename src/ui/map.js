@@ -1,12 +1,16 @@
 // Map sheet (last dock button): the rooms of the house in order, tap one to go there (soft fade); the places outside (the park) follow,
-// then Friends' places: homes of visitors Lara has met (data/meetings.js HOMES; teleport when built and open, "later" otherwise).
+// then Friends' places: homes of visitors Lara has met (data/meetings.js HOMES; teleport when built and open, "later" otherwise). Small faces show who is where right now.
 // Also shows the room's name for a moment when Daddy arrives somewhere new.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
+import { url } from '../core/assets.js';
 import { scenes } from '../core/scenes.js';
 import { ROOMS, HOUSE, OUTSIDE } from '../data/rooms.js';
 import { meetings } from '../systems/meetings.js';
 import { places } from '../systems/places.js';
+import { friends } from '../systems/friends.js';
+import { whereabouts } from '../systems/whereabouts.js';
+import { VISITORS } from '../data/visitors.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 import { addNote } from './notes.js';
@@ -31,15 +35,26 @@ export function initMap() {
   bus.on('place:changed', (place) => { const r = ROOMS[place]; if (r) setTimeout(() => toast(`${r.icon || '🏠'} ${r.name}`, 1400), 450); });
 }
 
+/** A small face for everybody who is in one of these places right now, with a "!" when they have something to ask or to finish. */
+const faces = (...zones) => {
+  const who = [...new Set(zones)].flatMap((z) => whereabouts.who(z)).filter((id) => VISITORS[id].head);
+  if (!who.length) return '';
+  const face = (id) => { const st = friends.questState(id), v = VISITORS[id]; return `<b class="face${st === 'new' || st === 'ready' ? ' asks' : ''}" title="${v.name}"><img src="${url(`${v.head}_neutral`)}" alt="${v.name}"></b>`; };
+  return `<span class="faces">${who.map(face).join('')}</span>`;
+};
+
 export function openMap() {
   openSheet({
     id: 'map', title: '🗺️ Where to?', compact: true,
     build(body, close) {
       const card = (id) => { const r = ROOMS[id]; const here = id === state.place, later = !here && !places.open(id);
-        return `<button class="item room${here ? ' on' : ''}${later ? ' soon' : ''}" data-go="${id}"><span class="big">${r.icon || '🏠'}</span><small>${r.name}</small><i>${here ? '📍 You are here' : later ? 'Later' : 'Go'}</i></button>`; };
+        return `<button class="item room${here ? ' on' : ''}${later ? ' soon' : ''}" data-go="${id}">${later ? '' : faces(id)}<span class="big">${r.icon || '🏠'}</span><small>${r.name}</small><i>${here ? '📍 You are here' : later ? 'Later' : 'Go'}</i></button>`; };
       const homes = meetings.homes();
       const shut = (h) => !h.zone || !places.open(h.zone);   // not built yet, or not earned yet (data/zones.js `opens`)
-      const pin = (h) => `<button class="item room${shut(h) ? ' soon' : ''}" data-home="${h.id}"><span class="big">${h.icon}</span><small>${h.name}</small><i>${shut(h) ? 'Later' : 'Go'}</i></button>`;
+      const pin = (h) => {   // who is in, or when somebody is back
+        const zones = [h.zone, ...(h.also || [])], who = shut(h) || h.zone === 'park' ? '' : faces(...zones), back = !who && !shut(h) && zones.map((z) => whereabouts.note(z)?.back).filter(Boolean)[0];
+        return `<button class="item room${shut(h) ? ' soon' : ''}" data-home="${h.id}">${who}<span class="big">${h.icon}</span><small>${h.name}</small><i>${shut(h) ? 'Later' : back || 'Go'}</i></button>`;
+      };
       body.innerHTML = `<p class="hint">Walk Lara to a door or the edge of a room, or jump straight there.</p>
         <div class="grid rooms">${HOUSE.map(card).join('')}
         ${OUTSIDE.map(card).join('')}</div>

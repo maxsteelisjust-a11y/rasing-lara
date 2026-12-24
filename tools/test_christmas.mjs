@@ -12,7 +12,7 @@ const { groupEvents } = await import('../src/systems/groupEvents.js');
 const { nextSteps } = await import('../src/systems/nextSteps.js');
 const { places } = await import('../src/systems/places.js');
 const { decor } = await import('../src/systems/decor.js');
-const { standOf, restOf } = await import('../src/systems/stands.js');
+const { whereabouts } = await import('../src/systems/whereabouts.js');
 const { VISITORS } = await import('../src/data/visitors.js');
 const { ACTORS, QUEST_SCENES } = await import('../src/data/meetings.js');
 const { JOBS } = await import('../src/data/presentJob.js');
@@ -97,7 +97,7 @@ function play(steps, from, room) {
   }
 }
 date(12, 24);
-for (const id of ALL) for (const zone of [VISITORS[id].zone, VISITORS[id].den?.zone].filter(Boolean)) for (const n of [0, 6]) { reset(ALL); state.job.on = true; state.job.got = ALL.filter((x) => x !== id).slice(0, n); play(job.steps(id, zone), `${id} in ${zone}`, ROOMS[zone]); }
+for (const id of ALL) for (const [zone, spot] of [...['park', 'town'].flatMap((z) => [[150, 1200], [400, 1000], [570, 1400]].map((p) => [z, p])), ...(VISITORS[id].den?.spot ? [[VISITORS[id].den.zone]] : [])]) for (const n of [0, 6]) { reset(ALL); state.job.on = true; state.job.got = ALL.filter((x) => x !== id).slice(0, n); play(job.steps(id, zone, spot), `${id} in ${zone}`, ROOMS[zone]); }
 for (const place of ['town', 'park']) { reset(); play(job.steps('baker', place), `bread in ${place}`, ROOMS[place]); }
 for (let n = 0; n <= 7; n++) {
   reset(ALL); state.job.got = n ? ALL.slice(0, n) : ['baker'];
@@ -110,10 +110,11 @@ for (let n = 0; n <= 7; n++) {
 reset(); state.job = { on: 'yes', got: ['gojo', 'gojo', 'nobody', 'baker'], day: 'x', today: -4, turned: 1, done: null }; sanitize();
 assert.deepEqual(state.job, { on: false, got: ['gojo', 'baker'], day: 0, today: 0, turned: false, done: false });
 
-// 8. The Grinch and Max: they stand elsewhere, dressed up, at Christmas; they never join a get-together or stand in town.
-date(12, 25); const xmas = standOf('grinch', 'park'); assert.equal(xmas.hours[0], 19 * 60); assert.equal(restOf('max'), VISITORS.max.sprites.antlers);
-date(1, 7); assert.equal(standOf('grinch', 'park').hours[0], 22 * 60); assert.equal(restOf('grinch'), VISITORS.grinch.sprites.idle);
-reset(ALL); friends.of('grinch').met = friends.of('max').met = true; assert.ok(!groupEvents.cast().includes('grinch') && !groupEvents.cast().includes('max'));
+// 8. The Grinch and Max: out earlier, dressed up, at Christmas; they never join a get-together or stand in town.
+reset(ALL); friends.of('grinch').met = friends.of('max').met = true;
+state.clock.minutes = 0; date(12, 25); assert.equal(whereabouts.next('grinch', 'park').from, 19 * 60); assert.equal(whereabouts.look('max'), VISITORS.max.sprites.antlers);
+date(1, 7); assert.ok(whereabouts.next('grinch', 'park').from >= 20 * 60); assert.equal(whereabouts.look('grinch'), VISITORS.grinch.sprites.idle);
+ assert.ok(!groupEvents.cast().includes('grinch') && !groupEvents.cast().includes('max'));
 
 // 9. Up to standard: one battle for the two of them, a game each once a day, the sock instead of the plush.
 date(1, 7); reset(ALL); for (const id of ['grinch', 'max']) Object.assign(friends.of(id), { met: true, points: 79 });
@@ -131,18 +132,18 @@ assert.equal(new Set([1, 2].map((d) => { state.clock.day = 30 + d; return endTod
 bigScenes.init(); date(2, 1); reset(ALL); for (const id of ['grinch', 'max']) Object.assign(friends.of(id), { met: true, points: 59 });
 const at = (h) => { state.clock.minutes = h * 60; }, both = (place) => ['grinch', 'max'].map((id) => friends.here(id, place));
 state.friends.grinch.quest = 3; assert.equal(friends.questState('grinch'), null, 'not before 6 hearts'); state.friends.grinch.points = 60; assert.equal(friends.questState('grinch'), 'new');
-assert.ok(!places.open('grinch_ledge') && !places.open('grinch_den') && places.hidden('grinch_den')); at(23); assert.deepEqual([both('park'), both('grinch_den')], [[true, true], [false, false]], 'still a park grump');
+assert.ok(!places.open('grinch_ledge') && !places.open('grinch_den') && places.hidden('grinch_den')); at(20); assert.deepEqual([both('park'), both('grinch_den')], [[true, true], [false, false]], 'still a park grump');
 assert.equal(stageOf('grinch'), null, 'the nap is in the park');
 friends.accept('grinch'); assert.ok(places.open('grinch_ledge') && places.open('grinch_den'), 'an invitation: the mountain opens');
 state.meetings.done.push('grinch_job', 'grinch_bench'); assert.deepEqual(meetings.homes().map((h) => h.zone), ['grinch_ledge'], 'one pin on the Map');
-at(12); assert.deepEqual([both('park'), both('grinch_den'), both('grinch_ledge')], [[false, false], [true, true], [false, false]], 'at home, not in the park'); at(23); assert.deepEqual(both('park'), [false, false]);
+at(12); assert.deepEqual([both('park'), both('grinch_den'), both('grinch_ledge')], [[false, false], [true, true], [false, false]], 'at home, not in the park'); at(23); assert.deepEqual([both('park'), both('grinch_den')], [[false, false], [true, true]], 'and asleep there at night');
 assert.equal(stageOf('grinch').zone, 'grinch_den', 'the nap moved too');
 assert.equal(friends.questState('grinch'), 'active'); state.place = 'grinch_ledge'; assert.equal(friends.visiting('grinch_ledge'), 'grinch'); assert.equal(friends.questState('grinch'), 'ready');
 assert.ok(QUEST_SCENES.grinch_one_guest, 'his little scene');
 state.friends.grinch.points = 85; assert.equal(bigScenes.due('grinch'), null, 'the hat waits for the visit');
 const paid = state.daddy.coins; friends.complete('grinch'); bigScenes.spent() || assert.fail('the visit is today’s big moment'); assert.equal(state.daddy.coins, paid + 40);
 assert.ok(places.open('grinch_den'), 'it stays open'); state.clock.day++; assert.equal(bigScenes.due('grinch'), 'grinch_hat'); state.place = 'grinch_den'; at(12); assert.deepEqual(bigScenes.here('grinch_den'), ['grinch_hat']);
-date(12, 25); assert.deepEqual([standOf('grinch', 'park').hours, standOf('grinch', 'grinch_den').hours], [[19 * 60, 24 * 60], [360, 19 * 60]], 'at Christmas: out in the evening, home till then');
+date(12, 25); at(12); assert.deepEqual([both('park'), both('grinch_den')], [[false, false], [true, true]]); at(20); assert.deepEqual([both('park'), both('grinch_den')], [[true, true], [false, false]], 'at Christmas: out in the evening, home till then');
 for (let h = 0; h < 24; h += 0.5) { at(h); for (const id of ['grinch', 'max']) assert.ok(!(friends.here(id, 'park') && friends.here(id, 'grinch_den')), 'never in two places'); }
 
 // 11. Snow and fairy lights: outdoor places at Christmas, the ledge all year, never indoors; the lights hang in the lounge in the season only.

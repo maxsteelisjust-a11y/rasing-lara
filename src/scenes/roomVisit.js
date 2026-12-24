@@ -10,17 +10,15 @@ import { friends } from '../systems/friends.js';
 import { notices } from '../systems/notices.js';
 import { WAYS_IN, VISIT_TEXT } from '../data/visits.js';
 import { LOW } from '../data/needs.js';
-import { drawBubble, BUBBLE } from '../actors/speechBubble.js';
-import { splitMood, panelOpen } from '../ui/dialogue.js';
+import { panelOpen } from '../ui/dialogue.js';
 import { heartScenes } from '../ui/visitorTalk.js';
 import { FLOOR_DEPTH } from './roomProps.js';
+import { FriendBubble, headOf, lineMs } from './friendBubble.js';
 
 const TICK_MS = 700;
 const IDLE_MS = [13000, 21000];       // between two things they say by themselves
 const JOIN_CHANCE = 0.45;             // how often Lara comes to sit with them again after one
-const LINE_MS = [1500, 52];           // a bubble stays this long, plus this per letter
 const CUE_MS = 5200;                  // the thing to tap twinkles this often until Daddy has tapped it
-const TOP_PX = 74;                    // CSS px at the top a bubble stays below (the bar)
 const OWNER = 'visit';                // Lara's plans made here
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -33,6 +31,7 @@ export const taken = (brain) => brain.sleeping || !!brain.hopping || !!brain.fol
 export class RoomVisit {
   constructor(room) {
     this.room = room;
+    this.bubble = new FriendBubble(room);
     this.on = null;          // the visit shown here: visitNow()
     this.thing = null;       // the picture to tap
     this.fronts = [];        // parts of a painted look in front of the friend
@@ -131,7 +130,7 @@ export class RoomVisit {
   /** Everything of the visit goes; the room is as it was. */
   clear() {
     this.showStates(false);
-    this.bubble?.destroy(); this.bubble = null;
+    this.bubble.drop();
     this.cue?.remove(); this.bobbing?.stop();
     if (this.thing) { const { o, shadow } = this.thing; o.disableInteractive(); this.room.tweens.add({ targets: [o, shadow], alpha: 0, duration: 400, onComplete: () => { o.destroy(); shadow.destroy(); } }); }
     this.on = this.thing = null;
@@ -141,7 +140,7 @@ export class RoomVisit {
   hush(on) {
     if (on) this.showStates(false);
     this.hushed = on;
-    this.bubble?.destroy(); this.bubble = null;
+    this.bubble.drop();
     if (!this.thing) return;
     const { o, shadow } = this.thing;
     o.input.enabled = !on;
@@ -259,7 +258,7 @@ export class RoomVisit {
 
   async line({ say: id, line, pose, heard }) {
     if (id !== 'tv' && !state.friends[id]?.met) return;
-    const text = id === 'tv' ? line : heard ? line : friends.voice(id, [line])[0], ms = LINE_MS[0] + text.length * LINE_MS[1];
+    const text = id === 'tv' ? line : heard ? line : friends.voice(id, [line])[0], ms = lineMs(text);
     if (pose) this.room.visitors.pose(id, pose, ms);
     this.speak(id, text, ms);
     await wait(ms);
@@ -301,26 +300,9 @@ export class RoomVisit {
   }
 
   // ---- bubbles ------------------------------------------------------------------------------------
-  /** Where a speaker's head is. */
-  head(id) {
-    if (id === 'tv') { const p = this.thingAt(); return { x: p.x, y: p.y - 60 }; }
-    const { img } = this.who(id), a = (img.angle * Math.PI) / 180;
-    return { x: img.x + Math.sin(a) * img.displayHeight, y: img.y - Math.cos(a) * img.displayHeight };
-  }
-
-  /** A bubble over somebody's head, kept on the screen and below the top bar. */
-  speak(id, text, ms = LINE_MS[0] + text.length * LINE_MS[1]) {
-    const { room } = this, cam = room.cameras.main, view = cam.worldView;
-    if (id !== 'tv' && !this.who(id)) return;
-    this.bubble?.destroy();
-    const h0 = this.head(id), probe = drawBubble(room, splitMood(text)[1], BUBBLE.friend, 280), { w, h } = probe;
-    probe.parts.forEach((o) => o.destroy());
-    const x = Phaser.Math.Clamp(h0.x, view.left + w / 2 + 10, view.right - w / 2 - 10), top = view.top + (TOP_PX * room.cam.k()) / cam.zoom;
-    const y = Math.max(h0.y - h / 2 - 20, top + h / 2), { parts } = drawBubble(room, splitMood(text)[1], BUBBLE.friend, 280, Phaser.Math.Clamp(h0.x - x, -w / 2 + 30, w / 2 - 30));
-    const b = this.bubble = room.add.container(x, y, parts).setDepth(20001).setScale(0.5);
-    const off = [x - h0.x, y - h0.y], follow = () => { if (this.who(id)?.img.active) { const p = this.head(id), v = cam.worldView; b.setPosition(Phaser.Math.Clamp(p.x + off[0], v.left + w / 2 + 10, v.right - w / 2 - 10), p.y + off[1]); } };   // they may be walking
-    if (id !== 'tv') { room.events.on('update', follow); b.once('destroy', () => room.events.off('update', follow)); }
-    room.tweens.add({ targets: b, scale: 1, duration: 240, ease: 'Back.easeOut' });
-    room.time.delayedCall(ms - 150, () => { if (this.bubble !== b) return; this.bubble = null; room.tweens.add({ targets: b, alpha: 0, duration: 250, onComplete: () => b.destroy() }); });
+  /** Over the speaker's head; the TV speaks from its screen. */
+  speak(id, text, ms) {
+    const tv = id === 'tv' && this.thingAt();
+    this.bubble.say(() => { if (tv) return { x: tv.x, y: tv.y - 60 }; const it = this.who(id); return it?.img.active ? headOf(it.img) : null; }, text, ms);
   }
 }

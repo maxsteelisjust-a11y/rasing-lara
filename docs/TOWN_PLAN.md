@@ -52,18 +52,18 @@ Text: "HELP WANTED. Must like bread. Must not be the goose. —B."
 His devotion is that of a performer who found his one audience member. Clingy, jealous, too intense, funny. Never romantic, never a threat, and Lara can always walk off.
 
 ## 4. Who may show up (hard rule)
-One function decides it for the street, the shifts, the stock and the events: `guests.may(id)`. It is true only when the visitor is live (not `off`), **met**, at the hearts below, the bakery has the stars below, and it is within their town hours.
+One function decides it for the street, the shifts, the stock and the events: `guests.may(id)`. It is true only when the visitor is live (not `off`), **met**, at the hearts below, the bakery has the stars below, and it is their hour in town (`data/timetables.js`, every friend's day).
 
-| Visitor | Hearts | Bakery stars | Town hours | Role in town |
+| Visitor | Hearts | Bakery stars | Hours in town (about; the days differ a little) | Role in town |
 |---|---|---|---|---|
 | Pierrot | met | 1 | 8 to 12 | corner table, watches |
 | SMG4 | 2 | 2 | 9 to 11, and 20 to 21 at the Noodle Bar | films the bakery |
-| Mahito | 2 | 2 | 9 to 13 | reshapes finds at the Curio Shop; orders at 3 hearts |
+| Mahito | 2 | 2 | 9 to 12 or 13 | reshapes finds at the Curio Shop; orders at 3 hearts |
 | Gojo | 2 | 2 | 19 to 21 | clears out the sweets |
 | Pomni and Jax | 2 | 3 | 12 to 16 | worst fast-food veterans in town |
 | Vox | 3 | 3 | 18 to 21 | adverts and the Premium rack |
 
-- Town hours never overlap that visitor's park or circus hours, so nobody is in two places.
+- One timetable decides where everybody is (`systems/whereabouts.js`), so nobody is in two places. In their hour they also walk about in the street, at most three at once.
 - Until friends qualify, customers are **parody townsfolk**: the card characters who are not visitors (table below). They are never official visitors: no friendship, hearts or visits, so the guest rule does not lock them. No animal townsfolk.
 - At most 2 visitors in one shift.
 - **Lines too:** a line that names another visitor needs `needs: '<id>'` and is skipped until that one is met. Two lines leak today: Mahito's chat names Gojo, SMG4's chat names Vox.

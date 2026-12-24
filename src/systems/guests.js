@@ -4,7 +4,7 @@
 import { state } from '../core/state.js';
 import { isOn } from '../core/content.js';
 import { VISITORS, heartsOf } from '../data/visitors.js';
-import { atHome } from './atHome.js';
+import { whereabouts } from './whereabouts.js';
 import { GUESTS, GUESTS_PER_SHIFT } from '../data/guests.js';
 
 /** The lines that may be said now; a line is a string, or { text, needs: visitor id }. */
@@ -15,10 +15,10 @@ export function questDone(who, quest) {
   const at = VISITORS[who]?.quests?.findIndex((q) => q.id === quest) ?? -1;
   return at >= 0 && (state.friends[who]?.quest || 0) > at;
 }
-/** Has a silent visitor said their first words? From the quest `speaks` on (data/visitors.js). */
 /** Has this quest (anybody's) been asked for: running now, or done? */
 export const questAsked = (quest) => Object.keys(VISITORS).some((who) => questDone(who, quest) || (!!state.friends[who]?.questOn && VISITORS[who].quests?.[state.friends[who].quest]?.id === quest));
 
+/** Has a silent visitor said their first words? From the quest `speaks` on (data/visitors.js). */
 export const speaks = (id) => questDone(id, VISITORS[id]?.speaks);
 /** speakable() for one visitor: a line with `from` waits for that many hearts, and alone with Lara a visitor who has found their voice says the line's `words`: { text, words }. */
 export const voiced = (id, lines, alone) => {
@@ -30,11 +30,10 @@ export const guests = {
   /** The bakery's stars (systems/bakery.js). */
   stars() { return state.bakery.stars; },
 
-  /** May this visitor be in town now? place = a job, for the few with other hours there (`at` in data/guests.js). */
+  /** Is this visitor in town now (data/timetables.js)? place = a job she works at: in their Noodle Bar hour they are guests there only. */
   may(id, place = null) {
-    if (!this.earned(id) || atHome(id)) return false;   // at her house: not in town
-    const m = state.clock.minutes, [from, to] = GUESTS[id].at?.[place] || GUESTS[id].hours;
-    return m >= from && m < to;
+    const now = this.earned(id) && whereabouts.at(id);
+    return !!now && now.zone === 'town' && (!now.noodle || place === 'noodle_bar');
   },
 
   /** Has this visitor qualified for town, whatever the hour? Their shop things show from here on. */

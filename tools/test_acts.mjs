@@ -8,6 +8,7 @@ import { GUESTS } from '../src/data/guests.js';
 import { RATING } from '../src/data/minigames.js';
 import { state, freshState, replaceState } from '../src/core/state.js';
 import { acts } from '../src/systems/acts.js';
+import { whereabouts } from '../src/systems/whereabouts.js';
 import { bakery } from '../src/systems/bakery.js';
 import { planBalls, planShuffle, follow, MIN_SWAP } from '../src/minigames/actPlans.js';
 
@@ -31,8 +32,10 @@ for (const id of acts.ids()) {
   reset(rule.stars, rule.hearts); assert.equal(acts.lock(id), null, `${id} opens`);
   reset(rule.stars - 1, rule.hearts); assert.deepEqual(acts.lock(id).map((l) => l.met), [true, false], 'a bakery star short');
   reset(rule.stars, rule.hearts - 1); assert.deepEqual(acts.lock(id).map((l) => l.met), [false, true], 'a heart short');
-  reset(); state.clock.minutes = rule.hours[0]; assert.ok(acts.away(id), 'in town, so not on the stage');
-  state.clock.minutes = rule.hours[1]; assert.equal(acts.away(id), null, 'back at the circus');
+  reset(); state.unlocked.rooms.push('circus_gate'); state.clock.minutes = 0;
+  const { from, to } = whereabouts.next(ACTS[id].who, 'town');
+  state.clock.minutes = from; assert.equal(acts.away(id), whereabouts.time(to), 'in town, so not on the stage');
+  state.clock.minutes = to; assert.equal(acts.away(id), null, 'back at the circus');
 }
 
 // 2. Two paid shows a day of each act, then free play: no coins, no energy, still fun. Friendship once a day. Best stars never drop.

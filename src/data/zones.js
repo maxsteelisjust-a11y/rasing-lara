@@ -14,6 +14,8 @@
 //   opens = a place that is shut until Daddy has earned it (systems/places.js): any of place: id (open whenever that place is), quest: id (that quest is done), friend: { id, hearts }, day (from this game
 //     day), skill: { skill, level }, meeting: id (that scene has played), stars: bakery stars, hours: [from, to) game minutes; text = what the way there and the Map say while it is shut (early = said instead when only the
 //     day or the hour is missing), secret = the way in stays hidden until then, appear = said once, when it first opens (ui/map.js); such a place then stays open (state.unlocked.rooms).
+//   stroll: true = friends whose hour it is walk about here (data/timetables.js, scenes/strolls.js); elsewhere they stand at their own spot (`den` in data/visitors.js).
+//   note = { at: [x, y], small, of }: the note that hangs here while whoever lives here is out (scenes/doorNote.js): its middle; of = the place it is about, when that is the next one in.
 //   finds = where a quest's lost things lie, per item (data/questItems.js): { flyer: [[x, y], ...] } (scenes/questItems.js).
 //   scenery = props that fill the sides and middle ground, as in rooms.js (never tappable; keep the middle lane free, docs/ROOM_LAYOUT.md).
 //   signs = the bakery's things on the town street, lantern = the noodle lantern there; counter / work / duck = a shop she works in (all explained where they stand).
@@ -36,10 +38,11 @@ export const ZONES = {
     light: 0xfffaf2,
     slots: {
       // Training spot (E2): tap the mat = pick a lesson (ui/training.js). Kit pieces swap in Decorate.
-      train_mat:  { x: 500, y: 850,  w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
-      training:   { x: 485, y: 884, default: 'train_hurdle' },
-      training2:  { type: 'training', x: 586, y: 884, default: 'train_cones' },
-      burrow:     { x: 568, y: 885, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), by the right cherry tree
+      // It has the left side to itself, the burrow the right; the middle of the lawn stays open.
+      training:   { x: 142, y: 797, default: 'train_hurdle' },
+      training2:  { type: 'training', x: 308, y: 785, default: 'train_cones' },
+      train_mat:  { x: 205, y: 832, w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
+      burrow:     { x: 605, y: 790, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), by itself near the right cherry tree
     },
     lanterns: [],   // no fixed lamp posts in the portrait park; night life is the fireflies
     floor: { left: 24, right: 696, top: 690, bottom: 1430 },
@@ -48,19 +51,21 @@ export const ZONES = {
     wider: 0.1,
     ambient: { day: 'petals', night: 'fireflies', seasonal: { christmas: 'snow' } },
     favourites: [
-      { x: 130, y: 770, poses: ['look', 'idle'] },          // by the fountain
-      { x: 100, y: 1370, poses: ['sniff'] },                // the flowers
-      { x: 470, y: 1060, poses: ['stretch', 'idle'] },      // a sunny patch of grass
+      { x: 290, y: 740, poses: ['look', 'idle'] },          // by the fountain
+      { x: 640, y: 1400, poses: ['sniff'] },                // the flowers
+      { x: 400, y: 1090, poses: ['stretch', 'idle'] },      // a sunny patch of grass
       { x: 440, y: 740, poses: ['look', 'tilt'] },          // under the open arch
     ],
     entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, gojo_academy: { start: [300, 1490], to: [300, 1340] }, lara_live: { start: [300, 1490], to: [300, 1340] }, glitch_studio: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] }, circus_lantern_lane: { start: [450, 650], to: [450, 790] }, circus_gate: { start: [450, 650], to: [450, 790] }, circus_stage: { start: [450, 650], to: [450, 790] } },
-    digs: [[450, 1350], [313, 816], [300, 870], [332, 760], [286, 1086]],   // where a sparkle crack can appear (one at a time)
-    finds: { duck: [[540, 748], [300, 1160], [604, 1372]] },   // Mahito's extra ducks
+    stroll: true,
+    note: { at: [605, 822], small: true },   // in front of the burrow
+    digs: [[450, 1350], [420, 900], [95, 1080], [560, 960], [620, 1230]],   // where a sparkle crack can appear (one at a time)
+    finds: { duck: [[450, 780], [80, 1190], [604, 1372]] },   // Mahito's extra ducks
     exits: {
-      left:  { to: 'town', spot: [24, 700], sign: [64, 640], label: 'Town' },
-      right: { to: 'meadow', spot: [696, 700], sign: [656, 640], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
-      down:  { to: 'bedroom', sign: [300, 1360], spot: [300, 1430], label: '⌂ Home' },
-      circus: { to: 'circus_willow_bridge', sign: [442, 614], spot: [442, 694], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
+      left:  { to: 'town', spot: [24, 700], sign: [64, 572], label: 'Town' },
+      right: { to: 'meadow', spot: [696, 700], sign: [656, 620], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
+      down:  { to: 'bedroom', sign: [96, 1360], spot: [110, 1430], label: '⌂ Home' },
+      circus: { to: 'circus_willow_bridge', sign: [442, 560], spot: [442, 694], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
     },
   },
 
@@ -98,6 +103,7 @@ export const ZONES = {
     // the noodle lantern, hanging from the cherry tree over the lane (scenes/noodleLantern.js): its middle and size, the Help wanted paper under it, where Lara stands
     lantern: { x: 618, y: 304, w: 104, h: 108, spot: [618, 800], paper: { x: 618, y: 392, w: 70 } },
     entries: { bakery: { start: [128, 762], to: [190, 850] }, noodle_bar: { start: [640, 780], to: [560, 870] } },
+    stroll: true,
     finds: { flyer: [[130, 830], [468, 905], [285, 1235], [505, 1050]] },
     exits: {
       bakery: { to: 'bakery', door: { x: 105, y: 617, w: 66, h: 200 }, spot: [130, 775], sign: [118, 700], label: '🥐 Bakery' },
@@ -270,6 +276,7 @@ export const ZONES = {
       { x: 245, y: 780, poses: ['sniff'] },                 // the flower bed
       { x: 360, y: 1000, poses: ['idle', 'happy'] },
     ],
+    note: { at: [555, 600] },
     entries: {
       circus_lantern_lane: { start: [360, 1480], to: [360, 1280] },
       circus_stage:        { start: [370, 700], to: [370, 820] },
@@ -301,6 +308,7 @@ export const ZONES = {
       { x: 360, y: 810, poses: ['bow', 'happy'] },          // the round rug
       { x: 210, y: 1050, poses: ['idle', 'look'] },
     ],
+    note: { at: [360, 640] },
     entries: { circus_gate: { start: [360, 1480], to: [360, 1280] } },
     exits: {
       down: { to: 'circus_gate', sign: [460, 1330], spot: [400, 1400], label: '‹ Gate' },

@@ -186,7 +186,6 @@ export class MeetingScenes {
   async stage(key, scene, after) {
     const sc = this.room;
     this.running = key;
-    sc.visitors?.hush(true);
     Object.values(this.marks).forEach((t) => t.setVisible(false));
     this.layer = document.createElement('div');
     this.layer.className = 'cutscene';
@@ -194,6 +193,9 @@ export class MeetingScenes {
     sc.brain.setPlan([{ pose: 'idle', ms: 1e9 }], HOLD);
     try {
       await ensure(this.imagesOf(scene));
+      if (!sc.sys.isActive()) return;
+      await sc.visitors?.toPlaces(scene.steps);
+      sc.visitors?.hush(true);
       for (const step of scene.steps) { if (!sc.sys.isActive()) return; await this.step(step, scene); }
       await after();
     } finally {

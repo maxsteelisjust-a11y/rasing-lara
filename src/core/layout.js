@@ -4,11 +4,10 @@
 import { ROOMS } from '../data/rooms.js';
 import { FURNITURE, SLOT_TYPES } from '../data/furniture.js';
 import { VISITORS } from '../data/visitors.js';
-import { standOf } from '../systems/stands.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { POSES, SIZE } from '../data/lara.js';
 import { WORLD, ZOOM, FOLLOW } from '../data/camera.js';
-import { EXITS, VISITORS as FIT, SAFE } from '../data/roomFit.js';
+import { EXITS, VISITORS as FIT, SAFE, NOTE } from '../data/roomFit.js';
 
 const DIG = { size: 0.62, flat: 0.72, originY: 0.7 };   // scenes/digSpots.js
 const DOOR_PAD = 36;                                    // scenes/roomExits.js
@@ -60,10 +59,10 @@ export function pieceBox(manifest, room, slot, def) {
   return b;
 }
 
-/** The box of a visitor's picture with their feet at a spot, at the biggest Visitor size setting (`sprite` = another of their pictures). */
-export function visitorBox(manifest, room, vid, [x, y], sprite = 'idle') {
+/** The box of a visitor's picture with their feet at a spot, at the biggest Visitor size setting unless another is given (`sprite` = another of their pictures). */
+export function visitorBox(manifest, room, vid, [x, y], sprite = 'idle', size = FIT.size.max) {
   const v = VISITORS[vid], idle = dims(manifest, v.sprites.idle), m = dims(manifest, v.sprites[sprite]);
-  return idle && m ? inkBox(m, x, y, (v.size * (v.fixedSize ? 1 : FIT.size.max) * FIT.scale * laraH(room, y)) / idle.h) : null;
+  return idle && m ? inkBox(m, x, y, (v.size * (v.fixedSize ? 1 : size) * FIT.scale * laraH(room, y)) / idle.h) : null;
 }
 
 /** Everything tappable (and every standing piece, since a piece in front blocks taps behind it) of a place.
@@ -107,11 +106,13 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
     const m = dims(manifest, QUEST_ITEMS[item].img), size = QUEST_ITEMS[item].size * laraH(room, y), w = Math.max(size, FIND.tap), h = Math.max(size * (m ? m.h / m.w : FIND.tall), FIND.tap);
     out.push({ kind: 'find', id: `${item}${i}@${x},${y}`, box: { x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 }, tap: true, at: [x, y] });
   });
-  for (const vid of Object.keys(VISITORS)) {
-    const stand = standOf(vid, placeId);
-    if (!stand) continue;
-    const box = visitorBox(manifest, room, vid, stand.spot);
-    if (box) out.push({ kind: 'visitor', id: vid, box, tap: true, hours: stand.hours });
+  for (const [vid, { den }] of Object.entries(VISITORS)) {   // whoever lives here and has a fixed spot (the others walk about: `standing` below)
+    const box = den?.zone === placeId && den.spot && visitorBox(manifest, room, vid, den.spot);
+    if (box) out.push({ kind: 'visitor', id: vid, box, tap: true, home: true });
+  }
+  if (room.note) {
+    const { at: [x, y], small } = room.note, { w, h } = small ? NOTE.small : NOTE;
+    out.push({ kind: 'note', id: 'on the door', box: { x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 }, tap: true });
   }
   for (const [i, d] of (room.scenery || []).entries()) {   // dressing only, not tappable: signs and cracks must not sit on it
     const m = dims(manifest, d.img);
@@ -145,38 +146,59 @@ function signSweep(it, v, room) {
   return { x0: Math.min(...xs) - tw / 2, x1: Math.max(...xs) + tw / 2, y0, y1: it.box.y1 };
 }
 
+/** The camera's sideways places that count: centred, and where it starts (on Lara at home). */
+const camerasX = (room, v) => [...new Set([WORLD.w / 2, Math.min(WORLD.w - v.halfW, Math.max(v.halfW, room.home.x))])];
+
+/** Rule 1: does it run off the side of the screen? Side signs slide in from the edge, a doorway only needs its middle on screen, scenery may run off. Returns the camera and what it shows, or null. */
+function cutOff(it, room, v) {
+  if (it.kind === 'door' || it.kind === 'scenery' || (it.kind === 'exit' && it.side)) return null;
+  const b = it.kind === 'exit' ? it.shown : it.box;
+  for (const camX of camerasX(room, v)) {
+    const left = camX - v.halfW + SAFE.inset, right = camX + v.halfW - SAFE.inset;
+    if (b.x0 < left || b.x1 > right) return { b, camX, left, right };
+  }
+  return null;
+}
+
+/** Rule 2: is it under the top bar or the dock when Lara stands beside it, on either test phone? Returns [{ bar, cw, ch, ly }]. */
+function underBars(it, room) {
+  const out = [], f = room.floor, spot = it.kind === 'exit' && room.exits[it.id].spot, b = it.kind === 'exit' ? it.shown : it.box;
+  if (!it.tap) return out;
+  for (const [cw, ch] of SAFE.phones) {
+    const v = viewOf(room, cw, ch), { top, bottom } = bars(v), ys = [it.box.y1, spot ? spot[1] : it.box.y1].map((y) => Math.min(f.bottom, Math.max(f.top, y)));
+    for (const ly of new Set(ys)) {
+      const cy = camY(v, ly), toPx = (y) => ((y - cy) * v.zoom + v.H / 2) * (ch / v.H);
+      if (toPx(b.y0) < top) out.push({ bar: 'top bar', cw, ch, ly });
+      else if (toPx(b.y1) > bottom) out.push({ bar: 'dock', cw, ch, ly });
+    }
+  }
+  return out;
+}
+
 /** The safe-zone rules for one place (and optionally other Decorate picks): returns plain sentences, empty = fine. */
 export function layoutProblems(manifest, placeId, pick = {}, envelope = false) {
   const room = ROOMS[placeId], bad = [], items = placeItems(manifest, placeId, pick, envelope), tag = (it) => `${it.kind} ${it.id}`;
-  const [pw, ph] = SAFE.phones[0], v0 = viewOf(room, pw, ph);
-  // 1. fully on screen with the camera centred AND with the camera where it starts (on Lara at home): side signs slide in from the edge,
-  //    a doorway only needs its middle on screen, scenery may run off the edge
-  const homeX = Math.min(WORLD.w - v0.halfW, Math.max(v0.halfW, room.home.x));
-  for (const camX of new Set([WORLD.w / 2, homeX])) {
-    const left = camX - v0.halfW + SAFE.inset, right = camX + v0.halfW - SAFE.inset;
-    for (const it of items) {
-      if (it.kind === 'door' || it.kind === 'scenery' || (it.kind === 'exit' && it.side)) continue;
-      const b = it.kind === 'exit' ? it.shown : it.box;
-      if (b.x0 < left || b.x1 > right) bad.push(`${placeId}: ${tag(it)} is cut off at the screen edge (x ${Math.round(b.x0)}..${Math.round(b.x1)}, camera at ${Math.round(camX)} shows ${Math.round(left)}..${Math.round(right)})`);
-    }
-  }
-  // 2. clear of the top bar and the dock when Lara stands beside it, on both test phones
-  for (const [cw, ch] of SAFE.phones) {
-    const v = viewOf(room, cw, ch), { top, bottom } = bars(v), f = room.floor;
-    for (const it of items) {
-      if (!it.tap) continue;
-      const spot = it.kind === 'exit' && room.exits[it.id].spot, ys = [it.box.y1, spot ? spot[1] : it.box.y1].map((y) => Math.min(f.bottom, Math.max(f.top, y)));
-      for (const ly of new Set(ys)) {
-        const cy = camY(v, ly), toPx = (y) => ((y - cy) * v.zoom + v.H / 2) * (ch / v.H);
-        const b = it.kind === 'exit' ? it.shown : it.box;
-        if (toPx(b.y0) < top) bad.push(`${placeId}: ${tag(it)} sits under the top bar on ${cw}x${ch} when Lara stands at y ${Math.round(ly)}`);
-        else if (toPx(b.y1) > bottom) bad.push(`${placeId}: ${tag(it)} sits under the dock on ${cw}x${ch} when Lara stands at y ${Math.round(ly)}`);
-      }
-    }
+  const v0 = viewOf(room, ...SAFE.phones[0]), n = Math.round;
+  for (const it of items) {
+    const cut = cutOff(it, room, v0);
+    if (cut) bad.push(`${placeId}: ${tag(it)} is cut off at the screen edge (x ${n(cut.b.x0)}..${n(cut.b.x1)}, camera at ${n(cut.camX)} shows ${n(cut.left)}..${n(cut.right)})`);
+    for (const u of underBars(it, room)) bad.push(`${placeId}: ${tag(it)} sits under the ${u.bar} on ${u.cw}x${u.ch} when Lara stands at y ${n(u.ly)}`);
   }
   // 3. no two tappable things overlap, tap areas included
   for (const c of clashes(items, v0, room)) bad.push(`${placeId}: ${tag(c.a)} overlaps ${tag(c.b)}`);
   return bad;
+}
+
+/** For a place where friends walk about (`stroll` in data/zones.js): what stands still there, how big each friend is at a spot (boxOf), and
+ *  alone(vid, [x, y]) = may this friend stand there: on screen, clear of the bars and of every piece, sign and door. size = the Visitor size setting. The rest: systems/strollPlan.js. */
+export function standing(manifest, placeId, pick = {}, size = FIT.size.max) {
+  const room = ROOMS[placeId], v0 = viewOf(room, ...SAFE.phones[0]), boxOf = (vid, spot) => visitorBox(manifest, room, vid, spot, VISITORS[vid].out || 'idle', size);
+  const still = placeItems(manifest, placeId, pick).filter((it) => !['dig', 'find', 'visitor'].includes(it.kind)).map((it) => ({ it, b: it.kind === 'exit' ? signSweep(it, v0, room) : it.box }));
+  const alone = (vid, spot) => {
+    const it = { kind: 'visitor', id: vid, box: boxOf(vid, spot), tap: true };
+    return !cutOff(it, room, v0) && !underBars(it, room).length && !still.some((s) => clash({ it, b: it.box }, s));
+  };
+  return { room, still, boxOf, alone };
 }
 
 /** Does a standing piece hide more than half of a painted one? (It may stand in front of a part of it: the piece in front is tapped first.) */
@@ -185,25 +207,28 @@ function covers(p, b) {
   return w > 0 && h > 0 && w * h > 0.5 * (p.x1 - p.x0) * (p.y1 - p.y0);
 }
 
-/** Every pair that clashes: two tappable things; a dressing prop in front of a visitor, a lost thing, a shop or a doorway; a crack under a standing piece or a sign; a sign on a standing piece or on scenery; a visitor in front of a standing piece (hold = Decorate). Visitors only
- *  clash while both are there (their hours meet); a doorway and its own sign belong together; a plain carpet lies under everything. Returns [{ a, b, depth }]. */
+/** Do these two ({ it, b: its box }) clash? Two tappable things; a dressing prop in front of a visitor, a lost thing, a shop or a doorway; a crack under a standing piece or a sign; a sign on a standing
+ *  piece or on scenery; a visitor in front of a standing piece (hold = Decorate). A doorway and its own sign belong together; a plain carpet lies under everything. */
+function clash(a, c, gap = SAFE.gap) {
+  const kinds = [a.it.kind, c.it.kind], has = (k) => kinds.includes(k);
+  // a dressing prop may stand behind someone, never in front: of a visitor, a lost thing, a shop window or a doorway
+  const dress = a.it.kind === 'scenery' ? a : c.it.kind === 'scenery' ? c : null, other = dress === a ? c : a;
+  const hides = !!dress && ['visitor', 'find', 'shop', 'door'].includes(other.it.kind) && dress.b.y1 > other.b.y1;
+  if (!(hides || (a.it.tap && c.it.tap) || (has('exit') && (has('prop') || has('scenery'))) || (has('dig') && (has('prop') || has('scenery'))) || (has('visitor') && has('prop')))) return false;
+  if ((a.it.kind === 'flat' && !a.it.tap) || (c.it.kind === 'flat' && !c.it.tap)) return false;
+  if (has('door') && has('exit') && a.it.id === c.it.id) return false;
+  if (has('note') && (has('door') || a.it.home || c.it.home)) return false;   // it hangs on or by the door, and only while they are out
+  if (a.it.over === c.it.id || c.it.over === a.it.id) return false;   // painted in front of the other on purpose (the cushion by the table), and tapped first
+  if (has('painted') && has('prop') && !covers(a.it.kind === 'painted' ? a.b : c.b, a.it.kind === 'painted' ? c.b : a.b)) return false;
+  return overlap(a.b, c.b, gap);
+}
+
+/** Every pair that clashes: [{ a, b, depth }]. */
 export function clashes(items, v0, room, gap = SAFE.gap) {
   const boxes = items.map((it) => ({ it, b: it.kind === 'exit' ? signSweep(it, v0, room) : it.box })), out = [];
-  const hoursMeet = (a, b) => a.hours[0] < b.hours[1] && b.hours[0] < a.hours[1];
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
-    const a = boxes[i], c = boxes[j], kinds = [a.it.kind, c.it.kind], has = (k) => kinds.includes(k);
-    // a dressing prop may stand behind someone, never in front: of a visitor, a lost thing, a shop window or a doorway
-    const dress = a.it.kind === 'scenery' ? a : c.it.kind === 'scenery' ? c : null, other = dress === a ? c : a;
-    const hides = !!dress && ['visitor', 'find', 'shop', 'door'].includes(other.it.kind) && dress.b.y1 > other.b.y1;
-    const pairOK = hides || (a.it.tap && c.it.tap) || (has('exit') && (has('prop') || has('scenery'))) || (has('dig') && (has('prop') || has('scenery'))) || (has('visitor') && has('prop'));
-    if (!pairOK) continue;
-    if (kinds[0] === 'visitor' && kinds[1] === 'visitor' && !hoursMeet(a.it, c.it)) continue;
-    if ((a.it.kind === 'flat' && !a.it.tap) || (c.it.kind === 'flat' && !c.it.tap)) continue;
-    if (a.it.kind === 'door' && c.it.kind === 'exit' && a.it.id === c.it.id) continue;
-    if (a.it.kind === 'exit' && c.it.kind === 'door' && a.it.id === c.it.id) continue;
-    if (a.it.over === c.it.id || c.it.over === a.it.id) continue;   // painted in front of the other on purpose (the cushion by the table), and tapped first
-    if (has('painted') && has('prop') && !covers(a.it.kind === 'painted' ? a.b : c.b, a.it.kind === 'painted' ? c.b : a.b)) continue;
-    if (!overlap(a.b, c.b, gap)) continue;
+    const a = boxes[i], c = boxes[j];
+    if (!clash(a, c, gap)) continue;
     const dx = Math.min(a.b.x1, c.b.x1) - Math.max(a.b.x0, c.b.x0) + gap, dy = Math.min(a.b.y1, c.b.y1) - Math.max(a.b.y0, c.b.y0) + gap;
     out.push({ a: a.it, b: c.it, depth: Math.min(dx, dy) });
   }

@@ -3,10 +3,9 @@
 import { state } from '../core/state.js';
 import { isOn } from '../core/content.js';
 import { PUPPET_SHOWS as P } from '../data/puppetShows.js';
-import { GUESTS } from '../data/guests.js';
 import { VISITORS } from '../data/visitors.js';
 import { ECONOMY } from '../data/economy.js';
-import { guests } from './guests.js';
+import { whereabouts } from './whereabouts.js';
 
 const live = () => P.shows.filter(isOn);
 
@@ -18,8 +17,8 @@ export const puppetShows = {
   },
   /** The quest that opens it, for the lock text. */
   quest: () => VISITORS[P.who].quests.find((q) => q.id === P.after),
-  /** Nobody is in two places: while he is in town there is no show. Returns the hour he is back, or null. */
-  away: () => (guests.may(P.who) ? `${GUESTS[P.who].hours[1] / 60}:00` : null),
+  /** Nobody is in two places: he plays while he is on the Stage. Returns the hour he is back there, or null. */
+  away() { const back = whereabouts.next(P.who, P.place); return !back || back.from > state.clock.minutes ? whereabouts.time(back?.from ?? 0) : null; },
   seen: () => state.puppets.day === state.clock.day,
   /** Today's story (null once it has been played, or while there is none). */
   today() { const list = live(); return this.open() && !this.seen() && list.length ? list[state.puppets.count % list.length] : null; },

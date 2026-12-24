@@ -40,7 +40,7 @@
 // QUEST_SCENES: the little scene a quest plays where it comes true (quest `found`: the last lost thing, or the place to visit), then it is handed in right there.
 //   who = the visitor; an actor's at: 'beside' = next to Lara.
 // HOMES: each visitor's home zone. zone = the place it is in (null = not built yet: the Map shows it as "soon"),
-//   spot = where Lara arrives when Daddy jumps there from the Map.
+//   spot = where Lara arrives when Daddy jumps there from the Map, also = the rooms behind it (whoever is in there counts as there on the Map).
 // ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left. A step may add tint (a colour), float (it hangs in the air) or breathe.
 import { JOB_TEXT } from './presentJob.js';
 import { SKILLS } from './skills.js';
@@ -48,11 +48,11 @@ import { CLOSE_SCENES } from './closeScenes.js';
 
 export const HOMES = {
   gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: 'gojo_academy', spot: [390, 1130] },
-  prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [560, 960] },   // by the right cherry tree
+  prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [430, 930] },   // beside the right cherry tree
   lara_live:      { name: 'Lara Live studio', icon: '📺', zone: 'lara_live', spot: [420, 1130] },
   glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: 'glitch_studio', spot: [330, 1130] },
-  grinch_cave:    { name: 'Grinch’s mountain', icon: '🏔️', zone: 'grinch_ledge', spot: [360, 1050] },   // opens when "One guest" is asked for (data/zones.js)
-  moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: 'circus_gate', spot: [360, 900] },   // opens with Pierrot's 2nd heart (data/zones.js `opens`)
+  grinch_cave:    { name: 'Grinch’s mountain', icon: '🏔️', zone: 'grinch_ledge', also: ['grinch_den'], spot: [360, 1050] },   // opens when "One guest" is asked for (data/zones.js)
+  moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: 'circus_gate', also: ['circus_stage'], spot: [360, 900] },   // opens with Pierrot's 2nd heart (data/zones.js `opens`)
 };
 
 export const ACTORS = {
@@ -132,8 +132,8 @@ export const MEETINGS = {
       { lara: 'sniff', ms: 900, line: 'Hm? Where did my toy go?' },
       { fx: 'pawprint_trail', at: [200, 1150] },
       { trail: [[200, 1150], [240, 1090], [270, 1030], [300, 975]], tip: 'Follow the paw prints! Tap each one 🐾' },
-      { fx: 'mahito_smoke', at: [560, 830] },
-      { actor: 'mahito', sprite: 'wave', at: [530, 940] },
+      { fx: 'mahito_smoke', at: [600, 812] },
+      { actor: 'mahito', sprite: 'wave', at: [440, 940] },
       { say: 'mahito', lines: ['[surprised] Oh! You found me. What a clever little doll.', 'I only borrowed your toy. Borrowed its shape, too.', 'It bounces now. Things are better once I’ve played with them.', 'I’m Mahito. Hold still. I want to see your shape.'] },
       { sprite: { actor: 'mahito', name: 'gift' } },
       { lara: 'happy', ms: 700, line: 'My toy!' },

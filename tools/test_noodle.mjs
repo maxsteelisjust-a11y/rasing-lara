@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { bakery } from '../src/systems/bakery.js';
 import { noodleBar } from '../src/systems/noodleBar.js';
+import { whereabouts } from '../src/systems/whereabouts.js';
 import { NOODLE_BAR, OPENS_AT } from '../src/data/noodleBar.js';
 import { TOUCHES } from '../src/data/bakery.js';
 import { ECONOMY } from '../src/data/economy.js';
@@ -86,8 +87,7 @@ for (let h = 18; h < 21; h += 0.5) for (let i = 0; i < 300; i++) {
   assert.ok(guests.length <= 2);
   for (const id of guests) {
     came.add(id);
-    const now = h * 60, [from, to] = GUESTS[id].at?.noodle_bar || GUESTS[id].hours, park = VISITORS[id].hours;
-    assert.ok(now >= from && now < to && !(now >= park[0] && now < park[1]), `${id} at ${h}h is in town and nowhere else`);
+    assert.equal(whereabouts.at(id).zone, 'town', `${id} at ${h}h is in town and nowhere else`);
   }
 }
 assert.deepEqual([...came].sort(), ['gojo', 'smg4', 'vox'], 'the evening visitors, nobody else');

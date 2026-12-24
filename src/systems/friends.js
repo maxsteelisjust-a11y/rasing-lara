@@ -7,7 +7,7 @@ import { fridge } from './fridge.js';
 import { skills } from './skills.js';
 import { cards } from './cards.js';
 import { VISITORS, FRIENDSHIP as F, heartsOf } from '../data/visitors.js';
-import { standOf } from './stands.js';
+import { whereabouts } from './whereabouts.js';
 import { guests, voiced } from './guests.js';
 import { presents } from './presents.js';
 import { PRESENTS } from '../data/presents.js';
@@ -36,11 +36,8 @@ export const friends = {
   /** Share of the way to the next heart (0..1). */
   toNext(id) { return this.hearts(id) >= F.max ? 1 : (this.of(id).points % F.perHeart) / F.perHeart; },
 
-  /** Is the visitor in their zone right now? Only once met (data/meetings.js) and from the day they start visiting. */
-  here(id, place = state.place) {
-    const v = VISITORS[id], m = state.clock.minutes, f = state.friends[id], stand = standOf(id, place);
-    return !!stand && isOn(v) && !v.locked && !!f?.met && state.clock.day >= (f.from || 0) && m >= stand.hours[0] && m < stand.hours[1] && !(stand === v.den && guests.may(id));   // never at home and in town at once
-  },
+  /** Is the visitor in this place right now (data/timetables.js)? Only once met (data/meetings.js) and from the day they start visiting. */
+  here(id, place = state.place) { return whereabouts.in(id, place); },
 
   party: false,   // true while a get-together plays (scenes/meetingScene.js): everybody is around then
   /** Is nobody else around? Only then does a silent visitor use words. */
@@ -111,6 +108,8 @@ export const friends = {
     if (g.earned && !guests.earned(id)) return 'Next quest once they shop at her bakery';
     return null;
   },
+  /** May their quest be talked about here? One that is ready and ends in a little scene (`found`) waits for the place it plays in. */
+  fits(id, place = state.place) { const q = this.quest(id); return !q?.found || this.questState(id) !== 'ready' || place === VISITORS[id].zone || place === q.need.visit; },
   /** 'new' (not asked yet) | 'active' | 'ready' (can be handed in) | null (chain finished or waiting). */
   questState(id) {
     const q = this.quest(id), f = this.of(id);

@@ -17,7 +17,7 @@ const { visits } = await import('../src/systems/visits.js');
 const { atHome, homeStand, visitNow } = await import('../src/systems/atHome.js');
 const { friends } = await import('../src/systems/friends.js');
 const { guests } = await import('../src/systems/guests.js');
-const { standOf, restOf } = await import('../src/systems/stands.js');
+const { whereabouts } = await import('../src/systems/whereabouts.js');
 const { notices } = await import('../src/systems/notices.js');
 const { presents } = await import('../src/systems/presents.js');
 const { placeItems, visitorBox, laraH, viewOf, camY, bars, pieceBox } = await import('../src/core/layout.js');
@@ -92,8 +92,8 @@ for (const id of ids) {
     seen.push(visitNow().version.id);
     for (const who of cast) {
       assert.ok(atHome(who) && friends.here(who, def.room), `${who} is in the ${def.room}`);
-      assert.equal(restOf(who), VISITORS[who].sprites[homeStand(who).sprite]);
-      for (let m = 0; m < 1440; m += 30) { at(m); assert.ok(!guests.may(who), `${who} is not in town`); for (const place of Object.keys(ROOMS)) assert.equal(!!standOf(who, place) && friends.here(who, place), place === def.room, `${who} in ${place}`); }
+      assert.equal(whereabouts.look(who), VISITORS[who].sprites[homeStand(who).sprite]);
+      for (let m = 0; m < 1440; m += 30) { at(m); assert.ok(!guests.may(who), `${who} is not in town`); for (const place of Object.keys(ROOMS)) assert.equal(!!whereabouts.stand(who, place), place === def.room, `${who} in ${place}`); }
     }
     at(mid(id));
     const points = friends.of(id).points; visits.meet();
@@ -105,7 +105,7 @@ for (const id of ids) {
     assert.deepEqual(over, [{ id, why: 'time', note: visitsNote(id, n) }]); assert.ok(!atHome(id) && !visitNow());
   }
   assert.deepEqual(seen, [def.versions[0].id, def.versions[1].id, def.versions[0].id, def.versions[1].id]);
-  assert.ok(cast.every((who) => standOf(who, VISITORS[who].zone)), 'back at their own spot');
+  assert.ok(cast.every((who) => !whereabouts.at(who).visit), 'back to their own day');
 }
 function visitsNote(id, n) { const { note } = VISITS[id].versions[n % 2]; assert.ok(note && !note.includes('\n')); return note; }
 
@@ -120,7 +120,7 @@ for (const id of ids) VISITS[id].versions.forEach((v, n) => {
   assert.equal(!!v.way, VISITS[id].room === 'bathroom', `${v.id}: only the bathroom needs a way`);
   start(); at(mid(id)); visits.of(id).n = n; visits.letIn(id);
   assert.equal(visits.makeWay(), !!v.way); assert.equal(visits.makeWay(), false);
-  if (v.way) assert.deepEqual(standOf(id, 'bathroom').spot, v.way.at);
+  if (v.way) assert.deepEqual(whereabouts.stand(id, 'bathroom').spot, v.way.at);
 });
 
 // 8. Nothing is blocked. Painted pieces, furniture and exits stay mostly free to tap; the thing to tap is free, on screen, and is never the fridge, the bed, the potty or the bath.

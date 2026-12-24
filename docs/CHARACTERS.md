@@ -203,7 +203,7 @@ about everything cheerful while staying for tea. The "stealing" is a game: nothi
 then a flustered kind line he pretends he did not say. Swearing allowed in his grumbles, sparingly ("damn", "hell", "what the hell", "blasted", "stinking"); the cheerier the moment, the grumpier the word, but never at Lara or Max. Pet name for Lara: **pup**. Never cruel to Lara.
 **Likes** (gifts are always food ids from data/food.js): `egg` (rotten, he hopes), `chicken`, `biscuit` ("for Max"); in flavour lines also quiet evenings and a perfect scheme.
 **Dislikes:** `honey`, `treats` (too sweet, too cheerful); in flavour lines also bells, singing, bright decorations, surprise parties.
-**Where and when:** until "One guest" the park, 22:00 to 24:00, Max beside him. From then on they live in the den on their mountain (Map), 6:00 to 24:00. From 20 December to 6 January they are in the park 19:00 to 24:00, and at home before that. No town visits, no get-togethers (`loner`).
+**Where and when** (`data/timetables.js`): until "One guest" the park in the evening, 20:00 to 24:00, Max with him. From then on they live in the den on their mountain (Map) and only take an evening walk in the park. From 20 December to 6 January they are in the park 19:00 to 24:00, and at home before that. No town visits, no get-togethers (`loner`).
 **Relationships:** **Max** (his best friend, see section 9). **Pierrot**: approves of the silent one. **Vox**: "turn it down." **Jax**: a contest of who is meaner,
 which Jax wins, and Grinch sulks. **Pomni**: he finds her worry oddly relatable ("welcome to my cave"). **SMG4**: the director keeps offering him the villain role;
 Grinch complains about the script. **Gojo**: "show-off."

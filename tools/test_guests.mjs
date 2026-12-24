@@ -1,7 +1,8 @@
 // Guest rule test (docs/TOWN_PLAN.md §4, §14): plain Node, a second or two. `node tools/test_guests.mjs`, run after touching
 // data/guests.js, systems/guests.js or visitor lines. A fresh save lets nobody into town and hears no name of a friend it has not met.
 import assert from 'node:assert/strict';
-import { guests, speakable } from '../src/systems/guests.js';
+const { guests, speakable } = await import('../src/systems/guests.js');
+const { whereabouts } = await import('../src/systems/whereabouts.js');
 import { GUESTS, GUESTS_PER_SHIFT } from '../src/data/guests.js';
 import { VISITORS, FRIENDSHIP } from '../src/data/visitors.js';
 import { bakery } from '../src/systems/bakery.js';
@@ -33,10 +34,13 @@ for (let h = 0; h < 24; h += 0.5) for (let i = 0; i < 20; i++) {
   }
 }
 
-// 2. Each rule row: in only when met, with the hearts, the stars and the hour.
+// 2. Each rule row: in only when met, with the hearts, the stars and the hour (data/timetables.js).
+/** The next hours in town, in hours: at the noodle bar only, or anywhere. */
+const inTownFrom = (id, noodle) => { for (let h = 0; h < 24; h += 0.5) { at(h); const w = whereabouts.at(id); if (w?.zone === 'town' && !!w.noodle === noodle) return [w.from / 60, w.to / 60]; } return null; };
 for (const [id, g] of Object.entries(GUESTS)) {
-  const [from, to] = g.hours.map((m) => m / 60);
-  reset(g.stars); meet(id, g.hearts); at(from);
+  reset(g.stars); meet(id, g.hearts);
+  const [from, to] = inTownFrom(id, false);
+  at(from);
   assert.ok(guests.may(id) || VISITORS[id].off, `${id} may come when everything is earned`);
   at(to - 0.5); assert.ok(guests.may(id), `${id} is still there just before closing`);
   at(to); assert.ok(!guests.may(id), `${id} is gone at closing time`);
@@ -49,10 +53,14 @@ for (const [id, g] of Object.entries(GUESTS)) {
 }
 assert.ok(!guests.may('nobody'), 'unknown id');
 
-// 2b. Other hours at one job (`at`): there and nowhere else, and only once the visitor is earned.
-for (const [id, g] of Object.entries(GUESTS)) for (const [place, [from, to]] of Object.entries(g.at || {})) {
-  const come = () => guests.forShift(place).includes(id);
+// 2b. An hour at the Noodle Bar (`noodle` in data/timetables.js): there and nowhere else, and only once the visitor is earned.
+for (const [id, g] of Object.entries(GUESTS)) {
+  const place = 'noodle_bar', come = () => guests.forShift(place).includes(id);
   reset(g.stars); meet(id, g.hearts);
+  const hours = inTownFrom(id, true);
+  assert.equal(!!hours, id === 'smg4');
+  if (!hours) continue;
+  const [from, to] = hours.map((h) => h * 60);
   at(from / 60); assert.ok(come() && !guests.may(id) && !guests.forShift('bakery').includes(id), `${id} comes to ${place}, not to the rest of town`);
   at(to / 60 - 0.5); assert.ok(come(), `${id} stays until closing`);
   at(to / 60); assert.ok(!come(), `${id} is gone at closing`);

@@ -25,6 +25,8 @@ import { startShift } from './shift.js';
 import { openReel } from './reel.js';
 import { iconHtml } from './icon.js';
 import { VISITORS } from '../data/visitors.js';
+import { WHERE_TEXT } from '../data/timetables.js';
+import { whereabouts } from '../systems/whereabouts.js';
 
 // What each dock `act` opens.
 const ACTS = {
@@ -58,7 +60,7 @@ const ACTS = {
 function friendGame() {
   const who = Object.keys(VISITORS).find((id) => VISITORS[id].den?.zone === state.place), room = scenes.room();
   if (room?.visitors.list[who]) room.visitors.tap(who, true);
-  else toast(`${VISITORS[who].name} is out right now. Try again later ✨`, 2200);
+  else if (whereabouts.about(who)) toast(WHERE_TEXT.playOut(VISITORS[who].name, whereabouts.gone(who), whereabouts.time(whereabouts.next(who, state.place)?.from ?? 0)), 2600);
 }
 
 function goHome() {

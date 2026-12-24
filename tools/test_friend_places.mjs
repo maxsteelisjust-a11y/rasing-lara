@@ -6,6 +6,7 @@ globalThis.Phaser = { Scene: class {} };
 const { state, freshState, replaceState } = await import('../src/core/state.js');
 const { places } = await import('../src/systems/places.js');
 const { friends } = await import('../src/systems/friends.js');
+const { whereabouts } = await import('../src/systems/whereabouts.js');
 const { guests } = await import('../src/systems/guests.js');
 const { bigScenes } = await import('../src/systems/bigScenes.js');
 const { bloopers } = await import('../src/systems/bloopers.js');
@@ -41,15 +42,15 @@ for (const [who, place] of Object.entries(PLACES)) {
   assert.ok(!Object.values(ZONES).some((o) => Object.values(o.exits || {}).some((e) => e.to === place)), 'no walking way in');
   // 4. Pictures small enough for an entry-level phone.
   for (const img of [z.day, z.night]) { const f = new URL(`../assets/${img}.webp`, import.meta.url); assert.ok(existsSync(f) && statSync(f).size < 450e3, `${img} is under 450 KB`); }
-  // 5. The friend is there most of the day, never while in town; their park hours did not change.
+  // 5. The friend is there a good part of the day, never while in town, and still comes to the park.
   let home = 0, clash = 0;
   for (let m = 0; m < 1440; m += 10) { state.clock.minutes = m; const here = friends.here(who, place); if (here) home++; if (here && guests.may(who)) clash++; }
   assert.equal(clash, 0); assert.ok(home >= 90, `${who} is home ${home / 6} hours`);
-  state.clock.minutes = v.hours[0]; assert.ok(friends.here(who, 'park'));
+  state.clock.minutes = 0; state.clock.minutes = whereabouts.next(who, 'park').from; assert.ok(friends.here(who, 'park') && !friends.here(who, place));
 }
 // 6. What moved: Gojo's 8-heart scene and the duet, Lara Live once the studio is open (before that the park, as always), the longer throw.
 assert.equal(BIG_SCENES.gojo_quiet.place, 'gojo_academy'); assert.equal(BIG_SCENES.vox_duet.place, 'lara_live');
-reset(); meet('gojo', VISITORS.gojo.quests.length, 85); state.clock.minutes = 720;
+reset(); meet('gojo', VISITORS.gojo.quests.length, 85); state.clock.minutes = 0; state.clock.minutes = whereabouts.next('gojo', 'gojo_academy').from;
 assert.deepEqual(bigScenes.here('gojo_academy'), ['gojo_quiet']); assert.deepEqual(bigScenes.here('park'), []);
 reset(); meet('vox', 0); assert.equal(stageOf('vox'), null);
 meet('vox', VISITORS.vox.quests.length); assert.equal(stageOf('vox').zone, 'lara_live'); assert.equal(stageOf('gojo'), null); assert.equal(stageOf('mahito'), null);

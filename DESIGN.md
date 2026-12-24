@@ -232,7 +232,7 @@ The town is where Lara gets a job, a wardrobe and a goose problem: **Lara's Bake
 the **Curio Shop** gives dig finds a use. Later updates are new recipes, stock and jobs, never a new system.
 - **Opens** on game day 3 with Sit / Wait / Paw level 1. The park sign is always there: "Town. Dogs must know Sit. Geese banned."
 - **Nobody appears before they are earned** (TOWN_PLAN §4): one rule, `systems/guests.js` + `data/guests.js` (met, hearts, bakery
-  stars, town hours that never meet their park or circus hours, at most 2 in a shift). A line naming a friend waits until they are met.
+  stars, their hour in town, at most 2 in a shift). A line naming a friend waits until they are met.
 - **Customers** are parody townsfolk: the card characters who are not visitors, not animals (TOWN_PLAN "Parody town").
 - **Built (T1):** the street (bakery, Bow Shop, the shuttered third shop, the park path on the right), Pierrot's scene, his quest 1
   (find 4 flyers), the guest rule. The shops opened with T3 (`systems/bowShop.js`, `curio.js`).
@@ -403,7 +403,7 @@ painted into the shell, so anything can be changed, moved or made interactive.
   room has its own accent so walking between rooms feels pretty, not samey: bedroom = blush/rose,
   living = cream/lilac, kitchen = warm cream + sage + butter yellow, bathroom = soft aqua-lilac. Never wash
   the house out to one colour.
-- **Bedroom slots:** bed (den/cage-bed, must blend), carpet/rug, food bowl, water bowl, toy basket, wall art,
+- **Bedroom slots:** bed (den/cage-bed, must blend), carpet/rug, food bowl, water bowl, toy basket,
   lamp. Each slot starts with 3 variants to swap between (see §4.8 for how more unlock).
 - **Toy basket (interactive):** holds the toys the player owns. Lara sometimes walks over and pulls out her
   current favourite toy on her own and plays with it. Tapping the basket opens the **toy sheet**: pick a toy

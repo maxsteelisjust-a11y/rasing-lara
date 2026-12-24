@@ -1,0 +1,72 @@
+// Where every friend is through the day (rules: systems/whereabouts.js; walking about in the park and in town: scenes/strolls.js; test: tools/test_whereabouts.mjs).
+// PLANS = the day plans, one a game day for everybody together, in turn: the days differ a little, and nobody is ever in each other's way.
+// TIMETABLES: per friend and plan the blocks of a day, [from hour, where, or]:
+//   own = their own place (`den` in data/visitors.js) | park | town | noodle (in town, and a guest at the Noodle Bar only) | away (out of sight: AWAY has the words).
+//   or = where they are instead while their own place is still shut to Lara, or while they may not come to town yet (data/guests.js). Without it: at home.
+// SEASON_TIMES = one timetable for every day of a season, in place of the plans.
+// Keep to this (the test looks): never more than MOST friends in one place, whatever is open yet; everyone met can be found every day; town in the bakery's hours for whoever shops there.
+export const PLANS = ['a', 'b', 'c'];
+export const MOST = 3;
+
+export const TIMETABLES = {
+  gojo: {
+    a: [[0, 'own'], [9, 'park'], [13, 'own'], [16, 'park'], [19, 'town'], [21, 'own']],
+    b: [[0, 'own'], [10, 'park'], [14, 'own'], [17, 'park'], [19, 'town'], [21, 'own']],
+    c: [[0, 'own'], [9, 'park'], [12, 'own'], [15, 'park'], [19, 'town'], [21, 'own']],
+  },
+  vox: {   // a longer show in the park until the studio is open
+    a: [[0, 'own'], [10, 'park'], [14, 'own', 'park'], [16, 'own'], [18, 'town'], [21, 'own']],
+    b: [[0, 'own'], [10, 'park'], [14, 'own', 'park'], [15, 'own'], [18, 'town'], [21, 'own']],
+    c: [[0, 'own'], [11, 'park'], [15, 'own'], [18, 'town'], [21, 'own']],
+  },
+  smg4: {   // dinner at the Noodle Bar once the filming is done
+    a: [[0, 'own'], [9, 'town'], [11, 'own'], [13, 'park'], [17, 'own'], [20, 'noodle'], [21, 'own']],
+    b: [[0, 'own'], [9, 'town'], [11, 'own'], [14, 'park'], [18, 'own'], [20, 'noodle'], [21, 'own']],
+    c: [[0, 'own'], [9, 'town'], [11, 'own'], [13, 'park'], [17, 'own'], [20, 'noodle'], [21, 'own']],
+  },
+  mahito: {   // own = the park, by his burrow; at night he is down in it
+    a: [[0, 'away'], [6, 'own'], [9, 'town'], [13, 'own'], [19, 'away']],
+    b: [[0, 'away'], [7, 'own'], [10, 'town'], [13, 'own'], [19, 'away']],
+    c: [[0, 'away'], [6, 'own'], [9, 'town'], [12, 'own'], [19, 'away']],
+  },
+  pierrot: {   // own = the empty Stage, where he practises
+    a: [[0, 'away'], [8, 'town'], [12, 'own'], [17, 'park'], [22, 'away']],
+    b: [[0, 'away'], [8, 'town'], [12, 'own'], [18, 'park'], [22, 'away']],
+    c: [[0, 'away'], [8, 'town'], [12, 'own'], [17, 'park'], [22, 'away']],
+  },
+  pomni: {
+    a: [[0, 'own'], [12, 'town'], [16, 'own']],
+    b: [[0, 'own'], [8, 'park'], [10, 'own'], [12, 'town'], [16, 'own']],
+    c: [[0, 'own'], [12, 'town'], [16, 'own']],
+  },
+  jax: {
+    a: [[0, 'own'], [12, 'town'], [16, 'own']],
+    b: [[0, 'own'], [8, 'park'], [10, 'own'], [12, 'town'], [16, 'own']],
+    c: [[0, 'own'], [9, 'park'], [11, 'own'], [12, 'town'], [16, 'own']],
+  },
+  // Never in town. Until the mountain is open the park is where to find them, in the evening.
+  grinch: {
+    a: [[0, 'own'], [20, 'park'], [22, 'own', 'park']],
+    b: [[0, 'own'], [20, 'own', 'park']],
+    c: [[0, 'own'], [20, 'own', 'park'], [21, 'park'], [22, 'own', 'park']],
+  },
+};
+TIMETABLES.max = TIMETABLES.grinch;   // where one is, the other is
+
+export const SEASON_TIMES = {
+  christmas: { grinch: [[0, 'own'], [19, 'park']], max: [[0, 'own'], [19, 'park']] },
+};
+
+/** What a friend who is out of sight is doing, for the note on the door. */
+export const AWAY = { mahito: 'down in his burrow', pierrot: 'asleep backstage' };
+
+// Words: the note on a friend's door (scenes/doorNote.js), the Friends page, the Map.
+export const WHERE_TEXT = {
+  now: (place, until) => `📍 ${place} until ${until}`,
+  next: (place, from) => `${place} from ${from}`,
+  house: '🏠 At Lara’s house',
+  out: { park: 'in the park', town: 'in town', house: 'at Lara’s house', home: 'at home' },
+  note: (names, many, where) => `${names} ${many ? 'are' : 'is'} ${where}`,
+  back: (time) => `Back at ${time === '00:00' ? 'midnight' : time}`,
+  playOut: (name, where, time) => `${name} is ${where}. Back at ${time} ✨`,
+};

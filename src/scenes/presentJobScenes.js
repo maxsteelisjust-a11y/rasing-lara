@@ -25,10 +25,10 @@ export function jobMarks(ms) {
 
 const busy = (ms) => ms.running || ms.room.brain.sleeping;
 
-/** One present: the creep-up, the gag, into the sack, and the Grinch is proud. */
-export async function playTake(ms, id) {
+/** One present: the creep-up, the gag, into the sack, and the Grinch is proud. spot = where that friend stands. */
+export async function playTake(ms, id, spot = null) {
   if (busy(ms) || !presentJob.can(id)) return;
-  await ms.stage(`job:${id}`, { who: id, steps: presentJob.steps(id, ms.room.place) }, async () => {
+  await ms.stage(`job:${id}`, { who: id, steps: presentJob.steps(id, ms.room.place, spot) }, async () => {
     const r = presentJob.take(id);
     if (!r) return;
     toast(T.taken(r.n, r.of), 2400);

@@ -10,7 +10,7 @@ import { friends } from '../systems/friends.js';
 import { meetings } from '../systems/meetings.js';
 import { presentJob } from '../systems/presentJob.js';
 import { JOB_TEXT } from '../data/presentJob.js';
-import { homeOf } from '../systems/stands.js';
+import { whereabouts } from '../systems/whereabouts.js';
 import { visitNow, atHome } from '../systems/atHome.js';
 import { VISIT_TEXT } from '../data/visits.js';
 import { places } from '../systems/places.js';
@@ -20,7 +20,6 @@ import { partyCard } from './partyNews.js';
 import { battleButton, battleTaps } from './battlePage.js';
 
 const face = (v, mood) => (v.head && info(`${v.head}_${mood}`) ? `${v.head}_${mood}` : v.portrait);   // dialogue head, else the portrait
-const time = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 /** Their next quest is held back by a scene still to be seen (quest `after`). */
 const waits = (v, f) => { const after = v.quests?.[f.quest]?.after; return !!after && (meetings.isAgain(after) || !meetings.isDone(after)); };
@@ -34,15 +33,14 @@ function bigScene(id) {
 export function friendsPage(el) {
   el.innerHTML = `<h3>💌 Lara’s friends</h3>${liveEntries(VISITORS).map(([id, v]) => {
     const f = friends.of(id), h = friends.hearts(id), q = friends.quest(id), qs = friends.questState(id);
-    const { zone, hours } = homeOf(id), where = `${ROOMS[zone]?.name || zone} · ${time(hours[0])}–${time(hours[1])}`;
     const starts = f.met && f.from > state.clock.day ? '<p>Visits from tomorrow ✨</p>' : '';
-    if (!f.met) return `<div class="scrap friend unmet${v.locked ? ' locked' : ''}"><img src="${url(face(v, 'neutral'))}" alt=""><div><h3>${v.locked ? '???' : v.name}</h3><p>Not met yet</p><p class="hint">${meetings.hintFor(id) || `Comes to the ${where}`}</p></div></div>`;
+    if (!f.met) return `<div class="scrap friend unmet${v.locked ? ' locked' : ''}"><img src="${url(face(v, 'neutral'))}" alt=""><div><h3>${v.locked ? '???' : v.name}</h3><p>Not met yet</p><p class="hint">${meetings.hintFor(id) || `Comes to the ${ROOMS[v.zone].name}`}</p></div></div>`;
     const loves = Object.entries(f.given).filter(([, k]) => k === 'liked').map(([food]) => FOODS[food]?.name).filter(Boolean);
     return `<div class="scrap friend"><img src="${url(face(v, 'happy'))}" alt="">
       <div><h3>${v.name}</h3>
         <p class="hearts">${'♥'.repeat(h)}<s>${'♥'.repeat(FRIENDSHIP.max - h)}</s> <small>${h}/${FRIENDSHIP.max}</small></p>
         <i class="bar"><u style="width:${Math.round(friends.toNext(id) * 100)}%"></u></i>
-        <p>${atHome(id) ? VISIT_TEXT.page(ROOMS[visitNow().room].name) : where}</p>${v.den && zone !== v.den.zone && places.open(v.den.zone) ? `<p>At home: ${ROOMS[v.den.zone].name} (Map)</p>` : ''}${starts}
+        ${atHome(id) ? `<p>${VISIT_TEXT.page(ROOMS[visitNow().room].name)}</p>` : starts ? '' : `<p>${whereabouts.words(id)}</p>`}${v.den && v.den.zone !== v.zone && places.open(v.den.zone) ? `<p>At home: ${ROOMS[v.den.zone].name} (Map)</p>` : ''}${starts}
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
         ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>`
           : `<p class="quest">📜 ${waits(v, f) ? meetings.hintFor(id) : friends.held(id) || 'All quests done for now ✨'}</p>`}

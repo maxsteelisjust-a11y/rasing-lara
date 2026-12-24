@@ -10,7 +10,8 @@ import { VISITORS, heartsOf } from '../data/visitors.js';
 import { ECONOMY } from '../data/economy.js';
 import { friends } from './friends.js';
 import { atHome } from './atHome.js';
-import { guests, questDone } from './guests.js';
+import { questDone } from './guests.js';
+import { HOUSE } from '../data/rooms.js';
 import { wallet } from './wallet.js';
 
 const closeIds = Object.values(CLOSE_QUESTS).map((q) => q.id);
@@ -33,10 +34,10 @@ export const bigScenes = {
   place(id) { return BIG_SCENES[id].place || VISITORS[BIG_SCENES[id].who].zone; },
   /** The scene this friend can play today, or null. */
   due(who) { return this.spent() ? null : this.owed(who); },
-  /** The ones that can start in this place right now: the friend stands there, or (with a `mark`) is not in town. */
+  /** The ones that can start in this place right now: the friend is there, or (a `mark` at Lara's house) can come by. */
   here(place) {
     return Object.keys(state.friends).map((who) => this.due(who)).filter(Boolean)
-      .filter((id) => this.place(id) === place && (BIG_SCENES[id].mark ? !guests.may(BIG_SCENES[id].who) && !atHome(BIG_SCENES[id].who) : friends.here(BIG_SCENES[id].who, place)));
+      .filter((id) => this.place(id) === place && (friends.here(BIG_SCENES[id].who, place) || (HOUSE.includes(place) && !!BIG_SCENES[id].mark && !atHome(BIG_SCENES[id].who))));
   },
   /** Is anybody waiting to play one today? (the What next? guide) */
   any() { return Object.keys(state.friends).some((who) => this.due(who)); },

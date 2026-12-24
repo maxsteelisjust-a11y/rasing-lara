@@ -5,7 +5,7 @@ import { url } from '../core/assets.js';
 import { bowShop } from '../systems/bowShop.js';
 import { curio } from '../systems/curio.js';
 import { wallet } from '../systems/wallet.js';
-import { GUESTS } from '../data/guests.js';
+import { whereabouts } from '../systems/whereabouts.js';
 import { SHOP_TEXT } from '../data/shops.js';
 import { openSheet } from './sheet.js';
 import { openCurio } from './curioSheet.js';
@@ -13,9 +13,8 @@ import { addNote } from './notes.js';
 import { toast } from './toast.js';
 
 const B = SHOP_TEXT.bow;
-export const clockText = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 /** "Back 9:00 to 13:00" for a visitor's town hours. */
-export const awayText = (id) => SHOP_TEXT.away(...GUESTS[id].hours.map(clockText));
+export const awayText = (id) => { const s = whereabouts.next(id, 'town'); return SHOP_TEXT.away(whereabouts.time(s.from), whereabouts.time(s.to)); };
 
 export const pic = (img) => `<img src="${url(img)}" alt="" draggable="false">`;
 

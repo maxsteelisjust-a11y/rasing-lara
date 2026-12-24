@@ -14,6 +14,7 @@ import { friends } from './friends.js';
 import { places } from './places.js';
 import { seasons } from './seasons.js';
 import { wallet } from './wallet.js';
+import { whereabouts } from './whereabouts.js';
 
 const E = ECONOMY.presentJob, SEASON = 'christmas', GANG = ['grinch', 'max'];
 const gives = (table, when) => Object.keys(table).filter((id) => (table[id].job || table[id].unlock?.job) === when);
@@ -74,10 +75,10 @@ export const presentJob = {
   },
 
   // ---- words ----
-  /** "Gojo (Park, 9–19), Pomni (Tent Gate, 17–22) and 2 more" */
+  /** "Gojo (Park, until 13:00), Pomni (Moonlit Circus, from 16:00) and 2 more" */
   who(most = 3) {
-    const left = this.left(), hours = (v) => v.hours.map((m) => m / 60).join('–');
-    const words = left.slice(0, most).map((id) => (id === 'baker' ? (this.bakerPlace() === 'town' ? BAKER.name : 'the town path in the park') : `${VISITORS[id].name} (${ROOMS[VISITORS[id].zone].name}, ${hours(VISITORS[id])})`));
+    const left = this.left();
+    const words = left.slice(0, most).map((id) => (id === 'baker' ? (this.bakerPlace() === 'town' ? BAKER.name : 'the town path in the park') : `${VISITORS[id].name} (${whereabouts.brief(id)})`));
     return words.join(', ') + (left.length > most ? ` and ${left.length - most} more` : '');
   },
   names(most = 4) { const left = this.left().map((id) => VISITORS[id]?.name || 'the bakery'); return left.slice(0, most).join(', ') + (left.length > most ? ', and more' : ''); },
@@ -85,10 +86,10 @@ export const presentJob = {
   ask() { return (JOB_TEXT.ask[this.stage()] || []).map((l) => l.replace('{who}', this.names())); },
 
   // ---- scenes, for exactly the friends she has ----
-  /** The steps of one job where that friend stands: spot [x, y], floor and depth of the place. */
-  steps(id, place) {
+  /** The steps of one job where that friend stands right now: their spot [x, y] in the place. */
+  steps(id, place, stood = null) {
     const n = state.job.got.length, proud = { say: 'grinch', lines: [PROUD[Math.min(n, PROUD.length - 1)]] }, room = ROOMS[place];
-    const spot = id === 'baker' ? BAKER.spots[place] : [VISITORS[id], VISITORS[id].den].find((s) => s?.zone === place).spot;
+    const spot = id === 'baker' ? BAKER.spots[place] : stood || VISITORS[id].den.spot;
     const at = this.placer(spot, room), boss = at([420, 60]);
     const enter = [{ actor: 'grinch', sprite: 'sneak', at: boss, fx: 'landing_poof', flip: boss[0] < spot[0] }, proud, { leave: 'grinch', fx: 'landing_poof' }];
     if (id === 'baker') return [{ actor: 'present', at: spot, tint: BAKER.tint }, { walk: [spot[0] + 90, spot[1] + 20] }, { lara: 'sniff', ms: 900, line: 'Sniff… bread!' }, { paper: BAKER.note, button: BAKER.take }, { bag: 'present' }, { lara: 'happy', ms: 500 }, ...enter];

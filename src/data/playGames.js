@@ -20,7 +20,7 @@ function string(...pts) {
   return out;
 }
 
-const MAHITO = [280, 720], BY_MAHITO = [410, 780];
+const MAHITO = [450, 900], BY_MAHITO = [338, 930];   // beside his burrow
 const he = (name) => ({ sprite: { actor: 'mahito', name } });
 
 export const PLAY_GAMES = {
@@ -46,9 +46,9 @@ export const PLAY_GAMES = {
     ends: [
       { id: 'sock', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { lara: 'sniff', ms: 800, line: 'Sniff… sniff!' }, { mime: 'mahito', show: '🧵 ➡️ 🧦', ms: 1700 }, he('wave'), { lara: 'happy', ms: 700, line: 'Daddy’s sock!' }],
         last: '[happy] Your Daddy’s sock. Such a loud little soul.' },
-      { id: 'goose', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { actor: 'goose', sprite: 'honk', at: [575, 800] }, { shout: 'HONK.', sub: '[it was holding the other end]', ms: 1600 }, he('surprised'), { sprite: { actor: 'goose', name: 'waddle' } }, { leave: 'goose', to: [790, 820] }],
+      { id: 'goose', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { actor: 'goose', sprite: 'honk', at: [590, 905] }, { shout: 'HONK.', sub: '[it was holding the other end]', ms: 1600 }, he('surprised'), { sprite: { actor: 'goose', name: 'waddle' } }, { leave: 'goose', to: [790, 820] }],
         last: '[happy] Hee hee. The goose. I would NOT pull that again.' },
-      { id: 'himself', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { lara: 'sniff', ms: 800, line: 'Sniff?' }, { walk: [385, 770] }, { mime: 'mahito', show: '🧵 ➡️ ❓', ms: 1500 }, he('surprised'), { lara: 'happy', ms: 700, line: 'Found you!' }],
+      { id: 'himself', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { lara: 'sniff', ms: 800, line: 'Sniff?' }, { walk: [360, 922] }, { mime: 'mahito', show: '🧵 ➡️ ❓', ms: 1500 }, he('surprised'), { lara: 'happy', ms: 700, line: 'Found you!' }],
         last: '[surprised] It’s tied to ME? Who did that? …Don’t look at it.' },
     ],
   },

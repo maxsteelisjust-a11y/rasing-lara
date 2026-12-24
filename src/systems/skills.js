@@ -1,14 +1,9 @@
 // Skills (data/skills.js): each skill's level and XP in the save, XP from training (capped at the tier top until the
-// skill's Cup is won, data/cups.js), skill gates ({ skill, level } in data/zones.js) and starting a training session at the park mat.
+// skill's Cup is won, data/cups.js), and skill gates ({ skill, level } in data/zones.js). A training session itself: ui/training.js.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
-import { needs } from './needs.js';
-import { startMinigame } from '../minigames/engine.js';
 import { SKILLS, XP, TRAIN } from '../data/skills.js';
 import { skillCap } from '../data/cups.js';
-import { NEEDS } from '../data/needs.js';
-
-const words = (gain) => Object.entries(gain).filter(([, v]) => v > 0).map(([k, v]) => `+${v} ${NEEDS[k]?.label || k}`).join(' · ');
 
 export const skills = {
   of(id) { return state.skills[id] || { level: 0, xp: 0 }; },
@@ -37,28 +32,4 @@ export const skills = {
   needText(gate) { if (gate.later && SKILLS[gate.skill]?.soon) return gate.later; return `Lara needs ${SKILLS[gate.skill]?.short || gate.skill} ${gate.level} 🐾`; },
 
   canTrain() { return state.lara.needs.energy >= TRAIN.energyMin; },
-
-  /** Play the skill's minigame at her level (harder as she grows); stars give bonus XP. Returns false if it can't start. */
-  train(id, onEnd) {
-    const def = SKILLS[id];
-    if (!def?.game) return false;
-    const xpFor = (stars) => XP.base + (XP.stars[stars] || 0);
-    let done = false;
-    const finish = (stars) => {
-      if (done) return;
-      done = true;
-      const ups = this.addXp(id, xpFor(stars));
-      for (const [k, v] of Object.entries(TRAIN.gain)) needs.add(k, v);
-      onEnd?.({ stars, ups, level: this.level(id) });
-      bus.emit('train:done', { id });
-      bus.emit('save:now');
-    };
-    const started = startMinigame(def.game, {
-      level: Math.max(1, this.level(id)),
-      rewards: (stars) => [`${def.icon} ${def.name} +${xpFor(stars)} XP`, words(TRAIN.gain)].filter(Boolean),
-      onDone: ({ stars }) => finish(stars),
-    });
-    if (started) { const off = bus.on('minigame:closed', (outcome) => { off(); if (!outcome) finish(1); }); }
-    return started;
-  },
 };

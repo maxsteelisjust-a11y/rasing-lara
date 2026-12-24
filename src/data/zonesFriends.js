@@ -21,6 +21,7 @@ export const FRIEND_ZONES = {
       { x: 215, y: 1140, poses: ['sniff'] },                // the glowing crack in the path
       { x: 570, y: 1180, poses: ['sniff', 'idle'] },        // the flowers
     ],
+    note: { at: [360, 740] },
     exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
   },
   lara_live: {
@@ -41,6 +42,7 @@ export const FRIEND_ZONES = {
       { x: 580, y: 930, poses: ['look', 'happy'] },         // the mirror
       { x: 330, y: 1150, poses: ['bow', 'idle'] },
     ],
+    note: { at: [360, 700] },
     exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
   },
   glitch_studio: {
@@ -61,6 +63,7 @@ export const FRIEND_ZONES = {
       { x: 170, y: 960, poses: ['sniff'] },                 // the lamp's warm spot
       { x: 380, y: 1160, poses: ['idle', 'happy'] },
     ],
+    note: { at: [360, 700] },
     exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
   },
 
@@ -85,6 +88,7 @@ export const FRIEND_ZONES = {
       { x: 400, y: 1220, poses: ['happy', 'bow'] },         // fresh snow
     ],
     entries: { grinch_den: { start: [355, 850], to: [360, 960] } },
+    note: { at: [566, 660], of: 'grinch_den' },
     exits: {
       den:  { to: 'grinch_den', door: { x: 355, y: 660, w: 200, h: 240 }, spot: [355, 850], sign: [355, 590], label: '🚪 Den' },
       down: { to: 'park', sign: [360, 1330], spot: [360, 1390], label: '⌂ Park' },
@@ -109,6 +113,7 @@ export const FRIEND_ZONES = {
       { x: 360, y: 1150, poses: ['idle', 'happy'] },        // the round rug
     ],
     entries: { grinch_ledge: { start: [360, 1480], to: [360, 1280] } },
+    note: { at: [360, 700] },
     exits: { down: { to: 'grinch_ledge', sign: [360, 1330], spot: [360, 1400], label: '⌂ Outside' } },
   },
 };

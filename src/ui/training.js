@@ -3,8 +3,11 @@
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
-import { SKILLS } from '../data/skills.js';
+import { SKILLS, XP, TRAIN } from '../data/skills.js';
+import { NEEDS } from '../data/needs.js';
+import { needs } from '../systems/needs.js';
 import { skills } from '../systems/skills.js';
+import { startMinigame } from '../minigames/engine.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 
@@ -55,5 +58,28 @@ function toMat(id) {
   if (!skills.canTrain()) { room.lara.say('Too sleepy to train… 💤'); return; }
   const mat = room.props.spot(MAT);
   const p = mat ? room.clampToFloor({ x: mat.x, y: mat.y }) : room.homePoint();   // a flat mat's spot is its middle
-  room.brain.setPlan([{ walk: p }, { pose: 'happy', ms: 500, call: () => skills.train(id) }, { pose: 'idle', ms: 3000 }]);
+  room.brain.setPlan([{ walk: p }, { pose: 'happy', ms: 500, call: () => train(id) }, { pose: 'idle', ms: 3000 }]);
+}
+
+const words = (gain) => Object.entries(gain).filter(([, v]) => v > 0).map(([k, v]) => `+${v} ${NEEDS[k]?.label || k}`).join(' · ');
+
+/** The skill's minigame at her level (harder as she grows); stars give bonus XP, leaving early counts as one star. */
+function train(id) {
+  const def = SKILLS[id], xpFor = (stars) => XP.base + (XP.stars[stars] || 0);
+  if (!def?.game) return;
+  let done = false;
+  const finish = (stars) => {
+    if (done) return;
+    done = true;
+    skills.addXp(id, xpFor(stars));
+    for (const [k, v] of Object.entries(TRAIN.gain)) needs.add(k, v);
+    bus.emit('train:done', { id });
+    bus.emit('save:now');
+  };
+  const started = startMinigame(def.game, {
+    level: Math.max(1, skills.level(id)),
+    rewards: (stars) => [`${def.icon} ${def.name} +${xpFor(stars)} XP`, words(TRAIN.gain)].filter(Boolean),
+    onDone: ({ stars }) => finish(stars),
+  });
+  if (started) { const off = bus.on('minigame:closed', (outcome) => { off(); if (!outcome) finish(1); }); }
 }

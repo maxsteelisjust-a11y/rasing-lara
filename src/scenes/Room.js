@@ -19,6 +19,7 @@ import { RoomBowls } from './roomBowls.js';
 import { NeedBubble } from './needBubble.js';
 import { DigSpots, DIG_IMAGES } from './digSpots.js';
 import { Visitors, visitorImages } from './visitors.js';
+import { DoorNote } from './doorNote.js';
 import { RoomVisit } from './roomVisit.js';
 import { MeetingScenes } from './meetingScene.js';
 import { QuestItems, itemImages } from './questItems.js';
@@ -84,6 +85,8 @@ export class RoomScene extends Phaser.Scene {
     this.visitors = new Visitors(this);
     this.meetings = new MeetingScenes(this);
     this.questItems = new QuestItems(this);
+    this.visitors.sync();
+    this.doorNote = new DoorNote(this);
     this.shop = new ShopFloor(this);
     this.townSigns = new TownSigns(this);
     this.noodleLantern = new NoodleLantern(this);

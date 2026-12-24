@@ -11,7 +11,7 @@ const has = {
   place: (id) => places.open(id),   // the circus approaches open with the Tent Gate
   friend: (f) => heartsOf(state.friends[f.id]?.points || 0) >= f.hearts,   // only looks: friends.of() would start a record
   quest: (id) => Object.keys(VISITORS).some((who) => questDone(who, id)),
-  asked: questAsked,
+  asked: (id) => questAsked(id),
   day: (d) => state.clock.day >= d,
   skill: (s) => skills.meets(s),
   stars: (n) => state.bakery.stars >= n,

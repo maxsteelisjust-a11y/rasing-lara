@@ -13,6 +13,7 @@ import { JOB_TEXT } from '../data/presentJob.js';
 import { playGame, stageOf } from '../systems/playShow.js';
 import { notices } from '../systems/notices.js';
 import { atHome } from '../systems/atHome.js';
+import { whereabouts } from '../systems/whereabouts.js';
 import { presents } from '../systems/presents.js';
 import { PRESENT_TEXT } from '../data/presents.js';
 import { VISITORS, FRIENDSHIP, MOODS } from '../data/visitors.js';
@@ -146,11 +147,11 @@ async function talk(id, play = false) {
     if (pool !== 'greet') room?.visitors.pose(id, pool, 2600);
     if (!first) await say([(pool === 'greet' && notices.line(id)) || friends.line(id, pool)], MOODS[pool]);
     for (;;) {
-      const home = atHome(id), qs = friends.questState(id), q = home && qs === 'ready' && friends.quest(id).found ? null : friends.quest(id);   // at Lara's house: a quest that ends in a scene waits for its own place
+      const home = atHome(id), qs = friends.questState(id), q = friends.fits(id) ? friends.quest(id) : null, at = stageOf(id);   // a quest that ends in a scene waits for its own place
       const options = [
         { id: 'chat', label: '💬 Chat', off: friends.of(id).talkDay === state.clock.day },
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
-        v.play && !(home && v.play.kind !== 'orb') && { id: 'play', label: `${v.play.icon} ${v.play.label}`, off: !friends.canPlay(id) },
+        v.play && (v.play.kind === 'orb' || (!home && (at || [v.zone, v.den?.zone].includes(state.place)))) && { id: 'play', label: `${v.play.icon} ${v.play.label}`, off: !friends.canPlay(id) },
         id === 'smg4' && state.place === v.den.zone && { id: 'reel', label: '🎞️ Blooper reel' },
         id === 'grinch' && presentJob.ask().length && { id: 'job', label: JOB_TEXT.label },
         battles.ids().includes(id) && battleOption(id),
@@ -186,10 +187,10 @@ async function talk(id, play = false) {
       }
       if (pick === 'play') {
         if (!friends.canPlay(id)) { await say([friends.line(id, 'playAgain')], MOODS.playAgain); continue; }
-        const at = stageOf(id);
-        if (at && state.place !== at.zone && friends.here(id, at.zone)) {   // their game has its own place now (and they are in): off they go, and it starts there
+        if (at && state.place !== at.zone) {   // their game has its own place now: off they go together, and it starts there
           await say([at.words], MOODS.playStart);
           closePanel();
+          whereabouts.takeAlong(id, at.zone);
           scenes.goThen(at.zone, () => scenes.room()?.visitors.tap(id, true));
           return;
         }

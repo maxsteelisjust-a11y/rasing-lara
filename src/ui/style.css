@@ -225,3 +225,9 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 @keyframes splatSlide{to{transform:rotate(var(--r)) translateY(170px) scaleY(1.25);opacity:0}}
 @keyframes digpulse{50%{transform:translateX(-50%) scale(1.06)}}
 .item.room.on{box-shadow:0 0 0 2px #f2a9c8,0 0 14px #ffd6ec}.item.room.on i{opacity:1;font-weight:700;animation:herepulse 1.6s ease-in-out infinite}@keyframes herepulse{50%{transform:scale(1.08)}}
+/* Who is where on the Map: small faces in the corner of a place, a "!" on whoever has something to ask. */
+.item.room{position:relative}
+.item.room .faces{position:absolute;top:-7px;right:-4px;display:flex}
+.item.room .face{position:relative;width:30px;height:30px;margin-left:-9px;border-radius:50%;border:2px solid #f2a9c8;background:#fff7fb;box-shadow:0 2px 5px #a3527840;display:block}
+.item.room .face img{width:100%;height:100%;border-radius:50%;object-fit:contain;display:block}
+.item.room .face.asks::after{content:'!';position:absolute;top:-6px;right:-5px;width:15px;height:15px;border-radius:50%;background:#e8679a;color:#fff;font-size:11px;font-weight:800;line-height:15px;text-align:center}

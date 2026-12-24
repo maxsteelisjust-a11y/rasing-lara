@@ -6,8 +6,10 @@ import { ECONOMY } from '../data/economy.js';
 import { GUESTS } from '../data/guests.js';
 import { VISITORS, heartsOf } from '../data/visitors.js';
 import { guests } from './guests.js';
+import { whereabouts } from './whereabouts.js';
 
 const E = ECONOMY.acts;
+const CIRCUS = ['circus_gate', 'circus_stage'];
 const FRESH = () => ({ day: 0, today: 0, friendDay: 0, best: ACTS.juggle.levels.map(() => 0) });
 
 export const acts = {
@@ -22,8 +24,8 @@ export const acts = {
     const hearts = heartsOf(f.points), stars = guests.stars();
     return [{ met: hearts >= rule.hearts, text: T.hearts(rule.hearts, VISITORS[who].name, hearts) }, { met: stars >= rule.stars, text: T.stars(rule.stars, stars) }];
   },
-  /** Nobody is in two places: during their hours in town the friend can't be on the stage. Returns the hour they are back, or null. */
-  away(id) { const { who } = ACTS[id]; return guests.may(who) ? `${GUESTS[who].hours[1] / 60}:00` : null; },
+  /** Nobody is in two places: only while the friend is at the circus can they be on the stage. Returns the hour they are back, or null. */
+  away(id) { const { who } = ACTS[id], back = whereabouts.next(who, ...CIRCUS); return !back || back.from > state.clock.minutes ? whereabouts.time(back?.from ?? 0) : null; },
 
   left(id) { const a = this.of(id); return Math.max(0, E.perDay - (a.day === state.clock.day ? a.today : 0)); },
   tired: () => state.lara.needs.energy < E.energyMin,

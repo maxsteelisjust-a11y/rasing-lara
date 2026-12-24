@@ -243,9 +243,6 @@ for (const [id, v] of Object.entries(VISITORS)) if (TOWN.includes(v.zone)) err(`
 for (const [id, g] of Object.entries(GUESTS)) {
   const v = VISITORS[id];
   if (!v) { err(`guest "${id}" is not a visitor`); continue; }
-  if (!(g.hours[0] < g.hours[1])) err(`guest ${id}: town hours are backwards`);
-  for (const h of [g.hours, ...Object.values(g.at || {})]) if (h[0] < v.hours[1] && v.hours[0] < h[1]) err(`guest ${id}: town hours overlap their ${v.zone} hours (they would be in two places)`);
-  for (const place of Object.keys(g.at || {})) if (!JOBS[place]) err(`guest ${id}: hours at "${place}", which is not a job`);
 }
 if (GUESTS_PER_SHIFT !== 2) err('at most 2 visitors may come in one shift');
 replaceState(freshState());
@@ -344,6 +341,8 @@ for (const [id, e] of liveEntries(GROUP_EVENTS)) {
     if (who === 'max' && !DOG.test(l)) err(`${from}: Max only barks: "${l}"`);
     leaks(from, who, [l]);
   };
+  for (const [id, lines] of Object.entries((await load('src/data/strolls.js')).WORDS)) for (const l of lines) check(`words on a walk`, id, l);   // walks in the park and in town
+  for (const [i, chat] of (await load('src/data/strolls.js')).CHATS.entries()) for (const [who, l] of chat) check(`chat ${i + 1}`, who, chat.reduce((t, [other]) => (other === who ? t : t.replaceAll(VISITORS[other].name, 'friend')), l));   // they may name each other: both are there
   for (const [id, d] of liveEntries(VISITS)) {
     point(`visit ${id}`, 'visitor', VISITORS, id);
     if (!ROOMS[d.room]?.floor || !WAYS_IN[d.room]) err(`visit ${id}: no way into the room "${d.room}"`);
@@ -441,7 +440,7 @@ for (const [id, b] of Object.entries(BLOOPERS)) {
   leaks(`blooper ${id}`, 'smg4', [b.text]);
 }
 for (const [id, p] of Object.entries(PLAY_GAMES)) if (p.place) { point(`play game ${id}`, 'place', ZONES, p.place.zone, true); art(`play game ${id}`, p.place.back || p.place.picture); if (wordCount(p.place.words) > 12) err(`play game ${id}: over 12 words: "${p.place.words}"`); }
-for (const [vid, v] of Object.entries(VISITORS)) if (v.den) { point(`visitor ${vid}`, 'den', ZONES, v.den.zone, true); const o = ZONES[v.den.zone]?.opens, way = o?.place ? ZONES[o.place]?.opens : o; if (!way?.quest && !way?.asked) err(`visitor ${vid}: their own place must open with a quest`); if (v.den.moves && !Object.values(VISITORS).some((o) => o.quests?.some((q) => q.id === v.den.moves))) err(`visitor ${vid}: moves house with "${v.den.moves}", which is no quest`); }
+for (const [vid, v] of Object.entries(VISITORS)) if (v.den) { point(`visitor ${vid}`, 'den', ZONES, v.den.zone, true); const o = ZONES[v.den.zone]?.opens, way = o?.place ? ZONES[o.place]?.opens : o; if (way && !way.quest && !way.asked && !way.friend) err(`visitor ${vid}: their own place must open with a quest or a friendship`); if (!v.den.spot && !ZONES[v.den.zone]?.stroll) err(`visitor ${vid}: no spot in their own place, and nobody walks about there`); }
 for (const [zid, z] of Object.entries(ZONES)) for (const want of [z.opens?.quest, z.opens?.asked].filter(Boolean)) if (!Object.values(VISITORS).some((v) => v.quests?.some((q) => q.id === want))) err(`zone ${zid} opens with "${want}", which is no quest`);
 for (const [zid, z] of Object.entries(ROOMS)) { if (z.ambient?.snow && !ZONES[zid]) err(`${zid}: it never snows indoors`); for (const w of z.walls || []) art(`room ${zid} wall`, w.img); }
 // The friends' own games (data/playGames.js): known mechanics, pictures, short lines that leak nobody, an ending for every result.
@@ -619,10 +618,8 @@ for (const job of [BAKERY, NOODLE_BAR]) {
 const { layoutProblems, decorateOptions } = await load('src/core/layout.js');
 const { seasons } = await load('src/systems/seasons.js');
 const { SEASONS } = await load('src/data/seasons.js');
-for (const day of [new Date(2026, 5, 1), new Date(2026, SEASONS.christmas.from[0] - 1, SEASONS.christmas.from[1])]) for (const place of Object.keys(ROOMS)) {   // an ordinary day, and Christmas (the Grinch and Max stand elsewhere)
+for (const day of [new Date(2026, 5, 1), new Date(2026, SEASONS.christmas.from[0] - 1, SEASONS.christmas.from[1])]) for (const place of Object.keys(ROOMS)) {   // an ordinary day, and Christmas (other furniture)
   seasons.today = () => day;
-  // somebody who moves house only stands there once they have asked her: look at their new home as it is then (every other place as before)
-  for (const [vid, v] of Object.entries(VISITORS)) { const at = v.quests?.findIndex((q) => q.id === v.den?.moves) ?? -1; if (at >= 0) state.friends[vid] = { quest: at, questOn: v.den.zone === place }; }
   const base = layoutProblems(manifest, place);
   for (const p of base) err(p);
   // every Decorate option, one slot at a time: only what that option newly breaks is reported

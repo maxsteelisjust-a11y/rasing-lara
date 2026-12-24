@@ -116,7 +116,7 @@ export const JOBS = {
 
 export const BAKER = {
   name: 'the bakery window', tint: 0xf3d3b0,
-  spots: { town: [250, 800], park: [150, 800] },   // park = beside the town path, only while the town is still shut
+  spots: { town: [250, 800], park: [75, 960] },   // park = beside the town path, only while the town is still shut
   note: ['Take it. It’s bread.', '—B.'],
   take: '🎁 Take it',
   home: ['The bread was for you two anyway.', '—B.'],   // read out at the end when it was in the sack
