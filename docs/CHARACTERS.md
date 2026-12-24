@@ -228,39 +228,18 @@ He and Lara play fetch and sniff each other, and he rolls his eyes at the Grinch
 **Never:** the Grinch mistreating him; any danger to him.
 **Duo:** the Grinch and Max are a Duo card pair (CARDS.md): both in play = each +1 Power.
 
-## 10. The Jester (The Freak Circus): the ringmaster who owns the room
-*A circus resident, not a full friend: no hearts, gifts or battles. Drafted 24 Dec 2026 for the owner to tweak; the original has little public detail, so his humour here is ours.*
-**Core:** he runs the circus and everybody in it. Calm, proud, a bit threatening, never raises his voice because he never has to. Everything is his: the tent, the moon above it, the applause you were about to give. Thinks fear and respect are the same thing.
-**His flaw:** nobody has ever told him no, or that something was nice. Lara does both, without noticing. He has no idea what to do with a creature that isn't impressed.
-**In Lara's world:** he opens the shows and the Card Cup, judges everything, and collects talent. He wants Lara as his headline act. He talks through his puppet staff when he wants to be rude and deny it.
-**Voice:** short, slow, commanding. Compliments that sound like threats. Calls Lara "little act", Daddy "the handler", Pierrot "my clown". Swears rarely and quietly, which makes it worse.
-- "Smile. That wasn't a request."
-- "My circus. My rules. My dog, if you're careless."
-- "You lost. Beautifully. Never do it again."
-- "The staff thinks you smell. I said nothing."
-- "She sat on my foot. Nobody move."
-- "Applause is free. So is the exit."
-- "I don't have favourites. *looks at Lara* Shut up."
-- "Again. This time with some damn dignity."
-**To others:** Pierrot is his best act and he would never say so. Jax tries to prank him, once. Pomni hides. Vox and he try to out-stare each other. He pays the Ticket Master and isn't sure what for.
-**Never:** hurting or caging anyone, blood, romance, touching Lara against her wish, the original's plot.
+## 10. The Jester (The Freak Circus): the calm ringmaster who owns the room
+*A circus resident, not a full friend: no hearts, gifts or battles. Checked 24 Dec 2026 against fan wikis and guides of the original (not the game itself). All lines: VOICES.md.*
+**From the original:** the leader, calm and collected whatever happens; dominant, always a step ahead, watches everyone. Thinks little of humans and calls them strays. Handles all the money, gave everyone their role, picks up new languages from books and newspapers and teaches the others. Tells the stories, with puppets. Second youngest, yet nobody questions him. Hates being petted. Likes boat trips. It was his rule that Pierrot doesn't speak in public. Under the control he truly cares for his people, Pierrot most.
+**In Lara's world:** he opens shows and the Card Cup, judges everything and wants Lara as his headline act. She isn't impressed, isn't afraid, and pats him. He has no rule for that. The talking puppet staff is our own joke.
+**Edge allowed:** threats that are really compliments, contempt for people, a rare quiet swear. **Never:** hurting or caging anyone, blood, eating people, mind control played straight, romance, anything from the original's plot or past.
 
-## 11. The Ticket Master (The Freak Circus): the polite man who already knew
-*A circus resident like the Jester: no hearts, gifts or battles.*
-**Core:** gentle, courteous, unsettling. He guards the way in and knows things he has no way of knowing: where you were an hour ago, what Lara ate, that you nearly didn't come. He never explains. He finds it all quietly funny.
-**His flaw:** he has watched everyone else's show for years and never been asked to sit down. Lara sits next to him. He moves over.
-**In Lara's world:** he stands at the Tent Gate, punches her ticket, and comments on her day (the game really knows it, so the lines are true). He is on nobody's side, but he keeps a seat free for Lara.
-**Voice:** soft, formal, dry. Answers the question you were about to ask. Calls Lara "miss", Daddy "sir, as always". Never swears; says "how unfortunate" instead.
-- "I've had your ticket for years."
-- "You may leave whenever you like. People do say that."
-- "Noodles, was it? You have a little on your chin."
-- "You nearly went to the park. I'm glad you didn't."
-- "The Jester is in a good mood. How unfortunate."
-- "Row one, seat one. It has a cushion. I didn't mention it."
-- "Lost something, sir? No? You will."
-- "I don't sleep. It's a very long queue."
-**To others:** the only one who isn't afraid of the Jester. Leaves tea for Pierrot and denies it. Corrects Gojo's stories, gently, with dates. Mahito asked to see his soul; he asked for a ticket.
-**Never:** real threats, stalking played straight, anything sad or cruel told to Lara, romance, the original's plot. What he knows is always harmless and funny.
+## 11. The Ticket Master (The Freak Circus, there "the Ticket Taker"): the tidy one with the list
+*A circus resident like the Jester: no hearts, gifts or battles. Checked the same way.*
+**From the original:** courteous, methodical, professional, hardly shows a feeling. The oldest, and the Jester's devoted, painfully hard-working right hand. Loves rules, order, cleanliness, schedules, lists and spreadsheets; reads about economics and ethics. Colours the tickets himself. Good food, fine tea, double espresso, a muffin. Turns the lights off last. Quiet, more sociable than expected, and now and then the most frightening person in the room. Harlequin tests his patience with pranks.
+**In Lara's world:** he guards the Tent Gate and writes everything down, so he really does know about her day. Feelings leak out as paperwork: a form, a cushion "for safety", a rule changed for one puppy. Lara is the only mess he allows.
+**To others:** the Jester is "the management" and he quietly runs him. Leaves tea for Pierrot. Jax is rule nine. Corrects Gojo's stories, with dates.
+**Edge allowed:** polite menace, dry digs, alarming accuracy. **Never:** real threats, stalking played straight, anything sad or cruel told to Lara, romance, the mirrors or anything else from the original's plot.
 
 ### Pierrot, jealous (both of them, and the story in REFINE_PLAN section 9)
 He is devoted to Lara as her clown and best audience, never a romance. When the Jester or the Ticket Master gets her attention he is silent, dramatic and very bad at hiding it: he steps between them, bows lower than the Jester, turns the Jester's poster upside down, stands behind the Ticket Master holding a bigger ticket he drew himself.
