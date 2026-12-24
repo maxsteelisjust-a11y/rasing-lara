@@ -1,6 +1,6 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting for Claude right now:** nothing.
+**Waiting for Claude right now:** `cards_set_2/` (nine owner-approved card pictures, README included).
 
 **Processed 24 Dec 2026 (Claude):** `bedroom_revamp/` and `bathroom_revamp/` → `rooms/bedroom_day|night`, `rooms/bathroom_day|night`, copied as they were. The tub's foam (`furniture/bathroom_tub_foam_day|night`) is drawn by code. Sources removed.
 

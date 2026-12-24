@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude (director chat) · Card pictures, set 2, staged
+Did: nine owner-approved card pictures in `assets/incoming/cards_set_2/` with a README (seven new cards, new art for Gojo's Legendary and the Goose, the old Gojo picture moves to a new Common). Resized to 512x512. No game code changed.
+For Claude: a separate task, after part 13 of the night plan. Balance is yours, the ideas are the owner's.
+
 ## 2026-12-24 · Claude · Night plan, part 8: every quest
 Did: played all 34 quests of the eight friends and their sixteen 8 and 10 heart scenes by taps, closing the game in between. Fixed what broke (the list is in docs/NIGHT_PLAN.md under "Decisions"): a duck under the picnic basket, a little scene in the wrong place, Pierrot's invitation while Lara already stood on the Stage, hours in hints. A quest that ends somewhere else now says where.
 Tested: new tools/test_quests.mjs, all plain Node tests, content checker; at Christmas and in a normal month, at 360x820.
