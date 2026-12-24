@@ -15,6 +15,7 @@ const v11 = {
 };
 
 const PACKS = { day: 0, today: 0, opened: 0, done: false };
+const UNUSED = { day: 0, today: 0 };
 const AUTO = [0, 1, 2].map(() => ({ auto: true, cards: [] }));
 
 const animals = { meadow_bunny: 2, fluttery_butterfly: 1, little_hedgehog: 2, pond_duckling: 1, garden_mouse: 2, cheeky_fox: 2, wise_owl: 1, starlight_stag: 1, happy_hop: 2, gojo: 1 };
@@ -149,12 +150,12 @@ test(async (boot, page) => {
   // A v20 save (test duels only) gets decks and an empty battle record; a v21 one keeps its own, and broken parts are repaired.
   const v20 = await boot({ ...v11, version: 20, settings: { duelMat: 'hotel' }, cards: { owned: { tari: 2 }, seen: [], pity: 2, starter: true } });
   assert.equal(v20.version, NOW, 'v20 upgraded');
-  assert.deepEqual([v20.duels, v20.cards.decks, v20.cards.owned, v20.settings.duelMat], [{ lesson: false, foes: {} }, AUTO, { tari: 2 }, 'hotel'], 'lesson waiting, auto decks, cards and mat kept');
+  assert.deepEqual([v20.duels, v20.cards.decks, v20.cards.owned, v20.settings.duelMat], [{ lesson: false, foes: {}, cards: UNUSED }, AUTO, { tari: 2 }, 'hotel'], 'lesson waiting, auto decks, cards and mat kept');
   const v21 = await boot({ ...v11, version: 21, cards: { owned: { tari: 2, gojo: 1 }, seen: [], pity: 0, starter: true, decks: [AUTO[0], mine, AUTO[0]], deck: 1, hero: 'moon' }, duels: { lesson: true, foes: { gojo } } });
-  assert.deepEqual([v21.cards.decks[1], v21.cards.deck, v21.cards.hero, v21.duels], [mine, 1, 'moon', { lesson: true, foes: { gojo } }], 'decks and wins kept');
+  assert.deepEqual([v21.cards.decks[1], v21.cards.deck, v21.cards.hero, v21.duels], [mine, 1, 'moon', { lesson: true, foes: { gojo }, cards: UNUSED }], 'decks and wins kept');
   const torn = await boot({ ...v11, version: 21, cards: { owned: {}, seen: [], pity: 0, starter: true, decks: [{ auto: false, cards: ['nope', 'tari'] }, 'x'], deck: 7, hero: 'nope' }, duels: { lesson: 'yes', foes: { gojo: { best: 9, wins: 'x', losses: -1 }, nobody: { wins: 3 } } } });
   assert.deepEqual([torn.cards.decks, torn.cards.deck, torn.cards.hero], [[{ auto: false, cards: ['tari'] }, AUTO[0], AUTO[0]], 0, 'cuddle'], 'decks repaired');
-  assert.deepEqual(torn.duels, { lesson: false, foes: { gojo: { best: 3, wins: 0, losses: 0, winDay: 0, loseDay: 0 } } }, 'battle record repaired');
+  assert.deepEqual(torn.duels, { lesson: false, foes: { gojo: { best: 3, wins: 0, losses: 0, winDay: 0, loseDay: 0 } }, cards: UNUSED }, 'battle record repaired');
 });
 
 test(async (boot, page) => {
@@ -349,6 +350,14 @@ test(async (boot, page) => {
   assert.deepEqual(broken.help, { cards: { hold: 1 }, poor: {}, tips: {} }, 'broken help numbers go');
 });
 
+test(async (boot) => {
+  // v47: every battle step beaten before gives its choice of three cards, once; the old choices stay; broken numbers and choices go.
+  const v46 = await boot({ ...v11, version: 46, cards: { owned: { tari: 3 }, picks: [{ why: 'promise', ids: ['caine'] }] }, duels: { lesson: true, foes: { gojo: { ...met, best: 2, wins: 5 } } } });
+  assert.deepEqual([v46.version, v46.cards.picks.map((p) => [p.why, p.who, p.step, p.ids.length]), v46.duels.cards, v46.duels.foes.gojo.best, v46.cards.owned], [NOW, [['promise', undefined, undefined, 1], ['step', 'gojo', 0, 3], ['step', 'gojo', 1, 3]], { day: 0, today: 0 }, 2, { tari: 3 }]);
+  const broken = await boot({ ...v11, version: NOW, cards: { owned: {}, picks: ['x', { why: 'step', who: 'nobody', step: 0, ids: ['tari'] }, { why: 'step', who: 'gojo', step: 1, ids: ['toge', 'nope'] }] }, duels: { lesson: true, foes: {}, cards: { day: 'x' } } });
+  assert.deepEqual([broken.cards.picks, broken.duels.cards], [[{ why: 'step', who: 'gojo', step: 1, ids: ['toge'] }], { day: 0, today: 0 }]);
+});
+
 const { port, browser } = await startGames(), URL = `http://127.0.0.1:${port}`;
 const errors = [];
 async function worker() {
@@ -364,13 +373,14 @@ async function worker() {
     await page.waitForFunction(() => window.__lara?.scenes.room(), null, { timeout: 30000 });
     return page.evaluate(() => JSON.parse(JSON.stringify(window.__lara.state)));
   };
-  while (tests.length) await tests.shift()(boot, page);
+  while (tests.length) await tests.shift()(boot, page).catch((e) => errors.push(e.stack.split('\n    at async')[0]));
   await own.close();
 }
 try {
   await Promise.all([1, 2, 3, 4].map(worker));
-  assert.deepEqual(errors, [], 'no console errors');
-  console.log('Save migration test passed');
+  for (const e of errors) console.log(`✗ ${e}`);
+  console.log(errors.length ? `${errors.length} problems` : 'Save migration test passed');
+  process.exitCode = errors.length ? 1 : 0;
 } finally {
   await closeGames();
 }

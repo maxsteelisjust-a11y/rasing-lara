@@ -3,6 +3,7 @@
 // STEPS: beating one opens the next, and Daddy may always pick an easier one again (a Starter Deck manages step 1, the later ones ask for better cards).
 // hearts = their own Hearts per step, for a foe whose deck is so strong that the usual ones would be unfair. Goal with a small collection (12 finds): Clever is won
 // about half the time or better, Tricky 1 in 4 or better, for everybody.
+// prizes = per step the three cards Daddy chooses one from when it is beaten for the first time: Commons, Rares, then the item of their world or an Epic (systems/battleCards.js).
 // pal = a second visitor who fights beside them and joins in the talking (they have no battle of their own), name = what the two are called on the table.
 // What they say in a battle is in data/banter.js, what a win gives in economy.js `duels`, which table mat it wins in data/duels.js MATS.
 // A new visitor needs one entry here and one in banter.js. tools/test_duel.mjs plays them all and prints how hard each one is.
@@ -25,18 +26,26 @@ export const foeName = (id) => FOES[id]?.name || VISITORS[id].name;
 
 export const FOES = {
   // Jujutsu Kaisen
-  gojo:    { power: 'moon', hearts: [10, 14, 15], cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'panda', 'panda', 'gojo', 'happy_hop', 'gojo_blindfold'] },
-  mahito:  { power: 'cuddle', hearts: [10, 12, 14], cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'toge', 'panda', 'mahito', 'happy_hop', 'cosy_bow'] },
+  gojo:    { power: 'moon', hearts: [10, 14, 15], cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'panda', 'panda', 'gojo', 'happy_hop', 'gojo_blindfold'],
+    prizes: [['yuji', 'megumi', 'happy_hop'], ['toge', 'panda', 'tickle_time'], ['gojo_blindfold', 'wishing_star', 'vaggie']] },
+  mahito:  { power: 'cuddle', hearts: [10, 12, 14], cards: ['yuji', 'yuji', 'megumi', 'megumi', 'toge', 'toge', 'panda', 'mahito', 'happy_hop', 'cosy_bow'],
+    prizes: [['yuji', 'megumi', 'cosy_bow'], ['toge', 'panda', 'golden_collar'], ['gojo_blindfold', 'wishing_star', 'vaggie']] },
   // Hazbin Hotel
-  vox:     { power: 'cuddle', cards: ['niffty', 'niffty', 'charlie', 'vaggie', 'husk', 'husk', 'alastor', 'vox', 'cosy_bow', 'alastor_microphone'] },
+  vox:     { power: 'cuddle', cards: ['niffty', 'niffty', 'charlie', 'vaggie', 'husk', 'husk', 'alastor', 'vox', 'cosy_bow', 'alastor_microphone'],
+    prizes: [['niffty', 'cosy_bow', 'warm_cuddle'], ['charlie', 'husk', 'golden_collar'], ['alastor_microphone', 'alastor', 'vaggie']] },
   // The Amazing Digital Circus. Pierrot has no cards of his own world, so he borrows the ringmaster and hands out presents.
-  pomni:   { power: 'cuddle', cards: ['gangle', 'gangle', 'ragatha', 'ragatha', 'kinger', 'kinger', 'pomni', 'jax', 'warm_cuddle', 'gangle_comedy_mask'] },
-  jax:     { power: 'cuddle', cards: ['gangle', 'gangle', 'zooble', 'zooble', 'ragatha', 'jax', 'pomni', 'tickle_time', 'tickle_time', 'gangle_comedy_mask'] },
-  pierrot: { power: 'cuddle', hearts: [10, 14, 15], cards: ['gangle', 'gangle', 'ragatha', 'kinger', 'zooble', 'caine', 'pierrot', 'cosy_bow', 'gangle_comedy_mask', 'jingle_bell'] },
+  pomni:   { power: 'cuddle', cards: ['gangle', 'gangle', 'ragatha', 'ragatha', 'kinger', 'kinger', 'pomni', 'jax', 'warm_cuddle', 'gangle_comedy_mask'],
+    prizes: [['gangle', 'kinger', 'warm_cuddle'], ['zooble', 'tickle_time', 'golden_collar'], ['gangle_comedy_mask', 'caine', 'wishing_star']] },
+  jax:     { power: 'cuddle', cards: ['gangle', 'gangle', 'zooble', 'zooble', 'ragatha', 'jax', 'pomni', 'tickle_time', 'tickle_time', 'gangle_comedy_mask'],
+    prizes: [['gangle', 'ragatha', 'kinger'], ['zooble', 'tickle_time', 'meggy'], ['gangle_comedy_mask', 'caine', 'vaggie']] },
+  pierrot: { power: 'cuddle', hearts: [10, 14, 15], cards: ['gangle', 'gangle', 'ragatha', 'kinger', 'zooble', 'caine', 'pierrot', 'cosy_bow', 'gangle_comedy_mask', 'jingle_bell'],
+    prizes: [['ragatha', 'kinger', 'jingle_bell'], ['zooble', 'charlie', 'tickle_time'], ['gangle_comedy_mask', 'caine', 'wishing_star']] },
   // SMG4
-  smg4:    { power: 'cuddle', cards: ['tari', 'tari', 'luigi', 'luigi', 'meggy', 'meggy', 'smg4', 'happy_hop', 'happy_hop', 'smg4_blue_cap'] },
+  smg4:    { power: 'cuddle', cards: ['tari', 'tari', 'luigi', 'luigi', 'meggy', 'meggy', 'smg4', 'happy_hop', 'happy_hop', 'smg4_blue_cap'],
+    prizes: [['tari', 'luigi', 'happy_hop'], ['meggy', 'tickle_time', 'golden_collar'], ['smg4_blue_cap', 'wishing_star', 'caine']] },
   // The Grinch and Max fight as one. They have no other cards of their own world, so the rest is "borrowed", from everybody. And the bell, because somebody had to confiscate it.
-  grinch:  { pal: 'max', name: 'The Grinch & Max', power: 'cuddle', hearts: [10, 14, 14], cards: ['tari', 'niffty', 'niffty', 'gangle', 'luigi', 'kinger', 'grinch', 'max', 'jingle_bell', 'cosy_bow'] },
+  grinch:  { pal: 'max', name: 'The Grinch & Max', power: 'cuddle', hearts: [10, 14, 14], cards: ['tari', 'niffty', 'niffty', 'gangle', 'luigi', 'kinger', 'grinch', 'max', 'jingle_bell', 'cosy_bow'],
+    prizes: [['niffty', 'luigi', 'jingle_bell'], ['meggy', 'charlie', 'toge'], ['alastor_microphone', 'smg4_blue_cap', 'wishing_star']] },
 };
 
 export const LESSON = {

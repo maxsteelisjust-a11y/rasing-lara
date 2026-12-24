@@ -11,6 +11,7 @@ import { FOE_HEARTS, LESSON, foeName } from '../data/duelFoes.js';
 import { headOf } from './duelTalk.js';
 import { closeSheet } from './sheet.js';
 import { signs } from './duel.js';
+import { openPicks, pickNotice } from './cardPick.js';
 
 /** Why not yet, in a few words. */
 export const blockedText = (id, why = battles.blocked(id)) => (why === 'hearts' ? MENU.blocked.hearts(friends.hearts(id), FOE_HEARTS) : MENU.blocked[why]);
@@ -31,9 +32,10 @@ export function battlePage(el) {
       ${mat ? `<span class="prize${battles.matWon(prize) ? ' won' : ''}"><img src="${url(mat.thumb)}" alt=""><small>${battles.matWon(prize) ? '✓ yours' : 'Win this mat'}</small></span>` : ''}
       ${why ? '' : battleButton(id, 'Battle')}</div>`;
   };
-  el.innerHTML = `${done ? '' : `<div class="scrap lesson"><h3>★ ${LESSON.title}</h3>${!battles.met(teacher) ? `<p>${MENU.noGojo}</p>` : `<p>${LESSON.note}</p>${battles.lessonOpen() ? battleButton(teacher, MENU.lesson) : `<p>${MENU.blocked.lessonSoon}</p>`}`}</div>`}
+  el.innerHTML = `${pickNotice()}${done ? '' : `<div class="scrap lesson"><h3>★ ${LESSON.title}</h3>${!battles.met(teacher) ? `<p>${MENU.noGojo}</p>` : `<p>${LESSON.note}</p>${battles.lessonOpen() ? battleButton(teacher, MENU.lesson) : `<p>${MENU.blocked.lessonSoon}</p>`}`}</div>`}
     <p class="hint">${signs(bonus ? MENU.care(bonus) : MENU.careLow(`${NEEDS[low].icon} ${NEEDS[low].label}`, battles.CARE))}</p>
     ${battles.ids().map(row).join('')}
     ${done ? `<p class="hint">Losing never costs anything. <button class="link" data-battle="lesson">Gojo’s lesson again</button></p>` : ''}`;
   battleTaps(el, 'cards');
+  el.querySelector('[data-pick]')?.addEventListener('click', () => openPicks().then(() => battlePage(el)));
 }

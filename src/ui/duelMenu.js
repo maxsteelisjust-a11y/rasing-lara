@@ -3,16 +3,20 @@
 //   openBattle(id) = a visitor · openLesson() = Gojo's guided first battle. Both resolve with the heart scenes reached (played by ui/visitorTalk.js).
 //   openTestDuel() = the Settings test: lent decks, three fixed opponents, every mat, no prizes; only the mat pick is saved.
 import { url } from '../core/assets.js';
+import { bus } from '../core/bus.js';
 import { state } from '../core/state.js';
 import { scenes } from '../core/scenes.js';
 import { battles } from '../systems/battles.js';
+import { battleCards } from '../systems/battleCards.js';
 import { decks, DECK_SLOTS } from '../systems/decks.js';
+import { prizes } from '../systems/prizes.js';
 import { VISITORS } from '../data/visitors.js';
 import { NEEDS } from '../data/needs.js';
 import { LEVELS, TEST_DUEL, TALK, CHEER, MENU, MATS } from '../data/duels.js';
 import { FOES, LESSON, foeName } from '../data/duelFoes.js';
 import { BANTER } from '../data/banter.js';
 import { bigNumbers, cardHtml, holdToSee } from './cardView.js';
+import { openPick } from './cardPick.js';
 import { deckPage } from './deckPage.js';
 import { headOf, pickOne, banter } from './duelTalk.js';
 import { playDuel, signs } from './duel.js';
@@ -38,7 +42,7 @@ function openTable(mat) {
   return t;
 }
 
-/** Show a page and wait for a button. html() is drawn again after every tap that on[act](value) handled; any other button ends the page with
+/** Show a page and wait for a button. html() is drawn again after every tap that on[act](value) handled (a promise: once it is done); any other button ends the page with
  *  { act, v }; ✕ ends it with null. */
 function page(t, html, on = {}) {
   const taps = new AbortController();
@@ -57,8 +61,8 @@ function page(t, html, on = {}) {
       if (!b || b.classList.contains('locked')) return;
       const { act, v } = b.dataset;
       if (!on[act]) return end({ act, v });
-      on[act](v);
-      draw();
+      const wait = on[act](v);
+      if (wait?.then) wait.then(draw); else draw();
     }, { signal: taps.signal });
   });
 }
@@ -75,6 +79,12 @@ function matRow(all) {
 }
 const deckFan = (cards) => `<div class="fan10">${cards.map((id) => `<div>${cardHtml(id, { mini: true })}</div>`).join('')}</div>`;
 
+/** What a win on this step brings: the three cards to choose from, or the cards of a rematch. */
+function prizeRow(id, step) {
+  if (battles.of(id).best <= step) return `<p class="matnote">${MENU.firstWin}</p><div class="prizes3">${battleCards.choices(id, step).map((c) => cardHtml(c, { mini: true })).join('')}</div>`;
+  return `<p class="matnote">${MENU.rematch(battleCards.left(), battles.of(id).winDay === state.clock.day)}</p>`;
+}
+
 /** Before a battle: resolves with the step to play, or null. */
 async function beforePage(t, id, step) {
   const v = VISITORS[id], line = banter(id, 'start');
@@ -82,6 +92,7 @@ async function beforePage(t, id, step) {
     const { low, bonus } = battles.care(), { cards, lent } = decks.forBattle();
     return `${says(headOf(v.head, 'happy'), v.name, line)}
       <h3>${MENU.level}</h3><div class="steps">${battles.steps(id).map((s) => button('step', `${'★'.repeat(s.i + 1)}<b>${LEVELS[s.level].label}</b>`, { v: s.i, cls: `${s.i === step ? 'on' : ''}${s.open ? '' : ' locked'}`, note: s.open ? `${s.hearts} 💗${s.beaten ? ' ✓' : ''}` : `🔒 ${MENU.stepLocked}` })).join('')}</div>
+      ${prizeRow(id, step)}
       <h3>${MENU.deck}</h3><div class="steps">${Array.from({ length: DECK_SLOTS }, (_, i) => button('deck', `<b>Deck ${i + 1}</b>`, { v: i, cls: i === state.cards.deck ? 'on' : '', note: MENU.deckNote(decks.list(i).length, decks.slot(i).auto, decks.forBattle(i).lent) })).join('')}</div>
       ${deckFan(cards)}${lent ? `<p class="matnote">${lent} lent by Daddy until Lara has ten of her own.</p>` : ''}
       ${button('edit', '✏️ Change cards', { cls: 'slim' })}
@@ -105,8 +116,8 @@ function editPage(t) {
 
 /** After a battle: resolves 'again' | 'next' | 'change', or null for done. */
 async function afterPage(t, { name, head, line = null, r, pay, next = null, note = '', again = null, change = true }) {
-  const gifts = [pay?.coins && MENU.coins(pay.coins), pay?.points && MENU.friend(name), pay?.step && `★ ${pay.step}`].filter(Boolean);
-  const mat = pay?.mat && MATS[pay.mat], praise = pickOne(CHEER[r.won ? 'win' : 'lose']);
+  const gifts = [pay?.coins && MENU.coins(pay.coins), pay?.points && MENU.friend(name), pay?.step && `★ ${pay.step}`, pay?.find && MENU.card].filter(Boolean);
+  const mat = pay?.mat && MATS[pay.mat], choose = () => prizes.waiting().includes(pay?.pick), praise = pickOne(CHEER[r.won ? 'win' : 'lose']);
   const html = () => `${img('cards/art_lara_hero', 'hero')}<h2>${r.won ? TALK.win : TALK.lose}</h2>
       <p><b class="dad">${CHEER.who}</b> ${praise}</p>
       ${line ? says(head, name, line) : ''}
@@ -114,10 +125,12 @@ async function afterPage(t, { name, head, line = null, r, pay, next = null, note
       ${gifts.length ? `<p class="gifts">${gifts.map((g) => `<span>${g}</span>`).join('')}</p>` : ''}
       ${mat ? `<div class="matwon">${img(mat.thumb)}<p><b>${MENU.matWon(mat.name)}</b></p>${state.settings.duelMat === pay.mat ? `<small>${MENU.matUsed}</small>` : button('mat', MENU.useMat, { v: pay.mat })}</div>` : ''}
       ${note ? `<p class="note">${note}</p>` : ''}
-      ${next ? button('next', next, { cls: 'go' }) : ''}
-      ${again === false ? '' : button('again', again || (r.won ? MENU.again : MENU.retry), { cls: next ? '' : 'go' })}
+      ${choose() ? button('pick', MENU.pick, { cls: 'go' }) : ''}
+      ${next ? button('next', next, { cls: choose() ? '' : 'go' }) : ''}
+      ${again === false ? '' : button('again', again || (r.won ? MENU.again : MENU.retry), { cls: next || choose() ? '' : 'go' })}
       ${change ? button('change', MENU.change) : ''}${button('done', MENU.done, { cls: again === false ? 'go' : '' })}`;
-  const pick = await page(t, html, { mat: (m) => { battles.setMat(m); t.lay(m); } });
+  if (pay?.find) bus.emit('finds:show', [pay.find]);
+  const pick = await page(t, html, { pick: () => openPick(pay.pick), mat: (m) => { battles.setMat(m); t.lay(m); } });
   return pick && pick.act !== 'done' ? pick.act : null;
 }
 

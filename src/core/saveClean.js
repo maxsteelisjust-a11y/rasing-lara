@@ -96,9 +96,11 @@ export function sanitize() {
   if (!isObj(c.packs)) c.packs = {};
   for (const k of ['day', 'today', 'opened']) c.packs[k] = Number.isFinite(c.packs[k]) ? Math.max(0, Math.floor(c.packs[k])) : 0;
   c.packs.done = c.packs.done === true;
-  c.picks = (Array.isArray(c.picks) ? c.picks : []).filter((p) => isObj(p) && Array.isArray(p.ids)).map((p) => ({ ...p, ids: p.ids.filter((id) => CARDS[id]) })).filter((p) => p.ids.length && PICK.why[p.why]);
+  c.picks = (Array.isArray(c.picks) ? c.picks : []).filter((p) => isObj(p) && Array.isArray(p.ids)).map((p) => ({ ...p, ids: p.ids.filter((id) => CARDS[id]) })).filter((p) => p.ids.length && PICK.why[p.why] && (!p.who || FOES[p.who]));
   if (!Object.hasOwn(POWERS, c.hero)) c.hero = 'cuddle';
   state.duels.lesson = state.duels.lesson === true;
+  if (!isObj(state.duels.cards)) state.duels.cards = {};
+  for (const k of ['day', 'today']) state.duels.cards[k] = Number.isFinite(state.duels.cards[k]) ? Math.max(0, Math.floor(state.duels.cards[k])) : 0;
   if (!isObj(state.duels.foes)) state.duels.foes = {};
   for (const [id, f] of Object.entries(state.duels.foes)) {
     if (!FOES[id] || !isObj(f)) { delete state.duels.foes[id]; continue; }

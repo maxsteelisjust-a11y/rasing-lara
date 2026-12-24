@@ -13,7 +13,7 @@ import { ECONOMY } from '../data/economy.js';
 import { PACK, SPARE } from '../data/reveals.js';
 import { toast } from './toast.js';
 import { cardHtml, openCard, holdToSee } from './cardView.js';
-import { openPick, pickNotice } from './cardPick.js';
+import { openPicks, pickNotice } from './cardPick.js';
 import { deckPage } from './deckPage.js';
 import { battlePage } from './battlePage.js';
 
@@ -75,7 +75,7 @@ function binderPage(el) {
     if (wasHeld()) return;
     const hit = (q) => e.target.closest(q);
     if (hit('[data-pack]')) { const pack = packs.buy(); if (pack) { hit('[data-pack]').disabled = true; bus.emit('finds:show', [pack]); } }
-    else if (hit('[data-pick]')) openPick().then(draw);
+    else if (hit('[data-pick]')) openPicks().then(draw);
     else if (hit('[data-trade]')) trade();
     else if (hit('[data-open]')?.dataset.open) open(hit('[data-open]').dataset.open);
   }, { signal: off.signal });

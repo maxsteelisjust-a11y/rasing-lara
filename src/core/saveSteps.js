@@ -4,6 +4,7 @@ import { TOYS } from '../data/toys.js';
 import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
+import { FOES } from '../data/duelFoes.js';
 
 // "Everything owned while testing" in the old steps below never means the town's later goods (`stock`), a friend's present or the Present Job's tree.
 const owned = (table) => Object.keys(table).filter((id) => !table[id].stock && !table[id].unlock?.visitor && !table[id].unlock?.job);
@@ -306,6 +307,14 @@ export const MIGRATIONS = {
       else if (Number.isFinite(d.daddy?.coins)) d.daddy.coins += 20;
     }
     d.version = 46;
+    return d;
+  },
+  // v46 -> v47: beating a step gives a card to choose. Every step beaten before gets its choice now, once (data/duelFoes.js `prizes`).
+  46: (d) => {
+    const won = Object.entries(d.duels?.foes || {}).flatMap(([who, f]) => (FOES[who]?.prizes || []).slice(0, Math.max(0, Math.floor(f?.best) || 0)).map((ids, step) => ({ why: 'step', ids: [...ids], who, step })));
+    if (won.length) (d.cards ||= {}).picks = [...(d.cards.picks || []), ...won];
+    if (d.duels) d.duels.cards = { day: 0, today: 0 };
+    d.version = 47;
     return d;
   },
 };

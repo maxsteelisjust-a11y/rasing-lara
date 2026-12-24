@@ -110,6 +110,8 @@ export const MENU = {
   care: (n) => `Lara is well looked after: +${n} 💗 to start`, careLow: (need, n) => `${need} is low. Look after her first for +${n} 💗`,
   start: 'Battle!', again: 'Rematch', retry: 'Try again', change: 'Change deck or level', done: 'Done', lesson: 'Start the lesson', skip: 'I know this, skip it',
   coins: (n) => `+${n} 🪙`, friend: (name) => `💗 Closer to ${name}`, step: (label) => `${label} beaten!`, next: (label) => `Next step: ${label}!`,
+  firstWin: 'First win here: choose one of these 🃏', pick: '🃏 Choose a card', card: '🃏 a card',
+  rematch: (left, won) => (won ? 'Won here today already. Another win gives a few coins.' : left ? 'The first win of the day may bring a card 🃏' : 'No more cards from rematches today. Wins still give coins.'),
   matWon: (name) => `New table mat: ${name}!`, useMat: 'Put it on the table', matUsed: 'On the table ✓',
   lessonDone: 'Lesson done! Friends with 2 hearts can be battled now.',
   blocked: {

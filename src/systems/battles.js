@@ -6,6 +6,7 @@ import { isOn, liveIds } from '../core/content.js';
 import { needs } from './needs.js';
 import { wallet } from './wallet.js';
 import { friends } from './friends.js';
+import { battleCards } from './battleCards.js';
 import { VISITORS } from '../data/visitors.js';
 import { FOES, FOE_HEARTS, LESSON, stepsOf } from '../data/duelFoes.js';
 import { LARA_HEARTS, MATS, POWERS } from '../data/duels.js';
@@ -46,10 +47,11 @@ export const battles = {
   /** The mat a win over this visitor gives (or gave). */
   prize(id) { return Object.keys(MATS).find((m) => MATS[m].win?.includes(id)) || null; },
 
-  /** A battle is over: pay it out at once. Returns { coins, points, step (first time beaten), mat (newly won), scenes (heart scenes reached) }. */
+  /** A battle is over: pay it out at once. Returns { coins, points, step (first time beaten), mat (newly won), scenes (heart scenes reached),
+   *  pick (a card to choose, systems/prizes.js), find (the card of a rematch) }. */
   finish(id, step, won) {
     const f = this.of(id), day = state.clock.day, prize = this.prize(id), had = prize && this.matWon(prize);
-    const out = { coins: 0, points: 0, step: false, mat: null, scenes: [] };
+    const out = { coins: 0, points: 0, step: false, mat: null, scenes: [], pick: null, find: null };
     if (won) {
       const today = f.winDay !== day;
       out.step = step >= f.best;
@@ -57,6 +59,8 @@ export const battles = {
       out.points = today ? PAY.points : 0;
       Object.assign(f, { wins: f.wins + 1, winDay: day, best: Math.max(f.best, step + 1) });
       if (prize && !had) out.mat = prize;
+      if (out.step) out.pick = battleCards.firstWin(id, step);
+      else if (today) out.find = battleCards.rematch(id);
       if (out.points) out.scenes = friends.addPoints(id, out.points);
     } else {
       out.coins = f.loseDay !== day ? PAY.lose : PAY.loseAgain;

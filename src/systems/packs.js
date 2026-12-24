@@ -1,5 +1,5 @@
 // Friend Packs (docs/CARDS.md §8): the only cards for sale, in the binder and at the Curio Shop with one shared limit. Three different cards out of the 18 `shop` cards (12 Commons, 6 Rares),
-// at least one of them Rare; a card she can still use in a deck comes far more often. When she has every copy a deck can use of all 18 they are sold out for good
+// about every second pack holds a Rare; a card she doesn't have yet comes more often. When she has every copy a deck can use of all 18 they are sold out for good
 // (state.cards.packs.done), whatever happens later. Price, odds and the day's limit = ECONOMY.packs. Opening one is shown by ui/cardReveal.js; the cards are already
 // Lara's when it starts, so closing the game half-way loses nothing.
 import { state } from '../core/state.js';
@@ -40,11 +40,10 @@ export const packs = {
     return { kind: 'pack', cards: got };
   },
 
-  /** Which cards come out: first the sure Rare, then the others by the odds of their rarity. */
+  /** Which cards come out: different ones, by the odds of their rarity. */
   roll() {
     const stock = this.stock(), per = (r) => stock.filter((id) => CARDS[id].rarity === r).length, out = [];
-    const draw = (list) => out.push(weighted(Object.fromEntries(list.filter((id) => !out.includes(id)).map((id) => [id, (P.odds[CARDS[id].rarity] / per(CARDS[id].rarity)) * (cards.wants(id) ? P.wanted : 1)]))));
-    draw(stock.filter((id) => CARDS[id].rarity === 'rare'));
+    const draw = (list) => out.push(weighted(Object.fromEntries(list.filter((id) => !out.includes(id)).map((id) => [id, (P.odds[CARDS[id].rarity] / per(CARDS[id].rarity)) * (cards.owns(id) ? 1 : P.wanted)]))));
     while (out.length < P.cards) draw(stock);
     return out.sort((a, b) => ORDER.indexOf(CARDS[a].rarity) - ORDER.indexOf(CARDS[b].rarity));
   },

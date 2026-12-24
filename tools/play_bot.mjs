@@ -107,7 +107,7 @@ export function robot(g, { patience = 90000 } = {}) {
       return { end: q('.du-end')?.disabled === false, label: q('.du-end')?.textContent, hint: q('.du-hint')?.disabled === false, sel: !!q('.du-card.sel'), power: q('.du-power')?.classList.contains('sel'),
         spot: q('.hinted[data-spot]')?.dataset.spot, glow: [...el.querySelectorAll('.glow[data-spot]')].map((n) => n.dataset.spot), stop: q('.du-end')?.classList.contains('glow') };
     });
-    if (s.panel) { const act = ['done', 'go', 'play'].find((a) => s.panel.includes(a)) || s.panel[0]; if (!act || !await tap(`.du-panel [data-act="${act}"]`)) await tap('.du-panel [data-x]'); return sleep(350); }
+    if (s.panel) { const act = ['pick', 'done', 'go', 'play'].find((a) => s.panel.includes(a)) || s.panel[0]; if (!act || !await tap(`.du-panel [data-act="${act}"]`)) await tap('.du-panel [data-x]'); return sleep(350); }
     if (!s.end) return sleep(150);
     if (!s.hint || s.stop) { await tap('.du-end'); return sleep(300); }                      // the first hand is kept, or nothing left to do
     if (s.spot || s.glow.length) await tap(`.duel [data-spot="${s.spot || s.glow[0]}"]`);
@@ -133,7 +133,7 @@ export function robot(g, { patience = 90000 } = {}) {
   }
   const STEP = {
     mini: async () => { const l = await look().catch(() => null); if (l) await PLAY[l.do](l); },
-    reveal: async () => { if (!await tap('.reveal:not(.out) [data-act="done"]')) await mouse.click(180, 640); await sleep(320); },
+    reveal: async () => { if (await tap('.reveal.pick:not(.out) [data-id]')) { await sleep(150); await tap('.reveal.pick:not(.out) [data-take]'); return sleep(400); } if (!await tap('.reveal:not(.out) [data-act="done"]')) await mouse.click(180, 640); await sleep(320); },
     talk, duel, shift,
     shiftEnd: async () => { await tap('.bk-end .hot'); await sleep(200); },
     note: async () => { if (!await tap('.bk-note .hot')) await tap('.bk-note button'); await sleep(200); },
@@ -143,11 +143,12 @@ export function robot(g, { patience = 90000 } = {}) {
     moving: () => sleep(120),
   };
 
-  /** Play on until nothing is on top of the room any more (and stays that way for a moment). Throws when that takes too long. */
-  async function settle({ answers = [], quiet = 700 } = {}) {
+  /** Play on until nothing is on top of the room any more (and stays that way for a moment), or until `until()` is true. Throws when that takes too long. */
+  async function settle({ answers = [], quiet = 700, until = null } = {}) {
     const t0 = Date.now(), left = [...answers];
     let free = 0;
     for (;;) {
+      if (until && await until()) return left;
       const now = await busy().catch(() => 'moving');
       if (now === 'free') { free ||= Date.now(); if (Date.now() - free >= quiet) return left; await sleep(100); continue; }
       free = 0;

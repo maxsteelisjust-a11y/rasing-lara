@@ -55,16 +55,18 @@ export const ECONOMY = {
     decoCoins: 40,
   },
 
-  // Friend Packs, in the binder and the Curio Shop (systems/packs.js): price, cards in a pack, packs a day, chances per card in % (one of the three is always a Rare), wanted = how many times
-  // more often a card comes that a deck could still use. A keen player has bought them empty in about three weeks (`node tools/test_cards.mjs` plays it out).
+  // Friend Packs, in the binder and the Curio Shop (systems/packs.js): price, cards in a pack, packs a day, chances per card in % (so about every second pack holds a Rare), wanted = how many times
+  // more often a card comes that she doesn't have yet. A keen player has them all in two to three weeks (`node tools/test_cards.mjs` plays it out).
   // What a spare copy is worth = RARITY.spare in data/cards.js.
-  packs: { price: 60, cards: 3, perDay: 1, odds: { common: 75, rare: 25 }, wanted: 2 },
+  packs: { price: 60, cards: 3, perDay: 1, odds: { common: 80, rare: 20 }, wanted: 2 },
 
   // Card battles with visitors (systems/battles.js). Small on purpose: the fun is the battle, the cards come from digs and friendship.
   // win = coins per step (gentle, clever, tricky) for the first win of the day against that visitor, plus `points` of friendship; later wins that day pay
   // `winAgain`. firstTime = once, for each step beaten for the first time. lose = the soft treat, once a day per visitor, then `loseAgain`.
   // lesson = winning Gojo's lesson the first time. gain = what a battle does for her needs. care = extra Hearts when none of her needs is low.
-  duels: { win: [8, 12, 16], winAgain: 3, firstTime: 15, points: 2, lose: 5, loseAgain: 1, lesson: 20, gain: { win: { fun: 8, affection: 3 }, lose: { affection: 6 } }, care: 2 },
+  duels: { win: [8, 12, 16], winAgain: 3, firstTime: 15, points: 2, lose: 5, loseAgain: 1, lesson: 20, gain: { win: { fun: 8, affection: 3 }, lose: { affection: 6 } }, care: 2,
+    // cards of a rematch: at most perDay a day (all friends together), only the first win of the day against a friend, chance = how often that gives one, odds per rarity in %
+    rematch: { perDay: 2, chance: 0.5, odds: { common: 70, rare: 30 } } },
 
   // The town's shops (systems/bowShop.js, curio.js). Item prices live with each item. shelf = what the Bow Shop shows a day (clothes or toys, and home pieces);
   // sell = what the Curio Shop pays for one spare find (seeds are never sold).

@@ -528,6 +528,15 @@ const legal = (from, list, size) => {
 };
 for (const [id] of liveEntries(VISITORS)) { if (!FOES[id] && !Object.values(FOES).some((f) => f.pal === id)) err(`visitor ${id} has no deck in data/duelFoes.js`); if (!BANTER[id]) err(`visitor ${id} has no lines in data/banter.js`); }
 for (const [id, f] of Object.entries(FOES)) { point('data/duelFoes.js', 'visitor', VISITORS, id); legal(`${id}'s battle deck`, f.cards, RULES.deck); if (!POWERS[f.power]) err(`${id}'s battle deck has unknown hero power "${f.power}"`); if (CARDS[id] && !f.cards.includes(id)) err(`${id}'s battle deck lacks their own card`); }
+for (const [id, f] of Object.entries(FOES)) {
+  const fits = [(c) => c.rarity === 'common', (c) => c.rarity === 'rare', (c) => c.rarity === 'epic' || (c.type === 'gift' && !c.shop)];   // step 3: an Epic or a world's famous thing
+  if (f.prizes?.length !== STEPS.length) err(`${id} needs three cards to choose from for each of the ${STEPS.length} battle steps (prizes in data/duelFoes.js)`);
+  for (const [i, ids] of (f.prizes || []).entries()) {
+    if (new Set(ids).size !== 3) err(`${id}'s prizes for step ${i + 1} must be three different cards`);
+    for (const c of ids) { point(`${id}'s prizes`, 'card', CARDS, c); if (CARDS[c] && !fits[Math.min(i, 2)](CARDS[c])) err(`${id}'s prize "${c}" does not fit step ${i + 1}`); }
+    if (!ids.some((c) => f.cards.includes(c)) && i < 1) err(`none of ${id}'s prizes for step ${i + 1} is in their own deck`);
+  }
+}
 for (const [id, f] of Object.entries(FOES)) if (f.pal) { point(`${id}'s battle`, 'visitor', VISITORS, f.pal); if (FOES[f.pal]) err(`${f.pal} fights beside ${id} and may not have a deck too`); if (!f.cards.includes(f.pal)) err(`${id}'s battle deck lacks ${f.pal}'s card`); }
 for (const l of [...Object.values(BANTER.max), ...Object.entries(VISITORS.max.lines).filter(([k]) => k !== 'away').map(([, l]) => l)].flat().concat(Object.values(VISITORS.max.hearts).flatMap((h) => h.lines))) if (!DOG.test(l.text ?? l)) err(`Max only barks: "${l.text ?? l}"`);
 for (const s of [...STEPS, LESSON]) if (!LEVELS[s.level]) err(`battle step has unknown level "${s.level}"`);

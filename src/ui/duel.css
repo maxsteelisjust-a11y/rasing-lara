@@ -115,6 +115,7 @@
 .du-panel .fan10{display:flex;padding:8px 0 2px}
 .du-panel .fan10 :is(.pw,.ht,.cost,.name){display:none!important}
 .du-panel .fan10>div{flex:none;width:19%}.du-panel .fan10>div+div{margin-left:-10%}
+.du-panel .prizes3{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;gap:8px;margin-bottom:4px}
 .du-panel .care{margin:8px 0 0;padding:6px 10px;border-radius:12px;background:#f4eef4;font-size:13px;font-weight:700}.du-panel .care.good{background:#ffe9ef}
 .du-foecard{display:flex;align-items:center;gap:10px;margin:0 34px 6px 0;text-align:left}
 .du-foecard>img{width:64px;height:64px;object-fit:contain;flex:none}
