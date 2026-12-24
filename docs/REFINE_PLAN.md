@@ -139,8 +139,25 @@ Old saves keep every card, copy, deck, mat and win. Art: up to four small trophi
 ## 9. The Jester and the Ticket Master (owner, 24 Dec 2026)
 They give the circus a boss, someone at the door and a story, and they make Pierrot jealous. The circus should feel like a place that is run by somebody and goes on when Lara isn't there. Art: `assets/incoming/circus_residents/`. Who they are: CHARACTERS.md sections 10 and 11. **All their lines are written in docs/VOICES.md (last three sections): use every one, then add more in the same voice.** **Residents, not friends:** no hearts, gifts, battles, house visits, town jobs or get-togethers, and nothing that counts friends counts them.
 
+**What is there already and must stay exactly as it is (owner)**
+Pierrot is the way into the circus, and the goose is how Lara gets to know him. Don't rewrite, reorder or replace any of this:
+1. **Town, first visit:** the goose robs Pierrot of his flyers, Lara barks it off, the plaster, and he gives her one flyer (meeting `pierrot`). The bakery starts hiring.
+2. **"Lost flyers"** (four in the street) → **"A table for one"** (the tart, his first words) → **"It returns"** (the goose, two bakery shifts, the goose card) → **"The smallest show"** (the circus Stage) → his 6-heart quest, the 8 and 10 heart scenes, the daily puppet stories, judge of the Card Cup.
+3. **The tent is opened by Pierrot:** 2 hearts with him and day 4. One thing is added so the goose really leads there: **"Lost flyers" must be handed in too.** They are the circus's flyers, so no flyers, no circus. The locked text and the hint say so in his style ("Pierrot can't open without his flyers"). A tent that is already up stays up.
+4. Pomni and Jax are still met at the Tent Gate, with everything that hangs on it.
+
+**How the new story hangs on it, in order**
+Goose → flyers → 2 hearts and the tent → *scene 1* at the gate → (the tart, the goose's return, 4 hearts) → "The smallest show" → *scene 2* → *scene 3* → *scene 4*.
+- On the very first visit scene 1 comes first; Pomni's and Jax's own "!" waits until it is over. Never two scenes back to back on their own.
+- The story waits for "The smallest show" to be finished, never the other way round. None of Pierrot's quests, hearts, puppet stories or the Card Cup waits for the story.
+- Not on a day with a big scene, a get-together or the Card Cup.
+- Old saves: a player who is long past all this gets scene 1 on the next visit and the rest a day apart.
+- Read all existing circus lines first (Pomni, Jax, Pierrot, hints, acts, cups). If one says or implies that nobody runs the circus or that it is Pierrot's, make it fit with a small change.
+- **Pierrot's voice:** he talks only when alone with Lara, as now (from "A table for one" on). Check that he never uses words while the Jester, the Ticket Master or other friends stand by. His own rule-breaker is scene 4.
+- **The goose** belongs to the town and stays there. He gets one guest appearance (scene 3) and a joke (scene 4). No new goose quest.
+
 **Where they are (somebody runs the circus at every hour)**
-- **Ticket Master:** the Tent Gate, always. Day: standing. Late: on his stool. Now and then he does something: wipes the rope, sorts tickets, colours one in, moves a pen back.
+- **Ticket Master:** the Tent Gate, always, by the ticket booth that has stood there empty until now. Day: standing. Late: on his stool. Now and then he does something: wipes the rope, sorts tickets, colours one in, moves a pen back.
 - **Jester:** morning on his trunk at the Stage, counting the money and not to be disturbed (Lara may); afternoon and evening he walks the Stage; for a while each day he inspects the Tent Gate, so the two are seen together. Always on the Stage for a show, a circus cup, the Card Cup and Pierrot's puppet stories (he has notes).
 - They come on top of today's friends but never crowd them: no covering of a sign, prop or person, and one new line of theirs on screen at a time. If a scene needs the room, they step aside.
 
@@ -155,9 +172,11 @@ They give the circus a boss, someone at the door and a story, and they make Pier
 **The story: "One little star"**
 Four scenes, one a game day at most, in order, never missed. The lines below are the scenes; keep them, trim to fit the bubbles (about 12 words). *Stage directions* are acted with the poses we have.
 
-**1. "Ticket, please."** (Tent Gate, the first visit once Pierrot has been met. Lara can always enter; this only plays.)
-- Ticket Master: "Ticket, please." *looks down* "Ah."
-- Ticket Master: "Dogs. Rule thirty-one. No dogs." *Lara sits down. Politely.*
+**1. "Ticket, please."** (Tent Gate, the first visit. The tent is open; this only plays, it never locks her out.)
+- Ticket Master: "Ticket, please." *Lara holds up Pierrot's flyer, the one from town.*
+- Ticket Master: "This flyer has been bitten." *turns it over* "By a goose." *sighs* "We know the goose."
+- Ticket Master: "So you're the one who brought them back. All four. I'd written them off."
+- Ticket Master: "Still. Rule thirty-one. No dogs." *Lara sits down. Politely.*
 - Ticket Master: "...She's sitting very nicely." *turns a page* "Nobody here sits nicely."
 - *He takes out a blank ticket, colours it, slowly, tongue between his teeth.*
 - Ticket Master: "Rule thirty-one, a. One dog. This one." *stamps it* *Lara licks the stamp.*
@@ -169,15 +188,16 @@ Four scenes, one a game day at most, in order, never missed. The lines below are
 - *Lara does a trick on the empty stage. One slow clap from the dark.*
 - Jester: "Little act. Again." *she does* "Hm. You're the headline now."
 - Ticket Master: "Pierrot is the headline, sir. It's on the poster. In colour." Jester: "Then colour another."
-- *Lara's picture goes up over Pierrot's.* Pierrot: "*claps for you. Bows. Bows again. Stays down a little long* 👏"
+- *Lara's picture goes up over Pierrot's: the same clown as on the flyers she saved.* Pierrot: "*claps for you. Bows. Bows again. Stays down a little long* 👏"
 - Pierrot: "*folds his old poster very, very small* 📄"
 - `[staff]` "Ooh. He's sulking." Jester: "Pierrot doesn't sulk." Ticket Master: "He's behind the curtain, sir." Jester: "Then the curtain is sulking."
 
 **3. "The missing staff."** (the next day or later; a quest)
 - Jester: "My staff is gone." *silence* "Nobody laugh. I can't do the voice without it."
-- Ticket Master: "Last seen 21:40. I have a list of suspects, sir." Jester: "Read it." Ticket Master: "It's one name. You won't like it."
-- Quest: find the staff. Pomni ("I didn't do it! Did I do it?"), Jax ("Wish I had. Damn.") and the Ticket Master (*looks at Pierrot's trunk, then at the ceiling*) each help a little. Lara sniffs it out at the trunk on the Stage: wrapped in a blanket, with a flower and a very small pillow.
-- Pierrot, alone with Lara: "He took my poster." "So I took his friend." "*looks at the pillow* I was going to give him back."
+- Ticket Master: "Last seen 21:40, sir. One clue." *holds up a white feather*
+- Jester: "The goose." Pierrot: "*nods. Nods harder. Mimes a very big goose* 🪿" Ticket Master: *looks at Pierrot for a while* "How thorough."
+- Quest: find the staff. Pomni ("I didn't do it! Did I do it?"), Jax ("Wish I had. Damn.") and the Ticket Master (*looks at Pierrot's trunk, then at the ceiling*) each help a little. Outside the tent the goose waddles by, carrying a sandwich, very innocent for once: HONK. [not him this time]. Lara sniffs the staff out at the trunk on the Stage: wrapped in a blanket, with a flower and a very small pillow. (The feather came out of the pillow.)
+- Pierrot, alone with Lara: "It was not the goose." "He took my poster." "So I took his friend." "*looks at the pillow* I was going to give him back."
 - Daddy chooses: **"I'll say we found it."** or **"Tell him. We'll come with you."** Both are kind and lead on.
   - Found it: Jester: "Found it. In a blanket. With a pillow." *looks at Pierrot for a long time* "Careless of it."
   - Tell him: Pierrot: "It was me." Jester: "..." "You gave it a pillow." Pierrot: "It gets cold." Jester: "...It does."
@@ -190,7 +210,8 @@ Four scenes, one a game day at most, in order, never missed. The lines below are
 - Pierrot: "*holds out the tiny folded poster* 📄" Jester: "Put that away. I had a new one made last week." *Lara and Pierrot, both on it.*
 - Ticket Master: "Two weeks ago, sir. I have the receipt."
 - Jester: "My rule says you don't speak at work." *turns his back* "I'm not at work. For one minute."
-- Pierrot, to everyone, for the first time out loud: "This is Lara." "She came back for me."
+- Pierrot, for the first time in front of a full house: "This is Lara." "She came back for me."
+- *From the back row: HONK. [moved to tears].* Jester: "Who let the goose in?" Ticket Master: "He has a ticket, sir. He paid in buttons."
 - Ticket Master: *punches one ticket* "Admit one little star. And her clown." *wipes his eye* "Dust. I'll have it removed."
 - Jester: "Beautiful. Horrible. Everybody out." *stays*
 - Reward, once: the new poster stands at the Tent Gate for good (made from existing pictures), the **Ticket Master** card, 25 coins, friendship with Pierrot, a page in the diary.
@@ -198,7 +219,7 @@ Four scenes, one a game day at most, in order, never missed. The lines below are
 **After the story:** Pierrot's jealousy turns into teasing (he and the Jester bow at each other, lower and lower, until one falls over), the Jester says "my clowns, plural", the Ticket Master keeps two seats free, and each gets at least eight new lines.
 If set 2 of the cards is not in yet, build that first.
 
-**Check when it's built:** play all four scenes in a new game and in an old save. Read every line aloud in its order: does each one follow from the one before, is it funny or kind, and would this person say it? Cut what doesn't earn its place. Nobody contradicts what they know: the Jester never seems surprised for long, the Ticket Master knew first, Pierrot says nothing in company before scene 4 (his quest lines alone with Lara stay).
+**Check when it's built:** play all four scenes in a new game and in an old save. Read every line aloud in its order: does each one follow from the one before, is it funny or kind, and would this person say it? Cut what doesn't earn its place. Nobody contradicts what they know: the Jester never seems surprised for long, the Ticket Master knew first, Pierrot says nothing in company before scene 4 (his quest lines alone with Lara stay). Play the whole way in a new game: goose, flyers, tart, goose again, tent, smallest show, all four scenes. Add it to the quest test, with a save closed at every step.
 **Tone:** funny first, a little creepy, warm underneath. Crude humour and a rare swear for the Jester are fine. Nothing sexual or romantic, no blood, nobody is hurt or shut in, nothing from the original's plot.
 
 ## 10. The park and Mahito's burrow (owner, 24 Dec 2026)
