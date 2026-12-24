@@ -114,7 +114,7 @@ docs/CARDS.md         the card game: cards, rarity, duel rules, odds, art list (
 docs/TOWN_PLAN.md     town, bakery, shops: rules, numbers, art batches, build steps T1–T5
 docs/CHARACTERS.md    the visitors (seven plus the Grinch and Max): personality, likes, never-lists, heart ladders; docs/VOICES.md = line standard (read before ANY visitor text)
 docs/director/       private planning notes for the Claude chat. Code, Astra and other helpers: skip this folder
-docs/TEAM.md          how helpers work together; docs/BOARD.md tasks, docs/LOG.md diary, docs/IDEAS.md ideas
+docs/TEAM.md          how helpers work together; docs/BOARD.md the to-do list in order (finished: docs/BOARD_HISTORY.md, look-up only), docs/LOG.md diary, docs/IDEAS.md ideas
 ART_GUIDE.md          look, palette, character-vs-world rule, how new art is made and processed
 ```
 Rooms = an empty portrait picture pair (`rooms/<place>_day` / `_night`, 1080x2400 shown 720 x 1600 units) + furniture slots filled from data; props are sized
@@ -152,5 +152,5 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
 - Night plan, Run 2 (24 Dec 2026, Claude; docs/NIGHT_PLAN.md, all choices under its "Decisions"): friends arrive every other day, one new quest a day per friend, What next? always knows something, openings told once (`data/openings.js`); the day table is in docs/PLAYTHROUGH.md, made by `tools/play_days.mjs`.
   Settings are data (`data/settings.js`, at work in `core/settings.js`): bigger text, less effects, a copy to save and load (`core/copies.js`). Messages: `toast()` answers a tap at once, `news()` waits its turn (`ui/toast.js`). The phone's back button closes screens: every new screen marks a button with `data-back` (`ui/back.js`).
   Minigames: food changes (`minigames/food.js`), Lara watches and joins in, small surprises (`data/surprises.js`); times and stars unchanged. Save **v51**. Tested 360x820 + 412x880, not yet on the real phone.
-- Next: the order in `docs/REFINE_PLAN.md` §7: cards (§8) and the whole `docs/NIGHT_PLAN.md` are done; the owner plays it. Then card set 2, the Jester and the Ticket Master (§9), the new park with the Card Cup trophies (§10), sound, tracking and keepsakes; see docs/BOARD.md. The meadow and trails are dropped.
+- Next: the list on `docs/BOARD.md`, from the top (sound first). The cards you win and the whole `docs/NIGHT_PLAN.md` are done; the owner plays them. Parked and dropped things stand on the board too (the meadow and trails are dropped).
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

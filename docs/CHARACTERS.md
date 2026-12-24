@@ -241,6 +241,8 @@ He and Lara play fetch and sniff each other, and he rolls his eyes at the Grinch
 **To others:** the Jester is "the management" and he quietly runs him. Leaves tea for Pierrot. Jax is rule nine. Corrects Gojo's stories, with dates.
 **Edge allowed:** polite menace, dry digs, alarming accuracy. **Never:** real threats, stalking played straight, anything sad or cruel told to Lara, romance, the mirrors or anything else from the original's plot.
 
+*How they fit with Pierrot's town story, the goose and the opening of the circus: REFINE_PLAN.md section 9. That part of the game stays as it is.*
+
 ### Pierrot, jealous (both of them, and the story in REFINE_PLAN section 9)
 He is devoted to Lara as her clown and best audience, never a romance. When the Jester or the Ticket Master gets her attention he is silent, dramatic and very bad at hiding it: he steps between them, bows lower than the Jester, turns the Jester's poster upside down, stands behind the Ticket Master holding a bigger ticket he drew himself.
 - "*slides one step to the left. Now he is in front of the Jester* 🎭"

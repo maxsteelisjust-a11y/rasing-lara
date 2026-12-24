@@ -20,6 +20,13 @@ Open: not yet on the real phones: speed, battery, downloads, the back button. Bi
 For Claude: new tests and their one-line how-to are in CLAUDE.md ("Map"); `tools/play_weeks.mjs` plays whole days by taps, use it before a big change goes out.
 Art needed: none. The 4 Card Cup trophies are staged in `assets/incoming/final_set/`; until they are built in (REFINE_PLAN §10) the game uses the star cup in other colours.
 
+## 2026-12-24 · Claude (director chat) · The sounds are here
+Did: 18 sounds and 2 looping tunes (plus 6 spare versions) in `assets/incoming/sounds/` with a table of when each plays. Sound is now the first step on the board. Park animals and house upgrades are dropped by the owner. No game code changed.
+
+## 2026-12-24 · Claude (director chat) · One clean list, and the crossover
+Did: `docs/BOARD.md` is now one short list in order (A1 to C3) with what is parked and dropped; everything finished moved to `docs/BOARD_HISTORY.md`. REFINE_PLAN sections 6 and 7 rewritten to match. New: `docs/CROSSOVER.md`, 52 chats, lines about each other and five scenes for friends from different shows, all optional, no quest touched. Only plans changed, no game code.
+For Claude: finish part 13, then the list from the top. When you next update CLAUDE.md, let its "Next" line point at docs/BOARD.md.
+
 ## 2026-12-24 · Claude (director chat) · The last art set, staged
 Did: `assets/incoming/final_set/`: Mahito's burrow inside (day and night, lined up) and outside, one training ring for the park, 8 keepsakes, 4 Card Cup trophies, the app icon. What to build is REFINE_PLAN section 10. No game code changed.
 For Claude: keepsakes wait for tracking, the app icon for the APK. Everything on the art must-have list is done.

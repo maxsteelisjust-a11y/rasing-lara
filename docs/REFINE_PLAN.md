@@ -83,26 +83,22 @@ No ages and no new size: growing up stays parked.
 - **Each friend teaches one trick** at 4 hearts, where they stand, with poses she already has: Gojo "Untouchable" (she dodges one tap, then boops), Mahito "Puppet" (one stiff paw), Vox "Star pose", Pierrot "The bow", Pomni "Big breath", Jax "Wasn't me" (innocent head tilt), SMG4 "Take two" (the same sneeze again), Grinch "Grumble". Do them from the talk menu; friends react to each other's.
 - **Habits.** What Daddy did most in the last seven game days tints her idle behaviour: cuddles, training, digging, playing or cooking. Small weights on `data/behaviours.js` (the lounge spots already count which ones Daddy uses: `systems/cosy.js`, build on that), one line on her Journal page ("Lately: a proper little digger"). It drifts back; nothing is ever lost or locked.
 
-## 6. Step 5, last: collecting with a story
-- **Keepsakes:** three small, silly things from each friend, found where that friend lives or stands, by sniffing or digging. Shown on the lounge's small right shelf (above the binder, kept empty for them), each with a one-line story in their voice. Needs art: do the list with Astra first.
-- **Dig spots** in more places than the park (circus grass, academy garden), each with its own finds.
-- **New games earn their furniture** instead of owning it. Existing saves keep it all.
-- **No meadow (owner, 24 Dec 2026).** Track is taught on the park mat like the other lessons, and she follows scents in the places we already have (park, town, circus, friends' places) to find the keepsakes.
-  To move when this is built: Gojo's first meeting (now the locked meadow gate), the lilac moon rug (`explore: 'meadow'`, make it a tracking prize), the park's Meadow sign and the Journal hint. Existing saves lose nothing.
+## 6. Tracking and keepsakes
+**No meadow (owner, 24 Dec 2026).** She learns Track on the park mat like the other lessons, and follows scents in the places we already have.
+- **A scent:** now and then (once a game day at most) little paw prints and a wiggling nose show in the park, town, circus or a friend's place. Daddy follows them with her, a few taps, no clock and no losing. More levels: longer trails, less obvious prints.
+- **Eight keepsakes,** one from each friend (the Grinch and Max share), found where that friend lives or stands. Art: `assets/incoming/final_set/keepsake_*`. They stand on the lounge's small right shelf, kept empty for them; a tap tells in one short funny line, in the friend's voice, where it came from. No coins, no strength.
+  Gojo: the empty sweet box. Mahito: the sock that is nearly a duck. Vox: his own picture. Jax: Daddy's missing spoon. Pomni: a drawing of a door. SMG4: the tape nobody should watch. Pierrot: the flower from the day the goose robbed him. The Grinch: the Christmas card he swears he didn't keep.
+- When they are all found, scents lead to small things the game already has (treats, a few coins, now and then a card). Dig spots can turn up in the circus and at Gojo's academy too.
+- **To move when this is built:** Gojo's first meeting (now the locked meadow gate; let him stroll over in her first lesson and have an opinion), the lilac moon rug (`explore: 'meadow'`, make it a tracking prize), the park's Meadow sign and the Journal hint. Existing saves lose nothing.
 
-## 7. Order
-**The road to finished (owner, 24 Dec 2026).** Steps 1 and 2 are done. After this list the game is complete; new ideas wait in docs/IDEAS.md.
-1. Friends come to the house (section 4). DONE 24 Dec 2026.
-2. The night plan, Run 1 (`docs/NIGHT_PLAN.md`), then the owner plays it. DONE 24 Dec 2026.
-3. Cards you win (section 8). DONE 24 Dec 2026.
-4. The night plan, Run 2. DONE 24 Dec 2026. Its money balance (part 9) comes after the cards on purpose, because the cards change what coins are for.
-5. Sound: the owner is choosing the sounds; Code gets the files.
-6. Tracking and keepsakes (section 6). Tricks and habits (section 5).
-6b. The Jester and the Ticket Master (section 9), right after the second set of cards.
-7. The new park, Mahito's burrow and one more quest for Jax (section 10). The art is there. Do this before tracking (6), because tracking uses the park.
-8. Last fixes from real phones, then the Android APK.
+## 7. Order, and sound
+**The order is the list on `docs/BOARD.md`; this file only says what each step means.** Section 3 (house), 4 (visits) and 8 (cards you win) are built. Next are sections 9 and 10, `docs/CROSSOVER.md`, then 6 and 5.
 
-**Dropped or parked:** the meadow and all trails (woods, lake, hills) are dropped, so are wild battles on trails. Egg and growing up, the garden, sickness and the merge minigame are parked: don't build them.
+**Sound (step S on the board).** The game is silent today. The files and what each is for: `assets/incoming/sounds/README.md`. No plug-in needed.
+- One small sound system and one table in data (`data/sounds.js`: which file, how loud, how often). Everything else only says what happened, through the event bus where there is one. A later sound = data only.
+- Steps, new places and people that come later in the list use the same sounds.
+- Settings: sounds and music separately, each with a volume and off. Quiet while the phone is silent or the app is in the background, and nothing plays before the first tap. Never the same sound twice within a moment, music far below everything else.
+- It must not slow the Wave 10 down, and the game must be exactly as good with the sound off.
 
 ## 8. Cards you win (owner, 24 Dec 2026) · DONE 24 Dec 2026, as built: docs/CARDS.md §8
 **The battles themselves are great: don't change how a battle plays.** What changes is why Daddy battles and where cards come from. Today packs (three a day) fill the binder almost alone, a win never gives a card, and after three steps there is nothing left to do.
@@ -139,8 +135,25 @@ Old saves keep every card, copy, deck, mat and win. Art: up to four small trophi
 ## 9. The Jester and the Ticket Master (owner, 24 Dec 2026)
 They give the circus a boss, someone at the door and a story, and they make Pierrot jealous. The circus should feel like a place that is run by somebody and goes on when Lara isn't there. Art: `assets/incoming/circus_residents/`. Who they are: CHARACTERS.md sections 10 and 11. **All their lines are written in docs/VOICES.md (last three sections): use every one, then add more in the same voice.** **Residents, not friends:** no hearts, gifts, battles, house visits, town jobs or get-togethers, and nothing that counts friends counts them.
 
+**What is there already and must stay exactly as it is (owner)**
+Pierrot is the way into the circus, and the goose is how Lara gets to know him. Don't rewrite, reorder or replace any of this:
+1. **Town, first visit:** the goose robs Pierrot of his flyers, Lara barks it off, the plaster, and he gives her one flyer (meeting `pierrot`). The bakery starts hiring.
+2. **"Lost flyers"** (four in the street) → **"A table for one"** (the tart, his first words) → **"It returns"** (the goose, two bakery shifts, the goose card) → **"The smallest show"** (the circus Stage) → his 6-heart quest, the 8 and 10 heart scenes, the daily puppet stories, judge of the Card Cup.
+3. **The tent is opened by Pierrot:** 2 hearts with him and day 4. One thing is added so the goose really leads there: **"Lost flyers" must be handed in too.** They are the circus's flyers, so no flyers, no circus. The locked text and the hint say so in his style ("Pierrot can't open without his flyers"). A tent that is already up stays up.
+4. Pomni and Jax are still met at the Tent Gate, with everything that hangs on it.
+
+**How the new story hangs on it, in order**
+Goose → flyers → 2 hearts and the tent → *scene 1* at the gate → (the tart, the goose's return, 4 hearts) → "The smallest show" → *scene 2* → *scene 3* → *scene 4*.
+- On the very first visit scene 1 comes first; Pomni's and Jax's own "!" waits until it is over. Never two scenes back to back on their own.
+- The story waits for "The smallest show" to be finished, never the other way round. None of Pierrot's quests, hearts, puppet stories or the Card Cup waits for the story.
+- Not on a day with a big scene, a get-together or the Card Cup.
+- Old saves: a player who is long past all this gets scene 1 on the next visit and the rest a day apart.
+- Read all existing circus lines first (Pomni, Jax, Pierrot, hints, acts, cups). If one says or implies that nobody runs the circus or that it is Pierrot's, make it fit with a small change.
+- **Pierrot's voice:** he talks only when alone with Lara, as now (from "A table for one" on). Check that he never uses words while the Jester, the Ticket Master or other friends stand by. His own rule-breaker is scene 4.
+- **The goose** belongs to the town and stays there. He gets one guest appearance (scene 3) and a joke (scene 4). No new goose quest.
+
 **Where they are (somebody runs the circus at every hour)**
-- **Ticket Master:** the Tent Gate, always. Day: standing. Late: on his stool. Now and then he does something: wipes the rope, sorts tickets, colours one in, moves a pen back.
+- **Ticket Master:** the Tent Gate, always, by the ticket booth that has stood there empty until now. Day: standing. Late: on his stool. Now and then he does something: wipes the rope, sorts tickets, colours one in, moves a pen back.
 - **Jester:** morning on his trunk at the Stage, counting the money and not to be disturbed (Lara may); afternoon and evening he walks the Stage; for a while each day he inspects the Tent Gate, so the two are seen together. Always on the Stage for a show, a circus cup, the Card Cup and Pierrot's puppet stories (he has notes).
 - They come on top of today's friends but never crowd them: no covering of a sign, prop or person, and one new line of theirs on screen at a time. If a scene needs the room, they step aside.
 
@@ -155,9 +168,11 @@ They give the circus a boss, someone at the door and a story, and they make Pier
 **The story: "One little star"**
 Four scenes, one a game day at most, in order, never missed. The lines below are the scenes; keep them, trim to fit the bubbles (about 12 words). *Stage directions* are acted with the poses we have.
 
-**1. "Ticket, please."** (Tent Gate, the first visit once Pierrot has been met. Lara can always enter; this only plays.)
-- Ticket Master: "Ticket, please." *looks down* "Ah."
-- Ticket Master: "Dogs. Rule thirty-one. No dogs." *Lara sits down. Politely.*
+**1. "Ticket, please."** (Tent Gate, the first visit. The tent is open; this only plays, it never locks her out.)
+- Ticket Master: "Ticket, please." *Lara holds up Pierrot's flyer, the one from town.*
+- Ticket Master: "This flyer has been bitten." *turns it over* "By a goose." *sighs* "We know the goose."
+- Ticket Master: "So you're the one who brought them back. All four. I'd written them off."
+- Ticket Master: "Still. Rule thirty-one. No dogs." *Lara sits down. Politely.*
 - Ticket Master: "...She's sitting very nicely." *turns a page* "Nobody here sits nicely."
 - *He takes out a blank ticket, colours it, slowly, tongue between his teeth.*
 - Ticket Master: "Rule thirty-one, a. One dog. This one." *stamps it* *Lara licks the stamp.*
@@ -169,15 +184,16 @@ Four scenes, one a game day at most, in order, never missed. The lines below are
 - *Lara does a trick on the empty stage. One slow clap from the dark.*
 - Jester: "Little act. Again." *she does* "Hm. You're the headline now."
 - Ticket Master: "Pierrot is the headline, sir. It's on the poster. In colour." Jester: "Then colour another."
-- *Lara's picture goes up over Pierrot's.* Pierrot: "*claps for you. Bows. Bows again. Stays down a little long* 👏"
+- *Lara's picture goes up over Pierrot's: the same clown as on the flyers she saved.* Pierrot: "*claps for you. Bows. Bows again. Stays down a little long* 👏"
 - Pierrot: "*folds his old poster very, very small* 📄"
 - `[staff]` "Ooh. He's sulking." Jester: "Pierrot doesn't sulk." Ticket Master: "He's behind the curtain, sir." Jester: "Then the curtain is sulking."
 
 **3. "The missing staff."** (the next day or later; a quest)
 - Jester: "My staff is gone." *silence* "Nobody laugh. I can't do the voice without it."
-- Ticket Master: "Last seen 21:40. I have a list of suspects, sir." Jester: "Read it." Ticket Master: "It's one name. You won't like it."
-- Quest: find the staff. Pomni ("I didn't do it! Did I do it?"), Jax ("Wish I had. Damn.") and the Ticket Master (*looks at Pierrot's trunk, then at the ceiling*) each help a little. Lara sniffs it out at the trunk on the Stage: wrapped in a blanket, with a flower and a very small pillow.
-- Pierrot, alone with Lara: "He took my poster." "So I took his friend." "*looks at the pillow* I was going to give him back."
+- Ticket Master: "Last seen 21:40, sir. One clue." *holds up a white feather*
+- Jester: "The goose." Pierrot: "*nods. Nods harder. Mimes a very big goose* 🪿" Ticket Master: *looks at Pierrot for a while* "How thorough."
+- Quest: find the staff. Pomni ("I didn't do it! Did I do it?"), Jax ("Wish I had. Damn.") and the Ticket Master (*looks at Pierrot's trunk, then at the ceiling*) each help a little. Outside the tent the goose waddles by, carrying a sandwich, very innocent for once: HONK. [not him this time]. Lara sniffs the staff out at the trunk on the Stage: wrapped in a blanket, with a flower and a very small pillow. (The feather came out of the pillow.)
+- Pierrot, alone with Lara: "It was not the goose." "He took my poster." "So I took his friend." "*looks at the pillow* I was going to give him back."
 - Daddy chooses: **"I'll say we found it."** or **"Tell him. We'll come with you."** Both are kind and lead on.
   - Found it: Jester: "Found it. In a blanket. With a pillow." *looks at Pierrot for a long time* "Careless of it."
   - Tell him: Pierrot: "It was me." Jester: "..." "You gave it a pillow." Pierrot: "It gets cold." Jester: "...It does."
@@ -190,7 +206,8 @@ Four scenes, one a game day at most, in order, never missed. The lines below are
 - Pierrot: "*holds out the tiny folded poster* 📄" Jester: "Put that away. I had a new one made last week." *Lara and Pierrot, both on it.*
 - Ticket Master: "Two weeks ago, sir. I have the receipt."
 - Jester: "My rule says you don't speak at work." *turns his back* "I'm not at work. For one minute."
-- Pierrot, to everyone, for the first time out loud: "This is Lara." "She came back for me."
+- Pierrot, for the first time in front of a full house: "This is Lara." "She came back for me."
+- *From the back row: HONK. [moved to tears].* Jester: "Who let the goose in?" Ticket Master: "He has a ticket, sir. He paid in buttons."
 - Ticket Master: *punches one ticket* "Admit one little star. And her clown." *wipes his eye* "Dust. I'll have it removed."
 - Jester: "Beautiful. Horrible. Everybody out." *stays*
 - Reward, once: the new poster stands at the Tent Gate for good (made from existing pictures), the **Ticket Master** card, 25 coins, friendship with Pierrot, a page in the diary.
@@ -198,7 +215,7 @@ Four scenes, one a game day at most, in order, never missed. The lines below are
 **After the story:** Pierrot's jealousy turns into teasing (he and the Jester bow at each other, lower and lower, until one falls over), the Jester says "my clowns, plural", the Ticket Master keeps two seats free, and each gets at least eight new lines.
 If set 2 of the cards is not in yet, build that first.
 
-**Check when it's built:** play all four scenes in a new game and in an old save. Read every line aloud in its order: does each one follow from the one before, is it funny or kind, and would this person say it? Cut what doesn't earn its place. Nobody contradicts what they know: the Jester never seems surprised for long, the Ticket Master knew first, Pierrot says nothing in company before scene 4 (his quest lines alone with Lara stay).
+**Check when it's built:** play all four scenes in a new game and in an old save. Read every line aloud in its order: does each one follow from the one before, is it funny or kind, and would this person say it? Cut what doesn't earn its place. Nobody contradicts what they know: the Jester never seems surprised for long, the Ticket Master knew first, Pierrot says nothing in company before scene 4 (his quest lines alone with Lara stay). Play the whole way in a new game: goose, flyers, tart, goose again, tent, smallest show, all four scenes. Add it to the quest test, with a save closed at every step.
 **Tone:** funny first, a little creepy, warm underneath. Crude humour and a rare swear for the Jester are fine. Nothing sexual or romantic, no blood, nobody is hurt or shut in, nothing from the original's plot.
 
 ## 10. The park and Mahito's burrow (owner, 24 Dec 2026)

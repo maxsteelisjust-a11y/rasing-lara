@@ -35,7 +35,7 @@ The long arc still missing is the **raising**: egg, then growing up.
 
 ## State on 24 Dec 2026, 03:15 (save v42)
 **Built since the state below:** friends to 10 hearts, their places, rewards, get-togethers, Grinch and Max with the mountain, all four house rooms repainted at the lounge's scale, house alive, bathroom rug, tap-tap potty.
-**Running now:** house visits (Code, Opus). **Then:** night plan Run 1 in a new chat (docs/NIGHT_PLAN.md, Run 1 only, part 8 if time is left), the owner plays, cards (REFINE_PLAN §8), Run 2. The whole road: REFINE_PLAN §7.
+**Update 24 Dec, 14:40: the order is now the list on docs/BOARD.md (A1 to C3). Night Run 1, the cards and Run 2 parts 9 to 12 are done; part 13 is running.** Earlier note: house visits (Code, Opus). **Then:** night plan Run 1 in a new chat (docs/NIGHT_PLAN.md, Run 1 only, part 8 if time is left), the owner plays, cards (REFINE_PLAN §8), Run 2. The whole road: REFINE_PLAN §7.
 **Owner decisions tonight:** no meadow; no new den; shop sells some cards but not all and may sell out; battles themselves are great, keep them; the game is close to finished, so no new big ideas.
 **Sounds** (owner's picks, files are in the director's workspace, not in git): keep Sniffing, Bath bubbles, Splash, Pan sizzle, Tap, Coins, Perfect!, Stars at the end, Missed, Play a card, New heart, Daytime tune (round 1); Curious = Chirpy, Eating = Lapping, Open a page = Soft pop, Change room = Little paws, Night tune = Slow music box (round 2). Happy yip, Wants something and Sleeping become cute beeps, still to be picked.
 
