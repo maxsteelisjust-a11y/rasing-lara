@@ -2,7 +2,7 @@
 Format: - [ ] what (count, notes) — needed for (roadmap step)
 
 ## Needed soon (care loop, house)
-- [x] STAGED (24 Dec 2026, owner-approved) in `assets/incoming/final_set/`: 4 Card Cup trophies, 8 keepsakes (one per friend, not three), Mahito's burrow inside and outside, training ring, app icon.
+- [x] Mahito's burrow inside and outside, training ring, 4 Card Cup trophies (24 Dec 2026, owner-approved). PROCESSED, in the game. Still in `assets/incoming/final_set/`: 8 keepsakes (one per friend, not three; board B1) and the app icon (C3).
 - [x] Bedroom and bathroom revamps, day/night (24 Dec 2026). PROCESSED, both in the game.
 - [ ] After the bedroom and bathroom (24 Dec 2026, optional, nothing is waiting): (1) Lara sitting on the toilet, front view, about her normal sitting size; she uses her usual sitting picture for now (details further down). (2) Bath foam heap for the new painted tub, transparent, about 800 px wide; Code's own drawn foam stands in.
 - [x] Kitchen revamp day/night (owner approved 24 Dec 2026): full-width painted fitted kitchen furniture, cosy lights and large window without archways. 2 × 1080×2400 WebPs. PROCESSED (Claude, 24 Dec 2026), in the game.

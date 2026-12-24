@@ -30,12 +30,12 @@ for (const from of spots) for (const to of spots) {
   let at = { ...from }, n = 0;
   for (; Math.hypot(to.x - at.x, to.y - at.y) > 0.6; n++) {
     assert.ok(n < 2000, `never arrives: ${from.x},${from.y} → ${to.x},${to.y}`);
-    const w = waypoint(creek, at, to), d = Math.hypot(w.x - at.x, w.y - at.y), step = 9;
+    const w = waypoint({ creek, floor }, at, to), d = Math.hypot(w.x - at.x, w.y - at.y), step = 9;
     at = d <= step ? { x: w.x, y: w.y } : { x: at.x + ((w.x - at.x) / d) * step, y: at.y + ((w.y - at.y) / d) * step };
     assert.ok(dry(at), `walked into the water ${from.x},${from.y} → ${to.x},${to.y} at ${at.x.toFixed()},${at.y.toFixed()}`);
   }
 }
-assert.equal(waypoint(undefined, spots[0], spots[1]), spots[1], 'other rooms walk straight');
+assert.equal(waypoint({ floor }, spots[0], spots[1]), spots[1], 'other rooms walk straight');
 
 // the stones: from bank to bank, behind Jump 3
 const { gate, path } = creek.stones, at = ([x, y]) => ({ x, y });

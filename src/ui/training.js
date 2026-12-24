@@ -1,4 +1,4 @@
-// Training (Train on the park dock, or tap the training mat): pick a skill (data/skills.js) and Lara trots to the mat for
+// Training (Train on the park dock, or tap the training ring): pick a skill (data/skills.js) and Lara trots to the mat in the ring for
 // its minigame. skillRows() draws every skill's level + XP bar; the Journal (profile + Skills page) uses it too.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
@@ -13,7 +13,6 @@ import { openSheet } from './sheet.js';
 import { toast, news } from './toast.js';
 
 const PARK = 'park';
-const MAT = 'train_mat';
 
 export function initTraining() {
   bus.on('prop:train', openTraining);
@@ -57,9 +56,8 @@ function toMat(id) {
   if (!room || state.place !== PARK) return;
   if (room.brain.sleeping) { toast('Shh… Lara is sleeping 💤 Train her when she wakes up', 2400); return; }
   if (!skills.canTrain()) { room.lara.say('Too sleepy to train… 💤'); return; }
-  const mat = room.props.spot(MAT);
-  const p = mat ? room.clampToFloor({ x: mat.x, y: mat.y }) : room.homePoint();   // a flat mat's spot is its middle
-  room.brain.setPlan([{ walk: p }, { pose: 'happy', ms: 500, call: () => train(id) }, { pose: 'idle', ms: 3000 }]);
+  const [x, y] = room.painted.defs.ring.mat;
+  room.brain.setPlan([{ walk: { x, y } }, { pose: 'happy', ms: 500, call: () => train(id) }, { pose: 'idle', ms: 3000 }]);
 }
 
 const words = (gain) => Object.entries(gain).filter(([, v]) => v > 0).map(([k, v]) => `+${v} ${NEEDS[k]?.label || k}`).join(' · ');

@@ -20,6 +20,8 @@ import { visits } from '../systems/visits.js';
 import { playTake } from './presentJobScenes.js';
 import { Strolls } from './strolls.js';
 import { Figures } from './figures.js';
+import { FriendBubble, headOf } from './friendBubble.js';
+import { panelOpen } from '../ui/dialogue.js';
 import { seenBox, herBox, hides } from '../core/cover.js';
 
 const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are checked
@@ -72,6 +74,15 @@ export class Visitors extends Figures {
     this.show(id, spot, () => this.tap(id));
     if (!stand.visit) { this.pose(id, 'wave', 1500); return; }
     if (visits.fresh) { this.place(id, WAYS_IN[sc.place]); this.settle(id); }
+  }
+
+  /** Whoever lives here says one of these, if they are in and nobody else has the word. */
+  remark(lines) {
+    const id = Object.keys(this.list).find((who) => VISITORS[who].den?.zone === this.room.place);
+    if (!id || this.hushed || panelOpen()) return;
+    const all = [lines].flat(), left = all.filter((l) => l !== this.lastRemark);
+    this.lastRemark = left[Math.floor(Math.random() * left.length)] || all[0];
+    (this.bubble ||= new FriendBubble(this.room)).say(() => (this.list[id]?.img.active ? headOf(this.list[id].img) : null), friends.voice(id, [this.lastRemark])[0]);
   }
 
   // ---- moving about -------------------------------------------------------------------------------

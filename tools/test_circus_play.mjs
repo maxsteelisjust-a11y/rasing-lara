@@ -27,6 +27,9 @@ async function tapMark(g, id) {
   await shot(g, 'stuck'); assert.fail(`${width}: ${id} never starts`);
 }
 
+/** A finger on something that is there right now (no waiting for it to stand still: on a busy computer that takes longer than the tap). */
+const poke = async (g, sel) => { const p = await g.ev((q) => { const e = document.querySelector(q), r = e?.getBoundingClientRect(); return r?.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; }, sel); if (p) await g.page.mouse.click(...p); };
+
 /** Tap on whatever a scene asks for until it is over (or until stop says so). */
 async function tapThrough(g, { choice = 'found', stop = null } = {}) {
   for (const t0 = Date.now(); Date.now() - t0 < 240000;) {
@@ -35,9 +38,9 @@ async function tapThrough(g, { choice = 'found', stop = null } = {}) {
     if (s.show) { await g.page.locator('.reveal').click({ timeout: 1500, position: { x: 20, y: 60 } }).catch(() => {}); await g.sleep(150); continue; }
     if (!s.on && !s.talk) return;
     if (s.pick) await g.page.locator(`.dialogue:not(.out) .choices [data-id="${choice}"]`).click({ timeout: 1500 }).catch(() => {});
-    else if (s.talk) await g.page.locator('.dialogue:not(.out) .bubble').click({ timeout: 1000 }).catch(() => {});
-    else if (s.paw) await g.page.locator('.pawmark:not(.found)').first().click({ timeout: 1000, force: true }).catch(() => {});
-    else if (s.bark) await g.page.locator('.cutscene').first().click({ timeout: 1000, position: { x: 180, y: 300 } }).catch(() => {});
+    else if (s.talk) await poke(g, '.dialogue:not(.out) .bubble');
+    else if (s.paw) await poke(g, '.pawmark:not(.found)');
+    else if (s.bark) await g.page.mouse.click(180, 330);
     await g.sleep(90);
   }
   assert.fail(`${width}: the scene does not end`);

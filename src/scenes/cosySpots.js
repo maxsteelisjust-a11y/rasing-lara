@@ -67,7 +67,7 @@ export class CosySpots {
   /** The data's steps as steps for the brain. By herself she only talks when she has not just talked. */
   spotSteps(id, byDaddy) {
     const { room } = this, piece = this.piece(id), talk = byDaddy || room.brain.talkCd <= 0;
-    return cosy.steps(id, byDaddy).flatMap((s) => (s.go ? [{ walk: { x: piece.along[0], y: piece.along[1] } }] : s.ask ? this.askSteps(id, s.ask, byDaddy) : s.cuddle
+    return cosy.steps(id, byDaddy).flatMap((s) => (s.go ? [{ walk: { x: piece.along[0], y: piece.along[1] } }] : s.host ? [{ pose: s.pose, ms: time(s.ms), call: () => room.visitors.remark(s.host) }] : s.ask ? this.askSteps(id, s.ask, byDaddy) : s.cuddle
       ? [{ pose: CUDDLE.pose, ms: CUDDLE.ms, fx: CUDDLE.fx, say: CUDDLE.say, call: () => { state.stats.pets++; gain(CUDDLE.gain); this.room.lara.squish(); navigator.vibrate?.(15); } }]
       : Array.from({ length: s.times || 1 }, () => ({ pose: s.pose, ms: s.ms ? time(s.ms) : 0, fx: s.fx, say: talk ? s.line : null, call: s.act && (() => this.act(s.act, piece)) }))));
   }

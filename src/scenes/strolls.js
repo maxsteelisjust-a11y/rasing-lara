@@ -6,7 +6,7 @@ import { standing } from '../core/layout.js';
 import { state } from '../core/state.js';
 import { VISITORS as FIT, VIEW } from '../data/roomFit.js';
 import { herBox } from '../core/cover.js';
-import { STROLL as S, WORDS, CHATS } from '../data/strolls.js';
+import { STROLL as S, WORDS, CHATS, OPINIONS } from '../data/strolls.js';
 import { decor } from '../systems/decor.js';
 import { friends } from '../systems/friends.js';
 import { StrollPlan } from '../systems/strollPlan.js';
@@ -123,7 +123,8 @@ export class Strolls {
     }
     const who = free.length ? pick(free) : null;
     if (!who) return;
-    const line = pick(WORDS[who].filter((l) => l !== this.last[who]));
+    const { img } = this.list[who], o = OPINIONS[this.room.place], near = o && img.x > o.at[0] && img.x < o.at[2] && img.y > o.at[1] && img.y < o.at[3] && Math.random() < o.often;
+    const line = pick((near ? o.lines : WORDS)[who].filter((l) => l !== this.last[who]));
     this.last[who] = line;
     await this.say(who, line);
   }

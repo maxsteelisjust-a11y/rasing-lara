@@ -4,7 +4,7 @@
 //   takes the place of those, note = a small message when Daddy tapped, show = the TV: a show from data/tvShows.js plays on its screen, here = Daddy's tap leaves her where she is. A piece with a `tap` of its own (tub, stove) needs no `daddy`.
 // Conditions: { hours: [from, to] or a list of those, need: { hunger: [0, 70] }, cooked: minutes since Daddy cooked, jar: 'open' or 'shut' }; all of them must hold.
 // Steps: { pose, ms (or [min, max]), line: [one of these], fx, act (a little scene: scenes/spotActs.js), times (repeat it), cuddle: true (a real cuddle, CUDDLE in data/ring.js), go: true (walk on to the piece's `along`),
-//   ask: ['yarn', …] (she asks for one of these WISHES; a tap on the piece while she asks gives it) }.
+//   host: [lines] (whoever lives there says one of them, if they are in), ask: ['yarn', …] (she asks for one of these WISHES; a tap on the piece while she asks gives it) }.
 // COSY: she favours the spots Daddy uses most. pull = how much more often she goes to a spot that gets all his taps (3 = four times as often),
 //   sure = how many taps it takes to be sure of his taste, keep = what is left of a tap a game day later (so it drifts along with him), most = the most taps that are remembered.
 export const COSY = { pull: 3, sure: 5, keep: 0.8, most: 12 };
@@ -107,6 +107,53 @@ export const HOME_SPOTS = {
     weight: 4, gain: { fun: 2 },
     daddy: [{ pose: 'belly', ms: 1500, act: 'roll', line: ['Roly-poly!', 'Whee~ again!', 'Best floor in the house.'] }, { pose: 'belly', ms: 1500, act: 'roll' }, { pose: 'happy', ms: 1300 }],
     own: [[{ pose: 'belly', ms: 1600, act: 'roll' }, { pose: 'belly', ms: [2500, 4000], line: ['*upside down* Hello, ceiling.', 'So soft on my back…'] }, { pose: 'shake', ms: 900 }]],
+  },
+
+  // The park: now and then she trots through the training tunnel (Daddy's tap on the ring is a lesson).
+  ring: {
+    weight: 4, hours: [420, 1320], gain: { fun: 3 },
+    own: [
+      [{ pose: 'sniff', ms: 1100 }, { pose: 'run', ms: 1700, act: 'tunnel' }, { pose: 'happy', ms: 1700, line: ['Ta-daa! Other side!', 'It’s longer on the inside.', 'I was a train. Choo.'] }],
+      [{ pose: 'look', ms: 1500, line: ['Hello? …Hello! It says it back.', 'What if the other side is gone?'] }, { pose: 'run', ms: 1700, act: 'tunnel' }, { pose: 'celebrate', ms: 1200 }],
+    ],
+  },
+
+  // Mahito's burrow (docs/REFINE_PLAN.md section 10): host = his word about it.
+  burrow_chair: {
+    weight: 4, gain: { energy: 3 },
+    daddy: [{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 4200, act: 'sink', line: ['Daddy? Where did the rest of me go?', 'It’s eating me. It’s SO comfy.', 'I live here now. Tell the others.'] },
+      { pose: 'idle', ms: 700, act: 'peek' }, { pose: 'idle', ms: 4000, host: ['That chair keeps what it likes. It likes you.', 'Only the ears left. Such a tidy shape.', 'Everyone sinks in it. Most come back.'] }, { pose: 'happy', ms: 900, act: 'rise' }],
+    own: [[{ pose: 'idle', ms: [5000, 8000], act: 'sink', line: ['*only two ears* Mmmf.', 'Nobody can find me. Perfect.'] }, { pose: 'idle', ms: 2500, act: 'peek' }, { pose: 'happy', ms: 900, act: 'rise' }]],
+  },
+  burrow_teapot: {
+    weight: 3, gain: { fun: 2 },
+    daddy: [{ pose: 'tilt', ms: 1500, line: ['Is it a duck? Is it tea?', 'It looked at me first.', 'Hello, teapot. Quack?'] }, { pose: 'startled', ms: 1100, act: 'quack' }, { pose: 'tilt', ms: 2000, act: 'pour', line: ['That’s the wrong end!', 'Oh no. Don’t look, Daddy.'] },
+      { pose: 'happy', ms: 3400, host: ['It was a duck. Then a teapot. Ask neither.', 'Wrong end? It only ever had the one.', 'Drink up. It blinks less when it’s empty.'] }],
+    own: [[{ pose: 'sniff', ms: 1500 }, { pose: 'startled', ms: 1100, act: 'quack' }, { pose: 'tilt', ms: 1800, line: ['It started it.', 'It said my name. In duck.'] }]],
+  },
+  burrow_bunny: {
+    weight: 3, gain: { fun: 2 },
+    daddy: [{ pose: 'sniff', ms: 1600, line: ['Hello, sock.', 'It has button eyes. Mine are real.', 'Did it just smell me back?'] }, { pose: 'look', ms: 1300, act: 'away' }, { pose: 'idle', ms: 500, act: 'bunny' }, { pose: 'startled', ms: 1700, line: ['It was THERE. Now it’s THERE!', 'I saw you not move!', 'Daddy. The sock walks.'] },
+      { pose: 'tilt', ms: 3200, host: ['It only moves when nobody looks. Shy little sole.', 'I never touched it. It had an idea.', 'A sock with a soul. It goes heel first.'] }],
+    own: [[{ pose: 'look', ms: 1600, act: 'away' }, { pose: 'idle', ms: 500, act: 'bunny' }, { pose: 'startled', ms: 1500 }, { pose: 'sniff', ms: 1600, line: ['I’m watching you, sock.', 'One of us blinked.'] }]],
+  },
+  burrow_teddy: {
+    weight: 3, gain: { affection: 2 },
+    daddy: [{ pose: 'tilt', ms: 1600, act: 'chime', line: ['What time is it, teddy?', 'Teddy says now. Right now, Daddy.', 'It’s always cuddle time. I checked.'] }, { cuddle: true },
+      { pose: 'happy', ms: 3400, host: ['It’s always that time. I broke it until it smiled.', 'I asked it for noon once. It hugged me. Dreadful.', 'Tick, tock, squeeze. Such a simple little soul.'] }],
+    own: [[{ pose: 'look', ms: 1800, act: 'chime' }, { pose: 'paw', ms: 2200, line: ['It’s time, Daddy. It’s on the clock.', 'Late for cuddles! Hurry!'] }]],
+  },
+  burrow_lamp: {
+    weight: 2, gain: { fun: 1 },
+    daddy: [{ pose: 'look', ms: 2400, act: 'bend', line: ['It’s looking at me!', 'It bowed. I’m a princess.', 'Hello, flower. Do you see me too?'] }, { pose: 'happy', ms: 1200 },
+      { pose: 'tilt', ms: 3200, host: ['It leans to whoever’s warmest. Never once to me.', 'Don’t pet it. It follows people home.', 'Crooked? No. Everyone else stands wrong.'] }],
+    own: [[{ pose: 'look', ms: [2600, 3600], act: 'bend' }, { pose: 'tilt', ms: 1700, line: ['You’re bent, flower.', 'It wants a pat, I think.'] }]],
+  },
+  burrow_strings: {
+    weight: 2, gain: { fun: 2 },
+    daddy: [{ pose: 'look', ms: 1100, act: 'pluck' }, { pose: 'paw', ms: 1700, act: 'wrong_paw', line: ['I didn’t do that!', 'That’s my other paw. Who’s driving?', 'I was using that one!'] }, { pose: 'tilt', ms: 900, act: 'pluck' }, { pose: 'paw', ms: 1200, act: 'wrong_paw' },
+      { pose: 'happy', ms: 3200, host: ['Moon is left. Star is right. Bunny is sneezing.', 'I tied one. The others tied themselves.', 'Wrong paw? No, little one. Wrong string.'] }],
+    own: [[{ pose: 'look', ms: [2500, 3500], act: 'pluck' }, { pose: 'paw', ms: 1300, act: 'wrong_paw' }, { pose: 'tilt', ms: 1700, line: ['Stop that, paw.', 'The moon did it.'] }]],
   },
 };
 

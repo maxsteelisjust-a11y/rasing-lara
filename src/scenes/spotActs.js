@@ -1,6 +1,7 @@
 // The little scenes at Lara's spots (data/homeSpots.js `act`): birds past the window, twinkling stars, a splash from the tap, a bubble from the tub, a warm towel, a roll on the rug, and what Daddy hands her
 // when she asks (a cookie from the jar, the yarn ball from the shelf). Each gets the room and the painted piece (data/rooms.js `painted`). Drawn by code or with pictures the game already has.
 import { FLOOR_DEPTH } from './roomProps.js';
+import { BURROW_ACTS } from './burrowActs.js';
 
 const WALL = 2.95;          // on the wall, behind everything that stands
 const BIRDS = 2, BIRD_MS = 4200;
@@ -15,6 +16,8 @@ function thing(room, key, x, y, share, depth) {
 }
 
 export const ACTS = {
+  ...BURROW_ACTS,
+
   /** Two tiny birds flap across the window panes. */
   birds(room, { glass: [x0, y0, x1, y1] }) {
     for (let i = 0; i < BIRDS; i++) {

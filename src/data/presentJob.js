@@ -116,7 +116,7 @@ export const JOBS = {
 
 export const BAKER = {
   name: 'the bakery window', tint: 0xf3d3b0,
-  spots: { town: [250, 800], park: [75, 960] },   // park = beside the town path, only while the town is still shut
+  spots: { town: [250, 800], park: [105, 762] },   // park = beside the town path, only while the town is still shut
   note: ['Take it. It’s bread.', '—B.'],
   take: '🎁 Take it',
   home: ['The bread was for you two anyway.', '—B.'],   // read out at the end when it was in the sack
@@ -137,9 +137,9 @@ export const TURN = {
   mark: [250, 1250],
   row: [[340, 1190], [405, 1205], [470, 1190], [535, 1205], [355, 1275], [420, 1290], [485, 1275], [550, 1290]],
   start: [
-    { actor: 'grinch', sprite: 'santa', at: [470, 1050] },
-    { actor: 'max', sprite: 'antlers', at: [600, 1110] },
-    { actor: 'loot', at: [330, 1080] },
+    { actor: 'grinch', sprite: 'santa', at: [500, 1100] },
+    { actor: 'max', sprite: 'antlers', at: [620, 1140] },
+    { actor: 'loot', at: [350, 1135] },
     { walk: [200, 1330] },
     { say: 'grinch', mood: 'happy', lines: ['The big count. Quiet. I’m savouring this.'] },
     { leave: 'loot', fx: 'landing_poof' },

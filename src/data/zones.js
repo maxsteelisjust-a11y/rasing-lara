@@ -8,6 +8,7 @@
 //   exits: left / right as in rooms.js; `down` = a sign at the bottom edge, tap only (sign = where it floats, spot = where
 //     she stands). `gate` = { skill, level, later } from data/skills.js: shut until Lara has it ("Lara needs Track 2"; `later` is said instead while that skill cannot be trained yet);
 //     a place not built yet uses SOON in rooms.js.
+//   painted, blocks = big pieces laid over the picture (rooms.js), blocks = the ground they stand on: Lara walks round it (core/walk.js).
 //   creek = water across the floor that she cannot walk in (core/walk.js): the banks' edges and the bridge's planks; creek.stones = stepping stones over it
 //     behind a skill gate (scenes/creek.js): gate, path (near bank to far bank), tap box, sign spot and words.
 //   orbReach = how far an orb is thrown here, { x: [from, to], y: [from, to] } (scenes/visitors.js has the usual one).
@@ -36,15 +37,15 @@ export const ZONES = {
     day: 'rooms/park_day',
     night: 'rooms/park_night',
     light: 0xfffaf2,
-    slots: {
-      // Training spot (E2): tap the mat = pick a lesson (ui/training.js). Kit pieces swap in Decorate.
-      // It has the left side to itself, the burrow the right; the middle of the lawn stays open.
-      training:   { x: 142, y: 797, default: 'train_hurdle' },
-      training2:  { type: 'training', x: 308, y: 785, default: 'train_cones' },
-      train_mat:  { x: 205, y: 832, w: 230, tilt: 0.36, taper: 0.94, default: 'train_mat', tap: 'train' },
-      burrow:     { x: 605, y: 790, default: 'burrow_prank' },   // Mahito's Prank Burrow (data/meetings.js HOMES), by itself near the right cherry tree
+    slots: {},
+    painted: {
+      // The training ring has the left of the lawn, Mahito's front door the right; the middle and the whole front stay open. Neither can be moved in Decorate.
+      ring:   { box: [36, 805, 470, 1112], back: true, tap: 'train', anywhere: true, mat: [238, 1052], stand: [168, 1006], face: -1, tunnel: { mouth: [112, 972], far: [216, 956] },   // a lesson: she sits on the mat (ui/training.js); by herself she stands at the tunnel and goes through (scenes/burrowActs.js)
+        pieces: [{ img: 'scenery/training_ring', at: [8, 797, 470] }, { img: 'scenery/training_cones', at: [62.9, 997.2, 346.2], y: 1080 }] },
+      burrow: { box: [540, 716, 655, 852], back: true, tap: 'burrow', pieces: [{ img: 'scenery/burrow_door', at: [466, 644, 248] }], looks: { shut: { img: 'scenery/burrow_shut', at: [466, 644, 248] } } },   // scenes/burrowDoor.js
     },
-    lanterns: [],   // no fixed lamp posts in the portrait park; night life is the fireflies
+    blocks: [[0, 805, 420, 952], [0, 850, 198, 1000], [0, 990, 146, 1084], [336, 930, 468, 1014], [330, 1004, 456, 1084], [488, 680, 720, 846]],   // the fence and the hurdle, tunnel, cones, poles, cones; the burrow
+    lanterns: [{ x: 96, y: 948, r: 46, soft: true }, { x: 497, y: 806, r: 34, soft: true }, { x: 664, y: 800, r: 34, soft: true }],   // the tunnel and the burrow's mushrooms; else the night belongs to the fireflies
     floor: { left: 24, right: 696, top: 690, bottom: 1430 },
     depth: { top: 640, topScale: 0.5, bottom: 1430, bottomScale: 1.05 },
     home: { x: 360, y: 1200 },
@@ -53,18 +54,19 @@ export const ZONES = {
     favourites: [
       { x: 290, y: 740, poses: ['look', 'idle'] },          // by the fountain
       { x: 640, y: 1400, poses: ['sniff'] },                // the flowers
-      { x: 400, y: 1090, poses: ['stretch', 'idle'] },      // a sunny patch of grass
+      { x: 560, y: 1130, poses: ['stretch', 'idle'] },      // a sunny patch of grass
       { x: 440, y: 740, poses: ['look', 'tilt'] },          // under the open arch
     ],
-    entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, gojo_academy: { start: [300, 1490], to: [300, 1340] }, lara_live: { start: [300, 1490], to: [300, 1340] }, glitch_studio: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] }, circus_lantern_lane: { start: [450, 650], to: [450, 790] }, circus_gate: { start: [450, 650], to: [450, 790] }, circus_stage: { start: [450, 650], to: [450, 790] } },
+    entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, gojo_academy: { start: [300, 1490], to: [300, 1340] }, lara_live: { start: [300, 1490], to: [300, 1340] }, glitch_studio: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] }, circus_lantern_lane: { start: [450, 650], to: [450, 790] }, circus_gate: { start: [450, 650], to: [450, 790] }, circus_stage: { start: [450, 650], to: [450, 790] }, mahito_burrow: { start: [597, 862], to: [545, 940] } },
     stroll: true,
-    note: { at: [605, 822], small: true },   // in front of the burrow
-    digs: [[450, 1350], [420, 900], [95, 1080], [560, 960], [620, 1230]],   // where a sparkle crack can appear (one at a time)
-    finds: { duck: [[655, 925], [80, 1190], [604, 1372]] },   // Mahito's extra ducks
+    note: { at: [597, 752], small: true, of: 'mahito_burrow' },   // on his curtain
+    digs: [[450, 1350], [300, 1285], [250, 1185], [430, 1210], [620, 1230]],   // where a sparkle crack can appear (one at a time)
+    finds: { duck: [[655, 952], [80, 1190], [604, 1372]] },   // Mahito's extra ducks
     exits: {
       left:  { to: 'town', spot: [24, 700], sign: [64, 572], label: 'Town' },
-      right: { to: 'meadow', spot: [696, 700], sign: [656, 620], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
+      right: { to: 'meadow', spot: [466, 700], sign: [656, 585], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
       down:  { to: 'bedroom', sign: [96, 1360], spot: [110, 1430], label: '⌂ Home' },
+      burrow: { to: 'mahito_burrow', door: { x: 597, y: 790, w: 110, h: 100 }, spot: [592, 866], sign: [597, 852], label: 'Burrow' },   // hidden behind the shut curtain until he invites her
       circus: { to: 'circus_willow_bridge', sign: [442, 560], spot: [442, 694], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
     },
   },

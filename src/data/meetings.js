@@ -48,7 +48,7 @@ import { CLOSE_SCENES } from './closeScenes.js';
 
 export const HOMES = {
   gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: 'gojo_academy', spot: [390, 1130] },
-  prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'park', spot: [430, 930] },   // beside the right cherry tree
+  prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'mahito_burrow', spot: [380, 1080] },   // its door is in the park; opens at 4 hearts (data/zonesFriends.js)
   lara_live:      { name: 'Lara Live studio', icon: '📺', zone: 'lara_live', spot: [420, 1130] },
   glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: 'glitch_studio', spot: [330, 1130] },
   grinch_cave:    { name: 'Grinch’s mountain', icon: '🏔️', zone: 'grinch_ledge', also: ['grinch_den'], spot: [360, 1050] },   // opens when "One guest" is asked for (data/zones.js)
@@ -65,6 +65,7 @@ export const ACTORS = {
   bell:  { size: 0.17, sprites: { idle: 'items/hat_bell' } },   // Pomni's lost hat bell
   popcorn: { size: 0.34, sprites: { idle: 'items/popcorn_bowl' } },
   hurdle: { size: 0.72, sprites: { idle: 'furniture/train_hurdle' } },
+  cones: { size: 0.42, sprites: { idle: 'furniture/train_cones' } },
   goose: { size: 0.75, sprites: { honk: 'visitors/goose_honk', waddle: 'visitors/goose_waddle', charge: 'visitors/goose_charge', steal: 'visitors/goose_steal', caught: 'visitors/goose_caught', pay: 'visitors/goose_pay' } },
 };
 
@@ -112,11 +113,11 @@ export const QUEST_SCENES = {
 
 export const MEETINGS = {
   gojo: {
-    who: 'gojo', kind: 'event', hint: 'Someone keeps an eye on the meadow gate…', at: [630, 780],
+    who: 'gojo', kind: 'event', hint: 'Someone keeps an eye on the meadow gate…', at: [430, 760],
     trigger: { gate: 'meadow' },
     steps: [
-      { walk: [375, 820] },
-      { actor: 'gojo', sprite: 'idle', at: [530, 800], fx: 'gojo_infinity' },
+      { walk: [300, 768] },
+      { actor: 'gojo', sprite: 'idle', at: [425, 778], fx: 'gojo_infinity' },
       { say: 'gojo', lines: ['Whoa there, kiddo. Nope. Not that way.', SKILLS.track.soon ? 'That meadow needs a nose. Yours is decorative.' : 'That meadow needs a nose. Track 2. Yours is decorative.', 'I’m Gojo. The strongest. Annoyingly great with puppies, too.', '[happy] Want training? I’m in the park in the daytime.'] },
       { sprite: { actor: 'gojo', name: 'wave' } },
       { lara: 'happy', ms: 600, line: 'Woof!' },
@@ -126,14 +127,14 @@ export const MEETINGS = {
   },
 
   mahito: {
-    who: 'mahito', kind: 'found', hint: 'After a few days of digging, a toy might go missing…', at: [250, 1130],
+    who: 'mahito', kind: 'found', hint: 'After a few days of digging, a toy might go missing…', at: [260, 1190],
     trigger: { zone: 'park', day: 7, digs: 1 },
     steps: [
       { lara: 'sniff', ms: 900, line: 'Hm? Where did my toy go?' },
-      { fx: 'pawprint_trail', at: [200, 1150] },
-      { trail: [[200, 1150], [240, 1090], [270, 1030], [300, 975]], tip: 'Follow the paw prints! Tap each one 🐾' },
-      { fx: 'mahito_smoke', at: [600, 812] },
-      { actor: 'mahito', sprite: 'wave', at: [440, 940] },
+      { fx: 'pawprint_trail', at: [250, 1215] },
+      { trail: [[250, 1215], [325, 1195], [385, 1170], [430, 1140]], tip: 'Follow the paw prints! Tap each one 🐾' },
+      { fx: 'mahito_smoke', at: [597, 800] },
+      { actor: 'mahito', sprite: 'wave', at: [575, 1115] },
       { say: 'mahito', lines: ['[surprised] Oh! You found me. What a clever little doll.', 'I only borrowed your toy. Borrowed its shape, too.', 'It bounces now. Things are better once I’ve played with them.', 'I’m Mahito. Hold still. I want to see your shape.'] },
       { sprite: { actor: 'mahito', name: 'gift' } },
       { lara: 'happy', ms: 700, line: 'My toy!' },
@@ -209,18 +210,18 @@ export const MEETINGS = {
   // SMG4: the park buffers (spinning blue ring), Lara barks it back to life (DESIGN §7.1). He is on the scene from the start,
   // behind his laptop, because the bark minigame needs someone to bark at.
   smg4: {
-    who: 'smg4', kind: 'event', hint: 'The park has been a little… laggy lately.', at: [430, 1010],
+    who: 'smg4', kind: 'event', hint: 'The park has been a little… laggy lately.', at: [430, 1190],
     trigger: { zone: 'park', day: 9, digs: 2 },
     steps: [
-      { fx: 'smg4_buffer', at: [470, 900] },
-      { walk: [270, 1070] },
-      { actor: 'smg4', sprite: 'startled', at: [470, 1000] },
-      { fx: 'smg4_buffer', at: [470, 900] },
+      { fx: 'smg4_buffer', at: [545, 1030] },
+      { walk: [335, 1205] },
+      { actor: 'smg4', sprite: 'startled', at: [545, 1140] },
+      { fx: 'smg4_buffer', at: [545, 1030] },
       { lara: 'tilt', ms: 800, line: '?!' },
       { say: 'smg4', mood: 'surprised', lines: ['Whoa, whoa, nobody touch anything! The park’s buffering.', 'Come on, come on… damn it, not during golden hour!'] },
-      { walk: [280, 1070] },
+      { walk: [345, 1205] },
       { bark: 3, at: 'smg4', tip: 'Tap to bark! Wake the park back up 🐶' },
-      { fx: 'smg4_flash', at: [470, 900] },
+      { fx: 'smg4_flash', at: [545, 1030] },
       { sprite: { actor: 'smg4', name: 'surprised' } },
       { say: 'smg4', lines: ['[surprised] …Oh. Hi. A dog. A very fluffy dog.', 'You fixed it? With a bark?! Okay, you\'re in the video.'] },
       { sprite: { actor: 'smg4', name: 'wave' } },
@@ -268,9 +269,9 @@ export const MEETINGS = {
     trigger: { zone: 'park', season: 'christmas' },
     steps: [
       { lara: 'sniff', ms: 900, line: 'Sniff… dog?' },
-      { actor: 'grinch', sprite: 'sneak', at: [525, 1040], fx: 'landing_poof' },
-      { actor: 'max', sprite: 'antlers', at: [415, 1105] },
-      { walk: [270, 1170] },
+      { actor: 'grinch', sprite: 'sneak', at: [545, 1090], fx: 'landing_poof' },
+      { actor: 'max', sprite: 'antlers', at: [435, 1155] },
+      { walk: [285, 1220] },
       { lara: 'tilt', ms: 700, line: '?!' },
       { say: 'grinch', lines: ['You. Small. Quiet. Nobody suspects a cushion.'] },
       { sprite: { actor: 'grinch', name: 'santa' } },
@@ -290,13 +291,13 @@ export const MEETINGS = {
     who: 'grinch', also: 'max', kind: 'found', hint: 'A grump with a sack sulks in the park sometimes…', at: [330, 1250],
     trigger: { zone: 'park', offSeason: 'christmas', day: 11 },
     steps: [
-      { actor: 'grinch', sprite: 'sulk', at: [525, 1010] },
-      { actor: 'max', sprite: 'sleepy', at: [470, 1130] },
-      { walk: [310, 1150] },
+      { actor: 'grinch', sprite: 'sulk', at: [560, 1070] },
+      { actor: 'max', sprite: 'sleepy', at: [480, 1165] },
+      { walk: [310, 1200] },
       { lara: 'sniff', ms: 900, line: 'Sniff sniff… who\'s that?' },
       { say: 'grinch', mood: 'annoyed', lines: ['Don’t look in the sack. Those are borrowed. Very borrowed.', 'I’ll give them back. Eventually. Damn it.'] },
       { sprite: { actor: 'max', name: 'celebrate' } },
-      { move: 'max', to: [430, 1130], ms: 700 },
+      { move: 'max', to: [440, 1165], ms: 700 },
       { say: 'max', mood: 'happy', lines: ['[wag] Woof!'] },
       { sprite: { actor: 'grinch', name: 'talk' } },
       { say: 'grinch', lines: ['Max likes you. Max has terrible taste. Fine.', 'I\'m the Grinch, pup. Come by in the evening. Quietly.'] },

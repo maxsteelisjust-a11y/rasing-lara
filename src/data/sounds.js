@@ -50,6 +50,10 @@ export const WHEN = [
   { on: 'ticket:punched', is: 'hole', play: 'perfect' },              // a hole in her circus ticket
   { on: 'ticket:punched', is: 'full', play: 'stars' },
   { on: 'spot:act', is: 'cookie', play: 'heart' },
+  { on: 'spot:act', is: 'chime', play: 'stars', vol: 0.6 },
+  { on: 'spot:act', is: 'pluck', play: 'perfect', vol: 0.5 },
+  { on: 'spot:act', is: 'quack', play: 'miss' },
+  { on: 'spot:act', is: 'pour', play: 'splash', vol: 0.7 },
   { on: 'find:shown', is: 'present', play: 'heart' },
   { on: 'minigame:result', play: 'stars' },
   { on: 'screen', is: '.bk-end', play: 'stars' },                     // the card after a shift

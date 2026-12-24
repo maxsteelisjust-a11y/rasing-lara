@@ -309,7 +309,7 @@ await S('park_night_dock', async () => { await goTo('park', 22 * 60); });
 await S('circus_willow_bridge', async () => { await goTo('circus_willow_bridge', 20 * 60); });
 await S('circus_lantern_lane', async () => { await goTo('circus_lantern_lane', 20 * 60); });
 await S('circus_gate_dock', async () => { await goTo('circus_gate', 20 * 60); });
-for (const [place, at] of [['gojo_academy', 12], ['gojo_academy', 22], ['lara_live', 12], ['glitch_studio', 12]]) await S(`${place}_${at}`, async () => { await goTo(place, at * 60); });
+for (const [place, at] of [['gojo_academy', 12], ['gojo_academy', 22], ['lara_live', 12], ['glitch_studio', 12], ['mahito_burrow', 12], ['mahito_burrow', 20]]) await S(`${place}_${at}`, async () => { await goTo(place, at * 60); });
 
 fs.writeFileSync(`dist/trace_raw${PART === 'all' ? '' : `_${PART}`}.json`, JSON.stringify({ seen: [...seen.keys()], steps: bySteps, problems, errors: [...new Set(errors)], notFound: [...new Set(notFound)], shots: n }));
 

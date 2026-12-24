@@ -7,7 +7,7 @@ const { friends } = await import('../src/systems/friends.js');
 const { bigScenes } = await import('../src/systems/bigScenes.js');
 const { guests } = await import('../src/systems/guests.js');
 const { VISITORS, FRIENDSHIP } = await import('../src/data/visitors.js');
-const { CLOSE_QUESTS, CLOSER } = await import('../src/data/closeFriends.js');
+const { CLOSE_QUESTS, CLOSER, LATER_QUESTS } = await import('../src/data/closeFriends.js');
 const { BIG_SCENES } = await import('../src/data/bigScenes.js');
 const { ECONOMY } = await import('../src/data/economy.js');
 
@@ -20,13 +20,13 @@ const reset = (hearts, day = 20) => {
   replaceState(freshState());
   state.clock.day = day;
   state.bakery.stars = 5; state.bakery.shifts = 9;
-  for (const id of SEVEN) Object.assign(friends.of(id), { met: true, points: hearts * FRIENDSHIP.perHeart, quest: chain(id) - 1, scenes: [2, 4, 6] });
+  for (const id of SEVEN) Object.assign(friends.of(id), { met: true, points: hearts * FRIENDSHIP.perHeart, quest: VISITORS[id].quests.indexOf(CLOSE_QUESTS[id]), scenes: [2, 4, 6] });
 };
 assert.deepEqual(Object.keys(CLOSE_QUESTS).sort(), [...SEVEN, 'grinch'].sort(), 'all seven have a quest, and the Grinch his (tools/test_christmas.mjs)');
 
-// 1. The 6-heart quest is the last of the chain (a save remembers a number), pays coins and friendship only, and waits for 6 hearts.
+// 1. The 6-heart quest is the last of the chain but for Jax's one more (a save remembers a number), pays coins and friendship only, and waits for 6 hearts.
 for (const id of SEVEN) {
-  assert.equal(VISITORS[id].quests.at(-1), CLOSE_QUESTS[id], `${id}: at the end`);
+  assert.deepEqual(VISITORS[id].quests.slice(-2).filter((q) => q === CLOSE_QUESTS[id] || q === LATER_QUESTS[id]), [CLOSE_QUESTS[id], LATER_QUESTS[id]].filter(Boolean), `${id}: at the end`);
   assert.deepEqual(Object.keys(CLOSE_QUESTS[id].reward).sort(), ['coins', 'points'], `${id}: coins and friendship only`);
   assert.equal(CLOSE_QUESTS[id].need.dig, undefined, 'no digging again');
   reset(5.9); assert.equal(friends.questState(id), null, `${id}: not before 6 hearts`);
@@ -34,6 +34,11 @@ for (const id of SEVEN) {
   reset(6); assert.equal(friends.questState(id), 'new', `${id}: at 6 hearts`);
   reset(10); friends.of(id).quest = 0; assert.notEqual(friends.quest(id)?.id, CLOSE_QUESTS[id].id, 'the older quests come first');
 }
+// Jax's one more: for an old save that had finished his chain too, on another day than the 6-heart quest, in the park; it neither opens nor blocks a big scene.
+reset(8); friends.accept('jax'); friends.complete('jax'); assert.equal(friends.questState('jax'), null, 'one quest a day');
+state.clock.day++; assert.equal(friends.quest('jax').id, 'jax_landing'); assert.equal(bigScenes.due('jax'), bigScenes.owed('jax')); assert.ok(bigScenes.due('jax'), 'the 8-heart scene does not wait for it');
+friends.accept('jax'); assert.equal(friends.visiting('park'), 'jax'); state.place = 'park'; assert.equal(friends.questState('jax'), 'ready'); assert.equal(friends.sceneAt('jax'), 'park');
+friends.complete('jax'); assert.ok(bigScenes.due('jax'), 'nor is today spent'); assert.equal(friends.quest('jax'), null);
 // 2. Each need.
 reset(6); for (const id of SEVEN) friends.accept(id);
 const st = (id) => friends.questState(id);

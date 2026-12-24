@@ -51,7 +51,7 @@ test(async (boot, page) => {
   assert.equal(s.daddy.coins, 321, 'coins kept');
   assert.equal(s.cooked.pancakes, 3, 'cooking stars kept');
   assert.equal(s.place, 'kitchen', 'place kept');
-  assert.ok(s.bag.furniture.includes('train_mat'), 'training kit owned');
+  assert.ok(!s.bag.furniture.some((id) => /^train_|^burrow_/.test(id)), 'the loose training kit is one ring in the park now');
   assert.deepEqual(s.cards, { owned: {}, seen: [], pity: 0, starter: false, decks: AUTO, deck: 0, hero: 'cuddle', packs: PACKS, picks: [], shiny: [], pages: [] }, 'no cards yet, starter chest waiting, three auto decks, no packs opened');
   assert.deepEqual(s.bag.finds, {}, 'empty finds bag');
   assert.equal(s.lara.favToy, null, 'no favourite toy picked yet');
@@ -380,6 +380,16 @@ test(async (boot) => {
   assert.deepEqual([await tent(25, 0, 9), await tent(25, 0, 3), await tent(15, 0, 9), await tent(12, 0, 9, ['bedroom', 'circus_gate'])], [[NOW, true, 0, 25], [NOW, false, 0, 25], [NOW, false, 0, 15], [NOW, true, 0, 12]]);
   const broken = await boot({ ...v11, version: NOW, daddy: { ...v11.daddy, giftDay: 999 }, circus: { story: { n: 2, part: 9, day: 'x' }, ticket: { n: 44, day: 3, full: -1, room: 999 }, log: { cup: { day: 3 }, last: { fact: 'cup', day: 3 }, nothing: 1 }, told: 'x', heard: { 'jester:idle': [1, 'x'] }, moment: { day: 2, seen: ['tickets', 'nope', 'tickets'] } } });
   assert.deepEqual([broken.circus.story, broken.circus.ticket.n, broken.circus.ticket.full, broken.circus.log, broken.circus.told, broken.circus.heard, broken.circus.moment], [{ n: 2, part: 2, day: 0, choice: null }, 10, 0, { cup: { day: 3 }, last: { fact: 'cup', day: 3 } }, {}, { 'jester:idle': [1] }, { day: 2, seen: ['tickets'] }]);
+});
+
+test(async (boot) => {
+  // v54: the park's ring and Mahito's front door. The seven free pieces and the park's picks go, everything else in the bag stays; the Ticket Master forgets that he counted them; an old friend of his is asked in at once (his cushion is an older present).
+  const kit = ['burrow_prank', 'train_mat', 'train_hurdle', 'train_poles', 'train_tunnel', 'train_cones', 'train_signpost'], mine = ['den_rose', 'bed_cloud'];
+  const old = await boot({ ...v11, version: 53, daddy: { ...v11.daddy, giftDay: 999 }, bag: { ...v11.bag, furniture: [...kit, ...mine] }, home: { bedroom: { bed: 'bed_cloud' }, park: { training: 'train_poles' } }, friends: { mahito: { ...met, points: 45 } }, circus: { ticket: { n: 2, day: 3, full: 0, room: 9 } } });
+  assert.deepEqual([old.version, old.bag.furniture, old.home.park, old.home.bedroom.bed, old.circus.ticket.room, old.circus.ticket.n, old.burrow], [NOW, [...mine, 'patchwork_cushion'], undefined, 'bed_cloud', 2, 2, { n: 0, day: 0 }]);
+  assert.ok(old.unlocked.rooms.includes('mahito_burrow'), '4 hearts already: the invitation comes with the first start');
+  const young = await boot({ ...v11, version: 53, friends: { mahito: { ...met, points: 20 } }, burrow: { n: 'x', day: null } });
+  assert.deepEqual([young.unlocked.rooms.includes('mahito_burrow'), young.burrow], [false, { n: 0, day: 0 }]);
 });
 
 const { port, browser } = await startGames(), URL = `http://127.0.0.1:${port}`;

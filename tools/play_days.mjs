@@ -179,7 +179,7 @@ export function playGame(kind, days = 21, { shopping = true } = {}) {
       for (const id of S.bowShop.shelf()) { const it = S.bowShop.item(id); if (it.price <= state.daddy.coins * 0.6 && today.bought < (kind === 'keen' ? 2 : 1) && time('shop') && S.bowShop.buy(id)) { today.bought++; today.bow = (today.bow || 0) + it.price; news(`buy_${id}`, `buys ${it.name}`); } }
     }
   };
-  const opened = () => { for (const [id, text] of [['town', 'the town opens'], ['circus_gate', 'the circus tent appears'], ['noodle_bar', 'the Noodle Bar hires'], ['gojo_academy', 'Gojo’s academy opens'], ['lara_live', 'Vox’s studio opens'], ['glitch_studio', 'SMG4’s Edit Bay opens'], ['grinch_ledge', 'the Grinch’s mountain opens']]) if (id === 'noodle_bar' ? S.noodleBar.hiring() : S.places.open(id)) news(`open_${id}`, text, true); };
+  const opened = () => { for (const [id, text] of [['town', 'the town opens'], ['circus_gate', 'the circus tent appears'], ['noodle_bar', 'the Noodle Bar hires'], ['mahito_burrow', 'Mahito’s burrow opens'], ['gojo_academy', 'Gojo’s academy opens'], ['lara_live', 'Vox’s studio opens'], ['glitch_studio', 'SMG4’s Edit Bay opens'], ['grinch_ledge', 'the Grinch’s mountain opens']]) if (id === 'noodle_bar' ? S.noodleBar.hiring() : S.places.open(id)) news(`open_${id}`, text, true); };
 
   onGoodDay = (n) => news(`care${n}`, n === 7 ? 'the 7 good care days card' : `good care day ${n}`, n === 7);
   const newDay = () => {

@@ -67,6 +67,38 @@ export const FRIEND_ZONES = {
     exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
   },
 
+  // Mahito's burrow (docs/REFINE_PLAN.md section 10): behind the front door in the park, or from the Map. Everything inside is painted; the armchair's front, the bent lamp and the bunny's other shelf are laid over it.
+  // What Lara does at each thing: data/homeSpots.js, scenes/burrowActs.js. The shut curtain outside and his hello: data/burrow.js, scenes/burrowDoor.js.
+  mahito_burrow: {
+    name: 'Prank Burrow', icon: '🕳️', map: false,
+    day: 'rooms/mahito_burrow_day', night: 'rooms/mahito_burrow_night',
+    light: 0xffeef2,
+    opens: { friend: { id: 'mahito', hearts: 4 }, text: 'he hasn’t invited her yet', secret: true, appear: 'An invitation from Mahito! “Come in. Leave your shape at the door.” The curtain in the park is open.' },
+    slots: {},
+    painted: {
+      burrow_chair:   { box: [172, 445, 528, 800], stand: [345, 866], seat: [345, 704], front: { img: 'scenery/burrow_chair', at: [146, 596, 394], y: 812 } },
+      burrow_lamp:    { box: [212, 310, 318, 432], stand: [232, 866], looks: { bent: { img: 'scenery/burrow_lamp', at: [150, 300, 200] } } },
+      burrow_teapot:  { box: [546, 378, 664, 472], stand: [560, 872], face: 1, at: [556, 404], tail: [668, 432], drip: 474 },
+      burrow_bunny:   { box: [566, 492, 664, 606], stand: [545, 872], face: 1, looks: { up: { img: 'scenery/burrow_bunny', at: [540, 368, 176] } } },
+      burrow_teddy:   { box: [548, 618, 658, 754], stand: [520, 872], face: 1, at: [600, 690] },
+      burrow_strings: { box: [330, 190, 606, 340], stand: [440, 872], spots: [[372, 208], [434, 270], [497, 180], [568, 268]] },
+    },
+    lanterns: [{ x: 274, y: 390, r: 70 }, { x: 128, y: 712, r: 54, soft: true }, { x: 678, y: 780, r: 54, soft: true }, { x: 640, y: 312, r: 44, soft: true }],
+    floor: { left: 60, right: 660, top: 850, bottom: 1400 },
+    depth: { top: 830, topScale: 0.74, bottom: 1400, bottomScale: 1 },
+    home: { x: 360, y: 1180 },
+    wider: 0.03,
+    ambient: { day: 'motes' },
+    favourites: [
+      { x: 170, y: 930, poses: ['look', 'idle'] },          // a sunbeam from the hole in the roof
+      { x: 420, y: 1200, poses: ['sniff'] },                // the floor knows her paws
+      { x: 260, y: 1050, poses: ['tilt', 'look'] },         // under all those strings
+    ],
+    entries: { park: { start: [96, 868], to: [230, 980] } },
+    note: { at: [412, 392], small: true },   // on the wall over the chair
+    exits: { out: { to: 'park', door: { x: 62, y: 640, w: 100, h: 250 }, spot: [84, 862], sign: [100, 590], label: '⌂ Park' } },
+  },
+
   // ---- The Grinch's mountain (docs/REFINE_PLAN.md step 1b): a snowy ledge and his den behind the round door. Reached from the Map (data/meetings.js HOMES) once "One guest" is asked for.
   // Snow and a snowy day outside all year; warm lantern light inside. Everything in both pictures is painted scenery. He and Max live in the den (data/visitors.js `den`).
   grinch_ledge: {

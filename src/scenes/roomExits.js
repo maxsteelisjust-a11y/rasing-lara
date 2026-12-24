@@ -145,10 +145,11 @@ export class RoomExits {
     return { start: { x: side < 0 ? f.left - 150 : f.right + 150, y }, to: { x: side < 0 ? f.left + STEP_IN : f.right - STEP_IN, y } };
   }
 
-  /** Every frame: signs bob a little, edge labels stay inside the visible edge and low ones above the dock (never cut off, also while Lara is far away), glow brighter when Lara is near, step aside for her speech bubble. */
+  /** Every frame: signs bob a little, edge labels stay inside the visible edge and low ones above the dock (never cut off, also while Lara is far away), glow brighter when Lara is near, step aside for her speech bubble and for whoever plays a scene behind one. */
   decorate() {
     const sc = this.room, L = sc.lara, cam = sc.cam, half = cam.half(), bob = SAFE.bob * (0.5 - 0.5 * Math.cos(sc.time.now / 445));
     const lowest = cam.cy + cam.halfH() - (SAFE.bottomPx * cam.k()) / cam.zoom - 21;
+    const cast = Object.values(sc.meetings?.actors || {}).filter((a) => a.active && a.displayHeight);
     for (const s of this.signs) {
       const sign = s.sign;
       if (!sign.visible) continue;
@@ -158,7 +159,8 @@ export class RoomExits {
       sign.getData('glow').setTint(near ? 0xfff2a0 : 0xffd6ec);
       const head = L.bubble && L.headPoint();
       const body = L.y - 40 * sc.scaleAt(L.y), over = Math.abs(L.x - sign.x) < EXITS.overLara[0] && Math.abs(body - sign.y) < EXITS.overLara[1];
-      const hide = over || (head && Math.hypot(head.x - sign.x, head.y - sign.y) < EXITS.hideNearBubble);
+      const behind = cast.some((a) => Math.abs(a.x - sign.x) < a.displayWidth * 0.35 + s.w / 2 && sign.y < a.y && sign.y > a.y - a.displayHeight - 14);
+      const hide = over || behind || (head && Math.hypot(head.x - sign.x, head.y - sign.y) < EXITS.hideNearBubble);
       sign.alpha += ((hide ? 0.18 : near ? 1 : 0.9) - sign.alpha) * 0.2;
     }
   }

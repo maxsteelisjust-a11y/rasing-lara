@@ -24,10 +24,10 @@ export const TIMETABLES = {
     b: [[0, 'own'], [9, 'town'], [11, 'own'], [14, 'park'], [18, 'own'], [20, 'noodle'], [21, 'own']],
     c: [[0, 'own'], [9, 'town'], [11, 'own'], [13, 'park'], [17, 'own'], [20, 'noodle'], [21, 'own']],
   },
-  mahito: {   // own = the park, by his burrow; at night he is down in it
-    a: [[0, 'away'], [6, 'own'], [9, 'town'], [13, 'own'], [19, 'away']],
-    b: [[0, 'away'], [7, 'own'], [10, 'town'], [13, 'own'], [19, 'away']],
-    c: [[0, 'away'], [6, 'own'], [9, 'town'], [12, 'own'], [19, 'away']],
+  mahito: {   // until Lara is asked in he spends those hours in the park, and the evening down in his burrow
+    a: [[0, 'away'], [6, 'own', 'park'], [9, 'town'], [13, 'park'], [17, 'own', 'park'], [19, 'own', 'away'], [22, 'away']],
+    b: [[0, 'away'], [7, 'own', 'park'], [10, 'town'], [13, 'park'], [17, 'own', 'park'], [19, 'own', 'away'], [22, 'away']],
+    c: [[0, 'away'], [6, 'own', 'park'], [9, 'town'], [12, 'own', 'park'], [15, 'park'], [19, 'own', 'away'], [22, 'away']],
   },
   pierrot: {   // own = the empty Stage, where he practises
     a: [[0, 'away'], [8, 'town'], [12, 'own'], [17, 'park'], [22, 'away']],
@@ -58,7 +58,7 @@ export const SEASON_TIMES = {
 };
 
 /** What a friend who is out of sight is doing, for the note on the door. */
-export const AWAY = { mahito: 'down in his burrow', pierrot: 'asleep backstage' };
+export const AWAY = { mahito: 'asleep under the armchair', pierrot: 'asleep backstage' };
 
 // Words: the note on a friend's door (scenes/doorNote.js), the Friends page, the Map.
 export const WHERE_TEXT = {

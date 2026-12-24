@@ -2,7 +2,7 @@
 // Daddy is in. ZONE_OF = which zone each place belongs to. Each middle slot: img = its picture (icon = emoji used
 // until a picture exists), label (tiny, under the icon), act = what it opens (the actions live in ui/dock.js), or
 // soon = what it says until that part of the game exists (later-zone pictures come when those areas are built).
-export const ZONE_OF = { bedroom: 'home', lounge: 'lounge', kitchen: 'kitchen', bathroom: 'bathroom', park: 'park', town: 'town', bakery: 'bakery', noodle_bar: 'noodle_bar', circus_willow_bridge: 'circus', circus_lantern_lane: 'circus', circus_gate: 'circus', circus_stage: 'circus', gojo_academy: 'gojo_academy', lara_live: 'lara_live', glitch_studio: 'glitch_studio', grinch_ledge: 'grinch_ledge', grinch_den: 'grinch_den' };
+export const ZONE_OF = { bedroom: 'home', lounge: 'lounge', kitchen: 'kitchen', bathroom: 'bathroom', park: 'park', town: 'town', bakery: 'bakery', noodle_bar: 'noodle_bar', circus_willow_bridge: 'circus', circus_lantern_lane: 'circus', circus_gate: 'circus', circus_stage: 'circus', gojo_academy: 'gojo_academy', lara_live: 'lara_live', glitch_studio: 'glitch_studio', grinch_ledge: 'grinch_ledge', grinch_den: 'grinch_den', mahito_burrow: 'mahito_burrow' };
 
 export const DOCK_ENDS = {
   home: { img: 'ui/icon_home', label: 'Home' },
@@ -67,6 +67,11 @@ export const ZONE_DOCKS = {
   ],
   glitch_studio: [
     { img: 'ui/icon_film', label: 'Bloopers', act: 'reel' },
+    { img: 'ui/icon_dress', label: 'Dress up', act: 'wardrobe' },
+    { img: 'ui/icon_visitors', label: 'Friends', act: 'visitors' },
+  ],
+  mahito_burrow: [
+    { icon: '🧵', label: 'String', act: 'friendGame' },
     { img: 'ui/icon_dress', label: 'Dress up', act: 'wardrobe' },
     { img: 'ui/icon_visitors', label: 'Friends', act: 'visitors' },
   ],

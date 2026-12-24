@@ -156,6 +156,7 @@ export function sanitize() {
     e.told = e.told === true;
   }
   if (!Number.isFinite(state.cookie.day)) state.cookie.day = 0;
+  if (!isObj(state.burrow) || !(state.burrow.n >= 0) || !Number.isFinite(state.burrow.day)) state.burrow = { n: 0, day: 0 };
   if (!isObj(state.cosy)) state.cosy = {};
   for (const [id, c] of Object.entries(state.cosy)) {
     if (!HOME_SPOTS[id] || !isObj(c) || !(c.n > 0) || !Number.isFinite(c.day)) { delete state.cosy[id]; continue; }

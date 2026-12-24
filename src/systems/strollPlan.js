@@ -15,7 +15,7 @@ export class StrollPlan {
     this.near = false; // may they stand right by a waiting "!" (a `soft` box)? Only when there is no room for everybody otherwise
     this.known = {};   // friend → every spot they may stand on, as long as nobody is in the way
     const { floor } = st.room, solid = (it) => (['prop', 'painted', 'scenery'].includes(it.kind));
-    this.feet = st.still.filter(({ it }) => solid(it)).map(({ b }) => { const w = b.x1 - b.x0, h = b.y1 - b.y0; return { x0: b.x0 + w * 0.1, x1: b.x1 - w * 0.1, y0: b.y1 - Math.min(S.deep, h * 0.4), y1: b.y1 }; });
+    this.feet = st.still.filter(({ it }) => solid(it)).map(({ it, b }) => { const w = b.x1 - b.x0, h = b.y1 - b.y0; return it.back ? b : { x0: b.x0 + w * 0.1, x1: b.x1 - w * 0.1, y0: b.y1 - Math.min(S.deep, h * 0.4), y1: b.y1 }; });
     this.grid = [];
     for (let y = floor.top; y <= floor.bottom; y += S.grid) for (let x = floor.left; x <= floor.right; x += S.grid) this.grid.push([x, y]);
   }

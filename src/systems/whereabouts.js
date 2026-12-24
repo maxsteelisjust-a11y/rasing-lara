@@ -101,8 +101,9 @@ export const whereabouts = {
     const now = this.at(id);
     return now.visit ? T.out.house : now.why === 'away' ? AWAY[id] || T.out.home : T.out[now.zone] || T.out.home;
   },
-  /** The note on the door of a place whose people are all out: { who, back } in words, or null while somebody is in or nobody she knows lives there. */
+  /** The note on the door of a place whose people are all out: { who, back } in words, or null while somebody is in, nobody she knows lives there or it is still shut to her. */
   note(place) {
+    if (!places.open(place)) return null;   // nobody hangs a note on a door that is still shut to her
     const all = Object.keys(VISITORS).filter((id) => VISITORS[id].den?.zone === place && this.about(id));
     if (!all.length || all.some((id) => this.in(id, place))) return null;
     const first = all.map((id) => ({ id, from: this.next(id, place)?.from ?? DAY })).sort((a, b) => a.from - b.from)[0];

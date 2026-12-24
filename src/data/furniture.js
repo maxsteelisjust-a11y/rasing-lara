@@ -25,9 +25,6 @@ export const SLOT_TYPES = {
   lamp:       { label: 'Lamp',       icon: '💡' },
   mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
   tree:       { label: 'Christmas tree', icon: '🎄' },
-  train_mat:  { label: 'Training mat', icon: '🏅', flat: true },
-  training:   { label: 'Training kit', icon: '🚧' },
-  burrow:     { label: 'Prank Burrow', icon: '🕳️' },
   friend:     { label: 'Friends’ corner', icon: '💝', once: true },
 };
 
@@ -70,7 +67,6 @@ export const FURNITURE = {
   plush_shelf_lilac: { name: 'Rose bookcase', slot: 'plush_shelf', img: 'furniture/plush_shelf_lilac', size: 1.7, unlock: { shop: 150 },
     pads: [[0.5, 0.35], [0.5, 0.53], [0.5, 0.715], [0.36, 0.9], [0.64, 0.9]] },
 
-  burrow_prank: { name: 'Prank Burrow', slot: 'burrow', img: 'furniture/prank_burrow', size: 0.85, unlock: { start: true } },   // Mahito's home in the park
 
   // Bedside lamps: lit at night by themselves, tap to switch. glow = where the light sits ([x, y] of the picture).
   lamp_rose:  { name: 'Rose petal lamp', slot: 'lamp', img: 'furniture/lamp_rose_off',  states: { on: 'furniture/lamp_rose_on' },  size: 0.95, glow: [0.5, 0.28], unlock: { start: true } },
@@ -85,13 +81,6 @@ export const FURNITURE = {
   // Christmas: the lounge tree, from the end of The Present Job (data/presentJob.js); it stands there while the season is on.
   tree_christmas: { name: 'Christmas tree', slot: 'tree', img: 'furniture/tree_christmas', size: 1.5, unlock: { job: 'end' } },
 
-  // Park training spot (Stage E2). The mat is painted already foreshortened, so it is laid flat with little taper.
-  train_mat:      { name: 'Paw training mat', slot: 'train_mat', img: 'furniture/train_mat', unlock: { start: true } },
-  train_hurdle:   { name: 'Bow hurdle',       slot: 'training', img: 'furniture/train_hurdle',   size: 1.0, unlock: { start: true } },
-  train_poles:    { name: 'Weave poles',      slot: 'training', img: 'furniture/train_poles',    size: 0.95, unlock: { start: true } },
-  train_tunnel:   { name: 'Lilac tunnel',     slot: 'training', img: 'furniture/train_tunnel',   size: 0.85, unlock: { start: true } },
-  train_cones:    { name: 'Paw cones',        slot: 'training', img: 'furniture/train_cones',    size: 0.45, unlock: { start: true } },
-  train_signpost: { name: 'Moon signpost',    slot: 'training', img: 'furniture/train_signpost', size: 1.3, unlock: { start: true } },
 
   // The friends' presents for the house (DESIGN §18.3): one each at 4 hearts, for any Friends' corner. Their words: data/presents.js.
   star_lantern:      { name: 'Gojo’s star lantern',        slot: 'friend', img: 'furniture/star_lantern',      size: 0.8,  unlock: { visitor: 'gojo', hearts: 4 } },

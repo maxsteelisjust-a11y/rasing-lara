@@ -1,5 +1,5 @@
 // Friends walking about in the park and in town (systems/strollPlan.js finds the way, scenes/strolls.js plays it): a slow walk, a stop, a look round, now and then a short word.
-// STROLL: the numbers. WORDS: what each one says out loud or to Lara (docs/VOICES.md). CHATS: a few words between friends, [who, line] in turn, only while all of them are there
+// STROLL: the numbers. OPINIONS: about a thing they stand by. WORDS: what each one says out loud or to Lara (docs/VOICES.md). CHATS: a few words between friends, [who, line] in turn, only while all of them are there
 // (the test fails on a chat whose friends never meet). Pierrot only mimes, Max only barks.
 export const STROLL = {
   grid: 30, tries: 24, arrange: 150, deep: 56,   // room units between two possible stops, how often it looks for a way and for room for everybody, how deep furniture stands on the floor
@@ -41,3 +41,21 @@ export const CHATS = [
   [['grinch', 'Stop wagging, Max. They’ll think we’re happy.'], ['max', 'Woof! [wag]']],
   [['grinch', 'Finally. Somebody who shuts up.'], ['pierrot', '*nods, one finger on his lips* 🤫']],
 ];
+
+// Things in a place a friend has an opinion about while they stand by them. at = [x0, y0, x1, y1], where they stand then; often = how often a word is about it; lines = one of theirs each time.
+export const OPINIONS = {
+  park: {   // the training ring
+    at: [20, 940, 580, 1235], often: 0.55,
+    lines: {
+      gojo: ['That hurdle? I clear it sitting down, kiddo.', 'Nice ring. Needs a statue of me.', 'I’d train here. If I had anything left to learn.'],
+      mahito: ['In one end, out the other, same shape? What a waste.', 'The cones hum at night. Lonely little cones.', 'I live next door to a tunnel. We don’t speak.'],
+      vox: ['Cute track. Cameras here, here, and on me.', 'I’d jump that. My insurance said no, darling.', 'Bows on a fence! Finally, production value.'],
+      smg4: ['Slow-mo over the hurdle. Trust me. Instant classic.', 'Who left cones in my shot? …Keep them. Nice colour.', 'Mario got stuck in that tunnel. Twice. Same day.'],
+      pierrot: ['*weaves through the poles, bows to every one* 🎩', '*holds up a tiny card for Lara: ten* 🔟', '*jumps the hurdle in his head, lands badly* 💫'],
+      pomni: ['Um. The tunnel has an end, right? Somebody checked?', 'I walked round the cones. Twice. Nobody clapped. That’s fine.', 'It’s a circle with a way out. I like it.'],
+      jax: ['I moved one cone. Guess which. Sleep well.', 'Poles. For weaving. Or for blaming on Pomni.', 'Do the tunnel again, fluffball. You looked like a sock.'],
+      grinch: ['Ribbons on a fence. Somebody had time. Horrible.', 'I built a better one once. It was a trap.', 'Jump it again, pup. I wasn’t looking. Damn it.'],
+      max: ['*trots through the poles, tail first* [wag]', 'Woof! *sits on the mat like a champion*'],
+    },
+  },
+};

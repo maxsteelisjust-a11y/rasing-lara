@@ -27,16 +27,18 @@ reset();
 assert.deepEqual(Object.keys(ROOMS.bedroom.painted), ['bed_window', 'bed_shelf', 'bed_moons']);
 for (const id of ['cookie_jar', 'sink', 'stove', 'cushion']) assert.ok(ROOMS.kitchen.painted[id] && HOME_SPOTS[id], id);
 for (const id of ['tub', 'towels', 'bath_window', 'rug']) assert.ok(ROOMS.bathroom.painted[id] && HOME_SPOTS[id], id);
-for (const id of Object.keys(HOME_SPOTS)) assert.equal(HOUSE.filter((r) => ROOMS[r].painted?.[id]).length, 1, `${id} belongs to one room`);
+const WITH = Object.keys(ROOMS).filter((r) => Object.keys(ROOMS[r].painted || {}).some((id) => HOME_SPOTS[id]));   // the house, the park (its training tunnel) and Mahito's burrow
+assert.deepEqual(WITH.filter((r) => !HOUSE.includes(r)), ['park', 'mahito_burrow']);
+for (const id of Object.keys(HOME_SPOTS)) assert.equal(WITH.filter((r) => ROOMS[r].painted[id]).length, 1, `${id} belongs to one room`);
 assert.deepEqual(['fridge', 'stove', 'table'].map((id) => ROOMS.kitchen.painted[id].tap), ['fridge', 'cook', 'cook']);
 assert.deepEqual(['tub', 'toilet'].map((id) => ROOMS.bathroom.painted[id].tap), ['bath', 'potty']);
 assert.equal(ROOMS.bedroom.slots.bed.tap, 'bed');
 
 // 2. Every step of every spot can be played: real poses, acts and pictures; lines short, two or three (or more) per spot; small gains, never coins.
 for (const [id, s] of Object.entries(HOME_SPOTS)) {
-  const p = HOUSE.map((r) => ROOMS[r].painted[id]).find(Boolean), lists = [s, ...(s.instead || [])].flatMap((v) => [v.steps, v.daddy, ...(v.own || [])]).filter(Boolean);
+  const p = WITH.map((r) => ROOMS[r].painted[id]).find(Boolean), lists = [s, ...(s.instead || [])].flatMap((v) => [v.steps, v.daddy, ...(v.own || [])]).filter(Boolean);
   if (!s.show) assert.ok(s.own && (s.daddy || p.tap), `${id}: something for each`);
-  const said = lists.flat().flatMap((st) => [...(st.line || []), ...(st.ask || []).flatMap((w) => WISHES[w].line)]);
+  const said = lists.flat().flatMap((st) => [...(st.line || []), ...(st.host || []), ...(st.ask || []).flatMap((w) => WISHES[w].line)]);
   if (!s.show) assert.ok(new Set(said).size >= 2, `${id}: lines`);
   for (const l of said) assert.ok(words(l) <= 12, l);
   for (const st of lists.flat()) {
@@ -49,14 +51,14 @@ for (const [id, s] of Object.entries(HOME_SPOTS)) {
   for (const [k, v] of Object.entries(s.gain || {})) assert.ok(NEEDS[k] && v > 0 && v <= 4, `${id}: gain ${k}`);
 }
 for (const w of Object.values(WISHES)) { for (const l of [...w.line, ...(w.thanks || []), ...(w.none || [])]) assert.ok(words(l) <= 12, l); for (const v of Object.values(w.gain || {})) assert.ok(v <= 4); }
-for (const r of ['bedroom', 'kitchen', 'bathroom']) for (const key of paintedImages(ROOMS[r])) { const [g, n] = key.split('/'); assert.ok(manifest[g]?.[n], key); }
+for (const r of ['bedroom', 'kitchen', 'bathroom', 'park', 'mahito_burrow']) for (const key of paintedImages(ROOMS[r])) { const [g, n] = key.split('/'); assert.ok(manifest[g]?.[n], key); }
 
 // 3. Where she stands: on the floor, never inside a piece (whatever Daddy puts there; with a friend's present in the corner she stands aside), and never over an exit sign, also not while she asks at a door.
 const stands = (R) => decorateOptions(Object.keys(ROOMS).find((k) => ROOMS[k] === R)).filter((o) => !SLOT_TYPES[FURNITURE[o.pieceId].slot].flat)
   .map((o) => ({ ...o, box: pieceBox(manifest, R, R.slots[o.slotId], FURNITURE[o.pieceId]) }));
 const inside = ([x, y], b) => x > b.x0 && x < b.x1 && y < b.y1 + 12 && y > b.y1 - Math.max(30, (b.y1 - b.y0) * 0.35);
 const signOf = (ex) => { const [x, y] = ex.sign || [ex.door.x, ex.door.y + ex.door.h * 0.18]; return { x0: x - 66, x1: x + 66, y0: y - 23, y1: y + 17 }; };
-for (const r of HOUSE) {
+for (const r of WITH) {
   const R = ROOMS[r], f = R.floor, pieces = stands(R);
   const check = (what, pt, aside) => {
     assert.ok(pt[0] >= f.left && pt[0] <= f.right && pt[1] >= f.top && pt[1] <= f.bottom, `${r}: ${what} is on the floor`);
@@ -65,7 +67,7 @@ for (const r of HOUSE) {
     for (const ex of Object.values(R.exits)) assert.ok(!overlap(me, signOf(ex)), `${r}: ${what} covers the sign to the ${ex.label}`);
   };
   for (const [id, p] of Object.entries(R.painted)) if (HOME_SPOTS[id]) { check(id, p.stand, p.beside?.slot); if (p.beside) check(`${id} (aside)`, p.beside.stand); if (p.along) check(`${id} (along)`, p.along); }
-  for (const side of new Set(RHYTHM.filter((x) => x.room && x.room !== r).map((x) => cosy.wayTo(r, x.room)))) check(`asking at the ${side}`, R.exits[side].ask);
+  if (HOUSE.includes(r)) for (const side of new Set(RHYTHM.filter((x) => x.room && x.room !== r).map((x) => cosy.wayTo(r, x.room)))) check(`asking at the ${side}`, R.exits[side].ask);
 }
 const K = ROOMS.kitchen.painted, seat = cosy.place('kitchen', 'cushion');
 assert.ok(K.cushion.seat[0] > K.cushion.box[0] && K.cushion.seat[0] < K.cushion.box[2] && seat.front === K.table.front.y, 'on the cushion, in front of the table');

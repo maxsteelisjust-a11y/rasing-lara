@@ -96,8 +96,8 @@ export const GROUP_EVENTS = {
   },
 
   picnic: {
-    name: 'Picnic', icon: '🧺', place: 'park', hours: [540, 1080], mark: [440, 840],
-    seats: [[255, 1070, true], [455, 1070], [105, 1120, true], [600, 1120], [350, 1035], [98, 1290, true], [622, 1290]],
+    name: 'Picnic', icon: '🧺', place: 'park', hours: [540, 1080], mark: [560, 1030],
+    seats: [[255, 1135, true], [455, 1135], [105, 1175, true], [600, 1175], [350, 1125], [98, 1310, true], [622, 1310]],
     invite: 'A picnic! Her friends come to the park, 9:00 to 18:00. Look for the 🧺.',
     note: { first: 'A picnic in the park with her friends. A goose came too. Lara saw it off.', again: 'Another picnic in the park. There were nearly enough sandwiches.' },
     first: [

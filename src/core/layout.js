@@ -81,7 +81,7 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
     }
     if (b) out.push({ kind: SLOT_TYPES[def.slot]?.flat ? 'flat' : 'prop', id: `${sid}:${pick[sid] || slot.default}`, box: b, tap: !!slot.tap });
   }
-  for (const [id, p] of Object.entries(room.painted || {})) { const [x0, y0, x1, y1] = p.box; out.push({ kind: 'painted', id, box: { x0, y0, x1, y1 }, tap: true, over: p.over }); }
+  for (const [id, p] of Object.entries(room.painted || {})) { const [x0, y0, x1, y1] = p.box; out.push({ kind: 'painted', id, box: { x0, y0, x1, y1 }, tap: true, over: p.over, back: p.back }); }
   const f = room.floor;
   for (const [name, ex] of Object.entries(room.exits || {})) {
     const side = name === 'left' ? -1 : name === 'right' ? 1 : 0;
@@ -196,7 +196,8 @@ export function standing(manifest, placeId, pick = {}, size = FIT.size.max) {
   const room = ROOMS[placeId], v0 = viewOf(room, ...SAFE.phones[0]), boxOf = (vid, spot) => visitorBox(manifest, room, vid, spot, VISITORS[vid].out || 'idle', size);
   const still = placeItems(manifest, placeId, pick).filter((it) => !['dig', 'find', 'visitor'].includes(it.kind)).map((it) => ({ it, b: it.kind === 'exit' ? signSweep(it, v0, room) : it.box }));
   const alone = (vid, spot) => {
-    const it = { kind: 'visitor', id: vid, box: boxOf(vid, spot), tap: true };
+    const it = { kind: 'visitor', id: vid, box: boxOf(vid, spot), tap: true }, half = (it.box.x1 - it.box.x0) * 0.3;
+    if (still.some(({ it: s, b }) => s.back && spot[0] + half > b.x0 && spot[0] - half < b.x1 && spot[1] > b.y0 && spot[1] < b.y1 + 10)) return false;
     return !cutOff(it, room, v0) && !underBars(it, room).length && !still.some((s) => clash({ it, b: it.box }, s));
   };
   return { room, still, boxOf, alone };
@@ -222,7 +223,7 @@ function covers(p, b) {
 }
 
 /** Do these two ({ it, b: its box }) clash? Two tappable things; a dressing prop in front of a visitor, a lost thing, a shop or a doorway; a crack under a standing piece or a sign; a sign on a standing
- *  piece or on scenery; a visitor in front of a standing piece (hold = Decorate). A doorway and its own sign belong together; a plain carpet lies under everything. */
+ *  piece or on scenery; a visitor in front of a standing piece (hold = Decorate). A doorway, its own sign and its picture belong together; a plain carpet lies under everything. */
 function clash(a, c, gap = SAFE.gap) {
   const kinds = [a.it.kind, c.it.kind], has = (k) => kinds.includes(k);
   // a dressing prop may stand behind someone, never in front: of a visitor, a lost thing, a shop window or a doorway
@@ -230,9 +231,10 @@ function clash(a, c, gap = SAFE.gap) {
   const hides = !!dress && ['visitor', 'find', 'shop', 'door'].includes(other.it.kind) && dress.b.y1 > other.b.y1;
   if (!(hides || (a.it.tap && c.it.tap) || (has('exit') && (has('prop') || has('scenery'))) || (has('dig') && (has('prop') || has('scenery'))) || (has('visitor') && has('prop')))) return false;
   if ((a.it.kind === 'flat' && !a.it.tap) || (c.it.kind === 'flat' && !c.it.tap)) return false;
-  if (has('door') && has('exit') && a.it.id === c.it.id) return false;
-  if (has('note') && (has('door') || a.it.home || c.it.home)) return false;   // it hangs on or by the door, and only while they are out
+  if (a.it.id === c.it.id && ((has('door') && has('exit')) || (has('painted') && (has('door') || has('exit'))))) return false;   // a front door laid over the picture has its exit's name
+  if (has('note') && (has('door') || a.it.home || c.it.home || a.it.back || c.it.back)) return false;   // it hangs on or by the door, and only while they are out
   if (a.it.over === c.it.id || c.it.over === a.it.id) return false;   // painted in front of the other on purpose (the cushion by the table), and tapped first
+  if (has('visitor') && (a.it.back || c.it.back)) return false;   // a ring or a front door on the lawn: they stand in front of it (never in it: `standing`)
   if (has('painted') && has('prop') && !covers(a.it.kind === 'painted' ? a.b : c.b, a.it.kind === 'painted' ? c.b : a.b)) return false;
   return overlap(a.b, c.b, gap);
 }

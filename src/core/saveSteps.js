@@ -361,4 +361,15 @@ export const MIGRATIONS = {
     d.version = 53;
     return d;
   },
+  // v53 -> v54: the park's training ring and Mahito's new front door. The seven loose pieces that stood there cost nothing and are gone; whatever was chosen in the park goes with them.
+  53: (d) => {
+    const old = ['burrow_prank', 'train_mat', 'train_hurdle', 'train_poles', 'train_tunnel', 'train_cones', 'train_signpost'], had = Array.isArray(d.bag?.furniture) ? d.bag.furniture : [];
+    if (d.bag) d.bag.furniture = had.filter((id) => !old.includes(id));
+    if (d.home) delete d.home.park;
+    const t = d.circus?.ticket;
+    if (Number.isFinite(t?.room)) t.room = Math.max(0, t.room - had.filter((id) => old.includes(id)).length);   // the Ticket Master counted them too
+    d.burrow = { n: 0, day: 0 };
+    d.version = 54;
+    return d;
+  },
 };

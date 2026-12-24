@@ -17,6 +17,7 @@ import { VISITORS as FIT, VIEW } from '../src/data/roomFit.js';
 import { state } from '../src/core/state.js';
 import { laraH, standing } from '../src/core/layout.js';
 import { seenBox, herBox, hides } from '../src/core/cover.js';
+import { blocked } from '../src/core/walk.js';
 import { groupEvents } from '../src/systems/groupEvents.js';
 import { presentJob } from '../src/systems/presentJob.js';
 import { StrollPlan } from '../src/systems/strollPlan.js';
@@ -31,6 +32,7 @@ function scene(name, place, steps, start) {
   const room = ROOMS[place], act = {};
   let L = start || [room.home.x, room.home.y];
   const look = (i) => {
+    if (room.blocks) for (const p of [L, ...Object.values(act).map((a) => a.at)]) if (p[1] >= room.floor.top && blocked(room.blocks, { x: p[0], y: p[1] })) bad.add(`${name} (${place}), step ${i}: somebody stands in a big piece at ${p}`);
     const her = herBox({ x: L[0], y: L[1] }, laraH(room, L[1]));
     for (const [id, a] of Object.entries(act)) for (const size of [FIT.size.min, FIT.size.base, FIT.size.max]) {
       seen++;
@@ -55,7 +57,7 @@ function scene(name, place, steps, start) {
 }
 const under = ([x, y], place) => [x, Math.min(ROOMS[place].floor.bottom, Math.max(ROOMS[place].floor.top, y + 70))];   // she trots to a mark (meetingScene.js walkTo)
 for (const [id, m] of Object.entries(MEETINGS)) { const place = m.trigger.zone || (m.trigger.prop ? 'lounge' : 'park'); scene(`meeting ${id}`, place, m.steps, m.trigger.zone && m.at && !m.auto ? under(m.at, place) : null); }
-for (const [id, m] of Object.entries(QUEST_SCENES)) scene(`quest ${id}`, m.place || VISITORS[m.who].den?.zone || 'park', m.steps);
+for (const [id, m] of Object.entries(QUEST_SCENES)) { const need = VISITORS[m.who].quests.find((q) => q.found === id)?.need || {}; scene(`quest ${id}`, m.place || need.visit || Object.keys(ROOMS).find((z) => ROOMS[z].finds?.[need.find]) || VISITORS[m.who].zone, m.steps); }   // as friends.sceneAt
 for (const [id, m] of Object.entries(BIG_SCENES)) { const place = m.place || VISITORS[m.who].zone; scene(`big scene ${id}`, place, m.steps, m.mark && under(m.mark, place)); }
 for (const s of PUPPET_SHOWS.shows) scene(`puppets ${s.title}`, PUPPET_SHOWS.place, s.steps, under(PUPPET_SHOWS.mark.at, PUPPET_SHOWS.place));
 for (const { id, parts } of STORY) for (const [i, p] of parts.entries()) for (const way of p.steps.find((s) => s.pick)?.pick || [null]) scene(`circus story ${id} ${i + 1}`, p.place, p.steps.flatMap((s) => (s.pick ? way.steps : [s])), p.auto ? null : under(p.at, p.place));
@@ -65,6 +67,7 @@ for (const [id, e] of Object.entries(GROUP_EVENTS)) for (let n = 0; n <= e.again
   for (let bits = 0; bits < 2 ** GANG.length; bits++) { const cast = GANG.filter((_, i) => bits & (2 ** i)); if (cast.length > 2) scene(`${id} with ${cast}`, e.place, groupEvents.steps(id, cast), under(e.mark, e.place)); }
 }
 for (const id of GANG) { const place = VISITORS[id].den.zone; scene(`present job ${id}`, place, presentJob.steps(id, place, VISITORS[id].den.spot || [430, 1000])); }
+for (const place of ['park', 'town']) { const plan = new StrollPlan(standing(manifest, place)); for (const id of GANG) plan.spots(id).forEach(({ spot }, i) => { if (i % 5 === 0) scene(`present job ${id} at ${spot}`, place, presentJob.steps(id, place, spot)); }); }   // or wherever they walk about
 assert.deepEqual([...bad].slice(0, 12), [], 'somebody hides Lara in a scene');
 
 // ---- 2. strolls ----

@@ -1,6 +1,7 @@
 // The Present Job, the rules (data/presentJob.js, docs/REFINE_PLAN.md §2): one present from each friend Lara has met, up to three a game day, in any order; from the scene day of the season
 // (24 December) the Grinch counts them, then they all go home. Once started it can always be finished, after the season too; never started = it waits for the next Christmas.
 // Data and state only, so plain Node can test it (tools/test_christmas.mjs). Saved in state.job ({ on, got: [ids], day, today: taken on that game day, turned, done }).
+import { dryPoint } from '../core/walk.js';
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { isOn } from '../core/content.js';
@@ -17,7 +18,11 @@ import { wallet } from './wallet.js';
 import { whereabouts } from './whereabouts.js';
 
 const E = ECONOMY.presentJob, SEASON = 'christmas', GANG = ['grinch', 'max'];
+const BESIDE = 170;   // room units between Lara and the Grinch when he pops up: nearer than this he hides her
 const gives = (table, when) => Object.keys(table).filter((id) => (table[id].job || table[id].unlock?.job) === when);
+
+/** That place, or the nearest one beside the big pieces that stand there. */
+const clear = (room, x, y) => { const p = room.blocks ? dryPoint(room.floor, null, { x, y }, room.blocks) : { x, y }; return [Math.round(p.x), Math.round(p.y)]; };
 
 export const presentJob = {
   /** The friends in on it: everybody Lara has met. */
@@ -90,24 +95,25 @@ export const presentJob = {
   steps(id, place, stood = null) {
     const n = state.job.got.length, proud = { say: 'grinch', lines: [PROUD[Math.min(n, PROUD.length - 1)]] }, room = ROOMS[place];
     const spot = id === 'baker' ? BAKER.spots[place] : stood || VISITORS[id].den.spot;
-    const at = this.placer(spot, room), boss = at([420, 60]);
-    const enter = [{ actor: 'grinch', sprite: 'sneak', at: boss, fx: 'landing_poof', flip: boss[0] < spot[0] }, proud, { leave: 'grinch', fx: 'landing_poof' }];
-    if (id === 'baker') return [{ actor: 'present', at: spot, tint: BAKER.tint }, { walk: [spot[0] + 90, spot[1] + 20] }, { lara: 'sniff', ms: 900, line: 'Sniff… bread!' }, { paper: BAKER.note, button: BAKER.take }, { bag: 'present' }, { lara: 'happy', ms: 500 }, ...enter];
+    const at = this.placer(spot, room), beside = (her) => { const [x, y] = at([420, 60]); return Math.abs(x - her[0]) < BESIDE ? clear(room, x, Math.min(y, her[1] - 8)) : [x, y]; };   // with no room at Lara's side he turns up behind her, never in front
+    const enter = (boss) => [{ actor: 'grinch', sprite: 'sneak', at: boss, fx: 'landing_poof', flip: boss[0] < spot[0] }, proud, { leave: 'grinch', fx: 'landing_poof' }];
+    if (id === 'baker') return [{ actor: 'present', at: spot, tint: BAKER.tint }, { walk: [spot[0] + 90, spot[1] + 20] }, { lara: 'sniff', ms: 900, line: 'Sniff… bread!' }, { paper: BAKER.note, button: BAKER.take }, { bag: 'present' }, { lara: 'happy', ms: 500 }, ...enter(beside([spot[0] + 90, spot[1] + 20]))];
     const job = JOBS[id], where = (p) => (p?.by ? at(p.by) : p);
     const trail = [1, 2, 3].map((i) => at(TRAIL.start.map((s, k) => s + ((TRAIL.end[k] - s) * i) / 3)));
+    const gag = job.gag.map((s) => ({ ...s, ...(s.at ? { at: where(s.at) } : {}), ...(s.walk ? { walk: where(s.walk) } : {}), ...(s.actor === 'present' ? { tint: job.tint } : {}) }));
     return [
       { walk: at(TRAIL.start) },
       { actor: id, sprite: 'idle', at: spot },
       { actor: 'present', at: at(job.box), tint: job.tint, float: job.float, breathe: job.breathe },
       { trail, icon: TRAIL.icon, tip: n ? TRAIL.tip : TRAIL.first },
-      ...job.gag.map((s) => ({ ...s, ...(s.at ? { at: where(s.at) } : {}), ...(s.walk ? { walk: where(s.walk) } : {}), ...(s.actor === 'present' ? { tint: job.tint } : {}) })),
-      ...enter,
+      ...gag,
+      ...enter(beside([...gag].reverse().find((s) => s.walk)?.walk || trail.at(-1))),
     ];
   },
-  /** Turns { by } distances into room places: towards the wider side, smaller further back, always on the picture. */
+  /** Turns { by } distances into room places: towards the wider side, smaller further back, always on the picture and beside whatever stands there. */
   placer([x, y], room) {
     const d = room.depth, k = d.topScale + (d.bottomScale - d.topScale) * Math.min(1, Math.max(0, (y - d.top) / (d.bottom - d.top))), side = x < 360 ? 1 : -1;
-    return ([dx, dy]) => [Math.round(Math.min(640, Math.max(80, x + side * dx * k))), Math.round(Math.min(room.floor.bottom, y + dy * k))];
+    return ([dx, dy]) => clear(room, Math.min(640, Math.max(80, x + side * dx * k)), Math.min(room.floor.bottom, y + dy * k));
   },
 
   /** He counts what is really in the sack. */

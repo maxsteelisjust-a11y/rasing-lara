@@ -37,7 +37,7 @@ export const MOMENTS = { greet: 'wave', chat: 'talk', again: 'shy', giftAgain: '
   liked: 'liked', treat: 'liked', disliked: 'disliked', playDone: 'laugh', bye: 'bye', done: 'celebrate', heart: 'celebrate' };
 export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'sulk'], laugh: ['celebrate'], bye: ['wave'], play: ['throw'], talk: ['wave'], sleepy: ['sit'] };
 
-import { CLOSER, CLOSE_QUESTS } from './closeFriends.js';
+import { CLOSER, CLOSE_QUESTS, LATER_QUESTS } from './closeFriends.js';
 
 export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { treat: 7, liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
 
@@ -100,7 +100,7 @@ export const VISITORS = {
 
   // Met through data/meetings.js (DESIGN §7.1). No quest chains yet; lines follow docs/CHARACTERS.md + docs/VOICES.md.
   mahito: {
-    name: 'Mahito', zone: 'park', den: { zone: 'park' }, size: 1.9,
+    name: 'Mahito', zone: 'park', den: { zone: 'mahito_burrow', spot: [520, 1160] }, size: 1.9,
     portrait: 'visitors/friend58_mahito', head: 'visitors/head_mahito', bubble: '#e9f5e6',
     sprites: { idle: 'visitors/mahito_smirk', sulk: 'visitors/mahito_sulk', shy: 'visitors/mahito_shy', surprised: 'visitors/mahito_surprised', liked: 'visitors/mahito_liked', disliked: 'visitors/mahito_disliked', sit: 'visitors/mahito_sit', wave: 'visitors/mahito_laugh', celebrate: 'visitors/mahito_laugh', gift: 'visitors/mahito_offer_gift', plush: 'visitors/mahito_hold_plush' },
     play: { kind: 'string', label: 'Follow the string', icon: '🧵' },
@@ -471,4 +471,4 @@ export const VISITORS = {
 };
 
 for (const [id, lines] of Object.entries(CLOSER)) VISITORS[id].lines.chat.push(...lines);
-for (const [id, quest] of Object.entries(CLOSE_QUESTS)) VISITORS[id].quests.push(quest);
+for (const list of [CLOSE_QUESTS, LATER_QUESTS]) for (const [id, quest] of Object.entries(list)) VISITORS[id].quests.push(quest);

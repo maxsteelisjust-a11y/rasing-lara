@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 53;
+export const SAVE_VERSION = 54;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -64,6 +64,7 @@ export function freshState() {
     meetings: { done: [], again: [] },     // meeting events played (data/meetings.js, systems/meetings.js); again = ones to see once more (their visitor is already known)
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
+    burrow: { n: 0, day: 0 },              // Mahito's hellos in his burrow (scenes/burrowDoor.js): how many, the last one's game day
     cosy: asMap(),                         // the cosy spots at home (systems/cosy.js): { sofa: { n: Daddy's taps, fading, day: the last one's game day } }
     careDays: { day: 0, did: [], good: 0 }, // good care days (systems/careDays.js): what was done on game day `day`, how many good days so far
     cookie: { day: 0 },                    // the kitchen's cookie jar: game day of her last cookie (one a day)

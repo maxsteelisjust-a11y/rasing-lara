@@ -1,5 +1,5 @@
 // The close-friend update (docs/FRIENDS_PLAN.md §3), words for the seven friends and the Grinch from 6 hearts on. CLOSER = three more everyday lines each ({ text, from: hearts }; needs = another
-// friend Lara has to know first), CLOSE_QUESTS = their 6-heart quest. data/visitors.js puts both in place: a quest always goes at the END of its chain, because a save remembers
+// friend Lara has to know first), CLOSE_QUESTS = their 6-heart quest, LATER_QUESTS = one more after that (Jax). data/visitors.js puts both in place: a quest always goes at the END of its chain, because a save remembers
 // how far along the chain it is. Fields: data/visitors.js. The little scenes these quests play: data/closeScenes.js; the 8 and 10 heart scenes: data/bigScenes.js.
 const from = 6;
 
@@ -86,5 +86,14 @@ export const CLOSE_QUESTS = {
     ask: ['So Pomni’s hiding. Prank went a bit… whatever.', 'Lantern Lane. I’m not worried. I’m bored. Move.'],
     need: { visit: 'circus_lantern_lane' }, found: 'jax_not_sorry', hint: 'Look for Pomni in Lantern Lane, on the way to the circus.',
     done: ['[annoyed] You tell anyone, fluffball, and I glue your bowl shut.', '[shy] …She okay? I don’t care. Just asking.'],
+    reward: { points: 10, coins: 40 } },
+};
+
+// LATER_QUESTS: one more after the 6-heart quest, at the very end of a friend's list (an old save that had finished it gets this one too).
+export const LATER_QUESTS = {
+  jax: { id: 'jax_landing', title: 'Somebody’s crooked hurdle', gate: { hearts: 6, met: 'pomni' },
+    ask: ['That hurdle in the park? Crooked. Embarrassing. Not my problem.', 'Go look at it, fluffball. Don’t bring friends.'],
+    need: { visit: 'park' }, found: 'jax_soft_side', hint: 'Look at the training ring in the park.',
+    done: ['Tell Pomni and I’ll saw it in half. Slowly.', '[shy] …Land on the soft side, idiot.'],
     reward: { points: 10, coins: 40 } },
 };

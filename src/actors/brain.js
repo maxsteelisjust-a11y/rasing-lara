@@ -117,7 +117,7 @@ export class Brain {
   }
 
   moveTick(dt) {
-    const L = this.lara, g = this.goal, w = this.room.via(L, g);   // w = g, or a bridge end on the way there
+    const L = this.lara, g = this.goal, w = this.room.via(L, g);   // w = g, or a bridge end or a corner on the way there
     const dx = w.x - L.x, dy = w.y - L.y, d = Math.hypot(dx, dy);
     const step = (g.run ? STEER.run : STEER.walk) * this.room.scaleAt(L.y) * dt / 1000;
     if (Math.abs(dx) > 3) L.face(dx);

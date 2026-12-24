@@ -12,6 +12,18 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · A3: the new park and Mahito's burrow
+Did, park: the training ring stands on the left of the lawn, Mahito's front door on the right by the cherry tree. The middle and the whole front are free. Lara walks round both, never through them, and is behind what stands in front of her. Tapping the ring opens the lessons and she sits on its mat. Now and then she trots through the tunnel by herself. A friend who stands by the ring has something to say about it.
+Did, burrow: a new place, opened by an invitation at 4 hearts with Mahito (an old save with 4 hearts gets it at once). Before that the curtain is shut, and a tap on it makes him rude through it. Inside: the armchair (only her ears are left), the duck teapot, the sock that moves when nobody looks, the clock that always says cuddles, the lamp that bends, the strings that lift the wrong paw. His string game works there too. He is home mornings and evenings; a note hangs there when he is not.
+Did, more: one more quest for Jax at the very end of his list, "Somebody's crooked hurdle" (40 coins, a bit of heart). The four new Card Cup trophies.
+Moved: everything that stood where the ring and the door are now (five meeting scenes, four heart and quest scenes, the picnic, the string game's endings, the Present Job, cracks, ducks, favourite spots, the way to the meadow).
+Found and fixed: in the Present Job the Grinch could pop up right in front of Lara when the friend stood in the middle of the park. A place sign lay over a friend's face in a scene; signs fade there now.
+Choices: the seven old training pieces were free, so there are no coins to give back; they leave the bag. Neither the ring nor the door can be moved in Decorate. Jax's last quest doesn't hold up his 8 and 10 heart scenes. While the burrow is shut Mahito keeps the days he always had. His friend's present, his quests and his hearts are unchanged.
+Tested: new `tools/test_park.mjs` (thirty thousand walks round the pieces, every scene, seat and stroll), the new scenes and every thing in the burrow on screen, every other test, both sizes.
+Open: not yet on the real phones.
+For Claude: a new big thing on a lawn = `painted` with `pieces` and `back`, plus `blocks` for the ground it takes (data/zones.js). The keepsakes (B1) and the app icon (C3) still lie in `final_set/`.
+Art needed: none.
+
 ## 2026-12-24 · Claude (director chat) · Odin
 Did: the owner's own dog joins the game as Lara's housemate. Ten approved pictures in `assets/incoming/odin/`, the plan in REFINE_PLAN section 11, step B3 on the board. No game code changed.
 For Claude: he comes after B1 and B2. Part A goes on as it was.

@@ -1,7 +1,7 @@
 // The friends' own little games behind their play button (docs/FRIENDS_PLAN.md §3), once a game day like Gojo's orb: friendship only, no coins. Runner: systems/playShow.js,
 // started from the talk (ui/visitorTalk.js). A visitor points at one with `play: { kind }` (data/visitors.js). Each: who, game = a minigame (fields: data/minigames.js) with
 // the friend on the stage (a step with needs / unless: a friend = only once / until Lara has met them): stage.guest adds hit / miss = the picture they show after a hit or a miss (their `good` / `miss` line comes with it), stage.meter = { label, at } a big
-// number that hits push up. place = { zone, back, words }: once that place is open the game is played there: the words said on the way, and its picture behind the stage. lines = what they say, a pool per moment. Then either last = their last word by stars, or ends = what the game leads to, one after another by
+// number that hits push up. place = { zone, back, words }: once that place is open the game is played there: the words said on the way, and its picture behind the stage. here = { place: { picture, crop, shift } }: another place it may be played in too, with that place behind the stage, and how far the points of `ends` move there. lines = what they say, a pool per moment. Then either last = their last word by stars, or ends = what the game leads to, one after another by
 // day: steps (data/meetings.js) played in the park and `last`, said after them. One with only `ends` is no minigame, just that scene.
 
 const STEP = 0.045;   // length between the points a string is handed over as (area shares): a little more than the gap between two dots (mechanics/trace.js)
@@ -20,13 +20,14 @@ function string(...pts) {
   return out;
 }
 
-const MAHITO = [450, 900], BY_MAHITO = [338, 930];   // beside his burrow
+const MAHITO = [605, 1070], BY_MAHITO = [480, 1095];   // beside his burrow in the park; inside it: `here`
 const he = (name) => ({ sprite: { actor: 'mahito', name } });
 
 export const PLAY_GAMES = {
   // Mahito ties an invisible string to someone; Lara sniffs out who is on the other end. Three strings, each more tangled.
   string: {
     who: 'mahito',
+    here: { mahito_burrow: { picture: 'rooms/mahito_burrow_day', crop: 0.24, shift: [-50, 60] } },
     game: {
       title: 'Follow the string', walkOff: true,
       stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.6 }, back: 'ui/mg_bg_park', guest: { at: [0.85, 0.985], h: 0.36, rest: 'idle', bubble: [0.68, 0.1], hit: 'wave', miss: 'sulk' } },
@@ -46,9 +47,9 @@ export const PLAY_GAMES = {
     ends: [
       { id: 'sock', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { lara: 'sniff', ms: 800, line: 'Sniff… sniff!' }, { mime: 'mahito', show: '🧵 ➡️ 🧦', ms: 1700 }, he('wave'), { lara: 'happy', ms: 700, line: 'Daddy’s sock!' }],
         last: '[happy] Your Daddy’s sock. Such a loud little soul.' },
-      { id: 'goose', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { actor: 'goose', sprite: 'honk', at: [590, 905] }, { shout: 'HONK.', sub: '[it was holding the other end]', ms: 1600 }, he('surprised'), { sprite: { actor: 'goose', name: 'waddle' } }, { leave: 'goose', to: [790, 820] }],
+      { id: 'goose', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { actor: 'goose', sprite: 'honk', at: [335, 1180] }, { shout: 'HONK.', sub: '[it was holding the other end]', ms: 1600 }, he('surprised'), { sprite: { actor: 'goose', name: 'waddle' } }, { leave: 'goose', to: [-110, 1200] }],
         last: '[happy] Hee hee. The goose. I would NOT pull that again.' },
-      { id: 'himself', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { lara: 'sniff', ms: 800, line: 'Sniff?' }, { walk: [360, 922] }, { mime: 'mahito', show: '🧵 ➡️ ❓', ms: 1500 }, he('surprised'), { lara: 'happy', ms: 700, line: 'Found you!' }],
+      { id: 'himself', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { lara: 'sniff', ms: 800, line: 'Sniff?' }, { walk: [500, 1090] }, { mime: 'mahito', show: '🧵 ➡️ ❓', ms: 1500 }, he('surprised'), { lara: 'happy', ms: 700, line: 'Found you!' }],
         last: '[surprised] It’s tied to ME? Who did that? …Don’t look at it.' },
     ],
   },
@@ -100,7 +101,7 @@ export const PLAY_GAMES = {
     ends: [
       { id: 'chase', steps: [
         { actor: 'max', sprite: 'talk', at: [430, 1180] }, { walk: [260, 1230] }, { lara: 'bow', ms: 700, line: 'Woof?' }, { say: 'max', mood: 'happy', lines: ['WOOF!'] },
-        { chase: 'max', path: [[590, 1010], [360, 900], [170, 1010], [260, 1240], [470, 1290], [410, 1120]] },
+        { chase: 'max', path: [[590, 1010], [520, 1160], [150, 1170], [230, 1290], [540, 1310], [420, 1165]] },
         { sprite: { actor: 'max', name: 'celebrate' } }, { fx: 'happy_bounce', at: 'lara' }, { lara: 'happy', ms: 800, line: 'Got you!' }],
         last: '*flops over, tongue out* Woof… woof… woof.' },
       { id: 'tug', steps: [

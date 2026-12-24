@@ -21,6 +21,7 @@ import { DigSpots, DIG_IMAGES } from './digSpots.js';
 import { Visitors, visitorImages } from './visitors.js';
 import { Residents, residentImages } from './residents.js';
 import { DoorNote } from './doorNote.js';
+import { BurrowDoor } from './burrowDoor.js';
 import { RoomVisit } from './roomVisit.js';
 import { MeetingScenes } from './meetingScene.js';
 import { QuestItems, itemImages } from './questItems.js';
@@ -91,6 +92,7 @@ export class RoomScene extends Phaser.Scene {
     this.questItems = new QuestItems(this);
     this.visitors.sync();
     this.doorNote = new DoorNote(this);
+    this.burrowDoor = new BurrowDoor(this);
     this.shop = new ShopFloor(this);
     this.townSigns = new TownSigns(this);
     this.cupSign = new CupSign(this);
@@ -194,7 +196,7 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /** Nearest walkable point (taps on the wall send her to the floor below, taps in water to the bank or the bridge). */
-  clampToFloor(p) { return dryPoint(this.room.floor, this.room.creek, p); }
+  clampToFloor(p) { return dryPoint(this.room.floor, this.room.creek, p, this.room.blocks); }
 
   /** The same, but never inside a standing piece: she stops just in front of it (or behind it, where there is no floor in front). */
   standPoint(p) {
@@ -208,8 +210,8 @@ export class RoomScene extends Phaser.Scene {
   /** Where she goes when Daddy points at p: never into a piece, and beside a friend who would hide her there. */
   openPoint(p) { return this.visitors.outOfShade(this.standPoint(p)); }
 
-  /** The next step on the way to `to` (round water: over the bridge). */
-  via(from, to) { return waypoint(this.room.creek, from, to); }
+  /** The next step on the way to `to` (round water: over the bridge; round what stands on the floor). */
+  via(from, to) { return waypoint(this.room, from, to); }
 
   /** Where a room point shows on the page (CSS px from the app's top-left), for HTML pieces that follow Lara. */
   screenPoint({ x, y }) {
