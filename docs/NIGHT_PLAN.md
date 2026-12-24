@@ -47,7 +47,7 @@ Their own places feel empty: the owner never finds them there. First find out wh
 - The Map shows a small face for each met friend where they are now. If nobody is home, a note on their door says where they went and when they are back.
 - Test 30 game days: everyone findable daily, nobody in two places, no person, prop, sign or dig spot overlapping.
 
-### [ ] 5. Fewer help prompts
+### [x] 5. Fewer help prompts
 - In every minigame each type of help card shows only the first two times, then play starts straight away. Between steps no card and no "Ready? Go!", just the step's name for a moment.
 - Help comes back once if Daddy does badly at that type twice in a row. "Show help again" in Settings.
 - Old saves that have played plenty start with help off. Other repeating hints around the game also stop once used a few times.
@@ -115,6 +115,10 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 4: if you go from the park to a friend's own place to play, they come along and stay as long as Lara is there.
 - Part 4: Vox leaves his armchair in the studio: in the park and in town he uses his standing picture.
 - Part 4: with the Visitor size slider at its very biggest, three big friends in the park stand a little in front of each other. At the normal size never.
+- Part 5: a help card is counted per kind of move (tap the ring, stir, rub, hold, follow the line, juggle, hats) and shows once per game at most, in the first two games with that move. "Ready? Go!" stays only after a card at the very start.
+- Part 5: "played plenty" = skill levels plus shifts together at least 4. Those saves start with help off for the five common moves. The juggling, the hats and the card battle keep their help until she has done them.
+- Part 5: other how-to lines stop after three times: throwing, tugging, cuddling in the dark, waking her, bowls, potty, digging, the cookie jar and yarn, lantern and goose at work, "tap a card" in battles, and the line on top of the Map, Toys, Care, Training and Cups pages. Settings has "Show help again".
+- Part 5: the saving code was at its size limit, so the steps for old saves have their own file now (src/core/saveSteps.js). Save version 45.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

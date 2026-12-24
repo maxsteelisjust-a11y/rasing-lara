@@ -10,6 +10,7 @@ import { DADDY, JOKE_CHANCE } from '../data/townsfolk.js';
 import { jobAt } from '../systems/jobs.js';
 import { settle } from '../systems/shiftPay.js';
 import { speakable } from '../systems/guests.js';
+import { help } from '../systems/help.js';
 import { startMinigame } from '../minigames/engine.js';
 import { COOK_STAGE } from '../data/minigames.js';
 import { toast } from './toast.js';
@@ -281,7 +282,7 @@ class Shift {
       w.gooseSprite('steal');
       const tip = document.createElement('button');
       tip.className = 'barkzone';
-      tip.innerHTML = `<span>${s.tip}</span>`;
+      tip.innerHTML = `<span>${help.first('goose') ? s.tip : '🐶'}</span>`;
       this.el.append(tip);
       try {
         await this.until(new Promise((done) => { let n = 0; tip.addEventListener('pointerdown', () => { w.bark(); if (++n >= s.barks) done(); }); }));
@@ -301,7 +302,7 @@ class Shift {
     this.shout(this.job.def.surprises.dark);
     this.dark(true);
     await this.until(wait(900));
-    toast(this.job.def.surprises.dark.tip, 3000);
+    toast(help.first('dark') && this.job.def.surprises.dark.tip, 3000);
   }
   dark(on) {
     const n = this.$('.night');

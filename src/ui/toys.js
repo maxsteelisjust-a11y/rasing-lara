@@ -9,6 +9,7 @@ import { isOn } from '../core/content.js';
 import { toyLove, favouriteToy } from '../actors/toyPlay.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
+import { help } from '../systems/help.js';
 
 const GAMES = { fetch: '🎾 Fetch', tug: '🪢 Tug' };
 const hearts = (id) => '♥'.repeat(Math.max(1, Math.min(5, Math.ceil(toyLove(id) / 4))));
@@ -24,7 +25,7 @@ export function openToys() {
   openSheet({
     id: 'toys', title: '🧸 Toys & plushies', compact: true,
     build(body, close) {
-      body.innerHTML = `<p class="hint">Pick a game. ⭐ = Lara's favourite: the toy she takes along (tap Lara → Play, anywhere) · 🎀 = plushie</p><div class="grid toys">${owned.map((id) => {
+      body.innerHTML = `${help.first('toys') ? '<p class="hint">Pick a game. ⭐ = Lara’s favourite: the toy she takes along (tap Lara → Play, anywhere) · 🎀 = plushie</p>' : ''}<div class="grid toys">${owned.map((id) => {
         const t = TOYS[id];
         return `<div class="item toy${id === fav ? ' on' : ''}"><img src="${url(t.img)}" alt="">
           <small>${id === fav ? '⭐ ' : ''}${t.plush ? '🎀 ' : ''}${t.name}</small><i class="love">${hearts(id)}</i>

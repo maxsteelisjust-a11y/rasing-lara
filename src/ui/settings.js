@@ -1,10 +1,11 @@
 // Settings (a page of the Journal): time speed, zoom slider, Lara and visitor size sliders, full screen,
-// save status, test helpers and start over.
+// help again, save status, test helpers and start over.
 import { state, SAVE_VERSION } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { clock } from '../core/clock.js';
 import { saveGame, resetGame } from '../core/save.js';
 import { needs } from '../systems/needs.js';
+import { help } from '../systems/help.js';
 import { SPEEDS } from '../data/sky.js';
 import { ZOOM } from '../data/camera.js';
 import { SIZE } from '../data/lara.js';
@@ -36,6 +37,8 @@ export function settingsPage(body) {
     <h3>Screen</h3>
     <div class="row-btn"><span>Full screen now</span><button id="fsNow">⛶ Full screen</button></div>
     <label class="row-toggle"><span>Go full screen on first tap <small>when the game opens</small></span><input type="checkbox" id="fsAuto"></label>
+    <h3>Help</h3>
+    <div class="row-btn"><span>Explain the games and tips again</span><button id="help">💡 Show help again</button></div>
     <h3>Saving</h3>
     <p class="info">Lara's progress saves by itself every 10 seconds and whenever you leave the game.</p>
     <div class="row-btn"><span id="saved">Saved</span><button id="saveNow">💾 Save now</button></div>
@@ -83,6 +86,7 @@ export function settingsPage(body) {
   body.querySelector('#vsize').addEventListener('change', () => saveGame());
   body.querySelector('#fsNow').addEventListener('click', () => fullscreen.enter());
   body.querySelector('#fsAuto').addEventListener('change', (e) => { state.settings.fullscreen = e.target.checked; saveGame(); });
+  body.querySelector('#help').addEventListener('click', () => { help.again(); saveGame(); toast('Help will show again 💡'); });
   body.querySelector('#saveNow').addEventListener('click', () => { toast(saveGame() ? 'Saved 💾' : 'Could not save on this device'); mark(); });
   body.querySelector('#fill').addEventListener('click', () => { needs.fillAll(); toast('Lara feels wonderful ✨'); });
   body.querySelector('#unlock').addEventListener('click', () => {

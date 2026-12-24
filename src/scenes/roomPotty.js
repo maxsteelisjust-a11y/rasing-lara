@@ -6,6 +6,7 @@ import { bus } from '../core/bus.js';
 import { SPEECH } from '../data/speech.js';
 import { ECONOMY } from '../data/economy.js';
 import { potty } from '../systems/potty.js';
+import { help } from '../systems/help.js';
 import { toast } from '../ui/toast.js';
 import { FONT } from '../minigames/feedback.js';
 
@@ -68,8 +69,8 @@ export class RoomPotty {
     const sc = this.room;
     const back = sc.add.graphics(), fill = sc.add.graphics();
     back.fillStyle(0xfff7fb, 0.96).fillRoundedRect(-BAR.w / 2, -BAR.h / 2, BAR.w, BAR.h, BAR.h / 2).lineStyle(3, 0xb8a6ec, 1).strokeRoundedRect(-BAR.w / 2, -BAR.h / 2, BAR.w, BAR.h, BAR.h / 2);
-    const hint = sc.add.text(0, 29, 'Tap, tap! 💜', { fontFamily: FONT, fontSize: '24px', fontStyle: 'bold', color: '#4f4380', stroke: '#ffffff', strokeThickness: 5, padding: { x: 3, y: 4 } }).setOrigin(0.5);
-    this.bar = sc.add.container(x, y + BAR.below, [back, fill, hint]).setDepth(2700);
+    const hint = help.first('potty') && sc.add.text(0, 29, 'Tap, tap! 💜', { fontFamily: FONT, fontSize: '24px', fontStyle: 'bold', color: '#4f4380', stroke: '#ffffff', strokeThickness: 5, padding: { x: 3, y: 4 } }).setOrigin(0.5);
+    this.bar = sc.add.container(x, y + BAR.below, [back, fill, ...(hint ? [hint] : [])]).setDepth(2700);
     this.fill = fill;
     this.taps = 0;
     this.daddy(STAGES[0].say);

@@ -7,6 +7,7 @@ import { scenes } from '../core/scenes.js';
 import { FURNITURE } from '../data/furniture.js';
 import { FOODS } from '../data/food.js';
 import { bowls } from '../systems/bowls.js';
+import { help } from '../systems/help.js';
 import { fridge } from '../systems/fridge.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
@@ -16,8 +17,10 @@ const WANTS_MORE = 90;   // under this she could use a kitchen meal or drink
 
 export function initBowls() {
   bus.on('prop:bowl', tapBowl);
-  bus.on('bowl:done', (type) => toast(bowls.need(type) === 'hunger'
-    ? 'Half full 🍖 · a kitchen meal fills her tummy right up' : 'Half full 💧 · the kitchen fridge has fresh water', 2600));
+  bus.on('bowl:done', (type) => {
+    const food = bowls.need(type) === 'hunger', more = help.first('bowl');
+    toast(`Half full ${food ? '🍖' : '💧'}${!more ? '' : food ? ' · a kitchen meal fills her tummy right up' : ' · the kitchen fridge has fresh water'}`, 2600);
+  });
 }
 
 function tapBowl({ slot, id }) {

@@ -7,6 +7,7 @@ import { SKILLS, XP, TRAIN } from '../data/skills.js';
 import { NEEDS } from '../data/needs.js';
 import { needs } from '../systems/needs.js';
 import { skills } from '../systems/skills.js';
+import { help } from '../systems/help.js';
 import { startMinigame } from '../minigames/engine.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
@@ -33,7 +34,7 @@ export function openTraining() {
   openSheet({
     id: 'training', title: '🏅 Training', compact: true,
     build(body, close) {
-      body.innerHTML = `<p class="hint">Pick a lesson. Stars give bonus XP. A lesson stops at the top of its tier until Lara wins that skill's Cup 🏆</p>
+      body.innerHTML = `${help.first('training') ? '<p class="hint">Pick a lesson. Stars give bonus XP. A lesson stops at the top of its tier until Lara wins that skill’s Cup 🏆</p>' : ''}
         <div class="grid rooms">${Object.entries(SKILLS).map(([id, d]) => {
           const lv = skills.level(id);
           const sub = d.soon ? 'Soon' : skills.atCap(id) ? `Lv ${lv} · win the Cup 🏆` : lv ? `Lv ${lv} · ${skills.of(id).xp}/${skills.need(id)} XP` : 'New lesson';

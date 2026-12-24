@@ -5,6 +5,7 @@ import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { LIGHTS_OUT } from '../data/bedtime.js';
 import { SPEECH } from '../data/speech.js';
+import { help } from '../systems/help.js';
 import { toast } from '../ui/toast.js';
 
 const mix = (a, b, t) => [16, 8, 0].reduce((out, s) => out | (Math.round(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * t) << s), 0);
@@ -31,7 +32,7 @@ export class RoomBedtime {
       state.lara.lightsOut = true;
       if (brain.sleeping) L.say(SPEECH.daddyWhisper[0], 1900, true);
       else brain.goToBed(SPEECH.tuckIn, SPEECH.daddyTuck);
-      toast('Lights out 🌙 Hold your finger on her to cuddle', 2600);
+      toast(`Lights out 🌙${help.first('cuddle') ? ' Hold your finger on her to cuddle' : ''}`, 2600);
     }
     bus.emit('save:now');
   }

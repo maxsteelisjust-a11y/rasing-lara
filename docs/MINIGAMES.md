@@ -118,7 +118,7 @@ For implementation use `assets/incoming/minigame_feedback/` (five replacement la
 - Sound and haptics later (APK step): rising pitch with combo, soft buzz on Perfect.
 
 ## Code layout (built in Session B, Dec 2026)
-`src/minigames/engine.js` = the Minigame scene laid over the room (tip card + ghost hand, Ready? Go!, steps, Skip /
+`src/minigames/engine.js` = the Minigame scene laid over the room (the step's name, steps, Skip /
 Retry, results; `startMinigame(idOrDef, { level, rewards, onDone })`), `rating.js` (the one place that rates),
 `feedback.js` (praise words + where they go, Ready? Go! line, combo number, ripple, sparkle trail, star burst,
 results banner),
@@ -130,6 +130,7 @@ every minigame's steps; the fields each mechanic reads are listed at its top), `
 Built so far: practice, 4 cooking games (pancakes, porridge, stew, cake), bath, brushing. Care games start through
 `src/systems/rewards.js` `play()` (pays the stars, and a game that closes without a result still counts: no game
 over). Any step can set the stage Lara's `pose`; rub can show a `tool` under the finger; hold's `gauge` can move.
+**Help** (`systems/help.js`, numbers `data/help.js`): a move gets its tip card + ghost hand in the first two games it appears in, once per game; the first step then starts with "Ready? Go!". After that only the step's name shows for a moment while it starts. Two bad goes in a row at a move bring its card back once. Other how-to lines in the game use `help.first(id)` (three times). Settings has "Show help again".
 A game with `quick: true` (the bakery's one touch, `TOUCHES` in data/bakery.js) has one step, a shorter tip card and no results banner.
 The bakery's **tray** (tap the pieces of an order) is not an engine mechanic: it lives on the shift screen, `src/ui/shift.js`.
 **Circus acts** (`data/acts.js`): a stage can have a room picture behind it (`stage.picture`, `crop`) and a friend on it (`stage.guest`, `stageGuest.js`: poses + speech bubble, `mg.guest.pose()` / `.say(pool)`; `say(pool, { calm: true })` waits its turn).

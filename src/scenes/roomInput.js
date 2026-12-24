@@ -8,6 +8,7 @@
 // While she sits on the toilet every tap cheers her on (roomPotty.js); only the ways out still work.
 // There is no drag-to-look: the camera always follows Lara (roomCamera.js).
 import { STEER } from '../data/behaviours.js';
+import { help } from '../systems/help.js';
 import { toast } from '../ui/toast.js';
 import { bus } from '../core/bus.js';
 import { SLEEP_CUDDLE } from '../data/petting.js';
@@ -96,7 +97,7 @@ export class RoomInput {
   hush() {
     if (!this.room.brain.sleeping || this.room.time.now - this.hushAt < 4000) return;   // mid-hop she just finishes it
     this.hushAt = this.room.time.now;
-    toast('Shh… Lara is sleeping 💤 Tap her to wake her up', 2600);
+    toast(`Shh… Lara is sleeping 💤${help.first('wake') ? ' Tap her to wake her up' : ''}`, 2600);
   }
 
   /** Every frame: a long press turns into "follow me", and the follow target tracks the finger. */

@@ -11,18 +11,21 @@ import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { ECONOMY } from '../data/economy.js';
 import { cups } from '../systems/cups.js';
 import { skills } from '../systems/skills.js';
+import { help } from '../systems/help.js';
 import { openSheet } from './sheet.js';
 import { openCupShow } from './cupShow.js';
 import { toast } from './toast.js';
 
 const stageOf = (ladder) => (ladder === CIRCUS_ID ? 'circus_stage' : 'park');   // where each ladder's show is held
 let skill = 'manners';
+let how = false;   // the line at the top, the first few times
 
 export function openCups(ladder = 'dog') {
   if (ladder === CIRCUS_ID) skill = CIRCUS_ID; else if (skill === CIRCUS_ID) skill = 'manners';
   openSheet({
     id: 'cups', title: ladder === CIRCUS_ID ? '🎪 Circus cups' : '🏆 Dog-show cups', compact: true,
     build(body, close) {
+      how = help.first('cups');
       render(body);
       body.addEventListener('click', (e) => {
         const t = e.target.closest('[data-skill]');
@@ -36,12 +39,12 @@ export function openCups(ladder = 'dog') {
 
 function render(body) {
   if (skill === CIRCUS_ID) {
-    body.innerHTML = `<p class="hint">Three acts on the circus stage, each one a different trick: Sit, Come and Jump. 2 rosettes win the cup. Pierrot judges 🎪</p>
+    body.innerHTML = `${how ? '<p class="hint">Three acts on the circus stage, each one a different trick: Sit, Come and Jump. 2 rosettes win the cup. Pierrot judges 🎪</p>' : ''}
       <div class="cuplist">${liveEntries(CIRCUS_CUPS).map(([id, c]) => cupRow(id, c)).join('')}</div>`;
     return;
   }
   const ids = cups.skills();
-  body.innerHTML = `<p class="hint">Three rounds on the park stage, harder than training. 2 rosettes win the cup and lift her level cap 🌟</p>
+  body.innerHTML = `${how ? '<p class="hint">Three rounds on the park stage, harder than training. 2 rosettes win the cup and lift her level cap 🌟</p>' : ''}
     <nav class="tabs cuptabs">${ids.map((id) => `<button data-skill="${id}" class="${id === skill ? 'on' : ''}">
       <img src="${url(TROPHY[id])}" alt=""><span>${SKILLS[id].short}</span><small>Lv ${skills.level(id)}</small></button>`).join('')}</nav>
     <div class="cuplist">${liveEntries(CUPS).map(([id, c]) => cupRow(id, c)).join('')}</div>`;

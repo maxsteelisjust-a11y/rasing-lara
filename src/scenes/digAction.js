@@ -4,6 +4,7 @@
 // tapped = 1–3 stars (more finds at 3). Numbers in data/loot.js DIG_ACTION. Splat styles in ui/style.css (.digtap).
 import { state } from '../core/state.js';
 import { skills } from '../systems/skills.js';
+import { help } from '../systems/help.js';
 import { DIG_ACTION } from '../data/loot.js';
 
 const POSES = ['pounce', 'sniff'];       // she alternates these with every scoop
@@ -37,7 +38,7 @@ export function digHere(room, crack, onDone, onCancel) {
 
   const el = document.createElement('div');
   el.className = 'digtap';
-  el.innerHTML = `<p class="hint">Tap tap tap to dig! ⛏️</p><div class="track"><u></u></div><button class="later">Later</button>`;
+  el.innerHTML = `${help.first('dig') ? '<p class="hint">Tap tap tap to dig! ⛏️</p>' : ''}<div class="track"><u></u></div><button class="later">Later</button>`;
   document.getElementById('app').appendChild(el);
   const bar = el.querySelector('u');
   let n = 0, t0 = 0, over = false;
@@ -65,7 +66,7 @@ export function digHere(room, crack, onDone, onCancel) {
   });
   el.addEventListener('pointerdown', () => {
     if (over || state.lara.activity === 'sleeping') return;
-    if (!n) { t0 = sc.time.now; el.querySelector('.hint').classList.add('go'); }
+    if (!n) { t0 = sc.time.now; el.querySelector('.hint')?.classList.add('go'); }
     n++;
     L.setPose(POSES[n % 2]);
     L.hop(6);

@@ -7,6 +7,7 @@ import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { needs } from '../systems/needs.js';
+import { help } from '../systems/help.js';
 import { TOYS, PLAY } from '../data/toys.js';
 import { isOn } from '../core/content.js';
 import { SPEECH } from '../data/speech.js';
@@ -174,7 +175,7 @@ export class ToyPlay {
     this.lara.carry(TOYS[this.id].img, TOYS[this.id].size);
     const now = this.room.time.now;
     this.aim = { held: false, at: null, since: now, nag: now + PLAY.aim.waitMs };
-    toast('Hold the floor to aim, let go to throw 🎾', 2800);
+    toast(help.first('throw') && 'Hold the floor to aim, let go to throw 🎾', 2800);
   }
 
   /** RoomInput asks: is she waiting for a throw right now? */
@@ -283,7 +284,7 @@ export class ToyPlay {
         this.lara.carry(TOYS[id].img, TOYS[id].size);
         this.lara.face(1);
         this.tugging = { pulls: 0, last: this.room.time.now };
-        toast('Swipe on the room to tug! 🪢', 2200);
+        toast(help.first('tug') && 'Swipe on the room to tug! 🪢', 2200);
       } },
       { pose: 'tug', ms: 1e9 },
     ], tok);

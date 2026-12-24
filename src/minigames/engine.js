@@ -1,6 +1,6 @@
 // Minigame engine (docs/MINIGAMES.md; its look: look.js, stageWindow.js, stageLara.js): a scene laid over the room that runs a minigame from data/minigames.js (or a
-// recipe's steps) one step at a time: tip card with a ghost hand, "Ready? Go!", the step's mechanic, praise + combo
-// for every hit, Skip and Retry buttons, then the results banner with 1–3 stars. There is no game over.
+// recipe's steps) one step at a time: the step's name for a moment, its mechanic, praise + combo for every hit, Skip and Retry buttons, then the results
+// banner with 1–3 stars. There is no game over. A move Daddy does not know yet gets a tip card with a ghost hand first (how often: systems/help.js).
 // A `quick: true` game (one touch at the bakery) has a shorter tip card and no results banner: whoever started it says how it went.
 // A `walkOff: true` game (a circus act, a friend's own game) ends at once when Daddy taps Skip, with no result. A stage may have a picture behind it and a friend on it (stageGuest.js).
 // startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }), guest + lines (the friend on the stage and what they say) }).
@@ -16,6 +16,7 @@ import { StageLara } from './stageLara.js';
 import { StageMeter } from './stageMeter.js';
 import { StageWindow } from './stageWindow.js';
 import { MECHANICS } from './mechanics/index.js';
+import { help } from '../systems/help.js';
 
 const TIP_MS = 3500, QUICK_TIP_MS = 1900;
 let game = null;
@@ -96,6 +97,7 @@ export class MinigameScene extends Phaser.Scene {
     this.events.once('shutdown', () => this.cleanup());
     this.results = [];
     this.index = -1;
+    this.taught = new Set();   // moves whose card was shown in this game: their line stays under the title
     this.cameras.main.fadeIn(220, 251, 228, 239);
     this.next();
   }
@@ -147,14 +149,17 @@ export class MinigameScene extends Phaser.Scene {
     this.index++;
     this.dots.forEach((d, i) => i === this.index && d.setFillStyle(DOT.now));
     if (this.index >= this.def.steps.length) { this.finish(); return; }
-    this.showTip(this.def.steps[this.index]);
+    const step = this.def.steps[this.index], move = step.mechanic, card = help.wants(move) && !this.taught.has(move);
+    if (card) { this.taught.add(move); help.shown(move); }
+    this.her?.place(step);
+    this.tipText.setText(this.taught.has(move) ? step.tip || '' : '');
+    if (card) this.showTip(step);
+    else this.announce((go, done) => this.fb.stepName(this.title.y - 6, step.title || this.def.title, go, done));
   }
 
   /** Tip card: the step's name, one line and a ghost hand showing the gesture. Tap (or wait) to start. */
   showTip(step) {
     const a = this.area;
-    this.her?.place(step);
-    this.tipText.setText(step.tip || '');
     const parts = [this.add.graphics().fillStyle(0xffffff, 0.9).fillRoundedRect(a.x - 250, a.y - 150, 500, 300, 36)
       .lineStyle(4, 0xe6c8ff, 1).strokeRoundedRect(a.x - 250, a.y - 150, 500, 300, 36)];
     parts.push(text(this, a.x, a.y - 95, step.title || 'Ready?', 40));
@@ -169,8 +174,14 @@ export class MinigameScene extends Phaser.Scene {
     this.tip.timer.remove();
     this.tip.parts.forEach((o) => { this.tweens.killTweensOf(o); o.destroy(); });
     this.tip = null;
+    if (this.index) this.startStep();
+    else this.announce((go, done) => this.fb.readyGo(this.title.y - 6, go, done));
+  }
+
+  /** A few words in the title's place ("Ready? Go!", the step's name) while the step starts. */
+  announce(show) {
     this.tweens.add({ targets: this.title, alpha: 0, duration: 100 });
-    this.fb.readyGo(this.title.y - 6, () => this.startStep(), () => this.tweens.add({ targets: this.title, alpha: 1, duration: 200 }));
+    show(() => this.startStep(), () => this.tweens.add({ targets: this.title, alpha: 1, duration: 200 }));
   }
 
   startStep() {
@@ -230,6 +241,8 @@ export class MinigameScene extends Phaser.Scene {
     this.results.push(s);
     this.stopMech();
     this.dots[this.index].setFillStyle(DOT.done[tierFor(s)]);
+    const move = this.def.steps[this.index].mechanic;
+    if (help.played(move, tierFor(s) !== 'almost')) this.taught.delete(move);   // it went badly twice: its card comes back once
     this.time.delayedCall(950, () => this.next());
   }
 

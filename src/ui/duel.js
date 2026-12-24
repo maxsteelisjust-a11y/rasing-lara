@@ -8,6 +8,7 @@ import { CARDS } from '../data/cards.js';
 import { RULES, WORDS, POWERS, LEVELS, TALK, ICONS, MARKS } from '../data/duels.js';
 import { Duel, HERO } from '../systems/duel.js';
 import { chooseMove } from '../systems/duelAI.js';
+import { help } from '../systems/help.js';
 import { cardHtml, holdToSee } from './cardView.js';
 import { makeTalk } from './duelTalk.js';
 import { playMoment, sayLine, warmMoments } from './cardMoment.js';
@@ -29,6 +30,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
   let finish;
   const result = new Promise((r) => { finish = r; });
   const taps = new AbortController();
+  const teach = !lesson && help.first('duel');   // the how-to line of his turn, in the first battles
   let view = null, busy = false, closed = false, leaving = false;
   let sel = null;      // what Daddy is doing: { hand }, { power } or { scoot: lane }, plus lane, picks and ask (the choice being made)
   let hint = null;     // the move the Hint button suggests, until something is played
@@ -97,7 +99,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
       return `${says(id)} <em>${tip}</em>`;
     }
     if (view.active === 1) return TALK.foeTurn(foe.name);
-    return !mine ? '' : duel.playable().length ? TALK.yourTurn : TALK.nothing;
+    return !mine ? '' : duel.playable().length ? (teach ? TALK.yourTurnHow : TALK.yourTurn) : TALK.nothing;
   }
 
   // ---- choosing ----

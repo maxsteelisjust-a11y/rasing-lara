@@ -130,20 +130,33 @@ export class Feedback {
   /** "Ready? Go!" as one slim line on a soft strip at height y (the title row, upper third): "Ready?" shows, "Go!"
    *  pops in beside it 0.36 s later and onGo() runs right then; the line is gone after about 0.8 s, then done(). */
   readyGo(y, onGo, done) {
-    const sc = this.scene, W = sc.scale.width;
+    const sc = this.scene;
     const ready = popText(sc, 0, 0, 'Ready?', 38, TIER_COLOUR.good);
     const go = popText(sc, 0, 0, 'Go!', 44, TIER_COLOUR.perfect).setAlpha(0);
     const gap = 26, w = ready.width + gap + go.width, h = 66;
     ready.setX(-w / 2 + ready.width / 2);
     go.setX(w / 2 - go.width / 2);
-    const strip = sc.add.graphics().fillStyle(0xfff7fb, 0.94).fillRoundedRect(-w / 2 - 34, -h / 2, w + 68, h, h / 2)
-      .lineStyle(4, 0xe6c8ff, 1).strokeRoundedRect(-w / 2 - 34, -h / 2, w + 68, h, h / 2);
-    const line = sc.add.container(W / 2, y, [strip, ready, go]).setDepth(this.depth + 6).setAlpha(0).setScale(0.9, 0.5);
-    sc.tweens.add({ targets: line, alpha: 1, scaleX: 1, scaleY: 1, duration: 150, ease: 'Back.easeOut' });
+    const line = this.strip(y, w, h, [ready, go]);
     // One timeline (tweens only), so "Go!", the start of play and the fade can never drift apart.
     sc.tweens.add({ targets: go, alpha: 1, scale: { from: 1.7, to: 1 }, delay: 360, duration: 170, ease: 'Back.easeOut', onStart: () => onGo?.() });
     sc.tweens.add({ targets: ready, alpha: 0.6, delay: 360, duration: 170 });
     sc.tweens.add({ targets: line, alpha: 0, y: y - 16, delay: 720, duration: 150, onComplete: () => { line.destroy(); done?.(); } });
+  }
+
+  /** A step's name for a moment, in the same place. onGo runs almost at once: the play does not wait for it. */
+  stepName(y, name, onGo, done) {
+    const sc = this.scene, t = popText(sc, 0, 0, name, 36, TIER_COLOUR.good), line = this.strip(y, t.width, 66, [t]);
+    sc.tweens.add({ targets: t, scale: { from: 0.8, to: 1 }, delay: 140, duration: 140, ease: 'Back.easeOut', onComplete: () => onGo?.() });
+    sc.tweens.add({ targets: line, alpha: 0, y: y - 16, delay: 1000, duration: 180, onComplete: () => { line.destroy(); done?.(); } });
+  }
+
+  /** A light rounded strip with words on it, popping up at height y. */
+  strip(y, w, h, words) {
+    const sc = this.scene, back = sc.add.graphics().fillStyle(0xfff7fb, 0.94).fillRoundedRect(-w / 2 - 34, -h / 2, w + 68, h, h / 2)
+      .lineStyle(4, 0xe6c8ff, 1).strokeRoundedRect(-w / 2 - 34, -h / 2, w + 68, h, h / 2);
+    const line = sc.add.container(sc.scale.width / 2, y, [back, ...words]).setDepth(this.depth + 6).setAlpha(0).setScale(0.9, 0.5);
+    sc.tweens.add({ targets: line, alpha: 1, scaleX: 1, scaleY: 1, duration: 150, ease: 'Back.easeOut' });
+    return line;
   }
 
   /** Results banner: ribbon, 1–3 stars, a result word, reward lines and a Done button. */

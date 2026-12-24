@@ -1,0 +1,27 @@
+// Which help Daddy still needs (numbers: data/help.js). A minigame's help card shows the first few times per type of move and comes back once after bad goes
+// in a row; a little how-to line (help.first) shows a few times and then stays away. "Show help again" in Settings starts it all over.
+import { state } from '../core/state.js';
+import { HELP } from '../data/help.js';
+
+export const help = {
+  /** Should this move (a minigame mechanic) still be explained? */
+  wants: (move) => (state.help.cards[move] || 0) < HELP.cards,
+  shown(move) { state.help.cards[move] = (state.help.cards[move] || 0) + 1; },
+  /** A go at this move is over. True when it was bad often enough in a row that its card comes back once. */
+  played(move, well) {
+    const { poor, cards } = state.help;
+    poor[move] = well ? 0 : (poor[move] || 0) + 1;
+    if (poor[move] < HELP.poor) return false;
+    poor[move] = 0;
+    cards[move] = Math.min(cards[move] || 0, HELP.cards - 1);
+    return true;
+  },
+  /** True the first few times a how-to line comes up (and counts it). */
+  first(id) {
+    const { tips } = state.help, n = tips[id] || 0;
+    if (n >= HELP.tips) return false;
+    tips[id] = n + 1;
+    return true;
+  },
+  again() { for (const map of Object.values(state.help)) for (const k of Object.keys(map)) delete map[k]; },
+};

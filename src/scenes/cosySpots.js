@@ -3,6 +3,7 @@
 // She can ask for something at a spot (`ask`): Daddy's tap there while she asks gives it. And she can ask at a door for another room (behaviour `door`); only Daddy changes rooms.
 import { needs } from '../systems/needs.js';
 import { cosy } from '../systems/cosy.js';
+import { help } from '../systems/help.js';
 import { state } from '../core/state.js';
 import { HOME_SPOTS, WISHES } from '../data/homeSpots.js';
 import { SCENE_MS } from '../data/tvShows.js';
@@ -42,7 +43,7 @@ export class CosySpots {
     if (this.asking?.id === id && brainAsks(room, id)) { this.grant(id, this.asking.wish); return; }
     this.start(id, true, spot);
     const s = cosy.now(id);
-    if (s.note && !s.daddy?.some((x) => x.ask)) toast(s.note, 3000);   // a spot where she asks shows it once she does
+    if (s.note && !s.daddy?.some((x) => x.ask)) toast(help.first(`${id}_later`) && s.note, 3000);   // a spot where she asks shows it once she does
   }
 
   start(id, byDaddy, spot = null) {
@@ -74,7 +75,7 @@ export class CosySpots {
   askSteps(id, wishes, byDaddy) {
     const wish = wishes[Math.floor(Math.random() * wishes.length)], w = WISHES[wish];
     return [
-      { pose: 'paw', ms: w.ms * 0.4, say: w.line, call: () => { this.asking = { id, wish }; if (byDaddy) toast(HOME_SPOTS[id].note, 3500); } },
+      { pose: 'paw', ms: w.ms * 0.4, say: w.line, call: () => { this.asking = { id, wish }; if (byDaddy) toast(help.first(id) && HOME_SPOTS[id].note, 3500); } },
       { pose: 'tilt', ms: w.ms * 0.35 }, { pose: 'paw', ms: w.ms * 0.25 },
       { pose: 'idle', ms: 300, call: () => { this.asking = null; } },
     ];

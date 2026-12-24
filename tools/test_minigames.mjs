@@ -12,6 +12,8 @@ import manifest from '../assets/manifest.js';
 import { RING, ringAround, startSize, closingSize, keepClear } from '../src/minigames/ringPlan.js';
 import { visibleArcs } from '../src/minigames/look.js';
 import { StageLara } from '../src/minigames/stageLara.js';
+import { help } from '../src/systems/help.js';
+import { state } from '../src/core/state.js';
 
 const size = (id) => { const [g, n] = id.split('/'); assert.ok(manifest[g][n], `${id} exists`); return manifest[g][n]; };
 let checks = 0;
@@ -22,6 +24,15 @@ assert.deepEqual(RATING.timing, { perfect: 120, great: 220, good: 360 });
 assert.deepEqual(RATING.share, { perfect: 0.3, great: 0.6, good: 1 });
 assert.deepEqual(Object.values(RATING.tiers).map((t) => t.score), [1, 0.8, 0.6, 0.35]);
 assert.deepEqual([RATING.stars, RATING.overall, RATING.tighten, RATING.tightest], [{ two: 0.6, three: 0.84 }, { perfect: 0.92, great: 0.74, good: 0.52 }, 0.07, 0.6]);
+
+// ---- help stops by itself (systems/help.js) --------------------------------------------------------------------------
+const card = (move) => { const w = help.wants(move); if (w) help.shown(move); return w; };
+assert.deepEqual([card('ring'), card('ring'), card('ring'), card('hold')], [true, true, false, true], 'a card twice per move');
+assert.deepEqual([help.played('ring', false), help.played('ring', true), help.played('ring', false), help.wants('ring')], [false, false, false, false], 'one bad go changes nothing');
+assert.deepEqual([help.played('ring', false), card('ring'), card('ring')], [true, true, false], 'two bad goes in a row: the card comes back once');
+assert.deepEqual([1, 2, 3, 4, 5].map(() => help.first('dig')), [true, true, true, false, false], 'a how-to line three times');
+help.again();
+assert.deepEqual([state.help, card('ring'), help.first('dig')], [{ cards: { ring: 1 }, poor: {}, tips: { dig: 1 } }, true, true], '"Show help again"');
 
 // ---- a stage without a screen: the real StageLara maths on a pretend scene -------------------------------------------
 const area = { x: 360, y: 787, s: 640 }, win = { x: area.x - 336, y: area.y - 336, w: 672, h: 672 };

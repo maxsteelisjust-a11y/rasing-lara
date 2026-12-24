@@ -10,6 +10,7 @@ import { meetings } from '../systems/meetings.js';
 import { places } from '../systems/places.js';
 import { friends } from '../systems/friends.js';
 import { whereabouts } from '../systems/whereabouts.js';
+import { help } from '../systems/help.js';
 import { VISITORS } from '../data/visitors.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
@@ -55,7 +56,7 @@ export function openMap() {
         const zones = [h.zone, ...(h.also || [])], who = shut(h) || h.zone === 'park' ? '' : faces(...zones), back = !who && !shut(h) && zones.map((z) => whereabouts.note(z)?.back).filter(Boolean)[0];
         return `<button class="item room${shut(h) ? ' soon' : ''}" data-home="${h.id}">${who}<span class="big">${h.icon}</span><small>${h.name}</small><i>${shut(h) ? 'Later' : back || 'Go'}</i></button>`;
       };
-      body.innerHTML = `<p class="hint">Walk Lara to a door or the edge of a room, or jump straight there.</p>
+      body.innerHTML = `${help.first('map') ? '<p class="hint">Walk Lara to a door or the edge of a room, or jump straight there.</p>' : ''}
         <div class="grid rooms">${HOUSE.map(card).join('')}
         ${OUTSIDE.map(card).join('')}</div>
         ${homes.length ? `<h3>Friends’ places</h3><div class="grid rooms">${homes.map(pin).join('')}</div>` : ''}`;

@@ -79,7 +79,7 @@ export const TALK = {
   how: ['Tap a card, then a glowing lane. End turn = your friends attack across!', 'Empty lane across? They hit the hero. A hero at 0 Hearts is knocked out.',
     'Once a turn a friend may scoot: tap it, then another lane.', 'The number on 🐾 is Power, on 💗 Hearts. Hold a card to see it big.'],
   turn: (name) => `${name}’s turn`,
-  yourTurn: 'Your turn! Tap a card, or a friend to scoot.',
+  yourTurn: 'Your turn!', yourTurnHow: 'Your turn! Tap a card, or a friend to scoot.',
   nothing: 'Nothing left to play. Press End turn!',
   foeTurn: (name) => `${name} is thinking…`,
   foePlays: (name) => `${name} plays`, foePower: (name, power) => `${name} uses ${power}`, foeScoots: (name) => `${name}: scoot!`,

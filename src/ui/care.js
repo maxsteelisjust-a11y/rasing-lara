@@ -8,6 +8,7 @@ import { NEEDS } from '../data/needs.js';
 import { CARE } from '../data/care.js';
 import { startCare } from '../systems/care.js';
 import { potty } from '../systems/potty.js';
+import { help } from '../systems/help.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 import { toKitchen } from './bowls.js';
@@ -36,7 +37,7 @@ export function openCare() {
   openSheet({
     id: 'care', title: '🧺 Care', compact: true,
     build(body, close) {
-      body.innerHTML = `<p class="hint">Bowls fill her halfway · meals, drinks and baths fill her right up.</p>
+      body.innerHTML = `${help.first('care') ? '<p class="hint">Bowls fill her halfway · meals, drinks and baths fill her right up.</p>' : ''}
         <div class="grid rooms">${ITEMS.map((it) => `<button class="item room${it.soon ? ' soon' : ''}" data-care="${it.id}">
           <span class="big">${it.icon}</span><small>${it.label}</small>
           <i>${NEEDS[it.need].icon} ${Math.round(state.lara.needs[it.need])}%</i></button>`).join('')}</div>`;
