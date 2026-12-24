@@ -16,7 +16,7 @@ import { makeTalk } from './duelTalk.js';
 import { playMoment, sayLine, warmMoments } from './cardMoment.js';
 import { MOMENTS, BLOCK_MOMENT } from '../data/cardMoments.js';
 
-const STEP = { turn: 420, playtime: 320, bop: 400, block: 420, nap: 280, play: 620, power: 380, heal: 360, boost: 360, sleepy: 380, swap: 420, bedtime: 900, over: 500, loud: 700, steal: 1300, back: 1000 };   // ms each step stays on screen (the others: 0)
+const STEP = { turn: 420, playtime: 320, bop: 400, block: 420, nap: 280, play: 620, power: 380, heal: 360, boost: 360, weaken: 260, ticket: 420, sleepy: 380, swap: 420, bedtime: 900, over: 500, loud: 700, steal: 1300, back: 1000 };   // ms each step stays on screen (the others: 0)
 const FAN = 4;      // from this many cards the hand overlaps: the numbers move to the part that shows
 const key = (p) => `${p.side}-${p.lane}`;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -241,6 +241,8 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
       if (e.type === 'bedtime') { el.classList.add('late'); for (const side of [0, 1]) floatText({ side, lane: HERO }, `-${e.amount} 🌙`, 'minus'); put($('.du-info'), `<em>${TALK.bedtime(e.amount)}</em>`); }
       if (e.type === 'heal') floatText(e.at, `+${e.amount}`, 'plus');
       if (e.type === 'boost') floatText(e.at, [e.power && `+${e.power} 🐾`, e.heart && `+${e.heart} 💗`].filter(Boolean).join(' '), 'plus');
+      if (e.type === 'weaken') floatText(e.at, `-${e.amount} 🐾`, 'minus');
+      if (e.type === 'ticket') floatText({ side: e.side, lane: HERO }, `🎫 -${e.amount} ★`, 'plus');
       if (e.type === 'sleepy') floatText(e.at, '💤');
       if (e.type === 'nap') floatText(e.at, TALK.knockedOut, 'minus');
       if (e.type === 'play' && e.side === 1) put($('.du-info'), `${TALK.foePlays(foe.name)} ${says(e.id)}`);

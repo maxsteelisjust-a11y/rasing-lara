@@ -58,7 +58,25 @@ export const KINDS = {
       d.say('swap', { a, b, rule: !!e?.rule });
     },
   },
+  weaken: {                                                                             // Power goes down, never below 0
+    fits: (d, p) => d.at(p).power > 0,
+    best: (d, p) => d.powerOf(p),
+    run(d, e, spots) {
+      for (const p of spots) {
+        const f = d.at(p), amount = Math.min(e.amount, f.power);
+        if (amount) { f.power -= amount; d.say('weaken', { at: p, amount }); }
+      }
+    },
+  },
+  mimic: {                                                                              // the friend being played takes on the Power it sees there, never less than its own
+    best: (d, p) => d.powerOf(p),
+    run(d, e, [p], side, self) {
+      const f = d.at(self), power = d.powerOf(p) - f.power;
+      if (power > 0) { f.power += power; d.say('boost', { at: self, power, heart: 0 }); }
+    },
+  },
   draw: { free: true, run(d, e, spots, side) { d.draw(side, e.amount); } },          // free = needs no target
+  ticket: { free: true, run(d, e, spots, side) { d.sides[side].ticket += e.amount; d.say('ticket', { side, amount: e.amount }); } },          // the next friend this side plays costs that much less, whenever that is
   heroCost: { free: true },                                                             // whileInPlay: read by powerCost()
 };
 
@@ -70,7 +88,7 @@ export class Duel {
       return {
         name: s.name, heart: s.hearts, max: s.hearts, power: s.power, powerUsed: false, scooted: false, stars: 0, starsMax: 0, turn: 0,
         deck: this.shuffle([...s.cards]), hand: [], discard: [], lanes: Array(rules.lanes).fill(null),
-        played: 0, steals: rules.steal && i === 1 ? 1 : 0, takes: rules.takeTwo ? 1 : 0, undo: null,       // cards played this turn; Friend's rules: thefts and retakes left, the table before the last card
+        played: 0, ticket: 0, steals: rules.steal && i === 1 ? 1 : 0, takes: rules.takeTwo ? 1 : 0, undo: null,       // cards played this turn; how much less the next friend costs; Friend's rules: thefts and retakes left, the table before the last card
       };
     });
   }
@@ -88,14 +106,17 @@ export class Duel {
   /** Hearts a heal could give back here. */
   missing(p) { const t = this.at(p); return this.rules.noHeal ? 0 : t.max - t.heart; }
   word(f, key) { return f.words.reduce((n, w) => n + Number(this.words[w]?.[key] || 0), 0); }
-  /** Power right now: its own + this turn's boost + the Duo bonus when its partner stands on the same side + the loud lane's. */
+  /** Power right now: its own + this turn's boost + the Duo bonus when its partner stands on the same side + Overtime's for the late rounds + the loud lane's. */
   powerOf(p) {
     const f = this.at(p), partner = this.cards[f.id].duo;
     const paired = partner && this.sides[p.side].lanes.some((x) => x?.id === partner);
-    return f.power + f.turnPower + (paired ? this.word(f, 'duo') : 0) + (p.lane === this.loud ? this.rules.loud : 0);
+    return f.power + f.turnPower + (paired ? this.word(f, 'duo') : 0) + this.word(f, 'late') * Math.max(0, this.sides[0].turn - this.rules.overtime) + (p.lane === this.loud ? this.rules.loud : 0);
   }
   /** What a card costs the active side now. */
-  costOf(id) { return Math.max(0, this.cards[id].cost - (this.sides[this.active].played ? 0 : this.rules.cheaper || 0)); }
+  costOf(id) {
+    const c = this.cards[id], s = this.sides[this.active];
+    return Math.max(0, c.cost - (s.played ? 0 : this.rules.cheaper || 0) - (c.type === 'friend' ? s.ticket : 0));
+  }
   powerCost(side = this.active) {
     let cost = this.powers[this.sides[side].power].cost;
     for (const p of this.friends(side)) for (const e of this.effects(this.at(p).id, 'whileInPlay')) if (e.kind === 'heroCost') cost += e.amount;
@@ -233,6 +254,7 @@ export class Duel {
       s.played++;
       s.hand.splice(hand, 1);
       if (c.type === 'friend') {
+        s.ticket = 0;
         if (s.lanes[lane]) this.toBed({ side, lane });
         s.lanes[lane] = { uid: ++this.uid, id, power: c.power, heart: c.heart, max: c.heart, turnPower: 0, words: [...(c.keywords || [])], gifts: [], isNew: true, sleepy: false };
       }
@@ -240,7 +262,7 @@ export class Duel {
       this.say('play', { side, id, lane, on });
       if (c.type === 'gift') this.at(on).gifts.push(id);
       if (c.type === 'move') s.discard.push(id);
-      this.run(effects, chosen);
+      this.run(effects, chosen, on);
       s.undo = before;
     });
   }
@@ -305,7 +327,7 @@ export class Duel {
       let dodge = this.rules.dodge;
       for (const from of this.friends(side)) {
         const f = this.at(from);
-        if (f.sleepy) { this.say('rest', { at: from }); continue; }
+        if (f.sleepy || !this.powerOf(from)) { this.say('rest', { at: from }); continue; }
         const past = f.isNew && this.word(f, 'dash');                              // Zoomies: straight past everyone on arrival
         const to = { side: other, lane: this.sides[other].lanes[from.lane] && !past ? from.lane : HERO };
         if (dodge) { dodge = false; this.say('block', { from, at: to }); continue; }
@@ -332,7 +354,7 @@ export class Duel {
     this.draw(side, this.rules.draw);
     for (const p of this.friends(side)) {
       const effects = this.effects(this.at(p).id, 'startTurn');
-      if (effects.length) this.run(effects, this.settle(effects, {}, { auto: true }));
+      if (effects.length) this.run(effects, this.settle(effects, {}, { auto: true }), p);
     }
   }
 
@@ -414,10 +436,11 @@ export class Duel {
     return out;
   }
 
-  run(effects, chosen) {
+  /** self = the card on the table whose effects these are (a hero power and a move have none). */
+  run(effects, chosen, self = null) {
     for (const e of effects) {
       const spots = KINDS[e.kind].free ? [] : chosen[e.target] || TARGETS[e.target].spots(this, this.active);
-      if (KINDS[e.kind].free || spots.length) KINDS[e.kind].run(this, e, spots, this.active);
+      if (KINDS[e.kind].free || spots.length) KINDS[e.kind].run(this, e, spots, this.active, self);
     }
   }
 

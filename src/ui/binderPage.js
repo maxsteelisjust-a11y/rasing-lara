@@ -11,7 +11,6 @@ import { wallet } from '../systems/wallet.js';
 import { liveIds } from '../core/content.js';
 import { CARDS } from '../data/cards.js';
 import { BINDER as T, WAYS } from '../data/cardPages.js';
-import { ECONOMY } from '../data/economy.js';
 import { PACK, SPARE } from '../data/reveals.js';
 import { toast } from './toast.js';
 import { cardHtml, openCard, holdToSee } from './cardView.js';
@@ -22,9 +21,9 @@ let page = null;      // the world that is open; the first one with something ne
 /** The Friend Pack counter (systems/packs.js), here and at the Curio Shop. Its button carries data-pack. */
 export function packCounter() {
   const why = packs.blocked(), sold = why === 'sold';
-  return `<div class="packshop${sold ? ' sold' : ''}"><img src="${url(sold ? PACK.open : PACK.closed)}" alt=""><div><b>${PACK.name}</b><p>${sold ? PACK.soldNote : PACK.what(ECONOMY.packs)}</p>
-      ${sold ? `<p class="sure">${PACK.sold}</p>` : `<button data-pack${why ? ' disabled' : ''}>${PACK.buy(packs.price)}<small>${why === 'coins' ? PACK.poor : PACK.left(packs.left())}</small></button>`}</div></div>
-    <p class="packodds">${sold ? '' : `${PACK.coins(wallet.coins())}. `}${PACK.range(packs.stock().length, liveIds(CARDS).length)}</p>`;
+  return `<div class="packshop${sold ? ' sold' : ''}"><img src="${url(sold ? PACK.open : PACK.closed)}" alt=""><div><b>${PACK.name}</b><p>${sold ? PACK.soldNote : packs.again() ? PACK.again(packs.stock().map((id) => CARDS[id].name)) : PACK.what(packs.size())}</p>
+      ${sold ? `<p class="sure">${PACK.sold}</p>` : `<button data-pack${why ? ' disabled' : ''}>${PACK.buy(packs.price())}<small>${why === 'coins' ? PACK.poor : PACK.left(packs.left())}</small></button>`}</div></div>
+    <p class="packodds">${sold ? '' : `${PACK.coins(wallet.coins())}. `}${sold || packs.again() ? '' : PACK.range(packs.stock().map((id) => CARDS[id].rarity), liveIds(CARDS).length)}</p>`;
 }
 
 /** One card in its place on the page. */

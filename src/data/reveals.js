@@ -13,8 +13,9 @@ export const REVEAL = {
 
 export const PACK = {
   name: 'Friend Pack', closed: 'cards/friend_pack', open: 'cards/friend_pack_open', tearMs: 420, waitMs: 750,
-  what: (p) => `${p.cards} different cards, often new ones.`,
-  range: (sold, all) => `Packs hold ${sold} of the ${all} cards: all 12 Commons and 6 Rares (one in about every second pack). The best cards are won or come from friends.`,
+  what: (n) => `${n} different cards, often new ones.`,
+  again: (names) => `Open again, for new cards only! In every pack: ${names.join(' and ')}.`,
+  range: (sold, all) => `Packs hold ${sold.length} of the ${all} cards: ${['common', 'rare'].map((r) => `${sold.filter((x) => x === r).length} ${r === 'rare' ? 'Rares' : 'Commons'}`).join(' and ')} (a Rare in about every second pack). The best cards are won or come from friends.`,
   buy: (n) => `Open one · ${n} 🪙`, done: 'Done',
   left: (n) => (n ? 'One pack a day' : 'Today’s pack is open. A new one tomorrow!'),
   coins: (have) => `You have ${have} 🪙`, poor: 'Not enough coins yet',

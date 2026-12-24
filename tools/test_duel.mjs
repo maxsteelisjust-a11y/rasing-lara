@@ -39,6 +39,8 @@ const T = {
   tickle: { type: 'move', cost: 1, effects: [on('sleepy', 'enemy'), on('draw', undefined, { amount: 1 })] },
   collar: { type: 'gift', cost: 1, effects: [on('boost', 'friend', { power: 3, heart: 3, word: 'Fluffy' })] },
   mask: { type: 'gift', cost: 1, effects: [on('boost', 'friend', { power: 1, word: 'Infinity' }), on('sleepy', 'enemy')] },
+  boss: friend(1, 1, 5, { effects: [on('weaken', 'allEnemies', { amount: 1 })] }), copycat: friend(1, 2, 5, { effects: [on('mimic', 'enemy')] }), late: friend(1, 2, 9, { keywords: ['Overtime'] }),
+  ticket: { type: 'move', cost: 1, effects: [on('ticket', undefined, { amount: 3 })] },
   gone: { ...friend(1, 1, 1), off: true },
 };
 const seeded = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };   // the same duels every run
@@ -234,6 +236,40 @@ test('swap trades two enemy friends (choose when there are three)', () => {
   put(d, 'prank', 0, { enemy: [{ side: 1, lane: 2 }, { side: 1, lane: 0 }] });
   assert.deepEqual(d.sides[1].lanes.map((f) => f.id), ['fluff', 'a', 'wall']);
   assert.throws(() => put(d, 'prank', 1, { enemy: [{ side: 1, lane: 0 }, { side: 1, lane: 0 }] }), /choose 2/);
+});
+test('weaken: every enemy friend loses Power, never below 0, and without Power nobody attacks', () => {
+  const d = table();
+  d.endTurn(); put(d, 'a', 0); put(d, 'wall', 1); d.endTurn();
+  put(d, 'boss', 2);
+  assert.deepEqual([lane(d, 1, 0).power, lane(d, 1, 1).power], [1, 0]);
+  put(d, 'boss', 0);
+  assert.deepEqual([lane(d, 1, 0).power, lane(d, 1, 1).power], [0, 0]);
+  d.endTurn(); const before = d.sides[0].heart, log = d.endTurn();
+  assert.deepEqual([types(log).filter((t) => t === 'bop').length, d.sides[0].heart], [0, before]);
+});
+test('mimic: takes on the Power of the enemy friend that was chosen, never less than its own', () => {
+  const d = table({ hearts: [30, 30] });
+  d.endTurn(); put(d, 'big', 0); put(d, 'wall', 1); d.endTurn();
+  put(d, 'copycat', 2, { enemy: [{ side: 1, lane: 0 }] });
+  put(d, 'copycat', 1, { enemy: [{ side: 1, lane: 1 }] });
+  assert.deepEqual([lane(d, 0, 2).power, lane(d, 0, 1).power, lane(d, 1, 0).power], [9, 2, 9]);
+  const alone = table(); put(alone, 'copycat', 0);
+  assert.equal(lane(alone, 0, 0).power, 2, 'nobody there: just himself');
+});
+test('ticket: the next friend costs less, also a turn later, and only that one', () => {
+  const d = table({ mine: 'big' });
+  put(d, 'ticket'); const s = d.sides[0];
+  assert.deepEqual([d.costOf('big'), d.costOf('hop')], [3, 1], 'friends only');
+  d.endTurn(); d.endTurn();
+  s.hand = ['big', 'big']; s.stars = 3;
+  d.play(0, { lane: 0 });
+  assert.deepEqual([s.stars, d.costOf('big')], [0, 6]);
+});
+test('Overtime: +1 Power for every round after the third', () => {
+  const d = table({ hearts: [99, 99], yours: 'wall' }), seen = [];
+  put(d, 'late', 0);
+  for (let i = 0; i < 6; i++) { seen.push(d.powerOf({ side: 0, lane: 0 })); d.endTurn(); d.sides[1].lanes = [null, null, null]; d.endTurn(); }
+  assert.deepEqual(seen, [2, 2, 2, 3, 4, 5]);
 });
 test('Duo: +1 Power each, only while both are on the same side', () => {
   const d = table();

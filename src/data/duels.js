@@ -14,6 +14,7 @@ export const RULES = {
   draw: 1,                          // cards drawn at the start of every turn
   firstStars: 2, stars: 6,          // Stars on turn 1, then one more every turn up to this
   lateStar: 1,                      // extra Stars on turn 1 for the side that goes second (without it the first side wins 8 in 10 equal duels)
+  overtime: 3,                      // the word Overtime counts the rounds after this one
   bedtime: 6,                       // Sudden Death: from this round on both heroes lose 1 Heart a round, then 2, then 3… so no duel drags on
   tieWinner: 0,                     // both knocked out in the same moment: side 0 = Lara wins
 };
@@ -37,12 +38,13 @@ export const ICONS = {
 export const MARKS = { '💗': 'heart', '★': 'star', '🌙': 'bedtime', '💤': 'sleepy', '💨': 'zoomies', '☁️': 'fluffy', '🐾': 'power', '💡': 'hint', '🔁': 'scoot', '💞': 'duo', '🎀': 'gift' };
 
 /** name = what Daddy reads, when it differs from the id. dash = hits the hero on arrival, whoever stands across; soften = takes this much less from a hit
- *  (never below 1); duo = extra Power beside its partner; block = the next hit does nothing, then the word is used up. */
+ *  (never below 1); duo = extra Power beside its partner; block = the next hit does nothing, then the word is used up; late = extra Power for every round after RULES.overtime. */
 export const WORDS = {
   Zoomies: { dash: true, icon: '💨', says: 'on arrival it runs past everyone and hits the hero' },
   Fluffy: { name: 'Tough', soften: 1, icon: '☁️', says: 'takes 1 less when hit' },
   Infinity: { block: 1, icon: '🌀', says: 'the next hit on it does nothing' },
   Duo: { duo: 1, icon: '💞', says: '+1 Power while its partner is in play' },
+  Overtime: { late: 1, icon: '⏰', says: '+1 Power for every round after the third' },
 };
 
 export const POWERS = {
@@ -97,7 +99,7 @@ export const TALK = {
   noTarget: 'Nobody needs that right now.',
   used: 'Used already. It comes back next turn.',
   needs: (n) => `Needs ${n} ★.`,
-  pick: { heal: 'Who gets the hearts?', boost: 'Which friend gets stronger?', sleepy: 'Which friend gets Stunned?', swap: 'Pick two friends to swap.' },
+  pick: { heal: 'Who gets the hearts?', boost: 'Which friend gets stronger?', sleepy: 'Which friend gets Stunned?', mimic: 'Whose Power gets copied?', swap: 'Pick two friends to swap.' },
   hintEnd: 'Hint: end your turn now.', hint: 'Hint: try the glowing one!',
   mat: 'Table mat', matFree: 'free', matTest: 'All open in this test. Later you win them from their world.',
   win: 'Lara wins!', lose: 'Knocked out!',
@@ -115,6 +117,7 @@ export const MENU = {
   firstWin: 'First win here: choose one of these 🃏', pick: '🃏 Choose a card', card: '🃏 a card',
   rule: 'the same for both',
   rematch: (left, won) => (won ? 'Won here today already. Another win gives a few coins.' : left ? 'The first win of the day may bring a card 🃏' : 'No more cards from rematches today. Wins still give coins.'),
+  newPrize: 'New cards here! Win again and choose one 🃏',
   matWon: (name) => `New table mat: ${name}!`, useMat: 'Put it on the table', matUsed: 'On the table ✓',
   lessonDone: 'Lesson done! Friends with 2 hearts can be battled now.',
   blocked: {

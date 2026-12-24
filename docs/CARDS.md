@@ -50,9 +50,13 @@ special because of what it *does*, not because its numbers are huge.
 | **Infinity** | the next hit on this friend does nothing (no spill either), then it is used up (Gojo's Blindfold) |
 | **Start of your turn: …** | does something every turn (Starlight Stag, Pierrot, Rose Fairy) |
 | **Duo** | Pomni and Jax, or the Grinch and Max: both in play = each +1 Power |
+| **Overtime** | from round 4 on +1 Power every round (Nanami; `RULES.overtime`) |
+| **loses 1 Power** | every enemy friend, for good, never below 0; a friend with 0 Power rests instead of bopping (the Jester; kind `weaken`) |
+| **takes on the Power** | of an enemy friend Daddy chooses, only when it is higher than its own (SMG3; kind `mimic`) |
+| **costs 3 less** | the next friend played, this turn or later, never below 0 (Golden Ticket; kind `ticket`) |
 A card's effect is written as data (`when: onPlay | startTurn`, `kind`, `amount`, `target`), so new cards need no new code.
 
-## 5. The first set: "Park Friends", 39 cards
+## 5. The cards: the first set "Park Friends" (39) and set 2 (8, below the Epics)
 Counts: **12 Common, 12 Rare (4 of them the world items), 4 Epic, 11 Legendary** (9 visitors incl. the Grinch and Max + 2 specials). Wave 1 (marked **W1**) is the first 12:
 enough for digging, the binder and a first small deck; the rest (W2) arrives with the duels and visitors.
 Numbers are P/H = Power/Heart.
@@ -145,6 +149,20 @@ Gifts at 4 hearts are the visitor's own Legendary card and stay as they are. (Si
 | Vaggie | Friend | 3 | 2/3 | Start of your turn: a friend gets **+1 Heart**. | |
 | Wishing Star | Move | 4 | – | **Draw 3.** | |
 
+### Set 2, eight cards (24 Dec 2026, built the same day; 48 live cards in all)
+| Card | Rarity, type | ★ | P/H | Text | Where from |
+|---|---|---|---|---|---|
+| Gojo's Day Off | Common friend | 2 | 1/4 | a joke line only; has nothing to do with his Legendary | shop, dig spots, Gojo's step 1 |
+| Stolen Sack | Common move | 1 | – | **Draw 1**, **heal 1** to Lara | shop, dig spots, the Grinch's step 1 |
+| The Ticket Master | Rare friend | 3 | 2/4 | When played: **draw 1** | dig spots, Pierrot's step 2, "One little star" |
+| Golden Ticket | Rare move | 1 | – | the next friend you play **costs 3 less** | dig spots, Pierrot's step 2 |
+| Cindy Lou Who | Rare friend | 3 | 3/3 | When played: an enemy friend is **Stunned** | dig spots, the Grinch's step 2 |
+| The Jester | Epic friend | 4 | 4/4 | When played: every enemy friend **loses 1 Power** | Pierrot's step 3, Pomni's step 4 |
+| Kento Nanami | Epic friend | 4 | 3/5 | **Overtime** | Gojo's step 3, Mahito's step 4 |
+| SMG3 | Epic friend | 4 | 2/5 | When played: **takes on the Power** of an enemy friend | SMG4's step 3, Vox's step 4 |
+
+The three Epics are wave 2 (won, not dug), so digging doesn't make Lara stronger than before. The friends' own decks stay as they were, on purpose: a battle is as hard as before the set.
+
 ### Legendary (11): the visitors and two special things
 | Card | Type | ★ | P/H | Text | How you get it | |
 |---|---|---|---|---|---|---|
@@ -233,18 +251,19 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | **Visitors** | **4 hearts: their Legendary.** 2 hearts: a Rare from their favourites. 6 hearts: an Epic. Plush toys stay as in DESIGN §7 | fixed, never random |
 | **Cups** | Puppy Cup: pick 1 of 3 Rares · Garden Cup: pick 1 of 2 Epics · **Moon Cup: Moon Sprite** · Star Cup: pick any Epic. First win only; later wins give coins | fixed or choice |
 | **Seven good care days** | the other Legendary: **Daddy's Warm Hug** (in the game "Daddy's Got You") | fixed. `data/careDays.js` (what a day needs), `systems/careDays.js`; a missed day only pauses the count |
-| **Friend Packs (binder and Curio Shop, one shared limit)** | **3 different cards for 60 coins, one pack a day** | the 18 cards with `shop: true` only: 12 Commons and 6 Rares (Meggy, Toge, Charlie, Zooble, Tickle Time, Golden Collar). About every second pack holds a Rare; cards she doesn't have yet come more often (`ECONOMY.packs.wanted`). No Epics |
+| **Friend Packs (binder and Curio Shop, one shared limit)** | **3 different cards for 60 coins, one pack a day** | the 20 cards with `shop: true` only: 14 Commons and 6 Rares (Meggy, Toge, Charlie, Zooble, Tickle Time, Golden Collar). About every second pack holds a Rare; cards she doesn't have yet come more often (`ECONOMY.packs.wanted`). No Epics |
 | **Battles, first win of a step** | choose 1 of 3 cards (`prizes` per friend in `data/duelFoes.js`) | step 1 Commons, step 2 Rares, steps 3 and 4 the item of a world or an Epic. Never a Legendary |
 | **Battles, first win of the day against a friend** | half the time a Common or Rare of their deck or choices, on top of the coins | Common 70 / Rare 30, two a day in all (`ECONOMY.duels.rematch`, `systems/battleCards.js`) |
 
-When she owns every copy a deck can use of all 18, the packs are **sold out for good** (`cards.packs.done`), whatever happens to the copies later. Rules `systems/packs.js`, numbers `ECONOMY.packs`, words `data/reveals.js`.
+When she owns every copy a deck can use of all of them, the packs are **sold out** and stay so for these cards (`cards.packs.gone` = their ids), whatever happens to the copies later. Shop cards that come later open the shop again **for the new ones alone**: smaller packs, 20 coins a card. Rules `systems/packs.js`, numbers `ECONOMY.packs`, words `data/reveals.js`.
+**New cards in an old save** (set 2): a battle step whose prize got a new card can be won once more for it (`again` in the friend's record, filled by a save step; "New cards here!" before the battle). An Epic that can no longer be won anywhere is found by digging (`cards.missed`). So every card can be got in every save; `tools/test_cards.mjs` looks at each one.
 **Friend's rules** = the fourth step of every friend: one silly rule each, the same for both sides (`data/friendRules.js`, switches read by `systems/duel.js`), shown on the page before the battle and behind the sign on the table. Won about half the time with a good deck (`tools/test_duel.mjs`); `tools/test_battle_screen.mjs` plays all of them by taps.
 **The Card Cup** (`data/cardCup.js`, `systems/cardCup.js`, `ui/cardCup.js`, sign on the stage `scenes/cupSign.js`): on the circus stage, open on days 6 and 7 of every seven, one try a day, three battles against three different friends, saved between battles (`state.cardCup`). Ranks Paper, Ribbon, Lantern, Moonlit = battle steps 1 to 4. First win: a pack, any Rare, any Epic, one Legendary made shiny; a trophy each (`systems/cosy.js` trophies). Always called "the Card Cup": the dog-show and circus cups are something else.
 **Choosing a card** (`systems/prizes.js` + `ui/cardPick.js`): a prize may be "choose one of these". It waits in `cards.picks` until Daddy chooses; the button is on top of the binder.
 The old promise of an Epic in every tenth pack ended in save v46: whoever had started towards the next one chooses an Epic she is missing.
 
 ### The binder, shiny cards and spares (BUILT 24 Dec 2026)
-- **A page per world** (`data/cardPages.js`, `ui/binderPage.js`); every live card is on exactly one page. A full page pays 5 coins per card, once (`systems/cardPages.js`, `ECONOMY.cardPage`).
+- **A page per world** (`data/cardPages.js`, `ui/binderPage.js`); every live card is on exactly one page. A full page pays 5 coins per card, once (`systems/cardPages.js`, `ECONOMY.cardPage`), and stays paid when a new card joins it. The circus has its own page, "The Moonlit Circus" (Pierrot moved there).
 - **How to get it**: under every missing card the surest way, a tap tells all of them. Worked out from the data (`systems/cardWays.js`), nothing to write with a new card; the checker fails when a card can't be got.
 - **Shiny**: the third copy of a Common, Rare or Epic (`SHINY_COPIES`), saved in `cards.shiny`. Looks only: `.sheen` in `ui/cards.css`, moving only in the binder and on big cards. A Legendary is one copy for ever and turns shiny in the Card Cup.
 - **Spares** = copies after the third. They are kept until Daddy trades them, on the big card or all at once: Common 3, Rare 8, Epic 20 coins.

@@ -60,7 +60,7 @@ export const ECONOMY = {
   // What a spare copy is worth = RARITY.spare in data/cards.js.
   packs: { price: 60, cards: 3, perDay: 1, odds: { common: 80, rare: 20 }, wanted: 2 },
 
-  // A full page of the binder (systems/cardPages.js) pays this much per card on it, once: 200 coins for the whole binder.
+  // A full page of the binder (systems/cardPages.js) pays this much per card on it, once: 240 coins for the whole binder.
   cardPage: 5,
 
   // Card battles with visitors (systems/battles.js). Small on purpose: the fun is the battle, the cards come from digs and friendship.

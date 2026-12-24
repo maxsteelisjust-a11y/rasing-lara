@@ -21,7 +21,7 @@ await finishedSave(g, one === 'cup' ? { day: 13 } : {});
 await g.ev(async (id) => {
   const { state } = await import('/src/core/state.js'), { bus } = await import('/src/core/bus.js');
   state.duels.lesson = true;
-  if (id !== 'cup') state.duels.foes[id] = { best: 3, wins: 3, losses: 0, winDay: 0, loseDay: 0 };
+  if (id !== 'cup') state.duels.foes[id] = { best: 3, wins: 3, losses: 0, winDay: 0, loseDay: 0, again: [] };
   const later = window.setTimeout;
   window.setTimeout = (fn, ms = 0, ...a) => later(fn, ms / 4, ...a);          // the same battle, shown four times as fast
   window.__seen = new Set();

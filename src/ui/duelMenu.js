@@ -17,7 +17,7 @@ import { afterPage, button, deckFan, deckPart, img, matRow, openTable, page, say
 
 /** What a win on this step brings: the three cards to choose from, or the cards of a rematch. */
 function prizeRow(id, step) {
-  if (battles.of(id).best <= step) return `<p class="matnote">${MENU.firstWin}</p><div class="prizes3">${battleCards.choices(id, step).map((c) => cardHtml(c, { mini: true })).join('')}</div>`;
+  if (battles.picks(id, step)) return `<p class="matnote">${battles.of(id).best <= step ? MENU.firstWin : MENU.newPrize}</p><div class="prizes3">${battleCards.choices(id, step).map((c) => cardHtml(c, { mini: true })).join('')}</div>`;
   return `<p class="matnote">${MENU.rematch(battleCards.left(), battles.of(id).winDay === state.clock.day)}</p>`;
 }
 

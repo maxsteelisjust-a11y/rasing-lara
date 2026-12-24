@@ -1,6 +1,8 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting for Claude right now:** `cards_set_2/` (nine card pictures) and `circus_residents/` (the Jester and the Ticket Master) and `final_set/` (burrow, training ring, keepsakes, trophies, app icon), all owner-approved, READMEs included.
+**Waiting for Claude right now:** `circus_residents/` (the Jester and the Ticket Master) and `final_set/` (burrow, training ring, keepsakes, trophies, app icon), all owner-approved, READMEs included.
+
+**Processed 24 Dec 2026 (Claude):** `cards_set_2/` → `cards/art_<id>` (9 pictures, as they were; the old Gojo picture is `cards/art_gojo_day_off` now). The README stays.
 
 **Processed 24 Dec 2026 (Claude):** `sounds/` → `assets/sounds/` (26 files, moved as they were). What plays when: `src/data/sounds.js`. The README with the owner's volumes stays.
 

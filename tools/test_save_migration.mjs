@@ -14,7 +14,7 @@ const v11 = {
   cooked: { pancakes: 3 }, clock: { minutes: 600, day: 3 }, place: 'kitchen',
 };
 
-const PACKS = { day: 0, today: 0, opened: 0, done: false };
+const PACKS = { day: 0, today: 0, opened: 0, gone: [] };
 const UNUSED = { day: 0, today: 0 };
 const AUTO = [0, 1, 2].map(() => ({ auto: true, cards: [] }));
 
@@ -152,10 +152,10 @@ test(async (boot, page) => {
   assert.equal(v20.version, NOW, 'v20 upgraded');
   assert.deepEqual([v20.duels, v20.cards.decks, v20.cards.owned, v20.settings.duelMat], [{ lesson: false, foes: {}, cards: UNUSED }, AUTO, { tari: 2 }, 'hotel'], 'lesson waiting, auto decks, cards and mat kept');
   const v21 = await boot({ ...v11, version: 21, cards: { owned: { tari: 2, gojo: 1 }, seen: [], pity: 0, starter: true, decks: [AUTO[0], mine, AUTO[0]], deck: 1, hero: 'moon' }, duels: { lesson: true, foes: { gojo } } });
-  assert.deepEqual([v21.cards.decks[1], v21.cards.deck, v21.cards.hero, v21.duels], [mine, 1, 'moon', { lesson: true, foes: { gojo }, cards: UNUSED }], 'decks and wins kept');
+  assert.deepEqual([v21.cards.decks[1], v21.cards.deck, v21.cards.hero, v21.duels], [mine, 1, 'moon', { lesson: true, foes: { gojo: { ...gojo, again: [] } }, cards: UNUSED }], 'decks and wins kept');
   const torn = await boot({ ...v11, version: 21, cards: { owned: {}, seen: [], pity: 0, starter: true, decks: [{ auto: false, cards: ['nope', 'tari'] }, 'x'], deck: 7, hero: 'nope' }, duels: { lesson: 'yes', foes: { gojo: { best: 9, wins: 'x', losses: -1 }, nobody: { wins: 3 } } } });
   assert.deepEqual([torn.cards.decks, torn.cards.deck, torn.cards.hero], [[{ auto: false, cards: ['tari'] }, AUTO[0], AUTO[0]], 0, 'cuddle'], 'decks repaired');
-  assert.deepEqual(torn.duels, { lesson: false, foes: { gojo: { best: 4, wins: 0, losses: 0, winDay: 0, loseDay: 0 } }, cards: UNUSED }, 'battle record repaired');
+  assert.deepEqual(torn.duels, { lesson: false, foes: { gojo: { best: 4, wins: 0, losses: 0, winDay: 0, loseDay: 0, again: [] } }, cards: UNUSED }, 'battle record repaired');
 });
 
 test(async (boot, page) => {
@@ -163,7 +163,7 @@ test(async (boot, page) => {
   const v22 = await boot({ ...v11, version: 21, cards: { owned: { tari: 2 }, seen: [], pity: 0, starter: true, decks: AUTO, deck: 0, hero: 'cuddle' } });
   assert.deepEqual([v22.version, v22.cards.packs, v22.cards.owned], [NOW, PACKS, { tari: 2 }], 'v21 upgraded, no packs opened yet');
   const opened = await boot({ ...v11, version: 22, cards: { owned: { tari: 5 }, seen: [], pity: 0, starter: true, decks: AUTO, deck: 0, hero: 'cuddle', packs: { day: 3, today: 2, opened: 12, done: false } } });
-  assert.deepEqual([opened.cards.packs, opened.cards.owned], [{ day: 3, today: 2, opened: 12, done: false }, { tari: 5 }], 'packs and spares kept');
+  assert.deepEqual([opened.cards.packs, opened.cards.owned], [{ day: 3, today: 2, opened: 12, gone: [] }, { tari: 5 }], 'packs and spares kept');
   // v46: packs hold no Epics any more; the ones she was counting towards the next sure Epic give a choice of the Epics she misses.
   assert.deepEqual(opened.cards.picks, [{ why: 'promise', ids: ['vaggie', 'wishing_star', 'alastor', 'caine'] }], 'the old Epic promise is kept');
   const worn = await boot({ ...v11, version: 22, cards: { owned: {}, seen: [], pity: 0, starter: true, decks: AUTO, deck: 0, hero: 'cuddle', packs: { day: 'x', today: -4 } } });
@@ -360,6 +360,18 @@ test(async (boot) => {
   assert.deepEqual([v46.told.includes('*'), v46.told.every((id) => typeof id === 'string')], [false, true], 'v51: what was open already is no news');
   assert.deepEqual([broken.cardCup.day, broken.cardCup.run, broken.cardCup.won], [0, null, [2, 0, 0, 0]], 'a broken try is dropped, the wins stay');
   assert.deepEqual([broken.cards.picks, broken.duels.cards], [[{ why: 'step', who: 'gojo', step: 1, ids: ['toge'] }], { day: 0, today: 0 }]);
+});
+
+test(async (boot) => {
+  // v52: eight new cards. An emptied shop opens for the new ones alone; a page that was full pays once; a beaten step whose prize has a new card can be won once more, unless its choice is waiting already.
+  const two = (ids) => Object.fromEntries(ids.map((id) => [id, 2])), shop = ['tari', 'niffty', 'gangle', 'yuji', 'luigi', 'megumi', 'ragatha', 'kinger', 'happy_hop', 'cosy_bow', 'warm_cuddle', 'jingle_bell', 'meggy', 'toge', 'charlie', 'zooble', 'tickle_time', 'golden_collar'];
+  const full = { tari: 2, luigi: 2, meggy: 2, smg4_blue_cap: 1, smg4: 1 }, foes = { gojo: { ...met, best: 4 }, pierrot: { ...met, best: 2 }, jax: { ...met, best: 4 } };
+  const v51 = await boot({ ...v11, version: 51, daddy: { ...v11.daddy, coins: 100 }, cards: { owned: { ...two(shop), ...full }, starter: true, picks: [], pages: [], packs: { day: 9, today: 1, opened: 20, done: true } }, duels: { lesson: true, foes, cards: { day: 0, today: 0 } } });
+  assert.deepEqual([v51.version, v51.cards.packs.gone, v51.cards.packs.opened, v51.cards.owned], [NOW, shop, 20, { ...two(shop), ...full }], 'v51: sold out stays so for the old cards, nothing lost');
+  assert.deepEqual([v51.cards.pages, v51.daddy.coins], [['smg4'], 125], 'a page that was full pays once');
+  assert.deepEqual(Object.entries(v51.duels.foes).map(([who, f]) => [who, f.again]), [['gojo', [0, 2]], ['pierrot', [1]], ['jax', []]], 'the steps with a new card in their prize');
+  const v46 = await boot({ ...v11, version: 46, duels: { lesson: true, foes: { pierrot: { ...met, best: 3 } } } });
+  assert.deepEqual([v46.cards.picks.filter((p) => p.ids.includes('ticket_master') || p.ids.includes('jester')).length, v46.duels.foes.pierrot.again], [2, []], 'an older save gets those choices once, not twice');
 });
 
 const { port, browser } = await startGames(), URL = `http://127.0.0.1:${port}`;

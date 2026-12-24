@@ -102,11 +102,13 @@ export function robot(g, { patience = 90000, on = false } = {}) {
   }
   async function duel() {
     const s = await g.ev(() => {
-      const el = document.querySelector('.duel'), q = (x) => el.querySelector(x), panel = q('.du-panel');
+      const el = document.querySelector('.duel'); if (!el) return null;                       // it closed just now
+      const q = (x) => el.querySelector(x), panel = q('.du-panel');
       if (panel) return { panel: [...panel.querySelectorAll('[data-act]:not(.locked)')].map((b) => b.dataset.act) };
       return { end: q('.du-end')?.disabled === false, label: q('.du-end')?.textContent, hint: q('.du-hint')?.disabled === false, sel: !!q('.du-card.sel'), power: q('.du-power')?.classList.contains('sel'),
         spot: q('.hinted[data-spot]')?.dataset.spot, glow: [...el.querySelectorAll('.glow[data-spot]')].map((n) => n.dataset.spot), stop: q('.du-end')?.classList.contains('glow') };
     });
+    if (!s) return;
     if (s.panel) { const act = ['pick', ...(on ? ['next'] : []), 'done', 'go', 'play'].find((a) => s.panel.includes(a)) || s.panel[0]; if (!act || !await tap(`.du-panel [data-act="${act}"]`)) await tap('.du-panel [data-x]'); return sleep(350); }
     if (!s.end) return sleep(150);
     if (!s.hint || s.stop) { await tap('.du-end'); return sleep(300); }                      // the first hand is kept, or nothing left to do

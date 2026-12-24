@@ -98,7 +98,7 @@ export function sanitize() {
   if (!c.decks[c.deck]) c.deck = 0;
   if (!isObj(c.packs)) c.packs = {};
   for (const k of ['day', 'today', 'opened']) c.packs[k] = Number.isFinite(c.packs[k]) ? Math.max(0, Math.floor(c.packs[k])) : 0;
-  c.packs.done = c.packs.done === true;
+  c.packs.gone = (Array.isArray(c.packs.gone) ? c.packs.gone : []).filter((id, i, all) => CARDS[id]?.shop && all.indexOf(id) === i);
   c.picks = (Array.isArray(c.picks) ? c.picks : []).filter((p) => isObj(p) && Array.isArray(p.ids)).map((p) => ({ ...p, ids: p.ids.filter((id) => CARDS[id]) })).filter((p) => (p.ids.length || p.why === 'shiny') && PICK.why[p.why] && (!p.who || FOES[p.who]) && (p.why !== 'cup' || CARD_CUP.ranks[p.rank]));
   c.shiny = (Array.isArray(c.shiny) ? c.shiny : []).filter((id, i, all) => CARDS[id] && all.indexOf(id) === i);
   c.pages = (Array.isArray(c.pages) ? c.pages : []).filter((id, i, all) => CARD_PAGES[id] && all.indexOf(id) === i);
@@ -112,6 +112,7 @@ export function sanitize() {
     if (!FOES[id] || !isObj(f)) { delete state.duels.foes[id]; continue; }
     for (const k of ['best', 'wins', 'losses', 'winDay', 'loseDay']) f[k] = Number.isFinite(f[k]) ? Math.max(0, Math.floor(f[k])) : 0;
     f.best = Math.min(f.best, STEPS.length);
+    f.again = (Array.isArray(f.again) ? f.again : []).filter((step, i, all) => Number.isInteger(step) && step >= 0 && step < f.best && all.indexOf(step) === i);
   }
   if (!isObj(state.careDays)) state.careDays = {};
   const cd = state.careDays;

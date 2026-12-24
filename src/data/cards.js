@@ -1,7 +1,7 @@
 // The card set (docs/CARDS.md §5, DESIGN §8) as data only; the duel rules that read it are in systems/duel.js.
 // Each card: name, rarity (RARITY key), type ('friend' | 'move' | 'gift'), cost in Stars, power + heart (friends only),
 //   keywords (shown bold on the card), effects (what it does in a duel: { when, kind, amount, target }, see data/duels.js), duo (its partner's id), text (one plain line),
-//   art (cards/art_<id>), wave (1 = dig spots can give it, 2 = only once she has it: a friend's present), shop = in the Friend Packs (12 Commons and 6 Rares, never an Epic or a world's item).
+//   art (cards/art_<id>), wave (1 = dig spots can give it, 2 = only once she has it: a friend's present or won in a battle; or when it can't be won any more, systems/cards.js), shop = in the Friend Packs (14 Commons and 6 Rares, never an Epic or a world's item).
 //   How a card is found is worked out from the data (systems/cardWays.js); which page of the binder it is on: data/cardPages.js.
 // RARITY: frame + gem pictures, deck limit (copies a deck may hold), spare = coins for a copy above SHINY_COPIES
 //   (traded in the binder, systems/cards.js), dig = may come out of a dig spot, nameTop = its ribbon sits lower than LAYOUT.name.
@@ -50,6 +50,8 @@ const MOVES_GIFTS_AND_VISITORS = {
     effects: [{ when: 'onPlay', kind: 'boost', power: 3, heart: 3, word: 'Fluffy', target: 'friend' }] },
   wishing_star:       { name: 'Wishing Star', rarity: 'epic', type: 'move', cost: 4, text: 'Draw 3.', wave: 1,
     effects: [{ when: 'onPlay', kind: 'draw', amount: 3 }] },
+  stolen_sack:        { name: 'Stolen Sack', rarity: 'common', type: 'move', cost: 1, text: 'Draw 1, and heal 1 to Lara. It fell off a sleigh. Honest.', wave: 1, ...SHOP,
+    effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }, { when: 'onPlay', kind: 'heal', amount: 1, target: 'lara' }] },
   // World items (docs/CARDS.md §14): one famous thing from each show, with its own small power. A new world brings its item too.
   gojo_blindfold:     { name: 'Gojo’s Blindfold', rarity: 'rare', type: 'gift', cost: 2, text: 'Friend gets +1 Power and Infinity: the next hit on it does nothing.', wave: 1,
     effects: [{ when: 'onPlay', kind: 'boost', power: 1, word: 'Infinity', target: 'friend' }] },
@@ -59,6 +61,8 @@ const MOVES_GIFTS_AND_VISITORS = {
     effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 2, target: 'friend' }, { when: 'onPlay', kind: 'heal', amount: 2, target: 'lara' }] },
   smg4_blue_cap:      { name: 'SMG4’s Blue Cap', rarity: 'rare', type: 'gift', cost: 2, text: 'Friend gets +2 Power, +1 Heart, and draw 1. “Take two!”', wave: 1,
     effects: [{ when: 'onPlay', kind: 'boost', power: 2, heart: 1, target: 'friend' }, { when: 'onPlay', kind: 'draw', amount: 1 }] },
+  golden_ticket:      { name: 'Golden Ticket', rarity: 'rare', type: 'move', cost: 1, text: 'The next friend you play costs 3 less.', wave: 1,
+    effects: [{ when: 'onPlay', kind: 'ticket', amount: 3 }] },
   // Legendary: never from digs or the shop.
   gojo:               { name: 'Gojo', rarity: 'legendary', type: 'friend', cost: 5, power: 6, heart: 6, keywords: ['Zoomies'], text: 'Throws a sparkly orb right away.', wave: 1 },
   moon_sprite:        { name: 'Moon Sprite', rarity: 'legendary', type: 'friend', cost: 3, power: 3, heart: 4, text: 'While in play, Lara’s hero power costs 1 less.', wave: 1,

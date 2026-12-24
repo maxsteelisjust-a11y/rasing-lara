@@ -31,8 +31,8 @@ function friendWays(id) {
 /** Choices for beating a step, the Card Cup, and rematches: only against friends she knows. */
 function battleWays(id) {
   const foes = battles.ids().filter(met), out = [], { rarity } = CARDS[id];
-  const steps = foes.flatMap((who) => FOES[who].prizes.flatMap((ids, step) => (ids.includes(id) && battles.of(who).best <= step ? [{ who, step }] : []))).sort((a, b) => (a.step - battles.of(a.who).best) - (b.step - battles.of(b.who).best) || a.step - b.step);
-  if (steps.length) out.push(way('battle', [foeName(steps[0].who), stepName(steps[0].step)], [names(steps.slice(0, 3).map((s) => `${foeName(s.who)} (${stepName(s.step)})`))], true));
+  const steps = foes.flatMap((who) => FOES[who].prizes.flatMap((ids, step) => (ids.includes(id) && battles.picks(who, step) ? [{ who, step }] : []))).sort((a, b) => (a.step - battles.of(a.who).best) - (b.step - battles.of(b.who).best) || a.step - b.step);
+  if (steps.length) out.push(way('battle', [foeName(steps[0].who), stepName(steps[0].step)], [false, true].map((again) => names(steps.slice(0, 3).filter((s) => battles.of(s.who).again.includes(s.step) === again).map((s) => `${foeName(s.who)} (${stepName(s.step)})`))), true));
   const rank = cardCup.ranks().find((r) => r.first.choose === rarity && !r.won);
   if (rank) out.push(way('cardCup', [rank.name], [rank.name], true));
   const again = foes.filter((who) => battles.of(who).best > 0 && battleCards.pool(who).includes(id));

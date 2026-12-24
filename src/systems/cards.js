@@ -5,6 +5,7 @@ import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
 import { liveIds, isOn } from '../core/content.js';
 import { CARDS, RARITY, SHINY_COPIES } from '../data/cards.js';
+import { FOES } from '../data/duelFoes.js';
 
 export const cards = {
   count(id) { return state.cards.owned[id] || 0; },
@@ -16,8 +17,13 @@ export const cards = {
   /** Could a deck still use one more copy? */
   wants(id) { return this.count(id) < RARITY[CARDS[id].rarity].limit; },
 
-  /** The live cards of a rarity that digs can give: wave 1, and the friends' presents once she has them (what the shop sells = systems/packs.js). */
-  pool(rarity) { return liveIds(CARDS).filter((id) => CARDS[id].rarity === rarity && (CARDS[id].wave === 1 || this.owns(id))); },
+  /** Was it a prize of battle steps, but every one of them is over and she chose another card? */
+  missed(id) {
+    const steps = Object.entries(FOES).flatMap(([who, f]) => f.prizes.flatMap((ids, step) => (ids.includes(id) ? [[state.duels.foes[who], step]] : [])));
+    return steps.length > 0 && steps.every(([f, step]) => f?.best > step && !f.again.includes(step)) && !state.cards.picks.some((p) => p.ids?.includes(id));
+  },
+  /** The live cards of a rarity that digs can give: wave 1, the friends' presents and prizes once she has them, and what she missed (what the shop sells = systems/packs.js). */
+  pool(rarity) { return liveIds(CARDS).filter((id) => CARDS[id].rarity === rarity && (CARDS[id].wave === 1 || this.owns(id) || this.missed(id))); },
 
   /** Add one copy. Returns { id, isNew, spare, shiny }: spare = the coins this copy can be traded for (a copy above SHINY_COPIES), shiny = this one made it shiny. A second Legendary is never kept. */
   add(id) {

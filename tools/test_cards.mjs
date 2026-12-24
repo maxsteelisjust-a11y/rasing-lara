@@ -1,4 +1,4 @@
-// Where cards come from (docs/CARDS.md §8), plain Node, a few seconds: `node tools/test_cards.mjs`. The shop (one pack a day, 18 cards, sold out for good), choices that wait,
+// Where cards come from (docs/CARDS.md §8), plain Node, a few seconds: `node tools/test_cards.mjs`. The shop (one pack a day, 20 cards, sold out for good), choices that wait,
 // and how fast a player's binder fills up. Run it after touching the shop, prizes, digs or card data.
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
@@ -30,8 +30,8 @@ const middle = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length 
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
-test('the shop sells the 12 Commons and 6 Rares, nothing else', () => {
-  assert.equal(all.length, 40);
+test('the shop sells the 14 Commons and 6 Rares, nothing else', () => {
+  assert.equal(all.length, 48);
   assert.deepEqual(stock.filter((id) => CARDS[id].rarity === 'common').sort(), all.filter((id) => CARDS[id].rarity === 'common').sort());
   assert.deepEqual(stock.filter((id) => CARDS[id].rarity !== 'common').sort(), ['charlie', 'golden_collar', 'meggy', 'tickle_time', 'toge', 'zooble']);
 });
@@ -69,6 +69,50 @@ test('sold out for good once a deck can use no more, whatever gave the last card
   assert.deepEqual([packs.blocked(), packs.buy(), state.daddy.coins], ['sold', null, 9999]);
   state.cards.owned.toge = 1; state.clock.day += 5;
   assert.equal(packs.blocked(), 'sold', 'they never come back');
+});
+const OLD_SHOP = stock.filter((id) => !['gojo_day_off', 'stolen_sack'].includes(id)), NEW = ['gojo_day_off', 'stolen_sack', 'ticket_master', 'golden_ticket', 'cindy_lou', 'jester', 'nanami', 'smg3'];
+const two = (ids) => Object.fromEntries(ids.map((id) => [id, 2]));
+/** A save from before the second set of cards, brought up to date as the game does it. */
+const oldSave = (more) => { const d = MIGRATIONS[51]({ version: 51, ...more }); fresh(); Object.assign(state.cards, { ...freshState().cards, ...d.cards }); Object.assign(state.duels.foes, d.duels?.foes || {}); state.daddy.coins = d.daddy?.coins || 0; return d; };
+test('a shop that was sold out opens again for its new cards alone, smaller and cheaper, and closes for good again', () => {
+  oldSave({ daddy: { coins: 500 }, cards: { owned: two(OLD_SHOP), packs: { day: 3, today: 1, opened: 30, done: true } } });
+  assert.deepEqual([packs.again(), packs.blocked(), packs.size(), packs.price(), packs.stock().sort()], [true, null, 2, 40, ['gojo_day_off', 'stolen_sack']]);
+  assert.deepEqual(packs.buy().cards.map((c) => c.id).sort(), ['gojo_day_off', 'stolen_sack']);
+  assert.deepEqual([state.daddy.coins, packs.blocked(), state.cards.packs.opened], [460, 'today', 31]);
+  state.clock.day = 9; packs.buy(); state.clock.day++;
+  assert.deepEqual([packs.blocked(), packs.again(), state.cards.packs.gone.length], ['sold', false, 20]);
+  const notYet = oldSave({ cards: { owned: { tari: 2 }, packs: { day: 1, today: 0, opened: 2, done: false } } });
+  assert.deepEqual([notYet.cards.packs.gone, packs.stock().length, packs.size(), packs.price(), packs.again()], [[], 20, 3, ECONOMY.packs.price, false], 'who was still buying goes on as before');
+});
+test('a page of the binder that was full keeps its prize and asks nothing back; one that had not paid yet pays', () => {
+  const full = ['grinch', 'max', 'tari', 'luigi', 'meggy', 'smg4_blue_cap', 'smg4'];
+  const d = oldSave({ daddy: { coins: 10 }, cards: { owned: Object.fromEntries(full.map((id) => [id, 1])), pages: ['grinch'] } });
+  assert.deepEqual([d.cards.pages.sort(), d.daddy.coins], [['grinch', 'smg4'], 35]);
+  const page = (id) => cardPages.list().find((p) => p.id === id);
+  assert.deepEqual([page('grinch').full, page('grinch').paid, cardPages.take('grinch'), cardPages.waiting()], [false, true, 0, false]);
+  for (const id of ['stolen_sack', 'cindy_lou']) cards.add(id);
+  assert.deepEqual([page('grinch').full, cardPages.take('grinch'), cardPages.waiting()], [true, 0, false], 'and pays only once');
+});
+test('a step beaten in an old save is won once more for a prize with a new card in it', () => {
+  oldSave({ cards: { owned: {} }, duels: { foes: { gojo: { best: 4, wins: 9 }, pierrot: { best: 2 }, jax: { best: 3 } } } });
+  assert.deepEqual([battles.of('gojo').again, battles.of('pierrot').again, battles.of('jax').again], [[0, 2], [1], []]);
+  state.friends.gojo = { points: 500, met: true, quest: 0, scenes: [] };
+  assert.ok(waysTo('nanami').some((w) => w.kind === 'battle' && w.short.includes('Gojo')));
+  const pay = battles.finish('gojo', 2, true);
+  assert.deepEqual([pay.pick.ids, pay.step, battles.of('gojo').again, battles.finish('gojo', 2, true).pick], [FOES.gojo.prizes[2], false, [0], null]);
+  for (const [who, f] of Object.entries(FOES)) f.prizes.forEach((ids, step) => { oldSave({ duels: { foes: { [who]: { best: 4 } } } }); assert.equal(battles.picks(who, step), ids.some((id) => NEW.includes(id)), `${who} ${step}`); });
+});
+test('every new card can be got in an old save that had won everything, also when Daddy chooses another card each time', () => {
+  oldSave({ cards: { owned: two(OLD_SHOP), packs: { done: true } }, duels: { foes: Object.fromEntries(Object.keys(FOES).map((id) => [id, { best: 4 }])) } });
+  state.cardCup.won = [1, 1, 1, 1];
+  for (const id of Object.keys(FOES)) state.friends[id] = { points: 500, met: true, quest: 9, scenes: [2, 4, 6] };
+  for (const id of NEW) assert.ok(waysTo(id).length, id);
+  assert.ok(!cards.pool('epic').includes('nanami'), 'an Epic to win is not in the dig spots');
+  for (const [who, f] of Object.entries(FOES)) f.prizes.forEach((ids, step) => battles.finish(who, step, true));
+  assert.ok(!cards.pool('epic').includes('nanami'), 'not while a choice is waiting');
+  for (const p of [...prizes.waiting()]) prizes.take(p, p.ids.find((id) => !NEW.includes(id)));
+  for (const id of NEW) assert.ok(waysTo(id).length, `${id} after choosing other cards`);
+  assert.ok(['jester', 'nanami', 'smg3'].every((id) => cards.pool('epic').includes(id)), 'missed: dig spots have them now');
 });
 test('a choice waits until it is made, gives one card and is gone', () => {
   fresh();
@@ -178,10 +222,10 @@ test('an old save: whoever has three copies has a shiny card, and keeps every co
 });
 test('a full page of the binder pays once; the pages hold all cards', () => {
   fresh();
-  assert.equal(cardPages.list().reduce((n, p) => n + p.cards.length, 0), 40);
+  assert.equal(cardPages.list().reduce((n, p) => n + p.cards.length, 0), 48);
   assert.deepEqual([cardPages.take('grinch'), cardPages.waiting()], [0, false]);
-  cards.add('grinch'); cards.add('max');
-  assert.deepEqual([cardPages.waiting(), cardPages.take('grinch'), cardPages.take('grinch'), state.daddy.coins, cardPages.waiting()], [true, 10, 0, 10, false]);
+  for (const id of ['grinch', 'max', 'stolen_sack', 'cindy_lou']) cards.add(id);
+  assert.deepEqual([cardPages.waiting(), cardPages.take('grinch'), cardPages.take('grinch'), state.daddy.coins, cardPages.waiting()], [true, 20, 0, 20, false]);
 });
 test('every card says how to get it, and what is over is not promised any more', () => {
   fresh();
@@ -193,7 +237,7 @@ test('every card says how to get it, and what is over is not promised any more',
   Object.assign(battles.of('gojo'), { best: 4 }); state.cardCup.won = [1, 1, 1, 0];
   assert.deepEqual(waysTo('wishing_star').map((w) => w.kind), ['dig']);
   assert.deepEqual(waysTo('yuji').map((w) => w.kind), ['shop', 'rematch', 'dig']);
-  state.cards.packs.done = true;
+  state.cards.packs.gone = [...stock];
   assert.ok(waysTo('meggy').length && !waysTo('meggy').some((w) => w.kind === 'shop'));
   for (const id of all) cards.add(id);
   for (const id of all) if (CARDS[id].rarity !== 'legendary') assert.ok(waysTo(id).some((w) => w.again), `${id}: another copy must stay possible`);
@@ -238,8 +282,8 @@ test('the ranks open one after another, play their own step, and pay their first
   state.clock.day = 7; cardCup.start(1);
   assert.deepEqual([cardCup.foe().level, cardCup.foe().rule], ['clever', null]);
   let r; for (let i = 0; i < 3; i++) r = cardCup.finish(true);
-  assert.ok(r.pick.ids.length === 12 && r.pick.ids.every((id) => CARDS[id].rarity === 'rare'), 'any Rare');
-  state.clock.day = 13; r = tryAll(2); assert.deepEqual(r.pick.ids.map((id) => CARDS[id].rarity), Array(4).fill('epic'));
+  assert.ok(r.pick.ids.length === 15 && r.pick.ids.every((id) => CARDS[id].rarity === 'rare'), 'any Rare');
+  state.clock.day = 13; r = tryAll(2); assert.deepEqual(r.pick.ids.map((id) => CARDS[id].rarity), Array(7).fill('epic'));
   state.clock.day = 14; cardCup.start(3); assert.ok(cardCup.foe().rule); for (let i = 0; i < 3; i++) r = cardCup.finish(true);
   assert.deepEqual([r.pick.why, prizes.ready().includes(r.pick)], ['shiny', false], 'waits for a Legendary');
   cards.add('gojo');

@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · A1: cards, set 2
+Did: eight new cards (Gojo's Day Off, Stolen Sack, the Ticket Master, Golden Ticket, Cindy Lou Who, the Jester, Kento Nanami, SMG3), new pictures for Gojo and the Goose, a binder page "The Moonlit Circus" (Pierrot moved there from Lara's own page). 48 cards, each with its moment and lines.
+Did, old saves: a sold-out shop opens again for the two new Commons only (2 cards, 40 coins). A battle step beaten before whose prize has a new card says "New cards here!" and can be won once more for it. A full page keeps its prize; one that was full and had not paid yet pays when the save is upgraded.
+Choices: the three Epics are won in battles, not dug up: with them in the ground step 3 went from 43 to 56 wins in 100. If the last battle that gives one is over and it was not taken, then the ground can hold it, so nothing is ever lost. The friends' own decks don't get the new cards, for the same reason. Golden Ticket is a Move (a Gift sits on a friend, this one is for the next). Cindy Lou and the Ticket Master cost 3 Stars. The Jester never takes the last bit away for good: a friend with 0 Power rests.
+Tested: battles by the thousand before and after (steps 1 to 3: 97/68/43 before, 97/69/44 now; Friend's rules 80 and 78; the Card Cup 31/28/32/34 and 31/28/34/32), every new card got in a new and in a full old save, every Friend's rules battle and a whole Card Cup by taps, every screen at both sizes.
+Open: not yet on the real phones.
+For Claude: a new card in a prize list also needs a save step that fills `again` (see step 51 in saveSteps.js).
+Art needed: none.
+
 ## 2026-12-24 · Claude · Lara always visible, and no more slow motion
 Did, Lara: friends never hide her any more. In the park and in town they step aside when she comes to stand behind them, and no stroll goes across in front of her. Everywhere else (passing by, scenes, their own places, visits, town folk, customers) whoever is in front of her is see-through for that moment. A tap behind a friend who stays put brings her beside them.
 Did, picnic: Lara was still at the basket while everybody sat down, and when not all friends were met, Vox got the seat right in front of her. Now she walks to her place first. Max stood over her in the Grinch's bench scene too: moved.

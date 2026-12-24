@@ -330,4 +330,28 @@ export const MIGRATIONS = {
   },
   // v50 -> v51: things that open are told once. What an older save has open already counts as told ('*', systems/openings.js).
   50: (d) => { d.told = ['*']; d.version = 51; return d; },
+  // v51 -> v52: eight new cards. Whoever had emptied the shop finds it open again for the new ones alone. A page of the binder that was full pays (if it hadn't yet) and stays paid. A step beaten before whose
+  // prize has a new card in it now can be won once more for that prize (data/duelFoes.js `prizes`).
+  51: (d) => {
+    const c = d.cards, n = (id) => c?.owned?.[id] || 0;
+    if (c) {
+      const sold = ['tari', 'niffty', 'gangle', 'yuji', 'luigi', 'megumi', 'ragatha', 'kinger', 'happy_hop', 'cosy_bow', 'warm_cuddle', 'jingle_bell', 'meggy', 'toge', 'charlie', 'zooble', 'tickle_time', 'golden_collar'];
+      const { done, ...packs } = c.packs || {};
+      c.packs = { ...packs, gone: done || sold.every((id) => n(id) >= 2) ? sold : [] };
+      const pages = { jujutsu: ['yuji', 'megumi', 'toge', 'panda', 'gojo_blindfold', 'gojo', 'mahito'], smg4: ['tari', 'luigi', 'meggy', 'smg4_blue_cap', 'smg4'], grinch: ['grinch', 'max'],
+        lara: ['happy_hop', 'cosy_bow', 'warm_cuddle', 'jingle_bell', 'tickle_time', 'golden_collar', 'wishing_star', 'moon_sprite', 'goose_attack', 'daddys_hug', 'pierrot'] };
+      for (const [page, ids] of Object.entries(pages)) if (!c.pages?.includes(page) && ids.every(n)) {
+        c.pages = [...(c.pages || []), page];
+        if (Number.isFinite(d.daddy?.coins)) d.daddy.coins += ids.length * 5;
+      }
+      if (c.starter) d.notes = [{ t: Date.now(), icon: '🃏', text: 'Eight new cards are out! The binder says how to get each one.', when: `Day ${d.clock?.day || 1}` }, ...(Array.isArray(d.notes) ? d.notes : [])];
+    }
+    const fresh = { gojo: [0, 2], mahito: [3], vox: [3], pomni: [3], pierrot: [1, 2], smg4: [2], grinch: [0, 1] };
+    // (A save from before the prizes were chosen has just been given its choices out of today's lists: those steps are done.)
+    const news = ['gojo_day_off', 'nanami', 'smg3', 'jester', 'ticket_master', 'golden_ticket', 'stolen_sack', 'cindy_lou'];
+    const waits = (who, step) => (Array.isArray(c?.picks) ? c.picks : []).some((p) => p?.why === 'step' && p.who === who && p.step === step && p.ids?.some((id) => news.includes(id)));
+    for (const [who, f] of Object.entries(d.duels?.foes || {})) if (f) f.again = (fresh[who] || []).filter((step) => step < f.best && !waits(who, step));
+    d.version = 52;
+    return d;
+  },
 };
