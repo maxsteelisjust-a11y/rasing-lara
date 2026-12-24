@@ -2,6 +2,8 @@
 Format: - [ ] what (count, notes) — needed for (roadmap step)
 
 ## Needed soon (care loop, house)
+- [x] Bedroom and bathroom revamps, day/night (24 Dec 2026). PROCESSED, both in the game.
+- [ ] After the bedroom and bathroom (24 Dec 2026, optional, nothing is waiting): (1) Lara sitting on the toilet, front view, about her normal sitting size; she uses her usual sitting picture for now (details further down). (2) Bath foam heap for the new painted tub, transparent, about 800 px wide; Code's own drawn foam stands in.
 - [x] Kitchen revamp day/night (owner approved 24 Dec 2026): full-width painted fitted kitchen furniture, cosy lights and large window without archways. 2 × 1080×2400 WebPs. PROCESSED (Claude, 24 Dec 2026), in the game.
 - [x] Empty mixing bowl (1, about 1.2x Lara's height wide, 768 px, transparent, NO spoon): same lilac bowl with roses, moon and bow as the crack-egg picture, seen slightly from above, plain cream batter inside — stirring minigame (polish). **IN THE GAME** as `ui/cook_bowl` (Astra's art, processed by Claude 23 Dec 2026).
 - [x] Minigame window backgrounds and props (owner 23 Dec 2026): four quiet 1280×1280 square backgrounds for bath, brushing, kitchen counter and park training; matched knotted/smooth fur sprites and clean wooden spoon (transparent). PROCESSED (Claude, 23 Dec 2026): `ui/mg_bg_*`, `ui/mg_tangle`, `ui/mg_tangle_smooth`, `ui/mg_spoon`.
