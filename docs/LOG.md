@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · Bathroom rug and softer floor; three more rooms come alive
+Did: (A) rug slot in the bathroom with the cream bow rug, free for everyone, 60 coins back to whoever owned it since the Bow Shop opened (a save cannot tell bought from given, so all of those get them). Light streaks on both bathroom pictures cut by two thirds: only floor pixels changed, files stay lossless. The whole width was already on screen since the repaint; a test guards it now.
+(B) Spots for the bedroom, kitchen and bathroom in the lounge's own system, her daily rhythm, and asking at doors. `late` in data/homeSpots.js became `instead` (any condition, not only hours). The yarn ball picture is cut out of the bedroom painting, no new art.
+Fixed on the way: where Daddy had pointed earlier could still carry her into the next room when she later walked near that edge by herself; that is forgotten now once she follows her own idea.
+Note: the bathroom's towel piles lie behind the dock on both phones, so their tap area is the flower corner just above, and a lilac towel appears for her to snuggle in. The tub and the oven keep their own taps (bath, food menu); there she only goes by herself.
+Tested: all plain Node tests, content checker, old saves (v11 to v41 → v42), screen tour, every tap in the three rooms at 360x820, scenes day and night at 360x820, then 412x880.
+Open: not yet on the real phone.
+Art needed: none.
+
 ## 2026-12-24 · Claude · Bedroom and bathroom repaints in, tap-tap potty
 Did: both approved pairs are live, unchanged. Bedroom: den under the window, lamp against the shelf, bigger bowls (they now match the bowl in her eating picture; the kitchen's grew too and moved apart), bigger basket, rug and wall picture, both corners and both exits free.
 Bathroom: tub and toilet are painted in and tappable; the loose ones and the corner plants are gone. I drew new foam for the painted tub (day + night). The floor ends before the painted towels, so Lara never walks through them.

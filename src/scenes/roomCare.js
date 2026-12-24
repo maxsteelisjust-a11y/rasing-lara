@@ -1,10 +1,11 @@
 // Care moments in the room: the fridge door opens while the Fridge sheet is up, the stove glows and steams while a
 // meal cooks, the tub fills with foam for a bath (and drains a little after she hops out), Lara eats (a cooked meal at the room's `meal` spot by the kitchen table, a snack or drink where she is)
 // with crumbs, a happy hop and a little line (the eat pose has her bowl drawn in), and after a bath she steps out
-// of the tub and shakes, after brushing she shows off her shiny fur.
+// of the tub, shakes and dries off with a roll on the rug, after brushing she shows off her shiny fur.
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { FOODS } from '../data/food.js';
+import { ACTS } from './spotActs.js';
 
 const EAT_MS = { meal: 3800, snack: 1900, drink: 2600 };
 const STEAM_MS = 900;        // a new steam wisp over the stove this often while it is lit
@@ -54,15 +55,17 @@ export class RoomCare {
     this.steamTimer = room.time.addEvent({ delay: STEAM_MS, loop: true, callback: puff });
   }
 
-  /** After a bath she hops out by the tub and shakes; after brushing she sparkles. */
+  /** After a bath she hops out by the tub, shakes and rolls dry on the rug; after brushing she sparkles. */
   afterCare({ id, say }) {
     const { room } = this, { brain, lara: L } = room;
     if (room.leaving) return;
     if (brain.sleeping) brain.wake(true);
-    const tub = id === 'bath' && room.painted.defs.tub;
+    const tub = id === 'bath' && room.painted.defs.tub, { rug } = room.painted.defs;
     if (tub) { brain.stopWalk(); L.setPosition(...tub.stand); }
     brain.setPlan([
       id === 'bath' && { pose: 'shake', ms: 1500, call: () => room.fx('rinse_shake', L, 1.2) },
+      tub && rug && { walk: { x: rug.stand[0], y: rug.stand[1] } },
+      ...(tub && rug ? [1, 2] : []).map(() => ({ pose: 'belly', ms: 1500, call: () => { ACTS.roll(room); room.fx('rinse_shake', L, 0.7); } })),
       { pose: 'happy', ms: 2000, say, call: () => { L.hop(30); room.fx('magic_twinkle', L, 1.2); } },
     ], 'care');
   }

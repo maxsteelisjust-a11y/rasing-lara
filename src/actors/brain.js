@@ -70,6 +70,7 @@ export class Brain {
   busyWith(owner) { return this.planOwner === owner && (this.plan.length > 0 || this.goal || this.timer > 0); }
 
   choose() {
+    this.room.exits.letGo();   // her own idea: nothing Daddy pointed at earlier may take her out of the room
     const n = state.lara.needs, mood = needs.mood(), night = clock.sky().night > 0.5;
     const ok = BEHAVIOURS.filter((b) => {
       if (b.night !== undefined && b.night !== night) return false;

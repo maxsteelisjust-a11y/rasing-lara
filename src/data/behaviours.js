@@ -5,12 +5,13 @@
 // say = need whose "low" lines she may say. fx = effect played above her.
 // fav = walk to one of the room's favourite spots and do that spot's poses, one after another.
 // act = a room activity instead of a pose ('toy' = fetch her favourite toy from the basket and play,
-// 'cosy' = one of the room's cosy spots, 'food_bowl' / 'water_bowl' = trot to that bowl and eat or drink, if it is full and still does her good).
+// 'cosy' = one of the room's cosy spots, 'door' = ask Daddy for another room, 'food_bowl' / 'water_bowl' = trot to that bowl and eat or drink, if it is full and still does her good).
 export const BEHAVIOURS = [
   { id: 'sit',      pose: 'idle',    secs: [5, 9],  weight: 5 },
   { id: 'wander',   pose: 'idle',    secs: [3, 6],  weight: 4, walk: true, when: { energy: [20, 100] } },
   { id: 'favspot',  fav: true,     secs: [4, 7],  weight: 5, when: { energy: [20, 100] } },   // trots to one of the room's `favourites` (data/rooms.js) and rests there
-  { id: 'cosy',     act: 'cosy',     weight: 9, when: { energy: [20, 100] } },   // the room's painted pieces: sofa, TV, fire, window (data/homeSpots.js)
+  { id: 'cosy',     act: 'cosy',     weight: 9, when: { energy: [20, 100] } },   // the room's painted pieces: sofa, windows, cookie jar, tub… (data/homeSpots.js)
+  { id: 'askdoor',  act: 'door',     weight: 6 },   // at mealtimes, in the evening and when sleepy she asks at the door of the room she would like (RHYTHM in data/homeSpots.js)
   { id: 'look',     pose: 'look',    secs: [2, 4],  weight: 2 },
   { id: 'tilt',     pose: 'tilt',    secs: [2, 3],  weight: 2 },
   { id: 'sniff',    pose: 'sniff',   secs: [2, 4],  weight: 2, walk: true, fx: 'sniff_puff' },

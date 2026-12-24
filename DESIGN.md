@@ -167,6 +167,7 @@ Each room has ONE clear purpose, so the house has a daily rhythm:
   cosy shows, the **plush dolls** display and the **card binder**: the lounge is the **collection area** (§8).
   Training is NOT here: it is outside in the park (§5).
   **As built (23 Dec 2026):** the big furniture is painted in and every piece can be tapped (`painted` in `data/rooms.js`): sofa = cuddle, TV = a short show, fire = evening nap, window = garden watching, left shelf = cups won, frames = her two closest friends. She does these alone too, more often the ones Daddy uses (`data/homeSpots.js`, `systems/cosy.js`).
+- **The other rooms live the same way (24 Dec 2026):** bedroom window, shelf, hanging moon; kitchen cookie jar (one a game day), sink, oven, cushion; bathroom tub, towels, window, rug. Her day has a gentle rhythm: stretch and window in the morning, kitchen at mealtimes, lounge in the evening, bedroom when sleepy. She may ask at a door, at most twice; only Daddy changes rooms.
 
 ### 4.9 Minigames & feedback (Dec 2026)
 All care, cooking, training, cup and garden minigames share one engine and a shared rating

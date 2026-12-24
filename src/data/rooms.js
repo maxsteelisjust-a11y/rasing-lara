@@ -10,6 +10,7 @@
 // scenery: [{ img, x, y, size, flip }] non-tappable decor that only dresses edges and corners (not in Decorate): x, y = middle of its bottom edge, size = height next to Lara there, unless = a slot: gone while something stands in it.
 // painted: { id: { box: [x0, y0, x1, y1] = tap area } } big pieces that are part of the picture (scenes/roomPainted.js), never in Decorate. An id of data/homeSpots.js = a cosy spot of Lara's
 //   (scenes/cosySpots.js): stand = where she goes, seat = up on it, beside = { slot, stand }: her place while something stands in that slot, den: true = where she sleeps in a room without a bed.
+//   face = which way she looks there (-1 left, 1 right), along = where she walks on to, glass = the window panes, spots = little stars that twinkle, at = where water, a bubble or a cookie appears, over = a piece this one lies in front of, anywhere: true = she goes to the spot Daddy tapped (the rug), brings = pictures of small things that come out of it.
 //   tap = an action instead: 'cards' (the binder), 'fridge' (stock + Market), 'cook' (food menu), 'bath' (stand = where she hops out), 'potty' (stand = in front of it, seat = her feet up on it), 'trophies', 'photos', 'tv' (a meeting, data/meetings.js, or else a show). The TV: screen = [x, y, width] of the glass, states = pictures for it (a scene's
 //   { prop: 'tv', state }). looks = pictures laid over a piece while something happens ({ open: { img, at: [left, top, width], glows } }: open fridge, lit stove, foam in the tub); front = a cut-out of it ({ img, at, y }) for a piece that stands out on the
 //   floor at y, so she can walk behind it. Both have a `_day` and a `_night` picture (glows: one picture with its own light). steam = where the stove steams. photos.frames = the inside of each frame, trophies.boards = [x0, x1, y, height of a cup] per board.
@@ -21,6 +22,7 @@
 //   that floor edge while Daddy points past it slides the next room in. door = a doorway drawn in the room art (rooms with open archways have no door: the edge slide and a sign do it)
 //   ({ x, y, w, h }, middle + size): tapping it sends her through. spot = where she stands to go through the door
 //   (and where she arrives when she comes in that way). label = words on the little sign.
+//   ask = where she stands when she asks Daddy to go through it (data/homeSpots.js RHYTHM).
 // The Home button on the bottom bar brings Daddy back here from anywhere.
 // entries (optional): where she appears when she arrives from a place by fade instead of a slide, e.g. the front door
 //   ({ park: { start: [x, y], to: [x, y], door: true } }); places outside the house live in data/zones.js.
@@ -50,6 +52,11 @@ const HOUSE_ROOMS = {
       friend_left:  { type: 'friend', label: 'Left corner', x: 100, y: 1050 },
       friend_right: { type: 'friend', label: 'Right corner', x: 606, y: 1070 },
     },
+    painted: {
+      bed_window: { box: [390, 385, 528, 640], stand: [400, 965], glass: [446, 400, 556, 560] },
+      bed_shelf:  { box: [216, 455, 370, 755], stand: [225, 935], along: [322, 935], face: 1, at: [265, 640], brings: ['items/yarn_ball'] },   // at = the yarn ball
+      bed_moons:  { box: [606, 372, 693, 488], stand: [632, 940], beside: { slot: 'friend_right', stand: [520, 962] }, spots: [[655, 412], [617, 458], [635, 482], [684, 480]] },
+    },
     lanterns: [
       { x: 43, y: 553, r: 72 }, { x: 197, y: 553, r: 64 },
       { x: 127, y: 413, r: 44, soft: true }, { x: 657, y: 433, r: 48, soft: true },
@@ -60,14 +67,13 @@ const HOUSE_ROOMS = {
     ambient: { day: 'petals', night: 'fireflies' },
     favourites: [
       { x: 350, y: 1110, poses: ['idle', 'happy'] },        // the rug
-      { x: 400, y: 975, poses: ['look', 'tilt'] },          // in front of her bed, under the window
       { x: 250, y: 1010, poses: ['stretch', 'idle'] },      // the sunbeam
       { x: 95, y: 905, poses: ['sniff'] },                  // the flowers by the door
     ],
     entries: { park: { start: [120, 895], to: [250, 1010], door: true } },
     exits: {
       left:  { to: 'park', door: { x: 98, y: 650, w: 130, h: 360 }, spot: [120, 895], label: 'Park' },
-      right: { to: 'lounge', door: { x: 696, y: 690, w: 44, h: 360, mark: true }, spot: [670, 900], sign: [650, 560], label: 'Lounge' },   // the glow marks the archway at the edge
+      right: { to: 'lounge', door: { x: 696, y: 690, w: 44, h: 360, mark: true }, spot: [670, 900], sign: [650, 560], label: 'Lounge', ask: [632, 942] },   // the glow marks the archway at the edge
     },
   },
 
@@ -110,8 +116,8 @@ const HOUSE_ROOMS = {
       { x: 425, y: 1035, poses: ['sniff'] },                // the plushies
     ],
     exits: {
-      left:  { to: 'bedroom', sign: [70, 637], label: 'Bedroom' },
-      right: { to: 'kitchen', sign: [650, 637], label: 'Kitchen' },
+      left:  { to: 'bedroom', sign: [70, 637], label: 'Bedroom', ask: [85, 1060] },
+      right: { to: 'kitchen', sign: [650, 637], label: 'Kitchen', ask: [640, 1095] },
     },
   },
 
@@ -131,8 +137,11 @@ const HOUSE_ROOMS = {
     },
     painted: {
       fridge: { box: [18, 490, 206, 886], tap: 'fridge', looks: { open: { img: 'furniture/kitchen_fridge_open', at: [9.3, 646.7, 277.3] } } },
-      stove:  { box: [502, 582, 702, 886], tap: 'cook', looks: { lit: { img: 'furniture/kitchen_stove_lit', at: [500, 623.3, 220], glows: true } }, steam: [609, 640] },
+      stove:  { box: [502, 582, 702, 886], tap: 'cook', looks: { lit: { img: 'furniture/kitchen_stove_lit', at: [500, 623.3, 220], glows: true } }, steam: [609, 640], stand: [530, 948], face: 1 },
       table:  { box: [67, 966, 255, 1110], tap: 'cook', front: { img: 'furniture/kitchen_table_front', at: [67.3, 966.7, 187.3], y: 1102 } },
+      cushion: { box: [67, 1050, 173, 1110], over: 'table', stand: [150, 1136], seat: [121, 1094] },
+      cookie_jar: { box: [218, 604, 286, 684], stand: [250, 945], at: [250, 640], brings: ['items/biscuit'] },
+      sink:   { box: [290, 600, 452, 736], stand: [370, 942], at: [380, 680] },
     },
     meal: [300, 1125],
     lanterns: [{ x: 206, y: 246, r: 62 }, { x: 515, y: 246, r: 62 }, { x: 95, y: 408, r: 58 }, { x: 636, y: 408, r: 58 }],
@@ -141,13 +150,11 @@ const HOUSE_ROOMS = {
     home: { x: 360, y: 1130 },
     ambient: { day: 'motes' },
     favourites: [
-      { x: 350, y: 945, poses: ['look', 'tilt'] },          // under the window
       { x: 410, y: 1130, poses: ['stretch', 'idle'] },      // the sunny floor
       { x: 575, y: 1285, poses: ['sniff'] },                // the flowers by the towel basket
-      { x: 250, y: 940, poses: ['look', 'happy'] },         // in front of the fridge, hoping
     ],
     exits: {
-      left:  { to: 'lounge', sign: [70, 1200], label: 'Lounge' },
+      left:  { to: 'lounge', sign: [70, 1200], label: 'Lounge', ask: [90, 1150] },
       right: { to: 'bathroom', sign: [650, 1200], label: 'Bathroom' },
     },
   },
@@ -165,8 +172,11 @@ const HOUSE_ROOMS = {
       friend_right: { type: 'friend', label: 'Right corner', x: 540, y: 1290 },
     },
     painted: {
-      tub:    { box: [262, 612, 532, 782], tap: 'bath', stand: [392, 860], looks: { foam: { img: 'furniture/bathroom_tub_foam', at: [253.33, 590, 280] } } },
+      tub:    { box: [262, 612, 532, 782], tap: 'bath', stand: [392, 860], along: [300, 905], at: [455, 640], looks: { foam: { img: 'furniture/bathroom_tub_foam', at: [253.33, 590, 280] } } },
       toilet: { box: [572, 582, 686, 764], tap: 'potty', stand: [600, 850], seat: [629, 672] },
+      bath_window: { box: [286, 288, 512, 588], stand: [350, 865] },
+      towels: { box: [18, 1330, 130, 1432], stand: [190, 1288], face: -1, brings: ['items/towel_lilac'], beside: { slot: 'friend_left', stand: [285, 1288] } },   // the dock hides the towels' lower half, so the tap area is the corner above it
+      rug:    { box: [120, 985, 600, 1145], stand: [360, 1080], anywhere: true },
     },
     lanterns: [{ x: 28, y: 507, r: 54 }, { x: 267, y: 507, r: 54 }],
     floor: { left: 40, right: 690, top: 825, bottom: 1290 },
@@ -175,12 +185,11 @@ const HOUSE_ROOMS = {
     ambient: { day: 'motes' },
     beams: [{ x: 260, y: 1080, w: 300, h: 560, angle: -10, alpha: 0.15 }],
     favourites: [
-      { x: 392, y: 860, poses: ['look', 'tilt'] },          // by the tub, under the window
       { x: 260, y: 1060, poses: ['stretch', 'idle'] },      // the sunbeam
-      { x: 200, y: 1285, poses: ['sniff'], unless: 'friend_left' },   // the towels and roses
+      { x: 500, y: 1240, poses: ['idle', 'happy'], unless: 'friend_right' },   // by the towel basket
     ],
     exits: {
-      left: { to: 'kitchen', door: { x: 128, y: 580, w: 170, h: 410 }, spot: [150, 850], label: 'Kitchen' },
+      left: { to: 'kitchen', door: { x: 128, y: 580, w: 170, h: 410 }, spot: [150, 850], label: 'Kitchen', ask: [300, 905] },
     },
   },
 };

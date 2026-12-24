@@ -55,9 +55,9 @@ A home that looks lived in, where Lara does things by herself. A room is done wh
 - Every scene that plays there is replayed, day and night.
 
 **Lounge: DONE 23 Dec 2026.** Sofa cuddles, nine TV shows, naps by the fire, the garden window, trophies on the left shelf, her two closest friends in the frames, a rug. The small right shelf stays empty for step 5.
-**Kitchen: painting in, 24 Dec 2026.** Everything painted can be tapped, the fridge opens, the stove lights, her bowls stand there too. Still open for later: spots she goes to alone, and something that remembers.
+**Kitchen: painting in, 24 Dec 2026.** Everything painted can be tapped, the fridge opens, the stove lights, her bowls stand there too. Her spots are in (24 Dec 2026): cookie jar, sink, oven, cushion.
 **Bathroom: painting in, 24 Dec 2026.** Tub and toilet painted in and tappable, potty by tapping. **Bedroom: painting in, 24 Dec 2026** (the original room, closer): den under the window, lamp by the shelf, bigger bowls and basket, open middle.
-Still open for later in both: spots she goes to alone, and something that remembers. Room versions in other themes: an idea for later, not now.
+Her spots are in both (24 Dec 2026), and her day has a gentle rhythm. Still open for later: something in these rooms that remembers. Room versions in other themes: an idea for later, not now.
 
 ## 4. Step 3: friends come to the house
 - At most **one knock a game day**, from 2 hearts, when Lara is home and awake, never in the first three days or during a scene. A knock, then "Let them in" or "Not now" (no penalty, no sulking).

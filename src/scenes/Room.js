@@ -168,8 +168,8 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /** Things she does on her own that need the room (behaviours with `act`). */
-  canAct(kind) { return kind === 'toy' ? this.play.canSolo() : kind === 'cosy' ? this.cosy.canGo() : this.bowls.canGo(kind); }
-  act(kind) { if (kind === 'toy') this.play.solo(); else if (kind === 'cosy') this.cosy.goOwn(); else this.bowls.goTo(kind); }
+  canAct(kind) { return kind === 'toy' ? this.play.canSolo() : kind === 'cosy' ? this.cosy.canGo() : kind === 'door' ? this.cosy.canAsk() : this.bowls.canGo(kind); }
+  act(kind) { if (kind === 'toy') this.play.solo(); else if (kind === 'cosy') this.cosy.goOwn(); else if (kind === 'door') this.cosy.askDoor(); else this.bowls.goTo(kind); }
 
   homePoint() { return { ...this.room.home }; }
   /** Where she sleeps: the bed, or in a room without one its cosy den (by the lounge fire). */
@@ -209,8 +209,8 @@ export class RoomScene extends Phaser.Scene {
     this.tweens.add({ targets: g, scale: 1.25 * s, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => g.destroy() });
   }
 
-  /** A prop with a tap action was tapped (roomProps sets the handler). */
-  tapProp(obj) { obj.getData('tap')?.(); }
+  /** A prop with a tap action was tapped (roomProps sets the handler), at this room point. */
+  tapProp(obj, at) { obj.getData('tap')?.(at); }
 
   /** Home button while already home: the camera glides to the home spot while Lara trots over to Daddy. */
   comeHome() {
@@ -272,7 +272,7 @@ export class RoomScene extends Phaser.Scene {
     // In front of everything at her spot; curled up in the bed she lies on top of its cushion.
     const den = this.denPoint();
     const inDen = den && Math.abs(L.x - den.x) < 40 && Math.abs(L.y - den.y) < 30;
-    L.setDepth(inDen ? den.depth : FLOOR_DEPTH + L.y + 0.5);
+    L.setDepth(inDen ? den.depth : Math.max(FLOOR_DEPTH + L.y + 0.5, (!this.brain.hopping && this.cosy.seat?.depth) || 0));
     this.cam.update(dt);
   }
 }

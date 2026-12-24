@@ -132,6 +132,7 @@ export function sanitize() {
     for (const k of ['day', 'count']) e[k] = Number.isFinite(e[k]) ? Math.max(0, Math.floor(e[k])) : 0;
     e.told = e.told === true;
   }
+  if (!Number.isFinite(state.cookie.day)) state.cookie.day = 0;
   if (!isObj(state.cosy)) state.cosy = {};
   for (const [id, c] of Object.entries(state.cosy)) {
     if (!HOME_SPOTS[id] || !isObj(c) || !(c.n > 0) || !Number.isFinite(c.day)) { delete state.cosy[id]; continue; }

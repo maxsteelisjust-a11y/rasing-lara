@@ -70,7 +70,7 @@ export class RoomInput {
     else if (mode === 'follow') { brain.endFollow(); bus.emit('steer', false); }
     else if (mode === 'cuddle') this.room.petting.holdEnd();
     else if (mode === 'lara' && quick && !this.stroked) { if (this.zone === 'tail') this.room.petting.tail(); else bus.emit('lara:tapped'); }
-    else if (mode === 'prop' && quick) this.room.tapProp(this.prop);
+    else if (mode === 'prop' && quick) this.room.tapProp(this.prop, this.world(p));
     else if (mode === 'floor' && quick) {
       this.room.exits.aim(this.world(p));
       const at = this.room.standPoint(this.world(p));

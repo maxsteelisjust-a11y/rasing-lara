@@ -137,3 +137,5 @@
   After any change run `node tools/test_puppets.mjs`. Save **v31**. Tested 360x820 + 412x880, not yet on the real phone.
 - Playthrough decisions (23 Dec 2026, Claude): Gojo's card lesson from day 2 (`LESSON.day`); the circus tent from day 4 (a place that has appeared stays, `state.unlocked.rooms`); Pomni's quest "Looking for the exit" from day 8
   (quest gate `day`); once the Noodle Bar hires, one of the 3 shifts is only for it (`keeps` in data/noodleBar.js); new games don't own the three plush prizes. Egg: waits for the growing-up update. Save **v32**. Tested 360x820 + 412x880, not yet on the real phone.
+- Circus growth (23 Dec 2026, Claude): the circus is now Park ⇄ **Willow Bridge** ⇄ **Lantern Lane** ⇄ Tent Gate. Water is not walkable (`creek` in data/zones.js, `core/walk.js`); stepping stones hop at Jump 3 with a one-time skill gate hint (`scenes/creek.js`).
+  Lantern Lane is decoration only. All three open with the gate (`opens: { place }`). Save **v33**. Run `node tools/test_creek.mjs` after circus zone changes. Tested 360x820 + 412x880, not yet on the real phone.

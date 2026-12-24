@@ -278,6 +278,8 @@ const MIGRATIONS = {
     d.version = 41;
     return d;
   },
+  // v42: the kitchen's cookie jar (state.cookie). Only a new field; the new cosy spots start without habits.
+  41: (d) => { d.version = 42; return d; },
 };
 
 

@@ -11,7 +11,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Claude] DONE 24 Dec 2026. Kitchen repaint in the game, bathroom tub and toilet moved, lounge cups (owner 24 Dec 2026) — docs/REFINE_PLAN.md §3.
 - [x] [Claude] DONE 24 Dec 2026. Refine step 2, the rest of the house: bedroom and bathroom repaints in the game, tap-tap potty (owner 24 Dec 2026) — docs/REFINE_PLAN.md §3.
 - [x] [Claude] DONE 24 Dec 2026. Bathroom floor: rug slot with the cream bow rug, softer light on the tiles (owner 24 Dec 2026).
-- [ ] [Claude] Bedroom, kitchen and bathroom as alive as the lounge: her own spots, a gentle daily rhythm (owner 24 Dec 2026) — docs/REFINE_PLAN.md §3.
+- [x] [Claude] DONE 24 Dec 2026. Bedroom, kitchen and bathroom as alive as the lounge: her own spots, a gentle daily rhythm (owner 24 Dec 2026) — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 3: friends come to the house — docs/REFINE_PLAN.md §4.
 - [ ] [ ] Refine step 4: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §5.
 - [ ] [ ] Refine step 5, last: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §6 (art list first).

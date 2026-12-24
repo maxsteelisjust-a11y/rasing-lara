@@ -130,6 +130,9 @@ export class RoomExits {
     if (!this.push) this.pending = null;
   }
 
+  /** Forget where Daddy pointed: from now on she only walks about inside. */
+  letGo() { this.push = 0; this.pending = null; }
+
   /** Where she appears when she comes in from `enter.side`, and the spot she walks to. */
   entry(enter) {
     const r = this.room.room, f = r.floor, side = enter.side, ex = this.exit(side);

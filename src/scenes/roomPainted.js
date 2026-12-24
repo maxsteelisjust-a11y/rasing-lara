@@ -15,7 +15,7 @@ const headOf = (id) => `${VISITORS[id].head}_happy`;
 /** Pictures the painted pieces of a room need now. */
 export function paintedImages(def) {
   const p = def.painted || {};
-  return [...Object.values(p).flatMap((d) => Object.values(d.states || {})), ...Object.values(p).flatMap((d) => [...Object.values(d.looks || {}), d.front].filter(Boolean).flatMap(partsOf)), ...(p.trophies ? cosy.trophies().map((t) => t.img) : []), ...(p.photos ? cosy.closest().map(headOf) : [])];
+  return [...Object.values(p).flatMap((d) => Object.values(d.states || {})), ...Object.values(p).flatMap((d) => [...Object.values(d.looks || {}), d.front].filter(Boolean).flatMap(partsOf)), ...Object.values(p).flatMap((d) => d.brings || []), ...(p.trophies ? cosy.trophies().map((t) => t.img) : []), ...(p.photos ? cosy.closest().map(headOf) : [])];
 }
 
 export class RoomPainted {
@@ -29,7 +29,7 @@ export class RoomPainted {
     this.tintColor = 0xffffff;
     for (const [id, d] of Object.entries(this.defs)) {
       const [x0, y0, x1, y1] = d.box;
-      room.add.zone((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0).setDepth(TAP_DEPTH).setInteractive().setData('tap', () => this.tap(id));
+      room.add.zone((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0).setDepth(TAP_DEPTH + (d.over ? 0.1 : 0)).setInteractive().setData('tap', (at) => this.tap(id, at));
       if (d.front) this.lay(d.front, FLOOR_DEPTH + d.front.y);
       this.looks[id] = Object.fromEntries(Object.entries(d.looks || {}).map(([name, l]) => [name, this.lay(l, WALL_DEPTH).map((o) => o.setVisible(false))]));
     }
@@ -43,11 +43,12 @@ export class RoomPainted {
 
   has(id) { return !!this.defs[id]; }
 
-  tap(id) {
+  /** `at` = the room point Daddy tapped. */
+  tap(id, at) {
     const { room } = this, d = this.defs[id], [x0, y0, x1, y1] = d.box;
-    room.fx('magic_twinkle', { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, 0.8);
+    room.fx('magic_twinkle', d.anywhere ? at : { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, 0.8);
     navigator.vibrate?.(10);
-    if (d.tap) bus.emit(`prop:${d.tap}`, { slot: id }); else if (HOME_SPOTS[id]) room.cosy.daddy(id);
+    if (d.tap) bus.emit(`prop:${d.tap}`, { slot: id }); else if (HOME_SPOTS[id]) room.cosy.daddy(id, d.anywhere && at);
   }
 
   // ---- pictures over the picture ----------------------------------------------------------------

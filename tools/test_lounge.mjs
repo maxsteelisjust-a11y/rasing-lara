@@ -43,7 +43,7 @@ for (const [id, p] of Object.entries(P)) {
 // 2. Her own pick: the hours, never the same twice, and more often what Daddy uses most; that fades by itself.
 at(12); assert.deepEqual(cosy.choices('lounge').sort(), ['sofa', 'tv', 'window']); assert.ok(!cosy.choices('lounge', 'sofa').includes('sofa'));
 at(20); assert.deepEqual(cosy.choices('lounge').sort(), ['fire', 'sofa', 'tv']); at(3); assert.deepEqual(cosy.choices('lounge').sort(), ['fire', 'sofa']);
-assert.deepEqual(cosy.choices('kitchen'), []); assert.equal(cosy.pick('kitchen'), null);
+assert.deepEqual(cosy.choices('park'), []); assert.equal(cosy.pick('park'), null);
 at(12); assert.equal(cosy.weight('tv'), HOME_SPOTS.tv.weight, 'no habits yet');
 const share = (id) => { let n = 0; for (let i = 0; i < 1000; i++) if (cosy.pick('lounge', null, (i + 0.5) / 1000) === id) n++; return n / 1000; };
 const before = share('tv'); for (let i = 0; i < 8; i++) cosy.use('tv');
@@ -52,13 +52,10 @@ for (let i = 0; i < 40; i++) cosy.use('tv'); assert.ok(cosy.liking('tv') <= COSY
 const strong = cosy.weight('tv'); state.clock.day += 14; assert.ok(cosy.weight('tv') < strong * 0.55, 'it drifts back'); for (let i = 0; i < 6; i++) cosy.use('window'); assert.ok(cosy.weight('window') / HOME_SPOTS.window.weight > cosy.weight('tv') / HOME_SPOTS.tv.weight, 'a new habit wins');
 state.cosy = { sofa: { n: 'x', day: 1 }, throne: { n: 3, day: 1 }, tv: { n: 99, day: 2 }, fire: null }; sanitize(); assert.deepEqual(state.cosy, { tv: { n: COSY.most, day: 2 } }, 'broken habits repaired');
 
-// 3. What happens there: a cuddle on the sofa, a nap by the fire in the evening, the moon at night; every pose exists, short lines.
+// 3. What happens there: a cuddle on the sofa, a nap by the fire in the evening, the moon at night (poses and lines of every spot: tools/test_spots.mjs).
 const poses = (id, daddy) => cosy.steps(id, daddy, 0).map((s) => (s.cuddle ? 'cuddle' : s.pose));
 at(12); assert.ok(poses('sofa', true).includes('cuddle')); assert.ok(!poses('fire', true).includes('sleep') && poses('window', true).includes('look'));
 at(20); assert.ok(poses('fire', true).includes('sleep') && poses('fire', false).includes('sleep') && poses('window', true).includes('howl')); at(2); assert.ok(poses('fire', false).includes('sleep'));
-for (const [id, s] of Object.entries(HOME_SPOTS)) for (const st of [s.daddy, ...(s.own || []), s.late?.steps].filter(Boolean).flat()) {
-  assert.ok(st.cuddle || (POSES[st.pose] && st.ms), `${id}: ${st.pose}`); for (const l of st.line || []) assert.ok(words(l) <= 12, l);
-}
 
 // 4. The fire is where she sleeps in the lounge; the tree moves her aside only while it stands there.
 assert.deepEqual(cosy.den('lounge'), P.fire.stand); assert.equal(cosy.den('bedroom'), null);
