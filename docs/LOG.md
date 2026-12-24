@@ -12,6 +12,18 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · A2: the Jester and the Ticket Master
+Did: the two who run the circus. The Ticket Master stands at his booth at the Tent Gate, the Jester is on the Stage and inspects the gate twice a day. They walk, say things, do little jobs, and Lara can talk to both (chat, her ticket, a pat). No hearts, gifts or battles.
+Did, story "One little star": four scenes in six parts. The first starts by itself the first time Lara comes to the circus, the others have a "!" and stand in What next?. One a day at most, not on a day with a big heart scene, a get-together or the Card Cup. A scene in parts goes on where it was left. At the end: 25 coins, a bit of heart with Pierrot, the Ticket Master's card.
+Did, more: thirteen little moments when she walks in (one a day), her ticket with ten holes (one punch a day, a full card is coloured and gives a treat jar), Pierrot is jealous one time in three until one tap on him, two posters, the Jester's word before and after acts, circus cups, puppet stories and the Card Cup. The ticket is in the Journal, page Friends. Every line of VOICES.md is in, plus more in the same voice.
+Did, tent: it opens with Pierrot's 2nd heart and his flyers found, as the plan says; before that the sign says he can't open without them. An old save that was already in stays in.
+Found and fixed: friends were to be seen twice for a second after a scene (once where the scene ended, once at their own spot). Now they stand where it ended and walk home. "The Card Cup is open today" never showed; now it does.
+Choices: Pierrot only has words when nobody else is there, so the Jester leaves the Stage for a while in Pierrot's hours, and steps out for his last word after a puppet story. At a puppet story he sits in the front row beside Lara. On a day when two friends Lara has not met stand at the gate, they come first. Visitor size at its biggest doesn't make these two bigger: their places are narrow. Pomni and Jax stand a little lower at the gate to make room.
+Tested: new `tools/test_circus_story.mjs` (rules, old saves) and `tools/test_circus_play.mjs` (by taps, at both sizes: the whole story with the game closed after every part and in the middle of one, all moments, talks, ticket, jealousy, puppet story, an act), every other test, the content check.
+Open: a keen player may see scene 2 only a week after scene 1, because other big days go first. Not yet on the real phones.
+For Claude: people standing in a place share `src/scenes/figures.js` now. A new scene step for the circus goes in `sceneCircus.js`.
+Art needed: none. (The Jester without his staff was made from his annoyed picture.)
+
 ## 2026-12-24 · Claude · A1: cards, set 2
 Did: eight new cards (Gojo's Day Off, Stolen Sack, the Ticket Master, Golden Ticket, Cindy Lou Who, the Jester, Kento Nanami, SMG3), new pictures for Gojo and the Goose, a binder page "The Moonlit Circus" (Pierrot moved there from Lara's own page). 48 cards, each with its moment and lines.
 Did, old saves: a sold-out shop opens again for the two new Commons only (2 cards, 40 coins). A battle step beaten before whose prize has a new card says "New cards here!" and can be won once more for it. A full page keeps its prize; one that was full and had not paid yet pays when the save is upgraded.

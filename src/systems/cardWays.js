@@ -1,4 +1,4 @@
-// How a card can be got (docs/CARDS.md §8), worked out from the data: the friends' heart presents and quests, cups, good care days, Friend Packs, battle prizes, the Card Cup, rematches and digs.
+// How a card can be got (docs/CARDS.md §8), worked out from the data: the friends' heart presents and quests, the circus story, cups, good care days, Friend Packs, battle prizes, the Card Cup, rematches and digs.
 // waysTo(id) = [{ kind, short, long, again (can give another copy) }], the surest first and only what is still possible for Lara right now. A friend she hasn't met is never named. Words: WAYS in data/cardPages.js.
 import { state } from '../core/state.js';
 import { liveIds, liveEntries } from '../core/content.js';
@@ -12,6 +12,8 @@ import { WAYS } from '../data/cardPages.js';
 import { CARDS, RARITY } from '../data/cards.js';
 import { CARE_DAYS } from '../data/careDays.js';
 import { CUPS } from '../data/cups.js';
+import { ECONOMY } from '../data/economy.js';
+import { circusStory } from './circusStory.js';
 import { foeName, stepName, FOES } from '../data/duelFoes.js';
 import { VISITORS } from '../data/visitors.js';
 
@@ -45,6 +47,7 @@ export function waysTo(id) {
   if (!own) {
     if (id === CARE_DAYS.card) out.push(way('care', [CARE_DAYS.need], [CARE_DAYS.need]));
     for (const [, cup] of liveEntries(CUPS)) if (cup.card === id) out.push(way('cup', [cup.name], [cup.name]));
+    if (id === ECONOMY.circus.story.card && !circusStory.over()) out.push(way('story', [], []));
     out.push(...friendWays(id));
   }
   if (c.shop && !packs.soldOut()) out.push(way('shop', [], [], true));

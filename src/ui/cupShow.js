@@ -10,6 +10,7 @@ import { TROPHY } from '../data/cups.js';
 import { CIRCUS_ID } from '../data/circusCups.js';
 import { cups } from '../systems/cups.js';
 import { state } from '../core/state.js';
+import { ringmaster } from './ringmaster.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const img = (key, cls = '') => `<img class="${cls}" src="${url(key)}" alt="">`;
@@ -101,7 +102,9 @@ export function openCupShow(skill, cupId) {
     pose = result.won ? 'celebrate' : 'idle';
     say = pick(SHOW.verdict[result.won ? 'win' : result.rosettes ? 'close' : 'none']);
     draw();
+    if (circus) ringmaster(result.won ? 'won' : 'lost', el);
   }
 
   draw();
+  if (circus) setTimeout(() => el.isConnected && phase === 'intro' && ringmaster('before', el), 700);
 }

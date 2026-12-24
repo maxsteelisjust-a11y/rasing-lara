@@ -11,6 +11,7 @@ import { ROOMS } from '../data/rooms.js';
 import { whereabouts } from './whereabouts.js';
 import { guests, voiced } from './guests.js';
 import { presents } from './presents.js';
+import { residents } from './residents.js';
 import { PRESENTS } from '../data/presents.js';
 import { CRAFTS } from '../data/shops.js';
 import { TOYS } from '../data/toys.js';
@@ -41,8 +42,8 @@ export const friends = {
   here(id, place = state.place) { return whereabouts.in(id, place); },
 
   party: false,   // true while a get-together plays (scenes/meetingScene.js): everybody is around then
-  /** Is nobody else around? Only then does a silent visitor use words. */
-  alone(id) { return !this.party && !Object.keys(VISITORS).some((other) => other !== id && this.here(other)); },
+  /** Is nobody else around, friend or circus boss? Only then does a silent visitor use words. */
+  alone(id) { return !this.party && !Object.keys(VISITORS).some((other) => other !== id && this.here(other)) && !residents.with(state.place).length; },
   /** These lines as `id` says them right now. */
   voice(id, lines) { return voiced(id, lines, this.alone(id)); },
   line(id, pool) { return pick(this.voice(id, VISITORS[id].lines[pool] || ['…'])); },

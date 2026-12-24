@@ -2,7 +2,7 @@
 // (roomProps.js), the big pieces painted into the picture (roomPainted.js) and what Lara does at them (cosySpots.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
-// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js, a friend's visit to the house in roomVisit.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
+// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js, the two who run the circus in residents.js, a friend's visit to the house in roomVisit.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
 import { ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -19,6 +19,7 @@ import { RoomBowls } from './roomBowls.js';
 import { NeedBubble } from './needBubble.js';
 import { DigSpots, DIG_IMAGES } from './digSpots.js';
 import { Visitors, visitorImages } from './visitors.js';
+import { Residents, residentImages } from './residents.js';
 import { DoorNote } from './doorNote.js';
 import { RoomVisit } from './roomVisit.js';
 import { MeetingScenes } from './meetingScene.js';
@@ -58,7 +59,7 @@ const multiply = (a, b) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) =
 /** Every picture a place needs before it can show (core/scenes.js loads them while the last room is still up). */
 export function roomImages(place) {
   const room = ROOMS[place], toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null));
-  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...visitorImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room), ...cupSignImages(room),
+  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...visitorImages(place), ...residentImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room), ...cupSignImages(room),
     ...wallsOn(room).map((w) => w.img), ...paintedImages(room)];
 }
 
@@ -85,6 +86,7 @@ export class RoomScene extends Phaser.Scene {
     this.exits = new RoomExits(this);
     this.digs = new DigSpots(this);
     this.visitors = new Visitors(this);
+    this.residents = new Residents(this);
     this.meetings = new MeetingScenes(this);
     this.questItems = new QuestItems(this);
     this.visitors.sync();

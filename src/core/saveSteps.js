@@ -354,4 +354,11 @@ export const MIGRATIONS = {
     d.version = 52;
     return d;
   },
+  // v52 -> v53: the Jester and the Ticket Master. The tent now also asks for Pierrot's flyers: one that stands already stays up. Their story starts on the next visit to the Tent Gate.
+  52: (d) => {
+    const hearts = Math.floor((d.friends?.pierrot?.points || 0) / 10), rooms = Array.isArray(d.unlocked?.rooms) ? d.unlocked.rooms : ['bedroom'];
+    if (hearts >= 2 && (d.clock?.day || 1) >= 4 && !rooms.includes('circus_gate')) d.unlocked = { ...d.unlocked, rooms: [...rooms, 'circus_gate'] };
+    d.version = 53;
+    return d;
+  },
 };

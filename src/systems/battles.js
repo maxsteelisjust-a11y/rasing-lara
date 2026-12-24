@@ -69,6 +69,7 @@ export const battles = {
       Object.assign(f, { losses: f.losses + 1, loseDay: day });
     }
     this.pay(out.coins, won);
+    bus.emit('battle:done', { id, won });
     return out;
   },
   /** Gojo's lesson: finishing it (or skipping it) opens the battles; winning it the first time pays a little. */

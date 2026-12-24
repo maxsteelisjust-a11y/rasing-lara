@@ -33,6 +33,9 @@ import { HOME_SPOTS, COSY } from '../data/homeSpots.js';
 import { DREAMS, MEMORY_KEEP } from '../data/bedtime.js';
 import { VISITS } from '../data/visits.js';
 import { ECONOMY } from '../data/economy.js';
+import { STORY } from '../data/circusStory.js';
+import { MOMENTS } from '../data/circusMoments.js';
+import { NOTES } from '../data/residentLines.js';
 
 const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDay: 0, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0 };
 
@@ -103,6 +106,7 @@ export function sanitize() {
   c.shiny = (Array.isArray(c.shiny) ? c.shiny : []).filter((id, i, all) => CARDS[id] && all.indexOf(id) === i);
   c.pages = (Array.isArray(c.pages) ? c.pages : []).filter((id, i, all) => CARD_PAGES[id] && all.indexOf(id) === i);
   cleanCup();
+  cleanCircus();
   if (!Object.hasOwn(POWERS, c.hero)) c.hero = 'cuddle';
   state.duels.lesson = state.duels.lesson === true;
   if (!isObj(state.duels.cards)) state.duels.cards = {};
@@ -176,6 +180,19 @@ export function sanitize() {
   if (!Number.isFinite(state.stories.day)) state.stories.day = 0;
   state.stories.seen = [...new Set((Array.isArray(state.stories.seen) ? state.stories.seen : []).filter((id) => BIG_SCENES[id]))];
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
+}
+
+/** The circus's two: the story, the ticket, what was noted and heard. */
+function cleanCircus() {
+  if (!isObj(state.circus)) state.circus = {};
+  const c = state.circus, n = (v, most = Infinity) => (Number.isFinite(v) ? Math.min(most, Math.max(0, Math.floor(v))) : 0), old = (v) => (isObj(v) ? v : {});
+  const s = old(c.story), t = old(c.ticket), m = old(c.moment), scene = n(s.n, STORY.length);
+  c.story = { n: scene, part: n(s.part, Math.max(0, (STORY[scene]?.parts.length || 1) - 1)), day: n(s.day), choice: typeof s.choice === 'string' ? s.choice : null };
+  c.ticket = { n: n(t.n, ECONOMY.circus.punches), day: n(t.day), full: n(t.full), room: n(t.room, state.bag.furniture.length) };
+  c.moment = { day: n(m.day), seen: (Array.isArray(m.seen) ? m.seen : []).filter((id, i, all) => MOMENTS[id] && all.indexOf(id) === i) };
+  c.log = Object.fromEntries(Object.entries(old(c.log)).filter(([k, v]) => (NOTES[k] || k === 'last') && isObj(v) && Number.isFinite(v.day)));
+  c.told = Object.fromEntries(Object.entries(old(c.told)).filter(([k, v]) => NOTES[k] && Number.isInteger(v)));
+  c.heard = Object.fromEntries(Object.entries(old(c.heard)).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.filter(Number.isInteger)]));
 }
 
 /** The Card Cup: a running try needs a real rank, three real friends and a sensible count, or it is dropped. */

@@ -1,17 +1,20 @@
 // Meeting scenes in a room (data/meetings.js, systems/meetings.js): a "!" marks a meeting that is due in this zone (tap
 // it to start; an `auto` one starts by itself), a blocked gate or a tapped TV can start one too. The scene plays its steps:
-// people appear and change pictures, the dialogue panel, Lara poses and trots, two tiny minigames (a paw-print trail to tap,
-// barking a goose away) and the acting bits of scenes/sceneProps.js. A clear layer keeps taps off the room meanwhile.
-// Afterwards the visitor is unlocked (systems/meetings.js). A quest's `found` scene plays the same way and ends in the hand-in; so do the 8 and 10 heart scenes, and movie night and the picnic.
+// people appear and change pictures, the dialogue panel, Lara poses and trots, two tiny minigames (scenes/sceneGames.js)
+// and the acting bits of scenes/sceneProps.js. A clear layer keeps taps off the room meanwhile.
+// Afterwards the visitor is unlocked (systems/meetings.js). A quest's `found` scene plays the same way and ends in the hand-in; so do the 8 and 10 heart scenes, movie night, the picnic and the circus's own story.
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
 import { meetings } from '../systems/meetings.js';
 import { friends } from '../systems/friends.js';
 import { MEETINGS, ACTORS, QUEST_SCENES } from '../data/meetings.js';
 import { VISITORS, FRIENDSHIP } from '../data/visitors.js';
+import { personOf } from '../data/residents.js';
+import { STORY_TEXT } from '../data/circusStory.js';
+import { circusStory } from '../systems/circusStory.js';
 import { JOB_TEXT } from '../data/presentJob.js';
 import { FLOOR_DEPTH } from './roomProps.js';
-import { standScale, besideGap } from './visitors.js';
+import { standScale, besideGap } from './figures.js';
 import { openPanel, closePanel, panelOpen, say } from '../ui/dialogue.js';
 import { handIn, heartScenes, partyScenes } from '../ui/visitorTalk.js';
 import { addNote } from '../ui/notes.js';
@@ -29,7 +32,7 @@ import { toast, news } from '../ui/toast.js';
 
 const CHECK_MS = 3000;
 const AUTO_MS = 1300;       // an `auto` meeting starts once she has walked in
-const SHOW = 'puppets';       // the mark and the running name of a puppet story
+const SHOW = 'puppets', STORY = 'circus_story';       // the marks and the running names of a puppet story and of the circus's own story
 const HOLD = { meeting: true };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -72,11 +75,14 @@ export class MeetingScenes {
 
   /** What is waiting in this place now: { id: { at, go, icon ("!" when it has none), auto } }. */
   wanted() {
-    const { place } = this.room, big = bigScenes.here(place).filter((id) => BIG_SCENES[id].mark), out = {};
+    const { place } = this.room, story = circusStory.due(place), tale = story && { at: story.at, go: () => this.playStory(), auto: story.auto };
+    if (tale?.auto) return { [STORY]: tale };                    // the first scene of the circus comes before anything else there
+    const big = bigScenes.here(place).filter((id) => BIG_SCENES[id].mark), out = {};
     for (const id of big) out[id] = { at: BIG_SCENES[id].mark, go: () => this.playBig(id), icon: '💗' };
     for (const id of groupEvents.here(place)) out[id] = { at: GROUP_EVENTS[id].mark, go: () => this.playParty(id), icon: GROUP_EVENTS[id].icon };
     if (!big.length && puppetShows.due(place)) out[SHOW] = { at: PUPPET_SHOWS.mark.at, go: () => this.playShow(), icon: PUPPET_SHOWS.mark.icon };
     for (const id of meetings.dueHere(place)) out[id] = { at: MEETINGS[id].at, go: () => this.run(id), auto: MEETINGS[id].auto };
+    if (tale && !meetings.dueHere(place).length) out[STORY] = tale;   // first she gets to know whoever stands there
     return Object.assign(out, jobMarks(this));
   }
 
@@ -98,15 +104,15 @@ export class MeetingScenes {
   }
 
   imagesOf(m) {
-    const keys = [];
-    for (const s of m.steps) {   // a visitor's standing picture (it gives the scale) and the ones this scene shows
-      const who = s.actor || s.sprite?.actor, v = VISITORS[who];
+    const keys = [], steps = m.steps.flatMap((s) => [s, ...(s.pick || []).flatMap((p) => p.steps)]);   // also of the ways Daddy may choose
+    for (const s of steps) {   // a person's standing picture (it gives the scale) and the ones this scene shows
+      const who = s.actor || s.sprite?.actor, v = personOf(who);
       if (v) keys.push(v.sprites.idle, this.spriteKey(who, s.actor ? s.sprite : s.sprite.name), v.portrait);
       if (s.chase) keys.push(this.spriteKey(s.chase, 'trot'));
     }
-    for (const s of m.steps) if (s.actor && ACTORS[s.actor]) keys.push(...Object.values(ACTORS[s.actor].sprites));
-    for (const s of m.steps) if (s.toss || s.lay || s.don || s.img) keys.push(s.toss || s.lay || s.don || s.img);
-    for (const s of m.steps) { if (s.fx) keys.push(`fx/${s.fx}`); if (s.item || s.carry) keys.push(QUEST_ITEMS[s.item || s.carry].img); if (s.papers) keys.push(QUEST_ITEMS.flyer.img); if (s.post) keys.push(LAMP_POST); if (s.puppets) keys.push(...s.puppets); }
+    for (const s of steps) if (s.actor && ACTORS[s.actor]) keys.push(...Object.values(ACTORS[s.actor].sprites));
+    for (const s of steps) { const pic = s.toss || s.lay || s.don || s.img || s.held || s.give || s.poster; if (pic) keys.push(pic); }
+    for (const s of steps) { if (s.fx) keys.push(`fx/${s.fx}`); if (s.item || s.carry) keys.push(QUEST_ITEMS[s.item || s.carry].img); if (s.papers) keys.push(QUEST_ITEMS.flyer.img); if (s.post) keys.push(LAMP_POST); if (s.puppets) keys.push(...s.puppets); }
     return keys;
   }
 
@@ -153,12 +159,35 @@ export class MeetingScenes {
     const show = puppetShows.due(this.room.place), who = PUPPET_SHOWS.who, T = PUPPET_SHOWS.text;
     if (this.running || !show || this.room.brain.sleeping) return;
     this.marks[SHOW]?.destroy(); delete this.marks[SHOW];
+    await this.room.residents.host('puppetBefore');
+    if (this.running || !this.room.sys.isActive()) return;
     toast(T.starts(show.icon, show.title), 2200);
-    await this.stage(SHOW, { who, steps: show.steps }, async () => {
+    await this.room.residents.watch();
+    await this.stage(SHOW, { who, steps: show.steps, stay: ['jester'] }, async () => {
+      this.room.residents.hush(true);   // the Jester goes to write his notes: the last word is for Lara alone
       const list = friends.addPoints(who, puppetShows.finish());
       addNote(show.icon, T.note(show.title));
       this.clearLayer();   // a card reveal needs the screen to itself
       await heartScenes(who, list, friends.voice(who, [show.last])[0], 'happy');
+    });
+    await this.room.residents.host('puppetAfter');
+  }
+
+  /** The circus's own story: the part that is due here (data/circusStory.js), then what comes with it. */
+  async playStory() {
+    const part = circusStory.due(this.room.place);
+    if (this.running || !part || this.room.brain.sleeping) return;
+    this.marks[STORY]?.destroy(); delete this.marks[STORY];
+    this.picked = null;
+    await this.stage(STORY, { who: part.who, steps: circusStory.steps(part) }, async () => {
+      const r = circusStory.finish(this.picked);
+      if (part.done) news(part.done, 3800);
+      if (!r) return;
+      addNote(...r.note);
+      if (r.first) news(STORY_TEXT.ticketGot, 3600);
+      if (r.coins) news(STORY_TEXT.done(r.title, r.coins), 3200);
+      this.clearLayer();   // a card reveal needs the screen to itself
+      if (r.scenes.length || r.finds.length) await heartScenes('pierrot', r.scenes, null, 'happy', r.finds);
     });
   }
 
@@ -183,11 +212,14 @@ export class MeetingScenes {
 
   /** The dialogue panel for a visitor, placed so it does not hide them. */
   openFor(who) {
-    const v = VISITORS[who], a = this.actors[who];
-    openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, hearts: friends.hearts(who), max: FRIENDSHIP.max, feet: a ? this.room.screenPoint(a).y : 0 });
+    const v = personOf(who), a = this.actors[who], hearts = VISITORS[who] ? { hearts: friends.hearts(who), max: FRIENDSHIP.max } : { max: 0 };   // the two of the circus have none to count
+    openPanel({ name: v.name, portrait: v.portrait, head: v.head, bubble: v.bubble, ...hearts, feet: a ? this.room.screenPoint(a).y : 0 });
   }
 
-  /** Play a scene's steps with the room held still, then `after`. Leaving the room in the middle drops it (it stays due). */
+  /** Their lines in the open panel. */
+  speak(who, lines, mood) { return say(VISITORS[who] ? friends.voice(who, lines) : lines, mood); }
+
+  /** Play a scene's steps with the room held still, then `after`. scene.stay = who of the circus stays to watch. Leaving the room in the middle drops it (it stays due). */
   async stage(key, scene, after) {
     const sc = this.room;
     this.running = key;
@@ -200,8 +232,9 @@ export class MeetingScenes {
       await ensure(this.imagesOf(scene));
       if (!sc.sys.isActive()) return;
       const first = scene.steps.find((s) => !s.lay);   // she sets off with them when the scene begins with her walk
-      await Promise.all([sc.visitors?.toPlaces(scene.steps), first.walk && this.walk({ x: first.walk[0], y: first.walk[1] }, first.run)]);
+      await Promise.all([sc.visitors?.toPlaces(scene.steps), sc.residents?.toPlaces(scene.steps), first.walk && this.walk({ x: first.walk[0], y: first.walk[1] }, first.run)]);
       sc.visitors?.hush(true);
+      sc.residents?.hush(true, scene.stay);
       for (const step of scene.steps) { if (!sc.sys.isActive()) return; await this.step(step, scene); }
       await after();
     } finally {
@@ -209,12 +242,18 @@ export class MeetingScenes {
       closePanel();
       sc.cam.setFocus(null);
       for (const s of scene.steps) if (s.prop) this.propState(s.prop, null);
-      for (const [name, a] of Object.entries(this.actors)) { delete this.actors[name]; sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() }); }
+      const cast = Object.entries(this.actors);
+      this.actors = {};
       if (sc.brain.busyWith(HOLD)) sc.brain.setPlan([{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 2000 }]);
       this.running = null;
       Object.values(this.marks).forEach((t) => t.setVisible(true));
       sc.visitors?.hush(false);
+      sc.residents?.hush(false);
       sc.visitors?.sync();
+      for (const [name, a] of cast) {
+        if (sc.sys.isActive() && (sc.visitors?.takeOver(name, a) || sc.residents?.takeOver(name, a))) a.destroy();
+        else sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() });
+      }
       this.sync();
     }
   }
@@ -222,20 +261,20 @@ export class MeetingScenes {
   /** A piece of furniture, or one painted into the room (the lounge TV). */
   propState(id, name) { const { painted, props } = this.room; (painted.has(id) ? painted : props).setState(id, name); }
 
-  spriteKey(actor, name) { const sp = (VISITORS[actor] || ACTORS[actor])?.sprites; return sp?.[name] || sp?.idle; }
+  spriteKey(actor, name) { const sp = (personOf(actor) || ACTORS[actor])?.sprites; return sp?.[name] || sp?.idle; }
 
   /** Visitors keep the standing scale for every picture (seated ones stay shorter); extras like the goose scale by their first picture. */
   scaleOf(actor, size, y) {
-    if (VISITORS[actor]) return standScale(this.room, actor, size, y);
+    if (personOf(actor)) return standScale(this.room, actor, size, y);
     return (size * this.room.props.laraHeightAt(y)) / this.room.textures.get(Object.values(ACTORS[actor].sprites)[0]).getSourceImage().height;
   }
-  sizeOf(actor, s) { return s.size ?? (VISITORS[actor] || ACTORS[actor])?.size ?? 1; }
+  sizeOf(actor, s) { return s.size ?? (personOf(actor) || ACTORS[actor])?.size ?? 1; }
 
   async step(s, scene) {
     const sc = this.room, L = sc.lara;
     const act = Object.keys(sceneProps).find((k) => k in s);
     if (act) {
-      await sceneProps[act](this, s);
+      await sceneProps[act](this, s, scene);
     } else if (s.actor) {
       const [x, y] = s.at === 'beside' ? this.besideLara(s.actor, this.sizeOf(s.actor, s)) : s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
       img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), y)).setTint(tinted(sc, s.tint));
@@ -275,7 +314,7 @@ export class MeetingScenes {
     } else if (s.say) {
       this.openFor(s.say);
       this.lookAt(s.say);
-      await say(VISITORS[s.say] ? friends.voice(s.say, s.lines) : s.lines, s.mood);
+      await this.speak(s.say, s.lines, s.mood);
       closePanel();
       await wait(220);
     } else if (s.lara) {
@@ -296,10 +335,6 @@ export class MeetingScenes {
     } else if (s.fx) {
       sc.fx(s.fx, s.at === 'lara' ? L : { x: s.at[0], y: s.at[1] }, 1.2);
       await wait(400);
-    } else if (s.trail) {
-      await this.trail(s);
-    } else if (s.bark) {
-      await this.bark(s);
     } else if (s.wait) {
       await wait(s.wait);
     }
@@ -329,68 +364,6 @@ export class MeetingScenes {
         requestAnimationFrame(tick);
       };
       tick();
-    });
-  }
-
-  /** Tiny minigame: a paw print shows on the lawn; tap it, she trots there and sniffs, the next one shows. */
-  trail(s) {
-    const sc = this.room;
-    toast(s.tip, 2400);
-    return new Promise((done) => {
-      let i = 0;
-      const btn = document.createElement('button');
-      btn.className = 'pawmark';
-      btn.textContent = s.icon || '🐾';
-      this.layer.appendChild(btn);
-      let raf;
-      const place = () => {
-        const [x, y] = s.trail[i], p = sc.screenPoint({ x, y });
-        btn.style.left = `${p.x}px`; btn.style.top = `${p.y}px`;
-        raf = requestAnimationFrame(place);
-      };
-      place();
-      btn.addEventListener('click', async () => {
-        if (btn.disabled) return;
-        btn.disabled = true;
-        btn.classList.add('found');
-        await this.walk({ x: s.trail[i][0], y: s.trail[i][1] + 6 });
-        sc.brain.setPlan([{ pose: 'sniff', ms: 1e9 }], HOLD);
-        sc.fx('sniff_puff', sc.lara, 1);
-        await wait(700);
-        i++;
-        if (i >= s.trail.length) { cancelAnimationFrame(raf); btn.remove(); done(); return; }
-        btn.disabled = false;
-        btn.classList.remove('found');
-      });
-    });
-  }
-
-  /** Tiny minigame: tap anywhere to bark; the target hops back with each bark. */
-  bark(s) {
-    const sc = this.room, L = sc.lara, target = this.actors[s.at];
-    this.lookAt(s.at);
-    const hint = document.createElement('p');
-    hint.className = 'cuetip';
-    hint.textContent = s.tip;
-    this.layer.appendChild(hint);
-    return new Promise((done) => {
-      let n = 0;
-      const tap = () => {
-        n++;
-        sc.brain.setPlan([{ pose: 'howl', ms: 1e9 }], HOLD);
-        L.say(s.word || 'Woof!');
-        L.hop(10);
-        navigator.vibrate?.(10);
-        if (target) {
-          const away = Math.sign(target.x - L.x) || 1;
-          if (s.turn !== false) target.setFlipX(away > 0);
-          if (s.still) sc.tweens.add({ targets: target, angle: { from: n % 2 ? -5 : 5, to: 0 }, duration: 380, ease: 'Sine.easeOut' });   // keeps time
-          else sc.tweens.add({ targets: target, x: target.x + away * 26, y: target.y - 2, duration: 220, ease: 'Quad.easeOut' });
-          if (n < s.bark && !s.still) sc.fx('surprise_bubble', { x: target.x, y: target.y - target.displayHeight }, 0.8);
-        }
-        if (n >= s.bark) { this.layer.removeEventListener('pointerdown', tap); hint.remove(); setTimeout(done, 400); }
-      };
-      this.layer.addEventListener('pointerdown', tap);
     });
   }
 

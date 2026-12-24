@@ -38,7 +38,8 @@ function world(day = 3) {
   state.daddy.coins = 2000;
   state.shop.curio = true;
   for (const id of Object.keys(VISITORS)) Object.assign(friends.of(id), { met: true, from: 0, points: FRIENDSHIP.perHeart });
-  friends.of('pierrot').points = 2 * FRIENDSHIP.perHeart;   // the circus is open, or nobody had met Pomni and Jax
+  friends.of('pierrot').points = 2 * FRIENDSHIP.perHeart;
+  state.unlocked.rooms.push('circus_gate');   // the circus is open, or nobody had met Pomni and Jax
 }
 const HOUR = { gojo: 19.5, mahito: 11, pierrot: 9, smg4: 10, jax: 13, pomni: 13, vox: 21.5 };
 /** A bakery shift worked well (or with one wrong tray). Returns who came. */

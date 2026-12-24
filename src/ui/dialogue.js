@@ -1,12 +1,12 @@
 // Dialogue panel (DESIGN §7, look of docs/reference/visitor_speech_bubbles.jpg): a framed cream panel at the bottom
 // with the visitor's portrait, name and hearts, a pastel speech bubble (tap to go on) and choice buttons. A clear layer
 // behind it keeps taps off the room while it is open. Promise based: await say(lines, mood), await choose(options).
-// Head: the visitor's pixel head shows the mood of each line (head_<id>_neutral / _happy / _annoyed / _surprised / _shy); a line can carry
+// Head: the visitor's pixel head shows the mood of each line (head_<id>_neutral / _happy / _annoyed / _surprised / _shy / _laugh); a line can carry
 // its own mood tag ('[annoyed] Ugh…'); a missing mood falls back to neutral, then to the portrait.
 import { url, info } from '../core/assets.js';
 
-const TAG = /^\[(neutral|happy|annoyed|surprised|shy|sad)\]\s*/;
-const ALIAS = { sad: 'shy' };   // one shy / sad picture serves both
+const TAG = /^\[(neutral|happy|annoyed|surprised|shy|sad|laugh|staff)\]\s*/;   // staff = the Jester's puppet staff squeaks it
+const ALIAS = { sad: 'shy', staff: 'neutral' };   // one shy / sad picture serves both
 let el = null, head = null, portrait = null;
 
 /** Show the head for a mood (neutral if that mood has no picture, the portrait if there is no head at all). */
@@ -62,7 +62,7 @@ export function say(lines, mood = 'neutral') {
   el.querySelector('.bubble').hidden = false;
   return new Promise((done) => {
     let i = 0;
-    const show = () => { const [m, text] = splitMood(lines[i], mood); setMood(m); p.textContent = text; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); more.hidden = false; };
+    const show = () => { const [m, text] = splitMood(lines[i], mood); setMood(m); p.textContent = m === 'staff' ? `🃏 ${text}` : text; p.classList.toggle('staff', m === 'staff'); p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); more.hidden = false; };
     const tap = () => {
       i++;
       if (i < lines.length) { show(); return; }

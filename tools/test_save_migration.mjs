@@ -374,6 +374,14 @@ test(async (boot) => {
   assert.deepEqual([v46.cards.picks.filter((p) => p.ids.includes('ticket_master') || p.ids.includes('jester')).length, v46.duels.foes.pierrot.again], [2, []], 'an older save gets those choices once, not twice');
 });
 
+test(async (boot) => {
+  // v53: the tent asks for Pierrot's flyers now. One that stands already stays up, with everything in it; one that did not waits for them. The circus's own story starts from its beginning; broken numbers go.
+  const tent = async (points, quest, day, rooms = ['bedroom']) => { const got = await boot({ ...v11, version: 52, clock: { ...v11.clock, day }, daddy: { ...v11.daddy, giftDay: 999 }, unlocked: { rooms }, friends: { pierrot: { ...met, points, quest } }, meetings: { done: ['pierrot'], again: [] } }); return [got.version, got.unlocked.rooms.includes('circus_gate'), got.circus.story.n, got.friends.pierrot.points]; };
+  assert.deepEqual([await tent(25, 0, 9), await tent(25, 0, 3), await tent(15, 0, 9), await tent(12, 0, 9, ['bedroom', 'circus_gate'])], [[NOW, true, 0, 25], [NOW, false, 0, 25], [NOW, false, 0, 15], [NOW, true, 0, 12]]);
+  const broken = await boot({ ...v11, version: NOW, daddy: { ...v11.daddy, giftDay: 999 }, circus: { story: { n: 2, part: 9, day: 'x' }, ticket: { n: 44, day: 3, full: -1, room: 999 }, log: { cup: { day: 3 }, last: { fact: 'cup', day: 3 }, nothing: 1 }, told: 'x', heard: { 'jester:idle': [1, 'x'] }, moment: { day: 2, seen: ['tickets', 'nope', 'tickets'] } } });
+  assert.deepEqual([broken.circus.story, broken.circus.ticket.n, broken.circus.ticket.full, broken.circus.log, broken.circus.told, broken.circus.heard, broken.circus.moment], [{ n: 2, part: 2, day: 0, choice: null }, 10, 0, { cup: { day: 3 }, last: { fact: 'cup', day: 3 } }, {}, { 'jester:idle': [1] }, { day: 2, seen: ['tickets'] }]);
+});
+
 const { port, browser } = await startGames(), URL = `http://127.0.0.1:${port}`;
 const errors = [];
 async function worker() {

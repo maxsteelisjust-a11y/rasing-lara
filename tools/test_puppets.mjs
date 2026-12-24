@@ -48,7 +48,7 @@ state.clock.minutes = 12 * 60;
 assert.ok(puppetShows.due(P.place));
 
 // 4. The stories themselves.
-const scene = readFileSync(new URL('src/scenes/meetingScene.js', root), 'utf8') + readFileSync(new URL('src/scenes/sceneProps.js', root), 'utf8');
+const scene = ['meetingScene', 'sceneProps', 'sceneGames'].map((f) => readFileSync(new URL(`src/scenes/${f}.js`, root), 'utf8')).join('');
 for (const s of P.shows) {
   assert.ok(s.title && s.icon && s.steps.length > 8, s.id);
   let up = [], taps = 0;

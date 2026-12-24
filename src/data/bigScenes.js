@@ -97,7 +97,7 @@ export const BIG_SCENES = {
     ],
   },
 
-  // Pierrot's two are on the empty circus Stage: nobody else ever stands there, so he dares to use words.
+  // Pierrot's two are on the circus Stage with nobody else in the picture (the Jester steps out for them), so he dares to use words.
   pierrot_box: {
     who: 'pierrot', hearts: 8, place: 'circus_stage', mark: [360, 620], title: 'The treasure box', note: 'Pierrot keeps a treasure box: a chewed stick, a crumb, some fluff. Lara added a leaf.',
     steps: [

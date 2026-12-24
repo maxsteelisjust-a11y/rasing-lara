@@ -18,12 +18,15 @@ import { openPick } from './cardPick.js';
 import { headOf, banter } from './duelTalk.js';
 import { playDuel } from './duel.js';
 import { afterPage, button, deckPart, img, openTable, page, says, withDeck } from './duelTable.js';
+import { ringLine } from './ringmaster.js';
 import { closeSheet } from './sheet.js';
 import { addNote } from './notes.js';
 import { toast, news } from './toast.js';
 
 const T = C.text, title = `<h2>${C.icon} ${C.name}</h2>`;
 const judge = (kind, mood = 'happy') => says(headOf(VISITORS[C.judge].head, mood), VISITORS[C.judge].name, pick(C.says[kind]));
+/** The Jester's word with it, once Lara knows him. */
+const boss = (pool) => { const l = ringLine(pool); return l ? says(l.head, l.name, l.text) : ''; };
 
 /** What she still needs, or when it is open: one line for the Battle tab and the sign. */
 function status() {
@@ -69,7 +72,7 @@ async function play() {
     const pay = cardCup.finish(r.won), next = cardCup.foe();
     const lost = T.lost + (cardCup.isOpen(state.clock.day + 1) ? T.tomorrow : `day ${cardCup.nextDay()}`);
     const then = await afterPage(t, { name: foe.name, head: headOf(v.head, r.won ? 'annoyed' : 'happy'), line: banter(foe.id, r.won ? 'lose' : 'win'), r, pay: { coins: pay.champion ? 0 : pay.coins },
-      next: pay.champion ? T.see : next ? T.next(next.name) : null, note: pay.over && !pay.champion ? `${pick(C.says.lose)}<br>${lost}` : '', again: false, change: false });
+      next: pay.champion ? T.see : next ? T.next(next.name) : null, note: pay.over && !pay.champion ? `${pick(C.says.lose)}<br>${lost}` : '', extra: pay.over && !pay.champion ? boss('lost') : '', again: false, change: false });
     if (pay.champion) await trophyPage(t, pay);                 // also when Daddy taps ✕: nobody misses the trophy
     going = then === 'next' && !pay.over;
   }
@@ -78,7 +81,7 @@ async function play() {
 
 /** Choose a rank: resolves with its number, or null. */
 async function rankPage(t) {
-  const line = judge('open'), ranks = cardCup.ranks();
+  const line = judge('open') + boss('before'), ranks = cardCup.ranks();
   let on = ranks.filter((r) => r.open).at(-1).i;
   const r = await withDeck(t, () => `${title}${line}<p>${T.what} ${T.oneTry}</p>
     <h3>${T.rank}</h3><div class="steps four">${ranks.map((x) => button('rank', `${img(x.trophy, x.won ? 'cup' : 'cup dim')}<b>${x.name}</b>`, { v: x.i, cls: `${x.i === on ? 'on' : ''}${x.open ? '' : ' locked'}`, note: x.won ? '✓' : x.open ? '' : '🔒' })).join('')}</div>
@@ -101,7 +104,7 @@ function battlePage(t) {
 
 /** All three beaten: the trophy, and what comes with it. */
 async function trophyPage(t, pay) {
-  const rank = C.ranks[pay.rank], opens = pay.first && C.ranks[pay.rank + 1], line = judge('champion');
+  const rank = C.ranks[pay.rank], opens = pay.first && C.ranks[pay.rank + 1], line = judge('champion') + boss('won');
   addNote(C.icon, T.wonNote(rank.name));
   if (pay.find) bus.emit('finds:show', [pay.find]);
   const choose = () => prizes.ready().includes(pay.pick), waits = () => pay.pick?.why === 'shiny' && !prizes.idsOf(pay.pick).length;
@@ -113,9 +116,9 @@ async function trophyPage(t, pay) {
 
 /** Tell Daddy when it opens. */
 export function initCardCup() {
-  const news = () => { if (!cardCup.news()) return; addNote(C.icon, T.note); news(T.toast, 3200); };
-  bus.on('clock:newDay', news);
-  bus.on('game:resumed', news);
-  bus.on('friend:heart', news);
-  news();
+  const tell = () => { if (!cardCup.news()) return; addNote(C.icon, T.note); news(T.toast, 3200); };
+  bus.on('clock:newDay', tell);
+  bus.on('game:resumed', tell);
+  bus.on('friend:heart', tell);
+  tell();
 }

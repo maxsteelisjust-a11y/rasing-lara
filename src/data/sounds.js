@@ -47,6 +47,8 @@ export const WHEN = [
   { on: 'friend:heart', play: 'heart' },
   { on: 'quest:done', play: 'heart' },
   { on: 'careDay:done', play: 'heart' },
+  { on: 'ticket:punched', is: 'hole', play: 'perfect' },              // a hole in her circus ticket
+  { on: 'ticket:punched', is: 'full', play: 'stars' },
   { on: 'spot:act', is: 'cookie', play: 'heart' },
   { on: 'find:shown', is: 'present', play: 'heart' },
   { on: 'minigame:result', play: 'stars' },

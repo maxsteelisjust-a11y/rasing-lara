@@ -4,6 +4,7 @@
 import { ROOMS } from '../data/rooms.js';
 import { FURNITURE, SLOT_TYPES } from '../data/furniture.js';
 import { VISITORS } from '../data/visitors.js';
+import { DAYS, STANDS, personOf } from '../data/residents.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { POSES, SIZE } from '../data/lara.js';
 import { WORLD, ZOOM, FOLLOW } from '../data/camera.js';
@@ -61,8 +62,8 @@ export function pieceBox(manifest, room, slot, def) {
 
 /** The box of a visitor's picture with their feet at a spot, at the biggest Visitor size setting unless another is given (`sprite` = another of their pictures). */
 export function visitorBox(manifest, room, vid, [x, y], sprite = 'idle', size = FIT.size.max) {
-  const v = VISITORS[vid], idle = dims(manifest, v.sprites.idle), m = dims(manifest, v.sprites[sprite]);
-  return idle && m ? inkBox(m, x, y, (v.size * (v.fixedSize ? 1 : size) * FIT.scale * laraH(room, y)) / idle.h) : null;
+  const v = personOf(vid), idle = dims(manifest, v.sprites.idle), m = dims(manifest, v.sprites[sprite]);
+  return idle && m ? inkBox(m, x, y, (v.size * (v.fixedSize ? 1 : Math.min(size, v.most ?? size)) * FIT.scale * laraH(room, y)) / idle.h) : null;
 }
 
 /** Everything tappable (and every standing piece, since a piece in front blocks taps behind it) of a place.
@@ -199,6 +200,19 @@ export function standing(manifest, placeId, pick = {}, size = FIT.size.max) {
     return !cutOff(it, room, v0) && !underBars(it, room).length && !still.some((s) => clash({ it, b: it.box }, s));
   };
   return { room, still, boxOf, alone };
+}
+
+/** The two who run the circus, wherever they stand (data/residents.js): on the screen, and not over a sign, a door, a thing to tap or a friend's own place (a tenth of them may touch it, as they are
+ *  drawn, not framed; friends at their normal size, as these two never grow with the setting). */
+export function residentClashes(manifest) {
+  const bad = [], share = (a, b) => (Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0))) / ((a.x1 - a.x0) * (a.y1 - a.y0));
+  for (const [id, days] of Object.entries(DAYS)) for (const key of new Set(Object.values(days).flat().map(([, k]) => k))) for (const spot of STANDS[key].spots) {
+    const { zone, sprite } = STANDS[key], room = ROOMS[zone], box = visitorBox(manifest, room, id, spot, sprite), it = { kind: 'visitor', id, box, tap: true };
+    if (cutOff(it, room, viewOf(room, ...SAFE.phones[0]))) bad.push(`${zone}: ${id} is cut off at the screen edge at ${spot}`);
+    const others = placeItems(manifest, zone).filter((x) => x.tap && x.kind !== 'scenery').map((o) => (o.kind === 'visitor' ? { ...o, box: visitorBox(manifest, room, o.id, VISITORS[o.id].den.spot, 'idle', FIT.size.base) } : o));
+    for (const o of others) if (share(box, o.box) > 0.1) bad.push(`${zone}: ${id} at ${spot} overlaps ${o.kind} ${o.id} (${Math.round(share(box, o.box) * 100)}%)`);
+  }
+  return bad;
 }
 
 /** Does a standing piece hide more than half of a painted one? (It may stand in front of a part of it: the piece in front is tapped first.) */

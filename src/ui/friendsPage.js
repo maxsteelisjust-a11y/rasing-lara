@@ -1,5 +1,5 @@
 // The Friends page of the Journal (also the Friends button on the docks): every visitor with their hearts, when and where
-// they come, gifts Lara found they love, their current quest with how far it is, and a Battle button once they can be battled. Not-met visitors show as a hint.
+// they come, gifts Lara found they love, their current quest with how far it is, and a Battle button once they can be battled; Lara's circus ticket. Not-met visitors show as a hint.
 import { url, info } from '../core/assets.js';
 import { state } from '../core/state.js';
 import { liveEntries } from '../core/content.js';
@@ -18,6 +18,9 @@ import { bigScenes } from '../systems/bigScenes.js';
 import { battles } from '../systems/battles.js';
 import { partyCard } from './partyNews.js';
 import { battleButton, battleTaps } from './battlePage.js';
+import { ticket } from '../systems/ticket.js';
+import { RESIDENTS } from '../data/residents.js';
+import { ticketHtml, TICKET_TEXT } from './ticketCard.js';
 
 const face = (v, mood) => (v.head && info(`${v.head}_${mood}`) ? `${v.head}_${mood}` : v.portrait);   // dialogue head, else the portrait
 
@@ -28,6 +31,14 @@ const waits = (v, f) => { const after = v.quests?.[f.quest]?.after; return !!aft
 function bigScene(id) {
   const s = bigScenes.owed(id);
   return s ? `<p class="quest">💗 ${bigScenes.spent() ? 'Has something to tell Lara, tomorrow' : `Has something to tell Lara: ${ROOMS[bigScenes.place(s)].name}`}</p>` : '';
+}
+
+/** Her ticket, and the two who run the circus: no hearts to count there. */
+function circusCard() {
+  if (!ticket.has()) return '';
+  const { n, of, full, coloured } = ticket.card();
+  return `<h3>🎪 At the circus</h3><div class="scrap circus"><div class="two">${Object.values(RESIDENTS).map((v) => `<img src="${url(`${v.head}_neutral`)}" alt="">`).join('')}<p>${TICKET_TEXT.two}</p></div>
+    ${ticketHtml({ n, coloured })}<p>${TICKET_TEXT.page(n, of)}${full ? ` ${TICKET_TEXT.cards(full)}.` : ''}</p></div>`;
 }
 
 export function friendsPage(el) {
@@ -48,7 +59,7 @@ export function friendsPage(el) {
         ${bigScene(id)}
         ${battles.blocked(id) ? '' : battleButton(id, '⚔️ Card battle')}
       </div></div>`;
-  }).join('')}${partyCard()}
+  }).join('')}${circusCard()}${partyCard()}
   <p class="hint">Hearts grow when Lara chats, plays and gets gifts (once a day each) and with quests. More friends visit later.</p>`;
   battleTaps(el, 'friends');
 }

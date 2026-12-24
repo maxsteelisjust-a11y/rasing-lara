@@ -15,6 +15,7 @@ import { cups } from './cups.js';
 import { cardCup } from './cardCup.js';
 import { prizes } from './prizes.js';
 import { seasons } from './seasons.js';
+import { circusStory } from './circusStory.js';
 
 const is = {
   day: (d) => state.clock.day >= d,
@@ -42,6 +43,7 @@ const is = {
   partied: (id) => groupEvents.of(id).count > 0,
   job: (stage) => presentJob.stage() === stage,
   big: (yes) => bigScenes.any() === yes,
+  story: (yes) => !!circusStory.hint() === yes,
   quest: ([who, n]) => (state.friends[who]?.quest || 0) >= n,
   asked: (id) => Object.keys(VISITORS).some((who) => state.friends[who]?.questOn && friends.next(who)?.id === id),
 };

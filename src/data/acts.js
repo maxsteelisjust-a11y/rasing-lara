@@ -68,7 +68,7 @@ export const ACTS = {
 export const ACT_TEXT = {
   title: '🤹 Circus acts',
   hint: 'Short shows with a friend on the circus stage. 3 stars open the next level.',
-  unmet: 'Someone at the Tent Gate runs this one',
+  unmet: 'Someone at the Tent Gate does this one',
   hearts: (n, name, now) => `${n} ♥ with ${name} (now ${now})`,
   stars: (n, now) => `${n} bakery stars (now ${now})`,
   town: (name, back) => `${name} is out. Back at the circus at ${back}`,

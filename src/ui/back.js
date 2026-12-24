@@ -3,7 +3,7 @@
 import { toast } from './toast.js';
 
 const STEPS = 4;
-const HOLDS = '.cutscene, #nightfall, .reveal, .duel, .shift, .cupshow, .digtap';   // on these without such a button (a scene plays, a pack opens) the press does nothing
+const HOLDS = '.cutscene, #nightfall, .reveal, .duel, .shift, .cupshow, .digtap, .ticketshow';   // on these without such a button (a scene plays, a pack opens) the press does nothing
 const TEXT = { leave: 'Press back once more to leave the game 💗', mini: 'Lara is in the middle of it! “Skip” ends a step 🐾' };
 let left = window.history.state?.lara || 0, leaving = false;
 

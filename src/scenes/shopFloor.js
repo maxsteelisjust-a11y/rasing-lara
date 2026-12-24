@@ -8,7 +8,7 @@ import { VISITORS } from '../data/visitors.js';
 import { ACTORS } from '../data/meetings.js';
 import { jobAt } from '../systems/jobs.js';
 import { FLOOR_DEPTH } from './roomProps.js';
-import { standScale } from './visitors.js';
+import { standScale } from './figures.js';
 import { GAGS } from './shopGags.js';
 
 const HOLD = { shift: true };

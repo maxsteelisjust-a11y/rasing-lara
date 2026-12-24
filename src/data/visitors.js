@@ -294,7 +294,7 @@ export const VISITORS = {
   // Met at the Moonlit Circus Tent Gate (data/meetings.js pomni_jax), who visit it in the evening. Voices: docs/VOICES.md + CHARACTERS.md §4–5.
   // Hearts 2 / 4: small scenes, the Legendary cards at 4 (docs/CARDS.md "Duo"); a quest each, Jax's ends with the Pomni & Jax plush.
   pomni: {
-    name: 'Pomni', zone: 'circus_gate', den: { zone: 'circus_gate', spot: [180, 1070] }, size: 1.7,
+    name: 'Pomni', zone: 'circus_gate', den: { zone: 'circus_gate', spot: [210, 1140] }, size: 1.7,
     portrait: 'visitors/friend58_pomni', head: 'visitors/head_pomni', bubble: '#ffeef0',
     sprites: {
       idle: 'visitors/pomni', talk: 'visitors/pomni_talk', wave: 'visitors/pomni_wave', celebrate: 'visitors/pomni_celebrate',
@@ -340,7 +340,7 @@ export const VISITORS = {
     ],
   },
   jax: {
-    name: 'Jax', zone: 'circus_gate', den: { zone: 'circus_gate', spot: [535, 1070] }, size: 2.0,
+    name: 'Jax', zone: 'circus_gate', den: { zone: 'circus_gate', spot: [610, 1130] }, size: 2.0,
     portrait: 'visitors/friend58_jax', head: 'visitors/head_jax', bubble: '#efe6fb',
     sprites: {
       idle: 'visitors/jax', talk: 'visitors/jax_talk', wave: 'visitors/jax_wave', celebrate: 'visitors/jax_celebrate',

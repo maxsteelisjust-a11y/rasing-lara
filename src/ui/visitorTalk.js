@@ -44,7 +44,7 @@ export function initVisitorTalk() {
 }
 
 /** Lara sits and listens while the panel is open. */
-function hold(on) {
+export function hold(on) {
   const room = scenes.room();
   if (!room) return;
   if (on) room.brain.setPlan([{ pose: 'look', ms: 1e9 }], HOLD);
@@ -97,11 +97,11 @@ export async function handInHere(id) {
   if (!await handIn(id)) closePanel();
 }
 
-/** Heart scenes earned away from a talk (serving them at the bakery, a circus act): the panel opens, they play, it closes. first = a last word said before them. */
-export async function heartScenes(id, list, first = null, mood = 'neutral') {
+/** Heart scenes earned away from a talk (serving them at the bakery, a circus act): the panel opens, they play, it closes. first = a last word said before them, finds = cards that came with it. */
+export async function heartScenes(id, list, first = null, mood = 'neutral', finds = []) {
   panelFor(id);
   if (first) await say([first], mood);
-  if (!await scenesOf(id, list)) closePanel();
+  if (!await scenesOf(id, list, null, finds)) closePanel();
 }
 
 /** After a get-together: everyone who reached something says it, one after another, then all their gifts are shown together. all = [[id, heart scenes]]. */

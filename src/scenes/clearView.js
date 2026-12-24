@@ -15,8 +15,8 @@ export class ClearView {
 
   /** Everybody who can stand in front of her: friends, the people of a scene, folk in town, a customer. */
   people() {
-    const { visitors, meetings, strollers, shop } = this.room;
-    return [...Object.values(visitors.list).map((it) => it.img), ...Object.values(meetings.actors).filter((a) => a.getData('kind')), ...strollers.list.map((s) => s.img), shop.who?.img].filter((o) => o?.active);
+    const { visitors, residents, meetings, strollers, shop } = this.room;
+    return [...[visitors, residents].flatMap((f) => Object.values(f.list)).map((it) => it.img), ...Object.values(meetings.actors).filter((a) => a.getData('kind')), ...strollers.list.map((s) => s.img), shop.who?.img].filter((o) => o?.active);
   }
 
   her() { const L = this.room.lara; return herBox(L, L.dh * L.scaleY); }

@@ -31,7 +31,9 @@ export const places = {
     if (this.open(id)) return '';
     const o = ROOMS[id].opens;
     if (o.place) return this.lockText(o.place);
-    return o.early && missing(o).every((k) => k === 'day' || k === 'hours') ? o.early : o.text;
+    const left = missing(o), own = left.find((k) => o.lock?.[k]);   // lock = words of its own for one of the things that are missing
+    if (own) return o.lock[own];
+    return o.early && left.every((k) => k === 'day' || k === 'hours') ? o.early : o.text;
   },
   /** True while the way in should not even show. */
   hidden(id) { return !!ROOMS[id]?.opens?.secret && !this.open(id); },

@@ -1,7 +1,7 @@
 // Pierrot's puppet stories (DESIGN §7.2): once his quest `after` is done he puts on one short show a game day on the circus Stage. The stories come in this order, then start over.
 // Rules: systems/puppetShows.js, reward: ECONOMY.puppets, the way in: ui/puppetTheatre.js + the mask that floats over the Stage (scenes/meetingScene.js, which also plays the steps).
 // Each show: { id, title, icon, steps (the step list of data/meetings.js), last: his last word once the curtain is down }.
-// His rules (docs/VOICES.md): on stage he is a mime, so a show has picture bubbles only, never a word. `last` is said when the tent is empty and only Lara is there: text = the
+// His rules (docs/VOICES.md): on stage he is a mime, so a show has picture bubbles only, never a word. `last` is said when the tent is empty (the Jester is off, writing his notes) and only Lara is there: text = the
 // mime, words = the few soft words (at most 12) he says when nobody else is around. Jealous and devoted, never a threat; the goose may lose, nobody gets hurt. One small tap per show at most.
 const WHO = 'pierrot', DOG = 'items/puppet_dog', CLOWN = 'items/puppet_clown', GOOSE = 'items/puppet_goose', ROSE = 'items/forage_rose';
 const mime = (show, ms = 1300) => ({ mime: WHO, show, ms });

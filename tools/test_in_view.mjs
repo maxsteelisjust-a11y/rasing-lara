@@ -1,5 +1,5 @@
 // Lara is always to be seen (VIEW in data/roomFit.js): `node tools/test_in_view.mjs`, about a minute. Run it after touching scenes, seats, strolls, visitors or clearView.js.
-// 1. On paper: every scene of every friend, both get-togethers with every company, the Present Job: nobody stands in front of her at any size of the friends.
+// 1. On paper: every scene of every friend, both get-togethers with every company, the circus story, the Present Job: nobody stands in front of her at any size of the friends.
 // 2. In the park and in town, on paper: wherever she stands, whoever hides her finds a place to step aside to, and no stroll crosses in front of her.
 // 3. In the browser, at 360 and 412 wide: a friend put right in front of her is see-through at once and then steps aside; the picnic with Vox in the front seat; a fixed friend; a tap behind one.
 import assert from 'node:assert/strict';
@@ -10,6 +10,8 @@ import { VISITORS } from '../src/data/visitors.js';
 import { MEETINGS, QUEST_SCENES, ACTORS } from '../src/data/meetings.js';
 import { BIG_SCENES } from '../src/data/bigScenes.js';
 import { PUPPET_SHOWS } from '../src/data/puppetShows.js';
+import { STORY } from '../src/data/circusStory.js';
+import { personOf } from '../src/data/residents.js';
 import { GROUP_EVENTS } from '../src/data/groupEvents.js';
 import { VISITORS as FIT, VIEW } from '../src/data/roomFit.js';
 import { state } from '../src/core/state.js';
@@ -33,8 +35,8 @@ function scene(name, place, steps, start) {
     for (const [id, a] of Object.entries(act)) for (const size of [FIT.size.min, FIT.size.base, FIT.size.max]) {
       seen++;
       if (a.at[1] <= L[1]) continue;
-      const v = VISITORS[a.kind] || ACTORS[a.kind], own = VISITORS[a.kind], first = dims(own ? v.sprites.idle : Object.values(v.sprites)[0]), m = dims(v.sprites[a.sprite] || v.sprites.idle) || first;
-      const k = ((a.size ?? v.size) * (own ? (v.fixedSize ? 1 : size) * FIT.scale : 1) * laraH(room, a.at[1])) / first.h, share = hides(seenBox(m, a.at[0], a.at[1], m.w * k, m.h * k, a.flip), her);
+      const v = personOf(a.kind) || ACTORS[a.kind], own = personOf(a.kind), first = dims(own ? v.sprites.idle : Object.values(v.sprites)[0]), m = dims(v.sprites[a.sprite] || v.sprites.idle) || first;
+      const k = ((a.size ?? v.size) * (own ? (v.fixedSize ? 1 : Math.min(size, v.most ?? size)) * FIT.scale : 1) * laraH(room, a.at[1])) / first.h, share = hides(seenBox(m, a.at[0], a.at[1], m.w * k, m.h * k, a.flip), her);
       if (share > VIEW.see[0]) bad.add(`${name} (${place}), step ${i}: ${id} at ${a.at} hides ${Math.round(share * 100)}% of Lara at ${L}`);
     }
   };
@@ -45,6 +47,7 @@ function scene(name, place, steps, start) {
     else if (s.leave || s.bag) delete act[s.leave || s.bag];
     else if (s.walk) L = s.walk;
     else if (s.hop) L = s.hop.at(-1);
+    else if (s.pull) { L = s.to; act[s.pull].at = [L[0] - 100, L[1] - 6]; }
     else if (s.trail) L = [s.trail.at(-1)[0], s.trail.at(-1)[1] + 6];
     else if (s.chase && act[s.chase]) { const p = s.path.at(-1); act[s.chase].at = p; L = [p[0] + (p[0] > 360 ? -150 : 150), p[1] + 20]; }
     look(i);
@@ -55,6 +58,7 @@ for (const [id, m] of Object.entries(MEETINGS)) { const place = m.trigger.zone |
 for (const [id, m] of Object.entries(QUEST_SCENES)) scene(`quest ${id}`, m.place || VISITORS[m.who].den?.zone || 'park', m.steps);
 for (const [id, m] of Object.entries(BIG_SCENES)) { const place = m.place || VISITORS[m.who].zone; scene(`big scene ${id}`, place, m.steps, m.mark && under(m.mark, place)); }
 for (const s of PUPPET_SHOWS.shows) scene(`puppets ${s.title}`, PUPPET_SHOWS.place, s.steps, under(PUPPET_SHOWS.mark.at, PUPPET_SHOWS.place));
+for (const { id, parts } of STORY) for (const [i, p] of parts.entries()) for (const way of p.steps.find((s) => s.pick)?.pick || [null]) scene(`circus story ${id} ${i + 1}`, p.place, p.steps.flatMap((s) => (s.pick ? way.steps : [s])), p.auto ? null : under(p.at, p.place));
 const GANG = Object.keys(VISITORS).filter((id) => !VISITORS[id].loner);
 for (const [id, e] of Object.entries(GROUP_EVENTS)) for (let n = 0; n <= e.again.length; n++) {
   state.events[id] = { day: 0, count: n, told: true };

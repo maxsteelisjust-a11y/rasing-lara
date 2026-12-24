@@ -55,3 +55,6 @@
 .cutscene .filmtitle b{display:block;font-size:clamp(28px,9vw,40px);letter-spacing:3px;color:#ffe9b8;text-shadow:0 0 18px #ffb85a}
 .cutscene .filmtitle small{display:block;margin-top:8px;font-size:15px;color:#f6cfe2}
 @keyframes titlein{from{opacity:0;scale:1.15}}
+/* one light in the dark, on Lara (scenes/sceneCircus.js) */
+.cutscene .spotlight{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none;background:radial-gradient(ellipse 120px 150px at var(--x,50%) var(--y,60%),#fff2c022 0,#fff2c01a 62%,#120a2ab8 100%)}
+.cutscene .pawmark.ask{background:#8e5aa8dd}

@@ -97,6 +97,10 @@ export const ECONOMY = {
   // Pierrot's puppet stories (systems/puppetShows.js): friendship with him for watching, one show a game day. Small on purpose, like a chat.
   puppets: { friend: 2 },
 
+  // The two who run the circus. punches = holes on Lara's ticket until it is full (one a game day, systems/ticket.js), treat = what a full one brings (into the fridge).
+  // story = the end of "One little star" (systems/circusStory.js), once: coins, friendship with Pierrot, a card.
+  circus: { punches: 10, treat: 'treats', story: { coins: 25, points: 10, card: 'ticket_master' } },
+
   // The 8 and 10 heart scenes (systems/bigScenes.js): coins, once each, by hearts.
   stories: { 8: 30, 10: 60 },
 

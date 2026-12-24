@@ -101,7 +101,7 @@ function editPage(t) {
 }
 
 /** After a battle: resolves 'again' | 'next' | 'change', or null for done. */
-export async function afterPage(t, { name, head, line = null, r, pay, next = null, note = '', again = null, change = true }) {
+export async function afterPage(t, { name, head, line = null, r, pay, next = null, note = '', extra = '', again = null, change = true }) {
   const gifts = [pay?.coins && MENU.coins(pay.coins), pay?.points && MENU.friend(name), pay?.step && `★ ${pay.step}`, pay?.find && MENU.card].filter(Boolean);
   const mat = pay?.mat && MATS[pay.mat], choose = () => prizes.waiting().includes(pay?.pick), praise = pickOne(CHEER[r.won ? 'win' : 'lose']);
   const html = () => `${img('cards/art_lara_hero', 'hero')}<h2>${r.won ? TALK.win : TALK.lose}</h2>
@@ -110,7 +110,7 @@ export async function afterPage(t, { name, head, line = null, r, pay, next = nul
       <p class="score">Lara ${r.hearts[0]} 💗 ${r.hearts[1]} ${name}</p>
       ${gifts.length ? `<p class="gifts">${gifts.map((g) => `<span>${g}</span>`).join('')}</p>` : ''}
       ${mat ? `<div class="matwon">${img(mat.thumb)}<p><b>${MENU.matWon(mat.name)}</b></p>${state.settings.duelMat === pay.mat ? `<small>${MENU.matUsed}</small>` : button('mat', MENU.useMat, { v: pay.mat })}</div>` : ''}
-      ${note ? `<p class="note">${note}</p>` : ''}
+      ${note ? `<p class="note">${note}</p>` : ''}${extra}
       ${choose() ? button('pick', MENU.pick, { cls: 'go' }) : ''}
       ${next ? button('next', next, { cls: choose() ? '' : 'go' }) : ''}
       ${again === false ? '' : button('again', again || (r.won ? MENU.again : MENU.retry), { cls: next || choose() ? '' : 'go' })}

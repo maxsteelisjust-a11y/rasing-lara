@@ -45,6 +45,7 @@ const { BIG_SCENES } = await load('src/data/bigScenes.js');
 const { CLOSE_SCENES } = await load('src/data/closeScenes.js');
 const { CLOSE_QUESTS } = await load('src/data/closeFriends.js');
 const { ROOMS } = await load('src/data/rooms.js');
+const { layoutProblems, decorateOptions, residentClashes } = await load('src/core/layout.js');
 const { GUESTS, GUESTS_PER_SHIFT } = await load('src/data/guests.js');
 const { QUEST_ITEMS } = await load('src/data/questItems.js');
 const { guests } = await load('src/systems/guests.js');
@@ -642,8 +643,62 @@ for (const job of [BAKERY, NOODLE_BAR]) {
   }
 }
 
+// ---- the two who run the circus (data/residents.js, residentLines.js, circusMoments.js, circusStory.js): 12 words at most, faces and pictures that exist, Pierrot has words only where nobody else is, the Ticket
+// Master never swears, nobody is named too early, and they stand on the screen, on no sign, thing or friend.
+{
+  const { RESIDENTS, GUESTS: OVER, personOf } = await load('src/data/residents.js'), { RESIDENT_LINES, CHAT, NOTES, PUNCH, PUNCH_AGAIN } = await load('src/data/residentLines.js');
+  const { MOMENTS: LITTLE, JEALOUS, SOOTHED, TEASING, WORK } = await load('src/data/circusMoments.js'), { STORY, POSTERS } = await load('src/data/circusStory.js'), { IFS, partsOf } = await load('src/systems/residents.js');
+  const tag = /^\[([a-z]+)\]\s*/, known = new Set(['pierrot', ...Object.keys(RESIDENTS)]);
+  /** One thing somebody says: alone = nobody of the circus hears it. */
+  const line = (from, who, l, { alone = false, met = [] } = {}) => {
+    const mood = tag.exec(l)?.[1], text = l.replace(tag, '');
+    if (wordCount(text) > 12) err(`${from}: over 12 words: "${l}"`);
+    if (mood === 'staff' ? who !== 'jester' : mood && !hasImg(`${personOf(who).head}_${mood === 'sad' ? 'shy' : mood}`)) err(`${from}: ${who} has no face "${mood}"`);
+    if (who === 'pierrot' && !alone && /\p{L}/u.test(text.replace(/\*[^*]*\*|\[[^\]]*\]/g, ''))) err(`${from}: Pierrot speaks in company: "${l}"`);
+    if (who === 'ticket_master' && SWEARS.test(text)) err(`${from}: the Ticket Master never swears: "${l}"`);
+    for (const [other, re] of Object.entries(NAMES)) if (re.test(text) && other !== who && !known.has(other) && !met.includes(other)) err(`${from} names ${other} before Lara may have met them: "${l}"`);
+  };
+  for (const [id, v] of Object.entries(RESIDENTS)) { art(`${id} portrait`, v.portrait); for (const k of Object.values(v.sprites)) art(`${id}`, k); for (const m of ['neutral', 'happy', 'annoyed', 'laugh', 'surprised']) art(`${id} head`, `${v.head}_${m}`); }
+  for (const [id, pools] of Object.entries(RESIDENT_LINES)) {
+    for (const [p, list] of Object.entries(pools)) for (const l of list) { if (l.if && !IFS[l.if]) err(`${id} ${p}: no condition "${l.if}"`); if (l.met) point(`${id} ${p}`, 'visitor', VISITORS, l.met); for (const t of partsOf(l)) line(`${id} ${p}`, id, t, { met: [l.met] }); }
+    for (const p of [CHAT[id].pools, CHAT[id].urgent, CHAT[id].after, CHAT[id].morning || []].flat()) if (!pools[p]?.length) err(`${id}: a chat asks for "${p}", which has no lines`);
+    if (Object.values(pools).flat().filter((l) => partsOf(l).some((t) => SWEARS.test(t))).length > 3) err(`${id}: more than three swears in all`);
+  }
+  for (const [k, n] of Object.entries(NOTES)) for (const l of n.lines) line(`ticket note ${k}`, 'ticket_master', l);
+  for (const l of [...PUNCH.flatMap(partsOf), ...PUNCH_AGAIN]) line('ticket punch', 'ticket_master', l);
+  for (const w of WORK) if (!RESIDENTS.ticket_master.sprites[w.look] || /\p{L}/u.test(w.sign)) err(`the Ticket Master's work: "${w.sign}" (${w.look})`);
+  const small = (from, steps, met = []) => { for (const s of steps) { if (s.by && s.look && !personOf(s.by)?.sprites[s.look]) err(`${from}: ${s.by} has no picture "${s.look}"`); if (s.say) line(from, s.by, s.say, { met }); } };
+  for (const [id, m] of Object.entries(LITTLE)) {
+    if (!OVER[m.place]) err(`circus moment ${id}: no such place "${m.place}"`);
+    for (const s of m.steps) for (const who of [s.by, s.near, ...(s.bows || [])].filter(Boolean)) if (![...m.cast, ...(m.needs || [])].includes(who)) err(`circus moment ${id}: ${who} is in it but not in its cast`);
+    small(`circus moment ${id}`, m.steps, m.needs);
+  }
+  for (const j of JEALOUS) line('Pierrot is jealous', 'pierrot', j.say);
+  for (const l of SOOTHED) line('Pierrot is happy again', 'pierrot', l);
+  for (const list of Object.values(TEASING)) for (const steps of list) small('Pierrot teases', steps);
+  for (const sc of STORY) {
+    if (sc.needs.quest && !VISITORS.pierrot.quests.some((q) => q.id === sc.needs.quest)) err(`circus story ${sc.id}: Pierrot has no quest "${sc.needs.quest}"`);
+    sc.parts.forEach((p, i) => {
+      const from = `circus story ${sc.id} ${i + 1}`, all = p.steps.flatMap((s) => [s, ...(s.pick || []).flatMap((x) => x.steps)]), who = new Set(all.filter((s) => s.actor).map((s) => s.actor)), met = all.filter((s) => VISITORS[s.if]).map((s) => s.if);
+      if (!OVER[p.place] || !p.hint) err(`${from}: its place or its hint is missing`);
+      if (i < sc.parts.length - 1 && !p.done) err(`${from}: says nothing about where to go next`);
+      for (const s of all) {
+        const act = s.actor || s.sprite?.actor, v = act && (personOf(act) || ACTORS[act]);
+        if (act && !v?.sprites[s.actor ? s.sprite : s.sprite.name]) err(`${from}: ${act} has no picture "${s.actor ? s.sprite : s.sprite.name}"`);
+        for (const x of [s.sprite?.actor, s.say, s.leave, s.move, s.pull, s.about, s.by, s.to].filter((x) => typeof x === 'string' && x !== 'lara')) if (!who.has(x)) err(`${from}: ${x} is not on the stage`);
+        for (const k of [s.held, s.give, s.poster, s.lay].filter(Boolean)) art(from, k);
+        if (s.if && s.if !== 'flyers' && s.if !== 'noFlyers') point(from, 'visitor', VISITORS, s.if);
+        if (s.say) for (const l of s.lines) line(from, s.say, l, { alone: p.quiet || sc.id === 'star', met });   // on the last evening he says it in front of everybody
+        if (s.call && wordCount(s.call) > 12) err(`${from}: over 12 words: "${s.call}"`);
+        for (const [x, lines] of Object.entries(s.ask || {})) for (const l of lines) line(from, x, l, { met });
+      }
+    });
+  }
+  for (const p of POSTERS) { art('poster', p.img); for (const k of [p.from, p.to].filter(Boolean)) if (!STORY.some((x) => x.id === k)) err(`poster ${p.img}: no scene "${k}"`); }
+  for (const p of residentClashes(manifest)) err(p);
+}
+
 // ---- 9. room safe zone (core/layout.js, docs/ROOM_LAYOUT.md) -----------------------------------------------------
-const { layoutProblems, decorateOptions } = await load('src/core/layout.js');
 const { seasons } = await load('src/systems/seasons.js');
 const { SEASONS } = await load('src/data/seasons.js');
 for (const day of [new Date(2026, 5, 1), new Date(2026, SEASONS.christmas.from[0] - 1, SEASONS.christmas.from[1])]) for (const place of Object.keys(ROOMS)) {   // an ordinary day, and Christmas (other furniture)

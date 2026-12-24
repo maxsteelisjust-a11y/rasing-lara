@@ -1,6 +1,8 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting for Claude right now:** `circus_residents/` (the Jester and the Ticket Master) and `final_set/` (burrow, training ring, keepsakes, trophies, app icon), all owner-approved, READMEs included.
+**Waiting for Claude right now:** `final_set/` (burrow, training ring, keepsakes, trophies, app icon), owner-approved, README included.
+
+**Processed 24 Dec 2026 (Claude):** `circus_residents/` → `visitors/jester_*`, `visitors/ticket_master_*`, their heads (`head_*`, 128), `items/poster_*`, `items/staff_in_bed`. `jester_no_staff` was made from the annoyed picture (for the scene where Lara has his staff). Sources removed, the README stays.
 
 **Processed 24 Dec 2026 (Claude):** `cards_set_2/` → `cards/art_<id>` (9 pictures, as they were; the old Gojo picture is `cards/art_gojo_day_off` now). The README stays.
 

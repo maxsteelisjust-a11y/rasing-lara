@@ -5,6 +5,7 @@
 // cardCup: a battle of the Card Cup is waiting (true / false), picks: a card is waiting to be chosen (true / false).
 // party: get-together id (data/groupEvents.js: enough friends are close), partied (it has been held). job: how far the Present Job is (systems/presentJob.js stage); a text may say {job} = who is still to be visited.
 // NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
+// story: the circus's own story has something to go to (true / false); {circus} = where and what (the hint of that part, data/circusStory.js).
 // due: meeting id (data/meetings.js) whose day and digs have come. hiring (the bakery), show (she may enter a Puppy Cup), acts (a circus act is open), curio (that shop is open).
 // Text: {sit} {jump} {stars} = where she is now. From day NEXT.ideasFrom on one of the places goes to something for today.
 // IDEAS.list = the things for today (systems/todayIdeas.js works out if one is true, and its words): { id, icon, text(words) }, in turn a different one first each day.
@@ -23,6 +24,7 @@ export const NEXT = {
     { id: 'job_wait', icon: '🎁', text: 'The sack is full. The Grinch counts the presents in the park from 24 December.', when: { job: 'wait' }, done: { job: 'over' } },
     { id: 'job_turn', icon: '🎁', text: 'The Grinch is counting the presents in the park. Look for the “!”.', when: { job: 'turn' }, done: { job: 'over' } },
     { id: 'job_home', icon: '🎁', text: 'The presents are going home. Take Lara to the lounge.', when: { job: 'home' }, done: { job: 'over' } },
+    { id: 'circus', icon: '🎪', text: '{circus}', when: { story: true }, done: { story: false } },
     { id: 'sit', icon: '🐾', text: 'Teach her Sit: tap the training mat in the park.', done: { skill: { skill: 'manners', level: 1 } } },
     { id: 'dig', icon: '⛏️', text: 'Something is buried in the park. Tap the crack in the grass.', done: { digs: 1 } },
     { id: 'dig1', icon: '⛏️', text: 'Teach her Dig on the training mat. Then she can dig in the park every day.', when: { digs: 1 }, done: { skill: { skill: 'dig', level: 1 } } },
@@ -33,7 +35,7 @@ export const NEXT = {
     { id: 'wait_town', icon: '🏘️', text: 'The town opens on day 3. Until then: cook, play and train.', when: { before: 3, skill: { skill: 'manners', level: 1 } }, done: { day: 3 } },
     { id: 'town', icon: '🏘️', text: 'The town is open! Take the path on the left of the park.', when: { open: 'town' }, done: { met: 'pierrot' } },
     { id: 'job', icon: '🥐', text: 'The bakery is hiring. Tap Jobs in town.', when: { open: 'bakery' }, done: { shifts: 1 } },
-    { id: 'flyers', icon: '📄', text: 'Pierrot lost his circus flyers in town. Find all four.', when: { asked: 'pierrot_flyers' }, done: { quest: ['pierrot', 1] } },
+    { id: 'flyers', icon: '📄', text: 'Pierrot lost his circus flyers in town. Find all four: he can’t open without them.', when: { asked: 'pierrot_flyers' }, done: { quest: ['pierrot', 1] } },
     { id: 'tent', icon: '🎪', text: 'A striped tent stands over Willow Bridge, past the park’s back arch. Go and sniff.', when: { open: 'circus_gate' }, done: { met: 'pomni' } },
     { id: 'stones', icon: '🌟', text: 'The stepping stones at Willow Bridge need Jump 3. She has Jump {jump}: train it in the park.', when: { met: 'pomni' }, done: { skill: { skill: 'jump', level: 3 } } },
     { id: 'tv', icon: '📺', text: 'The TV in the lounge is acting strange. Tap it.', when: { due: 'vox' }, done: { met: 'vox' } },
@@ -69,6 +71,7 @@ export const IDEAS = {
     { id: 'train', icon: '🐾', text: (w) => `${w.skill} is at level ${w.now}. With ${w.need} she may enter the ${w.cup}.` },
     { id: 'reel', icon: '🎞️', text: () => 'SMG4 has a new blooper to print in the Edit Bay.' },
     { id: 'page', icon: '🃏', text: (w) => `${w.n} card${w.n === 1 ? '' : 's'} to go and the page “${w.name}” in the binder is full.` },
+    { id: 'ticket', icon: '🎫', text: (w) => `Lara’s circus ticket: ${w.n} of ${w.of}. The Ticket Master punches it at the Tent Gate, once a day.` },
     { id: 'stars', icon: '🌟', text: (w) => `${w.name}: ${w.n} of 3 stars so far. Cook it again?` },
   ],
 };

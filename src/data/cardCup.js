@@ -24,7 +24,7 @@ export const CARD_CUP = {
     pack: 'Open the Friend Pack', on: 'Open today', off: (day) => `Opens again on day ${day}`, tried: (day) => (day ? `Tried today. Next try: day ${day}` : 'Tried today. She may try again tomorrow!'), running: (rank, n, of) => `${rank} rank: battle ${n} of ${of} is waiting`,
     enter: 'To the circus stage', sleeping: 'Shh… Lara is sleeping 💤 The Card Cup can wait', busy: 'Something else is going on here right now',
     note: 'The Card Cup is open today and tomorrow! Pierrot waits at the circus stage.', toast: '🃏 The Card Cup is open, today and tomorrow!', wonNote: (rank) => `Lara won the Card Cup, ${rank} rank!`,
-    needs: { lesson: 'Gojo’s card lesson', circus: 'The Moonlit Circus (Pierrot’s 2nd heart opens it)', friends: (n, of) => `Friends to battle: ${n} of ${of} (2 hearts, not Pierrot: he is the judge)` },
+    needs: { lesson: 'Gojo’s card lesson', circus: 'The Moonlit Circus (Pierrot’s 2nd heart and his flyers open it)', friends: (n, of) => `Friends to battle: ${n} of ${of} (2 hearts, not Pierrot: he is the judge)` },
   },
   // Pierrot judges without words.
   says: {

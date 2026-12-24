@@ -4,9 +4,10 @@ import { NEXT } from '../data/nextSteps.js';
 import { holds } from './when.js';
 import { presentJob } from './presentJob.js';
 import { skills } from './skills.js';
+import { circusStory } from './circusStory.js';
 import { todayIdeas } from './todayIdeas.js';
 
-const fill = { job: () => presentJob.who(), sit: () => skills.level('manners'), jump: () => skills.level('jump'), stars: () => state.bakery.stars };   // {name} in a step's text
+const fill = { circus: () => circusStory.hint(), job: () => presentJob.who(), sit: () => skills.level('manners'), jump: () => skills.level('jump'), stars: () => state.bakery.stars };   // {name} in a step's text
 
 /** The hints to show now, first things first: [{ id, icon, text }]. One place is kept for something she can do today, once the first days are over. */
 export function nextSteps() {

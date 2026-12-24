@@ -1,0 +1,36 @@
+/* Lara's circus ticket (ui/ticketCard.js): cream paper with half-moons bitten out of its sides, gold once he has coloured it in; ten stars that become holes; the 31a stamp. */
+.ticket{position:relative;width:272px;max-width:100%;box-sizing:border-box;margin:auto;padding:12px 22px 10px;text-align:center;color:#6b4416;background:#fff6df;border-radius:10px;overflow:hidden;
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket::after{content:"";position:absolute;inset:5px;border:2px dashed #c9a15a;border-radius:7px;pointer-events:none}
+.ticket .paint{position:absolute;inset:0;background:linear-gradient(100deg,#ffe08a,#ffd06a 35%,#fff0b8 50%,#ffc861 65%,#f7b7cf);clip-path:inset(0 100% 0 0)}
+.ticket.coloured .paint{clip-path:none}
+.ticket.painting .paint{animation:ticketPaint 2.2s steps(9) both}
+.ticket>*:not(.paint){position:relative}
+.ticket b{display:block;font:800 13px/1.2 "Trebuchet MS",sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.ticket strong{display:block;margin:3px 0 1px;font:800 21px/1.15 "Trebuchet MS",sans-serif;color:#8a3565}.ticket em{font-style:normal}
+.ticket small{display:block;font:600 12px/1.2 "Trebuchet MS",sans-serif}
+.ticket .holes{display:flex;justify-content:center;gap:4px;margin:8px 0 2px}
+.ticket .holes i{width:18px;height:18px;border-radius:50%;font:normal 13px/18px sans-serif;color:#c08a3a;background:#fff9}
+.ticket .holes i.on{background:#6d3f63;box-shadow:inset 0 2px 3px #0007}
+.ticket .holes i.fresh{animation:ticketPunch .45s .45s cubic-bezier(.2,2,.5,1) both}
+.ticket u{position:absolute;right:12px;top:47px;padding:2px 5px;border:2.5px solid #c23a6b;border-radius:8px;color:#c23a6b;font:800 13px/1 "Trebuchet MS",sans-serif;text-decoration:none;transform:rotate(12deg)}
+.ticket>u:not(.paint){position:absolute}
+.ticketshow .ticket u{opacity:0}.ticketshow .ticket.stamped u,.ticketshow.over .ticket u{opacity:.85}
+.ticketshow .ticket.stamped u{animation:ticketStamp .3s cubic-bezier(.2,2,.5,1) both}
+.ticketshow{position:absolute;left:0;right:0;top:20%;padding:0 30px;animation:ticketIn .35s cubic-bezier(.2,1.6,.5,1) both;filter:drop-shadow(0 8px 14px #4a1f4466)}
+.ticketshow.over{inset:0;z-index:28;padding-top:26vh;background:#3b1c3a55}
+.ticketshow.out{opacity:0;transform:translateY(40px) scale(.8);transition:opacity .3s,transform .3s}
+.dialogue .bubble p.staff{font-style:italic;color:#8a3fa0}
+.scrap.circus h3{margin:0 0 6px}.scrap.circus .ticket{margin:6px auto 8px}.scrap.circus p{margin:2px 0;font-size:12.5px}
+.scrap.circus .two{display:flex;gap:10px;align-items:center;margin-bottom:4px}.scrap.circus .two img{width:52px;height:52px;border-radius:50%;border:3px solid #e6c8ff;background:#fff;object-fit:contain;padding:2px;flex:none}
+@keyframes ticketPaint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes ticketPunch{from{transform:scale(2.4);opacity:0}}
+@keyframes ticketStamp{from{transform:rotate(-20deg) scale(3);opacity:0}}
+@keyframes ticketIn{from{transform:translateY(-30px) scale(.7);opacity:0}}
+/* The Jester's strip over a cup (ui/ringmaster.js) */
+.ringmaster{position:absolute;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));z-index:29;display:flex;gap:10px;align-items:center;text-align:left;padding:8px 14px 8px 8px;border:3px solid #7a2f8a;border-radius:18px;
+  background:#fbf0ff;color:#4f2459;box-shadow:0 8px 20px #2a103a66;animation:ringIn .3s cubic-bezier(.2,1.5,.5,1) both}
+.ringmaster.out{opacity:0;transform:translateY(-20px);transition:opacity .25s,transform .25s}
+.ringmaster img{width:50px;height:50px;object-fit:contain;flex:none}.ringmaster b{display:block;font:800 13px/1.2 "Trebuchet MS",sans-serif;color:#7a2f8a}
+.ringmaster em{display:block;font:600 15px/1.3 "Trebuchet MS",sans-serif}.ringmaster em.staff{font-style:italic;color:#8a3fa0}
+@keyframes ringIn{from{transform:translateY(-40px);opacity:0}}

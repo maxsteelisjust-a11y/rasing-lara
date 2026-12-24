@@ -111,7 +111,8 @@ test('every idea for today is short, and is only told when it is true', () => {
   { state.clock.day = 5; state.bakery.shifts = Math.max(1, state.bakery.shifts); const all = nextSteps(), sit = all.filter((n) => /\bSit\b/.test(n.text)); assert.ok(sit.length < 2, sit.map((n) => n.text).join(' | ')); }
   for (const i of todayIdeas()) assert.ok(i.text.length <= 100, `${i.text} (${i.text.length})`);
   for (const s of NEXT.steps) assert.ok(s.text.length <= 130, s.id);
-  assert.equal(IDEAS.list.length, 12); assert.equal(nextSteps().length, NEXT.show);
+  assert.ok(!ids.includes('ticket')); state.circus.story.n = 1; assert.ok(todayIdeas().some((i) => i.id === 'ticket')); state.circus.ticket.day = 5; assert.ok(!todayIdeas().some((i) => i.id === 'ticket'), 'punched today');
+  assert.equal(IDEAS.list.length, 13); assert.equal(nextSteps().length, NEXT.show);
 });
 console.log(bad ? `${bad} failed` : 'all passed');
 process.exit(bad ? 1 : 0);

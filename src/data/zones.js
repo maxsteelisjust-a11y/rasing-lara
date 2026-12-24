@@ -255,7 +255,8 @@ export const ZONES = {
     day: 'rooms/circus_gate_day', night: 'rooms/circus_gate_night',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf4dccf,
-    opens: { friend: { id: 'pierrot', hearts: 2 }, day: 4, secret: true, text: 'Pierrot knows a place… be better friends first (2 💗)',
+    opens: { friend: { id: 'pierrot', hearts: 2 }, quest: 'pierrot_flyers', day: 4, secret: true, text: 'Pierrot knows a place… be better friends first (2 💗)',
+      lock: { quest: '*turns out his empty pockets* Pierrot can’t open without his flyers. Find them in town 📄' },
       early: 'The striped tent isn’t up yet. Come back on day 4 🎪',
       appear: '🎪 A striped tent has appeared past the park’s back arch!' },
     slots: {},
@@ -279,7 +280,7 @@ export const ZONES = {
     note: { at: [555, 600] },
     entries: {
       circus_lantern_lane: { start: [360, 1480], to: [360, 1280] },
-      circus_stage:        { start: [370, 700], to: [370, 820] },
+      circus_stage:        { start: [370, 700], to: [400, 1040] },   // past the Ticket Master, so he does not hide her
     },
     exits: {
       stage: { to: 'circus_stage', door: { x: 370, y: 570, w: 130, h: 200 }, spot: [370, 710], label: '🎭 Stage' },

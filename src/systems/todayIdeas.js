@@ -23,6 +23,7 @@ import { groupEvents } from './groupEvents.js';
 import { places } from './places.js';
 import { puppetShows } from './puppetShows.js';
 import { skills } from './skills.js';
+import { ticket } from './ticket.js';
 import { whereabouts } from './whereabouts.js';
 
 const least = (list, by) => list.reduce((best, x) => (best === null || by(x) < by(best) ? x : best), null);
@@ -61,6 +62,7 @@ const about = {
   },
   party() { const id = liveIds(GROUP_EVENTS).find((x) => groupEvents.of(x).count && groupEvents.ready(x)); return id ? { name: GROUP_EVENTS[id].name, icon: GROUP_EVENTS[id].icon } : null; },
   puppet() { return puppetShows.today() ? { when: puppetShows.away() || '' } : null; },
+  ticket() { const { n, of } = ticket.card(); return ticket.ready() ? { n: n % of, of } : null; },
   reel() { return places.open('glitch_studio') && !bloopers.spent() && bloopers.tape().length ? {} : null; },
   page() {   // the fullest page she has started
     const p = state.cards.starter ? least(cardPages.list().filter((x) => x.own && !x.full), (x) => x.cards.length - x.own) : null;

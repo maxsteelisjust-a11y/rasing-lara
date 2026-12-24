@@ -17,6 +17,7 @@ export const WAYS = {
   hearts:  { short: (who, n) => `${who}, ${n} ♥`, long: (who, n) => `A present from ${who} at ${n} hearts.` },
   quest:   { short: (who) => `A quest of ${who}`, long: (who, title) => `${who}’s quest “${title}”.` },
   unmet:   { short: (n) => `A new friend${n ? `, ${n} ♥` : ''}`, long: (hint) => `From a friend Lara hasn’t met yet. ${hint}` },
+  story:   { short: () => 'The circus story', long: () => 'At the end of the story of the Moonlit Circus, on its stage.' },
   shop:    { short: () => 'Friend Packs', long: () => 'In Friend Packs, one a day.' },
   battle:  { short: (who, step) => `Beat ${who}: ${step}`, long: (first, again) => [first && `Choose it for beating ${first} for the first time.`, again && `Beat ${again} once more and choose it: that prize has new cards.`].filter(Boolean).join(' ') },
   cardCup: { short: (rank) => `Card Cup: ${rank}`, long: (rank) => `Choose it for winning the ${rank} rank of the Card Cup.` },
