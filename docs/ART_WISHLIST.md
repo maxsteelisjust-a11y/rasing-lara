@@ -252,4 +252,4 @@ Made by Astra, PROCESSED and in the game (Claude, 22 Dec 2026).
 - [x] 3 dock icons in the same pink style as the others: orb, TV set, film strip. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/icon_orb.webp`, `icon_tv.webp`, `icon_film_strip.webp` — PROCESSED (Claude, 23 Dec 2026)
 
 ## Odin's care (24 Dec 2026; step B3, optional: without them use his ten poses)
-- [ ] 5 more Odin poses, same dog, size and light as `assets/incoming/odin/`: poorly in a blanket, muddy, in bath foam, carrying his empty bowl, fainted on his side.
+- [x] **OWNER APPROVED + SOURCE STAGED:** 5 more Odin poses, same dog, size and light as `assets/incoming/odin/`: poorly in a blanket, muddy, in bath foam, carrying his empty bowl, fainted on his side.

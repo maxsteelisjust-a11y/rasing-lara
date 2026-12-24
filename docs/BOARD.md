@@ -12,7 +12,7 @@ Only one Claude Code chat works at a time.
 **Part B: Lara and the world**
 - [ ] [ ] **B1. Tracking and the 8 keepsakes** in the places we have; the meadow sign goes, Gojo gets a new entrance — docs/REFINE_PLAN.md §6
 - [ ] [ ] **B2. Tricks and habits** — docs/REFINE_PLAN.md §5
-- [ ] [ ] **B3. Odin,** the owner's own dog, lives in the house: wandering, mischief, begging and a little care (ten poses ready, five more coming; without them use the ten: `assets/incoming/odin/`) — docs/REFINE_PLAN.md §11
+- [ ] [ ] **B3. Odin,** the owner's own dog, lives in the house: wandering, mischief, begging and a little care (all 15 poses ready: `assets/incoming/odin/`) — docs/REFINE_PLAN.md §11
 
 **Part C: finish**
 - [ ] [ ] **C1. The owner plays it on the real phones;** what they find is fixed first
