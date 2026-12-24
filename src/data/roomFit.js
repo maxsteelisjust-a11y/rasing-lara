@@ -17,3 +17,9 @@ export const SAFE = { inset: 8, gap: 4, topPx: 70, bottomPx: 84, phones: [[360, 
 
 // NOTE: the paper on the door while everybody who lives there is out (scenes/doorNote.js), room units; small = only when they are back, a tap says the rest.
 export const NOTE = { w: 196, h: 104, small: { w: 168, h: 44 } };
+
+// VIEW: Lara is always to be seen (scenes/clearView.js). half = half of her width as a share of her height, air = the share of a friend's width at each side that hides nothing (hair, sleeves),
+//   most = a friend may stand where they hide this share of her, no more (stepping aside they leave half of it), see = [solid again below, see-through above] this share, glass = how solid they still are then,
+//   ms = how fast that comes and goes,
+//   beside = room units between her and a friend who has stepped aside, calm = ms she must have stood still first.
+export const VIEW = { half: 0.4, air: 0.12, most: 0.1, see: [0.13, 0.16], glass: 0.22, ms: 180, beside: 12, calm: 350 };

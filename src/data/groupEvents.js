@@ -24,8 +24,8 @@ const APPLAUSE = [
 ];
 const START_PICNIC = [
   { lay: 'items/picnic_blanket', at: [360, 1262], w: 600 },
+  { walk: [360, 1225] },   // first, or whoever sits down at the front hides her at the basket
   { seats: 'sit' },
-  { walk: [360, 1225] },
   { lara: 'happy', ms: 500 },
 ];
 

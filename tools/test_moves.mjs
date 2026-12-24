@@ -60,15 +60,16 @@ const parts = {
   /** Slow pictures: the old room carries on, a small sign shows, another tap changes the plan. */
   async slow() {
     const g = await open();
-    g.slow = 900;
-    await go(g, 'circus_stage'); await g.sleep(700);
+    g.slow = 2500;
+    await go(g, 'circus_stage');
+    await g.page.waitForFunction(() => !!document.getElementById('waiting'), null, { timeout: 15000 }).catch(() => assert.fail('the little sign shows'));
     assert.deepEqual(await g.place(), { saved: 'bedroom', room: 'bedroom' }, 'still in the bedroom while the stage loads');
-    assert.ok(await g.ev(() => !!document.getElementById('waiting')), 'the little sign shows');
     const x = await g.ev(() => { const r = window.__lara.scenes.room(); r.brain.command({ x: 200, y: 1200 }); return r.lara.x; });
     await g.sleep(500);
     if ((await g.place()).room === 'bedroom') assert.notEqual(await g.ev(() => window.__lara.scenes.room().lara.x), x, 'Lara still walks meanwhile');
     await there(g, 'circus_stage', 'slow stage');
     assert.ok(await g.ev(() => !document.getElementById('waiting')), 'the sign is gone');
+    g.slow = 900;
     await go(g, 'noodle_bar'); await g.sleep(400); await go(g, 'grinch_den');
     await there(g, 'grinch_den', 'another tap while it loads');
     await go(g, 'gojo_academy'); await g.sleep(300); await go(g, 'grinch_den'); await g.sleep(1500);

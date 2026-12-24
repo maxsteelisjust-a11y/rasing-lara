@@ -1,10 +1,11 @@
 // Friends walking about in the park and in town (data/strolls.js, the ways: systems/strollPlan.js): one at a time takes a slow walk, stops and looks round; now and then somebody says a
-// short word, to Lara or to a friend who is there too. A tap stops them (scenes/visitors.js). Whoever has a crack, a lost thing or a "!" come up under their feet steps aside.
+// short word, to Lara or to a friend who is there too. They never stand in front of Lara: they step aside when she comes to stand behind them. A tap stops them (scenes/visitors.js). Whoever has a crack, a lost thing or a "!" come up under their feet steps aside.
 import manifest from '../../assets/manifest.js';
 import { bus } from '../core/bus.js';
 import { standing } from '../core/layout.js';
 import { state } from '../core/state.js';
-import { VISITORS as FIT } from '../data/roomFit.js';
+import { VISITORS as FIT, VIEW } from '../data/roomFit.js';
+import { herBox } from '../core/cover.js';
 import { STROLL as S, WORDS, CHATS } from '../data/strolls.js';
 import { decor } from '../systems/decor.js';
 import { friends } from '../systems/friends.js';
@@ -51,32 +52,54 @@ export class Strolls {
 
   /** Where a friend who comes in stands; the ones who are there already make room if they have to. */
   spotFor(id) {
-    const at = Object.fromEntries(this.others(id).map((o) => [o.id, o.spot])), out = this.plan.arrange([...Object.keys(at), id], at, this.extras());
+    const at = Object.fromEntries(this.others(id).map((o) => [o.id, o.spot])), out = this.plan.arrange([...Object.keys(at), id], at, this.extras(), Math.random, this.her());
     for (const [other, spot] of Object.entries(out)) if (other !== id && !this.list[other].busy && (spot[0] !== at[other][0] || spot[1] !== at[other][1])) this.walk(other, spot);
     return out[id];
   }
 
   get quiet() { const sc = this.room; return this.hushed || sc.leaving || sc.meetings?.running || panelOpen() || document.body.classList.contains('minigame'); }
 
+  /** Lara's place: where she is, or where she is walking to. */
+  her() {
+    const L = this.room.lara, p = L && (this.room.brain?.goal || L);
+    return p ? herBox(p, this.room.props.laraHeightAt(p.y)) : null;
+  }
+
+  /** Whoever hides Lara where she stands (or will stand) steps aside, also while she talks with somebody else. */
+  makeWay() {
+    const sc = this.room, now = sc.time.now, her = this.her(), key = her && `${Math.round(her.x0 / 10)},${Math.round(her.y1 / 10)}`;
+    if (key !== this.herAt) { this.herAt = key; this.herSince = now; }   // following Daddy's finger: wait until it is clear where to
+    if (!her || this.hushed || sc.leaving || sc.meetings?.running || document.body.classList.contains('minigame') || now - this.herSince < VIEW.calm) return;
+    for (const [id, it] of Object.entries(this.list)) {
+      const spot = it.way ? it.to : [it.img.x, it.shadow.y + 2];
+      if (it.busy || !spot || !this.plan.shades(id, spot, her)) continue;
+      const to = this.plan.aside(id, [it.img.x, it.shadow.y + 2], this.others(id), this.extras(), her);
+      if (to) this.walk(id, to, S.aside);
+    }
+  }
+
   tick() {
     const sc = this.room, now = sc.time.now;
-    if (!sc.sys.isActive() || this.quiet) return;
+    if (!sc.sys.isActive()) return;
+    this.makeWay();
+    if (this.quiet) return;
     const free = Object.keys(this.list).filter((id) => !this.list[id].busy && !this.list[id].way);
     const more = this.extras(), stuck = free.find((id) => { const { img, shadow } = this.list[id]; return !this.plan.fine(id, [img.x, shadow.y + 2], this.others(id), more); });
     const id = stuck || (now > this.walkAt && free.length && !Object.values(this.list).some((it) => it.way) ? pick(free) : null);
     if (id) {
       const { img, shadow } = this.list[id], from = [img.x, shadow.y + 2], L = sc.lara, r = L ? sc.props.laraHeightAt(L.y) / 2 : 0;
-      const to = this.plan.next(id, from, this.others(id), L ? [...more, { x0: L.x - r, x1: L.x + r, y0: L.y - r, y1: L.y + 10 }] : more) || (stuck && this.spotFor(id));
+      const to = this.plan.next(id, from, this.others(id), L ? [...more, { x0: L.x - r, x1: L.x + r, y0: L.y - r, y1: L.y + 10 }] : more, Math.random, this.her()) || (stuck && this.spotFor(id));
       this.walkAt = now + between(S.rest);
       if (to) { this.walk(id, to); return; }
     }
     if (now > this.wordAt && !sc.brain?.sleeping) { this.wordAt = now + between(S.word); this.word(free); }
   }
 
-  async walk(id, to) {
+  async walk(id, to, pace = S.walk) {
     const it = this.list[id];
     it.to = to;
-    await this.visitors.glide(id, to, false, S.walk);
+    await this.visitors.glide(id, to, false, pace);
+    if (it.to !== to) return;   // sent somewhere else on the way
     it.to = null;
     this.walkAt = this.room.time.now + between(S.rest);
     if (this.list[id] !== it || it.busy || it.way || !it.img.active || this.hushed) return;

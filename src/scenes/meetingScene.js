@@ -199,7 +199,8 @@ export class MeetingScenes {
     try {
       await ensure(this.imagesOf(scene));
       if (!sc.sys.isActive()) return;
-      await sc.visitors?.toPlaces(scene.steps);
+      const first = scene.steps.find((s) => !s.lay);   // she sets off with them when the scene begins with her walk
+      await Promise.all([sc.visitors?.toPlaces(scene.steps), first.walk && this.walk({ x: first.walk[0], y: first.walk[1] }, first.run)]);
       sc.visitors?.hush(true);
       for (const step of scene.steps) { if (!sc.sys.isActive()) return; await this.step(step, scene); }
       await after();

@@ -292,7 +292,7 @@ export const MEETINGS = {
     steps: [
       { actor: 'grinch', sprite: 'sulk', at: [525, 1010] },
       { actor: 'max', sprite: 'sleepy', at: [470, 1130] },
-      { walk: [370, 1100] },
+      { walk: [310, 1150] },
       { lara: 'sniff', ms: 900, line: 'Sniff sniff… who\'s that?' },
       { say: 'grinch', mood: 'annoyed', lines: ['Don’t look in the sack. Those are borrowed. Very borrowed.', 'I’ll give them back. Eventually. Damn it.'] },
       { sprite: { actor: 'max', name: 'celebrate' } },

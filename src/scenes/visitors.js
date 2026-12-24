@@ -13,7 +13,7 @@ import { state } from '../core/state.js';
 import { VISITORS, MOMENTS, MOMENT_FALLBACK } from '../data/visitors.js';
 import { presentJob } from '../systems/presentJob.js';
 import { JOB_TEXT } from '../data/presentJob.js';
-import { VISITORS as FIT } from '../data/roomFit.js';
+import { VISITORS as FIT, VIEW } from '../data/roomFit.js';
 import { FLOOR_DEPTH } from './roomProps.js';
 import { HOUSE } from '../data/rooms.js';
 import { WAYS_IN } from '../data/visits.js';
@@ -21,6 +21,7 @@ import { visits } from '../systems/visits.js';
 import { playTake } from './presentJobScenes.js';
 import { Strolls } from './strolls.js';
 import { headOf } from './friendBubble.js';
+import { seenBox, herBox, hides } from '../core/cover.js';
 
 const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are checked
 const LARA_HALF = 0.5;       // half of Lara's width, as a share of her height there
@@ -242,6 +243,22 @@ export class Visitors {
       if (p.y > img.y - img.displayHeight && p.y - h < img.y) sum += Math.max(0, Math.min(p.x + half, img.x + wide) - Math.max(p.x - half, img.x - wide));
     }
     return sum;
+  }
+
+  /** A friend who stays where they are and would hide Lara at p (in the park and in town they step aside by themselves), or undefined. */
+  hider(p) {
+    if (this.strolls || this.hushed) return undefined;
+    const her = herBox(p, this.heightAt(p.y));
+    return Object.values(this.list).find(({ img }) => img.y > p.y && hides(seenBox(info(img.texture.key), img.x, img.y, img.displayWidth, img.displayHeight, img.flipX), her) > VIEW.most);
+  }
+
+  /** p, or the nearest place beside whoever would hide her there. */
+  outOfShade(p) {
+    const it = this.hider(p);
+    if (!it) return p;
+    const f = this.room.room.floor, aside = (dir) => { for (let d = 20; d < 400; d += 20) { const q = this.room.clampToFloor({ x: p.x + dir * d, y: p.y }); if (q.x <= f.left || q.x >= f.right) return null; if (!this.hider(q)) return { ...q, d }; } return null; };
+    const [a, b] = [aside(p.x < it.img.x ? -1 : 1), aside(p.x < it.img.x ? 1 : -1)], q = !a || (b && b.d < a.d) ? b : a;
+    return q ? this.room.standPoint({ x: q.x, y: q.y }) : p;
   }
 
   /** Where Lara stands to talk: beside them, on the side she is coming from unless that one covers somebody more. */

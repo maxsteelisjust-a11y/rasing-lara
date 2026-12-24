@@ -101,6 +101,8 @@ const game = new Phaser.Game({
   width: 720,
   height: screenHeight(),
   transparent: true,
+  // True time on a slow phone too. Phaser's own numbers play the first 120 pictures after every start and every return as if each took 1/60 s, and everything below 5 pictures a second: slow motion.
+  fps: { panicMax: 0, min: 3 },
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   scene: [BootScene, LoaderScene, new RoomScene('Room'), new RoomScene('RoomB'), MinigameScene],
   callbacks: {

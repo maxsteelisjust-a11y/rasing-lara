@@ -6,7 +6,7 @@ import { openGame, finishedSave, closeGames } from './game_page.mjs';
 let bad = 0;
 const games = [];
 const test = async (name, fn) => { try { await fn(); console.log(`ok  ${name}`); } catch (e) { bad++; console.log(`FAIL ${name}\n     ${e.message.split('\n').slice(0, 8).join('\n     ')}`); } };
-const start = async (size = {}, day = 23) => { const g = await openGame(size); games.push(g); g.page.setDefaultTimeout(20000); await finishedSave(g, { day }); return g; };
+const start = async (size = {}, day = 23) => { const g = await openGame(size); games.push(g); g.page.setDefaultTimeout(60000); await finishedSave(g, { day }); return g; };
 const page = async (g) => { await g.ev(async () => { const s = await import('/src/ui/sheet.js'); s.closeSheet(); (await import('/src/ui/journal.js')).openJournal('settings'); }); await g.page.waitForSelector('.sheet.open [data-group="screen"]'); await g.sleep(350); };
 const tap = (g, sel) => g.page.locator(sel).first().click();
 const setting = async (g, key) => (await g.state()).settings[key];
@@ -27,7 +27,7 @@ const switches = async (size) => {
     await tap(g, '.seg [data-v="5"]');
     const now = await g.ev(() => ({ cls: document.body.className, limit: window.__lara.game.loop.hasFpsLimit, flies: window.__lara.scenes.room().backdrop.motes?.frequency }));
     assert.ok(/bigtext/.test(now.cls) && /lesseffects/.test(now.cls) && now.limit, JSON.stringify(now)); assert.equal(now.flies ?? -1, -1, 'no sparkles in the air');
-    await g.page.waitForFunction((n) => window.__lara.game.loop.frame > n + 5, await g.ev(() => window.__lara.game.loop.frame), { timeout: 8000 });
+    await g.page.waitForFunction((n) => window.__lara.game.loop.frame > n + 5, await g.ev(() => window.__lara.game.loop.frame), { timeout: 30000 });
     await inside(g, 'bigger text');
     await again(g);
     const s = (await g.state()).settings;

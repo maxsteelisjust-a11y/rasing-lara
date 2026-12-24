@@ -1,5 +1,6 @@
 // Shared helper for the browser tests: opens the game in headless Chrome at phone size with a chosen save, and plays it with real taps.
 // It starts its own little web server. Playwright: PW_MODULE=path when it is not installed next to the repo.
+// SLOW_CPU=4 plays on a computer (or phone) four times as slow: a test must pass there too.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, dirname } from 'node:path';
@@ -34,6 +35,7 @@ export async function openGame({ save = null, width = 360, height = 820, slow = 
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, hasTouch: true });
   const page = await context.newPage();
   const g = { page, context, errors: [], slow };
+  if (process.env.SLOW_CPU) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW_CPU });
   page.on('pageerror', (e) => g.errors.push(`page: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error' || /Missing asset/.test(m.text())) g.errors.push(`console: ${m.text()}`); });
   await page.route('**/assets/**/*.webp', async (route) => { if (g.slow) await new Promise((r) => setTimeout(r, g.slow)); route.continue().catch(() => {}); });
@@ -46,7 +48,7 @@ export async function openGame({ save = null, width = 360, height = 820, slow = 
   g.settled = (place = null, timeout = 15000) => page.waitForFunction((pl) => {
     const L = window.__lara, r = L?.scenes.room();
     return r && r.brain && !L.scenes.moving && (!pl || r.place === pl);
-  }, place, { timeout });
+  }, place, { timeout: Math.max(timeout, 90000) });   // a slow computer needs its time; a broken game fails all the same
   g.place = () => g.ev(() => ({ saved: window.__lara.state.place, room: window.__lara.scenes.room()?.place || null }));
   g.state = () => g.ev(() => JSON.parse(JSON.stringify(window.__lara.state)));
   /** Tap a point of the room (room units). */

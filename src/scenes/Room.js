@@ -46,6 +46,7 @@ import { RoomBackdrop, wallsOn } from './roomBackdrop.js';
 import { RoomProps, propImages, FLOOR_DEPTH } from './roomProps.js';
 import { RoomPainted, paintedImages } from './roomPainted.js';
 import { CosySpots } from './cosySpots.js';
+import { ClearView } from './clearView.js';
 import { Creek } from './creek.js';
 import { dryPoint, waypoint } from '../core/walk.js';
 
@@ -95,6 +96,7 @@ export class RoomScene extends Phaser.Scene {
     this.townShops = new TownShops(this);
     this.strollers = new Strollers(this);
     this.creek = new Creek(this);
+    this.clearView = new ClearView(this);
 
     const start = state.place === this.place && !this.enter ? state.lara : r.home;
     const way = this.enter && this.exits.entry({ ...this.enter, y: state.lara.y });
@@ -173,7 +175,7 @@ export class RoomScene extends Phaser.Scene {
     let p;
     for (let i = 0; i < 10; i++) {
       p = this.clampToFloor({ x: Phaser.Math.Between(f.left, f.right), y: Phaser.Math.Between(f.top, f.bottom) });
-      if (!this.props.blocks(p) && !this.painted.blocks(p)) break;
+      if (!this.props.blocks(p) && !this.painted.blocks(p) && !this.visitors.hider(p)) break;
     }
     return p;
   }
@@ -200,6 +202,9 @@ export class RoomScene extends Phaser.Scene {
     for (let d = 6; d < bottom - top; d += 6) for (const y of [at.y + d, at.y - d]) if (y >= top && y <= bottom && !taken(y)) return this.clampToFloor({ x: at.x, y });
     return at;
   }
+
+  /** Where she goes when Daddy points at p: never into a piece, and beside a friend who would hide her there. */
+  openPoint(p) { return this.visitors.outOfShade(this.standPoint(p)); }
 
   /** The next step on the way to `to` (round water: over the bridge). */
   via(from, to) { return waypoint(this.room.creek, from, to); }
@@ -285,6 +290,7 @@ export class RoomScene extends Phaser.Scene {
     const den = this.denPoint();
     const inDen = den && Math.abs(L.x - den.x) < 40 && Math.abs(L.y - den.y) < 30;
     L.setDepth(inDen ? den.depth : Math.max(FLOOR_DEPTH + L.y + 0.5, (!this.brain.hopping && this.cosy.seat?.depth) || 0));
+    this.clearView.update(dt);
     this.cam.update(dt);
   }
 }

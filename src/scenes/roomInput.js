@@ -74,7 +74,7 @@ export class RoomInput {
     else if (mode === 'prop' && quick) this.room.tapProp(this.prop, this.world(p));
     else if (mode === 'floor' && quick) {
       this.room.exits.aim(this.world(p));
-      const at = this.room.standPoint(this.world(p));
+      const at = this.room.openPoint(this.world(p));
       if (brain.command(at)) this.room.tapMark(at);
       else this.hush();
     }
@@ -89,7 +89,7 @@ export class RoomInput {
   }
 
   startFollow() {
-    if (!this.room.brain.followTo(this.room.standPoint(this.world(this.pointer)))) { this.mode = null; this.hush(); return; }
+    if (!this.room.brain.followTo(this.room.openPoint(this.world(this.pointer)))) { this.mode = null; this.hush(); return; }
     this.mode = 'follow';
     bus.emit('steer', true);
   }
@@ -119,7 +119,7 @@ export class RoomInput {
     if (this.mode === 'follow') {
       const raw = this.world(this.pointer);
       this.room.exits.aim(raw);
-      this.room.brain.followTo(this.room.standPoint(raw));
+      this.room.brain.followTo(this.room.openPoint(raw));
     }
   }
 }

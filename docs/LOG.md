@@ -12,6 +12,16 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · Lara always visible, and no more slow motion
+Did, Lara: friends never hide her any more. In the park and in town they step aside when she comes to stand behind them, and no stroll goes across in front of her. Everywhere else (passing by, scenes, their own places, visits, town folk, customers) whoever is in front of her is see-through for that moment. A tap behind a friend who stays put brings her beside them.
+Did, picnic: Lara was still at the basket while everybody sat down, and when not all friends were met, Vox got the seat right in front of her. Now she walks to her place first. Max stood over her in the Grinch's bench scene too: moved.
+Found, the three tests: a real bug, not only timing. For the first 120 pictures after every start and every return to the app, Phaser counts each as 1/60 second, and below 5 pictures a second it stays like that: slow motion. On a slow test machine the game ran at 20% speed right after opening, now 98%. Fixed in `src/main.js` (`fps`). A second small one: a message counted as read while the phone stood still (a screen opening); now only time it could really be seen counts. The rest was timing in the tests: they now wait for what happens instead of for a number of milliseconds.
+Choices: see-through instead of drawing her in front (that looks like a friend without a head). Up to a tenth of her may still be behind a friend's edge. With the biggest Visitor size there is sometimes no room to step aside: then the friend stays see-through.
+Tested: new `tools/test_in_view.mjs` (every scene, every picnic and movie night company, the park and town, the real game at 360x820 and 412x880), every other test, the content check, the one-file build. The three tests also at a sixth of the speed (`SLOW_CPU=6`), three at once.
+Open: not yet seen on the real phones.
+For Claude: a scene where somebody stands in front of Lara fails test_in_view. Any browser test can be tried on a slow computer: `SLOW_CPU=6 node tools/test_….mjs`.
+Art needed: none.
+
 ## 2026-12-24 · Claude · Sound (step S)
 Did: the game has sound. One table, `data/sounds.js`, says which sound plays when, how loud and how often; `systems/sounds.js` keeps to it, `core/sound.js` plays. Buttons, pages, rooms, Lara, eating, bath, cooking, minigames, coins, hearts, cards, and a day and a night tune. Settings starts with "Sound": two sliders with a speaker each. The files moved to `assets/sounds/`.
 Choices: a button that opens something gives only the opening sound. Good and great hits in a minigame are a soft tap, Perfect has its own sound. Coins, hearts and stars wait for each other. What Lara does by herself is heard now and then (about five small sounds in two minutes), what Daddy does with her sooner, never two of hers together; asleep only her breath, every 30 to 60 seconds, and the music goes softer. A low need or a wish: at most one little whine in 30 seconds.

@@ -5,6 +5,7 @@ export const STROLL = {
   grid: 30, tries: 24, arrange: 150, deep: 56,   // room units between two possible stops, how often it looks for a way and for room for everybody, how deep furniture stands on the floor
   far: [90, 330],                  // how far one walk goes (room units)
   walk: 10.5,                      // ms per room unit: slow
+  aside: 5,                        // ms per room unit when they step out of Lara's way
   rest: [3000, 7000],              // between two walks (one friend walks at a time)
   look: [1400, 2600],              // the look round at a stop
   word: [9000, 17000],             // between two words

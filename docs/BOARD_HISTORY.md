@@ -2,6 +2,7 @@
 Everything finished, moved out of `docs/BOARD.md` on 24 Dec 2026. For looking things up only: **nothing here is a task.**
 
 ## Finished, newest first
+- [x] [Claude] DONE 24 Dec 2026. Lara always visible (friends step aside or are see-through), no slow motion after opening the game, tests that pass on a slow computer (owner 24 Dec 2026) — docs/LOG.md.
 - [x] [Claude] DONE 24 Dec 2026. **S. Sound:** all sounds, day and night music, two volume sliders in Settings — docs/REFINE_PLAN.md §7.
 - [x] [Claude] DONE 24 Dec 2026. Night plan, Run 2, parts 8 to 13 — docs/NIGHT_PLAN.md.
 - [x] [Claude] DONE 24 Dec 2026. Cards you win: shop, prizes, care streak, Friend's rules, the Card Cup, binder — docs/REFINE_PLAN.md §8.
