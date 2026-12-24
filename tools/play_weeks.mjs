@@ -84,7 +84,7 @@ async function door(to) {
   if (!await until((z) => window.__lara.scenes.room()?.place === z && !window.__lara.scenes.moving, to, 25000)) wrong(`the door to ${to}: she never gets there (${JSON.stringify(await g.place())})`);
   await sleep(700); await settle(); await screen(`room ${to}`); await marks();
 }
-const DOORS = { bakery: 'town', noodle_bar: 'town', circus_lantern_lane: 'circus_gate' };   // not on the Map: in through a door
+const DOORS = { bakery: 'town', noodle_bar: 'town', circus_lantern_lane: 'circus_gate', circus_willow_bridge: 'park' };   // not on the Map: in through a door
 const go = async (place) => { await settle(); await closeSheets(); if (DOORS[place] && (await g.place()).room !== place) { await go(DOORS[place]); await door(place); return; } if ((await g.place()).room !== place) { await bot.go(place).catch(async (e) => { if (await bot.busy() === 'free') throw e; await settle(); await bot.go(place); }); await sleep(700); await settle(); await screen(`room ${place}`); await marks(); } };
 /** Is anything on the screen cut off, outside or covered? */
 async function screen(name) {

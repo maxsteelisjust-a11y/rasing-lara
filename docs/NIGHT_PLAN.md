@@ -185,8 +185,14 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 13: the little rings for low needs in the top bar shrank to 16 px, hardly to be seen or tapped. Full size (28 to 36 px) again, with room for the finger.
 - Part 13: "Pet" on Lara's ring counts as "Pets" for a good care day (only stroking did). A tap on a friend, a scene or the stepping stones while she sleeps says "Shh… Lara is sleeping" instead of nothing.
 - Part 13: What next? no longer asks for the same training twice, and only talks about a binder page once it has a card.
+- Part 13: small print is never smaller than 12 px anywhere (the counter of a running quest in the Journal was 10).
 - Part 13: two more tests for what hid these bugs: `tools/test_busy_taps.mjs` (Daddy taps about while she is busy) and `tools/test_reopen.mjs` (the game closed in the middle of twelve different things: it always comes back, nothing lost).
 - Part 13: nothing gets slower: after two weeks the game holds as much memory as on the second day, and not one empty frame was drawn.
 
 ## Morning report
-Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.
+**Run 2 and the cards, 24 Dec 2026.** Started at commit `112c9d2`. Undone parts: none. Save version 51; every old save tried keeps everything.
+- **New:** one Friend Pack a day, cards won in battles (choose 1 of 3), Friend's rules, the Card Cup, a binder page per world, shiny third copies, good care days. Friends arrive every other day, What next? always knows something, clear Settings, bigger letters and buttons, the phone's back button, food that changes while Daddy cooks, small surprises.
+- **Fixed while playing:** see "Part 13" above.
+- **Not tested, needs the real phones:** speed and battery on the Wave 10, saving and loading a copy as a file, the real back button, full screen.
+- **Left:** the list on `docs/BOARD.md`, sound first.
+- **Day table:** docs/PLAYTHROUGH.md. **Settings:** `src/data/settings.js`.
