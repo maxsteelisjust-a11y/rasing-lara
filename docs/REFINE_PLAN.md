@@ -97,7 +97,7 @@ No ages and no new size: growing up stays parked.
 **Sound (step S on the board).** The game is silent today. The files and what each is for: `assets/incoming/sounds/README.md`. No plug-in needed.
 - One small sound system and one table in data (`data/sounds.js`: which file, how loud, how often). Everything else only says what happened, through the event bus where there is one. A later sound = data only.
 - Steps, new places and people that come later in the list use the same sounds.
-- Settings: sounds and music separately, each with a volume and off. Quiet while the phone is silent or the app is in the background, and nothing plays before the first tap. Never the same sound twice within a moment, music far below everything else.
+- **Settings: two sliders, "Sound effects" and "Music"**, each with a speaker to switch it off (how they behave: the README). Easy to find and big enough for a thumb. Quiet while the phone is silent or the app is in the background, and nothing plays before the first tap. Never the same sound twice within a moment, music far below everything else.
 - It must not slow the Wave 10 down, and the game must be exactly as good with the sound off.
 
 ## 8. Cards you win (owner, 24 Dec 2026)

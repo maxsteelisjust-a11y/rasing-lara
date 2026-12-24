@@ -7,7 +7,7 @@ Only one Claude Code chat works at a time.
 - [ ] [Claude] Night plan, Run 2, parts 9 to 13 — docs/NIGHT_PLAN.md. After the cards, same session. (Part 8, the quests: DONE 24 Dec 2026.)
 
 **First**
-- [ ] [ ] **S. Sound** (owner, 24 Dec 2026: now): 18 sounds and 2 tunes are ready — docs/REFINE_PLAN.md §7, `assets/incoming/sounds/README.md`
+- [ ] [ ] **S. Sound** (owner, 24 Dec 2026: now): all sounds and 2 tunes are ready and approved, two volume sliders in Settings — docs/REFINE_PLAN.md §7, `assets/incoming/sounds/README.md`
 
 **Part A: people and stories** (all art and all lines are ready)
 - [ ] [ ] **A1. Cards, set 2:** 8 new cards, new art for Gojo and the Goose — `assets/incoming/cards_set_2/README.md`
