@@ -1,7 +1,8 @@
 // Saving/loading to localStorage: versioned migrations, backup copy, autosave and offline catch-up.
 import { sanitize, isObj } from './saveClean.js';
 import { state, freshState, replaceState, isMap, SAVE_VERSION } from './state.js';
-import { clock } from './clock.js';
+import { clock, DAY } from './clock.js';
+import { AWAY } from '../data/sky.js';
 import { bus } from './bus.js';
 import { needs } from '../systems/needs.js';
 import { FURNITURE } from '../data/furniture.js';
@@ -15,7 +16,7 @@ const owned = (table) => Object.keys(table).filter((id) => !table[id].stock && !
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
 const AUTOSAVE_MS = 10000;
-const MAX_AWAY = 24 * 60; // catch-up never simulates more than one game day
+const MAX_AWAY = DAY; // catch-up never simulates more than one game day
 
 // One function per version bump: MIGRATIONS[1] turns a v1 save into v2, etc.
 const MIGRATIONS = {
@@ -318,20 +319,31 @@ export function loadGame() {
   return catchUp((Date.now() - (d.lastSaved || Date.now())) / 60000);
 }
 
-/** Time passes while the game is closed: the clock moves on, needs drain gently, she sleeps at night. */
+/** Time passes while the game is closed: the clock moves on, needs drain gently, she sleeps at night. After a long time Daddy comes back to daylight (data/sky.js AWAY). */
 export function catchUp(realMinutes) {
   if (!(realMinutes > 1)) return { awayMin: 0 };
-  let left = Math.min(realMinutes * state.settings.speed, MAX_AWAY);
-  const startDay = state.clock.day;
-  while (left > 0) {
-    const step = Math.min(15, left);
+  const startDay = state.clock.day, before = { ...state.lara.needs };
+  let gone = 0;
+  for (let real = realMinutes; real > 0 && gone < MAX_AWAY; real--) gone += Math.min(1, real) * state.settings.speed * clock.pace((state.clock.minutes + gone) % DAY);
+  gone = Math.min(gone, MAX_AWAY);
+  if (gone >= AWAY.long) gone = toDaylight(state.clock.minutes, gone);
+  for (let left = gone; left > 0; left -= 10) {
+    const step = Math.min(10, left);
     needs.tick(step, { activity: clock.isBedtime() ? 'awaySleep' : 'away', quiet: true });
     clock.add(step, { quiet: true });
-    left -= step;
   }
+  if (gone >= AWAY.long) needs.atLeast(AWAY.floor, before);
   state.lara.activity = clock.isBedtime() ? 'sleeping' : 'awake';
-  if (state.lara.activity === 'awake') state.lara.lightsOut = false;
   return { awayMin: realMinutes, newDays: state.clock.day - startDay };
+}
+
+/** How long to let pass instead of `gone`, so that it is light when Daddy comes back. */
+export function toDaylight(from, gone) {
+  const at = (from + gone) % DAY;
+  if (at >= AWAY.morning && at <= AWAY.dayEnds) return gone;
+  if (at > AWAY.dayEnds && at < AWAY.late) return Math.max(0, gone - (at - AWAY.dayEnds));   // the day waited for him: nothing of its evening is missed
+  const next = gone + ((AWAY.morning - at + DAY) % DAY);
+  return next <= MAX_AWAY ? next : next - DAY;
 }
 
 let resetting = false;
@@ -366,7 +378,10 @@ export function startAutosave() {
     if (document.hidden) { hiddenAt = Date.now(); saveGame(); return; }
     // The game freezes while the tab is hidden, so catch up on the missed time.
     const away = catchUp((Date.now() - hiddenAt) / 60000);
-    if (away.awayMin) { bus.emit('needs:changed', state.lara.needs); bus.emit('game:resumed', away); }
+    if (!away.awayMin) return;
+    bus.emit('needs:changed', state.lara.needs);
+    if (away.newDays) bus.emit('clock:newDay', state.clock.day);   // morning coins, places that open today…
+    bus.emit('game:resumed', away);
   });
   window.addEventListener('pagehide', saveGame);
 }

@@ -1,27 +1,40 @@
-// Day/night: darkness + tint keyframes over the 24h game day, the named phases, and Lara's bedtime.
-// m = game minute (0..1440), night = 0 full day .. 1 full night, tint = colour laid over the room.
+// Day/night: darkness + tint keyframes over the 24h game day, the named phases, how quickly day and night go by, and Lara's bedtime.
+// m = game minute (0..1440), night = 0 full day .. 1 the whole night picture, tint = colour laid over the room.
+// Bright from 07:00 to 19:00, sunset until about 20:30, sunrise from 06:00. Night never goes quite to 1: it stays easy to see in.
 export const SKY = [
-  { m: 0,    night: 1,    tint: 0x8f80d6 },
-  { m: 300,  night: 1,    tint: 0x8f80d6 },
-  { m: 390,  night: 0.45, tint: 0xffd0b5 }, // dawn glow
-  { m: 480,  night: 0,    tint: 0xffffff },
-  { m: 1050, night: 0,    tint: 0xffffff },
-  { m: 1140, night: 0.45, tint: 0xffb3c6 }, // dusk glow
-  { m: 1230, night: 1,    tint: 0x8f80d6 },
-  { m: 1440, night: 1,    tint: 0x8f80d6 },
+  { m: 0,    night: 0.8, tint: 0xb4a6ea },
+  { m: 345,  night: 0.8, tint: 0xb4a6ea },
+  { m: 385,  night: 0.4,  tint: 0xffd9c4 }, // sunrise glow
+  { m: 420,  night: 0,    tint: 0xffffff },
+  { m: 1140, night: 0,    tint: 0xffffff },
+  { m: 1185, night: 0.25, tint: 0xffcfc2 }, // golden, then pink
+  { m: 1220, night: 0.45, tint: 0xf7b9d2 },
+  { m: 1275, night: 0.8, tint: 0xb4a6ea },
+  { m: 1440, night: 0.8, tint: 0xb4a6ea },
 ];
 
 // Named parts of the day (HUD label + one toast when each begins).
 export const PHASES = [
   { id: 'night', from: 0,    label: 'Night',   icon: '☾' },
-  { id: 'dawn',  from: 330,  label: 'Dawn',    icon: '🌅', toast: 'The sun is coming up 🌅' },
-  { id: 'day',   from: 480,  label: 'Day',     icon: '☀︎', toast: 'Good morning, Daddy! ☀︎' },
-  { id: 'dusk',  from: 1080, label: 'Evening', icon: '🌇', toast: 'The lanterns are lighting up 🏮' },
-  { id: 'night', from: 1230, label: 'Night',   icon: '☾', toast: 'Moon is up — sleepy time soon 🌙' },
+  { id: 'dawn',  from: 360,  label: 'Sunrise', icon: '🌅', toast: 'The sun is coming up 🌅' },
+  { id: 'day',   from: 420,  label: 'Day',     icon: '☀︎', toast: 'Good morning, Daddy! ☀︎' },
+  { id: 'dusk',  from: 1140, label: 'Evening', icon: '🌇', toast: 'The sky is turning pink 🌇' },
+  { id: 'night', from: 1230, label: 'Night',   icon: '☾', toast: 'The moon is up. Tap the lamp to tuck her in 🌙' },
 ];
+
+// Night hours pass quicker and day hours slower, so three quarters of the playing time is light; a whole day takes as long as the speed says (core/clock.js).
+export const NIGHT = { from: 1230, to: 360 };
+export const LIGHT_SHARE = 0.75;
 
 // Lara goes to her den between these game minutes (22:00 → 07:00) and wakes once rested.
 export const BEDTIME = { from: 22 * 60, to: 7 * 60 };
+
+// After a long time away (this many game minutes) Daddy comes back to a morning or a daytime: until `dayEnds` the clock simply is where it is, in the evening it has waited at `dayEnds`, and at
+// night it is the next `morning`. Never more than one day goes by, and no need of hers is lower than `floor` because of it.
+export const AWAY = { long: 240, morning: 450, dayEnds: 1050, late: 1260, floor: 30 };
+
+// "Sleep until morning" (systems/morning.js): offered while she sleeps after dark; she wakes at `wakeAt`, with every need at least `floor` and this much energy.
+export const TILL_MORNING = { wakeAt: 425, floor: 35, energy: 90 };
 
 // Time speed choices in Settings: game minutes per real minute.
 export const SPEEDS = [

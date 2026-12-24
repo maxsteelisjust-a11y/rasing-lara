@@ -10,7 +10,7 @@ import { isOn } from '../core/content.js';
 
 // Lights out: the whole room blends to night and this tint over fadeMs; the lantern glows lose `hush` of their brightness.
 // lampGlow = the faint glow left on the lamp so Daddy can find the switch again.
-export const LIGHTS_OUT = { tint: 0x7462bd, fadeMs: 1400, hush: 0.65, lampGlow: 0.13 };
+export const LIGHTS_OUT = { tint: 0x8e7ed2, fadeMs: 1400, hush: 0.65, lampGlow: 0.13 };
 
 export const DREAM = { firstMs: 1600, showMs: 3800, gapMs: 1800 };
 

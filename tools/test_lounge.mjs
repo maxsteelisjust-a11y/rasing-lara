@@ -55,7 +55,7 @@ state.cosy = { sofa: { n: 'x', day: 1 }, throne: { n: 3, day: 1 }, tv: { n: 99, 
 // 3. What happens there: a cuddle on the sofa, a nap by the fire in the evening, the moon at night (poses and lines of every spot: tools/test_spots.mjs).
 const poses = (id, daddy) => cosy.steps(id, daddy, 0).map((s) => (s.cuddle ? 'cuddle' : s.pose));
 at(12); assert.ok(poses('sofa', true).includes('cuddle')); assert.ok(!poses('fire', true).includes('sleep') && poses('window', true).includes('look'));
-at(20); assert.ok(poses('fire', true).includes('sleep') && poses('fire', false).includes('sleep') && poses('window', true).includes('howl')); at(2); assert.ok(poses('fire', false).includes('sleep'));
+at(20); assert.ok(poses('fire', true).includes('sleep') && poses('fire', false).includes('sleep')); at(21); assert.ok(poses('window', true).includes('howl')); at(2); assert.ok(poses('fire', false).includes('sleep'));
 
 // 4. The fire is where she sleeps in the lounge; the tree moves her aside only while it stands there.
 assert.deepEqual(cosy.den('lounge'), P.fire.stand); assert.equal(cosy.den('bedroom'), null);

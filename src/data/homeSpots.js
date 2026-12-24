@@ -28,13 +28,13 @@ export const HOME_SPOTS = {
     instead: [{ if: { hours: [1020, 420] }, steps: [{ pose: 'yawn', ms: 1500, line: ['The fire is so warm…', 'Just five minutes…'] }, { pose: 'settle', ms: 1300 }, { pose: 'sleep', ms: 2600, fx: 'sleep_zs', times: 6 }, { pose: 'wake', ms: 1200 }, { pose: 'stretch', ms: 1400 }] }],
   },
   window: {
-    weight: 3, hours: [420, 1050], gain: { fun: 2 },
+    weight: 3, hours: [420, 1140], gain: { fun: 2 },
     daddy: [{ pose: 'look', ms: [2500, 3500], line: ['Birdie! I saw a birdie!', 'The garden is so pretty.', 'A butterfly! Look, Daddy!'] }, { pose: 'tilt', ms: 1600 }, { pose: 'look', ms: [3000, 5000] }],
     own: [
       [{ pose: 'look', ms: [5000, 8000] }, { pose: 'tilt', ms: 1700, line: ['That squirrel again…'] }, { pose: 'look', ms: [4000, 7000] }],
       [{ pose: 'look', ms: [6000, 9000], line: ['The flowers are waving at me.'] }, { pose: 'happy', ms: 1500 }],
     ],
-    instead: [{ if: { hours: [1140, 360] }, steps: [{ pose: 'look', ms: [3500, 5000], line: ['The moon is watching us.', 'So many stars…'] }, { pose: 'howl', ms: 1500, line: ['Awoo~'] }, { pose: 'settle', ms: [3000, 5000] }] }],
+    instead: [{ if: { hours: [1230, 360] }, steps: [{ pose: 'look', ms: [3500, 5000], line: ['The moon is watching us.', 'So many stars…'] }, { pose: 'howl', ms: 1500, line: ['Awoo~'] }, { pose: 'settle', ms: [3000, 5000] }] }],
   },
 
   // Bedroom: birds by day and the moon at night, the shelf with her wishes, the hanging moon and stars.
@@ -45,7 +45,7 @@ export const HOME_SPOTS = {
       [{ pose: 'look', ms: [4500, 6500], act: 'birds' }, { pose: 'tilt', ms: 1800, line: ['Where do they sleep?'] }, { pose: 'look', ms: [3000, 5000] }],
       [{ pose: 'look', ms: [4000, 6000], act: 'birds', line: ['I’m counting birds. One. Many.'] }, { pose: 'happy', ms: 1400 }],
     ],
-    instead: [{ if: { hours: [1140, 420] }, steps: [{ pose: 'look', ms: [3500, 5000], line: ['Hello, moon. It’s me, Lara.', 'The moon came back! It always does.', 'It’s my night light, Daddy.'] }, { pose: 'tilt', ms: 1600 }, { pose: 'look', ms: [3000, 5000] }] }],
+    instead: [{ if: { hours: [1230, 390] }, steps: [{ pose: 'look', ms: [3500, 5000], line: ['Hello, moon. It’s me, Lara.', 'The moon came back! It always does.', 'It’s my night light, Daddy.'] }, { pose: 'tilt', ms: 1600 }, { pose: 'look', ms: [3000, 5000] }] }],
   },
   bed_shelf: {
     weight: 3, gain: { fun: 2 }, note: '🧶 Tap the shelf while she asks',
@@ -101,7 +101,7 @@ export const HOME_SPOTS = {
     weight: 2, gain: { fun: 1, energy: 1 },
     daddy: [{ pose: 'look', ms: [4000, 6000], line: ['It’s so quiet up there.', 'That cloud is a bunny.'] }, { pose: 'tilt', ms: 1800 }],
     own: [[{ pose: 'look', ms: [6000, 9000] }, { pose: 'tilt', ms: 1700 }, { pose: 'look', ms: [3000, 5000] }], [{ pose: 'look', ms: [6000, 9000], line: ['Hello, outside.'] }]],
-    instead: [{ if: { hours: [1140, 420] }, steps: [{ pose: 'look', ms: [5000, 7000], line: ['Night-night, garden.', 'Even the trees are sleepy.'] }, { pose: 'yawn', ms: 1500 }] }],
+    instead: [{ if: { hours: [1230, 390] }, steps: [{ pose: 'look', ms: [5000, 7000], line: ['Night-night, garden.', 'Even the trees are sleepy.'] }, { pose: 'yawn', ms: 1500 }] }],
   },
   rug: {
     weight: 4, gain: { fun: 2 },

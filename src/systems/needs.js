@@ -26,6 +26,12 @@ export const needs = {
     bus.emit('needs:changed', state.lara.needs);
   },
 
+  /** After a long time away or a whole night: no need is below `floor` because of it (one that was lower before stays where it was). */
+  atLeast(floor, before) {
+    const n = state.lara.needs;
+    for (const k of Object.keys(NEEDS)) n[k] = Math.max(n[k], Math.min(floor, before[k]));
+  },
+
   fillAll() {
     for (const k of Object.keys(NEEDS)) state.lara.needs[k] = 100;
     this.checkLow();

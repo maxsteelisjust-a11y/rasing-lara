@@ -66,6 +66,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #toast{position:absolute;left:50%;bottom:calc(var(--dock-h) + 14px);transform:translate(-50%,20px);opacity:0;background:#fff7fbee;border:2px solid var(--pink);padding:9px 16px;border-radius:18px;font-weight:700;box-shadow:var(--shadow);transition:.3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;max-width:92%;text-align:center;z-index:30}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast.wide{width:max-content}
+/* sleep until morning (ui/morningOffer.js) */
+#tillMorning{position:absolute;left:50%;bottom:calc(var(--dock-h) + 16px);transform:translateX(-50%);z-index:19;border:2px solid #cbb8f2;border-radius:24px;background:linear-gradient(#fbf6ff,#e9defb);color:#5b4390;font-weight:800;font-size:15.5px;padding:12px 20px;box-shadow:0 4px 16px #3a245a55;white-space:nowrap;animation:pop .4s}
+#nightfall{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 42%,#5d4a94,#2b2050);opacity:0;transition:opacity .9s;color:#f4ecff}
+#nightfall.in{opacity:1}#nightfall i{font-style:normal;font-size:54px}#nightfall p{margin:0;font:700 21px Georgia,serif}
 /* the next place is still loading (ui/waiting.js) */
 #waiting{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:23;display:flex;align-items:center;gap:3px;background:#fff7fbee;border:2px solid var(--pink);border-radius:18px;padding:6px 14px;font-weight:700;font-size:13.5px;box-shadow:var(--shadow);pointer-events:none;white-space:nowrap;animation:pop .3s}
 #waiting i{font-style:normal;font-size:14px;animation:step 1.2s infinite}#waiting i:nth-child(2){animation-delay:.2s}#waiting i:nth-child(3){animation-delay:.4s}#waiting span{margin-left:4px}

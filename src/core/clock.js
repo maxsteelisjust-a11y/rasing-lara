@@ -1,7 +1,7 @@
 // Game clock and day/night: turns real time into game minutes, a smooth "night" amount 0..1 and phases.
 import { state } from './state.js';
 import { bus } from './bus.js';
-import { SKY, PHASES, BEDTIME, FAST_FORWARD } from '../data/sky.js';
+import { SKY, PHASES, BEDTIME, NIGHT, LIGHT_SHARE, FAST_FORWARD } from '../data/sky.js';
 
 export const DAY = 24 * 60;
 
@@ -11,16 +11,22 @@ function lerpColor(a, b, t) {
 }
 const smooth = (t) => t * t * (3 - 2 * t);
 let lastPhase = null;
+const DARK = (NIGHT.to - NIGHT.from + DAY) % DAY;   // game minutes of night in a day
+const PACE = { dark: DARK / DAY / (1 - LIGHT_SHARE), light: (DAY - DARK) / DAY / LIGHT_SHARE };
 
 export const clock = {
   fast: false, // test fast-forward ×60 (not saved, no button: set `__lara.clock.fast = true` from the console)
 
   /** Advance by real milliseconds; returns game minutes passed. */
   advance(realMs) {
-    const gm = (realMs / 60000) * state.settings.speed * (this.fast ? FAST_FORWARD : 1);
+    const gm = (realMs / 60000) * state.settings.speed * this.pace() * (this.fast ? FAST_FORWARD : 1);
     this.add(gm);
     return gm;
   },
+
+  /** How quickly time goes by at this hour: nights are quick, days are slow (data/sky.js). */
+  pace(m = state.clock.minutes) { return this.isDark(m) ? PACE.dark : PACE.light; },
+  isDark(m = state.clock.minutes) { return m >= NIGHT.from || m < NIGHT.to; },
 
   /** Add game minutes, rolling days over. quiet = no events (offline catch-up). */
   add(gm, { quiet = false } = {}) {

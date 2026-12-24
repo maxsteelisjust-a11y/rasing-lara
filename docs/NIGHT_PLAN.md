@@ -22,7 +22,7 @@ Rooms get stuck, mostly when a second move starts before the first is done (src/
 - Coming back from the circus takes four screens. Make each quicker, and add a one-tap way back to the park from the Stage, Tent Gate and Lantern Lane.
 - Add an automatic test for quick double moves and for every exit.
 
-### [ ] 2. Day and night
+### [x] 2. Day and night
 It feels dark all the time. Light fades from 17:30 to 08:00 (src/data/sky.js), and time runs on while Daddy is away (src/core/save.js).
 - Bright from about 07:00 to 19:00, a pretty sunset until about 20:30, a soft sunrise from about 06:00. Night is cosy and easy to see in, never gloomy.
 - In real playing time about three quarters is light: night hours pass quicker, day hours slower, a whole day takes about as long as now.
@@ -104,6 +104,9 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 1: found four causes. A second move started while the first one's pictures were loading; one error in a frame stopped the game for good; pictures still loading in the old room were thrown away with it; and a tapped way out was forgotten when the phone hiccuped for less than half a second (that is the "town into the bakery" one: real, but rare).
 - Part 1: a tapped way out takes at most about a second now, then the next place comes while she is still trotting there. A room that will not open brings Daddy back to the last one. Taking up something else in the old room (a talk, a scene) while the next one loads cancels the move.
 - Part 1: "⌂ Park" signs on the Stage, the Tent Gate and Lantern Lane. Signs at the bottom of a place used to hide behind the dock while Lara stood far away; they stay above it now.
+- Part 2: bright 07:00 to 19:00, sunset to about 20:30, sunrise from 06:00; night is lighter and lilac. A whole day still takes 2.4 real hours at normal speed, 1.8 of them light. All opening hours stay as they were: the Noodle Bar's evening is even a little longer in real minutes.
+- Part 2: after about half an hour away or more Daddy comes back to daylight. If the evening had only just begun, the clock waited for him at 17:30, so that evening is not lost. Never more than one day goes by, and being away never brings a need below 30.
+- Part 2: new button "Sleep until morning", shown while Lara sleeps after dark. She wakes at about 07:05, rested, with nothing urgent. Only the window lines about the moon had to move to later in the evening.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.
