@@ -72,6 +72,8 @@
 .du-card.off{filter:grayscale(.65) brightness(.93)}.du-card.sel{z-index:3;transform:translateY(-12px) scale(1.06);filter:none}
 .du-card.sel .card{filter:drop-shadow(0 0 5px #f2b84b)}
 .du-card.hinted::after{top:-22px}
+.du-card.away{z-index:3;transform:translateY(-12px)}.du-card.away .card{filter:grayscale(.5) brightness(.95) drop-shadow(0 0 5px #b46ad0)}
+.du-card.away::after{content:'';position:absolute;z-index:5;left:calc(50% - 17px);top:26%;width:34px;height:34px;background:var(--ic-scoot) center/contain no-repeat;filter:drop-shadow(0 1px 3px #0006)}
 .du-card.hinted .card{filter:drop-shadow(0 0 6px #f2b84b)}
 
 .du-float{position:absolute;z-index:6;left:50%;top:30%;transform:translate(-50%,0);font:900 22px/1 "Trebuchet MS",sans-serif;white-space:nowrap;color:var(--plum);text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 3px #fff;pointer-events:none;animation:dufloat .9s ease-out forwards}

@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+const swaps = !process.env.NO_SWAP;                                        // Daddy may change cards of his first hand; NO_SWAP=1 measures without
 const visitor = process.argv[2] === 'visitor' ? process.argv[3] : null;      // how the test calls itself: only this visitor's battles, printed as JSON
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const load = async (p) => import(pathToFileURL(path.join(root, p)).href);
@@ -325,6 +326,26 @@ test('Auto-fill: only owned cards, within the limits, enough early friends, the 
     assert.ok(deck.filter((id) => CARDS[id].type !== 'friend').length <= 3, 'mostly friends');
   }
 });
+test('the first hand: marked cards go back, as many are drawn, once, before turn 1, and never for the other side', () => {
+  for (let i = 0; i < 300; i++) {
+    const deck = randomDeck(seeded(i)), d = new Duel({ cards: CARDS, words: WORDS, powers: POWERS, rules: RULES, rng: seeded(i), sides: [0, 1].map(() => ({ name: '', hearts: 15, power: 'cuddle', cards: deck })) });
+    d.deal();
+    const [me, foe] = d.sides, before = [...me.hand], theirs = [...foe.hand], n = i % 4, marked = [0, 1, 2].slice(0, n), kept = before.slice(n);
+    d.swap(marked);
+    assert.equal(me.hand.length, RULES.start[0], 'the same number of cards');
+    assert.deepEqual(me.hand.slice(0, kept.length), kept, 'the others stay');
+    assert.deepEqual([...me.hand, ...me.deck].sort(), [...deck].sort(), 'no card is lost or copied');
+    assert.deepEqual(foe.hand, theirs, 'the other side keeps its hand');
+    const easy = (id) => CARDS[id].type === 'friend' && CARDS[id].cost <= RULES.firstStars;
+    assert.ok(me.hand.some(easy) || !deck.some(easy), 'still something to play on turn 1');
+    assert.throws(() => d.swap([0]), 'only once');
+    d.start();
+    assert.equal(me.hand.length, RULES.start[0] + 1);
+    assert.throws(() => d.swap([0]), 'not after the start');
+  }
+  const d = table();
+  assert.throws(() => d.swap([0]), 'a started duel has no first hand to swap');
+});
 test('a saved deck keeps only cards that are owned, live and within the limits', () => {
   assert.deepEqual(clean(['tari', 'tari', 'tari', 'gojo', 'husk', 'nobody', 'grinch'], { tari: 5, gojo: 1, grinch: 1 }), ['tari', 'tari', 'gojo', ...(live.includes('grinch') ? ['grinch'] : [])]);
 });
@@ -340,6 +361,7 @@ function randomDeck(rng) {
 }
 function playOut(mine, foe, level, rng, hearts = 15) {
   const d = new Duel({ cards: CARDS, words: WORDS, powers: POWERS, rules: RULES, rng, sides: [{ name: 'Lara', hearts, power: 'cuddle', cards: mine }, { ...foe }] });
+  if (swaps) { d.deal(); d.swap(d.sides[0].hand.flatMap((id, i) => (CARDS[id].cost > RULES.firstStars + 1 ? [i] : []))); }   // a decent player gives the dear cards back
   d.start();
   for (let steps = 0; !d.over; steps++) {
     assert.ok(steps < 200, 'a duel must end');

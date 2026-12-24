@@ -190,6 +190,7 @@ that can be played on turn 1. **Hand limit 5** (extra draws wait in the deck). A
 **Bedtime.** From **round 6** both heroes lose 1 Heart at the start of the round, then 2, then 3… No duel can last more than about 10 rounds.
 **Winning.** The first hero at 0 Hearts falls asleep. Both in the same moment = Lara wins.
 **What makes it a challenge:** the lane you choose is the target you hit; scooting dodges or lines up; big hits spill over; you race to win before bedtime or to be the healthier one when it comes.
+**First hand.** Before turn 1 Daddy may mark cards of his first hand and swap them: they go back, the deck is shuffled, he draws as many. Once a battle, never the opponent, not in Gojo's lesson. Measured with `tools/test_duel.mjs` (`NO_SWAP=1` = without): the opponents stay as hard as they were.
 
 **Losing is soft.** Lara "needs a cuddle": a kind line, a small treat (5 coins, not in the test duel) and a **Try again** button. Running away ("Run along!") is always allowed and free.
 

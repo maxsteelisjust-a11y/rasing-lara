@@ -1,7 +1,8 @@
 // The card duel rules (docs/CARDS.md §4, §7) and nothing else: no screen, no save, no game imports, so plain Node can test it
 // (tools/test_duel.mjs). Cards, words, powers and numbers are handed in (data/cards.js, data/duels.js); no card is named here.
 //   const duel = new Duel({ cards, words, powers, rules, sides: [{ name, hearts, power, cards: [ids] } ×2], rng });
-//   duel.start() · duel.play(handIndex, { lane, picks }) · duel.usePower({ picks }) · duel.scoot(from, to) · duel.endTurn() · duel.apply(one of actions())
+//   duel.deal() = the first hands · duel.swap([hand indexes]) = side 0 changes cards of the first hand, once · duel.start() = turn 1 (deals too if nobody did)
+//   duel.play(handIndex, { lane, picks }) · duel.usePower({ picks }) · duel.scoot(from, to) · duel.endTurn() · duel.apply(one of actions())
 // Each call returns the list of things that happened, in order: { type, …, view } (view = the table right after it, for the
 // screen to show step by step). A move the rules do not allow throws; ask first with playable() / powerReady() / asks().
 // A spot on the table is { side, lane }; the hero's spot is { side, lane: HERO }. picks = { <target>: [spots] }.
@@ -172,18 +173,40 @@ export class Duel {
   }
 
   // ---- playing ----
-  start() {
+  /** Both first hands, before anybody's turn. */
+  deal() {
     return this.record(() => {
+      this.dealt = true;
       this.sides.forEach((s, i) => { this.softStart(s, this.rules.start[i]); this.draw(i, this.rules.start[i]); });
-      this.beginTurn(0);
     });
+  }
+
+  /** Side 0 puts these cards of the first hand back, the deck is shuffled and the same number drawn. Once, between deal() and start(). */
+  swap(marked) {
+    const s = this.sides[0], back = [...new Set(marked)].filter((i) => i in s.hand);
+    if (!this.dealt || this.swapped || s.turn) throw new Error('only the first hand can be swapped, once');
+    return this.record(() => {
+      this.swapped = true;
+      if (!back.length) return;
+      s.deck.push(...back.map((i) => s.hand[i]));
+      s.hand = s.hand.filter((_, i) => !back.includes(i));
+      this.shuffle(s.deck);
+      this.say('shuffle', { side: 0 });
+      this.softStart(s, back.length);
+      this.draw(0, back.length);
+    });
+  }
+
+  start() {
+    const dealt = this.dealt ? [] : this.deal();
+    return [...dealt, ...this.record(() => this.beginTurn(0))];
   }
 
   /** The first hand always holds a friend that can be played on turn 1 (if the deck has one), so no duel starts with nothing to do. */
   softStart(s, n) {
     const easy = (id) => this.cards[id].type === 'friend' && this.cards[id].cost <= this.rules.firstStars;
     const top = s.deck.length - n, i = s.deck.findIndex(easy);
-    if (i >= 0 && !s.deck.slice(top).some(easy)) [s.deck[i], s.deck[top]] = [s.deck[top], s.deck[i]];
+    if (i >= 0 && !s.hand.some(easy) && !s.deck.slice(top).some(easy)) [s.deck[i], s.deck[top]] = [s.deck[top], s.deck[i]];
   }
 
   play(hand, { lane, picks = {} } = {}) {

@@ -35,6 +35,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
   let sel = null;      // what Daddy is doing: { hand }, { power } or { scoot: lane }, plus lane, picks and ask (the choice being made)
   let hint = null;     // the move the Hint button suggests, until something is played
   let info = null;     // a card on the table he is reading
+  let marked = null;   // choosing the first hand: the cards to swap (null = the battle is on)
   let nudge = null;    // the hand card the lesson points at on turn 1
   const end = (r) => { closed = true; taps.abort(); finish(r); };
 
@@ -44,7 +45,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
   el.innerHTML = `
     <header><div class="du-hero" data-spot="1-${HERO}"></div><span class="du-foe"></span><button class="du-hint" data-hint>${pic('hint')} Hint</button><button class="x" data-x aria-label="Run along">✕</button></header>
     <div class="du-board">${[1, 0].map((s) => `<div class="du-row s${s}">${Array.from({ length: RULES.lanes }, (_, l) => `<div class="du-lane" data-spot="${s}-${l}"><div class="du-in"></div></div>`).join('')}</div>`).join('<p class="du-mid"></p>')}</div>
-    <div class="du-me"><div class="du-hero" data-spot="0-${HERO}"></div><div class="du-stars"></div><button class="du-power" data-power></button><button class="du-end" data-end>End turn</button></div>
+    <div class="du-me"><div class="du-hero" data-spot="0-${HERO}"></div><div class="du-stars"></div><button class="du-power" data-power></button><button class="du-end" data-end></button></div>
     <p class="du-info"></p><div class="du-hand"></div>`;
   warmMoments([...me.cards, ...foe.cards]);
 
@@ -60,25 +61,27 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
   }
   function draw() {
     if (!view) return;
-    const [me, them] = view.sides, mine = view.active === 0 && !busy && !view.over, cards = $('.du-hand');
+    const [me, them] = view.sides, choosing = !!marked && !busy, mine = view.active === 0 && !busy && !view.over && !marked, cards = $('.du-hand');
     put(spotEl({ side: 1, lane: HERO }), heroHtml(them, foe.img));
     const face = $('header .face'), look = url(talk.face || foe.img);
     if (face.getAttribute('src') !== look) face.src = look;          // only the picture, so a floating number keeps floating
     put(spotEl({ side: 0, lane: HERO }), heroHtml(me, 'cards/art_lara_hero'));
     put($('.du-foe'), `<b>${them.name}</b><small>${them.hand.length} cards in hand</small>`);
-    put($('.du-mid'), `${TALK.turn(view.active === 0 ? me.name : them.name)} · ${TALK.round(Math.max(1, me.turn), RULES.bedtime)}`);
+    put($('.du-mid'), marked || !me.turn ? TALK.firstHand : `${TALK.turn(view.active === 0 ? me.name : them.name)} · ${TALK.round(Math.max(1, me.turn), RULES.bedtime)}`);
     view.sides.forEach((s, side) => s.lanes.forEach((f, lane) => put(spotEl({ side, lane }).firstChild, f ? friendHtml(f) : '')));
     put($('.du-stars'), Array.from({ length: Math.max(RULES.stars, me.stars) }, (_, i) => (i < me.stars ? pic('star') : pic('starEmpty', i < me.starsMax ? '' : 'later'))).join(''));
     const p = POWERS[me.power];
     put($('.du-power'), `<img src="${url(p.img)}" alt=""><span>${p.name}<small>${me.cost} ★</small></span>`);
     $('.du-power').classList.toggle('off', !mine || !!duel.powerBlocked());
     $('.du-power').classList.toggle('sel', !!sel?.power);
-    $('.du-end').disabled = $('.du-hint').disabled = !mine;
+    put($('.du-end'), marked ? (marked.size ? TALK.swapCards(marked.size) : TALK.keepAll) : TALK.endTurn);
+    $('.du-end').disabled = !mine && !choosing;
+    $('.du-hint').disabled = !mine;
     $('.du-end').classList.toggle('glow', mine && (hint?.do === 'end' || !duel.playable().length));
     put(cards, me.hand.map((id, i) => `<div class="du-card" data-hand="${i}">${cardHtml(id, { mini: true })}</div>`).join(''));
     cards.style.setProperty('--n', Math.max(2, me.hand.length));
     cards.classList.toggle('fan', me.hand.length >= FAN);
-    el.querySelectorAll('.du-card').forEach((c, i) => { c.classList.toggle('sel', sel?.hand === i); c.classList.toggle('off', !mine || !!duel.blocked(i)); c.classList.toggle('hinted', mine && !sel && nudge === i); });
+    el.querySelectorAll('.du-card').forEach((c, i) => { c.classList.toggle('sel', sel?.hand === i); c.classList.toggle('off', !choosing && (!mine || !!duel.blocked(i))); c.classList.toggle('away', !!marked?.has(i)); c.classList.toggle('hinted', mine && !sel && nudge === i); });
     const glow = new Set(mine ? glowing().map(key) : []), tip = new Set(mine ? hintSpots().map(key) : []), chosen = new Set([...(sel?.ask ? sel.picks[sel.ask.target] : []), ...[sel?.lane, sel?.scoot].flatMap((lane) => (lane === undefined ? [] : [{ side: 0, lane }]))].map(key));
     el.querySelectorAll('[data-spot]').forEach((n) => { n.classList.toggle('glow', glow.has(n.dataset.spot)); n.classList.toggle('chosen', chosen.has(n.dataset.spot)); n.classList.toggle('hinted', tip.has(n.dataset.spot)); });
     put($('.du-info'), infoHtml(mine));
@@ -87,6 +90,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
   const says = (id) => { const c = CARDS[id]; return `<b>${c.name}</b> ${(c.keywords || []).map((k) => `<b>${wordName(k)}</b> (${WORDS[k].says}). `).join('')}${c.text}`; };
   function infoHtml(mine) {
     if (leaving) return `<em>${TALK.leave}</em>`;
+    if (marked) return `<em>${teach ? TALK.firstHow : TALK.firstAsk}</em>`;
     if (talk.tip && mine) return `<span class="du-tip"><img src="${url(foe.img)}" alt=""><span>${talk.tip}</span></span>`;
     if (hint?.do === 'end') return `<em>${TALK.hintEnd}</em>`;
     if (sel?.scoot !== undefined) return `${hint ? '' : says(view.sides[0].lanes[sel.scoot].id)} <em>${TALK.scoot}</em>`;
@@ -160,6 +164,22 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
     draw();
   }
 
+  // ---- the first hand (not in the lesson) ----
+  async function firstHand() {
+    busy = true;
+    await show(duel.deal());
+    if (closed) return;
+    busy = false;
+    marked = new Set();
+    draw();
+  }
+  function mark(i) { if (!marked.delete(i)) marked.add(i); navigator.vibrate?.(8); draw(); }
+  function begin(swap) {
+    const fresh = swap.length ? duel.swap(swap) : [];
+    marked = null;
+    act([...fresh, ...duel.start()]);
+  }
+
   // ---- showing what happened ----
   async function act(log, then) {
     busy = true;
@@ -228,6 +248,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
     }
     if (leaving) { leaving = false; draw(); }
     if (busy || duel.over || duel.active !== 0) return;
+    if (marked) return hit('[data-end]') ? begin([...marked]) : hit('[data-hand]') ? mark(+hit('[data-hand]').dataset.hand) : undefined;
     if (hit('[data-hint]')) return giveHint();
     if (hit('[data-end]')) { sel = info = hint = null; talk.quiet(); return act(duel.endTurn()); }
     if (hit('[data-power]')) {
@@ -245,6 +266,6 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
     choose(null);
   }, { signal: taps.signal });
 
-  act(duel.start());
+  if (lesson) act(duel.start()); else firstHand();
   return result;
 }

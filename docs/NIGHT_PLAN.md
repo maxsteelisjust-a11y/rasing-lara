@@ -52,7 +52,7 @@ Their own places feel empty: the owner never finds them there. First find out wh
 - Help comes back once if Daddy does badly at that type twice in a row. "Show help again" in Settings.
 - Old saves that have played plenty start with help off. Other repeating hints around the game also stop once used a few times.
 
-### [ ] 6. Card battles: choose your first hand
+### [x] 6. Card battles: choose your first hand
 - Only at the start of a battle and only for Daddy: he sees his starting hand before the first turn. Tap marks a card, tap again unmarks it. One button swaps the marked cards, or says "Keep all" if none are marked.
 - Marked cards go back into the deck, it is shuffled, he draws the same number. Once per battle. The opponent never does this. Not in Gojo's card lesson.
 - Run the duel tests. Each opponent stays about as hard as now.
@@ -119,6 +119,8 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 5: "played plenty" = skill levels plus shifts together at least 4. Those saves start with help off for the five common moves. The juggling, the hats and the card battle keep their help until she has done them.
 - Part 5: other how-to lines stop after three times: throwing, tugging, cuddling in the dark, waking her, bowls, potty, digging, the cookie jar and yarn, lantern and goose at work, "tap a card" in battles, and the line on top of the Map, Toys, Care, Training and Cups pages. Settings has "Show help again".
 - Part 5: the saving code was at its size limit, so the steps for old saves have their own file now (src/core/saveSteps.js). Save version 45.
+- Part 6: the button that ends a turn is the "Keep all" / "Swap 2" button during the first hand, so nothing new covers the table. After a swap there is still always a friend that can be played on turn 1, the rule every first hand already had. The practice battle in Settings has it too.
+- Part 6: measured in 200 battles per opponent and step. All opponents together are won 97, 68 and 43 of 100 times on steps 1 to 3; before it was 97, 69 and 44. So no numbers had to change.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.
