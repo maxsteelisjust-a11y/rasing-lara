@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · Sound (step S)
+Did: the game has sound. One table, `data/sounds.js`, says which sound plays when, how loud and how often; `systems/sounds.js` keeps to it, `core/sound.js` plays. Buttons, pages, rooms, Lara, eating, bath, cooking, minigames, coins, hearts, cards, and a day and a night tune. Settings starts with "Sound": two sliders with a speaker each. The files moved to `assets/sounds/`.
+Choices: a button that opens something gives only the opening sound. Good and great hits in a minigame are a soft tap, Perfect has its own sound. Coins, hearts and stars wait for each other. What Lara does by herself is heard now and then (about five small sounds in two minutes), what Daddy does with her sooner, never two of hers together; asleep only her breath, every 30 to 60 seconds, and the music goes softer. A low need or a wish: at most one little whine in 30 seconds.
+Choices, music: one tune at a time, the old one fades out before the new one comes (they clash through each other). It turns at sunset (about 20:15) and sunrise; the circus, the Noodle Bar and other evening places always have the night tune, and so has bedtime with the lamp out. A lost card battle, digging, spending coins and friends talking stay silent.
+Tested: new tools/test_sound.mjs (the table, first tap, sliders, background, sleeping, loops without a gap, a phone without sound), every other test, the content checker, the one-file build with its sounds; Settings at 360x820, then 412x880.
+Open: not yet heard on the real phones. A web page cannot see the phone's silent switch: the game follows the media volume. That can be put right in the Android app (C3).
+For Claude: a new sound is data only. A new screen that covers the game: add its class to the 'screen' line. Something painted that can be tapped: `bus.emit('tap')`, unless it uses `setData('tap', …)`, which does it by itself.
+Art needed: none.
+
 ## 2026-12-24 · Claude · Cards you win, and the night plan, Run 2 (parts 9 to 13)
 Did, the cards (REFINE_PLAN §8, as built in docs/CARDS.md §8): one Friend Pack a day and an end to them, cards won in battles, Friend's rules as every friend's fourth step, the Card Cup on the Stage, a binder page per world that says how to get each missing card, shiny third copies, seven good care days for "Daddy's Got You". How a battle plays is unchanged.
 Did, Run 2: friends arrive every other day and something new opens all through the first weeks (9), Settings in clear groups with bigger text, less effects and a copy to keep (10), every screen measured, bigger letters and buttons, one message at a time, the phone's back button (11), minigames where the food changes, Lara joins in and small surprises happen (12), the big check (13). Every choice: docs/NIGHT_PLAN.md, "Decisions".

@@ -1,6 +1,7 @@
 // Lara at the painted pieces of a room: up on the sofa for a cuddle, a silly show in front of the TV, birds in the window, begging at the cookie jar (data/homeSpots.js, data/tvShows.js; the little scenes: spotActs.js).
 // Daddy's tap starts one (and is remembered: systems/cosy.js), the brain picks one now and then by itself (behaviour `cosy`). Up on a seat she stays until something makes her walk; then she hops down first.
 // She can ask for something at a spot (`ask`): Daddy's tap there while she asks gives it. And she can ask at a door for another room (behaviour `door`); only Daddy changes rooms.
+import { bus } from '../core/bus.js';
 import { needs } from '../systems/needs.js';
 import { cosy } from '../systems/cosy.js';
 import { help } from '../systems/help.js';
@@ -61,13 +62,14 @@ export class CosySpots {
   }
 
   piece(id) { return this.room.painted.defs[id]; }
+  act(name, piece) { bus.emit('spot:act', name); ACTS[name](this.room, piece); }
 
   /** The data's steps as steps for the brain. By herself she only talks when she has not just talked. */
   spotSteps(id, byDaddy) {
     const { room } = this, piece = this.piece(id), talk = byDaddy || room.brain.talkCd <= 0;
     return cosy.steps(id, byDaddy).flatMap((s) => (s.go ? [{ walk: { x: piece.along[0], y: piece.along[1] } }] : s.ask ? this.askSteps(id, s.ask, byDaddy) : s.cuddle
       ? [{ pose: CUDDLE.pose, ms: CUDDLE.ms, fx: CUDDLE.fx, say: CUDDLE.say, call: () => { state.stats.pets++; gain(CUDDLE.gain); this.room.lara.squish(); navigator.vibrate?.(15); } }]
-      : Array.from({ length: s.times || 1 }, () => ({ pose: s.pose, ms: s.ms ? time(s.ms) : 0, fx: s.fx, say: talk ? s.line : null, call: s.act && (() => ACTS[s.act](room, piece)) }))));
+      : Array.from({ length: s.times || 1 }, () => ({ pose: s.pose, ms: s.ms ? time(s.ms) : 0, fx: s.fx, say: talk ? s.line : null, call: s.act && (() => this.act(s.act, piece)) }))));
   }
 
   // ---- asking ---------------------------------------------------------------------------------
@@ -75,7 +77,7 @@ export class CosySpots {
   askSteps(id, wishes, byDaddy) {
     const wish = wishes[Math.floor(Math.random() * wishes.length)], w = WISHES[wish];
     return [
-      { pose: 'paw', ms: w.ms * 0.4, say: w.line, call: () => { this.asking = { id, wish }; if (byDaddy) toast(help.first(id) && HOME_SPOTS[id].note, 3500); } },
+      { pose: 'paw', ms: w.ms * 0.4, say: w.line, call: () => { bus.emit('lara:asks'); this.asking = { id, wish }; if (byDaddy) toast(help.first(id) && HOME_SPOTS[id].note, 3500); } },
       { pose: 'tilt', ms: w.ms * 0.35 }, { pose: 'paw', ms: w.ms * 0.25 },
       { pose: 'idle', ms: 300, call: () => { this.asking = null; } },
     ];
@@ -96,7 +98,7 @@ export class CosySpots {
     navigator.vibrate?.(15);
     gain(w.gain);
     brain.setPlan([
-      { pose: 'paw', ms: 750, call: () => ACTS[wish](room, piece) },
+      { pose: 'paw', ms: 750, call: () => this.act(wish, piece) },
       wish === 'yarn' && { pose: 'pounce', ms: 1100, call: () => room.lara.hop(26) },
       { pose: 'celebrate', ms: 1100, say: w.thanks, fx: 'belly_hearts', call: () => room.lara.hop(24) },
       { pose: 'happy', ms: 1800 },
@@ -110,7 +112,7 @@ export class CosySpots {
     const { room } = this, wish = cosy.wish(room.place), side = wish.exit === 'left' ? -1 : 1, [x, y] = room.room.exits[wish.exit].ask;
     room.brain.setPlan([
       { walk: { x, y } },
-      { pose: 'paw', ms: 3000, say: wish.lines, call: () => { room.lara.face(side); cosy.askedFor(wish.id); } },
+      { pose: 'paw', ms: 3000, say: wish.lines, call: () => { bus.emit('lara:asks'); room.lara.face(side); cosy.askedFor(wish.id); } },
       { pose: 'tilt', ms: 2500 },
       { pose: 'idle', ms: 3500 },
     ], 'door');

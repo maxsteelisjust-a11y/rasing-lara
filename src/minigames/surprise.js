@@ -1,4 +1,5 @@
 // One small surprise in a minigame now and then (data/surprises.js): a stolen lick, a sneeze, a bubble on her nose… Picked when the game starts; it never holds the game up and never touches the rating.
+import { bus } from '../core/bus.js';
 import { SURPRISES, SURPRISE_CHANCE, FUN, SNEEZE_BITS } from '../data/surprises.js';
 import { popText } from './feedback.js';
 
@@ -57,6 +58,7 @@ export class StageSurprise {
     const { scene: sc, nose: o } = this;
     if (!o) return;
     this.nose = null;
+    bus.emit('minigame:sound', 'pop');
     sc.fb.mark('good', o);
     this.word(o.x, o.y - 60);
     sc.her.emote('!');

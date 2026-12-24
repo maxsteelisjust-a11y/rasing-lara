@@ -110,7 +110,7 @@ export class MinigameScene extends Phaser.Scene {
     const make = (x, key, fn) => {
       const b = this.add.image(x, y, key).setDepth(20).setInteractive();
       b.setScale(150 / b.width);
-      b.on('pointerup', () => { if (this.mech) fn(); });
+      b.on('pointerup', () => { if (!this.mech) return; bus.emit('tap'); fn(); });
       return b;
     };
     this.buttons = [make(W / 2 - 110, 'ui/mg_btn_retry', () => this.retry()), make(W / 2 + 110, 'ui/mg_btn_skip', () => this.skip())];
@@ -131,7 +131,7 @@ export class MinigameScene extends Phaser.Scene {
       hit: (tier) => this.hit(tier),
       note: (str, at) => this.fb.note(str, at || { x: a.x, y: a.y - a.s * 0.3 }),
       // A try that does not count (the line has to start again): shown like a miss, nothing is rated.
-      oops: (at, str) => { this.fb.mark('almost', at); this.window.flash(false); this.fb.note(str, { x: a.x, y: a.y - a.s * 0.3 }); },
+      oops: (at, str) => { bus.emit('minigame:hit', 'almost'); this.fb.mark('almost', at); this.window.flash(false); this.fb.note(str, { x: a.x, y: a.y - a.s * 0.3 }); },
       progress: (p) => this.window.progress(p),
       done: (score) => this.stepDone(score),
       // Things a step leaves on the stage for the next one (foam from scrubbing that rinsing washes off).
@@ -232,7 +232,7 @@ export class MinigameScene extends Phaser.Scene {
   }
 
   down(p, over) {
-    if (this.tip) { this.closeTip(); return; }
+    if (this.tip) { bus.emit('tap'); this.closeTip(); return; }
     if (!this.mech || over.some((o) => this.buttons.includes(o))) return;
     this.touch = { x: p.x, y: p.y };
     this.fb.ripple(p);
@@ -242,6 +242,7 @@ export class MinigameScene extends Phaser.Scene {
   /** One judged action inside a step. Praise pops above the finger (or Lara's head), clear of what the mechanic
    *  says is still to come (its avoid() boxes); the combo number sits on the stage frame's top corner. */
   hit(tier) {
+    bus.emit('minigame:hit', tier);
     this.hits.push(scoreOf(tier));
     this.combo = tier === 'almost' ? 0 : this.combo + 1;
     const a = this.area;
@@ -307,6 +308,7 @@ export class MinigameScene extends Phaser.Scene {
     this.window.progress(1);
     this.kept.forEach((o) => o.destroy());
     if (this.def.quick) { this.close(); return; }
+    bus.emit('minigame:result', stars);
     const lines = this.opts.rewards?.(stars, score) || [];
     this.fb.results({ stars, tier, title: this.def.title, ribbon: this.def.ribbon, lines, onDone: () => this.close() });
   }
@@ -329,6 +331,7 @@ export class MinigameScene extends Phaser.Scene {
   /** Play an fx sheet (assets/fx) at a point. oy = the sheet's anchor (1 = it rises from the point). */
   fxAt(name, at, scale = 2, oy = 0.5) {
     const key = `fx/${name}`;
+    bus.emit('fx', { name });
     ensure([key]).then(() => {
       if (!this.sys.isActive()) return;
       if (!this.anims.exists(`mg-${name}`)) this.anims.create({ key: `mg-${name}`, frames: this.anims.generateFrameNumbers(key), frameRate: 16, hideOnComplete: true });

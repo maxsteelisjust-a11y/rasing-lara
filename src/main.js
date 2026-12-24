@@ -6,6 +6,7 @@ import { loadGame, startAutosave, saveGame } from './core/save.js';
 import { clock } from './core/clock.js';
 import { settings } from './core/settings.js';
 import { scenes } from './core/scenes.js';
+import { sound } from './core/sound.js';
 import { needs } from './systems/needs.js';
 import { BootScene } from './scenes/Boot.js';
 import { LoaderScene } from './core/assets.js';
@@ -46,6 +47,7 @@ import { initVisits } from './ui/visitSign.js';
 import { notices } from './systems/notices.js';
 import { initMemories } from './systems/memories.js';
 import { careDays } from './systems/careDays.js';
+import { initSounds } from './systems/sounds.js';
 
 const away = loadGame();
 initHud();
@@ -83,6 +85,7 @@ initMemories();
 careDays.init();
 notices.init();
 initVisits();
+initSounds();
 startAutosave();
 
 // The canvas has the same shape as the screen (720 wide, as tall as needed) so the room fills it.
@@ -124,4 +127,4 @@ const offReady = bus.on('room:ready', (room) => {
   if (away.awayMin > 3) setTimeout(() => room.brain.greet(), 1200);
 });
 
-window.__lara = { state, clock, needs, scenes, saveGame, game, startMinigame }; // handy for debugging in the console
+window.__lara = { state, clock, needs, scenes, saveGame, game, startMinigame, sound }; // handy for debugging in the console

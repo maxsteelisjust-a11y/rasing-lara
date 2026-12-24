@@ -1,18 +1,25 @@
 // The Settings page (ui/settings.js draws it, core/settings.js puts it to work): every row in its group, with its words. kind: 'switch' = on or off, 'slider' (range = its lowest, highest and step),
-// 'choice' = pick one, 'button' = does something (`act` in ui/settings.js). key = the name in state.settings; NORMAL = what a new game has and "Back to normal settings" brings back.
+// 'volume' = a slider with a speaker beside it that switches it off and on (`on` = the name of that switch), 'choice' = pick one, 'button' = does something (`act` in ui/settings.js). key = the name in state.settings; NORMAL = what a new game has and "Back to normal settings" brings back.
 // Adding a setting: a line in NORMAL, a row here, and whatever reads it. `extra: true` groups sit folded under "Extras" at the bottom: things only for testing.
 import { ZOOM } from './camera.js';
 import { SIZE } from './lara.js';
 import { VISITORS as GUEST } from './roomFit.js';
 import { SPEEDS } from './sky.js';
 
-export const NORMAL = { fullscreen: true, zoom: ZOOM.default, bigText: false, lessEffects: false, speed: 10, laraSize: null, visitorSize: null };   // a size of null = the game's own size, also when that changes later
+export const NORMAL = { fullscreen: true, zoom: ZOOM.default, bigText: false, lessEffects: false, speed: 10, laraSize: null, visitorSize: null,
+  sfx: 0.7, sfxOn: true, music: 0.5, musicOn: true };   // a size of null = the game's own size, also when that changes later
 
-export const RANGES = { zoom: ZOOM, laraSize: { ...SIZE, own: SIZE.base }, visitorSize: { ...GUEST.size, own: GUEST.size.base } };
+export const RANGES = { zoom: ZOOM, laraSize: { ...SIZE, own: SIZE.base }, visitorSize: { ...GUEST.size, own: GUEST.size.base }, sfx: { min: 0, max: 1, step: 0.05 }, music: { min: 0, max: 1, step: 0.05 } };
 
 const percent = (v, own) => `${Math.round(v * 100)}%${v === own ? ' · normal' : ''}`;
 
+const loud = (v, on) => (on && v ? `${Math.round(v * 100)}` : 'off');
+
 export const GROUPS = [
+  { id: 'sound', title: 'Sound', rows: [
+    { kind: 'volume', key: 'sfx', on: 'sfxOn', text: 'Sound effects', says: loud, sample: true },      // sample = a soft tap when the slider is let go
+    { kind: 'volume', key: 'music', on: 'musicOn', text: 'Music', says: loud },
+  ] },
   { id: 'screen', title: 'Screen', rows: [
     { kind: 'button', act: 'full', text: 'Full screen', button: '⛶ Full screen' },
     { kind: 'switch', key: 'fullscreen', text: 'Full screen by itself', note: 'On your first tap when the game opens' },

@@ -1,6 +1,7 @@
 // Lara's rig: draws any pose with breathing, blinking (laraBlink.js), facing, hops, size, soft contact shadow, warm rim
 // light, room light tint, a carried toy, speech bubbles and accessories pinned to each pose's anchors (data/lara.js +
 // data/accessories.js). The softened outline, rim, bow-less and front-piece pictures are made at start-up (laraLook.js).
+import { bus } from '../core/bus.js';
 import { drawBubble, BUBBLE } from './speechBubble.js';
 import { POSES, SHADOW, SIZE, LOOK } from '../data/lara.js';
 import { ACCESSORIES, SLOTS } from '../data/accessories.js';
@@ -43,6 +44,7 @@ export class Lara extends Phaser.GameObjects.Container {
   /** Switch pose (the logical one the brain cares about). */
   setPose(name) {
     if (!POSES[name]) name = 'idle';
+    if (name !== this.pose) bus.emit('lara:pose', name);
     this.pose = name;
     this.show(this.drawn(name));
     this.restartBreath();

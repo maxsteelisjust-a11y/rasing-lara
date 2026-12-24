@@ -115,7 +115,7 @@ For implementation use `assets/incoming/minigame_feedback/` (five replacement la
 - **UI pieces:** closing ring + target, rhythm lane + note, heat gauge, power gauge, progress ring, "Ready? Go!" bubbles,
   skip/retry buttons, step icons (chop, stir, pour, flip, plate).
 - Existing fx to reuse where they fit: confetti, coin_reward, magic_twinkle, gentle_retry, happy_bounce, landing_poof.
-- Sound and haptics later (APK step): rising pitch with combo, soft buzz on Perfect.
+- Sound: every hit tells the bus (`minigame:hit`, `minigame:sound`), `data/sounds.js` says what is heard. A new move only has to tell what happens.
 
 ## Code layout (built in Session B, Dec 2026)
 `src/minigames/engine.js` = the Minigame scene laid over the room (the step's name, steps, Skip /

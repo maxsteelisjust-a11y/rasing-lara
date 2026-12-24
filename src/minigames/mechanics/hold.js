@@ -9,6 +9,7 @@
 // the thing squirms until a finger holds it still. What Daddy sees change (food.js; share = how far the step is): raw = [from, to] it cooks from pale to done,
 // tin = batter in the cake tin, boil: true = the pot rattles and froths over when held too long, pours = [x, y] of the picture where the milk splashes.
 // Lara: she sniffs at the steam; comes: true = she runs nearer while Daddy calls; waits: true = she can hardly sit still.
+import { bus } from '../../core/bus.js';
 import { rate } from '../rating.js';
 import { LOOK } from '../look.js';
 import { popText } from '../feedback.js';
@@ -115,9 +116,10 @@ export class Hold {
     this.v = 0;
     this.dir = 1;
     this.spray?.start();
+    if (this.step.spray === 'water') bus.emit('minigame:sound', 'water');
     if (this.tool) this.mg.scene.tweens.add({ targets: this.tool, angle: NOZZLE_ANGLE + 6, duration: 180, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     if (this.step.steam && this.thing) {
-      const puff = () => this.mg.scene.fxAt('steam', { x: this.thing.x, y: this.thing.y - this.thing.displayHeight * 0.3 }, this.thing.displayWidth / 125, 1);
+      const puff = () => { bus.emit('minigame:sound', 'heat'); this.mg.scene.fxAt('steam', { x: this.thing.x, y: this.thing.y - this.thing.displayHeight * 0.3 }, this.thing.displayWidth / 125, 1); };
       puff();
       this.steamTimer = this.mg.scene.time.addEvent({ delay: STEAM_MS, loop: true, callback: puff });
     }

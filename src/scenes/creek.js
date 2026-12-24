@@ -67,10 +67,10 @@ export class Creek {
       b.setPlan([{ walk: start }, { pose: 'tilt', ms: 1400 }, { pose: 'idle', ms: 1500 }]);
       return;
     }
-    b.setPlan([{ walk: start }, { call: () => b.hopAcross(rest, HOP_MS, () => {
+    b.setPlan([{ walk: start }, { call: () => { bus.emit('creek:hop'); b.hopAcross(rest, HOP_MS, () => {
       b.setPlan([{ pose: 'happy', ms: 1400, say: text.says }, { pose: 'idle', ms: 1500 }]);
       sc.fx('magic_twinkle', { x: sc.lara.x, y: sc.lara.y - 20 }, 0.8);
-    }) }]);
+    }); } }]);
     sc.lara.say(pick(text.go), 900);
   }
 }

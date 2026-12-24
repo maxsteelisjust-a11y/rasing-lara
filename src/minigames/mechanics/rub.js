@@ -6,6 +6,7 @@
 // Step: mode, look ('foam' | 'drops' | 'dirt' | 'crumbs'), on ('lara' or an img), goal, secs, brush (finger size),
 // keep: true = what was painted stays on the stage for the next step (foam that rinsing washes off),
 // tool = picture that follows the finger (sponge, towel). Lara leans into his hand; dug-up earth flies, and she digs along from the corner.
+import { bus } from '../../core/bus.js';
 import { tierFor, scoreOf } from '../rating.js';
 import { LOOK, ring } from '../look.js';
 
@@ -99,6 +100,7 @@ export class Rub {
       }
       sc.tweens.add({ targets: c.mark, scale: c.s * (this.mode === 'add' ? 0.3 : 1.5), alpha: 0, duration: 220, onComplete: (_, [o]) => o.destroy() });
     }
+    if (this.covered > before && this.step.look === 'foam') bus.emit('minigame:sound', 'foam');
     if (this.clods && this.covered > before) {
       this.clods.emitParticleAt(p.x, p.y, 2);
       if (this.t > (this.dugAt || 0)) { this.dugAt = this.t + 520; this.mg.her?.act('pounce', 260, 16); }

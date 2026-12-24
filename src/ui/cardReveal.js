@@ -59,6 +59,7 @@ function tear(el, next) {
   el.dataset.busy = '1';
   const img = el.querySelector('.pack');
   img.classList.add('rip');
+  bus.emit('card:turned');
   setTimeout(() => {
     img.src = url(PACK.open);
     el.querySelector('.stage').insertAdjacentHTML('beforeend', `<div class="bits">${bitsHtml([['particles/px_sparkle_1', 'particles/px_hearts_1'], 10, 'burst'], 130)}</div>`);
@@ -100,6 +101,7 @@ const DRAW = {
     at(R.wait, () => {
       el.querySelector('.turn').classList.remove('tremble');
       flip.classList.remove('down');
+      bus.emit('card:turned');
       if (R.flash) stage.insertAdjacentHTML('beforebegin', '<span class="flash"></span>');
     });
     const open = R.wait + R.flip * 0.7;
@@ -129,5 +131,6 @@ function draw(el, s) {
   delete el.dataset.busy;
   el.classList.remove('told-on');
   el.style.setProperty('--tint', s.kind === 'card' ? REVEAL[CARDS[s.id].rarity].tint : '#ffd9ec');
+  bus.emit('find:shown', s.kind);
   DRAW[s.kind](el, s);
 }

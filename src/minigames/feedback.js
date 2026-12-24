@@ -2,6 +2,7 @@
 // tier colours) placed just above the finger or Lara's head and clear of the targets still to come, combo number,
 // the slim "Ready? Go!" line, tap ripple, sparkle trail behind the finger, star burst, little notes ("Too fast!")
 // and the results banner with stars, ribbon and rewards.
+import { bus } from '../core/bus.js';
 import { PRAISE, RESULT_WORDS } from '../data/praise.js';
 import { RATING } from '../data/minigames.js';
 
@@ -178,7 +179,7 @@ export class Feedback {
     const bt = text(sc, W / 2, by, 'Done ✨', 34, { color: '#ffffff', strokeThickness: 0 }).setDepth(d);
     const hit = this.doneButton = sc.add.zone(W / 2, by, 260, 76).setDepth(d + 1).setInteractive();
     parts.push(btn, bt, hit);
-    hit.once('pointerup', () => { parts.forEach((o) => o.destroy()); onDone?.(); });
+    hit.once('pointerup', () => { bus.emit('tap'); parts.forEach((o) => o.destroy()); onDone?.(); });
     this.confetti(W / 2, cy - 200);
     return parts;
   }

@@ -5,7 +5,7 @@ import { NORMAL, RANGES } from '../data/settings.js';
 import { SPEEDS } from '../data/sky.js';
 
 const STEADY = 1000 / 70;       // "Less effects": a phone that can draw 120 times a second draws 60 (a little under the exact 1000 / 60, so a 60 Hz phone never skips one)
-const NEWS = { zoom: 'view:zoom', laraSize: 'lara:size', visitorSize: 'visitors:size', lessEffects: 'view:effects' };   // who has to know (bus)
+const NEWS = { zoom: 'view:zoom', laraSize: 'lara:size', visitorSize: 'visitors:size', lessEffects: 'view:effects', sfx: 'sound:levels', sfxOn: 'sound:levels', music: 'sound:levels', musicOn: 'sound:levels' };   // who has to know (bus)
 let game = null;
 
 /** This value, made safe for this setting. */

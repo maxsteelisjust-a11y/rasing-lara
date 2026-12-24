@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Rebuilds assets/manifest.js from the .webp files in assets/<group>/ (skips assets/incoming).
+# Rebuilds assets/manifest.js from the .webp files in assets/<group>/ and the .ogg files in assets/sounds/ (skips assets/incoming).
 # Run from the repo root: python3 tools/make_manifest.py   (needs Pillow: pip install pillow)
 # Keeps `frames`/`frameW` for animated sheets: taken from the old manifest if present, otherwise
 # guessed for sheets that are 96 px tall and a multiple of 96 wide (fx sheets are 8 frames of 96x96).
@@ -11,7 +11,7 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ASSETS = os.path.join(ROOT, 'assets')
 OUT = os.path.join(ASSETS, 'manifest.js')
-HEADER = '// Generated list of every image: group -> name -> {file,w,h,frames?,ink?}. Do not edit by hand.\n'
+HEADER = '// Generated list of every image: group -> name -> {file,w,h,frames?,ink?}, and every sound: sounds -> name -> {file}. Do not edit by hand.\n'
 INK_GROUPS = ('furniture', 'visitors', 'items', 'scenery')
 
 old = {}
@@ -29,11 +29,14 @@ for group in sorted(os.listdir(ASSETS)):
         continue
     entries = {}
     for fn in sorted(os.listdir(gdir)):
-        if not fn.endswith('.webp'):
+        if not fn.endswith(('.webp', '.ogg')):
             continue
-        name = fn[:-5]
+        name = os.path.splitext(fn)[0]
         if not re.fullmatch(r'[A-Za-z0-9_]+', name):
             sys.exit(f'Bad file name (use letters, digits, underscore only): {group}/{fn}')
+        if fn.endswith('.ogg'):
+            entries[name] = {'file': f'assets/{group}/{fn}'}
+            continue
         ink = None
         with Image.open(os.path.join(gdir, fn)) as im:
             w, h = im.size
@@ -53,4 +56,4 @@ for group in sorted(os.listdir(ASSETS)):
 
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(HEADER + 'export default ' + json.dumps(manifest, separators=(',', ':')) + ';\n')
-print(f'Wrote {OUT}: {sum(len(g) for g in manifest.values())} images in {len(manifest)} groups')
+print(f'Wrote {OUT}: {sum(len(g) for g in manifest.values())} images and sounds in {len(manifest)} groups')

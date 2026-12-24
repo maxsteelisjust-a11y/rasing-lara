@@ -2,6 +2,7 @@
 Everything finished, moved out of `docs/BOARD.md` on 24 Dec 2026. For looking things up only: **nothing here is a task.**
 
 ## Finished, newest first
+- [x] [Claude] DONE 24 Dec 2026. **S. Sound:** all sounds, day and night music, two volume sliders in Settings — docs/REFINE_PLAN.md §7.
 - [x] [Claude] DONE 24 Dec 2026. Night plan, Run 2, parts 8 to 13 — docs/NIGHT_PLAN.md.
 - [x] [Claude] DONE 24 Dec 2026. Cards you win: shop, prizes, care streak, Friend's rules, the Card Cup, binder — docs/REFINE_PLAN.md §8.
 - [x] [Astra] **Kitchen revamp** — OWNER APPROVED + SOURCE STAGED 24 Dec 2026: matching full-width 1080×2400 kitchen day/night paintings, larger fridge/sink/stove and window, warm pendants, no archways (owner's final decision), left table and cushion. PROCESSED (Claude, 24 Dec 2026).

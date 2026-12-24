@@ -1,4 +1,5 @@
 # Sounds for Raising Lara (24 Dec 2026)
+**In the game since 24 Dec 2026:** the files are in `assets/sounds/`, the table below lives on in `src/data/sounds.js`.
 Made by code for this game, no samples from anybody else, so no credits are needed. OGG, mono, 44.1 kHz, about 0.4 MB together. The two tunes loop without a gap: play them as decoded buffers with `loop`, not as an `<audio>` tag.
 
 | File | When it plays | Loudness (1 = as it is) |

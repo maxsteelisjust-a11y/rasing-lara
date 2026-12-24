@@ -51,6 +51,12 @@ try {
   assert.equal(await page.locator('#dock').isVisible(), true);
   await page.screenshot({ path: screenshot });
 
+  // The sounds are inside the file too: silent until the first tap, then every one of them unpacks and the tune plays.
+  assert.equal(await page.evaluate(() => window.__lara.sound.look().state), 'none', 'No sound before the first tap');
+  await page.touchscreen.tap(206, 14);
+  await page.waitForFunction(() => { const s = window.__lara.sound.look(); return s.state === 'running' && s.loaded.length >= 25; }, null, { timeout: 30000 });
+  assert.deepEqual(await page.evaluate(() => { const s = window.__lara.sound.look(), b = s.ready.get('music_day') || s.ready.get('music_night'); return [s.effects > 0, s.music > 0, b.duration > 17]; }), [true, true, true]);
+
   // Use only the temporary test browser's save. Verify reopening this same file retains it.
   assert.equal(await page.evaluate(() => {
     window.__lara.state.lara.name = 'Lara test';
@@ -61,7 +67,7 @@ try {
   assert.equal(await page.evaluate(() => window.__lara.state.lara.name), 'Lara test');
   assert.deepEqual(external, [], 'External asset requests:');
   assert.deepEqual(errors, [], 'Game errors:');
-  console.log('Offline phone build: room, HUD, portrait, save and reload passed.');
+  console.log('Offline phone build: room, HUD, portrait, sounds, save and reload passed.');
 } finally {
   await browser.close();
 }

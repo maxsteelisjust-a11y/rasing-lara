@@ -3,6 +3,7 @@
 // shown one by one (show). Tap a card, then a glowing spot; tap one of your friends, then another lane = scoot; tap a card on the table
 // to read it, hold any card to see it big. 💡 Hint = what the best opponent (systems/duelAI.js) would do in Lara's place.
 // Signs in duel text (MARKS) are drawn with the duel icons. A played card's effect and line = ui/cardMoment.js. Who says what during it (trash talk, Daddy, lesson tips) = ui/duelTalk.js.
+import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
 import { CARDS } from '../data/cards.js';
 import { RULES, WORDS, POWERS, LEVELS, TALK, ICONS, MARKS } from '../data/duels.js';
@@ -202,7 +203,7 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
     while (!closed && !duel.over && duel.active === 1) { await wait(350); if (!closed) await show(duel.apply(chooseMove(duel, LEVELS[foe.level]))); }
     if (closed) return;
     busy = false;
-    if (duel.over) { draw(); return end({ won: duel.over.winner === 0, hearts: duel.sides.map((s) => s.heart) }); }
+    if (duel.over) { draw(); bus.emit('duel:over', { won: duel.over.winner === 0 }); return end({ won: duel.over.winner === 0, hearts: duel.sides.map((s) => s.heart) }); }
     then?.();
     if (view.sides[0].turn !== turn) talk.turnTip(view, RULES);
     if (lesson && view.sides[0].turn === 1 && !view.sides[0].lanes.some(Boolean)) nudge = chooseMove(duel, LEVELS.tricky).hand ?? null;
@@ -227,6 +228,7 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
       if ((e.type === 'bop' && !e.spill) || e.type === 'block') { bump(e.from, e.from.side === 0 ? 'bop-up' : 'bop-down'); await wait(130); }
       if (closed) return;
       view = e.view;
+      bus.emit('duel:step', e.type);
       draw();
       const taunted = talk.happened(e);
       if (e.type === 'bop') { burst(e.to); floatText(e.to, `-${e.amount}`, 'minus'); bump(e.to, 'hit'); }

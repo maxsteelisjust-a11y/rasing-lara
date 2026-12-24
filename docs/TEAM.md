@@ -31,7 +31,7 @@ Playable from start to a long way in:
 - **Cards:** collecting, packs, decks and battles.
 
 Now: the list on `docs/BOARD.md` is the road to the finished game. All art for it is ready (24 Dec 2026).
-Not built yet: sound, the APK. Parked: egg and growing up, garden. Dropped: meadow and trails.
+Not built yet: the APK. Parked: egg and growing up, garden. Dropped: meadow and trails.
 
 Where to play it: download `RaisingLara.html` from the repo's `play-build` Release (built by a GitHub
 Action, `DESIGN.md` §14; works offline). The Claude artifact is only refreshed on request.

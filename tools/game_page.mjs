@@ -6,7 +6,7 @@ import { extname, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.ogg': 'audio/ogg', '.json': 'application/json', '.webmanifest': 'application/json' };
 const found = ['playwright', '/opt/node-tools/node_modules/playwright/index.js'];
 async function playwright() {
   for (const m of [process.env.PW_MODULE, ...found].filter(Boolean)) try { const pw = await import(m); return pw.chromium || pw.default.chromium; } catch { /* try the next one */ }

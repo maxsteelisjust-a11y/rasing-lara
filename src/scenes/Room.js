@@ -221,7 +221,7 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /** A prop with a tap action was tapped (roomProps sets the handler), at this room point. */
-  tapProp(obj, at) { if (!obj.getData('exit')) this.exits.letGo(); obj.getData('tap')?.(at); }
+  tapProp(obj, at) { bus.emit('tap'); if (!obj.getData('exit')) this.exits.letGo(); obj.getData('tap')?.(at); }
 
   /** Home button while already home: the camera glides to the home spot while Lara trots over to Daddy. */
   comeHome() {
@@ -235,6 +235,7 @@ export class RoomScene extends Phaser.Scene {
   /** Play an fx sheet at a point, or above Lara's head when given the rig. oy = the sheet's anchor (1 = rises from the point). */
   fx(name, at, scale = 1, oy = 0.5) {
     const key = `fx/${name}`;
+    bus.emit('fx', { name, laps: this.lara?.pose === 'lap' });
     ensure([key]).then(() => {
       if (!this.sys.isActive()) return;
       if (!this.anims.exists(name)) this.anims.create({ key: name, frames: this.anims.generateFrameNumbers(key), frameRate: FX_FRAMES, hideOnComplete: true });

@@ -6,7 +6,7 @@ import { settings } from '../core/settings.js';
 import { about } from '../core/copies.js';
 import { needs } from '../systems/needs.js';
 import { help } from '../systems/help.js';
-import { GROUPS, RANGES, ASK } from '../data/settings.js';
+import { GROUPS, RANGES, NORMAL, ASK } from '../data/settings.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { liveIds } from '../core/content.js';
 import { closeSheet } from './sheet.js';
@@ -44,10 +44,13 @@ const ACTS = {
   duel() { closeSheet(); openTestDuel(); },
 };
 
+const head = (r) => `<p>${r.text}<b data-says="${r.key}"></b></p>`;
+const slide = (r) => `<input type="range" aria-label="${r.text}" data-key="${r.key}" min="${RANGES[r.key].min}" max="${RANGES[r.key].max}" step="${RANGES[r.key].step}">`;
 const ROW = {
   button: (r) => `<div class="row-btn" data-row="${r.act}"><span${r.live ? ` data-live="${r.live}"` : ''}>${r.text}</span><button data-act="${r.act}"${r.danger ? ' class="danger"' : ''}>${r.button}</button></div>`,
   switch: (r) => `<label class="row-toggle" data-row="${r.key}"><span>${r.text}<small>${r.note}</small></span><input type="checkbox" data-key="${r.key}"></label>`,
-  slider: (r) => `<div class="row-range" data-row="${r.key}"><p>${r.text}<b data-says="${r.key}"></b></p><input type="range" aria-label="${r.text}" data-key="${r.key}" min="${RANGES[r.key].min}" max="${RANGES[r.key].max}" step="${RANGES[r.key].step}"><p class="ends"><small>${r.low}</small><small>${r.high}</small></p></div>`,
+  slider: (r) => `<div class="row-range" data-row="${r.key}">${head(r)}${slide(r)}<p class="ends"><small>${r.low}</small><small>${r.high}</small></p></div>`,
+  volume: (r) => `<div class="row-range row-volume" data-row="${r.key}">${head(r)}<div><button data-mute="${r.on}" aria-label="${r.text} on or off"></button>${slide(r)}</div></div>`,
   choice: (r) => `<p class="rowname">${r.text}</p><div class="seg" data-row="${r.key}">${r.options.map((o) => `<button data-key="${r.key}" data-v="${o.value}"><b>${o.label}</b><small>${o.note}</small></button>`).join('')}</div>`,
 };
 const draw = (g) => {
@@ -62,22 +65,30 @@ export function settingsPage(body) {
   const live = { saved: () => ASK.saved(ago(state.lastSaved)), safety: () => (safety ? ASK.safety(about(safety)) : '') };
   if (!safety) body.querySelector('[data-row="putBack"]').remove();
   if (!fullscreen.supported()) for (const row of ['full', 'fullscreen']) body.querySelector(`[data-row="${row}"]`).remove();
+  const rowOf = (key) => rows.find((r) => r.key === key), heard = (r) => settings.get(r.on) && settings.get(r.key) > 0;
+  /** The speaker beside a volume: off, or on again (as loud as before; from nothing at the normal volume). */
+  const mute = (r) => {
+    const on = !heard(r);
+    if (on && !settings.get(r.key)) settings.set(r.key, NORMAL[r.key]);
+    settings.set(r.on, on);
+  };
   const mark = () => {
+    for (const b of all('[data-mute]')) { const on = heard(rows.find((r) => r.on === b.dataset.mute)); b.textContent = on ? '🔊' : '🔇'; b.setAttribute('aria-pressed', on); b.closest('.row-volume').classList.toggle('quiet', !on); }
     for (const input of all('input[data-key]')) { if (input.type === 'checkbox') input.checked = settings.get(input.dataset.key); else { input.value = settings.get(input.dataset.key); input.style.setProperty('--at', `${((input.value - input.min) / (input.max - input.min)) * 100}%`); } }
     for (const b of all('.seg button')) b.classList.toggle('on', +b.dataset.v === settings.get(b.dataset.key));
-    for (const s of all('[data-says]')) { const key = s.dataset.says; s.textContent = rows.find((r) => r.key === key).says(settings.get(key), RANGES[key].own); }
+    for (const s of all('[data-says]')) { const key = s.dataset.says; s.textContent = rowOf(key).says(settings.get(key), RANGES[key].own ?? heard(rowOf(key))); }
     for (const s of all('[data-live]')) s.textContent = live[s.dataset.live]();
     const full = body.querySelector('[data-act="full"]');
     if (full) full.textContent = fullscreen.active() ? '⛶ Leave full screen' : rows.find((r) => r.act === 'full').button;
   };
   body.addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.v) { settings.set(b.dataset.key, +b.dataset.v); saveGame(); } else if (b.dataset.act) await ACTS[b.dataset.act]();
+    if (b.dataset.mute) { mute(rows.find((r) => r.on === b.dataset.mute)); saveGame(); } else if (b.dataset.v) { settings.set(b.dataset.key, +b.dataset.v); saveGame(); } else if (b.dataset.act) await ACTS[b.dataset.act]();
     document.activeElement?.blur?.();
     mark();
   });
-  body.addEventListener('input', (e) => { const { key } = e.target.dataset; if (key) { settings.set(key, e.target.type === 'checkbox' ? e.target.checked : +e.target.value); mark(); } });
-  body.addEventListener('change', (e) => { if (e.target.dataset.key) saveGame(); });
+  body.addEventListener('input', (e) => { const { key } = e.target.dataset; if (key) { settings.set(key, e.target.type === 'checkbox' ? e.target.checked : +e.target.value); if (rowOf(key)?.on) settings.set(rowOf(key).on, true); mark(); } });
+  body.addEventListener('change', (e) => { const { key } = e.target.dataset; if (key) saveGame(); if (rowOf(key)?.sample) bus.emit('tap'); });
   mark();
   const tick = setInterval(mark, 1000), offs = [bus.on('save:done', mark), bus.on('view:resized', mark)];
   return () => { clearInterval(tick); offs.forEach((off) => off()); };

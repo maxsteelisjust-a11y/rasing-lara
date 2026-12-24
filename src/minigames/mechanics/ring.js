@@ -6,6 +6,7 @@
 // each in turn), size (ring size when there is neither thing nor spot), fx (effect on a good tap), onLara: true = it is played on her.
 // act = what a good tap does with the thing: 'spin' (it flips over in the air, the usual), 'hop', 'serve' (a hop and steam), 'toss' (the pancake, food.js), 'leap' (Lara jumps over it).
 // again: true = after imgDone a new one comes (the next egg); onto = the dish below that gets a copy of it (food.js Topping).
+import { bus } from '../../core/bus.js';
 import { rate } from '../rating.js';
 import { LOOK, ring } from '../look.js';
 import { Pancake, Topping } from '../food.js';
@@ -111,7 +112,7 @@ export class Ring {
         this.onto.drop(thing, this.n, this.count);
         thing.setVisible(false);
         this.used = this.n < this.count;
-      } else if (this.food) this.food.toss(this.n / this.count);
+      } else if (this.food) { bus.emit('minigame:sound', 'heat'); this.food.toss(this.n / this.count); }
       else if (act === 'leap') this.mg.her?.leap(c);
       else if (act === 'hop' || act === 'serve') {
         sc.tweens.add({ targets: thing, y: c.y - 26, duration: 130, yoyo: true, ease: 'Quad.easeOut' });
