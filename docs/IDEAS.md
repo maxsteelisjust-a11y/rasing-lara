@@ -46,3 +46,4 @@ SMG4's signature activity: he asks Lara to pose (Sit, Paw, Jump, a nap) and take
 called "Blooper reel", with a funny caption per pose and a flash effect. At 10 hearts the best ones play as "Lara: The Movie" on the
 lounge TV. Pure data for poses and captions plus one small scene; needs a screenshot or sprite-capture helper. Cost: small to medium.
 Until approved, SMG4 uses a plain "Take two!" fetch (same as the orb system). Owner:
+- (Claude, 24 Dec 2026) Room pictures stay in the phone's picture memory once they are loaded (about 10 MB each). If the Wave 10 gets slow after a long tour through many places, letting go of rooms not visited for a while would be the first thing to try.
