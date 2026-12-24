@@ -112,7 +112,7 @@ export class RoomProps {
   /** Swap a slot's piece (Decorate; null = the slot is empty now): load the picture, replace, then a pop + sparkle. */
   swap(slotId, id) {
     const def = FURNITURE[id];
-    ensure(this.room, pieceImages(def)).then(() => {
+    ensure(pieceImages(def)).then(() => {
       if (!this.room.scene.isActive()) return;
       const old = this.items[slotId];
       old?.img.destroy(); old?.shadow?.destroy();

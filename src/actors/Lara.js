@@ -93,7 +93,7 @@ export class Lara extends Phaser.GameObjects.Container {
     this.wear = { ...wear };
     const missing = Object.values(this.wear).filter(Boolean).map((id) => ACCESSORIES[id]?.img).filter(Boolean);
     const ready = () => { if (!this.active) return; for (const k of missing) softenAccessory(this.scene, k); this.layout(); };
-    ensure(this.scene, missing).then(ready);
+    ensure(missing).then(ready);
     ready();
   }
 

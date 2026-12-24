@@ -35,3 +35,4 @@ export function openSheet({ id, title, build, onClose, compact = false }) {
 }
 
 export function closeSheet() { current?.close(); }
+bus.on('place:changed', closeSheet);   // a sheet belongs to the place it was opened in

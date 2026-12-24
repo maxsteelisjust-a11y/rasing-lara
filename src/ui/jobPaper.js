@@ -3,6 +3,7 @@
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
+import { scenes } from '../core/scenes.js';
 import { startShift } from './shift.js';
 
 const FIRST_NOTE_MS = 1600;
@@ -35,7 +36,7 @@ export function leaveFirstNote(job) {
   bus.on('room:ready', () => {
     if (!waiting()) return;
     setTimeout(async () => {
-      if (!waiting()) return;
+      if (!waiting() || scenes.moving) return;   // on her way out already: next time
       job.save.sign.noted = true;
       bus.emit('save:now');
       const { notes } = job.def, why = job.blocked();   // no first shift now (shut, sold out for the day…): the note says why instead of offering one

@@ -144,7 +144,7 @@ export const VISITORS = {
     ],
   },
   vox: {
-    name: 'Vox', zone: 'park', hours: [10 * 60, 17 * 60], spot: [503, 1280], size: 2.0,
+    name: 'Vox', zone: 'park', hours: [10 * 60, 17 * 60], spot: [530, 1280], size: 2.0,
     portrait: 'visitors/friend58_vox', head: 'visitors/head_vox', bubble: '#fff1dc',
     sprites: { idle: 'visitors/vox_smug', talk: 'visitors/vox_talk', shy: 'visitors/vox_shy', surprised: 'visitors/vox_surprised', liked: 'visitors/vox_liked', disliked: 'visitors/vox_disliked', sit: 'visitors/vox_sit', wave: 'visitors/vox_smug', celebrate: 'visitors/vox_shop', glitch: 'visitors/vox_glitch', annoyed: 'visitors/vox_angry' },
     play: { kind: 'live', label: 'Lara Live', icon: '📺' },
@@ -383,7 +383,7 @@ export const VISITORS = {
 
   // The Grinch + Max (docs/CHARACTERS.md 8 and 9; met when the Present Job starts at Christmas, data/presentJob.js, or on the park bench, data/meetings.js).
   grinch: {
-    name: 'The Grinch', zone: 'park', hours: [22 * 60, 24 * 60], spot: [503, 1280], size: 2.0, fixedSize: true, loner: true,
+    name: 'The Grinch', zone: 'park', hours: [22 * 60, 24 * 60], spot: [530, 1280], size: 2.0, fixedSize: true, loner: true,
     festive: { season: 'christmas', hours: [19 * 60, 24 * 60], spot: [115, 1015], look: 'santa' },
     den: { zone: 'grinch_den', spot: [180, 1110], hours: [360, 1440], moves: 'grinch_guest' },
     portrait: 'visitors/friend58_grinch', head: 'visitors/head_grinch', bubble: '#e3f5e1',
@@ -433,7 +433,7 @@ export const VISITORS = {
     ],
   },
   max: {
-    name: 'Max', zone: 'park', hours: [22 * 60, 24 * 60], spot: [384, 1288], size: 1.25, fixedSize: true, loner: true,
+    name: 'Max', zone: 'park', hours: [22 * 60, 24 * 60], spot: [405, 1190], size: 1.25, fixedSize: true, loner: true,
     festive: { season: 'christmas', hours: [19 * 60, 24 * 60], spot: [240, 1035], look: 'antlers' },
     den: { zone: 'grinch_den', spot: [545, 1070], hours: [360, 1440], moves: 'grinch_guest' },
     portrait: 'visitors/friend58_max', head: 'visitors/head_max', bubble: '#fff1d6',

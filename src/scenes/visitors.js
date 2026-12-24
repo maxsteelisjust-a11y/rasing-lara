@@ -84,7 +84,7 @@ export class Visitors {
 
   arrive(id) {
     const v = VISITORS[id], sc = this.room, [x, y] = standOf(id, sc.place).spot;
-    if (!sc.textures.exists(v.sprites.idle)) { ensure(sc, [...Object.values(v.sprites), v.portrait]).then(() => sc.sys.isActive() && this.sync()); return; }
+    if (!sc.textures.exists(v.sprites.idle)) { ensure([...Object.values(v.sprites), v.portrait]).then(() => sc.sys.isActive() && this.sync()); return; }
     const img = sc.add.image(x, y, restOf(id)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y);
     img.setInteractive({ pixelPerfect: true, alphaTolerance: 60 }).setData('tap', () => this.tap(id));
     const shadow = sc.add.image(x, y - 2, 'contact-shadow').setAlpha(0.35).setDepth(FLOOR_DEPTH + y - 1);
@@ -233,7 +233,7 @@ export class Visitors {
   /** Gojo's orb fetch: he throws, she runs to it, brings it back; resolves when she is back beside him. */
   async playOrb(id) {
     const sc = this.room, L = sc.lara;
-    await ensure(sc, [ORB]);
+    await ensure([ORB]);
     const it = this.list[id];
     if (!it || !sc.sys.isActive()) return;
     await new Promise((done) => {

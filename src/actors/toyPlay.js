@@ -74,7 +74,7 @@ export class ToyPlay {
   withToy(id, fn) {
     if (this.room.textures.exists(TOYS[id].img)) { fn(); return; }
     this.brain.setPlan([{ pose: 'idle', ms: 600 }]);
-    ensure(this.room, [TOYS[id].img]).then(() => { if (this.room.sys.isActive()) fn(); });
+    ensure([TOYS[id].img]).then(() => { if (this.room.sys.isActive()) fn(); });
   }
 
   begin(mode, id, keepToy = false) {

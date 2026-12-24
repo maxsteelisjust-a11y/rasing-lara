@@ -1,40 +1,62 @@
-// Loads images from the manifest by name, so scenes only load what they use (also on demand later).
+// Loads images from the manifest by name, so the game only loads what it uses. After the start every picture comes in through one small scene of its own (LoaderScene) that always runs:
+// leaving a room can never drop a picture that is still on its way. A picture that fails is tried again twice.
 import manifest from '../../assets/manifest.js';
 
-/** True while a picture is already on its way in any scene (textures are shared, each scene has its own loader). */
-const loading = (scene, id) => scene.sys.game.scene.scenes.some((sc) =>
-  [sc.load?.list, sc.load?.inflight].some((set) => set?.entries?.some((f) => f.key === id)));
+const TRIES = 3, AGAIN_MS = 500;
+let loader = null;
+const coming = new Map();   // pictures on their way: id → { promise, done, tries }
 
-/** Queue images in a scene's preload. keys like 'rooms/bedroom_day' or 'lara/*'. Returns how many were queued. */
-export function queue(scene, keys) {
-  let queued = 0;
+/** Ids for keys like 'rooms/bedroom_day' or 'lara/*' (empty keys are skipped, unknown ones reported). */
+function idsOf(keys) {
+  const out = new Set();
   for (const key of keys) {
     if (!key) continue;
     const [group, name] = key.split('/');
-    const names = name === '*' ? Object.keys(manifest[group] || {}) : [name];
-    for (const n of names) {
-      const id = `${group}/${n}`;
-      if (scene.textures.exists(id) || loading(scene, id)) continue;
-      const a = manifest[group]?.[n];
-      if (!a) { console.warn('Missing asset', id); continue; }
-      if (a.frames) scene.load.spritesheet(id, a.file, { frameWidth: a.frameW, frameHeight: a.h });
-      else scene.load.image(id, a.file);
-      queued++;
+    for (const n of name === '*' ? Object.keys(manifest[group] || {}) : [name]) {
+      if (manifest[group]?.[n]) out.add(`${group}/${n}`); else console.warn('Missing asset', `${group}/${n}`);
     }
   }
-  return queued;
+  return [...out];
 }
 
-/** Load images after preload (e.g. a newly worn accessory). Resolves when they are ready, also when another
- *  scene was already loading some of them. */
-export function ensure(scene, keys) {
-  const waiting = keys.filter((k) => k && loading(scene, k));
-  const parts = waiting.map((k) => new Promise((done) => scene.textures.once(`addtexture-${k}`, done)));
-  if (queue(scene, keys)) {
-    parts.push(new Promise((done) => scene.load.once('complete', done)));
-    if (!scene.load.isLoading()) scene.load.start();
+function add(scene, id) {
+  const a = info(id);
+  if (a.frames) scene.load.spritesheet(id, a.file, { frameWidth: a.frameW, frameHeight: a.h });
+  else scene.load.image(id, a.file);
+}
+
+/** Queue images in a scene's preload (the start screen). */
+export function queue(scene, keys) { for (const id of idsOf(keys)) if (!scene.textures.exists(id)) add(scene, id); }
+
+/** Always running, draws nothing: its loader brings every picture after the start. */
+export class LoaderScene extends Phaser.Scene {
+  constructor() { super({ key: 'Loads', active: true }); }
+
+  create() {
+    loader = this;
+    const arrived = (id, ok) => { const c = coming.get(id); if (c) { coming.delete(id); c.done(ok); } };
+    this.textures.on('addtexture', (id) => arrived(id, true));
+    this.load.on('loaderror', (file) => {
+      const c = coming.get(file.key);
+      if (!c) return;
+      c.tries += 1;
+      if (c.tries >= TRIES) arrived(file.key, false); else setTimeout(() => fetchNow([file.key]), AGAIN_MS * c.tries);
+    });
   }
-  return Promise.all(parts).then(() => {});
+}
+
+function fetchNow(ids) {
+  for (const id of ids) if (!loader.textures.exists(id)) add(loader, id);
+  if (!loader.load.isLoading()) loader.load.start();
+}
+
+/** Load images that are not here yet. Resolves when all have arrived, with the ids that could not be loaded. */
+export async function ensure(keys) {
+  const want = idsOf(keys).filter((id) => !loader.textures.exists(id)), fresh = want.filter((id) => !coming.has(id));
+  for (const id of fresh) { const c = { tries: 0 }; c.promise = new Promise((done) => { c.done = done; }); coming.set(id, c); }
+  if (fresh.length) fetchNow(fresh);
+  const ok = await Promise.all(want.map((id) => coming.get(id)?.promise ?? true));
+  return want.filter((_, i) => !ok[i]);
 }
 
 /** Manifest entry for 'group/name'. */

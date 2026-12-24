@@ -53,9 +53,9 @@ export const ZONES = {
       { x: 470, y: 1060, poses: ['stretch', 'idle'] },      // a sunny patch of grass
       { x: 440, y: 740, poses: ['look', 'tilt'] },          // under the open arch
     ],
-    entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, gojo_academy: { start: [300, 1490], to: [300, 1340] }, lara_live: { start: [300, 1490], to: [300, 1340] }, glitch_studio: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] } },
+    entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, gojo_academy: { start: [300, 1490], to: [300, 1340] }, lara_live: { start: [300, 1490], to: [300, 1340] }, glitch_studio: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] }, circus_lantern_lane: { start: [450, 650], to: [450, 790] }, circus_gate: { start: [450, 650], to: [450, 790] }, circus_stage: { start: [450, 650], to: [450, 790] } },
     digs: [[450, 1350], [313, 816], [300, 870], [332, 760], [286, 1086]],   // where a sparkle crack can appear (one at a time)
-    finds: { duck: [[540, 748], [280, 1230], [604, 1372]] },   // Mahito's extra ducks
+    finds: { duck: [[540, 748], [300, 1160], [604, 1372]] },   // Mahito's extra ducks
     exits: {
       left:  { to: 'town', spot: [24, 700], sign: [64, 640], label: 'Town' },
       right: { to: 'meadow', spot: [696, 700], sign: [656, 640], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
@@ -237,7 +237,8 @@ export const ZONES = {
     },
     exits: {
       gate: { to: 'circus_gate', sign: [390, 640], spot: [390, 720], label: '🎪 Tent Gate' },
-      down: { to: 'circus_willow_bridge', sign: [360, 1330], spot: [360, 1400], label: '⌂ Bridge' },
+      down: { to: 'circus_willow_bridge', sign: [460, 1330], spot: [400, 1400], label: '‹ Bridge' },
+      park: { to: 'park', sign: [240, 1330], spot: [300, 1400], label: '⌂ Park' },   // straight back, one tap
     },
   },
 
@@ -275,7 +276,8 @@ export const ZONES = {
     },
     exits: {
       stage: { to: 'circus_stage', door: { x: 370, y: 570, w: 130, h: 200 }, spot: [370, 710], label: '🎭 Stage' },
-      down:  { to: 'circus_lantern_lane', sign: [360, 1330], spot: [360, 1400], label: '⌂ Lane' },
+      down:  { to: 'circus_lantern_lane', sign: [460, 1330], spot: [400, 1400], label: '‹ Lane' },
+      park: { to: 'park', sign: [240, 1330], spot: [300, 1400], label: '⌂ Park' },   // straight back, one tap
     },
   },
   circus_stage: {
@@ -301,7 +303,8 @@ export const ZONES = {
     ],
     entries: { circus_gate: { start: [360, 1480], to: [360, 1280] } },
     exits: {
-      down: { to: 'circus_gate', sign: [360, 1330], spot: [360, 1400], label: '⌂ Gate' },
+      down: { to: 'circus_gate', sign: [460, 1330], spot: [400, 1400], label: '‹ Gate' },
+      park: { to: 'park', sign: [240, 1330], spot: [300, 1400], label: '⌂ Park' },   // straight back, one tap
     },
   },
 

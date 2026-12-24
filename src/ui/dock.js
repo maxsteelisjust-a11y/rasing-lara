@@ -63,8 +63,7 @@ function friendGame() {
 
 function goHome() {
   closeSheet();
-  if (state.place !== HOME_ROOM) scenes.go(HOME_ROOM);
-  else bus.emit('home:here');
+  if (!scenes.go(HOME_ROOM)) bus.emit('home:here');
 }
 
 const slots = () => [{ ...DOCK_ENDS.home, act: 'home' }, ...(ZONE_DOCKS[ZONE_OF[state.place]] || ZONE_DOCKS.home), { ...DOCK_ENDS.map, act: 'map' }];

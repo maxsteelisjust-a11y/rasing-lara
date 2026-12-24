@@ -3,12 +3,13 @@
 // reaches a tapped doorway, the next room slides in (core/scenes.js). The strip is generous (ZONE) for rooms that
 // are open; places that are not open yet keep the strict edge and say so instead (a secret place shows no sign at all).
 import { scenes } from '../core/scenes.js';
+import { ensure } from '../core/assets.js';
 import { bus } from '../core/bus.js';
 import { ROOMS, SOON } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
 import { skills } from '../systems/skills.js';
 import { places } from '../systems/places.js';
-import { EXITS } from '../data/roomFit.js';
+import { EXITS, SAFE } from '../data/roomFit.js';
 import { FONT } from '../minigames/feedback.js';
 
 const SIDES = { left: -1, right: 1 };   // any other exit (`down`, a tent door…) is tap only: a sign or doorway, no edge push
@@ -19,6 +20,7 @@ const ZONE = 80;          // open rooms: pointing this far in from the floor edg
 const DOOR_PAD = 36;      // doorways can be tapped this far outside the painted door
 const GLOW = [130, 250];  // a doorway's soft glow is never bigger than this, so a big painted door stays visible
 const STEP_IN = 110;      // how far she walks into a room after coming in
+const HURRY_MS = 900;     // a tapped way out never takes longer than this: she is still trotting there when the next place comes
 
 /** The little rounded label of a sign, centred on 0,0 (also the stepping stones' sign, scenes/creek.js). `fit` redraws it for new words. */
 export function signPill(sc, label) {
@@ -65,7 +67,9 @@ export class RoomExits {
   }
 
   /** How far in from the floor edge counts as the way out: a wide strip for open rooms, the bare edge otherwise. */
-  reach(side) { const ex = this.exit(side); return ROOMS[ex?.to] && skills.meets(ex.gate) && places.open(ex.to) ? ZONE : EDGE; }
+  reach(side) { return this.isOpen(this.exit(side)) ? ZONE : EDGE; }
+
+  isOpen(ex) { return !!ROOMS[ex?.to] && skills.meets(ex.gate) && places.open(ex.to); }
 
   /** The point she walks to for an exit: its doorway spot, or the floor edge at her height. */
   spotFor(key) {
@@ -89,8 +93,7 @@ export class RoomExits {
       parts.push(arrow);
     }
     const sign = sc.add.container(at.x, at.y, parts).setDepth(2600).setAlpha(0.9).setSize(t.width + 24, 34);
-    sign.setData('glow', glow).setData('baseY', at.y);
-    sc.tweens.add({ targets: sign, y: at.y - 6, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    sign.setData('glow', glow);
     const go = () => this.walkOut(name);
     sign.setSize(Math.max(t.width + 24, EXITS.tap[0]), EXITS.tap[1]).setInteractive().setData('tap', go).setData('exit', true);
     const objs = [sign];
@@ -113,12 +116,13 @@ export class RoomExits {
 
   /** Daddy tapped a sign or doorway: she trots there and through. */
   walkOut(name) {
-    const b = this.room.brain;
-    if (b.sleeping || b.hopping) return;
+    const b = this.room.brain, open = this.isOpen(this.exit(name));
+    if (b.sleeping) { this.room.touch.hush(); return; }
+    if (b.hopping || (this.pending?.name === name && open)) return;   // on her way already
     const p = this.spotFor(name);
     b.command(p);
     this.room.tapMark(p);
-    this.pending = { name, p, t: this.room.time.now };
+    this.pending = { name, p, open, t: this.room.time.now };
     this.push = sideOf(name);
   }
 
@@ -148,17 +152,19 @@ export class RoomExits {
     return { start: { x: side < 0 ? f.left - 150 : f.right + 150, y }, to: { x: side < 0 ? f.left + STEP_IN : f.right - STEP_IN, y } };
   }
 
-  /** Every frame: edge labels stay inside the visible edge (never cut off), glow brighter when Lara is near, step aside for her speech bubble. */
+  /** Every frame: signs bob a little, edge labels stay inside the visible edge and low ones above the dock (never cut off, also while Lara is far away), glow brighter when Lara is near, step aside for her speech bubble. */
   decorate() {
-    const sc = this.room, L = sc.lara, cam = sc.cam, half = cam.half();
+    const sc = this.room, L = sc.lara, cam = sc.cam, half = cam.half(), bob = SAFE.bob * (0.5 - 0.5 * Math.cos(sc.time.now / 445));
+    const lowest = cam.cy + cam.halfH() - (SAFE.bottomPx * cam.k()) / cam.zoom - 21;
     for (const s of this.signs) {
       const sign = s.sign;
       if (!sign.visible) continue;
+      sign.y = Math.min(s.at.y, lowest) - bob;
       if (s.side) sign.x = Phaser.Math.Clamp(s.at.x, cam.x - half + EXITS.inset + s.w / 2, cam.x + half - EXITS.inset - s.w / 2);
       const p = this.spotFor(s.name), near = Math.hypot(L.x - p.x, (L.y - p.y) * 1.6) < EXITS.near;
       sign.getData('glow').setTint(near ? 0xfff2a0 : 0xffd6ec);
       const head = L.bubble && L.headPoint();
-      const body = L.y - 40 * sc.scaleAt(L.y), over = Math.abs(L.x - sign.x) < EXITS.overLara[0] && Math.abs(body - s.at.y) < EXITS.overLara[1];
+      const body = L.y - 40 * sc.scaleAt(L.y), over = Math.abs(L.x - sign.x) < EXITS.overLara[0] && Math.abs(body - sign.y) < EXITS.overLara[1];
       const hide = over || (head && Math.hypot(head.x - sign.x, head.y - sign.y) < EXITS.hideNearBubble);
       sign.alpha += ((hide ? 0.18 : near ? 1 : 0.9) - sign.alpha) * 0.2;
     }
@@ -169,10 +175,9 @@ export class RoomExits {
     if (sc.cam) this.decorate();
     if (sc.leaving || b.sleeping || sc.time.now < this.quietUntil) return;
     if (this.pending) {
-      const p = this.pending.p;
-      if (Math.hypot(L.x - p.x, L.y - p.y) < 12) { this.through(this.pending.name); return; }
-      const g = b.goal;
-      if (sc.time.now - this.pending.t > 400 && !(g && g.x === p.x && g.y === p.y)) this.pending = null;
+      const { p, name, open, t } = this.pending, ms = sc.time.now - t, g = b.goal;
+      if (Math.hypot(L.x - p.x, L.y - p.y) < 12 || (open && ms > HURRY_MS)) { this.through(name); return; }
+      if (!open && ms > HURRY_MS && !(g && g.x === p.x && g.y === p.y)) this.pending = null;   // something else came up on the way to a door that is shut anyway
     }
     if (!this.push) return;
     const f = sc.room.floor, edge = this.push < 0 ? f.left : f.right;
@@ -186,20 +191,18 @@ export class RoomExits {
     this.push = 0;
     if (!ex) return;
     const shut = !skills.meets(ex.gate);
-    if (ROOMS[ex.to] && !shut && places.open(ex.to)) { scenes.go(ex.to, side); return; }
+    if (this.isOpen(ex)) { scenes.go(ex.to, side); return; }
     this.quietUntil = this.room.time.now + 2500;
     toast(shut ? skills.needText(ex.gate) : places.lockText(ex.to) || SOON[ex.to] || 'Not open yet ✨', 2800);
     if (shut) bus.emit('gate:blocked', { to: ex.to, gate: ex.gate });   // a meeting may start here (data/meetings.js)
     this.room.brain.setPlan([{ pose: 'tilt', ms: 1200 }, { walk: { x: this.room.lara.x - side * 70, y: this.room.lara.y } }, { pose: 'idle', ms: 2500 }]);
   }
 
-  /** Prefetch the rooms next door, so walking through is instant. */
-  prefetch(ensure, propImages) {
-    const keys = [];
-    for (const ex of Object.values(this.room.room.exits || {})) {
-      const r = ROOMS[ex.to];
-      if (r && places.open(ex.to)) keys.push(r.day, r.night, ...propImages(ex.to, r));
+  /** Load the rooms next door one by one, so walking through is instant. */
+  async prefetch(imagesOf) {
+    for (const { to } of Object.values(this.room.room.exits || {})) {
+      if (this.room.leaving || !this.room.sys.isActive()) return;
+      if (ROOMS[to] && places.open(to)) await ensure(imagesOf(to));
     }
-    ensure(this.room, keys);
   }
 }

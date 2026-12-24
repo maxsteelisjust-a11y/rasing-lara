@@ -14,7 +14,7 @@ One chat works through this file, one part at a time. **Re-read the rules and th
 - During a part, run only the tests it touches. The full round is in the two checks.
 
 ## Run 1: make it work well
-### [ ] 1. Moving between rooms
+### [x] 1. Moving between rooms
 Rooms get stuck, mostly when a second move starts before the first is done (src/core/scenes.js). Lounge then back to bedroom 100 ms later leaves no active room. Two quick Map taps can leave state.place and the room on screen different.
 - Load the next room fully before the old one stops responding. If it takes a moment, show a small soft loading sign, never a frozen screen.
 - One move at a time. A tap during a move waits, and only the last tap counts. The saved place and the room on screen always match, and a failed move recovers by itself.
@@ -99,7 +99,11 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Run every test. Update CLAUDE.md, board, log and the play build only if everything passes, and check the published file opens.
 
 ## Decisions
-(write them here as you go)
+- House visits were already finished, tested and on main when the night began (commit 4b64732), so nothing was left to do there.
+- The mark `before-bedtime` could not be pushed as a git tag from here. The version before the night is commit **7900054**.
+- Part 1: found four causes. A second move started while the first one's pictures were loading; one error in a frame stopped the game for good; pictures still loading in the old room were thrown away with it; and a tapped way out was forgotten when the phone hiccuped for less than half a second (that is the "town into the bakery" one: real, but rare).
+- Part 1: a tapped way out takes at most about a second now, then the next place comes while she is still trotting there. A room that will not open brings Daddy back to the last one. Taking up something else in the old room (a talk, a scene) while the next one loads cancels the move.
+- Part 1: "⌂ Park" signs on the Stage, the Tent Gate and Lantern Lane. Signs at the bottom of a place used to hide behind the dock while Lara stood far away; they stay above it now.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

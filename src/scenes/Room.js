@@ -4,7 +4,7 @@
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
 // roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js, a friend's visit to the house in roomVisit.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
-import { queue, ensure } from '../core/assets.js';
+import { ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
 import { bus } from '../core/bus.js';
 import { hear } from '../actors/listen.js';
@@ -52,21 +52,24 @@ const ch = (c, s) => (c >> s) & 255;
 const mix = (a, b, t) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) => ch(a, s) + (ch(b, s) - ch(a, s)) * t));
 const multiply = (a, b) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) => (ch(a, s) * ch(b, s)) / 255));
 
+/** Every picture a place needs before it can show (core/scenes.js loads them while the last room is still up). */
+export function roomImages(place) {
+  const room = ROOMS[place], toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null));
+  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...visitorImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room),
+    ...wallsOn(room).map((w) => w.img), ...paintedImages(room)];
+}
+
 export class RoomScene extends Phaser.Scene {
   constructor(key = 'Room') { super(key); }
 
-  init({ place, enter = null, slide = null }) {
+  init({ place, enter = null, slide = null, fade = 320 }) {
     this.place = place;
     this.room = ROOMS[place];
     this.enter = enter;     // { side, from, y }: she walks in from that side
     this.slide = slide;     // { side, ms, from }: slide in next to the room she came from
+    this.fade = fade;       // else fade in, this long
     this.leaving = false;
     this.homing = null;
-  }
-
-  preload() {
-    const toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null)).filter(Boolean);
-    queue(this, [this.room.day, this.room.night, ...propImages(this.place, this.room), ...toys, 'fx/magic_twinkle', ...(this.room.digs ? DIG_IMAGES : []), ...visitorImages(this.place), ...itemImages(this.room), ...shopImages(this.place), ...signImages(this.place), ...lanternImages(this.room), ...wallsOn(this.room).map((w) => w.img), ...paintedImages(this.room)]);
   }
 
   create() {
@@ -127,8 +130,8 @@ export class RoomScene extends Phaser.Scene {
     this.events.once('shutdown', () => { this.scale.off('resize', refit); offs.forEach((off) => off()); });
     this.cam = new RoomCamera(this, this.lara);
     this.applySky();
-    if (this.slide) this.slideIn(); else this.cameras.main.fadeIn(350, 251, 228, 239);
-    this.exits.prefetch(ensure, propImages);
+    if (this.slide) this.slideIn(); else this.cameras.main.fadeIn(this.fade, 251, 228, 239);
+    this.exits.prefetch(roomImages);
     bus.emit('room:ready', this);
   }
 
@@ -137,7 +140,7 @@ export class RoomScene extends Phaser.Scene {
     const { side, ms, from } = this.slide, W = this.scale.width, cam = this.cameras.main;
     cam.x = side * W;
     this.tweens.add({ targets: cam, x: 0, duration: ms, ease: 'Sine.easeInOut' });
-    this.tweens.add({ targets: from.cameras.main, x: -side * W, duration: ms, ease: 'Sine.easeInOut', onComplete: () => from.scene.stop() });
+    this.tweens.add({ targets: from.cameras.main, x: -side * W, duration: ms, ease: 'Sine.easeInOut' });   // core/scenes.js stops it once it is out of sight
   }
 
   /** Walking out through a side: stop thinking, keep trotting out of the room while it slides away. */
@@ -212,7 +215,7 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /** A prop with a tap action was tapped (roomProps sets the handler), at this room point. */
-  tapProp(obj, at) { obj.getData('tap')?.(at); }
+  tapProp(obj, at) { if (!obj.getData('exit')) this.exits.letGo(); obj.getData('tap')?.(at); }
 
   /** Home button while already home: the camera glides to the home spot while Lara trots over to Daddy. */
   comeHome() {
@@ -226,7 +229,7 @@ export class RoomScene extends Phaser.Scene {
   /** Play an fx sheet at a point, or above Lara's head when given the rig. oy = the sheet's anchor (1 = rises from the point). */
   fx(name, at, scale = 1, oy = 0.5) {
     const key = `fx/${name}`;
-    ensure(this, [key]).then(() => {
+    ensure([key]).then(() => {
       if (!this.sys.isActive()) return;
       if (!this.anims.exists(name)) this.anims.create({ key: name, frames: this.anims.generateFrameNumbers(key), frameRate: FX_FRAMES, hideOnComplete: true });
       const p = at === this.lara ? this.lara.headPoint() : at;

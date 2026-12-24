@@ -132,13 +132,17 @@ export function decorateOptions(placeId) {
 
 export const overlap = (a, b, gap = 0) => a.x0 < b.x1 + gap && b.x0 < a.x1 + gap && a.y0 < b.y1 + gap && b.y0 < a.y1 + gap;
 
-/** An exit sign's possible places: a side sign is pinned inside the visible edge, so it slides with the camera; its box is swept over every camera position. */
-function signSweep(it, v) {
-  if (!it.side) return it.box;
+/** How high a low sign can ride: it stays above the dock while the camera looks further up (scenes/roomExits.js), on every test phone. */
+const rideTop = (room) => Math.min(...SAFE.phones.map(([cw, ch]) => { const v = viewOf(room, cw, ch), cy = camY(v, room.floor.top); return cy + (v.H / 2 - SAFE.bottomPx * (v.H / ch)) / v.zoom - 21; }));
+
+/** An exit sign's possible places: a side sign is pinned inside the visible edge and every sign stays above the dock, so it moves with the camera; its box is swept over every camera position. */
+function signSweep(it, v, room) {
+  const y0 = Math.min(it.box.y0, rideTop(room) - EXITS.tap[1] / 2 - SAFE.bob);
+  if (!it.side) return { ...it.box, y0 };
   const sw = it.w + 56, tw = Math.max(it.w, EXITS.tap[0]), lo = v.halfW, hi = WORLD.w - v.halfW;
   const at = (camX) => Math.min(camX + v.halfW - SAFE.inset - sw / 2, Math.max(camX - v.halfW + SAFE.inset + sw / 2, it.at.x));
   const xs = [at(lo), at(hi)];
-  return { x0: Math.min(...xs) - tw / 2, x1: Math.max(...xs) + tw / 2, y0: it.box.y0, y1: it.box.y1 };
+  return { x0: Math.min(...xs) - tw / 2, x1: Math.max(...xs) + tw / 2, y0, y1: it.box.y1 };
 }
 
 /** The safe-zone rules for one place (and optionally other Decorate picks): returns plain sentences, empty = fine. */
@@ -171,7 +175,7 @@ export function layoutProblems(manifest, placeId, pick = {}, envelope = false) {
     }
   }
   // 3. no two tappable things overlap, tap areas included
-  for (const c of clashes(items, v0, SAFE.gap)) bad.push(`${placeId}: ${tag(c.a)} overlaps ${tag(c.b)}`);
+  for (const c of clashes(items, v0, room)) bad.push(`${placeId}: ${tag(c.a)} overlaps ${tag(c.b)}`);
   return bad;
 }
 
@@ -183,8 +187,8 @@ function covers(p, b) {
 
 /** Every pair that clashes: two tappable things; a dressing prop in front of a visitor, a lost thing, a shop or a doorway; a crack under a standing piece or a sign; a sign on a standing piece or on scenery; a visitor in front of a standing piece (hold = Decorate). Visitors only
  *  clash while both are there (their hours meet); a doorway and its own sign belong together; a plain carpet lies under everything. Returns [{ a, b, depth }]. */
-export function clashes(items, v0, gap = SAFE.gap) {
-  const boxes = items.map((it) => ({ it, b: it.kind === 'exit' ? signSweep(it, v0) : it.box })), out = [];
+export function clashes(items, v0, room, gap = SAFE.gap) {
+  const boxes = items.map((it) => ({ it, b: it.kind === 'exit' ? signSweep(it, v0, room) : it.box })), out = [];
   const hoursMeet = (a, b) => a.hours[0] < b.hours[1] && b.hours[0] < a.hours[1];
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const a = boxes[i], c = boxes[j], kinds = [a.it.kind, c.it.kind], has = (k) => kinds.includes(k);

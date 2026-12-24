@@ -7,12 +7,14 @@ import { clock } from './core/clock.js';
 import { scenes } from './core/scenes.js';
 import { needs } from './systems/needs.js';
 import { BootScene } from './scenes/Boot.js';
-import { RoomScene } from './scenes/Room.js';
+import { LoaderScene } from './core/assets.js';
+import { RoomScene, roomImages } from './scenes/Room.js';
 import { MinigameScene, initMinigames, startMinigame } from './minigames/engine.js';
 import { initHud } from './ui/hud.js';
 import { initDock } from './ui/dock.js';
 import { initNotes } from './ui/notes.js';
 import { initFullscreen } from './ui/fullscreen.js';
+import { initWaiting } from './ui/waiting.js';
 import { initPropTaps } from './ui/propTaps.js';
 import { initToys } from './ui/toys.js';
 import { initTrophies } from './ui/trophySheet.js';
@@ -45,6 +47,7 @@ initHud();
 initDock();
 initNotes(away);
 initFullscreen();
+initWaiting();
 initPropTaps();
 initToys();
 initTrophies();
@@ -87,7 +90,7 @@ const game = new Phaser.Game({
   height: screenHeight(),
   transparent: true,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [BootScene, new RoomScene('Room'), new RoomScene('RoomB'), MinigameScene],
+  scene: [BootScene, LoaderScene, new RoomScene('Room'), new RoomScene('RoomB'), MinigameScene],
   callbacks: {
     postBoot: (g) => {
       // One simulation tick for the whole game, whichever scene is showing.
@@ -95,7 +98,7 @@ const game = new Phaser.Game({
     },
   },
 });
-scenes.init(game);
+scenes.init(game, roomImages);
 initMinigames(game);
 let resizeTimer;
 const refit = () => {

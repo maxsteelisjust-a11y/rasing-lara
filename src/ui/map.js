@@ -56,7 +56,7 @@ export function openMap() {
         const id = b.dataset.go;
         if (id !== state.place && !places.open(id)) { toast(places.lockText(id), 2800); return; }
         close();
-        if (id !== state.place) scenes.go(id);
+        scenes.go(id);   // also the way back to this room while the next one still loads
       });
     },
   });

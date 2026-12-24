@@ -93,7 +93,7 @@ export class RoomVisit {
 
   putThing(t) {
     const { room } = this;
-    ensure(room, [t.img, ...t.taps.flat().map((s) => s.thing?.img).filter(Boolean)]).then(() => {
+    ensure([t.img, ...t.taps.flat().map((s) => s.thing?.img).filter(Boolean)]).then(() => {
       if (!this.active || !this.on || this.thing) return;
       const o = room.add.image(0, 0, t.img).setOrigin(0.5, 1).setAlpha(0).setInteractive({ useHandCursor: true }).setData('tap', () => this.tap());
       const shadow = room.add.image(0, 0, 'contact-shadow').setAlpha(0);

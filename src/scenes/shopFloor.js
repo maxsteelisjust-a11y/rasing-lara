@@ -78,7 +78,7 @@ export class ShopFloor {
   /** In through the street door, up to the counter. */
   async arrive(customer) {
     const sc = this.room, { from, at } = sc.room.work, c = { ...customer, keys: this.keysOf(customer) };
-    await ensure(sc, Object.values(c.keys));
+    await ensure(Object.values(c.keys));
     if (this.closed || !sc.sys.isActive()) return;
     c.img = sc.add.image(from[0], from[1], c.keys.waiting).setOrigin(0.5, 1).setAlpha(0).setTint(sc.props.tintColor ?? 0xffffff);
     this.who = c;
@@ -184,7 +184,7 @@ export class ShopFloor {
   /** He pops up behind the counter, next to the tray. */
   async gooseIn(sprite) {
     const sc = this.room, keys = Object.values(ACTORS.goose.sprites);
-    await ensure(sc, keys);
+    await ensure(keys);
     if (this.closed) return;
     const [x] = sc.room.work.pick;
     this.goose = sc.add.image(x + 40, this.def.top + 210, ACTORS.goose.sprites[sprite]).setOrigin(0.5, 1).setDepth(this.depth - 1);

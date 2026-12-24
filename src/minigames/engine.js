@@ -6,7 +6,7 @@
 // startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }), guest + lines (the friend on the stage and what they say) }).
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
-import { queue, ensure } from '../core/assets.js';
+import { ensure } from '../core/assets.js';
 import { MINIGAMES } from '../data/minigames.js';
 import { Feedback, FEEDBACK_IMAGES, text } from './feedback.js';
 import { windows, scoreOf, mean, starsFor, tierFor } from './rating.js';
@@ -20,13 +20,15 @@ import { MECHANICS } from './mechanics/index.js';
 const TIP_MS = 3500, QUICK_TIP_MS = 1900;
 let game = null;
 export function initMinigames(g) { game = g; }
-export const minigameOpen = () => !!game?.scene.isActive('Minigame');
+let coming = false;   // its pictures are still loading
+export const minigameOpen = () => coming || !!game?.scene.isActive('Minigame');
 
 /** Start a minigame. Returns false if one is already running. */
 export function startMinigame(def, opts = {}) {
   if (typeof def === 'string') def = MINIGAMES[def];
   if (!def || !game || minigameOpen()) return false;
-  game.scene.start('Minigame', { def, opts });
+  coming = true;
+  ensure([...FEEDBACK_IMAGES, ...imagesOf(def, opts.guest)]).then(() => { coming = false; game.scene.start('Minigame', { def, opts }); });
   return true;
 }
 
@@ -61,8 +63,6 @@ export class MinigameScene extends Phaser.Scene {
     this.level = this.opts.level || def.level || 1;
     this.outcome = null;   // the scene is reused: a game closed early must not end with the last game's stars
   }
-
-  preload() { queue(this, [...FEEDBACK_IMAGES, ...imagesOf(this.def, this.opts.guest)]); }
 
   create() {
     const W = this.scale.width, H = this.scale.height;
@@ -269,7 +269,7 @@ export class MinigameScene extends Phaser.Scene {
   /** Play an fx sheet (assets/fx) at a point. oy = the sheet's anchor (1 = it rises from the point). */
   fxAt(name, at, scale = 2, oy = 0.5) {
     const key = `fx/${name}`;
-    ensure(this, [key]).then(() => {
+    ensure([key]).then(() => {
       if (!this.sys.isActive()) return;
       if (!this.anims.exists(`mg-${name}`)) this.anims.create({ key: `mg-${name}`, frames: this.anims.generateFrameNumbers(key), frameRate: 16, hideOnComplete: true });
       const fx = this.add.sprite(at.x, at.y, key).setOrigin(0.5, oy).setScale(scale).setDepth(40);

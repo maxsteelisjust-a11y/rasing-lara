@@ -16,7 +16,7 @@ export class PlushShelf {
     this.items = {};   // plush id -> sprite
     const ids = plushIds();
     if (!this.shelf) return;
-    ensure(room, ids.map((id) => TOYS[id].img)).then(() => { if (room.sys.isActive()) ids.forEach((id) => this.build(id)); });
+    ensure(ids.map((id) => TOYS[id].img)).then(() => { if (room.sys.isActive()) ids.forEach((id) => this.build(id)); });
   }
 
   get shelf() { return this.room.props.items.plush_shelf; }

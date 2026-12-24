@@ -193,7 +193,7 @@ export class MeetingScenes {
     document.getElementById('app').appendChild(this.layer);
     sc.brain.setPlan([{ pose: 'idle', ms: 1e9 }], HOLD);
     try {
-      await ensure(sc, this.imagesOf(scene));
+      await ensure(this.imagesOf(scene));
       for (const step of scene.steps) { if (!sc.sys.isActive()) return; await this.step(step, scene); }
       await after();
     } finally {

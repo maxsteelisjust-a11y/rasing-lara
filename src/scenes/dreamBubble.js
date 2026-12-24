@@ -36,7 +36,7 @@ export class DreamBubble {
   show(dream) {
     const { room } = this;
     this.pending = true;
-    ensure(room, dream.img ? [dream.img] : []).then(() => {
+    ensure(dream.img ? [dream.img] : []).then(() => {
       this.pending = false;
       if (!room.sys.isActive() || !room.brain.sleeping) return;
       this.build(dream);

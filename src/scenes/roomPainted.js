@@ -37,7 +37,7 @@ export class RoomPainted {
     if (this.defs.trophies) this.fillShelf(this.defs.trophies);
     if (this.defs.photos) {
       this.hang();
-      room.events.once('shutdown', bus.on('friend:heart', () => ensure(room, paintedImages(room.room)).then(() => room.sys.isActive() && this.hang())));
+      room.events.once('shutdown', bus.on('friend:heart', () => ensure(paintedImages(room.room)).then(() => room.sys.isActive() && this.hang())));
     }
   }
 

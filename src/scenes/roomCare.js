@@ -82,7 +82,7 @@ export class RoomCare {
   treatPop(img) {
     const { room } = this;
     if (!img) return;
-    ensure(room, [img]).then(() => {
+    ensure([img]).then(() => {
       if (!room.sys.isActive()) return;
       const L = room.lara, top = L.headPoint(), s = (60 * room.scaleAt(L.y)) / room.textures.get(img).getSourceImage().height;
       const pic = room.add.image(top.x, top.y - 30, img).setDepth(3001).setScale(s * 0.3);

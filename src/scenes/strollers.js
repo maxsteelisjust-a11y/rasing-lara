@@ -28,7 +28,7 @@ export class Strollers {
     const sc = this.room;
     if (this.list.length >= STROLL.max || sc.meetings.running || !meetings.isDone(STROLL.after)) return;
     const out = Object.keys(FOLK).filter((id) => !this.list.some((s) => s.who === id)), who = out[Math.floor(Math.random() * out.length)];
-    await ensure(sc, keys(who));
+    await ensure(keys(who));
     if (!sc.sys.isActive() || this.list.length >= STROLL.max) return;
     const lane = STROLL.lanes.find((y) => !this.list.some((s) => s.y === y)) ?? STROLL.lanes[0], dir = Math.random() < 0.5 ? 1 : -1;
     const img = sc.add.image(0, lane, keys(who)[0]).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + lane);
