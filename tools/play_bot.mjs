@@ -33,7 +33,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     const L = window.__lara, game = L.game, sc = game.scene.getScene('Minigame'), room = L.scenes.room();
     // Headless Chrome draws a few frames a second: without this the engine would play in slow motion. The room behind the stage is not drawn meanwhile.
     game.loop.smoothStep = false;
-    if (room?.sys.settings.visible) { room.sys.setVisible(false); sc.events.once('shutdown', () => room.sys?.setVisible(true)); }
+    if (room?.sys.settings.visible && sc.sys.isActive() && document.body.classList.contains('minigame')) { room.sys.setVisible(false); sc.events.once('shutdown', () => room.sys?.setVisible(true)); }
     const box = game.canvas.getBoundingClientRect(), k = box.width / sc.scale.width;
     const px = (p) => [box.x + p.x * k, box.y + p.y * k], m = sc.mech, a = sc.area;
     if (sc.tip) return { do: 'tap', at: px(a) };

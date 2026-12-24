@@ -16,6 +16,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:linear-gradient(#fbe4ef,#ead9f5);font:15px/1.25 "Trebuchet MS",system-ui,sans-serif;color:var(--plum);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
+small{font-size:max(12px,.83em)}   /* never smaller than anybody can read, wherever it stands */
 #app{height:100dvh;max-width:560px;margin:auto;position:relative;overflow:hidden;background:#3d2a45}
 
 /* ---- slim top bar (floats over the full-screen room) ---- */

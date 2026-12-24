@@ -34,7 +34,10 @@ const arm = () => ev(async () => {
   S.V = (await import('/src/data/visitors.js')).VISITORS; S.M = (await import('/src/data/meetings.js')).MEETINGS; S.R = (await import('/src/data/recipes.js')).RECIPES; S.G = (await import('/src/data/groupEvents.js')).GROUP_EVENTS;
   S.next = (await sys('nextSteps')).nextSteps;
   const { bus } = await import('/src/core/bus.js'), emit = bus.emit.bind(bus), on = bus.on.bind(bus), off = bus.off.bind(bus);
-  window.seen = {}; window.ears = 0; window.told = '';
+  window.seen = {}; window.ears = 0; window.told = ''; window.empty = 0;
+  // every frame the game draws: is there a picture at all? (A screenshot of this browser is now and then plain dark behind a sheet; the game itself never is.)
+  const { game } = window.__lara, { gl } = game.renderer, px = new Uint8Array(4);
+  game.events.on('postrender', () => { let seen = 0; for (const [x, y] of [[100, 1450], [600, 1300], [360, 900]]) { gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); seen += px[3]; } if (!seen) window.empty++; });
   new MutationObserver(() => { const t = document.getElementById('toast'); if (t.textContent) window.told = t.textContent; }).observe(document.getElementById('toast'), { childList: true, characterData: true, subtree: true });
   bus.emit = (e, d) => { window.seen[e] = (window.seen[e] || 0) + 1; return emit(e, d); };
   bus.on = (e, f) => { window.ears++; on(e, f); return () => bus.off(e, f); };
@@ -81,26 +84,13 @@ async function door(to) {
   if (!await until((z) => window.__lara.scenes.room()?.place === z && !window.__lara.scenes.moving, to, 25000)) wrong(`the door to ${to}: she never gets there (${JSON.stringify(await g.place())})`);
   await sleep(700); await settle(); await screen(`room ${to}`); await marks();
 }
-const DOORS = { bakery: 'town', noodle_bar: 'town' };   // not on the Map: in by the street
+const DOORS = { bakery: 'town', noodle_bar: 'town', circus_lantern_lane: 'circus_gate' };   // not on the Map: in through a door
 const go = async (place) => { await settle(); await closeSheets(); if (DOORS[place] && (await g.place()).room !== place) { await go(DOORS[place]); await door(place); return; } if ((await g.place()).room !== place) { await bot.go(place).catch(async (e) => { if (await bot.busy() === 'free') throw e; await settle(); await bot.go(place); }); await sleep(700); await settle(); await screen(`room ${place}`); await marks(); } };
 /** Is anything on the screen cut off, outside or covered? */
 async function screen(name) {
   for (const f of await ev(look, [12, 40])) wrong(`${name}: ${f}`);
   if (dir && !shot.has(name)) { shot.add(name); await page.screenshot({ path: `${dir}/${name.replace(/\W+/g, '_')}.png` }); }
-  if (await noRoom()) wrong(`${name}: the room behind it is dark, ${await still()}; a second later ${(await sleep(1000), await noRoom()) ? 'still dark' : 'fine'}`);
 }
-/** Is the strip under the top bar one flat colour: no room to be seen? */
-async function noRoom() {
-  const png = (await page.screenshot({ clip: { x: 20, y: 66, width: size[0] - 40, height: 40 } })).toString('base64');
-  return ev(async (b) => {
-    const im = await createImageBitmap(await (await fetch(`data:image/png;base64,${b}`)).blob()), c = Object.assign(document.createElement('canvas'), { width: im.width, height: im.height }).getContext('2d');
-    c.drawImage(im, 0, 0);
-    const d = c.getImageData(0, 0, im.width, im.height).data, seen = new Set();
-    for (let i = 0; i < d.length; i += 28) seen.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
-    return seen.size < 6;
-  }, png);
-}
-const still = () => ev(() => { const L = window.__lara, r = L.scenes.room(), gl = L.game.renderer.gl; return JSON.stringify({ frame: L.game.loop.frame, runs: L.game.loop.running, sleeps: !!L.game.loop.sleeping, moving: L.scenes.moving, scenes: L.game.scene.getScenes(true).map((s) => s.sys.settings.key), at: r?.time.now, alpha: r?.cameras.main.alpha, things: r?.children.length, lost: gl?.isContextLost(), body: document.body.className }); });
 const shot = new Set();
 /** Every "!", 💗, mask or get-together picture that bobs in this room is tapped. */
 async function marks() {
@@ -390,6 +380,7 @@ async function care() {
 const cdp = await g.context.newCDPSession(page);
 await cdp.send('Performance.enable');
 async function weight() {
+  const empty = await ev(() => window.empty); if (empty) wrong(`${empty} empty frames were drawn`);
   await go('bedroom'); await cdp.send('HeapProfiler.collectGarbage');
   const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]));
   const r = await ev(() => { const L = window.__lara, room = L.scenes.room(), keys = Object.keys(L.game.textures.list); return { things: room.children.length, tweens: room.tweens.getTweens().length, pictures: keys.length, ears: window.ears, scenes: L.game.scene.getScenes(true).length, save: Math.round(localStorage.getItem('raisingLara.save').length / 102.4) / 10 }; });
@@ -405,8 +396,8 @@ for (let i = 0; i < +days; i++) {
     ['care'], ['meet'], ['cards'], ['friends'], ['quests'], ['lesson'], 90,
     ['care'], ['meet'], ['dig'], ['shift', 'bakery'], ['shop'], 60,
     ['visitThing'], ['friends'], ['cup', 'park'], ['lesson'], ['reopen'], ['home'],
-    ['care'], ['visitThing'], ['party'], ['acts'], ['cup', 'circus_stage'], ['cardCup'], ['dig'], 90,
-    ['meet'], ['friends'], ['quests'], ['party'], ['battle'], ['shift', 'bakery'], 60,
+    ['care'], ['visitThing'], ['party'], ['cup', 'circus_stage'], ['cardCup'], ['dig'], 90,
+    ['acts'], ['meet'], ['friends'], ['quests'], ['party'], ['battle'], ['shift', 'bakery'], 60,
     ['care'], ['pet'], [['dress', 'decorate', 'journal', 'walk'][start.day % 4]], ['party'], ['shift', 'noodle_bar'], ['toy'],
   ];
   for (const p of only ? only.split(',').map((x) => (+x ? +x : x.split(':'))) : plan) {

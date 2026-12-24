@@ -30,6 +30,10 @@ export const SCREENS = {
   dress: { open: [ui('wardrobe', 'openWardrobe')] },
   bowl: { open: [ui('bowls', 'askKitchen', true, 'The rose food bowl only fills her halfway')] },
   ...Object.fromEntries(['profile', 'diary', 'skills', 'friends', 'collection', 'settings'].map((id) => [`journal ${id}`, { open: [ui('journal', 'openJournal', id)] }])),
+  'journal quests': { open: [   // the same page with a quest running for everybody; put back once the page stands
+    (g) => g.ev(() => { window.was = JSON.stringify(window.__lara.state.friends); for (const f of Object.values(window.__lara.state.friends)) Object.assign(f, { quest: 1, questOn: true, points: 60 }); }),
+    ui('journal', 'openJournal', 'friends'),
+    (g) => g.ev(() => { for (const [id, f] of Object.entries(JSON.parse(window.was))) Object.assign(window.__lara.state.friends[id], f); })] },
   'journal binder': { open: [ui('journal', 'openJournal', 'cards')] },
   'journal decks': { open: [ui('journal', 'openJournal', 'cards'), tap('[data-tab="decks"]')] },
   'journal battle': { open: [ui('journal', 'openJournal', 'cards'), tap('[data-tab="battle"]')] },
