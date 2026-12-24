@@ -32,6 +32,12 @@ for (const [w, h] of SAFE.phones) {
 for (const ex of Object.values(K.exits)) for (const id of ['fridge', 'stove', 'table']) assert.ok(ex.sign[1] - 54 > P[id].box[3], `sign ${ex.label} over the ${id}`);
 assert.ok(K.floor.top > P.fridge.box[3], 'she stands in front of the units');
 
+// 2b. A friend's present stands whole on the screen in every room and corner, wherever Lara walks (the camera glides with her).
+for (const [place, R] of Object.entries(ROOMS)) for (const [sid, slot] of Object.entries(R.slots || {})) if ((slot.type || sid) === 'friend') for (const [w, h] of SAFE.phones) {
+  const v = viewOf(R, w, h);
+  for (const [id, def] of Object.entries(FURNITURE)) if (def.slot === 'friend') { const b = pieceBox(manifest, R, slot, def); assert.ok(b.x0 >= 720 - v.halfW * 2 && b.x1 <= v.halfW * 2, `${id} is cut off in the ${place} (${sid}), ${w}x${h}: ${Math.round(b.x0)}..${Math.round(b.x1)}`); }
+}
+
 // 3. The bathroom: tub, toilet and corner pieces are painted in, the loose ones are gone, and the floor lies in front of the tub and toilet and ends before the towels.
 for (const id of ['tub_rose', 'toilet_rose']) assert.ok(!FURNITURE[id], id);
 for (const s of ['tub', 'toilet']) assert.ok(!B.slots[s] && !SLOT_TYPES[s], s);

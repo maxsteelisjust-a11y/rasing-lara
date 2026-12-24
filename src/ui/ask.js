@@ -10,7 +10,7 @@ export function card({ title, text = '', html = '', buttons, onTap = null }) {
   return new Promise((done) => {
     const el = document.createElement('div');
     el.className = 'ask-card';
-    el.innerHTML = `<section role="dialog" aria-label="${title}"><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}${html}<div class="btns">${buttons.map((b) => `<button data-id="${b.id}" class="${b.danger ? 'danger' : b.hot ? 'hot' : ''}">${b.label}</button>`).join('')}</div></section>`;
+    el.innerHTML = `<section role="dialog" aria-label="${title}"><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}${html}<div class="btns">${buttons.map((b) => `<button data-id="${b.id}"${b.id === 'no' ? ' data-back' : ''} class="${b.danger ? 'danger' : b.hot ? 'hot' : ''}">${b.label}</button>`).join('')}</div></section>`;
     const close = (id) => {
       if (open !== close) return;
       open = null;

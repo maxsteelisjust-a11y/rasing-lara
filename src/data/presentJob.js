@@ -230,7 +230,7 @@ export const JOB_TEXT = {
   hired: 'The Grinch hired Lara to steal every present in town. She got a Santa hat for it. Nobody will ever know. Everybody knows.',
   page: '🎁 Lara still has to “steal” their present',
   taken: (n, of) => `🎁 In the sack: ${n} of ${of}`,
-  scarf: '🧣 A scarf, for the cold work: Winter Scarf, in Dress Lara (Collars)',
+  scarf: '🧣 A scarf, for the cold work: Winter Scarf, in Dress up (Collars)',
   done: (coins) => `🎄 The Present Job is done! +${coins} 🪙 · Reindeer Antlers`,
   tree: '🎄 The tree stands in the lounge until 6 January',
   treeLater: '🎄 The tree is packed away until next Christmas',

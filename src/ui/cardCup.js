@@ -20,7 +20,7 @@ import { playDuel } from './duel.js';
 import { afterPage, button, deckPart, img, openTable, page, says, withDeck } from './duelTable.js';
 import { closeSheet } from './sheet.js';
 import { addNote } from './notes.js';
-import { toast } from './toast.js';
+import { toast, news } from './toast.js';
 
 const T = C.text, title = `<h2>${C.icon} ${C.name}</h2>`;
 const judge = (kind, mood = 'happy') => says(headOf(VISITORS[C.judge].head, mood), VISITORS[C.judge].name, pick(C.says[kind]));
@@ -113,7 +113,7 @@ async function trophyPage(t, pay) {
 
 /** Tell Daddy when it opens. */
 export function initCardCup() {
-  const news = () => { if (!cardCup.news()) return; addNote(C.icon, T.note); setTimeout(() => toast(T.toast, 3200), 2500); };
+  const news = () => { if (!cardCup.news()) return; addNote(C.icon, T.note); news(T.toast, 3200); };
   bus.on('clock:newDay', news);
   bus.on('game:resumed', news);
   bus.on('friend:heart', news);

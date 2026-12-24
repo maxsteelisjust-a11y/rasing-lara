@@ -29,7 +29,7 @@ export function openPick(pick = prizes.ready()[0]) {
     el.innerHTML = `<h3>${title}</h3><p>${on && !one ? CARDS[on].text : words.note}</p>
       <div class="big">${on ? cardHtml(on, { shiny }) : `<span>${PICK.tap}</span>`}</div>
       <div class="choices n${Math.min(4, ids.length)}"${one ? ' hidden' : ''}>${ids.map((id) => `<div class="cardcell${id === on ? ' on' : ''}" data-id="${id}">${cardHtml(id, { mini: true })}<small>${have(id)}</small></div>`).join('')}</div>
-      <div class="ends"><button class="go" data-take${on ? '' : ' disabled'}>${PICK.take}</button><button data-later>${PICK.later}</button></div>`;
+      <div class="ends"><button data-later data-back>${PICK.later}</button><button class="go" data-take${on ? '' : ' disabled'}>${PICK.take}</button></div>`;
   };
   draw();
   document.getElementById('app').append(el);

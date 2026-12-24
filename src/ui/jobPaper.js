@@ -10,13 +10,14 @@ const FIRST_NOTE_MS = 1600;
 export const pic = (id) => `<img src="${url(id)}" alt="" draggable="false">`;
 export const starRow = (n) => `<div class="bk-stars">${[1, 2, 3, 4, 5].map((i) => pic(i <= n ? 'items/star_full' : 'items/star_empty')).join('')}</div>`;
 
-/** A paper note with buttons. Resolves with the button's id (null = tapped away). */
+/** A paper note with buttons. The one that says yes stands right, as on every card. Resolves with the button's id (null = tapped away). */
 export function paperNote(lines, buttons) {
   return new Promise((done) => {
     const el = document.createElement('div');
     el.className = 'bk-note';
+    el.dataset.back = '';
     el.innerHTML = `<div class="paper">${pic('items/help_wanted')}<div class="words">${lines.map((l, i) => `<p class="${i ? '' : 'top'}">${l}</p>`).join('')}</div></div>
-      <div class="btns">${buttons.map((b) => `<button data-id="${b.id}" class="${b.hot ? 'hot' : ''}">${b.label}</button>`).join('')}</div>`;
+      <div class="btns">${[...buttons].sort((a, b) => !!a.hot - !!b.hot).map((b) => `<button data-id="${b.id}" class="${b.hot ? 'hot' : ''}">${b.label}</button>`).join('')}</div>`;
     el.addEventListener('click', (e) => {
       const id = e.target.closest('button')?.dataset.id;
       if (!id && e.target.closest('.paper')) return;

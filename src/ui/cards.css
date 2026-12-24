@@ -42,7 +42,7 @@
 .worlds button{position:relative;min-height:46px;padding:4px 2px;border:2px solid #f1c9da;border-radius:14px;background:#fffdf8;color:var(--plum);line-height:1.2}
 .worlds b{display:block;font-size:13px}.worlds small{font-size:12px}.worlds .on{border-color:#c25584;background:#fbe3f1}
 .worlds .dot{position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--rose)}
-.cardcell .n{position:absolute;z-index:3;right:-2px;top:20px;background:#fff;border:2px solid var(--pink);border-radius:10px;font:800 11px/1 sans-serif;padding:2px 5px;color:#a3457a}
+.cardcell .n{position:absolute;z-index:3;right:-2px;top:20px;background:#fff;border:2px solid var(--pink);border-radius:10px;font:800 12px/1 sans-serif;padding:2px 5px;color:#a3457a}
 .cardcell .new{position:absolute;right:-2px;top:-2px;z-index:3;background:var(--rose);color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;
   font:900 13px/1 sans-serif;box-shadow:0 2px 4px #9a3e6a55;animation:cardpop .6s ease-out}
 .tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-left:4px;vertical-align:middle}
@@ -67,9 +67,9 @@
 .packshop b{font-size:16px}.packshop p{margin:2px 0;font-size:12.5px;line-height:1.3}
 .packshop .sure{font-weight:800;color:#7b4bb0}
 .packshop button{width:100%;min-height:46px;margin-top:4px;border:0;border-radius:14px;background:#c25584;color:#fff;font-weight:800;font-size:15px;box-shadow:0 3px 0 #94395f}
-.packshop button small{display:block;font-weight:600;font-size:11.5px}.packshop button:disabled{opacity:.55}
+.packshop button small{display:block;font-weight:600;font-size:12px}.packshop button:disabled{opacity:.55}
 .packshop.sold img{opacity:.85}
 .pickwait{display:block;width:100%;min-height:50px;margin:0 0 10px;border:0;border-radius:16px;background:linear-gradient(120deg,#8a5fd0,#c25584);color:#fff;font-weight:800;font-size:16px;box-shadow:0 3px 0 #6a4298}
-.packodds{margin:5px 4px 8px!important;font-size:11.5px;line-height:1.3;opacity:.8}
+.packodds{margin:5px 4px 8px!important;font-size:12px;line-height:1.3;opacity:.8}
 .tradeall{display:block;width:100%;min-height:44px;border:2px solid var(--pink);border-radius:14px;background:#fff0c4;font-weight:800;font-size:14px;color:var(--plum)}
 .cardcell .n.spare{background:#fff0c4;border-color:#e7b04a;color:#8a5406}

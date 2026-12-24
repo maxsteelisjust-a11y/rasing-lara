@@ -42,7 +42,7 @@ export function openTable(mat) {
  *  { act, v }; ✕ ends it with null. */
 export function page(t, html, on = {}) {
   const taps = new AbortController();
-  t.el.innerHTML = '<button class="x" data-x aria-label="Close">✕</button><div class="du-panel"><section></section></div>';
+  t.el.innerHTML = '<button class="x" data-back data-x aria-label="Close">✕</button><div class="du-panel"><section></section></div>';
   t.el.classList.remove('late');
   const box = t.el.querySelector('section');
   const draw = () => { const top = box.scrollTop; box.innerHTML = signs(html()); box.scrollTop = top; };

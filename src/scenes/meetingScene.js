@@ -25,7 +25,7 @@ import { GROUP_EVENTS, EVENT_TEXT } from '../data/groupEvents.js';
 import { sceneProps, resting, tinted, LAMP_POST } from './sceneProps.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { jobMarks } from './presentJobScenes.js';
-import { toast } from '../ui/toast.js';
+import { toast, news } from '../ui/toast.js';
 
 const CHECK_MS = 3000;
 const AUTO_MS = 1300;       // an `auto` meeting starts once she has walked in
@@ -119,10 +119,10 @@ export class MeetingScenes {
     await this.stage(id, m, async () => {
       const r = meetings.finish(id);
       const names = [m.who, m.also].filter(Boolean).map((who) => VISITORS[who].name).join(' and ');
-      if (!r.again) toast(`💗 ${known ? `Lara and ${names}` : `Lara met ${names}! First heart`}${r.coins ? ` · +${r.coins} 🪙` : ''}`, 2800);
-      if (m.result?.job) setTimeout(() => toast(JOB_TEXT.start, 3800), 2900);
+      if (!r.again) news(`💗 ${known ? `Lara and ${names}` : `Lara met ${names}! First heart`}${r.coins ? ` · +${r.coins} 🪙` : ''}`, 2800);
+      if (m.result?.job) news(JOB_TEXT.start, 3800);
       const q = m.result?.quest && friends.quest(m.who);
-      if (q) setTimeout(() => toast(`📜 New quest: ${q.title}. ${q.hint}`, 3800), r.again ? 0 : 2900);
+      if (q) news(`📜 New quest: ${q.title}. ${q.hint}`, 3800);
     });
   }
 
@@ -144,7 +144,7 @@ export class MeetingScenes {
     await this.stage(id, s, () => {
       const coins = bigScenes.finish(id);
       addNote('💗', s.note);
-      toast(`💗 ${s.title} · +${coins} 🪙`, 2800);
+      news(`💗 ${s.title} · +${coins} 🪙`, 2800);
     });
   }
 
@@ -172,7 +172,7 @@ export class MeetingScenes {
       await this.stage(id, { steps: groupEvents.steps(id, cast) }, async () => {
         const r = groupEvents.finish(id, cast);
         addNote(e.icon, r.first ? e.note.first : e.note.again);
-        toast(EVENT_TEXT.done(e.name, r.coins), 2800);
+        news(EVENT_TEXT.done(e.name, r.coins), 2800);
         this.clearLayer();   // a reveal needs the screen to itself
         await partyScenes(r.scenes);
       });

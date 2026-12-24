@@ -25,7 +25,8 @@ export function splitMood(line, mood = 'neutral') {
   return m ? [m[1], line.slice(m[0].length)] : [mood, line];
 }
 
-const PANEL_SPACE = 320;   // CSS px the panel and the dock take at the bottom (the tallest panel, with its choices)
+const AWAY = ['bye', 'back', 'no', 'later'];   // the choice the phone's back button stands for
+const PANEL_SPACE = 350;   // CSS px the panel and the dock take at the bottom (the tallest panel, with its choices)
 
 /** feet = how far down the screen (CSS px) the speaker's feet are: if the panel would hide them, it opens at the top instead. */
 export function openPanel({ name, portrait: pic, head: heads = null, hearts = 0, max = 10, bubble = null, feet = 0 }) {
@@ -81,7 +82,7 @@ export function choose(options, { grid = false, prompt = null } = {}) {
   el.querySelector('.more').hidden = true;
   const box = el.querySelector('.choices');
   box.className = `choices${grid ? ' grid' : ''}`;
-  box.innerHTML = options.map((o) => `<button data-id="${o.id}" class="${o.off ? 'off' : ''}${o.hot ? ' hot' : ''}">${o.img ? `<img src="${url(o.img)}" alt="">` : ''}<span>${o.label}</span>${o.note ? `<small>${o.note}</small>` : ''}</button>`).join('');
+  box.innerHTML = options.map((o) => `<button data-id="${o.id}"${AWAY.includes(o.id) ? ' data-back' : ''} class="${o.off ? 'off' : ''}${o.hot ? ' hot' : ''}">${o.img ? `<img src="${url(o.img)}" alt="">` : ''}<span>${o.label}</span>${o.note ? `<small>${o.note}</small>` : ''}</button>`).join('');
   return new Promise((done) => {
     box.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;

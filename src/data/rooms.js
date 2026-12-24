@@ -82,6 +82,7 @@ const HOUSE_ROOMS = {
     name: 'Lounge', icon: '🛋️',
     day: 'rooms/lounge_day',
     night: 'rooms/lounge_night',
+    wider: 0.15,   // like the other rooms: the whole width is on screen, so a friend's present in a corner is never cut off when Lara walks to one side
     light: 0xfff2f6,
     slots: {
       carpet:      { x: 372, y: 1128, w: 430, tilt: 0.36, taper: 0.84, default: 'carpet_rose', label: 'Rug' },

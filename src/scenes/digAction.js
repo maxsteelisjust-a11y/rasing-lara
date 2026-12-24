@@ -38,7 +38,7 @@ export function digHere(room, crack, onDone, onCancel) {
 
   const el = document.createElement('div');
   el.className = 'digtap';
-  el.innerHTML = `${help.first('dig') ? '<p class="hint">Tap tap tap to dig! ⛏️</p>' : ''}<div class="track"><u></u></div><button class="later">Later</button>`;
+  el.innerHTML = `${help.first('dig') ? '<p class="hint">Tap tap tap to dig! ⛏️</p>' : ''}<div class="track"><u></u></div><button class="later" data-back>Later</button>`;
   document.getElementById('app').appendChild(el);
   const bar = el.querySelector('u');
   let n = 0, t0 = 0, over = false;
@@ -57,8 +57,9 @@ export function digHere(room, crack, onDone, onCancel) {
     setTimeout(() => { s.remove(); const i = splats.indexOf(s); if (i >= 0) splats.splice(i, 1); }, A.splat.ms);
   };
 
-  el.querySelector('.later').addEventListener('pointerdown', (e) => {
-    e.stopPropagation();
+  el.querySelector('.later').addEventListener('pointerdown', (e) => e.stopPropagation());
+  el.querySelector('.later').addEventListener('click', () => {
+    if (over) return;
     end();
     mound.destroy();
     sc.brain.setPlan([{ pose: 'idle', ms: 1500 }]);

@@ -37,13 +37,15 @@ function open() {
   close();
   el = document.createElement('div');
   el.id = 'ring';
+  el.dataset.back = '';
   el.innerHTML = RING.map((r, i) => {
     const b = asleep() && r.asleep ? { ...r, ...r.asleep } : r;
     return `<button data-act="${r.id}" style="--d:${i * 40}ms"><span>${iconHtml(b)}</span><small>${b.label}</small></button>`;
   }).join('');
   el.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
+    const b = e.target.closest('button');
     close();
+    if (!b) return;
     act(b.dataset.act, room);
   });
   document.getElementById('app').append(el);

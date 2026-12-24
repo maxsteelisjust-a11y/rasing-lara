@@ -23,7 +23,7 @@ export function openToys() {
   if (!owned.length) { toast('The toy basket is empty 🧺'); return; }
   const fav = favouriteToy();
   openSheet({
-    id: 'toys', title: '🧸 Toys & plushies', compact: true,
+    id: 'toys', title: '🧸 Toys', compact: true,
     build(body, close) {
       body.innerHTML = `${help.first('toys') ? '<p class="hint">Pick a game. ⭐ = Lara’s favourite: the toy she takes along (tap Lara → Play, anywhere) · 🎀 = plushie</p>' : ''}<div class="grid toys">${owned.map((id) => {
         const t = TOYS[id];

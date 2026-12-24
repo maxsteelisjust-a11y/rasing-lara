@@ -60,7 +60,7 @@ function stockHtml() {
   return `<p class="hint">Snacks are little treats, drinks quench her thirst. Cook a meal to fill her tummy right up.</p>
     <div class="grid food">${ids.map((id) => `<div class="item">${foodPic(id)}<small>${FOODS[id].name}</small><i class="count">×${fridge.count(id)}</i>
       ${canUse(FOODS[id], 'feed') ? `<button class="go" data-give="${id}">Give</button>` : `<i class="for">${FOODS[id].kind === 'treat' ? 'a present' : 'for cooking'}</i>`}</div>`).join('')}</div>
-    <div class="row-btn"><button data-menu="1">🍳 What shall we cook?</button></div>`;
+    <div class="row-btn"><button data-menu="1">🍳 Cook a meal</button></div>`;
 }
 
 /** An ingredient only the favourites use stays off the shelf until one of them is learned. */
@@ -81,7 +81,7 @@ function marketHtml() {
 // ---- food menu --------------------------------------------------------------------------
 export function openFoodMenu() {
   openSheet({
-    id: 'food', title: '🍳 What shall we cook?', compact: true,
+    id: 'food', title: '🍳 Cook a meal', compact: true,
     build(body, close) {
       body.innerHTML = `<p class="hint">Every meal fills Lara's tummy. Cook well for bonus stars ⭐ · You have <b>${wallet.coins()} 🪙</b></p>
         <div class="recipes">${liveIds(RECIPES).filter(knows).map(recipeHtml).join('')}</div>`;

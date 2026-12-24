@@ -15,12 +15,12 @@ import { ROOMS, HOUSE } from '../data/rooms.js';
 import { ECONOMY } from '../data/economy.js';
 import { taken } from '../scenes/roomVisit.js';
 import { addNote } from './notes.js';
-import { toast } from './toast.js';
+import { news } from './toast.js';
 
 const CHECK_MS = 3000;
 const SETTLE_MS = 6000;       // a room has to be up this long: never while moving between rooms
 const LATER_MS = 2200;        // "Not now": how long their answer stays
-const FURNITURE = ['hud', 'stage', 'dock', 'visitSign', 'knock', 'waiting', 'tillMorning'];   // what always lies in #app; anything else there is a sheet, a talk, a scene…
+const FURNITURE = ['toast', 'hud', 'stage', 'dock', 'visitSign', 'knock', 'waiting', 'tillMorning'];   // what always lies in #app; anything else there is a sheet, a talk, a scene…
 let card = null, sign = null, upAt = 0, clockAt = null;
 
 const gameNow = () => state.clock.day * DAY + state.clock.minutes;
@@ -56,11 +56,11 @@ function check() {
   if (id) knock(id);
 }
 
-function knock(id) {
+export function knock(id) {
   const v = VISITORS[id], line = friends.voice(id, [VISITS[id].knock])[0], room = scenes.room();
   card = document.createElement('section');
   card.id = 'knock';
-  card.innerHTML = `<img src="${url(v.head ? `${v.head}_happy` : v.portrait)}" alt=""><div><b>${doorName(id)}</b><p>${line}</p><span><button class="yes">${T.yes}</button><button class="no">${T.no}</button></span></div>`;
+  card.innerHTML = `<img src="${url(v.head ? `${v.head}_happy` : v.portrait)}" alt=""><div><b>${doorName(id)}</b><p>${line}</p><span><button class="no" data-back>${T.no}</button><button class="yes">${T.yes}</button></span></div>`;
   document.getElementById('app').append(card);
   navigator.vibrate?.([30, 80, 30]);
   room?.fx('door_knock', room.lara, 1);
@@ -102,5 +102,5 @@ function over({ id, why, note }) {
   addNote('🚪', note);
   if (why === 'away') return;
   const { name } = VISITORS[id];
-  setTimeout(() => toast(why === 'left' ? T.left(name) : T.gone(name), 2400), why === 'left' ? 900 : 0);
+  news(why === 'left' ? T.left(name) : T.gone(name), 2400);
 }

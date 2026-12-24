@@ -61,7 +61,7 @@ export async function loadCopy() {
   });
   await gone;
   if (!found || !await ask({ ...ASK.use, text: ASK.use.text(found.about, about(state)) })) return;
-  if (!swapGame(found.save)) toast(ASK.full, 4000, true);
+  if (!swapGame(found.save)) toast(ASK.full, 4000);
 }
 
 /** Let the phone's own file list open. Resolves with the file, or null. */

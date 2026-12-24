@@ -12,7 +12,7 @@ export function openSheet({ id, title, build, onClose, compact = false }) {
   back.className = 'sheet-back';
   const el = document.createElement('section');
   el.className = `sheet${compact ? ' compact' : ''}`;
-  el.innerHTML = `<div class="grab"></div><header><h2>${title}</h2><button class="x" aria-label="Close">✕</button></header><div class="body"></div>`;
+  el.innerHTML = `<div class="grab"></div><header><h2>${title}</h2><button class="x" data-back aria-label="Close">✕</button></header><div class="body"></div>`;
   document.getElementById('app').append(back, el);
   const body = el.querySelector('.body');
   const close = () => {

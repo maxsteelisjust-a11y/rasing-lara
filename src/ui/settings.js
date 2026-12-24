@@ -31,11 +31,11 @@ const ACTS = {
   load: loadCopy,
   async putBack() {
     const old = safetyCopy();
-    if (old && await ask({ ...ASK.putBack, text: ASK.putBack.text(about(old), about(state)) }) && !swapGame(old)) toast(ASK.full, 4000, true);
+    if (old && await ask({ ...ASK.putBack, text: ASK.putBack.text(about(old), about(state)) }) && !swapGame(old)) toast(ASK.full, 4000);
   },
   async reset() {
     if (!await ask({ ...ASK.reset, text: ASK.reset.text(about(state)), danger: true }) || !await ask({ ...ASK.resetSure, danger: true })) return;
-    if (!swapGame(null)) toast(ASK.full, 4000, true);
+    if (!swapGame(null)) toast(ASK.full, 4000);
   },
   async normal() { if (await ask(ASK.normal)) { settings.toNormal(); saveGame(); toast('Normal settings are back 🌸'); } },
   fill() { needs.fillAll(); toast('Lara feels wonderful ✨'); },

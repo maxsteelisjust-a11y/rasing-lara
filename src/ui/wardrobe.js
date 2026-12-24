@@ -22,7 +22,7 @@ const locked = (a) => (a.unlock ? [`${VISITORS[a.unlock.visitor].name} · ${a.un
 
 export function openWardrobe() {
   openSheet({
-    id: 'wardrobe', title: '🎀 Dress Lara', compact: true,
+    id: 'wardrobe', title: '🎀 Dress up', compact: true,
     build(body) {
       body.innerHTML = `<nav class="tabs">${Object.entries(SLOTS).map(([k, s]) =>
         `<button data-tab="${k}">${s.icon} ${s.label}</button>`).join('')}</nav><div class="grid"></div>`;

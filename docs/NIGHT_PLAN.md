@@ -81,7 +81,7 @@ Short, clear, plain words, in groups: Screen, Lara, Help, Save. Test-only settin
 - If missing: "Less effects" for slower phones, and "Bigger text".
 - If missing: "Save a copy" and "Load a copy", working on an Android phone. Loading asks first and keeps a safety copy. Starting over asks twice.
 
-### [ ] 11. Screens and buttons
+### [x] 11. Screens and buttons
 Every screen, sheet and pop-up at 360x820, then 412x880.
 - Easy to read, nothing cut off or covered, buttons big enough for a thumb.
 - Close, back and confirm sit in the same place and look the same. The phone's back button closes the open screen instead of leaving the game.
@@ -165,6 +165,14 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 10: "Bigger text" makes everything one reads a sixth bigger (book, cards that ask, talks, messages, speech bubbles). The card table, the shop counter and the minigames keep their size, because their layout has no room.
 - Part 10: a copy can be kept as a file (it goes to Downloads) or copied as text, for a phone or an app that won't keep the file. When the game becomes an APK, the file way needs a small extra piece; the text way works as it is.
 - Part 10: one safety copy, the game that was there before. It is made when a copy is loaded and also when starting over, and Settings can put it back. If the phone has no room for it, nothing is changed at all.
+- Part 11: `tools/test_screens.mjs` opens 47 screens on both phones and measures them: no letters under 12 px, nothing outside or cut off, no button under 40 px (the seven Journal tabs are 34 to 40 px wide, 42 high). Before, 17 kinds of small letters and about 20 small buttons failed.
+- Part 11: found a real bug: messages were drawn behind every open sheet, so "not enough coins" and the like were often never seen. They lie on top now, and at the top of the screen while a sheet or a talk has the bottom.
+- Part 11: one message at a time. An answer to a tap shows at once; news (a new quest, something opened, morning coins) waits until nothing else is open and comes one after another.
+- Part 11: the phone's back button closes the top screen, on a question it takes the careful answer, in a battle it asks first like the ✕. In a minigame it only says that Skip ends a step. With nothing open it asks once, the second press leaves. This could only be tested in Chrome on a computer.
+- Part 11: ✕ is the same round button, top right, everywhere; the careful answer is always left, "do it" right.
+- Part 11: fewer taps: tap Lara's face, tap a ring, and a button does what helps. "To bed" is new in the Care menu, and a tap on her bed tucks her in when it is dark or she is tired (by day, rested, it only tells how).
+- Part 11: one name for one thing: Toys, Friends, Decorate, Dress up, Cook, Fridge, Job.
+- Part 11: the lounge: at some places she walked to, the camera cut a friend's present in the corner in half. The whole width of the lounge is on screen now, like the other three rooms (everything there looks about an eighth smaller). A test checks every present in every corner.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

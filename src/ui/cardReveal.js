@@ -36,6 +36,7 @@ function show(finds) {
   if (!list.length) return;
   const el = document.createElement('div');
   el.className = 'reveal';
+  el.dataset.back = '';
   document.getElementById('app').appendChild(el);
   const next = () => {
     i++;
@@ -45,7 +46,7 @@ function show(finds) {
   el.addEventListener('click', (e) => {
     if (el.dataset.busy || i >= list.length) return;   // a second tap while the last page fades out
     if (list[i].kind === 'wrapper') return tear(el, next);
-    if (list[i].kind !== 'packEnd' || e.target.closest('[data-act="done"]')) next();           // the last page of a pack has a button, so a stray tap does nothing
+    if (list[i].kind !== 'packEnd' || e.target.closest('[data-act="done"]') || !e.isTrusted) next();   // the last page of a pack has a button, so a stray tap does nothing (the phone's back button is no stray tap)
   });
   next();
 }

@@ -19,7 +19,7 @@ import { startShift } from './shift.js';
 import { pic, paperNote, pieceTag, starRow, leaveFirstNote } from './jobPaper.js';
 import { openNoodleJobs } from './noodleSheet.js';
 import { addNote } from './notes.js';
-import { toast } from './toast.js';
+import { toast, news } from './toast.js';
 
 const SHOP = 'bakery', B = bakery.def.notes;
 
@@ -72,7 +72,7 @@ function jobSheet(body, close) {
 export function initBakerySheet() {
   bus.on('bakery:star', (n) => {
     addNote('🌟', TEXT.star(n));
-    if (!document.body.classList.contains('shift-on')) setTimeout(() => toast(TEXT.star(n), 3200), 2600);
+    if (!document.body.classList.contains('shift-on')) news(TEXT.star(n), 3200);
   });
   bus.on('shift:paid', ({ job, first, coins, tips }) => { if (job === bakery) addNote(TEXT.icon, `${TEXT.diary(coins + tips)}${first ? ` ${TEXT.morning}.` : ''}`); });
   leaveFirstNote(bakery);

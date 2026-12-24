@@ -10,10 +10,9 @@ import { openSheet } from './sheet.js';
 import { startShift } from './shift.js';
 import { paperNote, pieceTag, starRow, leaveFirstNote } from './jobPaper.js';
 import { addNote } from './notes.js';
-import { toast } from './toast.js';
+import { toast, news } from './toast.js';
 
 const { id: BAR, notes, text, pieces } = noodleBar.def;
-const NEWS_MS = 6500;   // after the new star's own message
 
 export async function openNoodleHelp() {
   if (await paperNote(notes.sign, [{ id: 'yes', label: '🍜 Take the job', hot: true }, { id: 'no', label: 'Maybe later' }]) !== 'yes') return;
@@ -38,15 +37,15 @@ function jobSheet(body, close) {
 }
 
 /** Tell Daddy once that the Noodle Bar is hiring (a fresh fourth star, or an old save that already has it). */
-function tellNews(wait) {
+function tellNews(aloud) {
   if (!noodleBar.hiring() || noodleBar.save.sign.told) return;
   noodleBar.save.sign.told = true;
   addNote(text.icon, text.news);
-  if (wait) setTimeout(() => toast(text.news, 3600), wait);
+  if (aloud) news(text.news, 3600);
 }
 
 export function initNoodleSheet() {
-  bus.on('bakery:star', () => tellNews(NEWS_MS));
+  bus.on('bakery:star', () => tellNews(true));
   bus.on('shift:paid', ({ job, coins, tips }) => { if (job === noodleBar) addNote(text.icon, text.diary(coins + tips)); });
   leaveFirstNote(noodleBar);
   tellNews(0);

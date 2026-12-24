@@ -10,14 +10,14 @@ import { skills } from '../systems/skills.js';
 import { help } from '../systems/help.js';
 import { startMinigame } from '../minigames/engine.js';
 import { openSheet } from './sheet.js';
-import { toast } from './toast.js';
+import { toast, news } from './toast.js';
 
 const PARK = 'park';
 const MAT = 'train_mat';
 
 export function initTraining() {
   bus.on('prop:train', openTraining);
-  bus.on('skill:up', ({ id, level }) => setTimeout(() => toast(`🎉 Lara reached ${SKILLS[id].short} ${level}!`, 2600), 900));
+  bus.on('skill:up', ({ id, level }) => news(`🎉 Lara reached ${SKILLS[id].short} ${level}!`));
 }
 
 /** Level + XP bar for every skill (bar-row style). */

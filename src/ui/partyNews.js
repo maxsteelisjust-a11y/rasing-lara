@@ -8,14 +8,12 @@ import { ROOMS } from '../data/rooms.js';
 import { clock } from '../core/clock.js';
 import { groupEvents } from '../systems/groupEvents.js';
 import { addNote } from './notes.js';
-import { toast } from './toast.js';
-
-const TOAST_AFTER = 3200;   // ms: the talk that brought the heart is still on screen
+import { news } from './toast.js';
 
 export function initPartyNews() {
   bus.on('party:invited', ({ ids, quiet }) => {
     for (const id of ids) addNote(GROUP_EVENTS[id].icon, GROUP_EVENTS[id].invite);
-    if (!quiet) setTimeout(() => toast(`${ids.map((id) => GROUP_EVENTS[id].icon).join(' ')} Her friends want to get together! The Diary knows more`, 3200), TOAST_AFTER);
+    if (!quiet) news(`${ids.map((id) => GROUP_EVENTS[id].icon).join(' ')} Her friends want to get together! The Diary knows more`, 3200);
   });
 }
 

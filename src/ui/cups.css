@@ -2,12 +2,12 @@
 .cuptabs{display:flex;gap:6px;margin:6px 0 8px}
 .cuptabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;border:2px solid var(--pink);background:#fff;border-radius:14px;padding:4px 2px 3px;font-weight:800;font-size:12px}
 .cuptabs button.on{border-color:var(--rose);background:#fde3ee}
-.cuptabs img{width:34px;height:34px;object-fit:contain}.cuptabs small{font-size:10px;opacity:.65;font-weight:700}
+.cuptabs img{width:34px;height:34px;object-fit:contain}.cuptabs small{font-size:12px;opacity:.65;font-weight:700}
 .cuplist{display:flex;flex-direction:column;gap:7px}
 .cuprow{display:flex;align-items:center;gap:9px;text-align:left;border:2px solid var(--pink);background:#fff;border-radius:16px;padding:6px 9px}
 .cuprow .tr{width:44px;height:44px;object-fit:contain;flex:none}
 .cuprow .mid{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
-.cuprow b{font-size:15px}.cuprow small{font-size:11.5px;opacity:.75;font-weight:700}.cuprow .pz{opacity:1;color:#a0699a}
+.cuprow b{font-size:15px}.cuprow small{font-size:12px;opacity:.75;font-weight:700}.cuprow .pz{opacity:1;color:#a0699a}
 .cuprow .ros{display:flex;gap:1px;flex:none}.cuprow .ros img{width:20px;height:23px;object-fit:contain;filter:grayscale(1) opacity(.28)}.cuprow .ros img.on{filter:none}
 .cuprow.won{border-color:#f0cf7a;background:#fffaf0}
 .cuprow.locked{background:#f7f0f6}.cuprow.locked .tr{filter:grayscale(1) opacity(.45)}
@@ -19,7 +19,7 @@
 .cupshow header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 0;color:#fff}
 .cupshow header h2{margin:0;font:900 22px/1 "Trebuchet MS",sans-serif;text-shadow:0 2px 0 #7a3b66}
 .cupshow header p{margin:2px 0 0;font-size:12px;opacity:.85;font-weight:700}
-.cupshow header .x{order:3;margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:#ffffff33;color:#fff;font-size:16px}
+.cupshow header .x{order:3;margin-left:auto;}
 .cs-trophy{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 2px 4px #0006)}
 .cs-stage{position:relative;flex:1 1 0;min-height:200px;margin:8px 10px 0;border-radius:22px 22px 8px 8px;overflow:hidden;
   background:radial-gradient(ellipse at 50% 100%,#ffe9a8 0,#f7c6dc 28%,#c9b3f0 70%,#8e6ab5 100%);border:3px solid #e6c8ff;box-shadow:0 0 0 3px #7a3b66 inset}
@@ -30,7 +30,7 @@
 .cs-lara{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);animation:csbob 2.2s ease-in-out infinite;max-width:70%;object-fit:contain;filter:drop-shadow(0 4px 6px #5a2a4a66)}
 .cs-judge{position:absolute;right:5%;bottom:5%;width:25%;text-align:center;z-index:1}
 .cs-judge .who{display:block;font-size:44px;line-height:1;filter:drop-shadow(0 3px 3px #5a2a4a55)}
-.cs-judge small{display:block;margin-top:-2px;background:#7a3b66;color:#fff;border-radius:8px 8px 0 0;padding:3px 2px 2px;font-size:10px;font-weight:800}
+.cs-judge small{display:block;margin-top:-2px;background:#7a3b66;color:#fff;border-radius:8px 8px 0 0;padding:3px 2px 2px;font-size:12px;font-weight:800}
 .cs-crowd{display:flex;justify-content:space-around;margin:-14px 10px 0;font-size:26px;z-index:1;pointer-events:none}
 .cs-crowd span{display:inline-block;animation:csbob2 1.4s ease-in-out infinite;filter:drop-shadow(0 2px 2px #0006)}
 .cs-crowd.cheer span{animation:cscheer .5s ease-in-out infinite}
@@ -40,10 +40,10 @@
 .cs-slot img,.cs-slot .ring{width:50px;height:58px;object-fit:contain}
 .cs-slot .ring{border-radius:50%;width:46px;height:46px;margin:6px 0 6px;border:3px dashed #d9b8e8;background:#fbeef7}
 .cs-slot.next .ring{border-color:var(--rose);animation:cspulse 1.2s ease-in-out infinite}
-.cs-slot small{font-size:11px;font-weight:800;opacity:.7}.cs-slot.got small{opacity:1;color:#b07a1a}
+.cs-slot small{font-size:12px;font-weight:800;opacity:.7}.cs-slot.got small{opacity:1;color:#b07a1a}
 .cs-slot .pop{animation:cspop .5s cubic-bezier(.3,1.8,.5,1)}
 .cs-say{margin:0;text-align:center;font:700 14.5px/1.3 "Trebuchet MS",sans-serif;color:#5b3050;min-height:2.6em;display:flex;align-items:center;justify-content:center}
-.cs-go{border:0;border-radius:24px;padding:11px;background:var(--rose);color:#fff;font:900 17px/1 "Trebuchet MS",sans-serif;box-shadow:0 3px 0 #a94d77}
+.cs-go{min-height:46px;border:0;border-radius:24px;padding:11px;background:var(--rose);color:#fff;font:900 17px/1 "Trebuchet MS",sans-serif;box-shadow:0 3px 0 #a94d77}
 .cs-go:active{transform:translateY(2px);box-shadow:0 1px 0 #a94d77}
 .cs-result{text-align:center}.cs-result h3{margin:0;font-size:20px}
 .cs-ribbon{width:190px;max-width:70%;margin:0 auto;display:block;filter:drop-shadow(0 2px 3px #7a3b6666)}

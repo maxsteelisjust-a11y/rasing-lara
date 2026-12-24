@@ -1,4 +1,4 @@
-// The Friends page of the Journal (also the park dock's Visitors button): every visitor with their hearts, when and where
+// The Friends page of the Journal (also the Friends button on the docks): every visitor with their hearts, when and where
 // they come, gifts Lara found they love, their current quest with how far it is, and a Battle button once they can be battled. Not-met visitors show as a hint.
 import { url, info } from '../core/assets.js';
 import { state } from '../core/state.js';

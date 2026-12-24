@@ -8,10 +8,9 @@ import { TOYS } from '../data/toys.js';
 import { TURN, HOME, BAKER, JOB_TEXT as T } from '../data/presentJob.js';
 import { partyScenes } from '../ui/visitorTalk.js';
 import { addNote } from '../ui/notes.js';
-import { toast } from '../ui/toast.js';
+import { news } from '../ui/toast.js';
 
 const TREE = { room: 'lounge', slot: 'tree', id: 'tree_christmas' };
-const later = (text, ms) => setTimeout(() => toast(text, 3200), ms);
 const ownToy = () => (TOYS[state.lara.favToy] || TOYS[state.bag.toys.find((id) => TOYS[id])] || TOYS.bunny).img;
 
 /** The job's marks in this place: { key: { at, go, icon, auto } }. */
@@ -31,8 +30,8 @@ export async function playTake(ms, id, spot = null) {
   await ms.stage(`job:${id}`, { who: id, steps: presentJob.steps(id, ms.room.place, spot) }, async () => {
     const r = presentJob.take(id);
     if (!r) return;
-    toast(T.taken(r.n, r.of), 2400);
-    if (r.scarf) later(T.scarf, 2600);
+    news(T.taken(r.n, r.of), 2400);
+    if (r.scarf) news(T.scarf, 3200);
     ms.clearLayer();   // a card reveal needs the screen to itself
     await partyScenes(r.scenes);
   });
@@ -44,7 +43,7 @@ export async function playTurn(ms) {
   await ms.stage('job:turn', { who: 'grinch', steps: presentJob.turnSteps() }, () => {
     presentJob.turn();
     addNote(T.icon, TURN.note);
-    toast(TURN.toast, 3200);
+    news(TURN.toast, 3200);
   });
 }
 
@@ -55,8 +54,8 @@ export async function playHome(ms) {
     const { waved } = presentJob.crowd(), r = presentJob.finish(), on = seasons.active('christmas');
     decor.choose(TREE.room, TREE.slot, TREE.id);
     addNote('🎄', HOME.note(waved.join(', ').replace(/, ([^,]*)$/, ' and $1')));
-    toast(T.done(r.coins), 3200);
-    later(on ? T.tree : T.treeLater, 3400);
+    news(T.done(r.coins), 3200);
+    news(on ? T.tree : T.treeLater, 3200);
     ms.clearLayer();
     await partyScenes(r.scenes);
   });

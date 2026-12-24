@@ -27,7 +27,7 @@ import { openBattle, openLesson } from './duelMenu.js';
 import { openJournal } from './journal.js';
 import { openReel } from './reel.js';
 import { addNote } from './notes.js';
-import { toast } from './toast.js';
+import { news } from './toast.js';
 
 const HOLD = { talk: true };   // brain plan owner while talking
 const PARCEL_AFTER = 4200;     // ms after the room is up: the welcome comes first
@@ -38,7 +38,7 @@ export function initVisitorTalk() {
   bus.on('meeting:done', ({ note }) => { if (note) addNote('✨', note); });
   bus.on('presents:owed', (list) => {
     addNote('💝', PRESENT_TEXT.parcel(list.map((p) => p.name)));
-    const off = bus.on('room:ready', () => { off(); setTimeout(() => toast(PRESENT_TEXT.parcelToast(list.length), 3400), PARCEL_AFTER); });
+    const off = bus.on('room:ready', () => { off(); setTimeout(() => news(PRESENT_TEXT.parcelToast(list.length), 3400), PARCEL_AFTER); });
   });
   bus.on('friend:heart', ({ id, hearts }) => addNote('💗', `${VISITORS[id].name} and Lara: ${hearts} heart${hearts === 1 ? '' : 's'} of friendship!`));
 }
@@ -57,7 +57,7 @@ async function sayScenes(id, list, finds) {
     await say(s.lines, MOODS.heart);
     setHearts(friends.hearts(id), FRIENDSHIP.max);
     finds.push(...s.finds);
-    if (s.present) toast(PRESENT_TEXT.told(presents.item(s.present)), 2800);
+    if (s.present) news(PRESENT_TEXT.told(presents.item(s.present)), 2800);
   }
 }
 
@@ -84,7 +84,7 @@ export async function handIn(id, before) {
   room?.visitors.pose(id, 'done', 2200);
   const r = friends.complete(id);
   await say(r.lines, MOODS.done);
-  if (r.rewardText) toast(`📜 ${title} done! ${r.rewardText}`, 2800);
+  if (r.rewardText) news(`📜 ${title} done! ${r.rewardText}`, 2800);
   addNote('📜', `${v.name}'s quest "${title}" is done. ${r.rewardText}`);
   setHearts(friends.hearts(id), FRIENDSHIP.max);
   room?.visitors.sync();
@@ -223,10 +223,10 @@ async function talk(id, play = false) {
           await say([`(This one is handed in here: ${ROOMS[friends.sceneAt(id)].name}.)`]);
         } else if (qs === 'new') {
           await say(friends.voice(id, q.ask), MOODS.ask);
-          const yes = await choose([{ id: 'yes', label: '✨ Okay!', hot: true }, { id: 'no', label: 'Maybe later' }]);
+          const yes = await choose([{ id: 'no', label: 'Maybe later' }, { id: 'yes', label: '✨ Okay!', hot: true }]);
           if (yes === 'yes') {
             friends.accept(id);
-            toast(`📜 New quest: ${q.title}`, 2200);
+            news(`📜 New quest: ${q.title}`, 2200);
             room?.visitors.sync();
             if (q.need.visit === state.place && room) { closePanel(); await room.meetings.playQuest(id); return; }   // they asked her to come where she already is
           }

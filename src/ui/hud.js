@@ -9,8 +9,10 @@ import { needs } from '../systems/needs.js';
 import { NEEDS, LOW } from '../data/needs.js';
 import { POSES } from '../data/lara.js';
 import { unread } from './notes.js';
+import { CARE_MENU, PLAY } from '../data/careMenu.js';
+import { careGo } from './care.js';
 import { openJournal } from './journal.js';
-import { toast } from './toast.js';
+import { news } from './toast.js';
 
 const C = 2 * Math.PI * 15;    // need ring circumference
 const MC = 2 * Math.PI * 29;   // mood ring circumference
@@ -37,13 +39,15 @@ export function initHud() {
     <div class="needs-card" id="needsCard">
       <div class="who"><b>${state.lara.name}</b> <span id="moodWord"></span><span id="chips"></span></div>
       <div class="needs">${Object.keys(NEEDS).map((k) => `<div class="cell">${ring(k)}<small data-v="${k}"></small></div>`).join('')}</div>
-      <p class="say" id="needSay">Tap a ring to see what helps.</p>
+      <div class="help"><p class="say" id="needSay"></p><button class="go" id="needGo" hidden></button></div>
     </div>
     <div class="tip" id="tip"></div>`;
 
   $('portrait').addEventListener('click', () => toggleCard());
   $('lows').addEventListener('click', (e) => { const b = e.target.closest('[data-need]'); if (b) toggleCard(b.dataset.need, true); });
-  $('needsCard').addEventListener('click', (e) => { const b = e.target.closest('[data-need]'); if (b) explain(b.dataset.need); });
+  $('needsCard').addEventListener('click', (e) => { const b = e.target.closest('[data-need]'); if (b) explain(b.dataset.need); else if (e.target === $('needsCard')) toggleCard(null, false); });
+  $('needGo').addEventListener('click', () => { toggleCard(null, false); careGo($('needGo').dataset.go); });
+  bus.on('sheet:opened', () => toggleCard(null, false));
   $('sunPill').addEventListener('click', () => showTip(`Day ${state.clock.day} · ${clock.time()} · ${clock.phase().label}${clock.fast ? ' · ⏩ fast' : ''}`));
   $('journalBtn').addEventListener('click', () => openJournal(unread() ? 'diary' : null));
   document.addEventListener('pointerdown', (e) => { if (cardOpen() && !e.target.closest('#needsCard, #portrait, #lows')) toggleCard(null, false); }, true);
@@ -64,16 +68,20 @@ let cardTimer;
 /** Open or close the card with all her needs (key = a need to explain right away). */
 function toggleCard(key = null, open = !cardOpen()) {
   $('needsCard').classList.toggle('open', open);
+  if (open) $('needsCard').dataset.back = ''; else delete $('needsCard').dataset.back;   // the phone's back button closes it
   clearTimeout(cardTimer);
   if (!open) return;
   lastDraw = 0; renderNeeds();
-  if (key) explain(key); else $('needSay').textContent = 'Tap a ring to see what helps.';
+  if (key) explain(key); else { $('needSay').textContent = 'Tap a ring to see what helps.'; $('needGo').hidden = true; }
   cardTimer = setTimeout(() => toggleCard(null, false), CARD_MS);
 }
 
 function explain(key) {
   const def = NEEDS[key];
   $('needSay').textContent = `${def.icon} ${def.label} ${Math.round(state.lara.needs[key])}% · ${def.comes}`;
+  const help = def.help === 'toys' ? PLAY : CARE_MENU[def.help];
+  $('needGo').hidden = !help;
+  if (help) { $('needGo').textContent = `${help.icon} ${help.label}`; $('needGo').dataset.go = def.help; }
   for (const b of document.querySelectorAll('#needsCard .need')) b.classList.toggle('on', b.dataset.need === key);
   clearTimeout(cardTimer);
   cardTimer = setTimeout(() => toggleCard(null, false), CARD_MS);
@@ -86,7 +94,7 @@ function coinPop({ change, why }) {
   pop.textContent = change > 0 ? `+${change}` : `${change}`;
   pop.className = change > 0 ? 'up' : 'down';
   pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop');
-  if (why) toast(`${why} · +${change} 🪙`, 2800);
+  if (why) news(`${why} · +${change} 🪙`, 2800);
 }
 
 let tipTimer;

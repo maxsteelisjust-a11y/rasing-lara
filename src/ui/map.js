@@ -13,7 +13,7 @@ import { whereabouts } from '../systems/whereabouts.js';
 import { help } from '../systems/help.js';
 import { VISITORS } from '../data/visitors.js';
 import { openSheet } from './sheet.js';
-import { toast } from './toast.js';
+import { toast, news } from './toast.js';
 import { addNote } from './notes.js';
 
 export function initMap() {
@@ -24,7 +24,7 @@ export function initMap() {
       if (!text || state.unlocked.rooms.includes(id) || !places.open(id)) continue;
       state.unlocked.rooms.push(id);
       addNote(r.icon, text);
-      setTimeout(() => toast(text, 3600), 3200);
+      news(text, 3600);
       bus.emit('save:now');
     }
   };
@@ -33,7 +33,7 @@ export function initMap() {
   bus.on('quest:accepted', appear);   // an invitation
   bus.on('clock:newDay', appear);
   appear();   // the day may have turned while the game was closed
-  bus.on('place:changed', (place) => { const r = ROOMS[place]; if (r) setTimeout(() => toast(`${r.icon || '🏠'} ${r.name}`, 1400), 450); });
+  bus.on('place:changed', (place) => { const r = ROOMS[place]; if (r) setTimeout(() => news(`${r.icon || '🏠'} ${r.name}`, 1400, { fresh: 1200 }), 450); });
 }
 
 /** A small face for everybody who is in one of these places right now, with a "!" when they have something to ask or to finish. */

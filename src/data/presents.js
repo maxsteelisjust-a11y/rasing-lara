@@ -35,9 +35,9 @@ export const PRESENTS = {
 };
 
 export const PRESENT_TEXT = {
-  where: { furniture: 'It’s waiting in Decorate: pick a corner 💝', accessories: 'It’s in Dress Lara, under Head 🎀' },
-  told: (p) => `💝 ${p.name}: ${p.bag === 'furniture' ? 'in Decorate' : 'in Dress Lara'}`,
+  where: { furniture: 'It’s waiting in Decorate: pick a corner 💝', accessories: 'It’s in Dress up, under Head 🎀' },
+  told: (p) => `💝 ${p.name}: ${p.bag === 'furniture' ? 'in Decorate' : 'in Dress up'}`,
   // One message for a save whose friends owed her presents already.
-  parcel: (names) => `Her friends left ${names.length === 1 ? 'a present' : `${names.length} presents`} by the door: ${names.join(', ')}. House pieces are in Decorate (the corners), costumes in Dress Lara (Head).`,
+  parcel: (names) => `Her friends left ${names.length === 1 ? 'a present' : `${names.length} presents`} by the door: ${names.join(', ')}. House pieces are in Decorate (the corners), costumes in Dress up (Head).`,
   parcelToast: (n) => `💝 ${n === 1 ? 'A present' : `${n} presents`} from her friends! The Diary knows more`,
 };

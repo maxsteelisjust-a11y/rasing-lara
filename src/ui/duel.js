@@ -46,7 +46,7 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
   const talk = makeTalk(el, { voice, name: foe.name, head, pal, lesson, redraw: () => { if (!closed) draw(); } });
   el.classList.remove('late');
   el.innerHTML = `
-    <header><div class="du-hero" data-spot="1-${HERO}"></div><span class="du-foe"></span><button class="du-hint" data-hint>${pic('hint')} Hint</button><button class="x" data-x aria-label="Run along">✕</button></header>
+    <header><div class="du-hero" data-spot="1-${HERO}"></div><span class="du-foe"></span><button class="du-hint" data-hint>${pic('hint')} Hint</button><button class="x" data-back data-x aria-label="Run along">✕</button></header>
     <div class="du-board">${[1, 0].map((s) => `<div class="du-row s${s}">${Array.from({ length: RULES.lanes }, (_, l) => `<div class="du-lane" data-spot="${s}-${l}"><div class="du-in"></div></div>`).join('')}</div>`).join(`<div class="du-midrow${rule ? ' ruled' : ''}">${rule ? `<button class="du-rule" data-rule aria-label="${rule.name}">${rule.icon}</button>` : ''}<p class="du-mid"></p><button class="du-trick" data-trick hidden></button></div>`)}</div>
     <div class="du-me"><div class="du-hero" data-spot="0-${HERO}"></div><div class="du-stars"></div><button class="du-power" data-power></button><button class="du-end" data-end></button></div>
     <p class="du-info"></p><div class="du-hand"></div>`;

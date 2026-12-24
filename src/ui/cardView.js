@@ -31,8 +31,9 @@ export function cardHtml(id, { mini = false, locked = false, back = false, now =
 export function openCard(id, { foot = null, note = '', ...opts } = {}) {
   const el = document.createElement('div');
   el.className = 'card-view';
+  el.dataset.back = '';
   el.innerHTML = `<div class="holder">${cardHtml(id, opts)}</div>${note ? `<div class="told">${note}</div>` : ''}${foot ? `<button class="foot">${foot.text}</button>` : ''}`;
-  el.addEventListener('click', (e) => { if (e.target.closest('.foot')) foot.act(); el.classList.add('out'); setTimeout(() => el.remove(), 220); });
+  el.addEventListener('click', (e) => { if (el.classList.contains('out')) return; if (e.target.closest('.foot')) foot.act(); el.classList.add('out'); setTimeout(() => el.remove(), 220); });
   document.getElementById('app').appendChild(el);
 }
 

@@ -62,7 +62,7 @@ class Shift {
       .map((id) => `<button data-piece="${id}" aria-label="${this.pieces[id].name}">${pic(this.pieces[id].img)}</button>`).join('');
     this.el = document.createElement('div');
     this.el.className = 'shift';
-    this.el.innerHTML = `<header><div class="queue">${this.plan.customers.map(() => '<i></i>').join('')}</div><b class="till">🪙 <span>0</span></b><button class="x" aria-label="Close early">✕</button></header>
+    this.el.innerHTML = `<header><div class="queue">${this.plan.customers.map(() => '<i></i>').join('')}</div><b class="till">🪙 <span>0</span></b><button class="x" data-back aria-label="Close early">✕</button></header>
       <button class="order" hidden></button><button class="ticket" hidden aria-label="Look at the order again">🧾</button><p class="line" hidden></p>
       <section class="shelf"><div class="row">${shelf(['base'])}</div><div class="row">${shelf(['topping', 'extra'])}</div><div class="acts"><button class="touch" disabled>…</button><button class="bell" disabled>${pic('items/service_bell')}</button></div></section>
       <div class="night" hidden></div>`;
@@ -108,7 +108,7 @@ class Shift {
     if (this.$('.leave')) return;
     const box = document.createElement('div');
     box.className = 'leave';
-    box.innerHTML = `<p>${this.served.length ? 'Close early? Everyone served so far still pays.' : 'Close already? Nobody has been served, so no shift is used up.'}</p><button data-yes>Close the shop</button><button class="hot">${this.job.def.text.keep}</button>`;
+    box.innerHTML = `<p>${this.served.length ? 'Close early? Everyone served so far still pays.' : 'Close already? Nobody has been served, so no shift is used up.'}</p><button class="hot" data-back>${this.job.def.text.keep}</button><button data-yes>Close the shop</button>`;
     box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; box.remove(); if ('yes' in b.dataset) this.stop(); });
     this.el.append(box);
   }

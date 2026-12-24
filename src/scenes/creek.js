@@ -48,7 +48,7 @@ export class Creek {
     if (state.skillHint || this.room.leaving) return;
     state.skillHint = true;
     const text = this.open() ? this.stones.text.ready : this.stones.text.hint;
-    toast(text, 6000, true);
+    toast(text, 6000);
     addNote('🌟', text.replace(/^🌟 /, ''));
     bus.emit('save:now');
   }
