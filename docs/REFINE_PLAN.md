@@ -87,7 +87,8 @@ No ages and no new size: growing up stays parked.
 - **Keepsakes:** three small, silly things from each friend, found where that friend lives or stands, by sniffing or digging. Shown on the lounge's small right shelf (above the binder, kept empty for them), each with a one-line story in their voice. Needs art: do the list with Astra first.
 - **Dig spots** in more places than the park (circus grass, academy garden), each with its own finds.
 - **New games earn their furniture** instead of owning it. Existing saves keep it all.
-- Then, on its own: the **meadow** and the Track lesson.
+- **No meadow (owner, 24 Dec 2026).** Track is taught on the park mat like the other lessons, and she follows scents in the places we already have (park, town, circus, friends' places) to find the keepsakes.
+  To move when this is built: Gojo's first meeting (now the locked meadow gate), the lilac moon rug (`explore: 'meadow'`, make it a tracking prize), the park's Meadow sign and the Journal hint. Existing saves lose nothing.
 
 ## 7. Order
 1 and 1b (done) → 2 the house (lounge done, then the other rooms) → 3 friends visiting → 4 tricks and habits → 5 keepsakes, last. A play test on the real phone goes in as soon as the owner has time; its fixes come before the next step.
