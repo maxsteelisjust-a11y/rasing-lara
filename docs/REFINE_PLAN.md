@@ -238,7 +238,7 @@ Voice: CHARACTERS.md section 2. Creepy and funny, nothing about bodies.
 Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears, grey muzzle, a white patch on his chest. In the game he lives with Lara. Art: `assets/incoming/odin/`. Built together with section 5, because he uses the same kind of behaviour.
 
 **What he is:** company, an extra. No needs, hearts, quests, coins, battles or chores, and nothing depends on him. He is never sick, sad, lost or in trouble, and nobody is mean to him. He is a real dog: he never talks, not even in thoughts. What he does is told by his pose and now and then a small sign (💤, ❓, ❤️).
-**Who he is:** small, serious, unimpressed, very loyal. The joke is always his straight face.
+**Who he is (from the owner):** he loves to wander about, he is mischievous, and he begs for food. Small, serious, very loyal, and funny: he does the silliest things with a completely straight face.
 
 **Where:** bedroom, lounge, kitchen and bathroom. He lives there from the start, also in old saves. He is in one room at a time and wanders by himself, so you find him somewhere. Now and then you see him walk in or out through a door, and sometimes he trots after Lara a few seconds after she changed rooms. He goes nowhere else.
 
@@ -247,6 +247,16 @@ Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears
 - Steals Lara's bed. She looks at him, looks at Daddy, then lies down beside him. He never keeps her from sleeping: when she really goes to bed he makes room or lies on the floor next to it.
 - Some nights he sleeps beside her.
 - Kitchen: when Daddy cooks or Lara eats he sits and begs. Daddy may give him a bite (free, once a game day). He never eats from her bowls.
+- **Mischief, his speciality** (one now and then, a surprise, never the same one twice in a row, all of it harmless and put right by itself or with one tap):
+  - walks through the room with something that isn't his (a sock, a slipper, the cooking spoon, Lara's treat) and, when seen, sits down on it: ❓
+  - the cookie jar moves a little. Odin sits next to it and looks at the wall
+  - lies on exactly the thing you wanted to look at, for three seconds, then sighs and goes
+  - hides one of Lara's toys in her bed and watches her search. It is behind him
+  - steals the spot on the sofa the second Lara gets up
+  - walks in, looks at everybody, walks out again. No reason
+  - Lara does a trick, he does it too, badly, and expects the same treat
+  - caught: head tilt, very innocent. It works every time
+- **Begging gets better the longer it goes on:** sits, moves one step closer, sits up on his back legs, big eyes, falls over sideways. After his bite he acts as if he had never been fed. He also begs from friends who visit (SMG4 gives in, Jax pretends not to see him, the Grinch hides his onion).
 - Plays: zoomies, a play bow and a chase with Lara, tug, or he trots off with one of her toys and she gets it back.
 - Bathroom: sits and watches Lara in the bath. Leaves at once when it could be his turn.
 - Waits by the door when Lara has been out, and is glad when she is back.
@@ -259,7 +269,7 @@ Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears
 **So that he never gets in the way**
 - Lara always comes first: never in front of her, a door, her bowls, the fridge, bed, bath, toilet or anything that can be tapped. When Lara or a friend needs the spot, he gets up and goes.
 - He keeps out of minigames, potty trips, big scenes, movie night seats and visits that need the room.
-- One thing at a time, with long quiet stretches: mostly he sits, sleeps or walks. Not a show.
+- One thing at a time, with quiet stretches in between: mostly he wanders, sits or sleeps, and a joke is a surprise. Use props the game already has; if a picture for a joke is missing, leave that joke out.
 - Light on the Wave 10: one small figure, his pictures loaded once.
 - Sound: use what is there, very little, quieter than Lara. No new files.
 - Settings: "Odin at home", on by default.
