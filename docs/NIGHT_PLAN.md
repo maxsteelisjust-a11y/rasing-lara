@@ -128,5 +128,8 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 8: a finished quest that ends in a little scene is only handed in where that scene plays. The talk and the Friends page now say where. Pierrot has one new mimed line for when his tart is served but others are around.
 - Part 8: Pierrot's goose card is a legendary, so a save that already has one gets no second one. That was so before and stays.
 
+### Second run: the cards (REFINE_PLAN §8), then parts 9 to 13
+- The version before this run is commit **112c9d2**.
+
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.
