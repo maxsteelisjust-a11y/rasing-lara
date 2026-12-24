@@ -1,6 +1,6 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting for Claude right now:** `cards_set_2/` (nine card pictures) and `circus_residents/` (the Jester and the Ticket Master), both owner-approved, READMEs included.
+**Waiting for Claude right now:** `cards_set_2/` (nine card pictures) and `circus_residents/` (the Jester and the Ticket Master) and `final_set/` (burrow, training ring, keepsakes, trophies, app icon), all owner-approved, READMEs included.
 
 **Processed 24 Dec 2026 (Claude):** `bedroom_revamp/` and `bathroom_revamp/` → `rooms/bedroom_day|night`, `rooms/bathroom_day|night`, copied as they were. The tub's foam (`furniture/bathroom_tub_foam_day|night`) is drawn by code. Sources removed.
 
