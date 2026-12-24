@@ -150,3 +150,14 @@ Calls Lara "little act", Daddy "handler", people in general "strays". Pierrot is
 - Pierrot, when she sits by the Ticket Master: "*sits down between you. There was no room. There is now* ♥"
 - Pierrot, with his own ticket: "*holds up a home-made ticket: a star and a clown* 🎫 ♥" Ticket Master: "He coloured outside the lines. ...I'll allow it."
 - Jester: "My clown is jealous." Pierrot: "*shakes his head for far too long* 🙅" Jester: "Adorable. Dock his pay." Ticket Master: "He isn't paid, sir." Jester: "Then pay him. Then dock it."
+
+### More, for a fuller pool (24 Dec 2026)
+- **Jester, morning, counting money:** "Forty-one, forty-two... Speak and I start again." · "Lara may stay. She can't count. I checked." · "We are rich in applause. That's the bad news."
+- **Jester, before Pierrot's puppet story:** "I tell it better. Go on, though." · "If I'm in it, make me taller."
+- **Jester, after it:** "I'm taller than that." · "The goose was miscast. The rest was... fine."
+- **Jester, after the story:** "My clowns, plural." · "He bowed first. I won." · "She has a poster. I have a bill for a poster." · "Come in. Sit. I kept... the floor. For her."
+- **Ticket Master, at work:** "One moment, miss. This ticket is still drying." · "I've wiped the rope. You may be proud of it." · "The lion wants a refund. The lion works here."
+- **Ticket Master, punching:** "Punch four. A good one. Slightly left." · "Ten, miss. A full card. I'll allow myself a smile. There." 
+- **Ticket Master, to Jax without a ticket:** "Name?" Jax: "You know my name." Ticket Master: "Then you know the answer."
+- **Ticket Master, after the story:** "Two seats, front row. Permanently. I used the good ink." · "The poster is straight. I check it hourly." · "He spoke, miss. I wrote down every word. It didn't take long. I read it often."
+
