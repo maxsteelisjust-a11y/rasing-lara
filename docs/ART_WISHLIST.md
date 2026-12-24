@@ -2,7 +2,7 @@
 Format: - [ ] what (count, notes) — needed for (roadmap step)
 
 ## Needed soon (care loop, house)
-- [ ] Later, in this order (docs/REFINE_PLAN.md §7): 4 small Card Cup trophies (like the lounge trophies, 256x256: Paper, Ribbon, Lantern, Moonlit; the game now uses the star cup in other colours, `items/trophy_card_*`); keepsakes, three small silly things per friend (list first); the inside of Mahito's burrow (1080x2400, cosy and a little weird).
+- [x] STAGED (24 Dec 2026, owner-approved) in `assets/incoming/final_set/`: 4 Card Cup trophies, 8 keepsakes (one per friend, not three), Mahito's burrow inside and outside, training ring, app icon.
 - [x] Bedroom and bathroom revamps, day/night (24 Dec 2026). PROCESSED, both in the game.
 - [ ] After the bedroom and bathroom (24 Dec 2026, optional, nothing is waiting): (1) Lara sitting on the toilet, front view, about her normal sitting size; she uses her usual sitting picture for now (details further down). (2) Bath foam heap for the new painted tub, transparent, about 800 px wide; Code's own drawn foam stands in.
 - [x] Kitchen revamp day/night (owner approved 24 Dec 2026): full-width painted fitted kitchen furniture, cosy lights and large window without archways. 2 × 1080×2400 WebPs. PROCESSED (Claude, 24 Dec 2026), in the game.
@@ -198,7 +198,7 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 - [x] **Lounge repaint** (day + night with the furniture painted in, and Vox's TV screen) — OWNER APPROVED (Astra, 23 Dec 2026) — **PROCESSED (Claude, 23 Dec 2026), in the game.** It replaces the loose sofa, TV and shelf binder; those pictures are gone.
 - [x] **Small lounge trophies** — OWNER APPROVED + SOURCE STAGED (Astra, 23 Dec 2026): 7 separate transparent 256×256 WebPs (Manners, Come, Jump, Dig cups; Ticket, Big Top, Starlit Gala medals) in `assets/incoming/lounge_trophies/`. PROCESSED (Claude, 24 Dec 2026): `items/trophy_*`.
 - [x] **Next room repaints** (Refine step 2): bathroom and bedroom, day + night. IN GAME 24 Dec 2026.
-- [ ] LATER (Refine step 5): **keepsakes**, three small silly things per friend for the lounge's little right shelf, about a fifth of Lara's height. Make the list with the owner first.
+- [x] SUPERSEDED (one per friend, staged 24 Dec 2026): **keepsakes**, three small silly things per friend for the lounge's little right shelf, about a fifth of Lara's height. Make the list with the owner first.
 - [x] **The snowy mountain (REFINE_PLAN step 1b):** 2 backgrounds, 1080×2400: the snowy ledge and the Grinch's den — OWNER APPROVED + SOURCE STAGED (Astra, 23 Dec 2026) in `assets/incoming/christmas_mountain/`; Claude to process. — **PROCESSED (Claude, 23 Dec 2026), in the game.**
 - [x] **The Grinch's handmade gift** (his 8-heart scene): lumpy knitted hat/bowl, one hole, 256×169 transparent, about half as wide as Lara — OWNER APPROVED + SOURCE STAGED (Astra, 23 Dec 2026) in `assets/incoming/christmas_mountain/handmade_hat.webp`; replaces `items/handmade_hat` stand-in when Claude processes. — **PROCESSED (Claude, 23 Dec 2026), in the game.**
 **Visitor costumes (7 pieces, one per visitor):** jester hat, bunny ears, ribbon, patch bow, TV-glow headset, star hat, blue cap. Same format and head anchor as existing accessories. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/costume_*.webp` — PROCESSED (Claude, 23 Dec 2026)

@@ -99,7 +99,7 @@ No ages and no new size: growing up stays parked.
 5. Sound: the owner is choosing the sounds; Code gets the files.
 6. Tracking and keepsakes (section 6). Tricks and habits (section 5).
 6b. The Jester and the Ticket Master (section 9), right after the second set of cards.
-7. Mahito's burrow gets an inside (one background, needs art) and Jax gets one more quest (he has three, the others four or five).
+7. The new park, Mahito's burrow and one more quest for Jax (section 10). The art is there. Do this before tracking (6), because tracking uses the park.
 8. Last fixes from real phones, then the Android APK.
 
 **Dropped or parked:** the meadow and all trails (woods, lake, hills) are dropped, so are wild battles on trails. Egg and growing up, the garden, sickness and the merge minigame are parked: don't build them.
@@ -155,3 +155,20 @@ Two circus residents who give the circus a boss, a gatekeeper and a story, and m
 **After the story:** the Jester calls Pierrot "my clowns, plural", Pierrot is only a little jealous, and there are a few new lines.
 
 **Tone:** funny first, a little creepy, warm underneath. Crude humour and a rare swear for the Jester are fine. Nothing sexual or romantic, no blood, nobody is hurt or shut in, nothing from the original's plot.
+
+## 10. The park and Mahito's burrow (owner, 24 Dec 2026)
+Art and positions: `assets/incoming/final_set/README.md`.
+
+**The park.** The training ring replaces the loose hurdle, cones and mat; the new front door replaces the old burrow, at the right by the cherry tree. Tapping the ring or its mat opens the lessons as before, and Lara sits on the mat for them. She walks round the ring's pieces, never through them, and is behind what stands in front of her. The hurdle and cones still exist for lessons and minigames. If a player bought or chose other training pieces, nothing is lost (coins back for what has no use any more).
+Move everything that stood there: friends' walks, digs, ducks, picnic, scenes, quests, favourite spots, signs. The middle and front of the lawn stay open. At night both pieces are tinted to match the lawn (the ring's grass must not look brown), the mushrooms and the tunnel glow.
+The three spots nobody used until now: once in a while Lara trots through the tunnel by herself, or a friend stands at the ring and has an opinion.
+
+**Mahito's burrow** is a place like Gojo's academy: tap the door in the park (and the Map). It opens at 4 hearts with him, with a small invitation, so he isn't the friend with the locked door for long; until then the curtain is shut and he calls something rude through it. Nothing about his prank story or his hearts changes. He is home for a good part of every day in his timetable, and there is a note on the door when he isn't.
+Things to tap, each with two or three lines: the armchair (Lara sinks in, only the ears show), the duck teapot (it quacks, tea comes out of the wrong end), the sock bunny (it has hopped one shelf further when you look back), the clock teddy (it always says it is time for cuddles), the crooked lamp (bends towards Lara), the strings (tap one and Lara lifts the wrong paw).
+The floor is the lounge's floor, on purpose. Mahito: "Like it? It's yours. I copied it while you slept." His own game (Follow the string) can be played here too.
+Voice: CHARACTERS.md section 2. Creepy and funny, nothing about bodies.
+
+**Jax gets one more quest** (he has three, the others four or five): short, rude and secretly kind, at the end of his chain, with places and pictures we have.
+
+**The Card Cup trophies** are swapped for the new ones. **Keepsakes** wait for tracking (section 6): one per friend, eight in all, each with one short funny line about where it came from.
+

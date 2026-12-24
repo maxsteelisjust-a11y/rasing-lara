@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude (director chat) · The last art set, staged
+Did: `assets/incoming/final_set/`: Mahito's burrow inside (day and night, lined up) and outside, one training ring for the park, 8 keepsakes, 4 Card Cup trophies, the app icon. What to build is REFINE_PLAN section 10. No game code changed.
+For Claude: keepsakes wait for tracking, the app icon for the APK. Everything on the art must-have list is done.
+
 ## 2026-12-24 · Claude (director chat) · The Jester and the Ticket Master, staged
 Did: 14 poses and 10 faces in `assets/incoming/circus_residents/`, their personalities in CHARACTERS.md (sections 10, 11 and "Pierrot, jealous"), and what to build plus a story in four scenes in REFINE_PLAN section 9. The owner approved the art and asked for the story. No game code changed.
 For Claude: residents, not friends. A task of its own, after the second set of cards.
