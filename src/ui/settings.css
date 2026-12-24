@@ -1,0 +1,44 @@
+/* The Settings page (ui/settings.js), the small card that asks (ui/ask.js), and what "Bigger text" and "Less effects" change (core/settings.js puts the classes on the page). */
+.setgroup{background:#fffdf8;border:2px solid #f6dbe8;border-radius:18px;padding:4px 12px 8px;margin:0 0 10px}
+.setgroup h3{margin:8px 0 4px}
+.setgroup .info{font-size:13px;margin:0 0 4px}
+.setgroup .row-btn,.setgroup .row-toggle,.setgroup .row-range{border-top:1px dashed #f3cfe0;padding:9px 0;font-size:14px}
+.setgroup h3+.row-btn,.setgroup>.row-btn:first-child{border-top:0}
+.row-btn>span,.row-toggle>span{flex:1;min-width:0;line-height:1.3}
+.setgroup .row-btn button{min-height:44px}
+.row-btn button.danger,.ask-card .danger{background:#ffd9df;color:#a3304d}
+.row-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer}
+.row-toggle small{display:block;font-size:12px;opacity:.75}
+.row-toggle input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:52px;height:30px;margin:0;border-radius:16px;background:#e6d3de;transition:background .2s}
+.row-toggle input::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #6b2f5555;transition:transform .2s}
+.row-toggle input:checked{background:var(--rose)}.row-toggle input:checked::after{transform:translateX(22px)}
+.row-range p{display:flex;justify-content:space-between;gap:10px;margin:0}
+.row-range b{font-size:13px}.row-range .ends{margin-top:-2px}.row-range small{font-size:12px;opacity:.75}
+.row-range input{appearance:none;-webkit-appearance:none;width:100%;margin:0;height:36px;background:none}
+.row-range input::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--rose) var(--at,50%),#ecd9e4 var(--at,50%))}
+.row-range input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:5px solid var(--rose);box-shadow:0 1px 5px #6b2f5555}
+.rowname{margin:4px 0 8px;font-size:14px}
+.setgroup .seg{padding-bottom:4px}.setgroup .seg button{min-height:48px}.setgroup .seg small{font-size:12px}
+details.setgroup summary{font:700 15px Georgia,serif;min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none}
+details.setgroup summary::after{content:'▾';margin-left:auto;font-size:18px}details.setgroup[open] summary::after{content:'▴'}
+.ver{font-size:12px;opacity:.6;text-align:center;margin:6px 0}
+
+.ask-card{position:absolute;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;padding:16px;background:#4a2a5566;animation:fadein .18s ease-out}
+.ask-card section{width:min(100%,380px);max-height:100%;overflow-y:auto;background:#fff8f3;border:3px solid #8e4a6f;box-shadow:0 0 0 3px #f6dbe8 inset,0 8px 24px #6b2f5555;border-radius:22px;padding:14px 16px 16px;user-select:text;-webkit-user-select:text}
+.ask-card h2{margin:0 0 6px;font:700 19px Georgia,serif}
+.ask-card p{margin:0 0 10px;font-size:15px;line-height:1.4}
+.ask-card .done{font-weight:700;overflow-wrap:anywhere}
+.ask-card textarea{display:block;width:100%;height:84px;margin:0 0 10px;resize:none;border:2px solid var(--pink);border-radius:14px;padding:8px 10px;background:#fff;color:inherit;font:16px/1.3 ui-monospace,monospace}
+.ask-card [hidden]{display:none}
+.ask-card .btns{display:flex;flex-wrap:wrap;gap:8px}
+.ask-card .btns button{flex:1 1 40%;min-height:48px;border:2px solid var(--pink);border-radius:16px;background:#fff;font-weight:700;font-size:15px;padding:6px 10px}
+.ask-card .btns .hot{background:var(--rose);border-color:var(--rose);color:#fff}
+.ask-card .btns .danger{border-color:#e99aab;background:#ffd9df}
+
+/* Bigger text: everything one reads grows by a sixth and flows on as before. The game tables (cards, shop counter, minigames) keep their size. */
+.bigtext .sheet .body,.bigtext .sheet header,.bigtext .dialogue .panel,.bigtext .ask-card section,.bigtext #knock,.bigtext #toast,.bigtext .tip,.bigtext .needs-card,.bigtext .digtap .hint{zoom:1.16}
+.bigtext .journal .tabs{zoom:.862}   /* seven tabs still fit */
+
+/* Less effects: no see-through blur, and nothing that moves without end. */
+.lesseffects .topbar,.lesseffects .needs-card,.lesseffects #dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff7fbf2}
+.lesseffects :not(#waiting i),.lesseffects ::before,.lesseffects ::after{animation-iteration-count:1!important}

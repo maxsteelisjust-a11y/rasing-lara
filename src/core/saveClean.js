@@ -6,7 +6,7 @@ import { ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
 import { RECIPES } from '../data/recipes.js';
 import { TOYS } from '../data/toys.js';
-import { ZOOM } from '../data/camera.js';
+import { settings } from './settings.js';
 import { SKILLS } from '../data/skills.js';
 import { CUPS, skillCap } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
@@ -71,7 +71,7 @@ export function sanitize() {
   if (!isObj(state.home)) state.home = {};
   for (const picks of Object.values(state.home)) for (const [slot, id] of Object.entries(picks || {})) if (!FURNITURE[id]) delete picks[slot];
   if (!Number.isFinite(state.clock.minutes)) state.clock.minutes = 480;
-  if (!Number.isFinite(state.settings.zoom)) state.settings.zoom = ZOOM.default;
+  settings.clean();
   if (!Object.hasOwn(MATS, state.settings.duelMat)) state.settings.duelMat = 'quilt';
   if (!isObj(state.cups)) state.cups = {};
   for (const [id, rec] of Object.entries(state.cups)) {

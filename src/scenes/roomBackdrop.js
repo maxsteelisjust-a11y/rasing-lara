@@ -4,6 +4,7 @@
 // its night picture at night, which is already darker, so its light is the tint divided by how much darker
 // the night art is (measured once per room). That way walls, floor, rugs and props always match.
 import { WORLD } from '../data/camera.js';
+import { state } from '../core/state.js';
 import { seasons } from '../systems/seasons.js';
 const GRID = 14;                       // samples per side when measuring the art
 
@@ -112,8 +113,15 @@ export class RoomBackdrop {
     // Lanterns sit on the walls, under furniture and Lara, so their glow never haloes a prop.
     for (const g of this.glows) g.setAlpha(Math.max(0, night - 0.15) * (g.getData('soft') ? 0.45 : 0.85) * (1 - hush));
     for (const b of this.beams) b.setAlpha(Math.max(0, 1 - night * 1.6) * b.getData('a'));
-    if (this.motes) this.motes.frequency = night > 0.6 ? -1 : 800;
-    if (this.petals) this.petals.frequency = night > 0.6 ? -1 : 900;
-    if (this.flies) this.flies.frequency = night > 0.5 ? 350 : -1;
+    this.drift();
+  }
+
+  /** What floats about now. "Less effects" (Settings) leaves only the snow, and half of it. */
+  drift() {
+    const { night } = this, less = state.settings.lessEffects;
+    if (this.motes) this.motes.frequency = less || night > 0.6 ? -1 : 800;
+    if (this.petals) this.petals.frequency = less || night > 0.6 ? -1 : 900;
+    if (this.flies) this.flies.frequency = !less && night > 0.5 ? 350 : -1;
+    if (this.snow) this.snow.frequency = less ? 440 : 220;
   }
 }

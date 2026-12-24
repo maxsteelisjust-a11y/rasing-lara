@@ -4,6 +4,7 @@ import { state } from './core/state.js';
 import { bus } from './core/bus.js';
 import { loadGame, startAutosave, saveGame } from './core/save.js';
 import { clock } from './core/clock.js';
+import { settings } from './core/settings.js';
 import { scenes } from './core/scenes.js';
 import { needs } from './systems/needs.js';
 import { BootScene } from './scenes/Boot.js';
@@ -104,6 +105,7 @@ const game = new Phaser.Game({
     },
   },
 });
+settings.init(game);
 scenes.init(game, roomImages);
 initMinigames(game);
 let resizeTimer;

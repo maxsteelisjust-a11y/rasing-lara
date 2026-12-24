@@ -11,6 +11,7 @@
 @import "./shops.css";
 @import "./reel.css";
 @import "./visits.css";
+@import "./settings.css";
 :root{color-scheme:only light;--dock-h:calc(70px + env(safe-area-inset-bottom));--cream:#fff7fb;--pink:#f7c6dc;--rose:#d9789f;--plum:#7a3b66;--lilac:#c9b3f0;--shadow:0 4px 14px #b0507a33}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:linear-gradient(#fbe4ef,#ead9f5);font:15px/1.25 "Trebuchet MS",system-ui,sans-serif;color:var(--plum);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
@@ -126,16 +127,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg button{flex:1;border:2px solid var(--pink);background:#fff;border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center}
 .seg button small{font-size:10.5px;opacity:.75}
 .seg button.on{background:#fde3ee;border-color:var(--rose)}
-.row-toggle,.row-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:14px}
-.row-toggle small{display:block;font-size:11px;opacity:.7}
-.row-toggle input{width:22px;height:22px;accent-color:var(--rose)}
+.row-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:14px}
 .row-btn button{flex:none;border:0;background:#fde3ee;border-radius:14px;padding:7px 12px;font-weight:700}
-.row-btn button.danger{background:#ffd9df;color:#a3304d}
-.ver{font-size:11px;opacity:.5;text-align:center}
 .sheet h3 .hint{font:400 11px "Trebuchet MS",system-ui,sans-serif;opacity:.65;margin-left:4px}
-.row-range{display:flex;align-items:center;gap:12px;padding:4px 0}
-.row-range input{flex:1;accent-color:var(--rose);height:28px}
-.row-range b{flex:none;min-width:96px;text-align:right;font-size:13px}
 .sheet .hint{margin:0 0 8px;font-size:12px;opacity:.75}
 .grid.toys{grid-template-columns:repeat(3,1fr)}
 .grid.toys .item img{height:56px}

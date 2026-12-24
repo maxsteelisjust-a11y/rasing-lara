@@ -6,7 +6,7 @@ import { TOYS } from '../data/toys.js';
 import { liveIds } from './content.js';
 import { ECONOMY } from '../data/economy.js';
 import { CARD_CUP } from '../data/cardCup.js';
-import { ZOOM } from '../data/camera.js';
+import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
 export const SAVE_VERSION = 51;
@@ -66,8 +66,7 @@ export function freshState() {
     visits: { day: 0, who: asMap(), now: null }, // friends who come to the house (systems/visits.js): game day of the last knock; per friend { asked, seen, n }; the visit going on
     notices: { trick: 0, cup: 0, said: asMap(), last: asMap() }, // what friends notice (systems/notices.js): game day of her last new trick and cup, the line each said last
     clock: { minutes: 8 * 60, day: 1 }, // game minutes since midnight
-    settings: { speed: 10, fullscreen: true, zoom: ZOOM.default, laraSize: null, visitorSize: null, duelMat: 'quilt' }, // duelMat = the card duel's table picture (data/duels.js MATS); speed = game min per real min; fullscreen
-    // on first tap; zoom = share of the room's width on screen (data/camera.js); laraSize = test slider (null = SIZE.base); visitorSize = test slider (null = data/roomFit.js base)
+    settings: { ...NORMAL, duelMat: 'quilt' }, // the Settings page (data/settings.js); duelMat = the card duel's table picture (data/duels.js MATS)
     place: 'bedroom',
     unlocked: { rooms: ['bedroom'] },
     help: { cards: asMap(), poor: asMap(), tips: asMap() }, // how often help was shown (systems/help.js): per minigame move, bad goes in a row per move, per how-to line

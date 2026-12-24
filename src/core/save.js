@@ -9,6 +9,7 @@ import { MIGRATIONS } from './saveSteps.js';
 
 const KEY = 'raisingLara.save';
 const BACKUP = 'raisingLara.backup';
+const SAFETY = 'raisingLara.safety';   // the game that was played before a copy was loaded or a new one begun
 const AUTOSAVE_MS = 10000;
 const MAX_AWAY = DAY; // catch-up never simulates more than one game day
 
@@ -31,16 +32,29 @@ function read(key) {
   catch { return null; }
 }
 
-/** Load the save (or keep a fresh game). Returns what happened while Daddy was away. */
-export function loadGame() {
-  let d = read(KEY) || read(BACKUP);
-  if (!d) return { fresh: true, awayMin: 0 };
+/** Bring a save up to date, repair it and play on with it. */
+function take(d) {
   d.version ||= 1;
   const from = d.version;
   while (d.version < SAVE_VERSION && MIGRATIONS[d.version]) d = MIGRATIONS[d.version](d, from);
   replaceState(merge(freshState(), d));
   state.version = SAVE_VERSION;
   sanitize();
+}
+
+/** Can the game play on with this save? Tried out on the spot; the running game stays as it is. */
+export function playable(d) {
+  const now = { ...state };
+  try { take(structuredClone(d)); return isObj(state.lara.needs) && Number.isFinite(state.clock.day); }
+  catch (e) { console.warn('Not a good save', e); return false; }
+  finally { replaceState(now); }
+}
+
+/** Load the save (or keep a fresh game). Returns what happened while Daddy was away. */
+export function loadGame() {
+  const d = read(KEY) || read(BACKUP);
+  if (!d) return { fresh: true, awayMin: 0 };
+  take(d);
   needs.checkLow(true); // remember needs that were already low, so the bell doesn't repeat itself
   return catchUp((Date.now() - (d.lastSaved || Date.now())) / 60000);
 }
@@ -89,12 +103,21 @@ export function saveGame() {
   }
 }
 
-export function resetGame() {
-  resetting = true;
+/** Another game takes this one's place (null = a new one) and the page starts again. The game of now is kept as the safety copy; without room for that nothing happens and it says false. */
+export function swapGame(next) {
   const ls = storage();
-  ls?.removeItem(KEY); ls?.removeItem(BACKUP);
+  if (!ls) return false;
+  try {
+    const now = JSON.stringify({ ...state, lastSaved: Date.now() });
+    ls.removeItem(BACKUP);   // makes room; the game of now stands under KEY until its copy is safe
+    ls.setItem(SAFETY, now);
+    if (next) ls.setItem(KEY, JSON.stringify({ ...next, lastSaved: Date.now() })); else ls.removeItem(KEY);   // no time went by for her: she is just as she was in the copy
+  } catch (e) { console.warn('No room for a safety copy', e); saveGame(); return false; }
+  resetting = true;
   location.reload();
+  return true;
 }
+export const safetyCopy = () => read(SAFETY);
 
 export function startAutosave() {
   setInterval(saveGame, AUTOSAVE_MS);

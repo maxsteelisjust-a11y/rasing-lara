@@ -1,18 +1,17 @@
-// Settings (a page of the Journal): time speed, zoom slider, Lara and visitor size sliders, full screen,
-// help again, save status, test helpers and start over.
+// Settings (a page of the Journal): draws the rows of data/settings.js and does what their buttons say. What a setting changes: core/settings.js.
 import { state, SAVE_VERSION } from '../core/state.js';
 import { bus } from '../core/bus.js';
-import { clock } from '../core/clock.js';
-import { saveGame, resetGame } from '../core/save.js';
+import { saveGame, safetyCopy, swapGame } from '../core/save.js';
+import { settings } from '../core/settings.js';
+import { about } from '../core/copies.js';
 import { needs } from '../systems/needs.js';
 import { help } from '../systems/help.js';
-import { SPEEDS } from '../data/sky.js';
-import { ZOOM } from '../data/camera.js';
-import { SIZE } from '../data/lara.js';
-import { VISITORS as GUEST } from '../data/roomFit.js';
+import { GROUPS, RANGES, ASK } from '../data/settings.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { liveIds } from '../core/content.js';
 import { closeSheet } from './sheet.js';
+import { ask } from './ask.js';
+import { saveCopy, loadCopy } from './copyCards.js';
 import { startMinigame } from '../minigames/engine.js';
 import { openTestDuel } from './duelMenu.js';
 import { toast } from './toast.js';
@@ -20,89 +19,66 @@ import { fullscreen } from './fullscreen.js';
 
 const ago = (t) => {
   const s = Math.round((Date.now() - t) / 1000);
-  return s < 5 ? 'just now' : s < 60 ? `${s} s ago` : `${Math.round(s / 60)} min ago`;
+  return s < 5 ? 'just now' : s < 60 ? `${s} seconds ago` : `${Math.round(s / 60)} min ago`;
+};
+
+/** What the buttons do. */
+const ACTS = {
+  full: () => fullscreen.toggle(),
+  help() { help.again(); saveGame(); toast('Help will show again 💡'); },
+  saveNow() { toast(saveGame() ? 'Saved 💾' : 'Could not save on this device'); },
+  copy: saveCopy,
+  load: loadCopy,
+  async putBack() {
+    const old = safetyCopy();
+    if (old && await ask({ ...ASK.putBack, text: ASK.putBack.text(about(old), about(state)) }) && !swapGame(old)) toast(ASK.full, 4000, true);
+  },
+  async reset() {
+    if (!await ask({ ...ASK.reset, text: ASK.reset.text(about(state)), danger: true }) || !await ask({ ...ASK.resetSure, danger: true })) return;
+    if (!swapGame(null)) toast(ASK.full, 4000, true);
+  },
+  async normal() { if (await ask(ASK.normal)) { settings.toNormal(); saveGame(); toast('Normal settings are back 🌸'); } },
+  fill() { needs.fillAll(); toast('Lara feels wonderful ✨'); },
+  unlock() { state.bag.accessories = liveIds(ACCESSORIES); saveGame(); toast('Every accessory unlocked 🎀'); },
+  practice() { closeSheet(); startMinigame('practice'); },
+  duel() { closeSheet(); openTestDuel(); },
+};
+
+const ROW = {
+  button: (r) => `<div class="row-btn" data-row="${r.act}"><span${r.live ? ` data-live="${r.live}"` : ''}>${r.text}</span><button data-act="${r.act}"${r.danger ? ' class="danger"' : ''}>${r.button}</button></div>`,
+  switch: (r) => `<label class="row-toggle" data-row="${r.key}"><span>${r.text}<small>${r.note}</small></span><input type="checkbox" data-key="${r.key}"></label>`,
+  slider: (r) => `<div class="row-range" data-row="${r.key}"><p>${r.text}<b data-says="${r.key}"></b></p><input type="range" aria-label="${r.text}" data-key="${r.key}" min="${RANGES[r.key].min}" max="${RANGES[r.key].max}" step="${RANGES[r.key].step}"><p class="ends"><small>${r.low}</small><small>${r.high}</small></p></div>`,
+  choice: (r) => `<p class="rowname">${r.text}</p><div class="seg" data-row="${r.key}">${r.options.map((o) => `<button data-key="${r.key}" data-v="${o.value}"><b>${o.label}</b><small>${o.note}</small></button>`).join('')}</div>`,
+};
+const draw = (g) => {
+  const rows = `${g.info ? `<p class="info">${g.info}</p>` : ''}${g.rows.map((r) => ROW[r.kind](r)).join('')}`;
+  return g.extra ? `<details class="setgroup" data-group="${g.id}"><summary>${g.title}</summary>${rows}<p class="ver">Save version ${SAVE_VERSION}</p></details>` : `<section class="setgroup" data-group="${g.id}">${g.title ? `<h3>${g.title}</h3>` : ''}${rows}</section>`;
 };
 
 /** Fill the Journal's Settings page. Returns a function that stops its clock when the page closes. */
 export function settingsPage(body) {
-  body.innerHTML = `
-    <h3>Time speed</h3>
-    <div class="seg" id="speeds">${SPEEDS.map((s) => `<button data-v="${s.value}"><b>${s.label}</b><small>${s.note}</small></button>`).join('')}</div>
-    <h3>Zoom <small class="hint">close ← → whole room</small></h3>
-    <div class="row-range"><input type="range" id="zoom" min="${ZOOM.min}" max="${ZOOM.max}" step="${ZOOM.step}"><b id="zoomVal"></b></div>
-    <h3>Lara size <small class="hint">testing: tell Claude the number you like</small></h3>
-    <div class="row-range"><input type="range" id="size" min="${SIZE.min}" max="${SIZE.max}" step="${SIZE.step}"><b id="sizeVal"></b></div>
-    <h3>Visitor size (test) <small class="hint">tell Claude the number you like</small></h3>
-    <div class="row-range"><input type="range" id="vsize" min="${GUEST.size.min}" max="${GUEST.size.max}" step="${GUEST.size.step}"><b id="vsizeVal"></b></div>
-    <h3>Screen</h3>
-    <div class="row-btn"><span>Full screen now</span><button id="fsNow">⛶ Full screen</button></div>
-    <label class="row-toggle"><span>Go full screen on first tap <small>when the game opens</small></span><input type="checkbox" id="fsAuto"></label>
-    <h3>Help</h3>
-    <div class="row-btn"><span>Explain the games and tips again</span><button id="help">💡 Show help again</button></div>
-    <h3>Saving</h3>
-    <p class="info">Lara's progress saves by itself every 10 seconds and whenever you leave the game.</p>
-    <div class="row-btn"><span id="saved">Saved</span><button id="saveNow">💾 Save now</button></div>
-    <h3>Test helpers</h3>
-    <div class="row-btn"><span>Fill all of Lara's needs</span><button id="fill">💗 Fill</button></div>
-    <div class="row-btn"><span>Unlock every accessory</span><button id="unlock">🎀 Unlock</button></div>
-    <div class="row-btn"><span>Try every minigame move</span><button id="practice">🎯 Practice</button></div>
-    <div class="row-btn"><span>Card duel, no prizes</span><button id="duel">🃏 Try a duel (test)</button></div>
-    <h3>Start over</h3>
-    <div class="row-btn"><span>Erase the save and begin again</span><button id="reset" class="danger">Start over</button></div>
-    <p class="ver">Save version ${SAVE_VERSION}</p>`;
+  body.innerHTML = GROUPS.map(draw).join('');
+  const all = (sel) => body.querySelectorAll(sel), rows = GROUPS.flatMap((g) => g.rows), safety = safetyCopy();
+  const live = { saved: () => ASK.saved(ago(state.lastSaved)), safety: () => (safety ? ASK.safety(about(safety)) : '') };
+  if (!safety) body.querySelector('[data-row="putBack"]').remove();
+  if (!fullscreen.supported()) for (const row of ['full', 'fullscreen']) body.querySelector(`[data-row="${row}"]`).remove();
   const mark = () => {
-    for (const b of body.querySelectorAll('#speeds button')) b.classList.toggle('on', +b.dataset.v === state.settings.speed);
-    const zoom = state.settings.zoom;
-    if (document.activeElement !== body.querySelector('#zoom')) body.querySelector('#zoom').value = zoom;
-    body.querySelector('#zoomVal').textContent = zoom >= ZOOM.max ? 'whole room' : `${Math.round(zoom * 100)}% of room`;
-    body.querySelector('#fsAuto').checked = state.settings.fullscreen;
-    const size = state.settings.laraSize ?? SIZE.base;
-    body.querySelector('#size').value = size;
-    body.querySelector('#sizeVal').textContent = `${Math.round(size * 100)}%${size === SIZE.base ? ' · default' : ''}`;
-    const vsize = state.settings.visitorSize ?? GUEST.size.base, more = Math.round((vsize - 1) * 100);
-    body.querySelector('#vsize').value = vsize;
-    body.querySelector('#vsizeVal').textContent = `${more ? `+${more}%` : 'original'}${vsize === GUEST.size.base ? ' · default' : ''}`;
-    body.querySelector('#saved').textContent = `Last saved ${ago(state.lastSaved)}`;
+    for (const input of all('input[data-key]')) { if (input.type === 'checkbox') input.checked = settings.get(input.dataset.key); else { input.value = settings.get(input.dataset.key); input.style.setProperty('--at', `${((input.value - input.min) / (input.max - input.min)) * 100}%`); } }
+    for (const b of all('.seg button')) b.classList.toggle('on', +b.dataset.v === settings.get(b.dataset.key));
+    for (const s of all('[data-says]')) { const key = s.dataset.says; s.textContent = rows.find((r) => r.key === key).says(settings.get(key), RANGES[key].own); }
+    for (const s of all('[data-live]')) s.textContent = live[s.dataset.live]();
+    const full = body.querySelector('[data-act="full"]');
+    if (full) full.textContent = fullscreen.active() ? '⛶ Leave full screen' : rows.find((r) => r.act === 'full').button;
   };
-  body.querySelector('#speeds').addEventListener('click', (e) => {
+  body.addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    state.settings.speed = +b.dataset.v; saveGame(); mark();
+    if (b.dataset.v) { settings.set(b.dataset.key, +b.dataset.v); saveGame(); } else if (b.dataset.act) await ACTS[b.dataset.act]();
+    document.activeElement?.blur?.();
+    mark();
   });
-  body.querySelector('#zoom').addEventListener('input', (e) => {
-    state.settings.zoom = +e.target.value; bus.emit('view:zoom'); mark();
-  });
-  body.querySelector('#zoom').addEventListener('change', () => saveGame());
-  body.querySelector('#size').addEventListener('input', (e) => {
-    const v = +e.target.value;
-    state.settings.laraSize = Math.abs(v - SIZE.base) < 0.001 ? null : v;
-    bus.emit('lara:size'); mark();
-  });
-  body.querySelector('#size').addEventListener('change', () => saveGame());
-  body.querySelector('#vsize').addEventListener('input', (e) => {
-    const v = +e.target.value;
-    state.settings.visitorSize = Math.abs(v - GUEST.size.base) < 0.001 ? null : v;
-    bus.emit('visitors:size'); mark();
-  });
-  body.querySelector('#vsize').addEventListener('change', () => saveGame());
-  body.querySelector('#fsNow').addEventListener('click', () => fullscreen.enter());
-  body.querySelector('#fsAuto').addEventListener('change', (e) => { state.settings.fullscreen = e.target.checked; saveGame(); });
-  body.querySelector('#help').addEventListener('click', () => { help.again(); saveGame(); toast('Help will show again 💡'); });
-  body.querySelector('#saveNow').addEventListener('click', () => { toast(saveGame() ? 'Saved 💾' : 'Could not save on this device'); mark(); });
-  body.querySelector('#fill').addEventListener('click', () => { needs.fillAll(); toast('Lara feels wonderful ✨'); });
-  body.querySelector('#unlock').addEventListener('click', () => {
-    state.bag.accessories = liveIds(ACCESSORIES); saveGame(); toast('Every accessory unlocked 🎀');
-  });
-  body.querySelector('#practice').addEventListener('click', () => { closeSheet(); startMinigame('practice'); });
-  body.querySelector('#duel').addEventListener('click', () => { closeSheet(); openTestDuel(); });
-  const reset = body.querySelector('#reset');
-  reset.addEventListener('click', () => {
-    if (reset.dataset.armed) return resetGame();
-    reset.dataset.armed = '1'; reset.textContent = 'Tap again to erase';
-    setTimeout(() => { delete reset.dataset.armed; reset.textContent = 'Start over'; }, 3500);
-  });
+  body.addEventListener('input', (e) => { const { key } = e.target.dataset; if (key) { settings.set(key, e.target.type === 'checkbox' ? e.target.checked : +e.target.value); mark(); } });
+  body.addEventListener('change', (e) => { if (e.target.dataset.key) saveGame(); });
   mark();
-  const tick = setInterval(mark, 1000);
-  return () => clearInterval(tick);
+  const tick = setInterval(mark, 1000), offs = [bus.on('save:done', mark), bus.on('view:resized', mark)];
+  return () => { clearInterval(tick); offs.forEach((off) => off()); };
 }
-
-bus.on('save:done', () => document.getElementById('saved') && (document.getElementById('saved').textContent = 'Last saved just now'));

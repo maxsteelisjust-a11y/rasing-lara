@@ -74,7 +74,7 @@ Start from docs/PLAYTHROUGH.md and measure again with the new clock and timetabl
 - When something opens, tell Daddy once, clearly. Nothing already earned or open is lost.
 - Write the old and new day table in docs/PLAYTHROUGH.md.
 
-### [ ] 10. Settings
+### [x] 10. Settings
 Short, clear, plain words, in groups: Screen, Lara, Help, Save. Test-only settings go under a small "Extras" at the bottom.
 - Every setting works at once, survives a restart and can't break the screen at its lowest or highest value.
 - "Back to normal settings", which never touches progress.
@@ -160,6 +160,11 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 9: things that open are told once, as a message and in the Diary: town, bakery, both shops, dog show, circus acts, puppet stories. Old saves hear nothing about what they already have (save v51).
 - Part 9: a new game no longer owns nine pieces of furniture that were only there for testing: four are sold in the Bow Shop, five are cup prizes. Old saves keep them all.
 - Part 9: money stays within the 15%, except the circus acts' extra per level (8 to 6 coins; the whole show pays at most 11% less).
+- Part 10: the page is data now (`data/settings.js`): Screen, Lara, Help, Save, then "Back to normal settings", and a folded "Extras" with the two size sliders and the test buttons.
+- Part 10: "Less effects" stops the floating sparkles, halves the snow, takes the blur and the endless little movements out of the menus, and draws 60 pictures a second at most (the Wave 10 can do 120). Lara, rooms and card battles look the same.
+- Part 10: "Bigger text" makes everything one reads a sixth bigger (book, cards that ask, talks, messages, speech bubbles). The card table, the shop counter and the minigames keep their size, because their layout has no room.
+- Part 10: a copy can be kept as a file (it goes to Downloads) or copied as text, for a phone or an app that won't keep the file. When the game becomes an APK, the file way needs a small extra piece; the text way works as it is.
+- Part 10: one safety copy, the game that was there before. It is made when a copy is loaded and also when starting over, and Settings can put it back. If the phone has no room for it, nothing is changed at all.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.
