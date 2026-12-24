@@ -13,6 +13,10 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Claude] DONE 24 Dec 2026. Bathroom floor: rug slot with the cream bow rug, softer light on the tiles (owner 24 Dec 2026).
 - [x] [Claude] DONE 24 Dec 2026. Bedroom, kitchen and bathroom as alive as the lounge: her own spots, a gentle daily rhythm (owner 24 Dec 2026) — docs/REFINE_PLAN.md §3.
 - [x] [Claude] DONE 24 Dec 2026. Refine step 3: friends come to the house — docs/REFINE_PLAN.md §4.
+- [ ] [ ] Night plan, Run 1 — docs/NIGHT_PLAN.md. In a new chat, only after the house visits are on main.
+- [ ] [ ] Cards you win: shop, prizes, Friend's rules, the Card Cup, binder — docs/REFINE_PLAN.md §8. After the owner has played Run 1.
+- [ ] [ ] Night plan, Run 2 — docs/NIGHT_PLAN.md. After the cards.
+- [ ] [ ] Tracking and keepsakes in the places we have (no meadow) — docs/REFINE_PLAN.md §6.
 - [ ] [ ] Refine step 4: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §5.
 - [ ] [ ] Refine step 5, last: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §6 (art list first).
 - [x] [Astra] Lounge repaint — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: matching 1080×2400 pastel day/night paintings (built-in lilac sofa, fireplace and pink TV, empty frames and shelves, painted wall binder), plus transparent 145×94 Vox screen overlay, in `assets/incoming/lounge_repaint/`. PROCESSED (Claude, 23 Dec 2026).
@@ -106,23 +110,23 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [ ] Unlocks for decor: shop / friendship / quest / explore (data is in `furniture.js` `unlock`; everything owned for testing now) — DESIGN §4.8
 - [x] [Claude] Potty / toilet mechanic (done 22 Dec 2026) (owner approved 21 Dec 2026, Code, Sonnet Medium, AFTER "Integrate portrait backgrounds", so the toilet goes into the new bathroom): toilet slot in the bathroom (`furniture/toilet`), tap it or the Potty dock button, Lara sits, Daddy says "Hold it, hold it… Go!" and "Good girl!" (several variations), bladder refills, small bonus, oops if the need hits 0. Full spec DESIGN §4.4. Art for the sitting pose is on the wishlist (placeholder until then)
 - [x] [Claude] Petting and bedtime (done 22 Dec 2026): petting zones (head, ears, chin, belly, tail) with own reactions, Daddy's praise, lamp bedtime + dream bubbles + cuddle bonus, save v23 — DESIGN §3.4, §4.5, §4.7
-- [ ] [ ] Sickness + conditions with effects — DESIGN §3.2
-- [ ] [ ] Egg hatch + ages (puppy → young → grown) — DESIGN §3.3
+- [ ] PARKED (24 Dec 2026): Sickness + conditions with effects — DESIGN §3.2
+- [ ] PARKED (24 Dec 2026): Egg hatch + ages (puppy → young → grown) — DESIGN §3.3
 - [ ] [ ] Content: more foods + recipes (tables exist: `food.js`, `recipes.js`), more speech lines, daily wish — DESIGN §3.4, §4.1
 
 ## Old outline from before the game was built (don't claim)
-Park, training, cups, lounge, cards and town are built. Still open from this list: garden, meadow and trails, sound, APK.
+Park, training, cups, lounge, cards and town are built. Still open from this list: sound, APK. Garden is parked. **Meadow, trails and wild battles are dropped (24 Dec 2026).**
 - [ ] PARK PLAN in docs/PARK_PLAN.md: stages E1 scene, E2 training, E3 dig spots + cards (data, collection, no battles), E4 visitor, E5 cups. Claim a stage before starting.
 - [ ] Skills data + park training area: Sit/Wait/Paw, Come, Jump, Agility, Track, Dig, Swim, Performance minigames — DESIGN §5.1
 - [ ] Cups: staged dog-show on the park stage, tier gates on skill levels, prizes — DESIGN §5.2
 - [ ] Training / cup / job numbers in `src/data/economy.js` (care-loop numbers are there) + diminishing returns — DESIGN §13
-- [ ] Zones data (`zones.js`): Park → Meadow → Woods → Deep woods → Lake, skill-gated obstacles, dig spots, villager homes + teleport map, friend-quest item spawns — DESIGN §5.3, §6.2
+- [x] DROPPED: Zones data (`zones.js`): Park → Meadow → Woods → Deep woods → Lake, skill-gated obstacles, dig spots, villager homes + teleport map, friend-quest item spawns — DESIGN §5.3, §6.2
 - [ ] Lounge as the collection area: plush display (2 styles), sofa, TV and the moon card binder are in (Session D); the binder opens when cards exist — DESIGN §4.8, §8
 - [x] [Claude] Card design session (20 Dec 2026): rarity, 32-card first set, battle rules, odds, art list — DESIGN §8, `docs/CARDS.md`
-- [ ] Card game build (design is final, see `docs/CARDS.md` §10): E3 collection + 12 wave-1 cards (park plan), then B1 duel engine, B2 AI + practice + deck screen, B3 packs + shop, B4 wild duels + cups
-- [ ] Garden (+ garden minigames; cooking is done) — DESIGN §9
+- [x] BUILT, next version in REFINE_PLAN §8: Card game build (design is final, see `docs/CARDS.md` §10): E3 collection + 12 wave-1 cards (park plan), then B1 duel engine, B2 AI + practice + deck screen, B3 packs + shop, B4 wild duels + cups
+- [ ] PARKED (24 Dec 2026): Garden (+ garden minigames; cooking is done) — DESIGN §9
 - [ ] Town: shops, decorating, jobs, competitions — DESIGN §6.1, §10
-- [ ] Trails, card finds, card duels — DESIGN §6.2, §8
+- [x] DROPPED: Trails, card finds, card duels — DESIGN §6.2, §8
 - [ ] Sound, haptics, notifications, APK — DESIGN §15 step 8
 
 ## Done

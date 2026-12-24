@@ -33,7 +33,13 @@ The long arc still missing is the **raising**: egg, then growing up.
 - Do not bring up the Christmas present event unless they do.
 - Accessories stay wholesome puppy things: pet-play or DDLG styling was asked for once and declined.
 
-## State on 23 Dec 2026 (save v33)
+## State on 24 Dec 2026, 03:15 (save v42)
+**Built since the state below:** friends to 10 hearts, their places, rewards, get-togethers, Grinch and Max with the mountain, all four house rooms repainted at the lounge's scale, house alive, bathroom rug, tap-tap potty.
+**Running now:** house visits (Code, Opus). **Then:** night plan Run 1 in a new chat (docs/NIGHT_PLAN.md, Run 1 only, part 8 if time is left), the owner plays, cards (REFINE_PLAN §8), Run 2. The whole road: REFINE_PLAN §7.
+**Owner decisions tonight:** no meadow; no new den; shop sells some cards but not all and may sell out; battles themselves are great, keep them; the game is close to finished, so no new big ideas.
+**Sounds** (owner's picks, files are in the director's workspace, not in git): keep Sniffing, Bath bubbles, Splash, Pan sizzle, Tap, Coins, Perfect!, Stars at the end, Missed, Play a card, New heart, Daytime tune (round 1); Curious = Chirpy, Eating = Lapping, Open a page = Soft pop, Change room = Little paws, Night tune = Slow music box (round 2). Happy yip, Wants something and Sleeping become cute beeps, still to be picked.
+
+## Older state, 23 Dec 2026 (save v33)
 **Built:** house and care, cooking, training, cups, cards and card battles, visitors and meetings, Moonlit Circus (Tent Gate + Stage, circus cups, two Acts, Pierrot's daily puppet stories),
 Willow Bridge and Lantern Lane, town T1 to T5 (street, bakery job, Bow and Curio shops, visitor twists and quests, Noodle Bar), clear minigames, a short hello + "What next?" list, and the playthrough fixes and pacing decisions.
 Christmas is built and switched off.

@@ -2,6 +2,7 @@
 Format: - [ ] what (count, notes) — needed for (roadmap step)
 
 ## Needed soon (care loop, house)
+- [ ] Later, in this order (docs/REFINE_PLAN.md §7): up to 4 small Card Cup trophies (like the lounge trophies, 256x256); keepsakes, three small silly things per friend (list first); the inside of Mahito's burrow (1080x2400, cosy and a little weird).
 - [x] Bedroom and bathroom revamps, day/night (24 Dec 2026). PROCESSED, both in the game.
 - [ ] After the bedroom and bathroom (24 Dec 2026, optional, nothing is waiting): (1) Lara sitting on the toilet, front view, about her normal sitting size; she uses her usual sitting picture for now (details further down). (2) Bath foam heap for the new painted tub, transparent, about 800 px wide; Code's own drawn foam stands in.
 - [x] Kitchen revamp day/night (owner approved 24 Dec 2026): full-width painted fitted kitchen furniture, cosy lights and large window without archways. 2 × 1080×2400 WebPs. PROCESSED (Claude, 24 Dec 2026), in the game.
@@ -157,7 +158,7 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 - [ ] Dock icons for the later zones (Potty, Cards, Train, Cups, Visitors, Shops, Jobs, Arena, Bag, Skills, Camp), same style as `sheet_dock_ring_icons` — owner (20 Dec): wait until each area is built; Train/Cups/Visitors SOURCE STAGED (Astra, 20 Dec) in `assets/incoming/park_dock_card_extras/`. Other later icons remain open.
 - [x] Park scene DAY + NIGHT with paths to town and meadow — done (P1)
 - [ ] Park training area props (hurdle, tunnel, cones, mat) + dog-show stage with crowd, judge table, scoreboard, rosettes (1st/2nd/3rd), trophies, cup banners — training props DONE (P2); rosettes, 4 skill trophies and the "Cup won" ribbon already existed and are used by the cups (E5, 21 Dec). The stage itself is still open, see "Dog-show cups (E5)" below.
-- [ ] Zone backgrounds in order: Meadow (dense flowers), Woods, Deep woods, Lake, Hills. Each with an entrance and exit path, day and night if possible
+- [x] DROPPED (owner, 24 Dec 2026): meadow, woods, lake and hills backgrounds. Not needed.
 - [ ] Obstacle props: fallen log, dense flower thicket, stream with stepping stones, swinging branch, rolling rock, loose-soil patch, gate, cliff step
 - [ ] Dig-spot sparkle fx, treasure items, seed packets
 - [ ] Card game art (later, needs its own design first): card frame by rarity, card back, ~30 first cards (visitors, critters, skills), card pack, binder

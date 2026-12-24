@@ -136,5 +136,5 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   Rules `systems/visits.js` + `systems/atHome.js` (at the house = not in the park or town), played by `scenes/roomVisit.js`, knock card and sign `ui/visitSign.js`, numbers `ECONOMY.visits`. Jax leaves the lid at once for a potty trip (`way`).
   They notice their presents, a new trick, a cup, a dirty Lara: `data/notices.js`, `systems/notices.js`, at the start of a talk and during a visit. A new friend needs a visit and two lines per thing (the checker looks).
   Run `node tools/test_visits.mjs` after changes there (it also checks nobody blocks the fridge, bed, potty, bath, bowls or an exit). Save **v43**. Tested 360x820 + 412x880, not yet on the real phone.
-- Next: `docs/REFINE_PLAN.md` step 4: tricks and habits; keepsakes last; the extras left in DESIGN §18 after that.
+- Next: the order in `docs/REFINE_PLAN.md` §7. Now: Run 1 of `docs/NIGHT_PLAN.md`, in a new chat. The meadow and trails are dropped.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.

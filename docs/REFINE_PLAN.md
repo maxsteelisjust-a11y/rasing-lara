@@ -87,7 +87,50 @@ No ages and no new size: growing up stays parked.
 - **Keepsakes:** three small, silly things from each friend, found where that friend lives or stands, by sniffing or digging. Shown on the lounge's small right shelf (above the binder, kept empty for them), each with a one-line story in their voice. Needs art: do the list with Astra first.
 - **Dig spots** in more places than the park (circus grass, academy garden), each with its own finds.
 - **New games earn their furniture** instead of owning it. Existing saves keep it all.
-- Then, on its own: the **meadow** and the Track lesson.
+- **No meadow (owner, 24 Dec 2026).** Track is taught on the park mat like the other lessons, and she follows scents in the places we already have (park, town, circus, friends' places) to find the keepsakes.
+  To move when this is built: Gojo's first meeting (now the locked meadow gate), the lilac moon rug (`explore: 'meadow'`, make it a tracking prize), the park's Meadow sign and the Journal hint. Existing saves lose nothing.
 
 ## 7. Order
-1 and 1b (done) → 2 the house (done) → 3 friends visiting (done) → 4 tricks and habits → 5 keepsakes, last. A play test on the real phone goes in as soon as the owner has time; its fixes come before the next step.
+**The road to finished (owner, 24 Dec 2026).** Steps 1 and 2 are done. After this list the game is complete; new ideas wait in docs/IDEAS.md.
+1. Friends come to the house (section 4). DONE 24 Dec 2026.
+2. The night plan, Run 1 (`docs/NIGHT_PLAN.md`), then the owner plays it.
+3. Cards you win (section 8).
+4. The night plan, Run 2. Its money balance (part 9) comes after the cards on purpose, because the cards change what coins are for.
+5. Sound: the owner is choosing the sounds; Code gets the files.
+6. Tracking and keepsakes (section 6). Tricks and habits (section 5).
+7. Mahito's burrow gets an inside (one background, needs art) and Jax gets one more quest (he has three, the others four or five).
+8. Last fixes from real phones, then the Android APK.
+
+**Dropped or parked:** the meadow and all trails (woods, lake, hills) are dropped, so are wild battles on trails. Egg and growing up, the garden, sickness and the merge minigame are parked: don't build them.
+
+## 8. Cards you win (owner, 24 Dec 2026)
+**The battles themselves are great: don't change how a battle plays.** What changes is why Daddy battles and where cards come from. Today packs (three a day) fill the binder almost alone, a win never gives a card, and after three steps there is nothing left to do.
+Rule of thumb: about half the cards can be bought, the best ones are won or come from friendship.
+
+**The shop.** One Friend Pack a day, 60 coins, three cards, in the binder and the Curio Shop (one shared limit).
+- Shop cards are the 12 Commons and 6 Rares: Meggy, Toge, Charlie, Zooble, Tickle Time, Golden Collar. That is 18 of 40, and the page says so. No Epics, no world items.
+- A pack prefers cards she is missing. Once she owns every copy a deck can use of all 18, the packs are **sold out for good** with a friendly note, and never come back by accident.
+- The old promise of an Epic in every tenth pack ends fairly: whoever has already opened packs towards the next one gets one Epic she is missing.
+
+**Winning cards.**
+- Beating a friend's step for the first time: choose 1 of 3 cards from their deck. Step 1 Commons, step 2 Rares, step 3 their world's item or an Epic. Never a Legendary: those stay with friendship and quests.
+- Steps beaten in old saves get their choice once.
+- After that, the first win of the day against each friend may give one card (about 3 in 10 Rare, the rest Common), at most two cards a day from rematches. Otherwise coins, as now.
+- Digs keep giving cards as they do now.
+
+**Friend's rules: a fourth step for each friend,** open after their third. One silly rule, shown before the battle and **the same for both sides**, so it is funny and fair:
+Gojo: the first bop on each side every round does nothing. Mahito: two friends on each side swap lanes every round. Vox: the audience picks a lane every round, friends there bop harder. Pierrot: the first card each round costs one less. Pomni: everybody draws one more card, but the hand limit is smaller. Jax: he cheats once, and then Lara may do the same trick once. SMG4: "Take two", once a battle each side may take back a card just played. The Grinch and Max: nobody can heal.
+If a rule is not fun or can't be made fair, simplify it and say so in the LOG.
+
+**The Card Cup:** a tournament on the circus stage, Pierrot is the judge. It opens every 7 game days and stays open for two days.
+- Needs Gojo's lesson and three met friends who can be battled. Three battles in a row, other friends each time. It is saved between battles.
+- Losing ends the try with a small prize, and she may try once more the next day. Losing never costs a card or coins.
+- Four ranks: Paper, Ribbon, Lantern, Moonlit. They use steps 1, 2, 3 and Friend's rules. Winning a rank opens the next.
+- First win: Paper a pack, Ribbon choose a Rare, Lantern choose an Epic, Moonlit a shiny Legendary of her choice from those she owns. Each rank also gives a trophy for the lounge shelf. Later wins give a pack or, once packs are sold out, coins.
+- The name must not be mixed up with the dog-show and circus cups that exist.
+
+**The binder.** A page per world (Jujutsu Kaisen, Hazbin Hotel, Digital Circus, SMG4, the Grinch, Lara's own). Every missing card says plainly how to get it. A full page gives a small prize once.
+**Shiny.** A third copy of a card makes it shiny: looks only, never stronger, a light shimmer in code. Further spares are traded for coins as now.
+
+**Balance, checked by `tools/test_duel.mjs`:** steps 1 to 3 stay as hard as they are now. Friend's rules: a good deck wins about half. Card Cup: a fitting deck wins the whole rank about 1 time in 3. A keen player owns all shop cards in roughly three weeks and the whole binder much later. No source of coins gets better by repeating it.
+Old saves keep every card, copy, deck, mat and win. Art: up to four small trophies; until then reuse the ones on the shelf in other colours.
