@@ -1,6 +1,6 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting for Claude right now:** `bedroom_revamp/` (owner-approved day/night bedroom art; placement README included).
+**Waiting for Claude right now:** `bedroom_revamp/` and `bathroom_revamp/` (owner-approved day/night art; placement READMEs included).
 
 **Owner-approved bedroom revamp staged 24 Dec 2026 (Astra):** `bedroom_revamp/` → `bedroom_day.webp`, `bedroom_night.webp` (1080×2400). Close scale to lounge, wider shelf, shorter window moved right, original decorations and empty floor. Claude to process both and adjust placement as required.
 

@@ -4,7 +4,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Astra] **Kitchen revamp** — OWNER APPROVED + SOURCE STAGED 24 Dec 2026: matching full-width 1080×2400 kitchen day/night paintings, larger fridge/sink/stove and window, warm pendants, no archways (owner's final decision), left table and cushion. PROCESSED (Claude, 24 Dec 2026).
-- [ ] [Astra] **Bathroom revamp** (after the kitchen) — edit the ORIGINAL `assets/rooms/bathroom_day.webp`, same way. Stage in `assets/incoming/bathroom_revamp/`.
+- [x] [Owner] **Bathroom revamp** art: approved day/night staged in `assets/incoming/bathroom_revamp/` (24 Dec 2026). Claude to process.
 - [x] [Astra] **Bedroom revamp** — OWNER APPROVED + SOURCE STAGED 24 Dec 2026: 1080×2400 bedroom day/night scaled to lounge, wider shelf, shorter window moved right, original decor and clear empty floor; no added furniture. `assets/incoming/bedroom_revamp/`; Claude to process.
 - [x] [Astra] Small lounge trophies — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: 7 transparent 256×256 pastel cups and circus medals in `assets/incoming/lounge_trophies/`, shelf placement README. PROCESSED (Claude, 24 Dec 2026).
 - [x] [Claude] DONE 23 Dec 2026. Lounge overhaul (owner 23 Dec 2026): Astra's repaint in, painted sofa / TV / fireplace / shelves alive, trophies and friends' photos, rug slot, Lara lives in the room — docs/REFINE_PLAN.md §3.

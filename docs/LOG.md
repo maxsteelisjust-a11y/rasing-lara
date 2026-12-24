@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude (director chat) · Bathroom art staged for the owner
+Did: the owner made and approved a bathroom day/night pair and asked me to upload it. Staged at 1080×2400 in `assets/incoming/bathroom_revamp/` with a placement README; board and inbox note updated. No game code changed, not tested in the game.
+For Claude: process it with painted tub and toilet; remove the loose copies and corner plants.
+
 ## 2026-12-24 · Astra · Bedroom scale, shelf and window, day/night
 Did: owner resumed bedroom and approved close-scaled art based on the original pink room. Enlarged wall decorations and room features, widened the shelf, shifted the shortened window right to avoid overlap; no furniture added, floor kept empty. Night version adds cosy purple ambient lighting and glowing existing lanterns. Staged the two approved 1080×2400 WebPs in `assets/incoming/bedroom_revamp/` with placement README.
 Tested: compared the bedroom and lounge at the same Lara scale, checked day/night visually and image dimensions, matched uploaded Git blob checksums. Not tested in-game; day/night are close matched repaints, not guaranteed pixel-identical.
