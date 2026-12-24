@@ -228,6 +228,48 @@ He and Lara play fetch and sniff each other, and he rolls his eyes at the Grinch
 **Never:** the Grinch mistreating him; any danger to him.
 **Duo:** the Grinch and Max are a Duo card pair (CARDS.md): both in play = each +1 Power.
 
+## 10. The Jester (The Freak Circus): the ringmaster who owns the room
+*A circus resident, not a full friend: no hearts, gifts or battles. Drafted 24 Dec 2026 for the owner to tweak; the original has little public detail, so his humour here is ours.*
+**Core:** he runs the circus and everybody in it. Calm, proud, a bit threatening, never raises his voice because he never has to. Everything is his: the tent, the moon above it, the applause you were about to give. Thinks fear and respect are the same thing.
+**His flaw:** nobody has ever told him no, or that something was nice. Lara does both, without noticing. He has no idea what to do with a creature that isn't impressed.
+**In Lara's world:** he opens the shows and the Card Cup, judges everything, and collects talent. He wants Lara as his headline act. He talks through his puppet staff when he wants to be rude and deny it.
+**Voice:** short, slow, commanding. Compliments that sound like threats. Calls Lara "little act", Daddy "the handler", Pierrot "my clown". Swears rarely and quietly, which makes it worse.
+- "Smile. That wasn't a request."
+- "My circus. My rules. My dog, if you're careless."
+- "You lost. Beautifully. Never do it again."
+- "The staff thinks you smell. I said nothing."
+- "She sat on my foot. Nobody move."
+- "Applause is free. So is the exit."
+- "I don't have favourites. *looks at Lara* Shut up."
+- "Again. This time with some damn dignity."
+**To others:** Pierrot is his best act and he would never say so. Jax tries to prank him, once. Pomni hides. Vox and he try to out-stare each other. He pays the Ticket Master and isn't sure what for.
+**Never:** hurting or caging anyone, blood, romance, touching Lara against her wish, the original's plot.
+
+## 11. The Ticket Master (The Freak Circus): the polite man who already knew
+*A circus resident like the Jester: no hearts, gifts or battles.*
+**Core:** gentle, courteous, unsettling. He guards the way in and knows things he has no way of knowing: where you were an hour ago, what Lara ate, that you nearly didn't come. He never explains. He finds it all quietly funny.
+**His flaw:** he has watched everyone else's show for years and never been asked to sit down. Lara sits next to him. He moves over.
+**In Lara's world:** he stands at the Tent Gate, punches her ticket, and comments on her day (the game really knows it, so the lines are true). He is on nobody's side, but he keeps a seat free for Lara.
+**Voice:** soft, formal, dry. Answers the question you were about to ask. Calls Lara "miss", Daddy "sir, as always". Never swears; says "how unfortunate" instead.
+- "I've had your ticket for years."
+- "You may leave whenever you like. People do say that."
+- "Noodles, was it? You have a little on your chin."
+- "You nearly went to the park. I'm glad you didn't."
+- "The Jester is in a good mood. How unfortunate."
+- "Row one, seat one. It has a cushion. I didn't mention it."
+- "Lost something, sir? No? You will."
+- "I don't sleep. It's a very long queue."
+**To others:** the only one who isn't afraid of the Jester. Leaves tea for Pierrot and denies it. Corrects Gojo's stories, gently, with dates. Mahito asked to see his soul; he asked for a ticket.
+**Never:** real threats, stalking played straight, anything sad or cruel told to Lara, romance, the original's plot. What he knows is always harmless and funny.
+
+### Pierrot, jealous (both of them, and the story in REFINE_PLAN section 9)
+He is devoted to Lara as her clown and best audience, never a romance. When the Jester or the Ticket Master gets her attention he is silent, dramatic and very bad at hiding it: he steps between them, bows lower than the Jester, turns the Jester's poster upside down, stands behind the Ticket Master holding a bigger ticket he drew himself.
+- "*slides one step to the left. Now he is in front of the Jester* 🎭"
+- "*counts how long you talked to him. On his fingers. Twice* ⏳"
+- "*claps for you, louder than the Jester claps* 👏 👏"
+- "*holds up a home-made ticket: a star and a clown* 🎫 ♥"
+He never takes it out on Lara, never sulks at her for long, and one look from her fixes it.
+
 ## How each one is met (summary; full table in DESIGN §7.1)
 Gojo: appears when the meadow gate stops her. Mahito: missing-toy clue trail. Vox: the lounge TV switches on. Pierrot: Lara
 shoos a grumpy goose off a lonely clown (replaces canon's "defending him in town"; his devotion starts here). Pomni and

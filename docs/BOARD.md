@@ -17,6 +17,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [ ] [Claude] Cards you win: shop, prizes, care streak, Friend's rules, the Card Cup, binder — docs/REFINE_PLAN.md §8. BUILDING since 24 Dec 2026 (second run).
 - [ ] [Claude] Night plan, Run 2, parts 9 to 13 — docs/NIGHT_PLAN.md. After the cards, same session. (Part 8, the quests: DONE 24 Dec 2026.)
 - [ ] [ ] Cards, set 2: nine owner-approved pictures (7 new cards, new art for Gojo and the Goose, the old Gojo picture becomes a Common) — `assets/incoming/cards_set_2/README.md`. After the night plan's part 13.
+- [ ] [ ] The Jester and the Ticket Master: residents of the circus, their story, Pierrot jealous — docs/REFINE_PLAN.md §9, art in `assets/incoming/circus_residents/`. After the cards, set 2.
 - [ ] [ ] Tracking and keepsakes in the places we have (no meadow) — docs/REFINE_PLAN.md §6.
 - [ ] [ ] Refine step 4: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §5.
 - [ ] [ ] Refine step 5, last: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §6 (art list first).

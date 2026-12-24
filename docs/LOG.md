@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude (director chat) · The Jester and the Ticket Master, staged
+Did: 14 poses and 10 faces in `assets/incoming/circus_residents/`, their personalities in CHARACTERS.md (sections 10, 11 and "Pierrot, jealous"), and what to build plus a story in four scenes in REFINE_PLAN section 9. The owner approved the art and asked for the story. No game code changed.
+For Claude: residents, not friends. A task of its own, after the second set of cards.
+
 ## 2026-12-24 · Claude (director chat) · Card pictures, set 2, staged
 Did: nine owner-approved card pictures in `assets/incoming/cards_set_2/` with a README (seven new cards, new art for Gojo's Legendary and the Goose, the old Gojo picture moves to a new Common). Resized to 512x512. No game code changed.
 For Claude: a separate task, after part 13 of the night plan. Balance is yours, the ideas are the owner's.
