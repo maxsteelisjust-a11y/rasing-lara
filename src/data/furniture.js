@@ -48,7 +48,7 @@ export const FURNITURE = {
   bed_bread_loaf: { name: 'Bread-loaf bed',   slot: 'bed', img: 'furniture/bed_bread_loaf', size: 1.0, sleep: [0, 0.3],      unlock: { shop: 380 }, stock: 'bow' },
 
   carpet_rose:  { name: 'Rose paw rug',   slot: 'carpet', img: 'furniture/carpet_rose',  unlock: { start: true } },
-  carpet_cream: { name: 'Cream bow rug',  slot: 'carpet', img: 'furniture/carpet_cream', unlock: { shop: 60 } },
+  carpet_cream: { name: 'Cream bow rug',  slot: 'carpet', img: 'furniture/carpet_cream', unlock: { start: true } },
   carpet_lilac: { name: 'Lilac moon rug', slot: 'carpet', img: 'furniture/carpet_lilac', unlock: { explore: 'meadow' } },
 
   food_bowl_rose:  { name: 'Rose paw bowl',  slot: 'food_bowl', img: 'furniture/food_bowl_rose',  empty: 'furniture/food_bowl_rose_empty',  size: 0.36, unlock: { start: true } },

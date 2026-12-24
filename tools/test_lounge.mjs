@@ -85,7 +85,7 @@ assert.equal(P.photos.frames.length, 2); assert.equal(P.trophies.boards.length, 
 reset(); assert.equal(decor.chosen('lounge', 'carpet'), 'carpet_rose'); assert.ok(decor.owns('carpet_rose'));
 assert.deepEqual(decor.options('lounge', 'carpet').sort(), decor.options('bedroom', 'carpet').sort()); assert.ok(decor.options('lounge', 'carpet').length >= 3);
 assert.ok(decor.choose('lounge', 'carpet', 'carpet_lilac') && decor.choose('bedroom', 'carpet', 'carpet_lilac')); assert.equal(decor.chosen('lounge', 'carpet'), 'carpet_lilac');
-assert.ok(!decor.choose('lounge', 'carpet', 'carpet_cream'), 'only what she owns');
+assert.ok(!decor.choose('lounge', 'carpet', 'carpet_nobody'), 'only what she owns');
 
 // 8. The fairy lights and the frames' bottom half stay below the top bar on both phones, with Lara at home in the middle; the lights cover no frame and no shelf.
 for (const [w, h] of SAFE.phones) {

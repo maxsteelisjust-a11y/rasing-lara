@@ -158,8 +158,9 @@ const HOUSE_ROOMS = {
     day: 'rooms/bathroom_day',
     night: 'rooms/bathroom_night',
     light: 0xf6f2ff,
-    wider: 0.15,   // the toilet's nook reaches the picture's edge
+    wider: 0.15,   // the whole width is on screen: the toilet's nook reaches the picture's edge
     slots: {
+      carpet:       { x: 360, y: 1064, w: 600, tilt: 0.36, taper: 0.84, default: 'carpet_cream', label: 'Rug' },   // ends well before the tub and the corners' footprints
       friend_left:  { type: 'friend', label: 'Left corner', x: 170, y: 1275 },
       friend_right: { type: 'friend', label: 'Right corner', x: 540, y: 1290 },
     },

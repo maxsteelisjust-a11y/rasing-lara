@@ -269,6 +269,15 @@ const MIGRATIONS = {
     d.version = 40;
     return d;
   },
+  // v40 -> v41: the cream bow rug lies in the bathroom now and belongs to everyone; whoever owned it since the Bow Shop opened (v26) gets its 60 coins back.
+  40: (d, from) => {
+    if (Array.isArray(d.bag?.furniture)) {
+      if (!d.bag.furniture.includes('carpet_cream')) d.bag.furniture.push('carpet_cream');
+      else if (from >= 26 && Number.isFinite(d.daddy?.coins)) d.daddy.coins += 60;
+    }
+    d.version = 41;
+    return d;
+  },
 };
 
 
@@ -296,7 +305,8 @@ export function loadGame() {
   let d = read(KEY) || read(BACKUP);
   if (!d) return { fresh: true, awayMin: 0 };
   d.version ||= 1;
-  while (d.version < SAVE_VERSION && MIGRATIONS[d.version]) d = MIGRATIONS[d.version](d);
+  const from = d.version;
+  while (d.version < SAVE_VERSION && MIGRATIONS[d.version]) d = MIGRATIONS[d.version](d, from);
   replaceState(merge(freshState(), d));
   state.version = SAVE_VERSION;
   sanitize();

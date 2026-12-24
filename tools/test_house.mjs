@@ -46,6 +46,14 @@ assert.ok(toilet.seat[0] > toilet.box[0] && toilet.seat[0] < toilet.box[2] && to
 assert.ok(B.floor.bottom <= 1300, 'the painted towels start at y 1300');
 assert.ok(tub.box[0] > B.exits.left.door.x + B.exits.left.door.w / 2 && tub.box[2] < toilet.box[0], 'tub between the door and the nook');
 
+// 3b. The bathroom's rug: cream from the start and free for everyone, swapped like any rug, clear of the tub and of whatever stands in the corners; the whole room is on screen from side to side.
+const rug = B.slots.carpet, rugY = [rug.y - rug.w * rug.tilt / 2, rug.y + rug.w * rug.tilt / 2];
+assert.deepEqual([rug.default, FURNITURE[rug.default].unlock.start, rug.w, rug.tilt, rug.taper], ['carpet_cream', true, 600, R0.slots.carpet.tilt, R0.slots.carpet.taper]);
+assert.ok(decorateOptions('bathroom').filter((o) => o.slotId === 'carpet').length >= 3);
+assert.ok(rugY[0] > tub.stand[1] && rugY[0] > toilet.stand[1] && rugY[1] < 1300, 'between the tub and the painted towels');
+for (const o of decorateOptions('bathroom').filter((d) => /^friend/.test(d.slotId))) { const b = pieceBox(manifest, B, B.slots[o.slotId], FURNITURE[o.pieceId]); assert.ok(b.y1 - Math.max(30, (b.y1 - b.y0) * 0.35) > rugY[1], `the rug runs under ${o.pieceId} (${o.slotId})`); }
+for (const [w, h] of SAFE.phones) assert.ok(viewOf(B, w, h).halfW >= 350 && viewOf(B, w, h).halfW === viewOf(K, w, h).halfW, `the whole bathroom on ${w}x${h}`);
+
 // 4. The bedroom: whichever bed, lamp or basket stands there, the middle of the floor stays open, and both ways out are free.
 for (const [id, R] of Object.entries({ bedroom: R0, bathroom: B })) for (const ex of Object.values(R.exits)) {
   const [x, y] = ex.spot;
