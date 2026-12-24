@@ -93,9 +93,9 @@ No ages and no new size: growing up stays parked.
 ## 7. Order
 **The road to finished (owner, 24 Dec 2026).** Steps 1 and 2 are done. After this list the game is complete; new ideas wait in docs/IDEAS.md.
 1. Friends come to the house (section 4). DONE 24 Dec 2026.
-2. The night plan, Run 1 (`docs/NIGHT_PLAN.md`), then the owner plays it.
-3. Cards you win (section 8).
-4. The night plan, Run 2. Its money balance (part 9) comes after the cards on purpose, because the cards change what coins are for.
+2. The night plan, Run 1 (`docs/NIGHT_PLAN.md`), then the owner plays it. DONE 24 Dec 2026.
+3. Cards you win (section 8). DONE 24 Dec 2026.
+4. The night plan, Run 2. DONE 24 Dec 2026. Its money balance (part 9) comes after the cards on purpose, because the cards change what coins are for.
 5. Sound: the owner is choosing the sounds; Code gets the files.
 6. Tracking and keepsakes (section 6). Tricks and habits (section 5).
 6b. The Jester and the Ticket Master (section 9), right after the second set of cards.
@@ -104,7 +104,7 @@ No ages and no new size: growing up stays parked.
 
 **Dropped or parked:** the meadow and all trails (woods, lake, hills) are dropped, so are wild battles on trails. Egg and growing up, the garden, sickness and the merge minigame are parked: don't build them.
 
-## 8. Cards you win (owner, 24 Dec 2026)
+## 8. Cards you win (owner, 24 Dec 2026) · DONE 24 Dec 2026, as built: docs/CARDS.md §8
 **The battles themselves are great: don't change how a battle plays.** What changes is why Daddy battles and where cards come from. Today packs (three a day) fill the binder almost alone, a win never gives a card, and after three steps there is nothing left to do.
 Rule of thumb: about half the cards can be bought, the best ones are won or come from friendship.
 

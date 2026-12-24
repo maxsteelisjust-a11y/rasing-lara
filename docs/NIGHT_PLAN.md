@@ -92,7 +92,7 @@ Every screen, sheet and pop-up at 360x820, then 412x880.
 ### [x] 12. Nicer minigames, same playing time
 Time, difficulty and rewards stay the same. In cooking, bathing, brushing and training Lara reacts as Daddy plays, food visibly changes as it cooks, steps flow into each other, and there is a small surprise now and then (a bubble on her nose, a sneeze, a stolen lick). Only pictures we already have.
 
-### [ ] 13. Check 2, the big one
+### [x] 13. Check 2, the big one
 Play by tapping at 360x820: a new game for 14 days, a late save with everything open, and an old save that upgrades.
 - Cover every room and exit, needs, bowls, every recipe, bath, brushing, potty, sleep, toys, dress-up, decorating, training, cups, digging, cards and battles, bakery, Noodle Bar, shops, circus acts, puppet stories, house visits, movie night, picnic, the Journal and Settings, and closing and reopening in the middle of things.
 - Look for errors, missing pictures, cut-off text, overlaps, taps that do nothing, and anything that gets slower the longer it runs. Fix every real bug.
@@ -177,6 +177,16 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 12: Lara watches his finger, sniffs at the steam, trembles while she has to wait, runs nearer when he calls, and goes over the hurdle with his finger.
 - Part 12: a step's things stay on the table and melt into the next step in the pause that was already there. No game got longer: times, counts, windows and stars were compared with the version before and are the same.
 - Part 12: six small surprises (a stolen lick, a sneeze, a yawn, zoomies, a bubble on her nose, a tuft of fur): at most one a game, in a bit less than half of the games, never while a ring closes over it. Not at her jobs, in the circus acts or in the friends' own games: they have their own jokes.
+- Part 13: `tools/play_weeks.mjs` plays whole days by taps, the way Daddy does, and writes down everything odd. Played with it: a new game for 14 days, a finished game for two days outside Christmas, and four old saves (versions 35 and 45, half-way and with everything open) for a day each, one of them at the S26 size.
+- Part 13, the biggest find, older than tonight: tap a friend, change your mind and tap somewhere else, and that friend stopped answering until you left the place. They go on with their day now and can be tapped again.
+- Part 13: after the Christmas present job was finished nobody ever knocked at the house again. The knocks are back, and during the job too: only the Grinch is too busy, and the lounge scene at the end comes first.
+- Part 13: a tap on the tub while Lara was still walking to the potty started a bath in the middle of the trip, and both got stuck. The whole trip is hers now; only the door still takes her out.
+- Part 13: Gojo's orb fetch plays like every little scene: taps wait until she is back. A tap on the grass used to end it for good, and the Map could get his words on top of it.
+- Part 13: the little rings for low needs in the top bar shrank to 16 px, hardly to be seen or tapped. Full size (28 to 36 px) again, with room for the finger.
+- Part 13: "Pet" on Lara's ring counts as "Pets" for a good care day (only stroking did). A tap on a friend, a scene or the stepping stones while she sleeps says "Shh… Lara is sleeping" instead of nothing.
+- Part 13: What next? no longer asks for the same training twice, and only talks about a binder page once it has a card.
+- Part 13: two more tests for what hid these bugs: `tools/test_busy_taps.mjs` (Daddy taps about while she is busy) and `tools/test_reopen.mjs` (the game closed in the middle of twelve different things: it always comes back, nothing lost).
+- Part 13: nothing gets slower: after two weeks the game holds as much memory as on the second day, and not one empty frame was drawn.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

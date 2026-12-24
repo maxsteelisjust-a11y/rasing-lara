@@ -12,6 +12,14 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · Cards you win, and the night plan, Run 2 (parts 9 to 13)
+Did, the cards (REFINE_PLAN §8, as built in docs/CARDS.md §8): one Friend Pack a day and an end to them, cards won in battles, Friend's rules as every friend's fourth step, the Card Cup on the Stage, a binder page per world that says how to get each missing card, shiny third copies, seven good care days for "Daddy's Got You". How a battle plays is unchanged.
+Did, Run 2: friends arrive every other day and something new opens all through the first weeks (9), Settings in clear groups with bigger text, less effects and a copy to keep (10), every screen measured, bigger letters and buttons, one message at a time, the phone's back button (11), minigames where the food changes, Lara joins in and small surprises happen (12), the big check (13). Every choice: docs/NIGHT_PLAN.md, "Decisions".
+Tested: a robot played a new game for 14 days, a finished one for two and four old saves (from version 35 on) for a day each, all by taps at 360x820 or 412x880; every test in tools/, every screen measured at both sizes. It found bugs older than this session: a friend who stopped answering after a changed mind, no more knocks at the door after the Christmas job, a bath in the middle of the potty. All fixed.
+Open: not yet on the real phones: speed, battery, downloads, the back button. Bigger ideas are in docs/IDEAS.md.
+For Claude: new tests and their one-line how-to are in CLAUDE.md ("Map"); `tools/play_weeks.mjs` plays whole days by taps, use it before a big change goes out.
+Art needed: none. The 4 Card Cup trophies are staged in `assets/incoming/final_set/`; until they are built in (REFINE_PLAN §10) the game uses the star cup in other colours.
+
 ## 2026-12-24 · Claude (director chat) · The last art set, staged
 Did: `assets/incoming/final_set/`: Mahito's burrow inside (day and night, lined up) and outside, one training ring for the park, 8 keepsakes, 4 Card Cup trophies, the app icon. What to build is REFINE_PLAN section 10. No game code changed.
 For Claude: keepsakes wait for tracking, the app icon for the APK. Everything on the art must-have list is done.

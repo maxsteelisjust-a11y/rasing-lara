@@ -344,7 +344,7 @@ cosy game: short duels, no gore, nothing is ever lost. **Full design: `docs/CARD
 art list). Decisions (design session, 20 Dec 2026):
 - **No elements.** Cards have **rarity**: **Common, Rare, Epic, Legendary**. **Legendary = the nine visitors** (Gojo, Mahito,
   Vox, Pomni, Jax, Pierrot, SMG4, the Grinch, Max, each given at **friendship 4 hearts**, never random) **plus two special things**: **Moon Sprite**
-  (win the Moon Cup) and **Daddy's Warm Hug** (a 7-day care streak). Legendaries never come from digs or packs.
+  (win the Moon Cup) and **Daddy's Warm Hug** (seven good care days in all; a missed day only pauses the count). Legendaries never come from digs or packs.
 - **Three card types:** **Friend** (Power + Heart, stands in a lane), **Move** (a one-off trick), **Gift** (a bow or bell that
   stays on a friend). Cost in **Stars ★** (1–6). Effects come from a short word list (Zoomies, Fluffy, Heal, Boost, Draw,
   Sleepy, Swap, start-of-turn, Duo), all written as data.
@@ -448,6 +448,8 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - **Journal (scrapbook style):** one book: Lara's profile & traits, Skills, Friends, Collection (items, recipes,
   cards, dolls), Memories, Quests, Growth Book, Settings. Replaces separate tabs.
 - **Zoom:** a smooth slider in Settings (not steps), range wide enough to see most of a room. Remembered.
+- **Settings (built 24 Dec 2026, `data/settings.js`):** Screen (full screen, zoom, bigger text, less effects), Lara (how fast her day goes by), Help, Save (save now, a copy to keep and load, start over), back to normal settings, and folded Extras for testing.
+- **The phone's back button** closes the top screen; with nothing open it asks once before the game is left.
 - **Minigame call-outs ("Ready? Go!", praise bubbles):** small, near the action or above Lara's head, never over
   the thing being tapped; Ready/Go as one quick slim banner in the upper third; praise pops above the touch point,
   floats and fades fast.
