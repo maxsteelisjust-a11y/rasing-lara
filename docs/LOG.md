@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude (director chat) · Odin
+Did: the owner's own dog joins the game as Lara's housemate. Ten approved pictures in `assets/incoming/odin/`, the plan in REFINE_PLAN section 11, step B3 on the board. No game code changed.
+For Claude: he comes after B1 and B2. Part A goes on as it was.
+
 ## 2026-12-24 · Claude · A2: the Jester and the Ticket Master
 Did: the two who run the circus. The Ticket Master stands at his booth at the Tent Gate, the Jester is on the Stage and inspects the gate twice a day. They walk, say things, do little jobs, and Lara can talk to both (chat, her ticket, a pat). No hearts, gifts or battles.
 Did, story "One little star": four scenes in six parts. The first starts by itself the first time Lara comes to the circus, the others have a "!" and stand in What next?. One a day at most, not on a day with a big heart scene, a get-together or the Card Cup. A scene in parts goes on where it was left. At the end: 25 coins, a bit of heart with Pierrot, the Ticket Master's card.

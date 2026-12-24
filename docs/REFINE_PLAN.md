@@ -234,3 +234,34 @@ Voice: CHARACTERS.md section 2. Creepy and funny, nothing about bodies.
 
 **The Card Cup trophies** are swapped for the new ones. **Keepsakes** wait for tracking (section 6): one per friend, eight in all, each with one short funny line about where it came from.
 
+## 11. Odin (owner, 24 Dec 2026)
+Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears, grey muzzle, a white patch on his chest. In the game he lives with Lara. Art: `assets/incoming/odin/`. Built together with section 5, because he uses the same kind of behaviour.
+
+**What he is:** company, an extra. No needs, hearts, quests, coins, battles or chores, and nothing depends on him. He is never sick, sad, lost or in trouble, and nobody is mean to him. He is a real dog: he never talks, not even in thoughts. What he does is told by his pose and now and then a small sign (💤, ❓, ❤️).
+**Who he is:** small, serious, unimpressed, very loyal. The joke is always his straight face.
+
+**Where:** bedroom, lounge, kitchen and bathroom. He lives there from the start, also in old saves. He is in one room at a time and wanders by himself, so you find him somewhere. Now and then you see him walk in or out through a door, and sometimes he trots after Lara a few seconds after she changed rooms. He goes nowhere else.
+
+**What he does by himself**
+- Sleeps: the rug, by the lounge fire, on a sunny patch of floor, curled up or upside down with his teeth out.
+- Steals Lara's bed. She looks at him, looks at Daddy, then lies down beside him. He never keeps her from sleeping: when she really goes to bed he makes room or lies on the floor next to it.
+- Some nights he sleeps beside her.
+- Kitchen: when Daddy cooks or Lara eats he sits and begs. Daddy may give him a bite (free, once a game day). He never eats from her bowls.
+- Plays: zoomies, a play bow and a chase with Lara, tug, or he trots off with one of her toys and she gets it back.
+- Bathroom: sits and watches Lara in the bath. Leaves at once when it could be his turn.
+- Waits by the door when Lara has been out, and is glad when she is back.
+- By the Christmas tree in the season, sitting in front of it.
+
+**What Daddy can do:** tap him (a scratch: he leans in, tilts his head or flops over), tap again for a belly rub. Tap him asleep: one ear moves. That's all, no menu.
+
+**Friends at the house** notice him now and then, at most one line a visit, in their own voice (VOICES.md): Gojo respects him, Jax tries a prank and is stared at until he gives up, Pomni feels calmer next to him, Pierrot bows and Odin doesn't bow back, Mahito finds him "already finished", Vox can't get a reaction for the camera, SMG4 wants him for a part, the Grinch likes him because he doesn't smile. Max and he sniff and nod. No scene of theirs waits for him.
+
+**So that he never gets in the way**
+- Lara always comes first: never in front of her, a door, her bowls, the fridge, bed, bath, toilet or anything that can be tapped. When Lara or a friend needs the spot, he gets up and goes.
+- He keeps out of minigames, potty trips, big scenes, movie night seats and visits that need the room.
+- One thing at a time, with long quiet stretches: mostly he sits, sleeps or walks. Not a show.
+- Light on the Wave 10: one small figure, his pictures loaded once.
+- Sound: use what is there, very little, quieter than Lara. No new files.
+- Settings: "Odin at home", on by default.
+
+**Check when it's built:** an hour of play at home at 360x820 with him in every room: he is seen often enough to be loved, never blocks a tap, never hides Lara, never stands in furniture. Lara's own spots, wishes, visits and bedtime work as before. An old save opens with him in it.
