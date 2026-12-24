@@ -125,7 +125,7 @@ First batch, all new (prizes from cups and friends are never sold):
 - **Medium:** Moon beret 150, Star scarf 170, Heart glasses 180, Rain hood 200, Lace bonnet 220, Pearl collar 240
 - **Dream items:** Moonlight veil 380, Aurora bow 450, Golden bell crown 600
 - **Toys:** Croissant squeaker 90, Ramen tug-noodle 110, Pizza frisbee 120, Honking goose 160
-- **Home:** Noodle bowl 140, Bakery wall art 160, Bread-loaf bed 380
+- **Home:** Noodle bowl 140, Bread-loaf bed 380 (the bakery wall art, 160, went with the bedroom's wall art slot)
 - **Vox Premium rack** (when he qualifies): "Premium Bow" 777. It is the Cream bow with his logo on it. He insists it is different.
 
 **What she already owns:** existing saves keep every piece of furniture and every toy. In a **brand-new** game, the 15 furniture pieces already marked `shop` in `data/furniture.js` are sold here at their written prices instead of being free.

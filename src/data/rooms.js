@@ -17,7 +17,6 @@
 // walls: [{ img, x, y, w, season }] decorations hung on the wall (middle + width) while that season is on; part of the picture, never tappable.
 // favourites: [{ x, y, poses }] places she likes to trot to and rest at (rug, window, sunbeam, flowers), unless = as in scenery; beams: soft sunbeams by day { x, y, w, h, angle, alpha }.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
-// (a door with `mark: true` also draws a glowing arch outline, for an archway the art barely shows)
 // exits: one per side ('left' / 'right'): to = the room next door (a place not in ROOMS yet says its SOON line). Walking her to
 //   that floor edge while Daddy points past it slides the next room in. door = a doorway drawn in the room art (rooms with open archways have no door: the edge slide and a sign do it)
 //   ({ x, y, w, h }, middle + size): tapping it sends her through. spot = where she stands to go through the door
@@ -42,13 +41,12 @@ const HOUSE_ROOMS = {
     light: 0xfff0f5,
     wider: 0.15,   // both ways out are on screen with the bed between them
     slots: {
-      wall_art:   { x: 360, y: 278, default: 'bedroom_art_moon' },
       carpet:     { x: 350, y: 1110, w: 500, tilt: 0.36, taper: 0.84, default: 'carpet_rose' },
       bed:        { x: 474, y: 925, default: 'den_rose', tap: 'bed' },
       lamp:       { x: 262, y: 905, default: 'lamp_rose', tap: 'lamp' },
-      toy_basket: { x: 146, y: 1275, default: 'basket_rose', tap: 'toys' },
-      food_bowl:  { x: 490, y: 1305, default: 'food_bowl_rose', tap: 'bowl' },
-      water_bowl: { x: 625, y: 1200, default: 'water_bowl_rose', tap: 'bowl' },
+      toy_basket: { x: 150, y: 1325, default: 'basket_rose', tap: 'toys' },
+      food_bowl:  { x: 628, y: 1320, default: 'food_bowl_rose', tap: 'bowl' },
+      water_bowl: { x: 628, y: 1205, default: 'water_bowl_rose', tap: 'bowl' },
       friend_left:  { type: 'friend', label: 'Left corner', x: 100, y: 1050 },
       friend_right: { type: 'friend', label: 'Right corner', x: 606, y: 1070 },
     },
@@ -73,7 +71,7 @@ const HOUSE_ROOMS = {
     entries: { park: { start: [120, 895], to: [250, 1010], door: true } },
     exits: {
       left:  { to: 'park', door: { x: 98, y: 650, w: 130, h: 360 }, spot: [120, 895], label: 'Park' },
-      right: { to: 'lounge', door: { x: 696, y: 690, w: 44, h: 360, mark: true }, spot: [670, 900], sign: [650, 560], label: 'Lounge', ask: [632, 942] },   // the glow marks the archway at the edge
+      right: { to: 'lounge', door: { x: 696, y: 690, w: 44, h: 360 }, spot: [670, 900], sign: [650, 560], label: 'Lounge', ask: [632, 942] },   // the archway at the edge
     },
   },
 

@@ -283,6 +283,17 @@ const MIGRATIONS = {
   41: (d) => { d.version = 42; return d; },
   // v42 -> v43: friends come to the house and notice things: both start empty (core/state.js fills them in).
   42: (d) => { d.version = 43; return d; },
+  // v43 -> v44: the bedroom has no wall art any more. Bought pieces give their coins back (the bakery picture 160; the rose cloud 70, sold since the Bow Shop opened in v26).
+  43: (d, from) => {
+    const paid = { bakery_wall_art: 160, bedroom_art_roses: from >= 26 ? 70 : 0 }, gone = ['bedroom_art_moon', 'bedroom_art_paw', ...Object.keys(paid)];
+    if (Array.isArray(d.bag?.furniture)) {
+      for (const [id, coins] of Object.entries(paid)) if (d.bag.furniture.includes(id) && Number.isFinite(d.daddy?.coins)) d.daddy.coins += coins;
+      d.bag.furniture = d.bag.furniture.filter((id) => !gone.includes(id));
+    }
+    delete d.home?.bedroom?.wall_art;
+    d.version = 44;
+    return d;
+  },
 };
 
 

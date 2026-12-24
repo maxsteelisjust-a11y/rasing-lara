@@ -37,7 +37,7 @@ try {
   };
 
   const s = await boot(v11);
-  assert.equal(s.version, 43, 'save upgraded to the current version');
+  assert.equal(s.version, 44, 'save upgraded to the current version');
   assert.equal(s.settings.duelMat, 'quilt', 'duels start on the pillow quilt');
   assert.deepEqual(s.cups, {}, 'no cups tried yet');
   assert.equal(s.daddy.coins, 321, 'coins kept');
@@ -55,14 +55,14 @@ try {
 
   // A v15 save where Gojo was already met (he used to just be in the park): he stays met, his meeting counts as done.
   const v15 = await boot({ ...v11, version: 15, friends: { gojo: { points: 23, met: true, quest: 1, questOn: false, questDigs: 0, talkDay: 1, giftDay: 0, playDay: 0, scenes: [2], given: {} } } });
-  assert.equal(v15.version, 43, 'v15 upgraded');
+  assert.equal(v15.version, 44, 'v15 upgraded');
   assert.deepEqual(v15.meetings.done, ['gojo'], 'Gojo meeting counted as done');
   assert.equal(v15.friends.gojo.points, 23, 'Gojo friendship kept');
   assert.equal(v15.friends.gojo.from, 0, 'Gojo visits at once');
 
   // A v12 save (skills, no cards) gets the card fields and the new Dig skill.
   const v12 = await boot({ ...v11, version: 12, skills: { jump: { level: 2, xp: 4 } } });
-  assert.equal(v12.version, 43, 'v12 upgraded');
+  assert.equal(v12.version, 44, 'v12 upgraded');
   assert.deepEqual(v12.skills.jump, { level: 2, xp: 4 }, 'skill progress kept');
   assert.deepEqual(v12.skills.dig, { level: 0, xp: 0 }, 'Dig skill added');
   assert.equal(v12.cards.starter, false, 'card fields added');
@@ -90,7 +90,7 @@ try {
 
   // A v16 save at Jump 3 (the old cap) keeps its level; cups start empty so the cap stays 3 until the Puppy Cup.
   const v16 = await boot({ ...v11, version: 16, skills: { jump: { level: 3, xp: 0 } } });
-  assert.equal(v16.version, 43, 'v16 upgraded');
+  assert.equal(v16.version, 44, 'v16 upgraded');
   assert.deepEqual(v16.cups, {}, 'v16 gets empty cups');
   assert.deepEqual(v16.skills.jump, { level: 3, xp: 0 }, 'v16 skill kept');
 
@@ -98,7 +98,7 @@ try {
   const animals = { meadow_bunny: 2, fluttery_butterfly: 1, little_hedgehog: 2, pond_duckling: 1, garden_mouse: 2, cheeky_fox: 2, wise_owl: 1, starlight_stag: 1, happy_hop: 2, gojo: 1 };
   const v17 = await boot({ ...v11, version: 17, cards: { owned: animals, seen: ['cheeky_fox', 'gojo'], pity: 3, starter: true },
     friends: { gojo: { points: 60, met: true, scenes: [2, 4, 6], given: {} } }, meetings: { done: ['gojo'] } });
-  assert.equal(v17.version, 43, 'v17 upgraded');
+  assert.equal(v17.version, 44, 'v17 upgraded');
   assert.deepEqual(v17.cards.owned, { tari: 2, niffty: 1, gangle: 2, luigi: 1, megumi: 2, meggy: 2, toge: 1, alastor: 1, happy_hop: 2, gojo: 1, panda: 1 }, 'animals became characters, counts kept, Gojo’s new gift handed out');
   assert.deepEqual(v17.cards.seen, ['meggy', 'gojo'], 'looked-at cards follow');
   assert.equal(v17.cards.pity, 3, 'dig luck kept');
@@ -108,7 +108,7 @@ try {
   const friend = (scenes) => ({ points: 40, met: true, scenes, given: {} });
   const v18 = await boot({ ...v11, version: 18, cards: { owned: { meggy: 2, toge: 1, alastor: 1, tari: 2 }, seen: ['meggy'], pity: 1, starter: true },
     friends: { gojo: friend([2, 4]), mahito: friend([2]), vox: friend([2]), smg4: friend([2]), pierrot: friend([2]) } });
-  assert.equal(v18.version, 43, 'v18 upgraded');
+  assert.equal(v18.version, 44, 'v18 upgraded');
   assert.deepEqual(v18.cards.owned, { meggy: 2, toge: 1, alastor: 1, tari: 2, panda: 1, husk: 1, caine: 1 }, 'missing gift cards added, owned ones untouched (no 6-heart gift yet, so nothing for it)');
   assert.deepEqual(v18.cards.seen, ['meggy'], 'new gifts show as new');
   const none = await boot({ ...v11, version: 18, cards: { owned: {}, seen: [], pity: 0, starter: false }, friends: { vox: friend([]) } });
@@ -116,7 +116,7 @@ try {
 
   // A v19 save gets the pillow quilt and keeps its settings; a picked mat stays picked, an unknown one is repaired.
   const v19 = await boot({ ...v11, version: 19, settings: { speed: 5, zoom: 0.8 } });
-  assert.equal(v19.version, 43, 'v19 upgraded');
+  assert.equal(v19.version, 44, 'v19 upgraded');
   assert.deepEqual([v19.settings.duelMat, v19.settings.speed, v19.settings.zoom], ['quilt', 5, 0.8], 'quilt added, settings kept');
   const picked = await boot({ ...v11, version: 20, settings: { duelMat: 'hotel' } });
   assert.equal(picked.settings.duelMat, 'hotel', 'picked mat kept');
@@ -125,7 +125,7 @@ try {
 
   // A v20 save (test duels only) gets decks and an empty battle record; a v21 one keeps its own, and broken parts are repaired.
   const v20 = await boot({ ...v11, version: 20, settings: { duelMat: 'hotel' }, cards: { owned: { tari: 2 }, seen: [], pity: 2, starter: true } });
-  assert.equal(v20.version, 43, 'v20 upgraded');
+  assert.equal(v20.version, 44, 'v20 upgraded');
   assert.deepEqual([v20.duels, v20.cards.decks, v20.cards.owned, v20.settings.duelMat], [{ lesson: false, foes: {} }, AUTO, { tari: 2 }, 'hotel'], 'lesson waiting, auto decks, cards and mat kept');
   const mine = { auto: false, cards: ['tari', 'gojo'] }, gojo = { best: 2, wins: 4, losses: 1, winDay: 3, loseDay: 2 };
   const v21 = await boot({ ...v11, version: 21, cards: { owned: { tari: 2, gojo: 1 }, seen: [], pity: 0, starter: true, decks: [AUTO[0], mine, AUTO[0]], deck: 1, hero: 'moon' }, duels: { lesson: true, foes: { gojo } } });
@@ -136,7 +136,7 @@ try {
 
   // v21: Friend Packs are new; a broken pack counter is repaired, a good one (and spare copies above the deck limit) kept
   const v22 = await boot({ ...v11, version: 21, cards: { owned: { tari: 2 }, seen: [], pity: 0, starter: true, decks: AUTO, deck: 0, hero: 'cuddle' } });
-  assert.deepEqual([v22.version, v22.cards.packs, v22.cards.owned], [43, PACKS, { tari: 2 }], 'v21 upgraded, no packs opened yet');
+  assert.deepEqual([v22.version, v22.cards.packs, v22.cards.owned], [44, PACKS, { tari: 2 }], 'v21 upgraded, no packs opened yet');
   const opened = await boot({ ...v11, version: 22, cards: { owned: { tari: 5 }, seen: [], pity: 0, starter: true, decks: AUTO, deck: 0, hero: 'cuddle', packs: { day: 3, today: 2, opened: 12 } } });
   assert.deepEqual([opened.cards.packs, opened.cards.owned], [{ day: 3, today: 2, opened: 12 }, { tari: 5 }], 'packs and spares kept');
   const worn = await boot({ ...v11, version: 22, cards: { owned: {}, seen: [], pity: 0, starter: true, decks: AUTO, deck: 0, hero: 'cuddle', packs: { day: 'x', today: -4 } } });
@@ -144,7 +144,7 @@ try {
 
   // v23: lamp bedtime + dreams are new; a saved one is kept, broken parts are repaired.
   const v23 = await boot({ ...v11, version: 22 });
-  assert.deepEqual([v23.version, v23.lara.lightsOut, v23.memories], [43, false, []], 'v22 upgraded, lights on, nothing remembered');
+  assert.deepEqual([v23.version, v23.lara.lightsOut, v23.memories], [44, false, []], 'v22 upgraded, lights on, nothing remembered');
   const dream = { id: 'toy', key: 'ball', day: 3 };
   const kept = await boot({ ...v11, lastSaved: Date.now(), version: 23, lara: { ...v11.lara, activity: 'sleeping', lightsOut: true }, memories: [dream] });
   assert.deepEqual([kept.lara.lightsOut, kept.memories], [true, [dream]], 'bedtime and memories kept');
@@ -156,7 +156,7 @@ try {
   const met = { points: 27, met: true, from: 2, quest: 0, questOn: false, scenes: [2], given: {} };
   for (const done of [['gojo', 'pierrot'], ['gojo']]) {
     const t = await boot({ ...v11, version: 23, friends: { pierrot: met }, meetings: { done }, cards: { owned: { caine: 1 }, seen: [], pity: 0, starter: true } });
-    assert.equal(t.version, 43, 'v23 upgraded');
+    assert.equal(t.version, 44, 'v23 upgraded');
     assert.deepEqual(t.meetings, { done: ['gojo', 'pierrot'], again: ['pierrot'] }, 'his meeting stays done and is owed once more');
     assert.deepEqual([t.friends.pierrot.points, t.friends.pierrot.scenes, t.friends.pierrot.questFound, t.cards.owned], [27, [2], [], { caine: 1 }], 'hearts, gifts and card kept');
     assert.ok(await page.evaluate(async () => (await import('./src/systems/places.js')).places.open('circus_gate')), 'circus still open');
@@ -168,7 +168,7 @@ try {
   // v25: the bakery. An old save keeps its coins and starts with an empty work sheet; a working one is kept, broken parts are repaired.
   const JOB = { shifts: 0, points: 0, stars: 0, day: 0, today: 0, special: { day: 0, id: null, berry: false }, last: [], served: {}, sign: { day: 0, sniffed: false, noted: false } };
   const v24 = await boot({ ...v11, version: 24, daddy: { ...v11.daddy, coins: 321, giftDay: 999 }, friends: { pierrot: met }, meetings: { done: ['pierrot'], again: [] } });
-  assert.deepEqual([v24.version, v24.bakery, v24.daddy.coins, v24.friends.pierrot.points, v24.meetings], [43, JOB, 321, 27, { done: ['pierrot'], again: [] }], 'v24 upgraded, nothing lost');
+  assert.deepEqual([v24.version, v24.bakery, v24.daddy.coins, v24.friends.pierrot.points, v24.meetings], [44, JOB, 321, 27, { done: ['pierrot'], again: [] }], 'v24 upgraded, nothing lost');
   const job = { shifts: 9, points: 17, stars: 2, day: 3, today: 2, special: { day: 3, id: 'mochi', berry: true }, last: ['yuji'], served: { pierrot: 3 }, sign: { day: 2, sniffed: true, noted: true } };
   assert.deepEqual((await boot({ ...v11, version: 25, bakery: job })).bakery, job, 'the job is kept');
   const mess = await boot({ ...v11, version: 25, bakery: { ...job, shifts: 'x', stars: 40, special: { day: 3, id: 'gravel' }, last: ['nobody'], served: { nobody: 1 } } });
@@ -179,16 +179,16 @@ try {
   const SHELF = { day: 0, shelf: [], hold: null, seen: [], curio: false };
   assert.deepEqual(s.shop, SHELF, 'shops start empty');
   for (const id of ['den_cream', 'bed_cloud', 'plush_shelf_lilac', 'mat_sage']) assert.ok(s.bag.furniture.includes(id), `${id} kept`);
-  for (const id of ['bed_bread_loaf', 'food_bowl_noodle', 'bakery_wall_art']) assert.ok(!s.bag.furniture.includes(id), `${id} is not given away`);
+  for (const id of ['bed_bread_loaf', 'food_bowl_noodle']) assert.ok(!s.bag.furniture.includes(id), `${id} is not given away`);
   assert.ok(!s.bag.toys.some((id) => id.startsWith('toy_')), 'no town toy given away');
   const v25 = await boot({ ...v11, version: 25, bag: { accessories: ['collar12', 'ribbon'], furniture: ['bed_cloud'], toys: ['ball'], finds: { forage_rose: 1 } }, bakery: job });
-  assert.deepEqual([v25.version, v25.bag.accessories, v25.bag.furniture, v25.bag.toys], [43, ['collar12', 'ribbon', 'bakers_cap'], ['bed_cloud', 'carpet_cream'], ['ball']], 'nothing lost, the cap for her two stars');
+  assert.deepEqual([v25.version, v25.bag.accessories, v25.bag.furniture, v25.bag.toys], [44, ['collar12', 'ribbon', 'bakers_cap'], ['bed_cloud', 'carpet_cream'], ['ball']], 'nothing lost, the cap for her two stars');
   assert.equal(v25.shop.curio, true, 'a find in the bag: the Curio Shop is open');
 
   // v28: Town T4. A v27 save keeps everything, its plushes too; it has learned no recipe yet, and quests go on where they were.
   const bag = { accessories: ['collar12'], furniture: ['bed_cloud'], toys: ['ball', 'plush_vox', 'plush_pierrot'], finds: {} };
   const v27 = await boot({ ...v11, version: 27, bag, friends: { pierrot: { ...met, quest: 1 } }, meetings: { done: ['pierrot'], again: [] } });
-  assert.deepEqual([v27.version, v27.bag.toys, v27.bag.recipes, v27.friends.pierrot.quest, v27.friends.pierrot.count], [43, bag.toys, [], 1, 0], 'v27 upgraded, nothing lost');
+  assert.deepEqual([v27.version, v27.bag.toys, v27.bag.recipes, v27.friends.pierrot.quest, v27.friends.pierrot.count], [44, bag.toys, [], 1, 0], 'v27 upgraded, nothing lost');
   const taught = await boot({ ...v11, version: 28, bag: { ...bag, recipes: ['pizza', 'nonsense'] } });
   assert.deepEqual(taught.bag.recipes, ['pizza'], 'a learned recipe is kept');
 
@@ -204,7 +204,7 @@ try {
   const NOODLE = { shifts: 0, day: 0, today: 0, special: { day: 0, id: null, berry: false }, last: [], sign: { noted: false, told: true } };   // told: a save with four stars hears the news on loading
   const pro = { ...job, stars: 4, points: 71, shifts: 40, today: 1 }, owns = { accessories: ['collar12', 'ribbon', 'bakers_cap'], furniture: ['bed_cloud'], toys: ['ball', 'plush_vox'], finds: { forage_rose: 2 }, recipes: ['ramen'] }, ownsNow = { ...owns, furniture: ['bed_cloud', 'carpet_cream'] };
   const v29 = await boot({ ...v11, version: 29, daddy: { ...v11.daddy, giftDay: 999 }, bag: owns, bakery: pro, acts: played, friends: { gojo: { ...met, points: 33 } }, meetings: { done: ['pierrot', 'gojo'], again: [] } });
-  assert.deepEqual([v29.version, v29.bakery, v29.noodle, v29.bag, v29.daddy.coins, v29.acts, v29.friends.gojo.points], [43, pro, NOODLE, ownsNow, 321, played, 33], 'v29 upgraded, nothing lost');
+  assert.deepEqual([v29.version, v29.bakery, v29.noodle, v29.bag, v29.daddy.coins, v29.acts, v29.friends.gojo.points], [44, pro, NOODLE, ownsNow, 321, played, 33], 'v29 upgraded, nothing lost');
   assert.deepEqual(s.noodle, { ...NOODLE, sign: { noted: false, told: false } }, 'no news before the fourth star');
   const evening = { shifts: 6, day: 2, today: 1, special: { day: 3, id: 'ramen', berry: false }, last: ['yuji', 'panda'], sign: { noted: true, told: true } };
   const late = await boot({ ...v11, version: 30, bakery: pro, noodle: evening, place: 'noodle_bar', clock: { minutes: 19 * 60, day: 3 } });
@@ -214,35 +214,35 @@ try {
 
   // v31: Pierrot's puppet stories. A v30 save starts with none seen (one whose quest is done can watch the first at once); a count in use is kept, a broken one repaired.
   const v30 = await boot({ ...v11, version: 30, friends: { pierrot: { ...met, points: 61, quest: 4 } }, meetings: { done: ['pierrot'], again: [] } });
-  assert.deepEqual([v30.version, v30.puppets, v30.friends.pierrot.quest, v30.friends.pierrot.points, v30.daddy.coins], [43, { day: 0, count: 0 }, 4, 61, v11.daddy.coins], 'v30 upgraded, nothing lost');
+  assert.deepEqual([v30.version, v30.puppets, v30.friends.pierrot.quest, v30.friends.pierrot.points, v30.daddy.coins], [44, { day: 0, count: 0 }, 4, 61, v11.daddy.coins], 'v30 upgraded, nothing lost');
   assert.deepEqual((await boot({ ...v11, version: 31, puppets: { day: 3, count: 7 } })).puppets, { day: 3, count: 7 }, 'stories seen are kept');
   assert.deepEqual((await boot({ ...v11, version: 31, puppets: { day: 'x', count: -2 } })).puppets, { day: 0, count: 0 }, 'a broken count is repaired');
 
   // v32: the circus tent now waits for day 4, one shift is kept for the Noodle Bar, new games lose the three plush prizes. A save keeps all it had.
   const toys = ['ball', 'plush_gojo', 'plush_duo', 'plush_smg4'];
   const day3 = await boot({ ...v11, version: 31, bag: { toys }, friends: { pierrot: { ...met, points: 22 } }, meetings: { done: ['pierrot'], again: [] } });
-  assert.deepEqual([day3.version, day3.bag.toys, day3.unlocked.rooms], [43, toys, ['bedroom', 'circus_gate']], 'plushes and the circus kept');
+  assert.deepEqual([day3.version, day3.bag.toys, day3.unlocked.rooms], [44, toys, ['bedroom', 'circus_gate']], 'plushes and the circus kept');
   assert.ok(await page.evaluate(async () => (await import('./src/systems/places.js')).places.open('circus_gate')), 'the tent stays up on day 3');
   const early = await boot({ ...v11, version: 31, friends: { pierrot: { ...met, points: 8 } } });
   assert.deepEqual(early.unlocked.rooms, ['bedroom'], 'no tent given to a save that had none');
 
   // v33: Willow Bridge and Lantern Lane. A circus that was open (also one closed inside the gate) stays open all the way there.
   const inside = await boot({ ...v11, version: 32, unlocked: { rooms: ['bedroom', 'circus_gate'] }, place: 'circus_gate' });
-  assert.deepEqual([inside.version, inside.place, inside.skillHint], [43, 'circus_gate', false], 'still at the gate, the hint not yet told');
+  assert.deepEqual([inside.version, inside.place, inside.skillHint], [44, 'circus_gate', false], 'still at the gate, the hint not yet told');
   assert.ok(await page.evaluate(async () => { const { places } = await import('./src/systems/places.js'); return ['circus_willow_bridge', 'circus_lantern_lane', 'circus_gate'].every((id) => places.open(id)); }), 'the whole way is open');
 
   // v34: the 8 and 10 heart scenes. A save with full hearts keeps everything (hearts, coins, how far the quests are) and has seen none of them yet; broken entries go.
   const full = { ...met, points: 100, quest: 4, scenes: [2, 4, 6] };
   const v33 = await boot({ ...v11, version: 33, daddy: { ...v11.daddy, giftDay: 999 }, friends: { gojo: full, vox: { ...full, quest: 3 } } });
-  assert.deepEqual([v33.version, v33.stories, v33.daddy.coins, v33.friends.gojo.points, v33.friends.gojo.quest, v33.friends.vox.quest], [43, { day: 0, seen: [] }, 321, 100, 4, 3], 'v33 upgraded, nothing lost');
+  assert.deepEqual([v33.version, v33.stories, v33.daddy.coins, v33.friends.gojo.points, v33.friends.gojo.quest, v33.friends.vox.quest], [44, { day: 0, seen: [] }, 321, 100, 4, 3], 'v33 upgraded, nothing lost');
   const mended = await boot({ ...v11, version: 34, stories: { day: 'x', seen: ['gojo_quiet', 'nobody', 'gojo_quiet'] } });
   assert.deepEqual(mended.stories, { day: 0, seen: ['gojo_quiet'] }, 'broken scene entries repaired');
   // v35: the Blooper reel, and a friend's place that opens by itself from a quest that was already done.
   const reel = await boot({ ...v11, version: 34, friends: { smg4: { ...full, quest: 5 } }, reel: { day: null, got: ['yawn', 'nothing'] } });
-  assert.deepEqual([reel.version, reel.reel, reel.unlocked.rooms], [43, { day: 0, got: ['yawn'] }, ['bedroom', 'glitch_studio']], 'v34 upgraded, the Edit Bay invites her');
+  assert.deepEqual([reel.version, reel.reel, reel.unlocked.rooms], [44, { day: 0, got: ['yawn'] }, ['bedroom', 'glitch_studio']], 'v34 upgraded, the Edit Bay invites her');
   // v36: the friends' presents. Hearts reached long ago: the pieces and costumes are there at once with ONE diary note, nothing else changed; no hearts, no present.
   const gifted = await boot({ ...v11, version: 35, daddy: { ...v11.daddy, giftDay: 999 }, bag: owns, home: { bedroom: { bed: 'bed_cloud' } }, friends: { gojo: full, jax: { ...met, points: 45 }, pomni: { ...met, points: 39 } }, notes: [] });
-  assert.deepEqual([gifted.version, gifted.presents.got, gifted.presents.tell], [43, ['star_lantern', 'blindfold_ribbon', 'prank_crate'], ['star_lantern', 'blindfold_ribbon', 'prank_crate']], 'v35 upgraded, presents for the hearts she has');
+  assert.deepEqual([gifted.version, gifted.presents.got, gifted.presents.tell], [44, ['star_lantern', 'blindfold_ribbon', 'prank_crate'], ['star_lantern', 'blindfold_ribbon', 'prank_crate']], 'v35 upgraded, presents for the hearts she has');
   assert.deepEqual([gifted.bag.furniture, gifted.bag.accessories, gifted.home, gifted.daddy.coins, gifted.friends.gojo.points], [['bed_cloud', 'carpet_cream', 'star_lantern', 'prank_crate'], [...owns.accessories, 'blindfold_ribbon'], { bedroom: { bed: 'bed_cloud' } }, 321, 100], 'nothing lost, nothing moved');
   assert.equal(gifted.notes.filter((n) => n.icon === '💝').length, 1, 'one message for all of them');
   const kept36 = await boot({ ...v11, version: 36, events: { movie: { day: 'x', count: 2, told: true }, circus: { day: 1 } } });
@@ -252,7 +252,7 @@ try {
 
   // v37: Christmas. Nothing she had is lost; the Job has not begun and none of its things are owned; a plush without a picture becomes the chewed sock; a job in the sack is kept.
   const v36 = await boot({ ...v11, version: 36, daddy: { ...v11.daddy, giftDay: 999 }, lara: { ...v11.lara, favToy: 'plush_grinch', toyLove: { ball: 6, plush_grinch: 4 } }, bag: { ...owns, toys: ['ball', 'plush_grinch'] }, friends: { gojo: full }, presents: { got: ['star_lantern', 'blindfold_ribbon'], tell: [] } });
-  assert.deepEqual([v36.version, v36.job, v36.bag, v36.daddy.coins, v36.friends.gojo.points], [43, { on: false, got: [], day: 0, today: 0, turned: false, done: false }, { ...v36.bag, ...ownsNow, toys: ['ball', 'chewed_sock'] }, 321, 100], 'v36 upgraded, nothing lost');
+  assert.deepEqual([v36.version, v36.job, v36.bag, v36.daddy.coins, v36.friends.gojo.points], [44, { on: false, got: [], day: 0, today: 0, turned: false, done: false }, { ...v36.bag, ...ownsNow, toys: ['ball', 'chewed_sock'] }, 321, 100], 'v36 upgraded, nothing lost');
   assert.deepEqual([v36.lara.favToy, v36.lara.toyLove], ['chewed_sock', { ball: 6, chewed_sock: 4 }]);
   const robbing = await boot({ ...v11, version: 37, job: { on: true, got: ['gojo', 'nobody'], day: 3, today: 1 } });
   assert.deepEqual(robbing.job, { on: true, got: ['gojo'], day: 3, today: 1, turned: false, done: false }, 'the sack is kept');
@@ -263,7 +263,7 @@ try {
     bag: { ...owns, furniture: ['sofa_lilac', 'tv_rose', 'binder_moon', 'plush_shelf_rose', 'plush_shelf_lilac', 'carpet_rose', 'carpet_cream', 'star_lantern', 'prank_crate', 'tree_christmas'] },
     home: { bedroom: { carpet: 'carpet_cream' }, lounge }, cards: { owned: { tari: 2 }, starter: true }, cups: { jump: { puppy: { best: 3, runs: 2, prize: true } } } };
   const v37 = await boot(full37);
-  assert.deepEqual([v37.version, v37.bag.furniture, v37.cosy], [43, full37.bag.furniture.slice(3), {}], 'v37 upgraded, only the painted pieces left the bag');
+  assert.deepEqual([v37.version, v37.bag.furniture, v37.cosy], [44, full37.bag.furniture.slice(3), {}], 'v37 upgraded, only the painted pieces left the bag');
   assert.deepEqual(v37.home, { bedroom: { carpet: 'carpet_cream' }, lounge: { plush_shelf: 'plush_shelf_lilac', tree: 'tree_christmas', friend_left: 'star_lantern', friend_right: 'prank_crate' } }, 'every other piece stands where it stood');
   assert.deepEqual([v37.daddy.coins, v37.friends.gojo.points, v37.cards.owned, v37.cups.jump.puppy.best], [381, 100, { tari: 2 }, 3]);
   const scene = await page.evaluate(() => { const r = window.__lara.scenes.room(); return { rug: r.props.items.carpet?.id, shelf: r.props.items.plush_shelf?.id, cups: r.painted.things.length - r.painted.photos.length, photos: r.painted.photos.length / 2, y: r.lara.y }; });
@@ -276,12 +276,12 @@ try {
   const v38 = await boot({ ...v11, version: 38, daddy: { ...v11.daddy, giftDay: 999 }, friends: { gojo: full }, presents: { got: ['star_lantern', 'blindfold_ribbon'], tell: [] },
     bag: { ...owns, furniture: ['fridge_rose', 'stove_cream', 'kitchen_table', 'stool_sage', 'stool_rose', 'mat_sage', 'star_lantern'] },
     home: { kitchen: { fridge: 'fridge_rose', stool: 'stool_rose', mat: 'mat_sage', friend_right: 'star_lantern' } } });
-  assert.deepEqual([v38.version, v38.bag.furniture, v38.daddy.coins, v38.home], [43, ['mat_sage', 'star_lantern', 'carpet_cream'], 361, { kitchen: { mat: 'mat_sage', friend_right: 'star_lantern' } }], 'v38 upgraded, only the painted pieces left');
+  assert.deepEqual([v38.version, v38.bag.furniture, v38.daddy.coins, v38.home], [44, ['mat_sage', 'star_lantern', 'carpet_cream'], 361, { kitchen: { mat: 'mat_sage', friend_right: 'star_lantern' } }], 'v38 upgraded, only the painted pieces left');
 
   // v40: the bathroom repaint. The tub and the toilet leave the bag and the picks; the friend's present in the corner stays; she does not start inside the furniture.
   const v39 = await boot({ ...v11, version: 39, place: 'bedroom', daddy: { ...v11.daddy, giftDay: 999 }, friends: { gojo: full }, presents: { got: ['star_lantern', 'blindfold_ribbon'], tell: [] },
     bag: { ...owns, furniture: ['tub_rose', 'bed_cloud', 'toilet_rose', 'star_lantern'] }, home: { bedroom: { bed: 'bed_cloud' }, bathroom: { tub: 'tub_rose', toilet: 'toilet_rose', friend_left: 'star_lantern' } } });
-  assert.deepEqual([v39.version, v39.bag.furniture, v39.home], [43, ['bed_cloud', 'star_lantern', 'carpet_cream'], { bedroom: { bed: 'bed_cloud' }, bathroom: { friend_left: 'star_lantern' } }], 'v39 upgraded, only the tub and toilet left');
+  assert.deepEqual([v39.version, v39.bag.furniture, v39.home], [44, ['bed_cloud', 'star_lantern', 'carpet_cream'], { bedroom: { bed: 'bed_cloud' }, bathroom: { friend_left: 'star_lantern' } }], 'v39 upgraded, only the tub and toilet left');
   const bed = await page.evaluate(() => { const r = window.__lara.scenes.room(); return [r.place, r.props.items.bed?.id, r.props.blocks(r.lara)]; });
   assert.deepEqual(bed, ['bedroom', 'bed_cloud', false], 'her own bed is there and she does not stand in it');
 
@@ -291,9 +291,15 @@ try {
 
   // v43: friends come to the house: nobody has knocked yet, nothing noticed; a visit that was going on when the game closed goes on, or is over when its hour has passed.
   const v42 = await boot({ ...v11, version: 42, daddy: { ...v11.daddy, giftDay: 999 }, friends: { gojo: full } });
-  assert.deepEqual([v42.version, v42.visits, v42.notices, v42.friends.gojo.points], [43, { day: 0, who: {}, now: null }, { trick: 0, cup: 0, said: {}, last: {} }, full.points], 'v42 upgraded, the house is quiet');
+  assert.deepEqual([v42.version, v42.visits, v42.notices, v42.friends.gojo.points], [44, { day: 0, who: {}, now: null }, { trick: 0, cup: 0, said: {}, last: {} }, full.points], 'v42 upgraded, the house is quiet');
   const ranOut = await boot({ ...v11, version: 43, daddy: { ...v11.daddy, giftDay: 999 }, friends: { gojo: full }, visits: { day: 1, who: { gojo: { asked: 1, seen: 1, n: 1 } }, now: { who: 'gojo', v: 0, until: 1, met: true, way: false } } });
   assert.deepEqual([ranOut.visits.now, ranOut.visits.who.gojo.n], [null, 1], 'a visit that ran out while the game was closed is over');
+
+  // v44: no wall art in the bedroom. Bought pieces give their coins back once, everything else she owns and where it stands stays.
+  const art = async (version, furniture) => { const got = await boot({ ...v11, version, daddy: { ...v11.daddy, giftDay: 999 }, bag: { ...owns, furniture }, home: { bedroom: { wall_art: furniture.at(-1), bed: 'bed_cloud' } } }); return [got.version, got.daddy.coins, got.bag.furniture, got.home]; };
+  const plain = { bedroom: { bed: 'bed_cloud' } };
+  assert.deepEqual(await art(43, ['bed_cloud', 'carpet_cream', 'bedroom_art_moon', 'bedroom_art_paw', 'bedroom_art_roses', 'bakery_wall_art']), [44, 551, ['bed_cloud', 'carpet_cream'], plain], 'both bought pieces are paid back');
+  assert.deepEqual(await art(43, ['bed_cloud', 'carpet_cream', 'bedroom_art_moon']), [44, 321, ['bed_cloud', 'carpet_cream'], plain], 'the starter piece cost nothing');
 
   assert.deepEqual(errors, [], 'no console errors');
   console.log('Save migration test passed');

@@ -52,7 +52,7 @@ for (const w of Object.values(WISHES)) { for (const l of [...w.line, ...(w.thank
 for (const r of ['bedroom', 'kitchen', 'bathroom']) for (const key of paintedImages(ROOMS[r])) { const [g, n] = key.split('/'); assert.ok(manifest[g]?.[n], key); }
 
 // 3. Where she stands: on the floor, never inside a piece (whatever Daddy puts there; with a friend's present in the corner she stands aside), and never over an exit sign, also not while she asks at a door.
-const stands = (R) => decorateOptions(Object.keys(ROOMS).find((k) => ROOMS[k] === R)).filter((o) => !SLOT_TYPES[FURNITURE[o.pieceId].slot].flat && !FURNITURE[o.pieceId].wall)
+const stands = (R) => decorateOptions(Object.keys(ROOMS).find((k) => ROOMS[k] === R)).filter((o) => !SLOT_TYPES[FURNITURE[o.pieceId].slot].flat)
   .map((o) => ({ ...o, box: pieceBox(manifest, R, R.slots[o.slotId], FURNITURE[o.pieceId]) }));
 const inside = ([x, y], b) => x > b.x0 && x < b.x1 && y < b.y1 + 12 && y > b.y1 - Math.max(30, (b.y1 - b.y0) * 0.35);
 const signOf = (ex) => { const [x, y] = ex.sign || [ex.door.x, ex.door.y + ex.door.h * 0.18]; return { x0: x - 66, x1: x + 66, y0: y - 23, y1: y + 17 }; };

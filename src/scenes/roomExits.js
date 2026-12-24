@@ -102,13 +102,6 @@ export class RoomExits {
       const spark = sc.add.image(d.x, d.y + d.h * 0.25, 'glow-big').setTint(0xfff0b8).setBlendMode(Phaser.BlendModes.ADD).setDepth(49).setScale(Math.min(d.w, GLOW[0]) / 90, Math.min(d.h, GLOW[1]) / 90).setAlpha(0.35);
       sc.tweens.add({ targets: spark, alpha: 0.75, scaleX: spark.scaleX * 1.15, scaleY: spark.scaleY * 1.15, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       objs.push(spark);
-      if (d.mark) {   // a glowing arch outline over an archway the picture barely shows
-        const r = d.w / 2, top = d.y - d.h / 2, bot = d.y + d.h / 2, g = sc.add.graphics().setDepth(2590);
-        const arch = () => g.beginPath().moveTo(d.x - r, bot).lineTo(d.x - r, top + r).arc(d.x, top + r, r, Math.PI, 0, false).lineTo(d.x + r, bot).strokePath();
-        g.lineStyle(16, 0xffa8cf, 0.45); arch(); g.lineStyle(6, 0xffffff, 0.95); arch();
-        sc.tweens.add({ targets: g, alpha: { from: 0.5, to: 1 }, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-        objs.push(g);
-      }
       objs.push(sc.add.zone(d.x, d.y, d.w + DOOR_PAD * 2, d.h + DOOR_PAD).setDepth(50).setInteractive().setData('tap', go).setData('exit', true));
     }
     this.signs.push({ name, objs, sign, side, at, w: t.width + 24 + (side ? 56 : 0) });

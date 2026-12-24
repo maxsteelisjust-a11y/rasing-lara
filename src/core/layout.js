@@ -79,7 +79,7 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
         if (ob) b = { x0: Math.min(b.x0, ob.x0), x1: Math.max(b.x1, ob.x1), y0: Math.min(b.y0, ob.y0), y1: Math.max(b.y1, ob.y1) };
       }
     }
-    if (b) out.push({ kind: SLOT_TYPES[def.slot]?.flat ? 'flat' : 'prop', id: `${sid}:${pick[sid] || slot.default}`, box: b, tap: !!slot.tap, wall: !!def.wall });
+    if (b) out.push({ kind: SLOT_TYPES[def.slot]?.flat ? 'flat' : 'prop', id: `${sid}:${pick[sid] || slot.default}`, box: b, tap: !!slot.tap });
   }
   for (const [id, p] of Object.entries(room.painted || {})) { const [x0, y0, x1, y1] = p.box; out.push({ kind: 'painted', id, box: { x0, y0, x1, y1 }, tap: true, over: p.over }); }
   const f = room.floor;
@@ -201,7 +201,6 @@ export function clashes(items, v0, room, gap = SAFE.gap) {
     if ((a.it.kind === 'flat' && !a.it.tap) || (c.it.kind === 'flat' && !c.it.tap)) continue;
     if (a.it.kind === 'door' && c.it.kind === 'exit' && a.it.id === c.it.id) continue;
     if (a.it.kind === 'exit' && c.it.kind === 'door' && a.it.id === c.it.id) continue;
-    if (a.it.wall && c.it.wall) continue;
     if (a.it.over === c.it.id || c.it.over === a.it.id) continue;   // painted in front of the other on purpose (the cushion by the table), and tapped first
     if (has('painted') && has('prop') && !covers(a.it.kind === 'painted' ? a.b : c.b, a.it.kind === 'painted' ? c.b : a.b)) continue;
     if (!overlap(a.b, c.b, gap)) continue;

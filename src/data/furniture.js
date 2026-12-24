@@ -4,7 +4,7 @@
 //          tops up, see systems/bowls.js). img = picture. empty = picture when used up (bowls).
 // states = other pictures for the same piece ({ on: '…' } lamp lit); they keep
 //          the piece's size. origin = { state: x } where the piece's middle is in that picture (0..1), for
-//          pictures that grow to one side. wall = hangs on the wall (no floor shadow).
+//          pictures that grow to one side.
 // size   = how tall it is next to Lara standing at the same spot (2.5 = two and a half Laras tall).
 //          Carpets use the slot's width instead (they are flattened to the floor, never resized by hand).
 // sleep  = (beds) where she curls up: [x, y] as a share of the bed's width / height, measured from
@@ -24,7 +24,6 @@ export const SLOT_TYPES = {
   toy_basket: { label: 'Toy basket', icon: '🧺' },
   plush_shelf: { label: 'Plush display', icon: '🎀' },
   lamp:       { label: 'Lamp',       icon: '💡' },
-  wall_art:   { label: 'Wall art',   icon: '🖼️' },
   mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
   tree:       { label: 'Christmas tree', icon: '🎄' },
   train_mat:  { label: 'Training mat', icon: '🏅', flat: true },
@@ -78,12 +77,6 @@ export const FURNITURE = {
   lamp_rose:  { name: 'Rose petal lamp', slot: 'lamp', img: 'furniture/lamp_rose_off',  states: { on: 'furniture/lamp_rose_on' },  size: 0.95, glow: [0.5, 0.28], unlock: { start: true } },
   lamp_cream: { name: 'Cream lace lamp', slot: 'lamp', img: 'furniture/lamp_cream_off', states: { on: 'furniture/lamp_cream_on' }, size: 0.95, glow: [0.5, 0.3],  unlock: { shop: 90 } },
   lamp_moon:  { name: 'Crescent lamp',   slot: 'lamp', img: 'furniture/lamp_moon_off',  states: { on: 'furniture/lamp_moon_on' },  size: 0.95, glow: [0.55, 0.3], unlock: { explore: 'woods' } },
-
-  // Bedroom wall art (hangs on the wall; size = height next to Lara at the back of the room).
-  bedroom_art_moon:  { name: 'Moon frame',  slot: 'wall_art', img: 'furniture/bedroom_art_moon',  size: 0.78, wall: true, unlock: { start: true } },
-  bedroom_art_roses: { name: 'Rose cloud',  slot: 'wall_art', img: 'furniture/bedroom_art_roses', size: 0.75, wall: true, unlock: { shop: 70 } },
-  bedroom_art_paw:   { name: 'Paw hoop',    slot: 'wall_art', img: 'furniture/bedroom_art_paw',   size: 0.83, wall: true, unlock: { friend: 'Pomni', level: 1 } },
-  bakery_wall_art:   { name: 'Bakery picture', slot: 'wall_art', img: 'furniture/bakery_wall_art', size: 0.75, wall: true, unlock: { shop: 160 }, stock: 'bow' },
 
   // Kitchen floor mats (the fridge, stove and table are part of the room's picture: `painted` in data/rooms.js).
   mat_butter:  { name: 'Butter moon mat', slot: 'mat', img: 'furniture/kitchen_mat_butter', unlock: { start: true } },

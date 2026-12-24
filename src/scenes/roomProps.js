@@ -75,11 +75,9 @@ export class RoomProps {
     } else {
       it.img = room.add.image(slot.x, slot.y, def.img).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + slot.y);
       it.img.setScale((def.size * this.laraHeightAt(slot.y)) / it.img.height);
-      if (!def.wall) {
-        const sw = it.img.displayWidth * (def.shadow ?? 0.85);
-        it.shadow = room.add.image(slot.x, slot.y - 2, 'contact-shadow').setDisplaySize(sw, sw * 0.2)
-          .setTint(LOOK.shadow.color).setAlpha(PROP_SHADOW).setDepth(FLOOR_DEPTH + slot.y - 1);
-      }
+      const sw = it.img.displayWidth * (def.shadow ?? 0.85);
+      it.shadow = room.add.image(slot.x, slot.y - 2, 'contact-shadow').setDisplaySize(sw, sw * 0.2)
+        .setTint(LOOK.shadow.color).setAlpha(PROP_SHADOW).setDepth(FLOOR_DEPTH + slot.y - 1);
     }
     it.w = it.img.displayWidth; it.h = it.img.displayHeight;
     it.base = [it.img.scaleX, it.img.scaleY];

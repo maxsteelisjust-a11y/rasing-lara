@@ -58,9 +58,9 @@ for (const [w, h] of SAFE.phones) assert.ok(viewOf(B, w, h).halfW >= 350 && view
 for (const [id, R] of Object.entries({ bedroom: R0, bathroom: B })) for (const ex of Object.values(R.exits)) {
   const [x, y] = ex.spot;
   assert.ok(x >= R.floor.left && x <= R.floor.right && y >= R.floor.top, `${id}: ${ex.label} spot`);
-  for (const o of decorateOptions(id)) { const d = FURNITURE[o.pieceId], b = pieceBox(manifest, R, R.slots[o.slotId], d); assert.ok(SLOT_TYPES[d.slot].flat || d.wall || !(x > b.x0 && x < b.x1 && y > b.y1 - Math.max(30, (b.y1 - b.y0) * 0.35) && y < b.y1 + 12), `${id}: ${o.pieceId} stands in the way to the ${ex.label}`); }
+  for (const o of decorateOptions(id)) { const d = FURNITURE[o.pieceId], b = pieceBox(manifest, R, R.slots[o.slotId], d); assert.ok(SLOT_TYPES[d.slot].flat || !(x > b.x0 && x < b.x1 && y > b.y1 - Math.max(30, (b.y1 - b.y0) * 0.35) && y < b.y1 + 12), `${id}: ${o.pieceId} stands in the way to the ${ex.label}`); }
 }
-for (const o of decorateOptions('bedroom').filter((d) => d.slotId !== 'wall_art' && d.slotId !== 'carpet')) {
+for (const o of decorateOptions('bedroom').filter((d) => d.slotId !== 'carpet')) {
   const b = pieceBox(manifest, R0, R0.slots[o.slotId], FURNITURE[o.pieceId]);
   assert.ok(!(b.x0 < 420 && b.x1 > 290 && b.y1 > 960 && b.y0 < 1200), `${o.pieceId} stands in the middle of the bedroom`);
 }
