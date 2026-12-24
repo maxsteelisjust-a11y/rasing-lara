@@ -250,3 +250,6 @@ Made by Astra, PROCESSED and in the game (Claude, 22 Dec 2026).
 - [x] 1 small hat bell for Pomni (gold jester bell, transparent, 256×256, shown about a sixth of Lara's height). **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/pomni_hat_bell.webp` — PROCESSED (Claude, 23 Dec 2026)
 - [x] 1 orb for Gojo's throw (round, soft blue, transparent, 256×256, about a quarter of Lara's height), clearly different from the orb painted by the academy door. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/gojo_throw_orb.webp` — PROCESSED (Claude, 23 Dec 2026)
 - [x] 3 dock icons in the same pink style as the others: orb, TV set, film strip. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/icon_orb.webp`, `icon_tv.webp`, `icon_film_strip.webp` — PROCESSED (Claude, 23 Dec 2026)
+
+## Odin's care (24 Dec 2026; step B3, optional: without them use his ten poses)
+- [ ] 5 more Odin poses, same dog, size and light as `assets/incoming/odin/`: poorly in a blanket, muddy, in bath foam, carrying his empty bowl, fainted on his side.

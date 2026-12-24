@@ -237,7 +237,7 @@ Voice: CHARACTERS.md section 2. Creepy and funny, nothing about bodies.
 ## 11. Odin (owner, 24 Dec 2026)
 Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears, grey muzzle, a white patch on his chest. In the game he lives with Lara. Art: `assets/incoming/odin/`. Built together with section 5, because he uses the same kind of behaviour.
 
-**What he is:** company, an extra. No needs, hearts, quests, coins, battles or chores, and nothing depends on him. He is never sick, sad, lost or in trouble, and nobody is mean to him. He is a real dog: he never talks, not even in thoughts. What he does is told by his pose and now and then a small sign (💤, ❓, ❤️).
+**What he is:** company, with a little care of his own (below). No hearts, quests, coins or battles, and nothing else in the game depends on him. He can be poorly for a day, but he always gets well, whatever Daddy does. He never dies, runs away, gets lost or is in danger, and nobody is mean to him. He is a real dog: he never talks, not even in thoughts. What he does is told by his pose and now and then a small sign (💤, ❓, ❤️).
 **Who he is (from the owner):** he loves to wander about, he is mischievous, and he begs for food. Small, serious, very loyal, and funny: he does the silliest things with a completely straight face.
 
 **Where:** bedroom, lounge, kitchen and bathroom. He lives there from the start, also in old saves. He is in one room at a time and wanders by himself, so you find him somewhere. Now and then you see him walk in or out through a door, and sometimes he trots after Lara a few seconds after she changed rooms. He goes nowhere else.
@@ -262,7 +262,17 @@ Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears
 - Waits by the door when Lara has been out, and is glad when she is back.
 - By the Christmas tree in the season, sitting in front of it.
 
-**What Daddy can do:** tap him (a scratch: he leans in, tilts his head or flops over), tap again for a belly rub. Tap him asleep: one ear moves. That's all, no menu.
+**What Daddy can do:** tap him (a scratch: he leans in, tilts his head or flops over), tap again for a belly rub. Tap him asleep: one ear moves. When he needs something, a tap on him does that instead. No menu.
+
+**Looking after Odin** (owner, 24 Dec 2026: he may be ill and need care). Funny and cosy, never a burden: no meters, no numbers, no timer, no guilt. A small sign over his head says what he needs. At most one thing a game day besides his food, and never while Lara urgently needs something. Not done? He waits, and the next morning it has sorted itself out. Everything is a few taps or strokes in the room, 10 to 20 seconds, no minigame screen.
+- **Food:** his own bowl in the kitchen, clear of Lara's. One tap fills it, free, once a day. Forgotten? He carries the empty bowl into the room Lara is in, puts it down and stares.
+- **Muddy** (about every four days; nobody knows where he has been, he leaves a few paw prints): the bath. Rub the foam in. He sits through it with the face of somebody writing a complaint, then shakes the water all over Lara.
+- **Brush** (about every five days): long strokes, he leans in until he tips over.
+- **Nails** (about once in ten days): one tap a paw. He faints before you have started. After the fourth he gets up as if nothing happened.
+- **Ears** (about once in ten days): one tap an ear, a back leg starts kicking by itself.
+- **Poorly** (rare, about once in twelve days, never in the first six, and never twice running): a tummy ache because he helped himself to something in the kitchen, or a little cold with one very small sneeze. He lies in a blanket and looks at you. Fetch water, tuck him in, rub his tummy. Lara brings him her favourite toy and lies down next to him. He sleeps, and the next morning he is well again and does zoomies through the whole house. Tummy ache only: he looks at the kitchen again. Nothing medical, no needles, no vet, no worrying words.
+- **Thank you:** ❤️, and that evening he does something sweet (lies down on Daddy's side, brings a sock as a present). After every fifth time he was looked after, one new mischief joins his list; half of the list is there from the start.
+- The diary gets a line now and then ("Odin: washed. Odin: offended."). If "Odin at home" is off, all of this rests.
 
 **Friends at the house** notice him now and then, at most one line a visit, in their own voice (VOICES.md): Gojo respects him, Jax tries a prank and is stared at until he gives up, Pomni feels calmer next to him, Pierrot bows and Odin doesn't bow back, Mahito finds him "already finished", Vox can't get a reaction for the camera, SMG4 wants him for a part, the Grinch likes him because he doesn't smile. Max and he sniff and nod. No scene of theirs waits for him.
 
@@ -274,4 +284,4 @@ Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears
 - Sound: use what is there, very little, quieter than Lara. No new files.
 - Settings: "Odin at home", on by default.
 
-**Check when it's built:** an hour of play at home at 360x820 with him in every room: he is seen often enough to be loved, never blocks a tap, never hides Lara, never stands in furniture. Lara's own spots, wishes, visits and bedtime work as before. An old save opens with him in it.
+**Check when it's built:** an hour of play at home at 360x820 with him in every room: he is seen often enough to be loved, never blocks a tap, never hides Lara, never stands in furniture. Lara's own spots, wishes, visits and bedtime work as before. An old save opens with him in it. Play two game weeks: his care comes at the rhythm above, never piles up, and a player who ignores all of it loses nothing.
