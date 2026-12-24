@@ -1,0 +1,103 @@
+# Night plan (owner approved, 24 Dec 2026)
+One chat works through this file, one part at a time. **Re-read the rules and the next part from this file before starting each part.** Tick a part and write its commit next to it when it is on main.
+
+## Rules
+- The owner is asleep. Don't stop to ask: pick the sensible option, note it under "Decisions" at the bottom, carry on. You may fix, commit, push and publish without an OK.
+- Pull first. If the house visits (REFINE_PLAN section 4) are not finished on main, stop and say so: another chat is still working.
+- Before any change, mark the version with a git tag `before-bedtime`. If tags cannot be pushed, write the commit id under "Decisions".
+- One part at a time, straight to main, in small commits, only when its own tests and the content check pass. Pull before every push. Never force-push or rewrite history.
+- main must always work. If a part goes wrong, revert it with a new commit, note why, go on to the next.
+- Old saves keep working. Nobody loses coins, items, hearts, quests or places.
+- No new art, no sound yet. Don't change stories, characters or the look of rooms beyond what is written here. Bigger ideas go in docs/IDEAS.md.
+- Test at 360x820 first, then 412x880. Keep effects light for the Blackview Wave 10.
+- During a part, run only the tests it touches. The full round is in the two checks.
+
+## Run 1: make it work well
+### [ ] 1. Moving between rooms
+Rooms get stuck, mostly when a second move starts before the first is done (src/core/scenes.js). Lounge then back to bedroom 100 ms later leaves no active room. Two quick Map taps can leave state.place and the room on screen different.
+- Load the next room fully before the old one stops responding. If it takes a moment, show a small soft loading sign, never a frozen screen.
+- One move at a time. A tap during a move waits, and only the last tap counts. The saved place and the room on screen always match, and a failed move recovers by itself.
+- Check every exit both ways, plus Map and Home, on slow and fast loading: house, park, town, bakery, Noodle Bar, circus, friends' places, mountain. Town into the bakery failed in one quick check: find out if that is real.
+- Coming back from the circus takes four screens. Make each quicker, and add a one-tap way back to the park from the Stage, Tent Gate and Lantern Lane.
+- Add an automatic test for quick double moves and for every exit.
+
+### [ ] 2. Day and night
+It feels dark all the time. Light fades from 17:30 to 08:00 (src/data/sky.js), and time runs on while Daddy is away (src/core/save.js).
+- Bright from about 07:00 to 19:00, a pretty sunset until about 20:30, a soft sunrise from about 06:00. Night is cosy and easy to see in, never gloomy.
+- In real playing time about three quarters is light: night hours pass quicker, day hours slower, a whole day takes about as long as now.
+- After a long time away Daddy comes back to a morning or daytime. Never skip more than one day, never harm Lara, never miss a quest, shift or event because of it.
+- At bedtime offer "Sleep until morning", if there is no button for it yet.
+- Fix every opening hour, meal, shift, event, Lara's daily rhythm and test that depends on the old times.
+
+### [ ] 3. Tidy the bedroom and park
+- Bedroom: remove the glowing arch line at the exit to the lounge (`mark: true` in data/rooms.js), and its code if nothing else uses it. Keep the Lounge sign.
+- Bedroom: remove the loose wall hanging (moon plates) and the bedroom's wall art spot. Give back the coins for bought pieces that can't be used anywhere else.
+- Bedroom spacing: the bed is the main piece, the middle is clear, and bowls, basket and lamp each have their own space at the edges.
+- Park: training mat, hurdle, cones and Mahito's burrow are bundled together on the right while the rest is empty. Make clear areas: training with room around it, the burrow by itself near the trees, an open middle for Lara, clear paths to every exit.
+- Move everything tied to those spots: quests, scenes, digs, ducks, picnic, Lara's favourite places.
+
+### [ ] 4. Friends with a daily life
+Their own places feel empty: the owner never finds them there. First find out why, then fix the real cause.
+- Every friend has a simple daily timetable in data: their own place, the park, town, away. It varies a little from day to day and fits each one. The Grinch still avoids town and get-togethers.
+- Each friend with a place is there for a good, regular part of every day, including daytime. Pomni and Jax are at the circus by day too.
+- In the park and town they wander: a slow walk, a stop, a look round, a short word with each other or Lara. No sliding, no walking through things, at most three wandering in one place.
+- A friend is only ever in one place. House visits, bakery and Noodle Bar guests, movie night, picnic, scenes and Christmas follow the same timetable.
+- Every quest stays possible every day. A friend with something to ask or finish is easy to find.
+- The Map shows a small face for each met friend where they are now. If nobody is home, a note on their door says where they went and when they are back.
+- Test 30 game days: everyone findable daily, nobody in two places, no person, prop, sign or dig spot overlapping.
+
+### [ ] 5. Fewer help prompts
+- In every minigame each type of help card shows only the first two times, then play starts straight away. Between steps no card and no "Ready? Go!", just the step's name for a moment.
+- Help comes back once if Daddy does badly at that type twice in a row. "Show help again" in Settings.
+- Old saves that have played plenty start with help off. Other repeating hints around the game also stop once used a few times.
+
+### [ ] 6. Card battles: choose your first hand
+- Only at the start of a battle and only for Daddy: he sees his starting hand before the first turn. Tap marks a card, tap again unmarks it. One button swaps the marked cards, or says "Keep all" if none are marked.
+- Marked cards go back into the deck, it is shuffled, he draws the same number. Once per battle. The opponent never does this. Not in Gojo's card lesson.
+- Run the duel tests. Each opponent stays about as hard as now.
+
+### [ ] 7. Check 1
+Run every test, the content check and the old-save test. Play by tapping: a new game for 5 days, and a late save. Go through every exit and every friend. Fix what you find. Update CLAUDE.md, board, log and the play build, and check the published file opens. **The game must be good to play here, even if nothing below gets done.**
+
+## Run 2: make it better
+### [ ] 8. Every quest, start to finish
+The owner can't test these. Play every quest of Gojo, Mahito, Vox, Pierrot, Pomni, Jax, SMG4 and the Grinch with Max, up to 10 hearts. Each must start, be possible to finish, give its reward once, survive closing and reopening, and never block another. Speeding up time or setting hearts to reach a quest is fine; skipping the quest itself is not. Fix every real bug, with a test where it helps.
+
+### [ ] 9. Progression and money
+Start from docs/PLAYTHROUGH.md and measure again with the new clock and timetables, for a keen player and for a calm one who plays 15 minutes a day.
+- For the first 21 days, every day has something small to look forward to. Spread out days that open too much, fill empty ones with things the game already has. No new characters, places or stories.
+- The Journal's What next? always shows something true and doable, also after day 11.
+- Money: what a day earns, what it costs, how long each shop item takes to save for, and whether anything makes coins too easily. Something nice is always worth saving for. Changes stay within 15% unless something is clearly broken.
+- Affection also rises a little from lessons, shifts and care, not only from stroking.
+- When something opens, tell Daddy once, clearly. Nothing already earned or open is lost.
+- Write the old and new day table in docs/PLAYTHROUGH.md.
+
+### [ ] 10. Settings
+Short, clear, plain words, in groups: Screen, Lara, Help, Save. Test-only settings go under a small "Extras" at the bottom.
+- Every setting works at once, survives a restart and can't break the screen at its lowest or highest value.
+- "Back to normal settings", which never touches progress.
+- If missing: "Less effects" for slower phones, and "Bigger text".
+- If missing: "Save a copy" and "Load a copy", working on an Android phone. Loading asks first and keeps a safety copy. Starting over asks twice.
+
+### [ ] 11. Screens and buttons
+Every screen, sheet and pop-up at 360x820, then 412x880.
+- Easy to read, nothing cut off or covered, buttons big enough for a thumb.
+- Close, back and confirm sit in the same place and look the same. The phone's back button closes the open screen instead of leaving the game.
+- Feed, bath, potty, bed and cook take as few taps as possible.
+- The same thing has the same name and icon everywhere. Never more than one message at a time.
+- Improve what is there, don't redesign it.
+
+### [ ] 12. Nicer minigames, same playing time
+Time, difficulty and rewards stay the same. In cooking, bathing, brushing and training Lara reacts as Daddy plays, food visibly changes as it cooks, steps flow into each other, and there is a small surprise now and then (a bubble on her nose, a sneeze, a stolen lick). Only pictures we already have.
+
+### [ ] 13. Check 2, the big one
+Play by tapping at 360x820: a new game for 14 days, a late save with everything open, and an old save that upgrades.
+- Cover every room and exit, needs, bowls, every recipe, bath, brushing, potty, sleep, toys, dress-up, decorating, training, cups, digging, cards and battles, bakery, Noodle Bar, shops, circus acts, puppet stories, house visits, movie night, picnic, the Journal and Settings, and closing and reopening in the middle of things.
+- Look for errors, missing pictures, cut-off text, overlaps, taps that do nothing, and anything that gets slower the longer it runs. Fix every real bug.
+- Run every test. Update CLAUDE.md, board, log and the play build only if everything passes, and check the published file opens.
+
+## Decisions
+(write them here as you go)
+
+## Morning report
+Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.
