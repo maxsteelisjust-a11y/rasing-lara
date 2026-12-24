@@ -13,7 +13,10 @@ export const cards = {
   unseen() { return Object.keys(state.cards.owned).filter((id) => this.isNew(id)); },
   ownedKinds() { return liveIds(CARDS).filter((id) => this.owns(id)).length; },
 
-  /** The live cards of a rarity that digs and packs can give (wave 1; the others come from visitors and cups). */
+  /** Could a deck still use one more copy? */
+  wants(id) { return this.count(id) < RARITY[CARDS[id].rarity].limit; },
+
+  /** The live cards of a rarity that digs can give (wave 1; what the shop sells = systems/packs.js). */
   pool(rarity) { return liveIds(CARDS).filter((id) => CARDS[id].rarity === rarity && CARDS[id].wave === 1); },
 
   /** Add one copy. Returns { id, isNew, spare } (spare = the coins this copy can be traded for, when it is over the deck limit). A second Legendary is never kept. */
@@ -22,7 +25,7 @@ export const cards = {
     if (!isOn(c)) return null;
     const isNew = !this.owns(id);
     const spare = this.count(id) >= RARITY[c.rarity].limit ? RARITY[c.rarity].spare : 0;
-    if (isNew || spare || this.count(id) < RARITY[c.rarity].limit) state.cards.owned[id] = this.count(id) + 1;
+    if (spare || this.wants(id)) state.cards.owned[id] = this.count(id) + 1;
     bus.emit('cards:changed');
     return { id, isNew, spare };
   },

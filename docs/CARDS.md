@@ -224,7 +224,7 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | Cups (Puppy → Star) | 12, 14, 16, 18 | grows by cup | clever, the last cup tricky | |
 
 ## 8. Collecting (where cards come from)
-**Being reworked (owner, 24 Dec 2026): `docs/REFINE_PLAN.md` section 8 is the plan and wins over this section** (one pack a day, only 18 cards for sale, cards won in battles, Friend's rules, the Card Cup). This is how it works until that is built. Meadow, trails and wild duels are dropped.
+**Reworked 24 Dec 2026 after `docs/REFINE_PLAN.md` section 8** (the plan). Wild duels, meadow and trails are dropped. Every card says in its data where it comes from.
 | Source | What you get | Odds / rule |
 |---|---|---|
 | **First dig** | the **Starter Deck** from a buried chest: Meadow Bunny ×2, Fluttery Butterfly ×2, Little Hedgehog ×2, Pond Duckling, Garden Mouse, Happy Hop, Cosy Bow (all W1 Commons; after the character swap read it as Tari ×2, Niffty ×2, Gangle ×2, Luigi, Megumi, Happy Hop, Cosy Bow, see the mapping table in section 5) | once |
@@ -234,11 +234,11 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | **Visitors** | **4 hearts: their Legendary.** 2 hearts: a Rare from their favourites. 6 hearts: an Epic. Plush toys stay as in DESIGN §7 | fixed, never random |
 | **Cups** | Puppy Cup: pick 1 of 3 Rares · Garden Cup: pick 1 of 2 Epics · **Moon Cup: Moon Sprite** · Star Cup: pick any Epic. First win only; later wins give coins | fixed or choice |
 | **Special quests** | the other Legendary: **Daddy's Warm Hug** (a 7-day care streak, the "I look after her" card) | fixed |
-| **Packs (BUILT, in the binder)** | **Friend Pack = 3 cards for 60 coins**, up to **3 packs a day**; every pack has **at least one Rare or better** | each card: Common 70 / Rare 24 / Epic 6, never Legendary; every 10th pack has an **Epic** |
+| **Friend Packs (binder and Curio Shop, one shared limit)** | **3 different cards for 60 coins, one pack a day** | the 18 cards with `shop: true` only: 12 Commons and 6 Rares (Meggy, Toge, Charlie, Zooble, Tickle Time, Golden Collar). One is always a Rare; cards a deck can still use come more often (`ECONOMY.packs.wanted`). No Epics |
 
-(Built 22 Dec 2026: the three cards of a pack are always different; the pool is the one of the dig spots, so Husk, Panda and Caine still come only from their visitors.)
-(Pack price: Daddy's morning gift is 40 coins, so about one pack every day and a half. All numbers will live in
-`economy.js` and can be tuned. Odds are **never shown as a trick**: the pack shop just lists them, honest and plain.)
+When she owns every copy a deck can use of all 18, the packs are **sold out for good** (`cards.packs.done`), whatever happens to the copies later. Rules `systems/packs.js`, numbers `ECONOMY.packs`, words `data/reveals.js`.
+**Choosing a card** (`systems/prizes.js` + `ui/cardPick.js`): a prize may be "choose one of these". It waits in `cards.picks` until Daddy chooses; the button is on top of the binder.
+The old promise of an Epic in every tenth pack ended in save v46: whoever had started towards the next one chooses an Epic she is missing.
 
 ### Duplicates
 - Keep any number of copies. A deck may hold **2 copies of a Common or Rare, 1 of an Epic or Legendary.**

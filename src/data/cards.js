@@ -1,7 +1,7 @@
 // The card set (docs/CARDS.md §5, DESIGN §8) as data only; the duel rules that read it are in systems/duel.js.
 // Each card: name, rarity (RARITY key), type ('friend' | 'move' | 'gift'), cost in Stars, power + heart (friends only),
 //   keywords (shown bold on the card), effects (what it does in a duel: { when, kind, amount, target }, see data/duels.js), duo (its partner's id), text (one plain line),
-//   art (cards/art_<id>), wave (1 = digging + binder now, 2 = arrives with duels/visitors), source = how it is found
+//   art (cards/art_<id>), wave (1 = dig spots can give it, 2 = they can't), shop = in the Friend Packs (12 Commons and 6 Rares, never an Epic or a world's item), source = how it is found
 //   (shown under a locked card in the binder).
 // RARITY: frame + gem pictures, deck limit (copies a deck may hold), spare = coins for a copy above the deck limit
 //   (traded in the binder, systems/cards.js), dig = may come out of a dig spot, nameTop = its ribbon sits lower than LAYOUT.name.
@@ -30,20 +30,20 @@ export const LAYOUT = {
 
 export const STARTER = ['tari', 'tari', 'niffty', 'niffty', 'gangle', 'gangle', 'luigi', 'megumi', 'happy_hop', 'cosy_bow'];
 
-const DIG = 'Digs and packs';
+const DIG = 'Dig spots', SHOP = { shop: true, source: 'Friend Packs and dig spots' };
 const MOVES_GIFTS_AND_VISITORS = {
   // Moves + gifts (wave 1)
-  happy_hop:          { name: 'Happy Hop', rarity: 'common', type: 'move', cost: 1, text: 'Give a friend +2 Power this turn.', wave: 1, source: DIG,
+  happy_hop:          { name: 'Happy Hop', rarity: 'common', type: 'move', cost: 1, text: 'Give a friend +2 Power this turn.', wave: 1, ...SHOP,
     effects: [{ when: 'onPlay', kind: 'boost', power: 2, turn: true, target: 'friend' }] },
-  cosy_bow:           { name: 'Cosy Bow', rarity: 'common', type: 'gift', cost: 1, text: 'Friend gets +1 Power, +2 Heart.', wave: 1, source: DIG,
+  cosy_bow:           { name: 'Cosy Bow', rarity: 'common', type: 'gift', cost: 1, text: 'Friend gets +1 Power, +2 Heart.', wave: 1, ...SHOP,
     effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 2, target: 'friend' }] },
-  warm_cuddle:        { name: 'That’s My Girl!', rarity: 'common', type: 'move', cost: 1, text: 'Heal 3 to a friend or Lara.', wave: 1, source: DIG,
+  warm_cuddle:        { name: 'That’s My Girl!', rarity: 'common', type: 'move', cost: 1, text: 'Heal 3 to a friend or Lara.', wave: 1, ...SHOP,
     effects: [{ when: 'onPlay', kind: 'heal', amount: 3, target: 'friendOrLara' }] },
-  jingle_bell:        { name: 'Jingle Bell', rarity: 'common', type: 'gift', cost: 2, text: 'Friend gets +2 Power, +2 Heart.', wave: 1, source: DIG,
+  jingle_bell:        { name: 'Jingle Bell', rarity: 'common', type: 'gift', cost: 2, text: 'Friend gets +2 Power, +2 Heart.', wave: 1, ...SHOP,
     effects: [{ when: 'onPlay', kind: 'boost', power: 2, heart: 2, target: 'friend' }] },
-  tickle_time:        { name: 'Tickle Time', rarity: 'rare', type: 'move', cost: 2, text: 'An enemy friend is Stunned, and draw 1.', wave: 1, source: DIG,
+  tickle_time:        { name: 'Tickle Time', rarity: 'rare', type: 'move', cost: 2, text: 'An enemy friend is Stunned, and draw 1.', wave: 1, ...SHOP,
     effects: [{ when: 'onPlay', kind: 'sleepy', target: 'enemy' }, { when: 'onPlay', kind: 'draw', amount: 1 }] },
-  golden_collar:      { name: 'Golden Collar', rarity: 'rare', type: 'gift', cost: 3, text: 'Friend gets +3 Power, +3 Heart and Tough.', wave: 1, source: DIG,
+  golden_collar:      { name: 'Golden Collar', rarity: 'rare', type: 'gift', cost: 3, text: 'Friend gets +3 Power, +3 Heart and Tough.', wave: 1, ...SHOP,
     effects: [{ when: 'onPlay', kind: 'boost', power: 3, heart: 3, word: 'Fluffy', target: 'friend' }] },
   wishing_star:       { name: 'Wishing Star', rarity: 'epic', type: 'move', cost: 4, text: 'Draw 3.', wave: 1, source: DIG,
     effects: [{ when: 'onPlay', kind: 'draw', amount: 3 }] },
@@ -56,7 +56,7 @@ const MOVES_GIFTS_AND_VISITORS = {
     effects: [{ when: 'onPlay', kind: 'boost', power: 1, heart: 2, target: 'friend' }, { when: 'onPlay', kind: 'heal', amount: 2, target: 'lara' }] },
   smg4_blue_cap:      { name: 'SMG4’s Blue Cap', rarity: 'rare', type: 'gift', cost: 2, text: 'Friend gets +2 Power, +1 Heart, and draw 1. “Take two!”', wave: 1, source: DIG,
     effects: [{ when: 'onPlay', kind: 'boost', power: 2, heart: 1, target: 'friend' }, { when: 'onPlay', kind: 'draw', amount: 1 }] },
-  // Legendary: never from digs or packs.
+  // Legendary: never from digs or the shop.
   gojo:               { name: 'Gojo', rarity: 'legendary', type: 'friend', cost: 5, power: 6, heart: 6, keywords: ['Zoomies'], text: 'Throws a sparkly orb right away.', wave: 1, source: 'Gojo’s friendship (4 hearts)' },
   moon_sprite:        { name: 'Moon Sprite', rarity: 'legendary', type: 'friend', cost: 3, power: 3, heart: 4, text: 'While in play, Lara’s hero power costs 1 less.', wave: 1, source: 'Win the Moon Cup',
     effects: [{ when: 'whileInPlay', kind: 'heroCost', amount: -1 }] },

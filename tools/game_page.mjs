@@ -15,6 +15,7 @@ async function playwright() {
 
 let server = null, started = null;
 /** One small static server for the repo on a free port, and one browser: all games of a test share them. */
+export const startGames = () => (started ||= start());
 async function start() {
   const chromium = await playwright();
   server = createServer(async (req, res) => {
@@ -29,7 +30,7 @@ async function start() {
 
 /** Open the game. save = the whole save, or a function that changes a finished one; slow = ms every picture takes to load. */
 export async function openGame({ save = null, width = 360, height = 820, slow = 0, scale = 1 } = {}) {
-  const { port, browser } = await (started ||= start());
+  const { port, browser } = await startGames();
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, hasTouch: true });
   const page = await context.newPage();
   const g = { page, context, errors: [], slow };

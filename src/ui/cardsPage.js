@@ -1,5 +1,5 @@
 // The Cards page of the Journal (the binder in the lounge, the lounge dock's Cards button), three tabs: Binder, Decks (ui/deckPage.js) and Battle (ui/battlePage.js).
-// Binder = Friend Packs for coins (systems/packs.js), then every card by rarity, locked ones as soft silhouettes with where they come from, "7/18", copies (×2) and a
+// Binder = cards waiting to be chosen (ui/cardPick.js), Friend Packs for coins (systems/packs.js), then every card by rarity, locked ones as soft silhouettes with where they come from, "7/18", copies (×2) and a
 // "!" on cards Daddy hasn't looked at yet. Tap or hold a card to see it big; spare copies are traded for coins there, or all at once. Opening the binder counts
 // as looking at the new ones.
 import { url } from '../core/assets.js';
@@ -13,6 +13,7 @@ import { ECONOMY } from '../data/economy.js';
 import { PACK, SPARE } from '../data/reveals.js';
 import { toast } from './toast.js';
 import { cardHtml, openCard, holdToSee } from './cardView.js';
+import { openPick, pickNotice } from './cardPick.js';
 import { deckPage } from './deckPage.js';
 import { battlePage } from './battlePage.js';
 
@@ -33,10 +34,10 @@ export function cardsPage(el) {
 
 /** The Friend Pack counter (systems/packs.js), here and at the Curio Shop. Its button carries data-pack. */
 export function packCounter() {
-  const why = packs.blocked(), P = ECONOMY.packs;
-  return `<div class="packshop"><img src="${url(PACK.closed)}" alt=""><div><b>${PACK.name}</b><p>${PACK.what(P)}</p><p class="sure">${PACK.epic(packs.untilEpic())}</p>
-      <button data-pack${why ? ' disabled' : ''}>${PACK.buy(packs.price)}<small>${why === 'coins' ? PACK.poor : PACK.left(packs.left())}</small></button></div></div>
-    <p class="packodds">${PACK.coins(wallet.coins())}. ${PACK.odds(P)}</p>`;
+  const why = packs.blocked(), sold = why === 'sold';
+  return `<div class="packshop${sold ? ' sold' : ''}"><img src="${url(sold ? PACK.open : PACK.closed)}" alt=""><div><b>${PACK.name}</b><p>${sold ? PACK.soldNote : PACK.what(ECONOMY.packs)}</p>
+      ${sold ? `<p class="sure">${PACK.sold}</p>` : `<button data-pack${why ? ' disabled' : ''}>${PACK.buy(packs.price)}<small>${why === 'coins' ? PACK.poor : PACK.left(packs.left())}</small></button>`}</div></div>
+    <p class="packodds">${sold ? '' : `${PACK.coins(wallet.coins())}. `}${PACK.range(packs.stock().length, liveIds(CARDS).length)}. ${PACK.rest}</p>`;
 }
 
 /** Every card by rarity. fresh = the ones that get a "!". */
@@ -50,6 +51,7 @@ function binderHtml(fresh) {
   };
   return `<h3>🃏 Lara’s cards <span class="hint">${owned} of ${all.length}</span></h3>
     ${owned ? '' : '<div class="scrap soon small"><p>No cards yet! Teach Lara to Dig on the park mat, then dig up the sparkly cracks in the park. The first one hides a chest…</p></div>'}
+    ${pickNotice()}
     ${packCounter()}
     ${spare.copies ? `<button class="tradeall" data-trade>${SPARE.all(spare.copies, spare.coins)}</button>` : ''}
     ${Object.entries(RARITY).map(([r, def]) => {
@@ -73,6 +75,7 @@ function binderPage(el) {
     if (wasHeld()) return;
     const hit = (q) => e.target.closest(q);
     if (hit('[data-pack]')) { const pack = packs.buy(); if (pack) { hit('[data-pack]').disabled = true; bus.emit('finds:show', [pack]); } }
+    else if (hit('[data-pick]')) openPick().then(draw);
     else if (hit('[data-trade]')) trade();
     else if (hit('[data-open]')?.dataset.open) open(hit('[data-open]').dataset.open);
   }, { signal: off.signal });

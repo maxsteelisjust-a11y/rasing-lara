@@ -11,6 +11,7 @@ import { SKILLS } from '../data/skills.js';
 import { CUPS, skillCap } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
+import { PICK } from '../data/reveals.js';
 import { MATS, POWERS } from '../data/duels.js';
 import { FOES, STEPS } from '../data/duelFoes.js';
 import { FINDS } from '../data/loot.js';
@@ -94,6 +95,8 @@ export function sanitize() {
   if (!c.decks[c.deck]) c.deck = 0;
   if (!isObj(c.packs)) c.packs = {};
   for (const k of ['day', 'today', 'opened']) c.packs[k] = Number.isFinite(c.packs[k]) ? Math.max(0, Math.floor(c.packs[k])) : 0;
+  c.packs.done = c.packs.done === true;
+  c.picks = (Array.isArray(c.picks) ? c.picks : []).filter((p) => isObj(p) && Array.isArray(p.ids)).map((p) => ({ ...p, ids: p.ids.filter((id) => CARDS[id]) })).filter((p) => p.ids.length && PICK.why[p.why]);
   if (!Object.hasOwn(POWERS, c.hero)) c.hero = 'cuddle';
   state.duels.lesson = state.duels.lesson === true;
   if (!isObj(state.duels.foes)) state.duels.foes = {};

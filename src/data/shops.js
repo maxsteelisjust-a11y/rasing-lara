@@ -31,7 +31,7 @@ export const SHOP_TEXT = {
     seeds: 'Keep those. You’ll want a garden.',
     bench: 'Mahito’s reshaping bench', benchLine: '“Bring me bits, little one. I’ll make them pretty.”',
     done: '“Hee hee. It didn’t want to be a charm.”',
-    packs: 'Friend Packs', packsNote: 'The same packs as in your binder, and the same few a day.',
+    packs: 'Friend Packs', packsNote: 'The same pack as in your binder: one a day, here or there.',
   },
   away: (from, to) => `Back ${from} to ${to}`,
 };

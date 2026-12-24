@@ -55,9 +55,10 @@ export const ECONOMY = {
     decoCoins: 40,
   },
 
-  // Friend Packs in the binder (systems/packs.js): price, cards in a pack, packs a day, chances per card in % (never a Legendary). Every pack holds a Rare or
-  // better, every `epicEvery`th an Epic. What a spare copy is worth = RARITY.spare in data/cards.js.
-  packs: { price: 60, cards: 3, perDay: 3, odds: { common: 70, rare: 24, epic: 6 }, epicEvery: 10 },
+  // Friend Packs, in the binder and the Curio Shop (systems/packs.js): price, cards in a pack, packs a day, chances per card in % (one of the three is always a Rare), wanted = how many times
+  // more often a card comes that a deck could still use. A keen player has bought them empty in about three weeks (`node tools/test_cards.mjs` plays it out).
+  // What a spare copy is worth = RARITY.spare in data/cards.js.
+  packs: { price: 60, cards: 3, perDay: 1, odds: { common: 75, rare: 25 }, wanted: 2 },
 
   // Card battles with visitors (systems/battles.js). Small on purpose: the fun is the battle, the cards come from digs and friendship.
   // win = coins per step (gentle, clever, tricky) for the first win of the day against that visitor, plus `points` of friendship; later wins that day pay

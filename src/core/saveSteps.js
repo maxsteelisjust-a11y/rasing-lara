@@ -298,4 +298,14 @@ export const MIGRATIONS = {
     d.version = 45;
     return d;
   },
+  // v45 -> v46: one Friend Pack a day, out of 18 cards. The old packs promised an Epic in every tenth one: whoever has opened some towards the next gets one she is missing, to choose (or the 20 coins a spare one is worth).
+  45: (d) => {
+    if ((d.cards?.packs?.opened || 0) % 10 > 0) {
+      const missing = ['vaggie', 'wishing_star', 'alastor', 'caine'].filter((id) => !(d.cards.owned?.[id] > 0));
+      if (missing.length) d.cards.picks = [{ why: 'promise', ids: missing }];
+      else if (Number.isFinite(d.daddy?.coins)) d.daddy.coins += 20;
+    }
+    d.version = 46;
+    return d;
+  },
 };

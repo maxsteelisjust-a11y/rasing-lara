@@ -130,6 +130,9 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 
 ### Second run: the cards (REFINE_PLAN §8), then parts 9 to 13
 - The version before this run is commit **112c9d2**.
+- Cards 1, the shop: one pack a day, so the "open another" button is gone. One of the three cards is always a Rare, so a pack never feels empty. Cards a deck can still use come more often, but not always: a pack of only new cards would end the fun too soon.
+- Cards 1: "sold out" is remembered for good, also if Daddy trades cards away later.
+- Cards 1: the old promise of an Epic becomes a choice: Daddy picks one of the Epics from the old packs that she is missing (20 coins if she has them all). A choice never runs out; the button waits on top of the binder.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

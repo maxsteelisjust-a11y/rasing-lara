@@ -30,7 +30,8 @@ function screens(finds) {
 }
 
 function show(finds) {
-  let list = screens(finds), i = -1;
+  const list = screens(finds);
+  let i = -1;
   if (!list.length) return;
   const el = document.createElement('div');
   el.className = 'reveal';
@@ -43,10 +44,7 @@ function show(finds) {
   el.addEventListener('click', (e) => {
     if (el.dataset.busy || i >= list.length) return;   // a second tap while the last page fades out
     if (list[i].kind === 'wrapper') return tear(el, next);
-    if (list[i].kind !== 'packEnd') return next();
-    const act = e.target.closest('[data-act]')?.dataset.act;           // the last page of a pack has buttons, so a stray tap does nothing
-    if (act === 'more') { const more = packs.buy(); if (more) { list = screens([more]); i = -1; next(); } }
-    if (act === 'done') next();
+    if (list[i].kind !== 'packEnd' || e.target.closest('[data-act="done"]')) next();           // the last page of a pack has a button, so a stray tap does nothing
   });
   next();
 }
@@ -83,9 +81,8 @@ const DRAW = {
     new Image().src = url(PACK.open);
   },
   packEnd(el, s) {
-    const why = packs.blocked(), left = packs.left();
     el.innerHTML = `<h3>${PACK.got}</h3><div class="three">${s.cards.map((c) => `<div class="cardcell">${cardHtml(c.id, { mini: true })}${c.isNew ? '<i class="new">!</i>' : ''}<small>${c.isNew ? 'New!' : c.spare ? `spare · ${c.spare} 🪙` : 'one more'}</small></div>`).join('')}</div>
-      <div class="ends"><button class="go" data-act="done">${PACK.done}</button>${left ? `<button data-act="more"${why ? ' disabled' : ''}>${PACK.more(packs.price)}<small>${why === 'coins' ? PACK.poor : PACK.left(left)}</small></button>` : `<p>${PACK.left(0)}</p>`}</div>`;
+      <div class="ends"><button class="go" data-act="done">${PACK.done}</button><p>${packs.soldOut() ? PACK.sold : PACK.left(packs.left())}</p></div>`;
   },
   card(el, s) {
     const c = CARDS[s.id], r = RARITY[c.rarity], R = REVEAL[c.rarity];

@@ -7,9 +7,10 @@ import { JOURNAL } from '../data/journal.js';
 import { openSheet } from './sheet.js';
 import { PAGES } from './journalPages.js';
 import { cards } from '../systems/cards.js';
+import { prizes } from '../systems/prizes.js';
 
 // A dot on a tab when its page has news.
-const BADGES = { cards: () => cards.unseen().length > 0 };
+const BADGES = { cards: () => cards.unseen().length > 0 || prizes.waiting().length > 0 };
 
 let page = 'profile';
 

@@ -54,6 +54,8 @@
 .packshop .sure{font-weight:800;color:#7b4bb0}
 .packshop button{width:100%;min-height:46px;margin-top:4px;border:0;border-radius:14px;background:#c25584;color:#fff;font-weight:800;font-size:15px;box-shadow:0 3px 0 #94395f}
 .packshop button small{display:block;font-weight:600;font-size:11.5px}.packshop button:disabled{opacity:.55}
+.packshop.sold img{opacity:.85}
+.pickwait{display:block;width:100%;min-height:50px;margin:0 0 10px;border:0;border-radius:16px;background:linear-gradient(120deg,#8a5fd0,#c25584);color:#fff;font-weight:800;font-size:16px;box-shadow:0 3px 0 #6a4298}
 .packodds{margin:5px 4px 8px!important;font-size:11.5px;line-height:1.3;opacity:.8}
 .tradeall{display:block;width:100%;min-height:44px;border:2px solid var(--pink);border-radius:14px;background:#fff0c4;font-weight:800;font-size:14px;color:var(--plum)}
 .cardcell .n.spare{background:#fff0c4;border-color:#e7b04a;color:#8a5406}

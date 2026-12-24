@@ -13,13 +13,21 @@ export const REVEAL = {
 
 export const PACK = {
   name: 'Friend Pack', closed: 'cards/friend_pack', open: 'cards/friend_pack_open', tearMs: 420, waitMs: 750,
-  what: (p) => `${p.cards} different cards, at least one Rare or better.`,
-  odds: (p) => `Each card: ${Object.entries(p.odds).map(([r, n]) => `${r[0].toUpperCase()}${r.slice(1)} ${n}%`).join(' · ')}. Legendary friends never come from packs.`,
-  epic: (n) => (n === 1 ? 'The next pack has a sure Epic!' : `A sure Epic in ${n} packs`),
-  buy: (n) => `Open one · ${n} 🪙`, more: (n) => `Another pack · ${n} 🪙`, done: 'Done',
-  left: (n) => (n ? `${n} left today` : 'No packs left today. More tomorrow!'),
+  what: (p) => `${p.cards} different cards, at least one Rare. What Lara still needs comes more often.`,
+  range: (sold, all) => `${sold} of the ${all} cards are sold here: all 12 Commons and 6 Rares`,
+  rest: 'The best ones are won in battles, dug up, or come from friends.',
+  buy: (n) => `Open one · ${n} 🪙`, done: 'Done',
+  left: (n) => (n ? 'One pack a day' : 'Today’s pack is open. A new one tomorrow!'),
   coins: (have) => `You have ${have} 🪙`, poor: 'Not enough coins yet',
+  sold: 'Sold out, for good!', soldNote: 'Lara has every shop card, as many as a deck can use. The shopkeeper is very proud of you two. 🎀',
   ready: 'A Friend Pack!', tap: 'Tap the pack to open it', got: 'Lara’s new cards!',
+};
+// A card to choose (systems/prizes.js, ui/cardPick.js). title / note by why.
+export const PICK = {
+  take: 'Take this one', later: 'Decide later', waiting: (n) => (n === 1 ? 'A card to choose!' : `${n} cards to choose!`), tap: 'Tap a card to look at it',
+  why: {
+    promise: { title: 'An Epic for Lara!', note: 'The old packs promised one. A promise is a promise.' },
+  },
 };
 export const SPARE = {
   all: (copies, coins) => `Trade ${copies} spare ${copies === 1 ? 'copy' : 'copies'} for ${coins} 🪙`,

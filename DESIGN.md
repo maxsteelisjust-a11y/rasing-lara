@@ -362,7 +362,7 @@ art list). Decisions (design session, 20 Dec 2026):
   any time. Hint button, guided practice with Gojo, Auto-fill deck, no timers.
 - **Collecting:** dig spots (about 1 dig in 3 gives a card; Common/Rare/Epic odds by zone, with a bad-luck guard), wild
   duels, quests (fixed cards), visitor friendship, cups (first-win picks), and **Friend Packs, bought in the binder** (3 cards,
-  60 coins, 3 a day, always one Rare or better, never Legendary). **Duplicates:** a deck takes 2 of a Common/Rare and 1 of
+  60 coins, 1 a day, 12 Commons and 6 Rares only, sold out for good one day). **Duplicates:** a deck takes 2 of a Common/Rare and 1 of
   an Epic/Legendary; spares can be traded for coins (3 / 8 / 20).
 - **Encounter feel:** exploring can trigger a Pokémon-style swirl ("Oh no, Lara sniffed out danger!") into a short wild duel
   (8 Hearts each, a few cards), then swirl back. Escaping is always possible (Come / Agility / Track help).

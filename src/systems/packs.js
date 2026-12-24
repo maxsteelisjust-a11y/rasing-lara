@@ -1,42 +1,51 @@
-// Friend Packs (docs/CARDS.md §8), bought with coins from the binder: three different cards, at least one Rare or better, an Epic in every tenth pack, never a
-// Legendary, a few packs a day. Price, odds and limits = ECONOMY.packs; the pool is the same as for digs (cards.pool). Saved in state.cards.packs. Opening one is
-// shown by ui/cardReveal.js; the cards are already Lara's when it starts, so closing the game half-way loses nothing.
+// Friend Packs (docs/CARDS.md §8): the only cards for sale, in the binder and at the Curio Shop with one shared limit. Three different cards out of the 18 `shop` cards (12 Commons, 6 Rares),
+// at least one of them Rare; a card she can still use in a deck comes far more often. When she has every copy a deck can use of all 18 they are sold out for good
+// (state.cards.packs.done), whatever happens later. Price, odds and the day's limit = ECONOMY.packs. Opening one is shown by ui/cardReveal.js; the cards are already
+// Lara's when it starts, so closing the game half-way loses nothing.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
-import { weighted, pick } from '../core/random.js';
+import { weighted } from '../core/random.js';
+import { liveIds } from '../core/content.js';
 import { wallet } from './wallet.js';
 import { cards } from './cards.js';
 import { ECONOMY } from '../data/economy.js';
-import { RARITY } from '../data/cards.js';
+import { CARDS, RARITY } from '../data/cards.js';
 
 const P = ECONOMY.packs;
 const ORDER = Object.keys(RARITY);                                        // from Common up
-const BETTER = Object.fromEntries(Object.entries(P.odds).filter(([r]) => r !== 'common'));
 
 export const packs = {
   price: P.price,
-  left() { const p = state.cards.packs; return P.perDay - (p.day === state.clock.day ? p.today : 0); },
-  /** How many packs until the one with a sure Epic (1 = the next one). */
-  untilEpic() { return P.epicEvery - (state.cards.packs.opened % P.epicEvery); },
-  /** Why no pack can be bought now: 'today' | 'coins', or null. */
-  blocked() { return this.left() <= 0 ? 'today' : wallet.can(P.price) ? null : 'coins'; },
+  /** What is for sale at all. */
+  stock() { return liveIds(CARDS).filter((id) => CARDS[id].shop); },
+  left() { const p = state.cards.packs; return p.day === state.clock.day ? Math.max(0, P.perDay - p.today) : P.perDay; },
+  /** Has she every copy a deck can use of every shop card? Once true, always true. */
+  soldOut() { return (state.cards.packs.done ||= this.stock().every((id) => !cards.wants(id))); },
+  /** Why no pack can be bought now: 'sold' (for good) | 'today' | 'coins', or null. */
+  blocked() { return this.soldOut() ? 'sold' : this.left() <= 0 ? 'today' : wallet.can(P.price) ? null : 'coins'; },
 
   /** Pay and open one: { kind: 'pack', cards: [what cards.add() gave, best card last] }, or null. */
   buy() {
     if (this.blocked() || !wallet.spend(P.price)) return null;
-    const ids = this.roll(this.untilEpic() === 1), p = state.cards.packs;
-    Object.assign(p, { today: P.perDay - this.left() + 1, day: state.clock.day, opened: p.opened + 1 });
-    const got = ids.map((id) => cards.add(id));
+    const p = state.cards.packs;
+    Object.assign(p, { today: p.day === state.clock.day ? p.today + 1 : 1, day: state.clock.day });
+    return this.open();
+  },
+  /** The cards of one pack, without paying (a prize). */
+  open() {
+    const got = this.roll().map((id) => cards.add(id));
+    state.cards.packs.opened++;
+    this.soldOut();
     bus.emit('save:now');
     return { kind: 'pack', cards: got };
   },
 
-  roll(epic) {
-    const rarities = Array.from({ length: P.cards }, () => weighted(P.odds));
-    if (rarities.every((r) => r === 'common')) rarities[0] = weighted(BETTER);
-    if (epic && !rarities.includes('epic')) rarities[0] = 'epic';
-    const ids = [];
-    for (const r of rarities.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))) ids.push(pick(cards.pool(r).filter((id) => !ids.includes(id))));
-    return ids;
+  /** Which cards come out: first the sure Rare, then the others by the odds of their rarity. */
+  roll() {
+    const stock = this.stock(), per = (r) => stock.filter((id) => CARDS[id].rarity === r).length, out = [];
+    const draw = (list) => out.push(weighted(Object.fromEntries(list.filter((id) => !out.includes(id)).map((id) => [id, (P.odds[CARDS[id].rarity] / per(CARDS[id].rarity)) * (cards.wants(id) ? P.wanted : 1)]))));
+    draw(stock.filter((id) => CARDS[id].rarity === 'rare'));
+    while (out.length < P.cards) draw(stock);
+    return out.sort((a, b) => ORDER.indexOf(CARDS[a].rarity) - ORDER.indexOf(CARDS[b].rarity));
   },
 };

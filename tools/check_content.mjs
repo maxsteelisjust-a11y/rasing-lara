@@ -1,7 +1,7 @@
 // Content checker (docs/CONTENT_RULES.md section 3): plain Node, no browser, a few seconds. `node tools/check_content.mjs`
 // Exit 1 + a plain list when something is wrong; NOTES (waiting things, off cards without art) never fail it.
 // Off content is checked too (ids, uses, lines, rewards); it may point at live or off things, and may lack art. Live content may never point at off content.
-// Checks: ids exist · duel decks legal, every visitor has a battle deck and banter, every card effect and word known to the duel engine, table mats + duel icons · every friend card has an effect and lines of its own, every rarity a reveal, Friend Packs keep their promises (2000 are rolled) · live content never points at off content · items are used only where their `uses` allow · live art exists ·
+// Checks: ids exist · duel decks legal, every visitor has a battle deck and banter, every card effect and word known to the duel engine, table mats + duel icons · every friend card has an effect and lines of its own, every rarity a reveal, Friend Packs sell only Commons and Rares (their rules: tools/test_cards.mjs) · live content never points at off content · items are used only where their `uses` allow · live art exists ·
 // one-owner rewards (plushes, Legendary cards, cup prizes) have exactly one source · quests ask only for what can be had · no id shared ·
 // the bakery: pictures, reachable stars, short lines, no visitor without a guest rule · the circus acts: guest rule, pictures, short lines · town guests (docs/TOWN_PLAN.md §4): a fresh save lets nobody in, town hours never meet park / circus hours, no line names a friend Lara may not have met ·
 // room safe zone (docs/ROOM_LAYOUT.md): every tappable thing fully on screen, nothing tappable overlapping, clear of the bar and dock, for every Decorate option too.
@@ -572,13 +572,8 @@ for (const id of Object.keys(MOMENTS)) if (!CARDS[id]) err(`card moment "${id}" 
 bitArt('blocked hit', BLOCK_MOMENT);
 for (const r of Object.keys(RARITY)) { if (!REVEAL[r]) err(`rarity ${r} has no reveal in data/reveals.js`); else bitArt(`reveal ${r}`, { bursts: REVEAL[r].bits, fall: REVEAL[r].fall }); }
 art('Friend Pack', PACK.closed); art('Friend Pack', PACK.open);
-for (const r of Object.keys(ECONOMY.packs.odds)) if (!RARITY[r] || r === 'legendary') err(`Friend Packs can not hold "${r}"`);
-for (let i = 0; i < 2000; i++) {
-  const ids = packs.roll(i % 2 === 0), rar = ids.map((id) => CARDS[id]?.rarity);
-  const bad = ids.length !== ECONOMY.packs.cards || new Set(ids).size !== ids.length ? 'must hold three different cards' : ids.some((id) => !live(CARDS, id)) ? 'holds a card that is off'
-    : rar.includes('legendary') ? 'holds a Legendary' : rar.every((x) => x === 'common') ? 'has nothing better than a Common' : i % 2 === 0 && !rar.includes('epic') ? 'should have its sure Epic' : null;
-  if (bad) { err(`Friend Pack ${bad}: ${ids.join(', ')}`); break; }
-}
+for (const id of packs.stock()) { const c = CARDS[id]; if (!['common', 'rare'].includes(c.rarity) || c.wave !== 1) err(`card ${id} is for sale: only Commons and Rares that dig spots know too`); }
+for (const r of ['common', 'rare']) if (!(ECONOMY.packs.odds[r] > 0) || !packs.stock().some((id) => CARDS[id].rarity === r)) err(`Friend Packs need ${r} cards and odds for them`);
 
 // ---- her jobs in town (docs/TOWN_PLAN.md §5, §8): pictures, stars that can be had, customers with short lines, a visitor only with a guest rule -------
 for (const [n, s] of STARS.entries()) {
