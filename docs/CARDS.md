@@ -239,6 +239,7 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 
 When she owns every copy a deck can use of all 18, the packs are **sold out for good** (`cards.packs.done`), whatever happens to the copies later. Rules `systems/packs.js`, numbers `ECONOMY.packs`, words `data/reveals.js`.
 **Friend's rules** = the fourth step of every friend: one silly rule each, the same for both sides (`data/friendRules.js`, switches read by `systems/duel.js`), shown on the page before the battle and behind the sign on the table. Won about half the time with a good deck (`tools/test_duel.mjs`); `tools/test_battle_screen.mjs` plays all of them by taps.
+**The Card Cup** (`data/cardCup.js`, `systems/cardCup.js`, `ui/cardCup.js`, sign on the stage `scenes/cupSign.js`): on the circus stage, open on days 6 and 7 of every seven, one try a day, three battles against three different friends, saved between battles (`state.cardCup`). Ranks Paper, Ribbon, Lantern, Moonlit = battle steps 1 to 4. First win: a pack, any Rare, any Epic, one Legendary made shiny; a trophy each (`systems/cosy.js` trophies). Always called "the Card Cup": the dog-show and circus cups are something else.
 **Choosing a card** (`systems/prizes.js` + `ui/cardPick.js`): a prize may be "choose one of these". It waits in `cards.picks` until Daddy chooses; the button is on top of the binder.
 The old promise of an Epic in every tenth pack ended in save v46: whoever had started towards the next one chooses an Epic she is missing.
 

@@ -142,6 +142,11 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Friend's rules: a good deck (made by Auto-fill after 45 finds) wins 49 to 55 of 100 battles against each friend; steps 1 to 3 are won exactly as often as before (97, 68 and 43 of 100). Pomni, Jax and SMG4 bring a stronger deck to their fourth step instead of a mountain of hearts.
 - Friend's rules, how each works out: Gojo, the first hit of every turn does nothing. Mahito, two friends of a side trade lanes when that side's turn begins. Vox, friends in the lane of the round hit 2 harder. Pierrot, the first card of a turn costs 1 star less. Pomni, 2 cards a turn and 4 in the hand at most. Jax steals one card out of Lara's hand (nobody chooses which), then a button lets Lara do it once. SMG4 bungles one card and takes it back; Lara has one "Take it back" button for right after a card. The Grinch and Max, cards that only heal can't be played.
 - Friend's rules: the Hint button uses the stolen-card trick by itself, but never the take back: Daddy decides that.
+- The Card Cup is open on the last two of every seven game days (6 and 7, 13 and 14, …). A try that is running may be finished later, also when the Cup has closed. Leaving a battle half-way loses nothing, as in every battle.
+- The Card Cup: Pierrot is the judge, so he never plays, and he doesn't count as one of the three friends. The Grinch and Max stay out of it too, as with every get-together. The circus must be open, because the Cup is held there.
+- The Card Cup, how hard: with a deck that fits the rank, a whole rank is won 31, 28, 32 and 34 times in 100 (Paper to Moonlit). For that the opponents have 1 Heart more in Paper, 2 fewer in Lantern and 3 fewer in Moonlit than in their normal battles.
+- The Card Cup, prizes: a lost try pays 5 coins plus 5 for every battle won in it. A rank won again gives a Friend Pack, or 60 coins once packs are sold out. The shiny Legendary waits if she has no Legendary yet.
+- The four trophies are the star cup in other colours. They stand on the lounge's left shelf with the other cups; the right shelf stays free for the keepsakes.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

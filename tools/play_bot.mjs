@@ -1,9 +1,9 @@
 // A robot that plays the open game (tools/game_page.mjs) with real taps, for tests that play from start to finish: it taps talks away, plays every minigame move,
 // card battles, shifts, cup shows, card reveals and the taps a scene asks for. `const bot = robot(g)` · bot.busy() = what is on the screen · bot.settle({ answers }) = goes on
-// until Lara is free again · bot.friend(id, [answers]) = talks to a friend · bot.tapThing(name) · bot.go(place) by the Map. answers = choice ids to pick when a talk offers them.
+// until Lara is free again · bot.friend(id, [answers]) = talks to a friend · bot.tapThing(name) · bot.go(place) by the Map. answers = choice ids to pick when a talk offers them. robot(g, { on: true }) goes on to the next battle where one is offered.
 const SKIP = ['bye', 'later', 'back', 'skip', 'no'];
 
-export function robot(g, { patience = 90000 } = {}) {
+export function robot(g, { patience = 90000, on = false } = {}) {
   const { page } = g, mouse = page.mouse, sleep = g.sleep;
   const said = [];                                   // everything a friend said, for a look afterwards
 
@@ -107,7 +107,7 @@ export function robot(g, { patience = 90000 } = {}) {
       return { end: q('.du-end')?.disabled === false, label: q('.du-end')?.textContent, hint: q('.du-hint')?.disabled === false, sel: !!q('.du-card.sel'), power: q('.du-power')?.classList.contains('sel'),
         spot: q('.hinted[data-spot]')?.dataset.spot, glow: [...el.querySelectorAll('.glow[data-spot]')].map((n) => n.dataset.spot), stop: q('.du-end')?.classList.contains('glow') };
     });
-    if (s.panel) { const act = ['pick', 'done', 'go', 'play'].find((a) => s.panel.includes(a)) || s.panel[0]; if (!act || !await tap(`.du-panel [data-act="${act}"]`)) await tap('.du-panel [data-x]'); return sleep(350); }
+    if (s.panel) { const act = ['pick', ...(on ? ['next'] : []), 'done', 'go', 'play'].find((a) => s.panel.includes(a)) || s.panel[0]; if (!act || !await tap(`.du-panel [data-act="${act}"]`)) await tap('.du-panel [data-x]'); return sleep(350); }
     if (!s.end) return sleep(150);
     if (!s.hint || s.stop) { await tap('.du-end'); return sleep(300); }                      // the first hand is kept, or nothing left to do
     if (s.spot || s.glow.length) await tap(`.duel [data-spot="${s.spot || s.glow[0]}"]`);

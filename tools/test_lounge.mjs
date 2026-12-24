@@ -73,7 +73,7 @@ reset(); assert.ok(!shows().has('cat') && !shows().has('vox_ad')); state.friends
 reset(); assert.deepEqual([cosy.trophies(), cosy.closest()], [[], []], 'both empty in a new game');
 state.cups = { jump: { puppy: { best: 1 } } }; assert.deepEqual(cosy.trophies(), []);
 state.cups = { jump: { puppy: { best: 2 }, garden: { best: 3 } }, dig: { puppy: { best: 3 } }, circus: { ticket: { best: 2 }, bigtop: { best: 0 } } };
-assert.deepEqual(cosy.trophies().map((t) => [t.circus, t.cups.length]), [[false, 2], [false, 1], [true, 1]]); assert.ok(cosy.trophies().every((t) => pic(t.img)));
+assert.deepEqual(cosy.trophies().map((t) => [t.board, t.cups.length]), [[0, 2], [0, 1], [1, 1]]); assert.ok(cosy.trophies().every((t) => pic(t.img)));
 state.friends = { gojo: { met: true, points: 20 }, jax: { met: true, points: 60 }, pomni: { met: false, points: 90 }, max: { met: true, points: 35 }, vox: { met: true, points: 0 } };
 assert.deepEqual(cosy.closest(), ['jax', 'max']);
 assert.equal(P.photos.frames.length, 2); assert.equal(P.trophies.boards.length, 2);

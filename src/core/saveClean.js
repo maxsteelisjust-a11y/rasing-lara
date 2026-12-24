@@ -11,6 +11,7 @@ import { SKILLS } from '../data/skills.js';
 import { CUPS, skillCap } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
+import { CARD_CUP } from '../data/cardCup.js';
 import { PICK } from '../data/reveals.js';
 import { MATS, POWERS } from '../data/duels.js';
 import { CARE_DAYS } from '../data/careDays.js';
@@ -97,7 +98,9 @@ export function sanitize() {
   if (!isObj(c.packs)) c.packs = {};
   for (const k of ['day', 'today', 'opened']) c.packs[k] = Number.isFinite(c.packs[k]) ? Math.max(0, Math.floor(c.packs[k])) : 0;
   c.packs.done = c.packs.done === true;
-  c.picks = (Array.isArray(c.picks) ? c.picks : []).filter((p) => isObj(p) && Array.isArray(p.ids)).map((p) => ({ ...p, ids: p.ids.filter((id) => CARDS[id]) })).filter((p) => p.ids.length && PICK.why[p.why] && (!p.who || FOES[p.who]));
+  c.picks = (Array.isArray(c.picks) ? c.picks : []).filter((p) => isObj(p) && Array.isArray(p.ids)).map((p) => ({ ...p, ids: p.ids.filter((id) => CARDS[id]) })).filter((p) => (p.ids.length || p.why === 'shiny') && PICK.why[p.why] && (!p.who || FOES[p.who]) && (p.why !== 'cup' || CARD_CUP.ranks[p.rank]));
+  c.shiny = (Array.isArray(c.shiny) ? c.shiny : []).filter((id, i, all) => CARDS[id] && all.indexOf(id) === i);
+  cleanCup();
   if (!Object.hasOwn(POWERS, c.hero)) c.hero = 'cuddle';
   state.duels.lesson = state.duels.lesson === true;
   if (!isObj(state.duels.cards)) state.duels.cards = {};
@@ -170,4 +173,13 @@ export function sanitize() {
   if (!Number.isFinite(state.stories.day)) state.stories.day = 0;
   state.stories.seen = [...new Set((Array.isArray(state.stories.seen) ? state.stories.seen : []).filter((id) => BIG_SCENES[id]))];
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
+}
+
+/** The Card Cup: a running try needs a real rank, three real friends and a sensible count, or it is dropped. */
+function cleanCup() {
+  if (!isObj(state.cardCup)) state.cardCup = {};
+  const cup = state.cardCup, n = (v) => (Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0), foes = (list) => (Array.isArray(list) ? list : []).filter((id) => FOES[id]);
+  Object.assign(cup, { day: n(cup.day), told: n(cup.told), last: foes(cup.last), won: CARD_CUP.ranks.map((_, i) => n(cup.won?.[i])) });
+  const r = cup.run;
+  cup.run = isObj(r) && CARD_CUP.ranks[r.rank] && foes(r.foes).length === CARD_CUP.battles && n(r.n) < CARD_CUP.battles ? { rank: r.rank, foes: foes(r.foes), n: n(r.n) } : null;
 }

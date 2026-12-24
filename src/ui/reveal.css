@@ -54,3 +54,7 @@
 @keyframes rvhover{50%{transform:translateY(-8px) rotate(1.5deg)}}
 @keyframes rvshine{0%{opacity:0;transform:translateX(-140%) skewX(-14deg)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateX(320%) skewX(-14deg)}}
 @keyframes rvflash{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
+/* many cards to choose from (the Card Cup): the big one smaller, four in a row, the rest scrolls */
+.reveal.pick.many{justify-content:flex-start}.pick.many .big{width:min(38vw,19vh,170px);flex:none}
+.pick.many .choices.n4{flex:1;min-height:0;overflow-y:auto;align-content:start;gap:5px}
+.pick.many .cardcell small{font-size:11.5px}

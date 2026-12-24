@@ -17,6 +17,9 @@ const { chooseMove } = await load('src/systems/duelAI.js');
 const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL } = await load('src/data/duels.js');
 const { CARDS, RARITY, STARTER } = await load('src/data/cards.js');
 const { FOES, STEPS, LESSON, stepsOf } = await load('src/data/duelFoes.js');
+const { CARD_CUP } = await load('src/data/cardCup.js');
+const { cupFoe, ...cupRules } = await load('src/systems/cardCup.js');
+const cupPlayers = cupRules.cupPlayers();
 const { FRIEND_RULES } = await load('src/data/friendRules.js');
 const { autoFill, clean } = await load('src/systems/decks.js');
 const { liveIds } = await load('src/core/content.js');
@@ -495,7 +498,8 @@ const collector = (n) => (rng) => { const owned = tally(STARTER); for (let k = 0
 /** Everything about one visitor: the Starter Deck on step 1, a small collection on every step, a big one on step 2. */
 function visitorShares(id) {
   const at = stepsOf(id).map((s) => ({ name: id, ...FOES[id], ...s }));
-  return { first: share(() => STARTER, at[0], 17), later: at.slice(0, 3).map((foe) => share(collector(12), foe, 17, 3)), rich: share(collector(45), at[1], 17, 3), rule: share(collector(45), at[3], 17, 5), plain: share(collector(45), { ...at[3], rule: null }, 17, 5) };
+  return { first: share(() => STARTER, at[0], 17), later: at.slice(0, 3).map((foe) => share(collector(12), foe, 17, 3)), rich: share(collector(45), at[1], 17, 3), rule: share(collector(45), at[3], 17, 5), plain: share(collector(45), { ...at[3], rule: null }, 17, 5),
+    cup: cupPlayers.includes(id) && CARD_CUP.ranks.map((_, rank) => share(rank ? collector(rank === 1 ? 12 : 45) : () => STARTER, cupFoe(id, rank), 17, 7)) };
 }
 if (visitor) { console.log(JSON.stringify(visitorShares(visitor))); process.exit(0); }
 const run = promisify(execFile);
@@ -505,6 +509,11 @@ console.log(`Gojo's lesson: won ${lesson}%`);
 assert.ok(lesson >= 85, 'the lesson must be nearly impossible to lose');
 const mean = (a) => Math.round(a.reduce((x, y) => x + y, 0) / a.length);
 const grown = [[], [], []];
+// The Card Cup: three battles in a row against three different friends, every trio as likely; the deck that fits the rank (Starter Deck, 12 finds, 45, 45).
+const cup = played.filter(([, p]) => p.cup).map(([, p]) => p.cup), trios = cup.flatMap((a, i) => cup.slice(i + 1).flatMap((b, j) => cup.slice(i + j + 2).map((c) => [a, b, c])));
+const whole = CARD_CUP.ranks.map((_, r) => mean(trios.map((t) => (t[0][r] * t[1][r] * t[2][r]) / 1e4)));
+console.log(`The Card Cup, a whole rank with a fitting deck: ${CARD_CUP.ranks.map((r, i) => `${r.name} ${whole[i]}%`).join(', ')}`);
+for (const w of whole) assert.ok(w >= 25 && w <= 45, 'a rank of the Card Cup must be won about 1 time in 3');
 for (const [id, { first, later, rule, plain }] of played) {
   later.forEach((x, i) => grown[i].push(x));
   console.log(`${id.padEnd(8)} Starter Deck, step 1: ${first}%   Auto-fill after 12 finds, steps 1 to 3: ${later.join('% ')}%   Friend's rules, a good deck: ${rule}% (the same without the rule: ${plain}%)`);

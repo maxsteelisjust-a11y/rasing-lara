@@ -5,10 +5,11 @@ import { FURNITURE } from '../data/furniture.js';
 import { TOYS } from '../data/toys.js';
 import { liveIds } from './content.js';
 import { ECONOMY } from '../data/economy.js';
+import { CARD_CUP } from '../data/cardCup.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 48;
+export const SAVE_VERSION = 49;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -40,8 +41,9 @@ export function freshState() {
     cups: asMap(),                         // cup results: { jump: { puppy: { best: 2, runs: 3, prize: false } }, circus: { ticket: {…} } } (data/cups.js, data/circusCups.js, systems/cups.js)
     cards: { owned: asMap(), seen: [], pity: 0, starter: false, // data/cards.js: copies owned, looked at, digs since a card, starter chest found
       decks: [0, 1, 2].map(() => ({ auto: true, cards: [] })), deck: 0, hero: 'cuddle', // 3 decks (auto = filled from the owned cards), the one in use, hero power (systems/decks.js)
-      packs: { day: 0, today: 0, opened: 0, done: false }, picks: [] }, // Friend Packs opened, done = sold out for good (systems/packs.js); cards won but not chosen yet (systems/prizes.js)
+      packs: { day: 0, today: 0, opened: 0, done: false }, picks: [], shiny: [] }, // Friend Packs opened, done = sold out for good (systems/packs.js); cards won but not chosen yet (systems/prizes.js); the ones that shimmer
     duels: { lesson: false, foes: asMap(), cards: { day: 0, today: 0 } }, // systems/battles.js: Gojo's lesson done; cards = how many rematches gave today (systems/battleCards.js); per visitor { best: highest step beaten, wins, losses, winDay, loseDay }
+    cardCup: { day: 0, run: null, won: CARD_CUP.ranks.map(() => 0), last: [], told: 0 }, // the Card Cup (systems/cardCup.js): day of the last try, the running one { rank, foes, n: battles won }, wins per rank, the last try's friends, which opening Daddy has heard of
     bakery: { shifts: 0, points: 0, stars: 0, day: 0, today: 0,   // Lara's job (systems/bakery.js): finished shifts, star points, stars; shifts done on game day `day`
       special: { day: 0, id: null, berry: false }, last: [], served: asMap(), // the day's special (berry = a wild berry made a second one), the last shift's customers, per visitor the day they were last served
       sign: { day: 0, sniffed: false, noted: false } },                       // the Help wanted sign: day it was first seen, Lara sniffed it, B.'s first note was read

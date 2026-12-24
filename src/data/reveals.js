@@ -22,12 +22,14 @@ export const PACK = {
   sold: 'Sold out, for good!', soldNote: 'Lara has every shop card, as many as a deck can use. The shopkeeper is very proud of you two. 🎀',
   ready: 'A Friend Pack!', tap: 'Tap the pack to open it', got: 'Lara’s new cards!',
 };
-// A card to choose (systems/prizes.js, ui/cardPick.js). title / note by why; {who} = the friend who was beaten, {step} = which step.
+// A card to choose (systems/prizes.js, ui/cardPick.js). title / note by why; {who} = the friend who was beaten, {step} = which step, {rank} = which rank of the Card Cup.
 export const PICK = {
   take: 'Take this one', later: 'Decide later', waiting: (n) => (n === 1 ? 'A card to choose!' : `${n} cards to choose!`), tap: 'Tap a card to look at it',
   why: {
     promise: { title: 'An Epic for Lara!', note: 'The old packs promised one. A promise is a promise.' },
     step: { title: '{who}: {step} beaten!', note: 'Choose one card for Lara.' },
+    cup: { title: 'Card Cup, {rank} rank!', note: 'Choose any of these for Lara.' },
+    shiny: { title: 'Make one shiny!', note: 'One of her Legendaries starts to sparkle. Looks only: it plays as before.' },
     care: { title: 'Seven good care days!', note: 'Fed, washed, played with, petted. For the best Daddy.' },
   },
 };
@@ -37,4 +39,5 @@ export const SPARE = {
   hint: 'A spare is a copy no deck can use. Trading one never weakens a deck.',
   found: (coins) => `A spare copy: worth ${coins} 🪙 in the binder`,
   done: (coins) => `+${coins} 🪙 for the spare copies`,
+  shiny: 'It sparkles! A shiny card, just for looks ✨',
 };

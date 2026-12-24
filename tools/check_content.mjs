@@ -21,6 +21,7 @@ const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL, MATS, ICONS, MARKS } = await lo
 const { KINDS, TARGETS } = await load('src/systems/duel.js');
 const { FOES, STEPS, LESSON } = await load('src/data/duelFoes.js');
 const { CARE_DAYS } = await load('src/data/careDays.js');
+const { CARD_CUP } = await load('src/data/cardCup.js');
 const { FRIEND_RULES } = await load('src/data/friendRules.js');
 const { BANTER, BANTER_RULES } = await load('src/data/banter.js');
 const { MOMENTS, LINE_MAX, BLOCK_MOMENT } = await load('src/data/cardMoments.js');
@@ -542,6 +543,9 @@ for (const [id, f] of Object.entries(FOES)) {
 }
 for (const [id, f] of Object.entries(FOES)) if (f.pal) { point(`${id}'s battle`, 'visitor', VISITORS, f.pal); if (FOES[f.pal]) err(`${f.pal} fights beside ${id} and may not have a deck too`); if (!f.cards.includes(f.pal)) err(`${id}'s battle deck lacks ${f.pal}'s card`); }
 for (const l of [...Object.values(BANTER.max), ...Object.entries(VISITORS.max.lines).filter(([k]) => k !== 'away').map(([, l]) => l)].flat().concat(Object.values(VISITORS.max.hearts).flatMap((h) => h.lines))) if (!DOG.test(l.text ?? l)) err(`Max only barks: "${l.text ?? l}"`);
+if (CARD_CUP.ranks.length !== STEPS.length) err('the Card Cup needs one rank per battle step');
+for (const r of CARD_CUP.ranks) { art(`Card Cup ${r.id}`, r.trophy); if (!STEPS[r.step]) err(`Card Cup ${r.id}: no battle step ${r.step}`); }
+for (const [kind, lines] of Object.entries(CARD_CUP.says)) for (const l of lines) if (!l.startsWith('*') || l.split('*')[1].split(/\s+/).length > 12) err(`Card Cup, ${kind}: Pierrot mimes (*…*), at most 12 words: "${l}"`);
 const KNOWN_RULES = ['dodge', 'mix', 'loud', 'cheaper', 'steal', 'takeTwo', 'noHeal', ...Object.keys(RULES)];
 for (const id of Object.keys(FOES)) {
   const r = FRIEND_RULES[id];

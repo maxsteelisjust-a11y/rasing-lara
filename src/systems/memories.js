@@ -36,6 +36,7 @@ export function initMemories() {
   on('meeting:done', 'friend', (e) => MEETINGS[e.id]?.who);
   on('train:done', 'train', (e) => e.id);
   on('cup:done', 'cup');
+  on('cardcup:won', 'cup');
   on('lara:petted', 'pet');
   on('lara:rolled', 'belly');
   on('lara:praised', 'praise');

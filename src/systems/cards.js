@@ -30,6 +30,12 @@ export const cards = {
     return { id, isNew, spare };
   },
 
+  /** Shiny cards: looks only, never stronger. */
+  isShiny(id) { return state.cards.shiny.includes(id); },
+  shine(id) { if (!this.isShiny(id)) state.cards.shiny.push(id); bus.emit('cards:changed'); return { id, isNew: false, spare: 0, shiny: true }; },
+  /** The Legendaries she owns that are not shiny yet. */
+  plainLegends() { return liveIds(CARDS).filter((id) => CARDS[id].rarity === 'legendary' && this.owns(id) && !this.isShiny(id)); },
+
   /** Copies no deck can use. */
   spares(id) { const r = RARITY[CARDS[id].rarity]; return r.spare ? Math.max(0, this.count(id) - r.limit) : 0; },
   /** What the spares are worth: { copies, coins }, of these cards or of all. */

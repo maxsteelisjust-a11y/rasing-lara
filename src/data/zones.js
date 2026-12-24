@@ -308,6 +308,7 @@ export const ZONES = {
       { x: 360, y: 810, poses: ['bow', 'happy'] },          // the round rug
       { x: 210, y: 1050, poses: ['idle', 'look'] },
     ],
+    cupSign: { x: 360, y: 470, w: 62, sniff: [360, 760] },   // the Card Cup's cards on a string (scenes/cupSign.js)
     note: { at: [360, 640] },
     entries: { circus_gate: { start: [360, 1480], to: [360, 1280] } },
     exits: {

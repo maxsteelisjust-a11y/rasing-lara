@@ -24,7 +24,7 @@ const SEES = {
 export const notices = {
   init() {
     bus.on('skill:up', () => { state.notices.trick = state.clock.day; });
-    bus.on('cup:won', () => { state.notices.cup = state.clock.day; });
+    for (const won of ['cup:won', 'cardcup:won']) bus.on(won, () => { state.notices.cup = state.clock.day; });
   },
 
   /** The things this friend could say something about now. */

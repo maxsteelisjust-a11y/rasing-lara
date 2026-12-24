@@ -9,6 +9,8 @@ import { places } from './places.js';
 import { skills } from './skills.js';
 import { presentJob } from './presentJob.js';
 import { cups } from './cups.js';
+import { cardCup } from './cardCup.js';
+import { prizes } from './prizes.js';
 
 const is = {   // one per NEXT_RULES
   day: (d) => state.clock.day >= d,
@@ -22,6 +24,8 @@ const is = {   // one per NEXT_RULES
   stars: (n) => state.bakery.stars >= n,
   open: (place) => places.open(place),
   cup: (id) => Object.keys(state.cups).some((skill) => cups.won(skill, id)),
+  cardCup: (yes) => cardCup.waiting() === yes,
+  picks: (yes) => prizes.ready().length > 0 === yes,
   puppets: (n) => state.puppets.count >= n,
   bloopers: (n) => state.reel.got.length >= n,
   close: (yes) => bigScenes.asking() === yes,

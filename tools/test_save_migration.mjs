@@ -52,7 +52,7 @@ test(async (boot, page) => {
   assert.equal(s.cooked.pancakes, 3, 'cooking stars kept');
   assert.equal(s.place, 'kitchen', 'place kept');
   assert.ok(s.bag.furniture.includes('train_mat'), 'training kit owned');
-  assert.deepEqual(s.cards, { owned: {}, seen: [], pity: 0, starter: false, decks: AUTO, deck: 0, hero: 'cuddle', packs: PACKS, picks: [] }, 'no cards yet, starter chest waiting, three auto decks, no packs opened');
+  assert.deepEqual(s.cards, { owned: {}, seen: [], pity: 0, starter: false, decks: AUTO, deck: 0, hero: 'cuddle', packs: PACKS, picks: [], shiny: [] }, 'no cards yet, starter chest waiting, three auto decks, no packs opened');
   assert.deepEqual(s.bag.finds, {}, 'empty finds bag');
   assert.equal(s.lara.favToy, null, 'no favourite toy picked yet');
   assert.deepEqual(s.friends, {}, 'no friends met yet');
@@ -354,8 +354,10 @@ test(async (boot) => {
   // v47: every battle step beaten before gives its choice of three cards, once; the old choices stay; broken numbers and choices go.
   const v46 = await boot({ ...v11, version: 46, cards: { owned: { tari: 3 }, picks: [{ why: 'promise', ids: ['caine'] }] }, duels: { lesson: true, foes: { gojo: { ...met, best: 2, wins: 5 } } } });
   assert.deepEqual([v46.version, v46.cards.picks.map((p) => [p.why, p.who, p.step, p.ids.length]), v46.duels.cards, v46.duels.foes.gojo.best, v46.cards.owned], [NOW, [['promise', undefined, undefined, 1], ['step', 'gojo', 0, 3], ['step', 'gojo', 1, 3]], { day: 0, today: 0 }, 2, { tari: 3 }]);
-  const broken = await boot({ ...v11, version: NOW, cards: { owned: {}, picks: ['x', { why: 'step', who: 'nobody', step: 0, ids: ['tari'] }, { why: 'step', who: 'gojo', step: 1, ids: ['toge', 'nope'] }] }, duels: { lesson: true, foes: {}, cards: { day: 'x' } } });
+  const broken = await boot({ ...v11, version: NOW, cards: { owned: {}, picks: ['x', { why: 'step', who: 'nobody', step: 0, ids: ['tari'] }, { why: 'step', who: 'gojo', step: 1, ids: ['toge', 'nope'] }] }, cardCup: { day: 'x', run: { rank: 9, foes: ['gojo'], n: 0 }, won: [2, 'x'] }, duels: { lesson: true, foes: {}, cards: { day: 'x' } } });
   assert.deepEqual(v46.careDays, { day: 0, did: [], good: 0 }, 'v48: good care days start now');
+  assert.deepEqual([v46.cardCup, v46.cards.shiny], [{ day: 0, run: null, won: [0, 0, 0, 0], last: [], told: v46.cardCup.told }, []], 'v49: nobody has played the Card Cup');
+  assert.deepEqual([broken.cardCup.day, broken.cardCup.run, broken.cardCup.won], [0, null, [2, 0, 0, 0]], 'a broken try is dropped, the wins stay');
   assert.deepEqual([broken.cards.picks, broken.duels.cards], [[{ why: 'step', who: 'gojo', step: 1, ids: ['toge'] }], { day: 0, today: 0 }]);
 });
 

@@ -68,6 +68,9 @@ export const ECONOMY = {
     // cards of a rematch: at most perDay a day (all friends together), only the first win of the day against a friend, chance = how often that gives one, odds per rarity in %
     rematch: { perDay: 2, chance: 0.5, odds: { common: 70, rare: 30 } } },
 
+  // The Card Cup (systems/cardCup.js): a lost try pays lose + beaten for every battle won in it; a rank won again gives a Friend Pack, or `again` coins once those are sold out. At most two tries in seven days.
+  cardCup: { lose: 5, beaten: 5, again: 60 },
+
   // The town's shops (systems/bowShop.js, curio.js). Item prices live with each item. shelf = what the Bow Shop shows a day (clothes or toys, and home pieces);
   // sell = what the Curio Shop pays for one spare find (seeds are never sold).
   shops: { shelf: { goods: 3, home: 1 }, sell: { forage_berry: 3, forage_feather: 4, forage_rose: 5, forage_moonstone: 8 } },

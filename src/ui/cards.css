@@ -15,6 +15,10 @@
 .card .text small{display:block;margin-top:1cqw;font-size:3.4cqw;opacity:.6;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .card .pw,.card .ht{position:absolute;transform:translate(-50%,-52%);font:900 9cqw/1 "Trebuchet MS",sans-serif;color:#b5487f}
 .card .ht{color:#d0567f}
+/* a shiny card: a soft rainbow over the picture and a gleam that wanders over it now and then (only transform moves) */
+.card .sheen{position:absolute;inset:3% 4%;z-index:1;overflow:hidden;border-radius:8cqw;pointer-events:none;background:linear-gradient(125deg,#ff9fd63d 5%,#ffe98a33 28%,#8fe8c333 50%,#8fbcff3d 72%,#dba0ff3d 95%);box-shadow:0 0 5cqw 1.5cqw #ffe28fcc}
+.card .sheen i{position:absolute;inset:-20% auto -20% 0;width:34%;background:linear-gradient(90deg,#fff0,#ffffff80,#fff0);transform:translateX(-160%) skewX(-16deg);animation:sheen 5.5s ease-in-out infinite}
+@keyframes sheen{0%,62%{transform:translateX(-160%) skewX(-16deg)}100%{transform:translateX(420%) skewX(-16deg)}}
 .card.locked .art{filter:brightness(0) opacity(.16)}
 .card.locked .frame{filter:grayscale(.7) opacity(.75)}
 .duel .card .cost.less{color:#1f7a34}

@@ -5,6 +5,7 @@
 // Emits 'finds:done' when the last screen is gone.
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
+import { cards } from '../systems/cards.js';
 import { packs } from '../systems/packs.js';
 import { presents } from '../systems/presents.js';
 import { PRESENT_TEXT } from '../data/presents.js';
@@ -86,9 +87,9 @@ const DRAW = {
   },
   card(el, s) {
     const c = CARDS[s.id], r = RARITY[c.rarity], R = REVEAL[c.rarity];
-    const line = s.spare ? SPARE.found(s.spare) : s.isNew ? 'New card! It’s in the binder 🃏' : 'Another copy for the deck';
+    const line = s.shiny ? SPARE.shiny : s.spare ? SPARE.found(s.spare) : s.isNew ? 'New card! It’s in the binder 🃏' : 'Another copy for the deck';
     el.innerHTML = `${R.rays ? '<span class="rays"></span>' : ''}<div class="stage"><span class="halo"></span>
-        <div class="turn${R.tremble ? ' tremble' : ''}"><div class="flip down">${cardHtml(s.id)}${cardHtml(null, { back: true })}</div></div></div>
+        <div class="turn${R.tremble ? ' tremble' : ''}"><div class="flip down">${cardHtml(s.id, { shiny: s.shiny || cards.isShiny(s.id) })}${cardHtml(null, { back: true })}</div></div></div>
       <div class="told"><h3><img src="${url(r.gem)}" alt="">${r.label}!</h3><p>${line}</p></div>${tap}`;
     el.dataset.busy = '1';
     const stage = el.querySelector('.stage'), flip = el.querySelector('.flip');

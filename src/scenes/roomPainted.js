@@ -113,10 +113,10 @@ export class RoomPainted {
   off() { this.room.tweens.killTweensOf(this.onAir); this.setState('tv', null); }
 
   // ---- the shelf and the frames --------------------------------------------------------------
-  /** Dog-show trophies on the upper board, circus ones on the lower. */
+  /** Her trophies on the two boards; a full board stands closer together, the newest in front. */
   fillShelf({ boards }) {
     const won = cosy.trophies();
-    boards.forEach(([x0, x1, y, h], i) => won.filter((t) => t.circus === (i === 1)).forEach((t, n, row) => {
+    boards.forEach(([x0, x1, y, h], i) => won.filter((t) => t.board === i).forEach((t, n, row) => {
       const img = this.room.add.image(x0 + ((n + 0.5) * (x1 - x0)) / Math.max(row.length, 3), y, t.img).setOrigin(0.5, 0.98).setDepth(WALL_DEPTH);
       this.things.push(img.setScale(h / img.height).setTint(this.tintColor));
     }));

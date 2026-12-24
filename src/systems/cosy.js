@@ -15,6 +15,7 @@ import { ECONOMY } from '../data/economy.js';
 import { VISITORS } from '../data/visitors.js';
 import { seasons } from './seasons.js';
 import { decor } from './decor.js';
+import { cardCup } from './cardCup.js';
 
 const within = (m, [a, b]) => (a < b ? m >= a && m < b : m >= a || m < b);
 const gameNow = () => state.clock.day * DAY + state.clock.minutes;
@@ -108,14 +109,15 @@ export const cosy = {
     return ok[Math.floor(roll * ok.length)];
   },
 
-  /** The cups she has won: one trophy per skill, then one per circus cup: [{ img, circus, cups: [names] }]. Empty until the first. */
+  /** The cups she has won: one trophy per skill, one per circus cup and one per rank of the Card Cup: [{ img, board (0 up, 1 down), title, cups: [names] }]. Empty until the first. */
   trophies() {
     const won = (ladder, cup) => (state.cups[ladder]?.[cup]?.best || 0) >= ECONOMY.cups.winRosettes, out = [];
     for (const [skill, img] of Object.entries(SHELF)) {
       const cups = Object.keys(CUPS).filter((c) => won(skill, c)).map((c) => CUPS[c].name);
-      if (cups.length) out.push({ img, circus: false, title: SKILLS[skill].short, cups });
+      if (cups.length) out.push({ img, board: 0, title: SKILLS[skill].short, cups });
     }
-    for (const [id, c] of Object.entries(CIRCUS_CUPS)) if (won(CIRCUS_ID, id)) out.push({ img: c.shelf, circus: true, title: 'Circus', cups: [c.name] });
+    for (const [id, c] of Object.entries(CIRCUS_CUPS)) if (won(CIRCUS_ID, id)) out.push({ img: c.shelf, board: 1, title: 'Circus', cups: [c.name] });
+    for (const r of cardCup.ranks()) if (r.won) out.push({ img: r.trophy, board: r.board, title: 'Card Cup', cups: [`${r.name} rank`] });
     return out;
   },
   /** The friends she is closest to, closest first (a tie keeps the order of data/visitors.js). */

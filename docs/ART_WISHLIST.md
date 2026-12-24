@@ -2,7 +2,7 @@
 Format: - [ ] what (count, notes) — needed for (roadmap step)
 
 ## Needed soon (care loop, house)
-- [ ] Later, in this order (docs/REFINE_PLAN.md §7): up to 4 small Card Cup trophies (like the lounge trophies, 256x256); keepsakes, three small silly things per friend (list first); the inside of Mahito's burrow (1080x2400, cosy and a little weird).
+- [ ] Later, in this order (docs/REFINE_PLAN.md §7): 4 small Card Cup trophies (like the lounge trophies, 256x256: Paper, Ribbon, Lantern, Moonlit; the game now uses the star cup in other colours, `items/trophy_card_*`); keepsakes, three small silly things per friend (list first); the inside of Mahito's burrow (1080x2400, cosy and a little weird).
 - [x] Bedroom and bathroom revamps, day/night (24 Dec 2026). PROCESSED, both in the game.
 - [ ] After the bedroom and bathroom (24 Dec 2026, optional, nothing is waiting): (1) Lara sitting on the toilet, front view, about her normal sitting size; she uses her usual sitting picture for now (details further down). (2) Bath foam heap for the new painted tub, transparent, about 800 px wide; Code's own drawn foam stands in.
 - [x] Kitchen revamp day/night (owner approved 24 Dec 2026): full-width painted fitted kitchen furniture, cosy lights and large window without archways. 2 × 1080×2400 WebPs. PROCESSED (Claude, 24 Dec 2026), in the game.

@@ -26,6 +26,7 @@ import { QuestItems, itemImages } from './questItems.js';
 import { ShopFloor, shopImages } from './shopFloor.js';
 import { NoodleLantern, lanternImages } from './noodleLantern.js';
 import { TownSigns, signImages } from './townSigns.js';
+import { CupSign, cupSignImages } from './cupSign.js';
 import { TownShops } from './townShops.js';
 import { Strollers } from './strollers.js';
 import { STEER } from '../data/behaviours.js';
@@ -56,7 +57,7 @@ const multiply = (a, b) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) =
 /** Every picture a place needs before it can show (core/scenes.js loads them while the last room is still up). */
 export function roomImages(place) {
   const room = ROOMS[place], toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null));
-  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...visitorImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room),
+  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...visitorImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room), ...cupSignImages(room),
     ...wallsOn(room).map((w) => w.img), ...paintedImages(room)];
 }
 
@@ -89,6 +90,7 @@ export class RoomScene extends Phaser.Scene {
     this.doorNote = new DoorNote(this);
     this.shop = new ShopFloor(this);
     this.townSigns = new TownSigns(this);
+    this.cupSign = new CupSign(this);
     this.noodleLantern = new NoodleLantern(this);
     this.townShops = new TownShops(this);
     this.strollers = new Strollers(this);

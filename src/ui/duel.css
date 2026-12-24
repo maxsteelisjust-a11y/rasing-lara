@@ -135,3 +135,14 @@
 .du-panel .matwon{display:grid;justify-items:center;padding:8px;border-radius:16px;background:#f3e6fb;animation:cardpop .5s ease-out}
 .du-panel .matwon img{width:120px;aspect-ratio:3/2;border-radius:10px}.du-panel .matwon p{margin:5px 0 0}
 .du-panel .note{font-weight:700}
+/* the Card Cup (ui/cardCup.js): the ranks with their trophies, the three opponents of a try, the trophy at the end */
+.du-panel .steps .cup{display:block;width:44px;height:44px;object-fit:contain;margin:0 auto 2px}.du-panel .steps .cup.dim{filter:grayscale(.75) opacity(.55)}
+.du-panel .cupfoes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.du-panel .cupfoes div{padding:6px 2px;border:2px solid transparent;border-radius:14px;background:#fbe3f1;text-align:center;line-height:1.2}
+.du-panel .cupfoes img{display:block;width:54px;height:54px;object-fit:contain;margin:0 auto}.du-panel .cupfoes b{display:block;font-size:14px}.du-panel .cupfoes small{font-size:12px}
+.du-panel .cupfoes .on{border-color:#c25584;background:#fff0c4}.du-panel .cupfoes .out img{opacity:.55}
+.du-panel .cupwon{position:relative;display:grid;place-items:center;height:190px}
+.du-panel .cupwon img{position:relative;width:150px;height:150px;object-fit:contain;animation:cupup .7s cubic-bezier(.3,1.5,.6,1) both}
+.du-panel .cupwon .glow{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#ffe9a800 68%);animation:cupglow 2.4s ease-in-out infinite}
+@keyframes cupup{from{transform:translateY(60px) scale(.4);opacity:0}}
+@keyframes cupglow{50%{transform:scale(1.12);opacity:.7}}

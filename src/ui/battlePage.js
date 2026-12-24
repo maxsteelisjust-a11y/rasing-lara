@@ -3,6 +3,7 @@
 import { url } from '../core/assets.js';
 import { bus } from '../core/bus.js';
 import { battles } from '../systems/battles.js';
+import { cardCup } from '../systems/cardCup.js';
 import { friends } from '../systems/friends.js';
 import { VISITORS } from '../data/visitors.js';
 import { NEEDS } from '../data/needs.js';
@@ -12,6 +13,7 @@ import { headOf } from './duelTalk.js';
 import { closeSheet } from './sheet.js';
 import { signs } from './duel.js';
 import { openPicks, pickNotice } from './cardPick.js';
+import { cupBlock, openCardCup } from './cardCup.js';
 
 /** Why not yet, in a few words. */
 export const blockedText = (id, why = battles.blocked(id)) => (why === 'hearts' ? MENU.blocked.hearts(friends.hearts(id), FOE_HEARTS) : MENU.blocked[why]);
@@ -34,8 +36,9 @@ export function battlePage(el) {
   };
   el.innerHTML = `${pickNotice()}${done ? '' : `<div class="scrap lesson"><h3>★ ${LESSON.title}</h3>${!battles.met(teacher) ? `<p>${MENU.noGojo}</p>` : `<p>${LESSON.note}</p>${battles.lessonOpen() ? battleButton(teacher, MENU.lesson) : `<p>${MENU.blocked.lessonSoon}</p>`}`}</div>`}
     <p class="hint">${signs(bonus ? MENU.care(bonus) : MENU.careLow(`${NEEDS[low].icon} ${NEEDS[low].label}`, battles.CARE))}</p>
-    ${battles.ids().map(row).join('')}
+    ${cardCup.waiting() ? cupBlock() : ''}${battles.ids().map(row).join('')}${cardCup.waiting() ? '' : cupBlock()}
     ${done ? `<p class="hint">Losing never costs anything. <button class="link" data-battle="lesson">Gojo’s lesson again</button></p>` : ''}`;
   battleTaps(el, 'cards');
+  el.querySelector('[data-cup]')?.addEventListener('click', openCardCup);
   el.querySelector('[data-pick]')?.addEventListener('click', () => openPicks().then(() => battlePage(el)));
 }

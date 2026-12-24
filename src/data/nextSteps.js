@@ -2,9 +2,10 @@
 // NEXT.steps, in the order they are told: { id, icon, text, when, done }. A step shows once everything in `when` is true and until everything in `done` is. The first
 // NEXT.show of them are on the page. Keys (all optional): day (from this game day), before (until this day), skill { skill, level }, met: visitor id, digs, shifts (bakery), lesson (Gojo's card lesson had),
 // noodle (evening shifts), stars (bakery), open: place id (data/zones.js), cup: ladder id (any skill), quest: [visitor id, how many quests done], asked: quest id (it is running), puppets (Pierrot's stories seen), close (true / false: a friend has their 6-heart quest to give), big (true / false: a friend has an 8 or 10 heart scene for today), bloopers (stills printed).
+// cardCup: a battle of the Card Cup is waiting (true / false), picks: a card is waiting to be chosen (true / false).
 // party: get-together id (data/groupEvents.js: enough friends are close), partied (it has been held). job: how far the Present Job is (systems/presentJob.js stage); a text may say {job} = who is still to be visited.
 // NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
-export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'lesson', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets', 'close', 'big', 'bloopers', 'party', 'partied', 'job'];
+export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'lesson', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets', 'close', 'big', 'bloopers', 'party', 'partied', 'job', 'cardCup', 'picks'];
 
 export const NEXT = {
   show: 3,
@@ -25,6 +26,8 @@ export const NEXT = {
     { id: 'dig', icon: '⛏️', text: 'Something is buried in the park. Tap the crack in the grass.', done: { digs: 1 } },
     { id: 'gojo', icon: '🌼', text: 'Try the meadow path on the right of the park. Somebody guards it.', done: { met: 'gojo' } },
     { id: 'lesson', icon: '🃏', text: 'Gojo can teach her card battles now. Talk to him in the park.', when: { day: 2, met: 'gojo' }, done: { lesson: true } },
+    { id: 'picks', icon: '🎁', text: 'A card is waiting to be chosen. Open the Journal: Cards.', when: { picks: true }, done: { picks: false } },
+    { id: 'card_cup', icon: '🃏', text: 'A battle of the Card Cup is waiting on the circus stage. Tap the cards that hang there.', when: { cardCup: true }, done: { cardCup: false } },
     { id: 'wait_town', icon: '🏘️', text: 'The town opens on day 3. Until then: cook, play and train.', when: { before: 3, skill: { skill: 'manners', level: 1 } }, done: { day: 3 } },
     { id: 'town', icon: '🏘️', text: 'The town is open! Take the path on the left of the park.', when: { open: 'town' }, done: { met: 'pierrot' } },
     { id: 'job', icon: '🥐', text: 'The bakery is hiring. Tap Jobs in town.', when: { open: 'bakery' }, done: { shifts: 1 } },
