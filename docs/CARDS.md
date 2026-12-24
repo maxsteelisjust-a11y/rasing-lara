@@ -232,7 +232,7 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | **Quests** | fixed cards named in the quest (no luck) | per quest |
 | **Visitors** | **4 hearts: their Legendary.** 2 hearts: a Rare from their favourites. 6 hearts: an Epic. Plush toys stay as in DESIGN §7 | fixed, never random |
 | **Cups** | Puppy Cup: pick 1 of 3 Rares · Garden Cup: pick 1 of 2 Epics · **Moon Cup: Moon Sprite** · Star Cup: pick any Epic. First win only; later wins give coins | fixed or choice |
-| **Special quests** | the other Legendary: **Daddy's Warm Hug** (a 7-day care streak, the "I look after her" card) | fixed |
+| **Seven good care days** | the other Legendary: **Daddy's Warm Hug** (in the game "Daddy's Got You") | fixed. `data/careDays.js` (what a day needs), `systems/careDays.js`; a missed day only pauses the count |
 | **Friend Packs (binder and Curio Shop, one shared limit)** | **3 different cards for 60 coins, one pack a day** | the 18 cards with `shop: true` only: 12 Commons and 6 Rares (Meggy, Toge, Charlie, Zooble, Tickle Time, Golden Collar). About every second pack holds a Rare; cards she doesn't have yet come more often (`ECONOMY.packs.wanted`). No Epics |
 | **Battles, first win of a step** | choose 1 of 3 cards (`prizes` per friend in `data/duelFoes.js`) | step 1 Commons, step 2 Rares, step 3 the item of their world or an Epic. Never a Legendary |
 | **Battles, first win of the day against a friend** | half the time a Common or Rare of their deck or choices, on top of the coins | Common 70 / Rare 30, two a day in all (`ECONOMY.duels.rematch`, `systems/battleCards.js`) |

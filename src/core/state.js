@@ -8,7 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 47;
+export const SAVE_VERSION = 48;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -59,6 +59,7 @@ export function freshState() {
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     cosy: asMap(),                         // the cosy spots at home (systems/cosy.js): { sofa: { n: Daddy's taps, fading, day: the last one's game day } }
+    careDays: { day: 0, did: [], good: 0 }, // good care days (systems/careDays.js): what was done on game day `day`, how many good days so far
     cookie: { day: 0 },                    // the kitchen's cookie jar: game day of her last cookie (one a day)
     visits: { day: 0, who: asMap(), now: null }, // friends who come to the house (systems/visits.js): game day of the last knock; per friend { asked, seen, n }; the visit going on
     notices: { trick: 0, cup: 0, said: asMap(), last: asMap() }, // what friends notice (systems/notices.js): game day of her last new trick and cup, the line each said last

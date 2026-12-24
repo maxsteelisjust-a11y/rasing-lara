@@ -5,6 +5,7 @@ import { bus } from '../core/bus.js';
 import { clock } from '../core/clock.js';
 import { NEEDS } from '../data/needs.js';
 import { NEXT } from '../data/nextSteps.js';
+import { CARE_DAYS } from '../data/careDays.js';
 import { toast } from './toast.js';
 
 const MAX = 30;
@@ -35,6 +36,7 @@ export function initNotes(away) {
     if (level === 'critical') toast(`${def.icon} ${def.label} is almost empty!`);
   });
   bus.on('clock:newDay', (d) => addNote('🌅', `Day ${d} begins. ${state.lara.name} is one day older!`));
+  bus.on('careDay:done', (n) => { const C = CARE_DAYS; addNote('💗', C.diary(n, C.need)); toast(n >= C.need ? C.ready : C.toast(n, C.need)); });
   bus.on('clock:phase', (ph) => toast(ph.toast));
   bus.on('game:resumed', welcome);
   if (away.fresh) hello();

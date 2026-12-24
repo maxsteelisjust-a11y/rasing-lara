@@ -20,13 +20,14 @@ export function openPick(pick = prizes.waiting()[0]) {
   if (!pick) return Promise.resolve(null);
   const words = PICK.why[pick.why], el = document.createElement('div');
   const title = words.title.replace('{who}', () => foeName(pick.who)).replace('{step}', () => LEVELS[STEPS[pick.step].level].label);
-  let on = null;
+  const one = pick.ids.length === 1;                     // a prize of one card: nothing to compare
+  let on = one ? pick.ids[0] : null;
   el.className = 'reveal pick';
   const have = (id) => { const n = cards.count(id); return n ? `she has ${n}` : 'New!'; };
   const draw = () => {
-    el.innerHTML = `<h3>${title}</h3><p>${on ? CARDS[on].text : words.note}</p>
+    el.innerHTML = `<h3>${title}</h3><p>${on && !one ? CARDS[on].text : words.note}</p>
       <div class="big">${on ? cardHtml(on) : `<span>${PICK.tap}</span>`}</div>
-      <div class="choices n${Math.min(4, pick.ids.length)}">${pick.ids.map((id) => `<div class="cardcell${id === on ? ' on' : ''}" data-id="${id}">${cardHtml(id, { mini: true })}<small>${have(id)}</small></div>`).join('')}</div>
+      <div class="choices n${Math.min(4, pick.ids.length)}"${one ? ' hidden' : ''}>${pick.ids.map((id) => `<div class="cardcell${id === on ? ' on' : ''}" data-id="${id}">${cardHtml(id, { mini: true })}<small>${have(id)}</small></div>`).join('')}</div>
       <div class="ends"><button class="go" data-take${on ? '' : ' disabled'}>${PICK.take}</button><button data-later>${PICK.later}</button></div>`;
   };
   draw();

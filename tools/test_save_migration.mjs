@@ -355,6 +355,7 @@ test(async (boot) => {
   const v46 = await boot({ ...v11, version: 46, cards: { owned: { tari: 3 }, picks: [{ why: 'promise', ids: ['caine'] }] }, duels: { lesson: true, foes: { gojo: { ...met, best: 2, wins: 5 } } } });
   assert.deepEqual([v46.version, v46.cards.picks.map((p) => [p.why, p.who, p.step, p.ids.length]), v46.duels.cards, v46.duels.foes.gojo.best, v46.cards.owned], [NOW, [['promise', undefined, undefined, 1], ['step', 'gojo', 0, 3], ['step', 'gojo', 1, 3]], { day: 0, today: 0 }, 2, { tari: 3 }]);
   const broken = await boot({ ...v11, version: NOW, cards: { owned: {}, picks: ['x', { why: 'step', who: 'nobody', step: 0, ids: ['tari'] }, { why: 'step', who: 'gojo', step: 1, ids: ['toge', 'nope'] }] }, duels: { lesson: true, foes: {}, cards: { day: 'x' } } });
+  assert.deepEqual(v46.careDays, { day: 0, did: [], good: 0 }, 'v48: good care days start now');
   assert.deepEqual([broken.cards.picks, broken.duels.cards], [[{ why: 'step', who: 'gojo', step: 1, ids: ['toge'] }], { day: 0, today: 0 }]);
 });
 

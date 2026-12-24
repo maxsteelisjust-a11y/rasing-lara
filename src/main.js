@@ -42,6 +42,7 @@ import { initPuppets } from './ui/puppetTheatre.js';
 import { initVisits } from './ui/visitSign.js';
 import { notices } from './systems/notices.js';
 import { initMemories } from './systems/memories.js';
+import { careDays } from './systems/careDays.js';
 
 const away = loadGame();
 initHud();
@@ -74,6 +75,7 @@ initShops();
 initPuppets();
 initBakery();
 initMemories();
+careDays.init();
 notices.init();
 initVisits();
 startAutosave();

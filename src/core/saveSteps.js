@@ -317,4 +317,6 @@ export const MIGRATIONS = {
     d.version = 47;
     return d;
   },
+  // v47 -> v48: good care days are counted from now on (nobody wrote them down before).
+  47: (d) => { d.careDays = { day: 0, did: [], good: 0 }; d.version = 48; return d; },
 };

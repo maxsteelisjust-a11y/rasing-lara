@@ -13,6 +13,7 @@ import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
 import { PICK } from '../data/reveals.js';
 import { MATS, POWERS } from '../data/duels.js';
+import { CARE_DAYS } from '../data/careDays.js';
 import { FOES, STEPS } from '../data/duelFoes.js';
 import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
@@ -107,6 +108,10 @@ export function sanitize() {
     for (const k of ['best', 'wins', 'losses', 'winDay', 'loseDay']) f[k] = Number.isFinite(f[k]) ? Math.max(0, Math.floor(f[k])) : 0;
     f.best = Math.min(f.best, STEPS.length);
   }
+  if (!isObj(state.careDays)) state.careDays = {};
+  const cd = state.careDays;
+  for (const k of ['day', 'good']) cd[k] = Number.isFinite(cd[k]) ? Math.max(0, Math.floor(cd[k])) : 0;
+  cd.did = (Array.isArray(cd.did) ? cd.did : []).filter((id, i, all) => CARE_DAYS.jobs.some((j) => j.id === id) && all.indexOf(id) === i);
   const b = state.bakery;
   for (const k of ['shifts', 'points', 'stars', 'day', 'today']) b[k] = Number.isFinite(b[k]) ? Math.max(0, Math.floor(b[k])) : 0;
   b.stars = Math.min(b.stars, STARS.length);

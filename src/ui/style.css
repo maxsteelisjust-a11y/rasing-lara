@@ -203,6 +203,7 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 .scrap.soon .big{font-size:42px;display:block}
 .scrap.soon i{display:inline-block;margin-top:6px;font-style:normal;font-weight:700;font-size:12px;background:#fde3ee;border-radius:12px;padding:3px 10px}
 .scrap.soon.small{padding:10px 12px}
+.caredays p{margin:0}.caredays em{display:inline-block;margin:0 5px 6px 0;padding:4px 10px;border-radius:12px;background:#f6e9f1;font-style:normal;font-weight:700;font-size:13px}.caredays em.on{background:#dff3d8;color:#2f6b34}
 .bars{display:flex;flex-direction:column;gap:6px}
 .bar-row{display:grid;grid-template-columns:22px 58px 1fr 38px;align-items:center;gap:6px;font-size:13px}
 .bar-row i{height:10px;border-radius:6px;background:#f6e3ec;overflow:hidden;box-shadow:inset 0 1px 2px #6b2f5522}

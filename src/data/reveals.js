@@ -28,6 +28,7 @@ export const PICK = {
   why: {
     promise: { title: 'An Epic for Lara!', note: 'The old packs promised one. A promise is a promise.' },
     step: { title: '{who}: {step} beaten!', note: 'Choose one card for Lara.' },
+    care: { title: 'Seven good care days!', note: 'Fed, washed, played with, petted. For the best Daddy.' },
   },
 };
 export const SPARE = {

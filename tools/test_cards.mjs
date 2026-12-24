@@ -10,6 +10,9 @@ const { cards } = await load('src/systems/cards.js');
 const { packs } = await load('src/systems/packs.js');
 const { prizes } = await load('src/systems/prizes.js');
 const { dig } = await load('src/systems/dig.js');
+const { bus } = await load('src/core/bus.js');
+const { careDays } = await load('src/systems/careDays.js');
+const { CARE_DAYS } = await load('src/data/careDays.js');
 const { battles } = await load('src/systems/battles.js');
 const { battleCards } = await load('src/systems/battleCards.js');
 const { FOES, STEPS } = await load('src/data/duelFoes.js');
@@ -117,6 +120,25 @@ test('an old save chooses once for every step it had beaten', () => {
   assert.deepEqual(old.cards.picks.map((p) => [p.why, p.who, p.step]), [['promise', undefined, undefined], ['step', 'gojo', 0], ['step', 'gojo', 1], ['step', 'smg4', 0], ['step', 'smg4', 1], ['step', 'smg4', 2]]);
   assert.deepEqual(old.cards.picks[2].ids, FOES.gojo.prizes[1]);
   assert.equal(MIGRATIONS[46]({ version: 46 }).cards, undefined);
+});
+test('seven good care days give their card; a missed day only pauses the count', () => {
+  fresh();
+  const all = CARE_DAYS.jobs.map((j) => j.id);
+  const spend = (ids) => { state.clock.day++; for (const id of ids) { careDays.did(id); careDays.did(id); } };
+  spend(all); spend(all); spend(all.slice(1)); spend([]); state.clock.day += 9; spend(all);
+  assert.deepEqual([careDays.good(), prizes.waiting().length], [3, 0]);
+  for (let i = 0; i < 4; i++) spend(all);
+  assert.deepEqual([careDays.good(), careDays.over(), prizes.waiting().map((p) => [p.why, p.ids])], [7, true, [['care', ['daddys_hug']]]]);
+  spend(all);
+  prizes.take(prizes.waiting()[0], 'daddys_hug');
+  assert.deepEqual([careDays.good(), cards.count('daddys_hug'), prizes.waiting().length], [7, 1, 0]);
+});
+test('every care job is noticed when it really happens', () => {
+  fresh(); careDays.init();
+  for (const [event, e, id] of [['lara:eat', { drink: 'water' }, 'drink'], ['bowl:done', 'food_bowl', 'food'], ['care:done', { id: 'brush' }, 'clean'], ['train:done', { id: 'manners' }, 'play'], ['lara:petted', undefined, 'pet']]) {
+    assert.ok(!careDays.today().includes(id)); bus.emit(event, e); assert.ok(careDays.today().includes(id), id);
+  }
+  assert.equal(careDays.good(), 1);
 });
 const OPENS = { gojo: 4, pierrot: 6, vox: 7, pomni: 8, jax: 9, mahito: 10, smg4: 11 };        // about when each friend can be battled
 /** Play one binder: a pack every `packEvery` days from day 3 on, `digs` a day, `battles` a day against different friends, won 95, 65 and 40 times in 100 on steps 1 to 3 (the later ones only

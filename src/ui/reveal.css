@@ -43,7 +43,7 @@
 .pick .big{width:min(52vw,24vh,230px);aspect-ratio:487/694;display:grid;place-items:center}
 .pick .big span{padding:14px;font-weight:700;font-size:15px;color:#7a3b66;text-align:center;border:3px dashed #d9a9cf;border-radius:18px}
 .pick .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(86vw,340px)}
-.pick .choices.n1{grid-template-columns:minmax(0,110px);justify-content:center}.pick .choices.n2{grid-template-columns:repeat(2,minmax(0,110px));justify-content:center}
+.pick .choices[hidden]{display:none}.pick .choices.n2{grid-template-columns:repeat(2,minmax(0,110px));justify-content:center}
 .pick .choices.n4{grid-template-columns:repeat(4,1fr);width:min(92vw,380px)}
 .pick .cardcell{padding:3px;border-radius:14px;border:3px solid transparent}.pick .cardcell.on{border-color:#c25584;background:#fff8}
 .pick .cardcell small{font-size:12px;font-weight:700;opacity:.9}

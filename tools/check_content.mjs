@@ -20,6 +20,7 @@ const { CARDS, STARTER, RARITY } = await load('src/data/cards.js');
 const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL, MATS, ICONS, MARKS } = await load('src/data/duels.js');
 const { KINDS, TARGETS } = await load('src/systems/duel.js');
 const { FOES, STEPS, LESSON } = await load('src/data/duelFoes.js');
+const { CARE_DAYS } = await load('src/data/careDays.js');
 const { BANTER, BANTER_RULES } = await load('src/data/banter.js');
 const { MOMENTS, LINE_MAX, BLOCK_MOMENT } = await load('src/data/cardMoments.js');
 const { REVEAL, PACK } = await load('src/data/reveals.js');
@@ -174,6 +175,7 @@ for (const [tname, T] of Object.entries(cupTables)) for (const [id, c] of liveEn
   if (c.card) add(`card:${c.card}`, `${tname}.${id} first win`);
   for (const p of c.prize ? (c.prize.acc || c.prize.deco ? [c.prize] : Object.values(c.prize)) : []) { if (p.acc) add(`acc:${p.acc}`, `${tname}.${id}`); if (p.deco) add(`deco:${p.deco}`, `${tname}.${id}`); }
 }
+add(`card:${CARE_DAYS.card}`, 'seven good care days');
 const owned = [
   ...liveEntries(TOYS).filter(([, t]) => t.plush || t.quest).map(([id, t]) => ['toy', id, t]),
   ...liveEntries(CARDS).filter(([, c]) => c.rarity === 'legendary').map(([id, c]) => ['card', id, c]),

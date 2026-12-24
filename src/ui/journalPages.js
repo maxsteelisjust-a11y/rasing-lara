@@ -21,11 +21,22 @@ import { skillRows } from './training.js';
 import { cardsPage } from './cardsPage.js';
 import { friendsPage } from './friendsPage.js';
 import { FINDS } from '../data/loot.js';
+import { CARE_DAYS } from '../data/careDays.js';
+import { careDays } from '../systems/careDays.js';
+import { openPicks, pickNotice } from './cardPick.js';
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
 export const PAGES = { profile: profilePage, diary: diaryPage, skills: skillsPage, friends: friendsPage, cards: cardsPage, collection: collectionPage, settings: settingsPage };
+
+/** Today's list of the good care days, until the seventh is reached. */
+function careHtml() {
+  if (careDays.over()) return '';
+  const { jobs, need, title, note, today } = CARE_DAYS, did = careDays.today();
+  return `<h3>💗 ${title} <span class="hint">${careDays.good()} of ${need}</span></h3>
+    <div class="scrap caredays"><p>${jobs.map((j) => `<em class="${did.includes(j.id) ? 'on' : ''}">${did.includes(j.id) ? '✓' : j.icon} ${j.label}</em>`).join('')}</p><p class="hint">${did.length === jobs.length ? today : note}</p></div>`;
+}
 
 function profilePage(el) {
   const L = state.lara, info = needs.moodInfo(), asleep = L.activity === 'sleeping';
@@ -35,8 +46,10 @@ function profilePage(el) {
       <div><h3>${L.name}</h3><p>${cap(L.age)} · day ${state.clock.day} together</p>
       <p>${asleep ? 'Sleeping 💤' : info.label} · mood ${Math.round(needs.mood())}%</p>
       <p class="chips">${needs.conditions().map((c) => `<em>${c.icon} ${c.label}</em>`).join('')}</p></div></div>
+    ${pickNotice()}
     <h3>🧭 ${NEXT.title}</h3>
     <ul class="notes next">${nextSteps().map((s) => `<li><span>${s.icon}</span><p>${s.text}</p></li>`).join('') || `<li><span>🌸</span><p>${NEXT.calm}</p></li>`}</ul>
+    ${careHtml()}
     <h3>How she feels</h3>
     <div class="bars">${Object.entries(NEEDS).map(([k, d]) => {
       const v = Math.round(L.needs[k]);
@@ -47,6 +60,7 @@ function profilePage(el) {
     <h3>Together</h3>
     <div class="scrap"><p>🤚 ${state.stats.pets} pets · 💗 ${state.stats.taps} taps · 🍳 ${cooked} recipe${cooked === 1 ? '' : 's'} cooked</p>
       <p class="hint">Her traits grow as she does: they arrive with her ages (puppy → young → grown).</p></div>`;
+  el.querySelector('[data-pick]')?.addEventListener('click', () => openPicks().then(() => profilePage(el)));
 }
 
 function skillsPage(el) {

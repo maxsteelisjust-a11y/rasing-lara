@@ -137,6 +137,8 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Cards 2: the three cards are shown before the battle, so Daddy sees what he plays for. Old saves find every step they had beaten as a choice in the binder, one after another, with "Decide later".
 - Cards 2: the first win of the day against a friend gives a card half the time (7 in 10 Common, 3 in 10 Rare), on top of the usual coins, two such cards a day at most.
 - Cards 2: played out 300 times on paper, a very keen player (a pack, three digs and three battles every day) has every shop card on day 12 and an empty shop on day 15; a calm one on days 19 and 34. Digs alone bring so many cards that "three weeks" can't be held for the keenest without changing the digs.
+- Care streak: a good care day = food, a drink, a bath or brushing, play or training, and pets, all on one game day in any order. The list with ticks is on Lara's page in the Journal. Seven in all give the card "Daddy's Got You"; a missed day only pauses. Old saves start at 0, because nobody had written the days down.
+- Care streak: the card waits in the Journal instead of popping up, because the seventh day may be finished in the middle of a bath.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

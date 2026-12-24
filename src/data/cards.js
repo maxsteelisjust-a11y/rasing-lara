@@ -77,7 +77,7 @@ const MOVES_GIFTS_AND_VISITORS = {
   max:                { name: 'Max', rarity: 'legendary', type: 'friend', cost: 2, power: 2, heart: 3, keywords: ['Zoomies', 'Fluffy', 'Duo'], duo: 'grinch', text: 'Barks, never talks.', wave: 2, source: 'Max’s friendship (4 hearts)' },
   goose_attack:       { name: 'Goose Attack', rarity: 'legendary', type: 'move', cost: 4, text: 'HONK. Every enemy friend is Stunned, and draw 1.', wave: 1, source: 'Pierrot’s quest "It returns"',
     effects: [{ when: 'onPlay', kind: 'sleepy', target: 'allEnemies' }, { when: 'onPlay', kind: 'draw', amount: 1 }] },
-  daddys_hug:         { name: 'Daddy’s Got You', rarity: 'legendary', type: 'move', cost: 5, text: 'Heal 4 to Lara and every friend you have.', wave: 2, source: 'Care for Lara 7 days in a row', pending: 'the 7-day care streak quest is not built yet',
+  daddys_hug:         { name: 'Daddy’s Got You', rarity: 'legendary', type: 'move', cost: 5, text: 'Heal 4 to Lara and every friend you have.', wave: 2, source: 'Seven good care days',
     effects: [{ when: 'onPlay', kind: 'heal', amount: 4, target: 'laraAndFriends' }] },
 };
 export const CARDS = { ...CHARACTER_CARDS, ...MOVES_GIFTS_AND_VISITORS };
