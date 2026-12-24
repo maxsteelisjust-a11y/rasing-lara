@@ -233,7 +233,7 @@ export const VISITORS = {
         reward: { points: 10, toy: 'plush_pierrot' } },
     ],
   },
-  // Met through data/meetings.js (the park buffers, day 6 + 2 digs). Lines: docs/VOICES.md SMG4; hearts + quests: docs/CHARACTERS.md §7.
+  // Met through data/meetings.js (the park buffers, day 9 + 2 digs). Lines: docs/VOICES.md SMG4; hearts + quests: docs/CHARACTERS.md §7.
   smg4: {
     name: 'SMG4', zone: 'park', size: 1.7,
     portrait: 'visitors/friend58_smg4', head: 'visitors/head_smg4', bubble: '#dcf6f2',

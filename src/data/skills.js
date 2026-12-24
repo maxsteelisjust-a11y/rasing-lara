@@ -13,7 +13,7 @@ export const XP = {
   stars: { 1: 0, 2: 3, 3: 6 },
 };
 
-export const TRAIN = { gain: { fun: 6, affection: 3, energy: -6 }, energyMin: 15 };
+export const TRAIN = { gain: { fun: 6, affection: 5, energy: -6 }, energyMin: 15 };
 
 export const SKILLS = {
   manners: { name: 'Sit / Wait / Paw', short: 'Sit', icon: '🐾', game: 'train_manners',

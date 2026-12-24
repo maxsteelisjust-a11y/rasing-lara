@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { ZOOM } from '../data/camera.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 50;
+export const SAVE_VERSION = 51;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -31,8 +31,8 @@ export function freshState() {
       favToy: null,                 // favourite toy picked in the house toy sheet (null = the most loved one)
     },
     daddy: { coins: ECONOMY.startCoins, level: 1, xp: 0, giftDay: 1 }, // giftDay = last game day the morning coins came
-    // furniture + toys: everything starts owned while we test (later: only unlock.start ones), except what the town's Bow Shop sells and what friends (or the Present Job) give.
-    bag: { accessories: [...STARTER_ACCESSORIES], furniture: liveIds(FURNITURE).filter((id) => !FURNITURE[id].unlock.shop && !FURNITURE[id].unlock.visitor && !FURNITURE[id].unlock.job),
+    // furniture and toys of a new game: the first set of everything. The rest is bought in town, won at cups or given by friends.
+    bag: { accessories: [...STARTER_ACCESSORIES], furniture: liveIds(FURNITURE).filter((id) => FURNITURE[id].unlock.start),
       toys: liveIds(TOYS).filter((id) => !TOYS[id].stock && !TOYS[id].earn), finds: asMap(), recipes: [] }, // finds = seeds + forage (data/loot.js); recipes = learned from quests
     shop: { day: 0, shelf: [], hold: null, seen: [], curio: false }, // the Bow Shop's shelf of game day `day`, the held thing, what has been shown; curio = that shop is open
     fridge: asMap({ ...ECONOMY.starterFridge }),  // food in stock: { egg: 2, biscuit: 1 } (data/food.js ids)
@@ -72,6 +72,7 @@ export function freshState() {
     unlocked: { rooms: ['bedroom'] },
     help: { cards: asMap(), poor: asMap(), tips: asMap() }, // how often help was shown (systems/help.js): per minigame move, bad goes in a row per move, per how-to line
     skillHint: false,                   // the stepping stones have explained skill gates once (scenes/creek.js)
+    told: [],                           // things that have opened and were told once (data/openings.js)
     memories: [],                       // what happened lately, for her dreams: { id, key, day } (systems/memories.js)
     notes: [],                          // bell notifications, newest first
     notesSeen: 0,                       // time Daddy last opened the bell

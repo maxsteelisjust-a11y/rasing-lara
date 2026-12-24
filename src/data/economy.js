@@ -83,7 +83,7 @@ export const ECONOMY = {
   // (double for a special of the day). points = needed for each star. stars = what a customer gives: wrong tray, right tray, right tray + a good touch (from
   // `goodTouch` score). friend = friendship for serving a visitor, once a day each. morning = the morning coins once she has a job. huskTip / buttons = small extras.
   bakery: {
-    perDay: 3, energy: 12, energyMin: 15, gain: { fun: 6, affection: 3 },
+    perDay: 3, energy: 12, energyMin: 15, gain: { fun: 6, affection: 5 },
     pay: [6, 7, 8, 9, 10], customers: [3, 3, 4, 4, 5], tip: { 1: 0, 2: 2, 3: 4 },
     points: [0, 10, 28, 58, 100], stars: { wrong: 1, right: 2, great: 3 }, goodTouch: 0.74,
     friend: 2, morning: 20, huskTip: 2, buttons: 3,
@@ -92,7 +92,7 @@ export const ECONOMY = {
   // Circus Acts (systems/acts.js, DESIGN §7.2; `node tools/test_acts.mjs` holds them against the bakery). perDay = paid shows a day of each act, energy = what one costs her
   // (energyMin to be paid). coins = for 1, 2 or 3 stars, plus levelCoins for each level above the first. After that, or tired, a show is for fun: free, no coins, only
   // `funGain`. friend = friendship with whoever runs the act, once a day. A show is about half as long as a shift, so it pays about half.
-  acts: { perDay: 2, energy: 6, energyMin: 12, coins: { 1: 10, 2: 16, 3: 22 }, levelCoins: 8, gain: { fun: 10, affection: 3 }, funGain: { fun: 4 }, friend: 2 },
+  acts: { perDay: 2, energy: 6, energyMin: 12, coins: { 1: 10, 2: 16, 3: 22 }, levelCoins: 6, gain: { fun: 10, affection: 5 }, funGain: { fun: 4 }, friend: 2 },
 
   // Pierrot's puppet stories (systems/puppetShows.js): friendship with him for watching, one show a game day. Small on purpose, like a chat.
   puppets: { friend: 2 },
@@ -100,8 +100,8 @@ export const ECONOMY = {
   // The 8 and 10 heart scenes (systems/bigScenes.js): coins, once each, by hearts.
   stories: { 8: 30, 10: 60 },
 
-  // Movie night and the picnic (systems/groupEvents.js): how many friends at how many hearts it takes; friendship for each friend there and coins the first time, later friendship only; game days between two.
-  groupEvents: { friends: 3, hearts: 4, points: 5, coins: 60, pointsAgain: 3, every: 7 },
+  // Movie night and the picnic (systems/groupEvents.js): how many friends at how many hearts it takes; friendship for each friend there and coins the first time, later friendship only; game days between two of the same, and between movie night and picnic.
+  groupEvents: { friends: 3, hearts: 4, points: 5, coins: 60, pointsAgain: 3, every: 7, apart: 3 },
 
   // Friends who come to the house (systems/visits.js): the first game day somebody may knock, hearts it takes, about how many free game minutes it takes until they do, how long they stay, how long
   // (real seconds) a knock waits for an answer; friendship with each of them and fun for Lara, once a visit. No coins.

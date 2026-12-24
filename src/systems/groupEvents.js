@@ -24,7 +24,7 @@ export const groupEvents = {
   /** How many close friends are still missing (0 = enough). */
   missing() { return Math.max(0, E.friends - this.cast().filter((id) => heartsOf(state.friends[id].points) >= E.hearts).length); },
   /** The first game day it can be held (again). */
-  nextDay(id) { const e = this.of(id); return e.count ? e.day + E.every : 0; },
+  nextDay(id) { return Math.max(0, ...liveIds(GROUP_EVENTS).filter((x) => this.of(x).count).map((x) => this.of(x).day + (x === id ? E.every : E.apart))); },
   /** Can it be held today, at its hours? */
   ready(id) { return !this.missing() && state.clock.day >= this.nextDay(id); },
   /** The ones that can start in this place right now. */

@@ -357,6 +357,7 @@ test(async (boot) => {
   const broken = await boot({ ...v11, version: NOW, cards: { owned: {}, picks: ['x', { why: 'step', who: 'nobody', step: 0, ids: ['tari'] }, { why: 'step', who: 'gojo', step: 1, ids: ['toge', 'nope'] }] }, cardCup: { day: 'x', run: { rank: 9, foes: ['gojo'], n: 0 }, won: [2, 'x'] }, duels: { lesson: true, foes: {}, cards: { day: 'x' } } });
   assert.deepEqual(v46.careDays, { day: 0, did: [], good: 0 }, 'v48: good care days start now');
   assert.deepEqual([v46.cardCup, v46.cards.shiny], [{ day: 0, run: null, won: [0, 0, 0, 0], last: [], told: v46.cardCup.told }, ['tari']], 'v49: nobody has played the Card Cup; v50: three copies make one shiny');
+  assert.deepEqual([v46.told.includes('*'), v46.told.every((id) => typeof id === 'string')], [false, true], 'v51: what was open already is no news');
   assert.deepEqual([broken.cardCup.day, broken.cardCup.run, broken.cardCup.won], [0, null, [2, 0, 0, 0]], 'a broken try is dropped, the wins stay');
   assert.deepEqual([broken.cards.picks, broken.duels.cards], [[{ why: 'step', who: 'gojo', step: 1, ids: ['toge'] }], { day: 0, today: 0 }]);
 });

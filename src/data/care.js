@@ -4,7 +4,7 @@
 // done = first line on the results banner. say = what she says afterwards (one at random).
 export const CARE = {
   bath: {
-    name: 'Bath', icon: '🛁', game: 'bath', room: 'bathroom', fill: { hygiene: 100 }, gain: { fun: 4 },
+    name: 'Bath', icon: '🛁', game: 'bath', room: 'bathroom', fill: { hygiene: 100 }, gain: { fun: 4, affection: 4 },
     done: '🫧 Squeaky clean!', say: ['Squeaky clean!', 'I smell like roses~', '*shake shake* Sparkly!'],
   },
   brush: {

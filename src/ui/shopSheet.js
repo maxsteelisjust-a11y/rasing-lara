@@ -83,6 +83,3 @@ export function openShops() {
 }
 
 /** Tell Daddy when the Bow Shop opens (her first shift). */
-export function initShops() {
-  bus.on('shift:paid', ({ job, first }) => { if (first && job.def.id === 'bakery') addNote(B.icon, B.opened); });
-}

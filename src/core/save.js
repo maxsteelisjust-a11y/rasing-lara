@@ -67,7 +67,7 @@ export function catchUp(realMinutes) {
 export function toDaylight(from, gone) {
   const at = (from + gone) % DAY;
   if (at >= AWAY.morning && at <= AWAY.dayEnds) return gone;
-  if (at > AWAY.dayEnds && at < AWAY.late) return Math.max(0, gone - (at - AWAY.dayEnds));   // the day waited for him: nothing of its evening is missed
+  if (at > AWAY.dayEnds && at < AWAY.late && from < AWAY.played) return Math.max(0, gone - (at - AWAY.dayEnds));   // the day waited for him: nothing of its evening is missed
   const next = gone + ((AWAY.morning - at + DAY) % DAY);
   return next <= MAX_AWAY ? next : next - DAY;
 }

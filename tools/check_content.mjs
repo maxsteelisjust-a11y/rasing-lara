@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+globalThis.Phaser = { Scene: class {}, Math: {} };   // some rules import the minigame engine; nothing of it is started here
 const load = async (p) => import(pathToFileURL(path.join(root, p)).href);
 const { default: manifest } = await load('assets/manifest.js');
 const { isOn, liveEntries } = await load('src/core/content.js');
@@ -59,7 +60,7 @@ const { ECONOMY } = await load('src/data/economy.js');
 const { ACTS } = await load('src/data/acts.js');
 const { PLAY_GAMES } = await load('src/data/playGames.js');
 const { BLOOPERS } = await load('src/data/bloopers.js');
-const { NEXT, NEXT_RULES } = await load('src/data/nextSteps.js');
+const { NEXT } = await load('src/data/nextSteps.js'), { WHEN } = await load('src/systems/when.js');
 const { TREATS } = await load('src/data/ring.js');
 const { CRAFTS, CRAFTER, SHOP_TEXT } = await load('src/data/shops.js');
 
@@ -226,14 +227,16 @@ for (const [id, item] of Object.entries(QUEST_ITEMS)) if (item.img) art(`quest i
 for (const [id, s] of Object.entries(QUEST_SCENES)) point(`quest scene ${id}`, 'visitor', VISITORS, s.who);
 
 // The "What next?" guide: known rules, and it only ever points at things that are in the game.
-for (const s of NEXT.steps) {
+const { OPENINGS } = await load('src/data/openings.js');
+for (const s of [...NEXT.steps, ...Object.entries(OPENINGS).map(([id, o]) => ({ id: `opening ${id}`, done: o.when, ...o }))]) {
   const from = `next step "${s.id}"`;
   if (NEXT.steps.filter((x) => x.id === s.id).length > 1) err(`${from} is there twice`);
   if (!s.text || !s.icon || !Object.keys(s.done || {}).length) err(`${from} needs an icon, a text and a "done"`);
   for (const rules of [s.when || {}, s.done || {}]) for (const [k, v] of Object.entries(rules)) {
-    if (!NEXT_RULES.includes(k)) err(`${from}: unknown rule "${k}"`);
+    if (!WHEN.includes(k)) err(`${from}: unknown rule "${k}"`);
     if (k === 'skill') point(from, 'skill', SKILLS, v.skill);
     if (k === 'met') point(from, 'visitor', VISITORS, v);
+    if (k === 'due') point(from, 'meeting', MEETINGS, v);
     if (k === 'open') point(from, 'place', ZONES, v);
     if (k === 'cup') point(from, 'cup', CUPS, v);
     if (k === 'quest' && (VISITORS[v[0]]?.quests || []).filter(isOn).length < v[1]) err(`${from}: ${v[0]} has no ${v[1]} quests`);

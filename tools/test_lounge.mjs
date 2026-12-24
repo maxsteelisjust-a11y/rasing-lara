@@ -81,6 +81,7 @@ assert.equal(P.photos.frames.length, 2); assert.equal(P.trophies.boards.length, 
 // 7. The rug: the carpets of the bedroom, and one can lie in both rooms.
 reset(); assert.equal(decor.chosen('lounge', 'carpet'), 'carpet_rose'); assert.ok(decor.owns('carpet_rose'));
 assert.deepEqual(decor.options('lounge', 'carpet').sort(), decor.options('bedroom', 'carpet').sort()); assert.ok(decor.options('lounge', 'carpet').length >= 3);
+state.bag.furniture.push('carpet_lilac');
 assert.ok(decor.choose('lounge', 'carpet', 'carpet_lilac') && decor.choose('bedroom', 'carpet', 'carpet_lilac')); assert.equal(decor.chosen('lounge', 'carpet'), 'carpet_lilac');
 assert.ok(!decor.choose('lounge', 'carpet', 'carpet_nobody'), 'only what she owns');
 

@@ -175,7 +175,7 @@ complaints." **Gojo**: "he makes every shot look like a trailer, and he knows it
 8 a quiet bench moment: he confesses he worries his stuff isn't good enough; Lara wags; "Thanks, legend. Best review I ever got."
 10 he dedicates a short film, "**Lara: The Movie**", premiered on the lounge TV with every friend watching (a group event; needs the
 group-event system, so for now it is a Journal page and a gold director's-chair decoration).
-**How he is met:** the park **buffers** (a spinning blue ring freezes it for a second) after day 6 and two digs; Lara barks it
+**How he is met:** the park **buffers** (a spinning blue ring freezes it for a second) from day 9 and two digs; Lara barks it
 back to life, and he pops up from behind a laptop: "Nobody touch the park! ...Oh. Hi. A dog." (DESIGN §7.1). **Home:** SMG4's Edit
 Bay, a tiny studio of glowing screens (later zone, teleportable from the Map).
 **Activity:** a **photo shoot** (proposed, `docs/IDEAS.md`): Lara poses on cue and the pictures fill a "Blooper reel" Journal page.
@@ -231,7 +231,7 @@ He and Lara play fetch and sniff each other, and he rolls his eyes at the Grinch
 ## How each one is met (summary; full table in DESIGN §7.1)
 Gojo: appears when the meadow gate stops her. Mahito: missing-toy clue trail. Vox: the lounge TV switches on. Pierrot: Lara
 shoos a grumpy goose off a lonely clown (replaces canon's "defending him in town"; his devotion starts here). Pomni and
-Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" after day 6 and two digs; Lara barks it back to life. The Grinch (and Max): met in the Christmas event, The Present Job (he hires her in the park, `docs/REFINE_PLAN.md` section 2). If the event is missed, a short park meeting plays later (he sulks on a bench with a sack of someone's decorations). Meeting scenes use the same voice rules as everything else.
+Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" from day 9 and two digs; Lara barks it back to life. The Grinch (and Max): met in the Christmas event, The Present Job (he hires her in the park, `docs/REFINE_PLAN.md` section 2). If the event is missed, a short park meeting plays later (he sulks on a bench with a sack of someone's decorations). Meeting scenes use the same voice rules as everything else.
 
 ## Duo and group dynamics (for the Visitors screen and group events)
 | Pair | Dynamic |

@@ -14,7 +14,6 @@ export const SHOP_TEXT = {
   bow: {
     name: 'Bow Shop', icon: '🎀',
     shut: 'The Bow Shop opens after Lara’s first shift at the bakery. 🎀',
-    opened: 'The Bow Shop in town is open! Tap its window.',
     hint: 'New things every day. 📌 keeps one here until you buy it.',
     bare: 'You bought the lot! Fresh things tomorrow. 💗',
     bought: { wear: 'It’s in Lara’s dress-up box!', toy: 'It’s in her toy basket!', home: 'Put it out with Decorate.' },

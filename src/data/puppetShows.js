@@ -20,7 +20,6 @@ export const PUPPET_SHOWS = {
     go: 'Watch the show', now: (title) => `Today: ${title}`, seen: 'The curtain is down. A new story tomorrow',
     town: (back) => `Pierrot is out. Back on the Stage at ${back}`, sleeping: 'Shh… Lara is sleeping 💤 The show can wait',
     starts: (icon, title) => `${icon} ${title}`, note: (title) => `Pierrot played “${title}” for Lara. She had the only seat.`,
-    opened: 'Pierrot has more puppet stories: a new one every day on the circus stage. 🎭',
   },
   shows: [
     { // The goose steals a rose that was meant for the dog. Tap to bark.

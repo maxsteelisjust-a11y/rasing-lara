@@ -1,4 +1,47 @@
-# Playthrough from a brand-new save (23 Dec 2026, Claude)
+# The first weeks: what happens on which day
+**Part 1 is how it is now (24 Dec 2026, night plan part 9). Part 2 below is the first long playthrough of 23 December, kept as "before".**
+
+## Now: the day table
+Measured by a paper player that uses the game's own rules (`node tools/play_days.mjs`, held to its promises by `node tools/test_days.mjs`), 24 games of 28 days for each kind of player.
+**Keen** = an hour, twice a day. **Calm** = 15 minutes, once a day. Outside the Christmas weeks. The middle game is shown; quests, hearts, skill levels, single card battles and shopping come on top of this nearly every day.
+
+| Day | Before | Now: keen | Now: calm |
+|---|---|---|---|
+| 1 | Park, first lesson, first dig, Gojo | the same | the same |
+| 2 | (nothing) | card lesson | card lesson |
+| 3 | Town, Pierrot, bakery job, star 1, Bow Shop, **tent, Pomni and Jax** | Town, Pierrot, bakery job, star 1, Bow Shop | the same |
+| 4 | Vox, star 2, Curio Shop, **the Grinch and Max** | circus tent, Pomni and Jax, star 2, first visit at home | circus tent, Pomni and Jax, first visit at home |
+| 5 | Mahito, Puppy Cup | **Vox**, movie night | **Vox** |
+| 6 | SMG4 | first Card Cup, first Puppy Cup, star 3, circus acts | hearts and quests |
+| 7 | star 3, circus acts | **Mahito**, Pierrot's 8 heart scene | **Mahito**, star 2 |
+| 8 | (a little empty) | picnic, Pierrot's 10 heart scene | quests |
+| 9 | (a little empty) | **SMG4**, Jax's 8 heart scene | **SMG4** |
+| 10 | star 4: the Noodle Bar hires | star 4: the Noodle Bar hires, Ticket Cup | quests |
+| 11 | first evening shift | **the Grinch and Max** | **the Grinch and Max**, movie night |
+| 12 to 14 | nothing left in What next? | first evening shift, 10 heart scenes, second Card Cup, the 7 good care days card | Pierrot's big scenes, Card Cup |
+| 15 to 21 | nothing left in What next? | friends' own places, Vox's and SMG4's big scenes, third Card Cup rank | picnic, circus acts, Pomni's big scenes |
+| 22 to 28 | nothing left in What next? | the Grinch's mountain and scenes | SMG4's Edit Bay, Jax's and SMG4's big scenes |
+
+What makes the difference: the friends arrive every other day; a friend asks **one new quest a day**; movie night and the picnic keep three days between them; "What next?" always has something for today; and
+whoever plays once a day now sees mornings, afternoons and evenings in turn (before, a calm player came back to 17:30 every single day from day 5 on).
+
+## Now: money
+| | Day 3 | 5 | 7 | 9 | 12 | 15 | 18 | 21 |
+|---|---|---|---|---|---|---|---|---|
+| Keen: earned that day | 250 | 300 | 550 | 610 | 260 | 30 to 300 | 200 | 360 |
+| Keen: coins in the evening, after shopping | 130 | 190 | 400 | 620 | 320 | 320 | 400 | 450 |
+| Calm: earned that day | 140 | 115 | 115 | 125 | 125 | 95 | 105 | 90 |
+| Calm: coins in the evening, after shopping | 85 | 115 | 120 | 120 | 210 | 180 | 290 | 280 |
+
+- A keen player earns by shifts (28%), circus acts (24%), battles (12%), quests, cups and scenes. A calm one mostly by a shift a day (28%), the morning coins (18%), quests (15%) and battles (12%).
+- **Circus acts paid too well**: per minute a third more than a shift. The extra for harder levels went from 8 to 6 coins (a three star show on the hardest level: 34 instead of 38).
+- **Saving up:** most things cost 70 to 240 coins: a third of a day to one day for a keen player, one to two days for a calm one. The dear ones (Moonlight Veil 380, Bread-loaf bed 380, Aurora Bow 450, Golden Bell Crown 600, Vox's
+  Premium bow 777) take a keen player one to two days and a calm one three to seven.
+- Before, a keen player had bought out the Bow Shop in about 25 days. A new game now starts with the first set of furniture only: Moon nest 320, Pearl seashell 260, Crescent lamp 220 and Lilac moon rug 160 are sold in the shop, and five more
+  pieces are real cup prizes. The shop sells for about 6,000 coins in all, and old saves keep every piece they have.
+- **Love** no longer sinks to nothing on a busy day: a lesson, a shift and a circus act give 5 instead of 3, a bath 4 more.
+
+# Before: a playthrough from a brand-new save (23 Dec 2026, Claude)
 A robot played the real game with real taps on a 360x820 screen, from the first morning to day 11, following what a player sees. It played almost every day the same way: food, water, bath and potty in the
 morning, three bakery shifts, two or three lessons and a dig in the park, then a chat with every friend. It played **well** (mostly 3 stars), so read the days as "keen player". A calmer player is slower.
 One game day is about 2.4 hours of real time with the game open. Night and waiting were skipped.

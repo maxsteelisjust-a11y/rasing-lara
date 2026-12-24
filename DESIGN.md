@@ -297,10 +297,10 @@ scene where Lara helps). After meeting, each gets a **home zone** that is telepo
 | Visitor | Kind | Trigger | What happens | Home zone |
 |---|---|---|---|---|
 | **Gojo** | Event | Lara first tries the locked meadow gate (skill too low) | he appears: "Not yet, kiddo. Want training?" Then he is a park regular | Gojo's academy (after his 6-heart quest) |
-| **Mahito** | Found | about day 5, after her first dig: a toy goes missing | paw-print clue trail (uses Track/sniff), a giggle, he pops out of a hollow | the Prank Burrow (under a big tree in the park) |
-| **Vox** | Arrives | first time Lara turns on the lounge TV after day 4 (later: buying a TV in town) | the screen fuzzes and his face appears and invites her to "Lara Live"; next day he is in the park | the Lara Live studio (a TV-set zone) |
+| **Mahito** | Found | from day 7, after her first dig: a toy goes missing | paw-print clue trail (uses Track/sniff), a giggle, he pops out of a hollow | the Prank Burrow (under a big tree in the park) |
+| **Vox** | Arrives | first time Lara turns on the lounge TV from day 5 on (later: buying a TV in town) | the screen fuzzes and his face appears and invites her to "Lara Live"; next day he is in the park | the Lara Live studio (a TV-set zone) |
 | **Pierrot** | Event (BUILT in town, T1) | the first walk into town (day 3 + Sit), starts by itself | he holds out a flyer nobody takes; the goose charges (HONK. [extremely rude]); Lara barks it off and Daddy taps to give him a plaster; not one word, only pantomime. Then his quest: find 4 flyers. A save that met him in the park sees it once as "The goose is back" | the Moonlit Circus (below) |
-| **SMG4** | Event | park, after day 6 and 2 digs | the park freezes with a spinning blue "buffering" ring; Lara barks it back to life; he pops up from behind a laptop, "Nobody touch the park!" and asks to film her | SMG4's Edit Bay (a studio of screens, later) |
+| **SMG4** | Event | park, from day 9 and 2 digs | the park freezes with a spinning blue "buffering" ring; Lara barks it back to life; he pops up from behind a laptop, "Nobody touch the park!" and asks to film her | SMG4's Edit Bay (a studio of screens, later) |
 | **Pomni + Jax** | Found (BUILT) | after Pierrot reaches 2 hearts, "a circus tent has appeared" | Pomni hides behind the tent and needs a quiet minigame to coax her out; Jax is caught pranking on the roof | the circus caravan |
 Rules: events are **never missable** (they wait until the trigger is met, then show a "!"); **no fear or danger** (the goose is
 silly); every meeting gives a small reward and a first heart; the first meeting is a short scene (4-8 bubbles) plus at most one tiny minigame.

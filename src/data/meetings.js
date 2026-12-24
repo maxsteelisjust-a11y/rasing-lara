@@ -127,7 +127,7 @@ export const MEETINGS = {
 
   mahito: {
     who: 'mahito', kind: 'found', hint: 'After a few days of digging, a toy might go missing…', at: [250, 1130],
-    trigger: { zone: 'park', day: 5, digs: 1 },
+    trigger: { zone: 'park', day: 7, digs: 1 },
     steps: [
       { lara: 'sniff', ms: 900, line: 'Hm? Where did my toy go?' },
       { fx: 'pawprint_trail', at: [200, 1150] },
@@ -144,7 +144,7 @@ export const MEETINGS = {
 
   vox: {
     who: 'vox', kind: 'arrives', hint: 'The lounge TV has been fuzzy lately…', at: [149, 748],
-    trigger: { zone: 'lounge', prop: 'tv', day: 4 },
+    trigger: { zone: 'lounge', prop: 'tv', day: 5 },
     steps: [
       { prop: 'tv', state: 'vox' },
       { wait: 700 },
@@ -210,7 +210,7 @@ export const MEETINGS = {
   // behind his laptop, because the bark minigame needs someone to bark at.
   smg4: {
     who: 'smg4', kind: 'event', hint: 'The park has been a little… laggy lately.', at: [430, 1010],
-    trigger: { zone: 'park', day: 6, digs: 2 },
+    trigger: { zone: 'park', day: 9, digs: 2 },
     steps: [
       { fx: 'smg4_buffer', at: [470, 900] },
       { walk: [270, 1070] },
@@ -288,7 +288,7 @@ export const MEETINGS = {
   },
   grinch_bench: {
     who: 'grinch', also: 'max', kind: 'found', hint: 'A grump with a sack sulks in the park sometimes…', at: [330, 1250],
-    trigger: { zone: 'park', offSeason: 'christmas', day: 4 },
+    trigger: { zone: 'park', offSeason: 'christmas', day: 11 },
     steps: [
       { actor: 'grinch', sprite: 'sulk', at: [525, 1010] },
       { actor: 'max', sprite: 'sleepy', at: [470, 1130] },

@@ -328,4 +328,6 @@ export const MIGRATIONS = {
     d.version = 50;
     return d;
   },
+  // v50 -> v51: things that open are told once. What an older save has open already counts as told ('*', systems/openings.js).
+  50: (d) => { d.told = ['*']; d.version = 51; return d; },
 };

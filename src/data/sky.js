@@ -29,9 +29,9 @@ export const LIGHT_SHARE = 0.75;
 // Lara goes to her den between these game minutes (22:00 → 07:00) and wakes once rested.
 export const BEDTIME = { from: 22 * 60, to: 7 * 60 };
 
-// After a long time away (this many game minutes) Daddy comes back to a morning or a daytime: until `dayEnds` the clock simply is where it is, in the evening it has waited at `dayEnds`, and at
-// night it is the next `morning`. Never more than one day goes by, and no need of hers is lower than `floor` because of it.
-export const AWAY = { long: 240, morning: 450, dayEnds: 1050, late: 1260, floor: 30 };
+// After a long time away (this many game minutes) Daddy comes back to a morning or a daytime: until `dayEnds` the clock simply is where it is, in the evening it has waited at `dayEnds` (unless he left
+// after `played`: then he has had an evening, so whoever plays a little every day sees every part of the day), and at night it is the next `morning`. Never more than one day goes by, and no need of hers is lower than `floor` because of it.
+export const AWAY = { long: 240, morning: 450, dayEnds: 1050, played: 1140, late: 1260, floor: 30 };
 
 // "Sleep until morning" (systems/morning.js): offered while she sleeps after dark; she wakes at `wakeAt`, with every need at least `floor` and this much energy.
 export const TILL_MORNING = { wakeAt: 425, floor: 35, energy: 90 };

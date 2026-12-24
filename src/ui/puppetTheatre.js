@@ -38,5 +38,5 @@ export function enterPuppets(close) {
 
 /** Tell Daddy once that there are stories now. */
 export function initPuppets() {
-  bus.on('quest:done', ({ quest }) => { if (quest !== P.after) return; puppetShows.begin(); addNote('🎭', T.opened); });
+  bus.on('quest:done', ({ quest }) => { if (quest !== P.after) return; puppetShows.begin(); });
 }

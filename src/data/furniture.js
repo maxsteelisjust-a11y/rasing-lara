@@ -9,9 +9,8 @@
 //          Carpets use the slot's width instead (they are flattened to the floor, never resized by hand).
 // sleep  = (beds) where she curls up: [x, y] as a share of the bed's width / height, measured from
 //          the middle of its bottom edge (y goes up). shadow = soft shadow width as a share of the picture.
-// unlock = how Daddy gets it: { start: true } | { shop: coins } | { friend: 'Gojo', level: 2 } | { cup: true } (a dog-show prize, data/cups.js) |
-//          { quest: 'id' } | { explore: 'meadow' } | { visitor: id, hearts } (that friend's present, systems/presents.js) | { job } (the Present Job at Christmas). For testing, every piece
-//          starts owned (state.js), except { shop } (the town's Bow Shop sells those), { visitor } and { job }.
+// unlock = how Daddy gets it: { start: true } | { shop: coins } (the town's Bow Shop) | { cup: true } (a dog-show or circus prize, data/cups.js, data/circusCups.js) |
+//          { visitor: id, hearts } (that friend's present, systems/presents.js) | { job } (the Present Job at Christmas). A new game owns the { start } pieces only (state.js).
 // stock  = 'bow': new with the town (no older save is given it for free).
 // SLOT_TYPES once = one piece stands in one slot at a time (choosing it here takes it away there) and the slot may stay empty.
 import { VISITORS } from './visitors.js';
@@ -36,19 +35,19 @@ export const FURNITURE = {
   // Beds. Angled dens are about 1.5× Lara tall; the soft round beds are low (size = height next to Lara).
   den_rose:     { name: 'Rose cage',          slot: 'bed', img: 'furniture/den_rose',      size: 1.55,  sleep: [-0.05, 0.12], unlock: { start: true } },
   den_cream:    { name: 'Cream canopy',       slot: 'bed', img: 'furniture/den_cream',     size: 1.55, sleep: [0, 0.14],     unlock: { shop: 120 } },
-  den_lilac:    { name: 'Moon nest',          slot: 'bed', img: 'furniture/den_lilac',     size: 1.45, sleep: [0.02, 0.14],  unlock: { friend: 'Gojo', level: 2 } },
+  den_lilac:    { name: 'Moon nest',          slot: 'bed', img: 'furniture/den_lilac',     size: 1.45, sleep: [0.02, 0.14],  unlock: { shop: 320 } },
   den_crate:    { name: 'Fairy floral crate', slot: 'bed', img: 'furniture/den_crate',     size: 1.15,  sleep: [-0.08, 0.16], unlock: { shop: 200 } },
   bed_rosebud:  { name: 'Rosebud nest',       slot: 'bed', img: 'furniture/bed_rosebud',   size: 0.95, sleep: [0, 0.3],      unlock: { shop: 90 } },
   bed_cloud:    { name: 'Sweet dreams cloud', slot: 'bed', img: 'furniture/bed_cloud',     size: 1.0,  sleep: [0, 0.3],      unlock: { shop: 110 } },
-  bed_bunny:    { name: 'Bunny cuddle bed',   slot: 'bed', img: 'furniture/bed_bunny',     size: 1.0,  sleep: [0, 0.3],      unlock: { friend: 'Pomni', level: 2 } },
+  bed_bunny:    { name: 'Bunny cuddle bed',   slot: 'bed', img: 'furniture/bed_bunny',     size: 1.0,  sleep: [0, 0.3],      unlock: { cup: true } },
   bed_strawberry: { name: 'Strawberry shortcake', slot: 'bed', img: 'furniture/bed_strawberry', size: 1.0, sleep: [0, 0.3],   unlock: { shop: 140 } },
-  bed_seashell: { name: 'Pearl seashell',     slot: 'bed', img: 'furniture/bed_seashell',  size: 1.0,  sleep: [0, 0.3],      unlock: { explore: 'lake' } },
+  bed_seashell: { name: 'Pearl seashell',     slot: 'bed', img: 'furniture/bed_seashell',  size: 1.0,  sleep: [0, 0.3],      unlock: { shop: 260 } },
   bed_teddy:    { name: 'Teddy cuddle bed',   slot: 'bed', img: 'furniture/bed_teddy',     size: 1.0,  sleep: [0, 0.3],      unlock: { cup: true } },
   bed_bread_loaf: { name: 'Bread-loaf bed',   slot: 'bed', img: 'furniture/bed_bread_loaf', size: 1.0, sleep: [0, 0.3],      unlock: { shop: 380 }, stock: 'bow' },
 
   carpet_rose:  { name: 'Rose paw rug',   slot: 'carpet', img: 'furniture/carpet_rose',  unlock: { start: true } },
   carpet_cream: { name: 'Cream bow rug',  slot: 'carpet', img: 'furniture/carpet_cream', unlock: { start: true } },
-  carpet_lilac: { name: 'Lilac moon rug', slot: 'carpet', img: 'furniture/carpet_lilac', unlock: { explore: 'meadow' } },
+  carpet_lilac: { name: 'Lilac moon rug', slot: 'carpet', img: 'furniture/carpet_lilac', unlock: { shop: 160 } },
 
   food_bowl_rose:  { name: 'Rose paw bowl',  slot: 'food_bowl', img: 'furniture/food_bowl_rose',  empty: 'furniture/food_bowl_rose_empty',  size: 0.36, unlock: { start: true } },
   food_bowl_cream: { name: 'Cream rose bowl', slot: 'food_bowl', img: 'furniture/food_bowl_cream', empty: 'furniture/food_bowl_cream_empty', size: 0.36, unlock: { shop: 30 } },
@@ -61,7 +60,7 @@ export const FURNITURE = {
 
   basket_rose:  { name: 'Rose basket',  slot: 'toy_basket', img: 'furniture/basket_rose',  size: 0.95, unlock: { start: true } },
   basket_cream: { name: 'Cream basket', slot: 'toy_basket', img: 'furniture/basket_cream', size: 0.95, unlock: { shop: 80 } },
-  basket_lilac: { name: 'Moon basket',  slot: 'toy_basket', img: 'furniture/basket_lilac', size: 0.95, unlock: { friend: 'Pomni', level: 1 } },
+  basket_lilac: { name: 'Moon basket',  slot: 'toy_basket', img: 'furniture/basket_lilac', size: 0.95, unlock: { cup: true } },
 
   // Plush display (lounge, the collection area): pads = where each plush sits, as [x, y] shares of the picture
   // (from its top-left). Plush n (toys.js `spot`) sits on pad n; the shelf is drawn behind them.
@@ -76,7 +75,7 @@ export const FURNITURE = {
   // Bedside lamps: lit at night by themselves, tap to switch. glow = where the light sits ([x, y] of the picture).
   lamp_rose:  { name: 'Rose petal lamp', slot: 'lamp', img: 'furniture/lamp_rose_off',  states: { on: 'furniture/lamp_rose_on' },  size: 0.95, glow: [0.5, 0.28], unlock: { start: true } },
   lamp_cream: { name: 'Cream lace lamp', slot: 'lamp', img: 'furniture/lamp_cream_off', states: { on: 'furniture/lamp_cream_on' }, size: 0.95, glow: [0.5, 0.3],  unlock: { shop: 90 } },
-  lamp_moon:  { name: 'Crescent lamp',   slot: 'lamp', img: 'furniture/lamp_moon_off',  states: { on: 'furniture/lamp_moon_on' },  size: 0.95, glow: [0.55, 0.3], unlock: { explore: 'woods' } },
+  lamp_moon:  { name: 'Crescent lamp',   slot: 'lamp', img: 'furniture/lamp_moon_off',  states: { on: 'furniture/lamp_moon_on' },  size: 0.95, glow: [0.55, 0.3], unlock: { shop: 220 } },
 
   // Kitchen floor mats (the fridge, stove and table are part of the room's picture: `painted` in data/rooms.js).
   mat_butter:  { name: 'Butter moon mat', slot: 'mat', img: 'furniture/kitchen_mat_butter', unlock: { start: true } },

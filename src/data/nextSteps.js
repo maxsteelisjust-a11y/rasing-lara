@@ -5,10 +5,11 @@
 // cardCup: a battle of the Card Cup is waiting (true / false), picks: a card is waiting to be chosen (true / false).
 // party: get-together id (data/groupEvents.js: enough friends are close), partied (it has been held). job: how far the Present Job is (systems/presentJob.js stage); a text may say {job} = who is still to be visited.
 // NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
-export const NEXT_RULES = ['day', 'before', 'skill', 'met', 'lesson', 'digs', 'shifts', 'noodle', 'stars', 'open', 'cup', 'quest', 'asked', 'puppets', 'close', 'big', 'bloopers', 'party', 'partied', 'job', 'cardCup', 'picks'];
-
+// due: meeting id (data/meetings.js) whose day and digs have come. hiring (the bakery), show (she may enter a Puppy Cup), acts (a circus act is open), curio (that shop is open).
+// Text: {sit} {jump} {stars} = where she is now. From day NEXT.ideasFrom on one of the places goes to something for today.
+// IDEAS.list = the things for today (systems/todayIdeas.js works out if one is true, and its words): { id, icon, text(words) }, in turn a different one first each day.
 export const NEXT = {
-  show: 3,
+  show: 3, ideasFrom: 3,
   title: 'What next?',
   calm: 'Nothing to hurry for. Cook, play, dig and visit her friends 🌸',
   welcome: {
@@ -24,6 +25,7 @@ export const NEXT = {
     { id: 'job_home', icon: '🎁', text: 'The presents are going home. Take Lara to the lounge.', when: { job: 'home' }, done: { job: 'over' } },
     { id: 'sit', icon: '🐾', text: 'Teach her Sit: tap the training mat in the park.', done: { skill: { skill: 'manners', level: 1 } } },
     { id: 'dig', icon: '⛏️', text: 'Something is buried in the park. Tap the crack in the grass.', done: { digs: 1 } },
+    { id: 'dig1', icon: '⛏️', text: 'Teach her Dig on the training mat. Then she can dig in the park every day.', when: { digs: 1 }, done: { skill: { skill: 'dig', level: 1 } } },
     { id: 'gojo', icon: '🌼', text: 'Try the meadow path on the right of the park. Somebody guards it.', done: { met: 'gojo' } },
     { id: 'lesson', icon: '🃏', text: 'Gojo can teach her card battles now. Talk to him in the park.', when: { day: 2, met: 'gojo' }, done: { lesson: true } },
     { id: 'picks', icon: '🎁', text: 'A card is waiting to be chosen. Open the Journal: Cards.', when: { picks: true }, done: { picks: false } },
@@ -33,14 +35,15 @@ export const NEXT = {
     { id: 'job', icon: '🥐', text: 'The bakery is hiring. Tap Jobs in town.', when: { open: 'bakery' }, done: { shifts: 1 } },
     { id: 'flyers', icon: '📄', text: 'Pierrot lost his circus flyers in town. Find all four.', when: { asked: 'pierrot_flyers' }, done: { quest: ['pierrot', 1] } },
     { id: 'tent', icon: '🎪', text: 'A striped tent stands over Willow Bridge, past the park’s back arch. Go and sniff.', when: { open: 'circus_gate' }, done: { met: 'pomni' } },
-    { id: 'stones', icon: '🌟', text: 'The stepping stones at Willow Bridge need Jump 3. Train Jump in the park.', when: { met: 'pomni' }, done: { skill: { skill: 'jump', level: 3 } } },
-    { id: 'tv', icon: '📺', text: 'The TV in the lounge is acting strange. Tap it.', when: { day: 4 }, done: { met: 'vox' } },
-    { id: 'burrow', icon: '🕳️', text: 'A toy went missing in the park. Look for the “!”.', when: { day: 5, digs: 1 }, done: { met: 'mahito' } },
-    { id: 'lag', icon: '🎬', text: 'The park is laggy today. Look for the “!”.', when: { day: 6, digs: 2 }, done: { met: 'smg4' } },
+    { id: 'stones', icon: '🌟', text: 'The stepping stones at Willow Bridge need Jump 3. She has Jump {jump}: train it in the park.', when: { met: 'pomni' }, done: { skill: { skill: 'jump', level: 3 } } },
+    { id: 'tv', icon: '📺', text: 'The TV in the lounge is acting strange. Tap it.', when: { due: 'vox' }, done: { met: 'vox' } },
+    { id: 'burrow', icon: '🕳️', text: 'A toy went missing in the park. Look for the “!”.', when: { due: 'mahito' }, done: { met: 'mahito' } },
+    { id: 'lag', icon: '🎬', text: 'The park is laggy today. Look for the “!”.', when: { due: 'smg4' }, done: { met: 'smg4' } },
     { id: 'show', icon: '🎭', text: 'Pierrot is waiting on the circus stage, through the tent.', when: { asked: 'pierrot_friend' }, done: { quest: ['pierrot', 4] } },
+    { id: 'bench', icon: '🎄', text: 'A grump with a big sack sits in the park. Look for the “!”.', when: { due: 'grinch_bench' }, done: { met: 'grinch' } },
     { id: 'cup', icon: '🏆', text: 'She knows Sit 3: ready for the Puppy Cup! Tap Cups in the park.', when: { skill: { skill: 'manners', level: 3 } }, done: { cup: 'puppy' } },
-    { id: 'sit3', icon: '🐾', text: 'Train Sit to level 3. The bakery and the cups both ask for it.', when: { shifts: 1 }, done: { skill: { skill: 'manners', level: 3 } } },
-    { id: 'stars', icon: '⭐', text: 'Four bakery stars open an evening job. Tap Stars in the bakery to see what is missing.', when: { shifts: 1 }, done: { stars: 4 } },
+    { id: 'sit3', icon: '🐾', text: 'Train Sit to level 3 (now {sit}). The bakery and the cups both ask for it.', when: { shifts: 1 }, done: { skill: { skill: 'manners', level: 3 } } },
+    { id: 'stars', icon: '⭐', text: 'Four bakery stars open an evening job; she has {stars}. Tap Stars in the bakery to see what is missing.', when: { shifts: 1 }, done: { stars: 4 } },
     { id: 'noodle', icon: '🍜', text: 'The Noodle Bar is hiring. Tap its lantern in town, 18:00 to 21:00, and one of the day’s three shifts is kept for it.', when: { stars: 4 }, done: { noodle: 1 } },
     { id: 'exit', icon: '🎪', text: 'Pomni has something to ask. Visit the circus in the evening.', when: { day: 8, quest: ['pomni', 2] }, done: { quest: ['pomni', 3] } },
     { id: 'puppets', icon: '🎭', text: 'Pierrot has puppet stories now: a new one each day on the circus stage.', when: { quest: ['pierrot', 4] }, done: { puppets: 1 } },
@@ -49,5 +52,23 @@ export const NEXT = {
     { id: 'movie', icon: '🍿', text: 'Movie night! Her friends come to the lounge between 17:00 and 21:30. Tap the 🍿.', when: { party: 'movie' }, done: { partied: 'movie' } },
     { id: 'picnic', icon: '🧺', text: 'A picnic! Her friends come to the park between 9:00 and 18:00. Tap the 🧺.', when: { party: 'picnic' }, done: { partied: 'picnic' } },
     { id: 'reel', icon: '🎞️', text: 'SMG4 prints one blooper of Lara a day. His Edit Bay is on the Map.', when: { open: 'glitch_studio' }, done: { bloopers: 1 } },
+  ],
+};
+
+export const IDEAS = {
+  short: (n) => ` ${n} more to go.`,
+  list: [
+    { id: 'care', icon: '💗', text: (w) => `Good care day ${w.n} of ${w.of}. Still to do today: ${w.left}.` },
+    { id: 'heart', icon: '💞', text: (w) => `${w.name} is close to ${w.n} hearts. Say hello: ${w.where}.` },
+    { id: 'show', icon: '🏆', text: (w) => `She is ready for the ${w.cup} (${w.skill}). Tap Cups in the park.` },
+    { id: 'battle', icon: '⚔️', text: (w) => `Next card battle: ${w.name}, ${w.step}. Journal, Cards, Battle.` },
+    { id: 'recipe', icon: '🍳', text: (w) => `She hasn’t tasted ${w.name} yet. The kitchen stove is waiting.` },
+    { id: 'party', icon: '🍿', text: (w) => `${w.name} can be held again. Her friends would love that.` },
+    { id: 'shop', icon: '🎀', text: (w) => `In the Bow Shop today: ${w.name}, ${w.price} 🪙.${w.more}` },
+    { id: 'puppet', icon: '🎭', text: (w) => `Pierrot has a puppet story for today on the circus stage${w.when ? `, from ${w.when}` : ''}.` },
+    { id: 'train', icon: '🐾', text: (w) => `${w.skill} is at level ${w.now}. With ${w.need} she may enter the ${w.cup}.` },
+    { id: 'reel', icon: '🎞️', text: () => 'SMG4 has a new blooper to print in the Edit Bay.' },
+    { id: 'page', icon: '🃏', text: (w) => `${w.n} card${w.n === 1 ? '' : 's'} to go for the ${w.name} page of the binder.` },
+    { id: 'stars', icon: '🌟', text: (w) => `${w.name}: ${w.n} of 3 stars so far. Cook it again?` },
   ],
 };

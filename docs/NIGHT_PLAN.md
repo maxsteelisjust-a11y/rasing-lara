@@ -65,7 +65,7 @@ Run every test, the content check and the old-save test. Play by tapping: a new 
 ### [x] 8. Every quest, start to finish
 The owner can't test these. Play every quest of Gojo, Mahito, Vox, Pierrot, Pomni, Jax, SMG4 and the Grinch with Max, up to 10 hearts. Each must start, be possible to finish, give its reward once, survive closing and reopening, and never block another. Speeding up time or setting hearts to reach a quest is fine; skipping the quest itself is not. Fix every real bug, with a test where it helps.
 
-### [ ] 9. Progression and money
+### [x] 9. Progression and money
 Start from docs/PLAYTHROUGH.md and measure again with the new clock and timetables, for a keen player and for a calm one who plays 15 minutes a day.
 - For the first 21 days, every day has something small to look forward to. Spread out days that open too much, fill empty ones with things the game already has. No new characters, places or stories.
 - The Journal's What next? always shows something true and doable, also after day 11.
@@ -151,6 +151,15 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - "How to get it" is worked out from the game's own data, so it is always true for this save: a prize that is already won is not promised again, and a friend Lara hasn't met isn't named.
 - Shiny: the third copy of a Common, Rare or Epic. Copies after the third are the spares now, worth the same coins as before. Old saves with three or more copies have shiny cards at once and keep every copy. A Legendary is only ever one copy: it turns shiny in the Card Cup.
 - Digs can now also give Husk, Panda and Caine, but only once Lara has them from their friends. Without that their third copy could have become impossible.
+- Part 9: measured with a paper player that uses the game's own rules (`tools/play_days.mjs`): keen = an hour twice a day, calm = 15 minutes a day. Both day tables are in docs/PLAYTHROUGH.md.
+- Part 9: new days for meeting friends, for those Lara hasn't met yet: Vox from day 5 (was 4), Mahito 7 (was 5), SMG4 9 (was 6), the Grinch and Max outside Christmas 11 (was 4). The town (3), the tent (4) and Pomni's exit quest (8) stay as the owner decided. Friends she has met stay met.
+- Part 9: each friend has one new quest a day at most, "Something new to ask tomorrow". A keen player could finish three of Gojo's in two days before.
+- Part 9: movie night and the picnic keep three days between them, so they don't fall on the same day.
+- Part 9, a real mistake from part 2: whoever plays 15 minutes once a day came back to 17:30 every day from day 5 on and never saw a morning again. Now the evening waits only if it had not been played yet.
+- Part 9: "What next?" keeps one of its three places for something to do today, worked out from the save (twelve kinds), and shows how far she is with Sit, Jump and the stars.
+- Part 9: things that open are told once, as a message and in the Diary: town, bakery, both shops, dog show, circus acts, puppet stories. Old saves hear nothing about what they already have (save v51).
+- Part 9: a new game no longer owns nine pieces of furniture that were only there for testing: four are sold in the Bow Shop, five are cup prizes. Old saves keep them all.
+- Part 9: money stays within the 15%, except the circus acts' extra per level (8 to 6 coins; the whole show pays at most 11% less).
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.
