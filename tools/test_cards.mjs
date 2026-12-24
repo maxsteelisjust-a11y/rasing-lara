@@ -15,6 +15,8 @@ const { careDays } = await load('src/systems/careDays.js');
 const { CARE_DAYS } = await load('src/data/careDays.js');
 const { battles } = await load('src/systems/battles.js');
 const { cardCup } = await load('src/systems/cardCup.js');
+const { cardPages } = await load('src/systems/cardPages.js');
+const { waysTo, lostCards } = await load('src/systems/cardWays.js');
 const { battleCards } = await load('src/systems/battleCards.js');
 const { FOES, STEPS } = await load('src/data/duelFoes.js');
 const { CARDS, RARITY, STARTER } = await load('src/data/cards.js');
@@ -162,6 +164,40 @@ function binder({ days = 150, digs = 3, packEvery = 1, fights = 3 }) {
   }
   return out;
 }
+test('the third copy makes a card shiny; copies after that are spares; a second Legendary is never kept', () => {
+  fresh();
+  assert.deepEqual([1, 2, 3, 4].map(() => { const a = cards.add('tari'); return [a.isNew, a.shiny, a.spare]; }), [[true, false, 0], [false, false, 0], [false, true, 0], [false, false, RARITY.common.spare]]);
+  assert.deepEqual([cards.spares('tari'), cards.trade(['tari']), cards.count('tari'), cards.isShiny('tari')], [1, RARITY.common.spare, 3, true]);
+  for (let i = 0; i < 3; i++) cards.add('caine');
+  assert.ok(cards.isShiny('caine') && !cards.spares('caine'));
+  cards.add('gojo'); assert.deepEqual([cards.add('gojo').shiny, cards.count('gojo'), cards.isShiny('gojo')], [false, 1, false]);
+});
+test('an old save: whoever has three copies has a shiny card, and keeps every copy', () => {
+  const old = MIGRATIONS[49]({ version: 49, cards: { owned: { tari: 5, gojo: 1, husk: 3, caine: 2 }, shiny: ['gojo'] } });
+  assert.deepEqual([old.version, old.cards.shiny, old.cards.owned.tari], [50, ['gojo', 'tari', 'husk'], 5]);
+});
+test('a full page of the binder pays once; the pages hold all cards', () => {
+  fresh();
+  assert.equal(cardPages.list().reduce((n, p) => n + p.cards.length, 0), 40);
+  assert.deepEqual([cardPages.take('grinch'), cardPages.waiting()], [0, false]);
+  cards.add('grinch'); cards.add('max');
+  assert.deepEqual([cardPages.waiting(), cardPages.take('grinch'), cardPages.take('grinch'), state.daddy.coins, cardPages.waiting()], [true, 10, 0, 10, false]);
+});
+test('every card says how to get it, and what is over is not promised any more', () => {
+  fresh();
+  assert.deepEqual(lostCards(), []);
+  assert.deepEqual(waysTo('gojo').map((w) => w.kind), ['unmet']);
+  state.friends.gojo = { points: 40, met: true, quest: 0 };
+  assert.deepEqual([waysTo('gojo')[0].kind, waysTo('moon_sprite')[0].kind, waysTo('daddys_hug')[0].kind, waysTo('goose_attack')[0].kind], ['hearts', 'cup', 'care', 'unmet']);
+  assert.deepEqual(waysTo('wishing_star').map((w) => w.kind), ['battle', 'cardCup', 'dig']);
+  Object.assign(battles.of('gojo'), { best: 4 }); state.cardCup.won = [1, 1, 1, 0];
+  assert.deepEqual(waysTo('wishing_star').map((w) => w.kind), ['dig']);
+  assert.deepEqual(waysTo('yuji').map((w) => w.kind), ['shop', 'rematch', 'dig']);
+  state.cards.packs.done = true;
+  assert.ok(waysTo('meggy').length && !waysTo('meggy').some((w) => w.kind === 'shop'));
+  for (const id of all) cards.add(id);
+  for (const id of all) if (CARDS[id].rarity !== 'legendary') assert.ok(waysTo(id).some((w) => w.again), `${id}: another copy must stay possible`);
+});
 // ---- The Card Cup ----
 const cupReady = (day = 6, friends = ['gojo', 'mahito', 'vox']) => {
   fresh(); state.clock.day = day; state.duels.lesson = true;

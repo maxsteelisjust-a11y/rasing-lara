@@ -5,6 +5,7 @@ import { url } from '../core/assets.js';
 import { state } from '../core/state.js';
 import { isOn } from '../core/content.js';
 import { battles } from '../systems/battles.js';
+import { cards } from '../systems/cards.js';
 import { decks, DECK_SLOTS } from '../systems/decks.js';
 import { CARDS } from '../data/cards.js';
 import { RULES } from '../data/duels.js';
@@ -34,13 +35,13 @@ export function deckPage(el, { hold = true } = {}) {
     <div class="deckbtns"><button data-auto>✨ Auto-fill</button><button data-empty>Empty it</button></div>
     <h3>Hero power</h3><div class="heropick"></div>
     <h3>Your cards <span class="hint">tap = add or take out · hold = see it big</span></h3>
-    ${owned.length ? `<div class="grid deckpool">${owned.map((id) => `<div class="cardcell" data-card-pick="${id}">${cardHtml(id, { mini: true })}<i class="n"></i></div>`).join('')}</div>`
+    ${owned.length ? `<div class="grid deckpool">${owned.map((id) => `<div class="cardcell" data-card-pick="${id}">${cardHtml(id, { mini: true, shiny: cards.isShiny(id) })}<i class="n"></i></div>`).join('')}</div>`
       : '<div class="scrap soon small"><p>No cards yet! Dig up the sparkly cracks in the park. Until then Daddy lends Lara a deck.</p></div>'}`;
   const $ = (q) => el.querySelector(q);
   function draw() {
     const list = decks.list(), { auto } = decks.slot();
     $('.decksel').innerHTML = Array.from({ length: DECK_SLOTS }, (_, i) => `<button data-slot="${i}" class="${i === state.cards.deck ? 'on' : ''}"><b>Deck ${i + 1}</b><small>${decks.list(i).length}/${RULES.deck}${decks.slot(i).auto ? ' ✨' : ''}</small></button>`).join('');
-    $('.decktray').innerHTML = Array.from({ length: RULES.deck }, (_, i) => (list[i] ? `<div data-out="${i}">${cardHtml(list[i], { mini: true })}</div>` : '<div class="free">+</div>')).join('');
+    $('.decktray').innerHTML = Array.from({ length: RULES.deck }, (_, i) => (list[i] ? `<div data-out="${i}">${cardHtml(list[i], { mini: true, shiny: cards.isShiny(list[i]) })}</div>` : '<div class="free">+</div>')).join('');
     $('.deckinfo').innerHTML = signs(advice(list, auto));
     $('[data-auto]').classList.toggle('on', auto);
     $('.heropick').innerHTML = battles.powers().map((p) => `<button data-hero="${p.id}" class="${p.id === battles.hero() ? 'on' : ''}${p.learned ? '' : ' locked'}"><img src="${url(p.img)}" alt=""><span><b>${p.name}</b><small>${signs(p.learned ? `${p.cost} ★ ${p.text}` : `🔒 ${VISITORS[p.learn.friend].name} teaches it at ${p.learn.hearts} ♥`)}</small></span></button>`).join('');

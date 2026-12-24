@@ -6,6 +6,7 @@
 import { url } from '../core/assets.js';
 import { CARDS } from '../data/cards.js';
 import { RULES, WORDS, POWERS, LEVELS, TALK, ICONS, MARKS } from '../data/duels.js';
+import { cards as ownCards } from '../systems/cards.js';
 import { Duel, HERO } from '../systems/duel.js';
 import { chooseMove } from '../systems/duelAI.js';
 import { help } from '../systems/help.js';
@@ -56,10 +57,10 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
   const $ = (q) => el.querySelector(q);
   const spotEl = (p) => $(`[data-spot="${key(p)}"]`);
   const heroHtml = (s, img) => `<img class="face" src="${url(img)}" alt=""><b>${s.heart}<i>💗</i></b>`;
-  function friendHtml(f) {
+  function friendHtml(f, shiny) {
     const chips = [f.sleepy && '💤', ...f.words.map((w) => WORDS[w]?.icon), ...f.gifts.map(() => '🎀')].filter(Boolean);
     const grow = f.now > CARDS[f.id].power ? ' up' : '', hurt = f.heart < f.max ? ' hurt' : '';
-    return `<div class="du-friend${f.sleepy ? ' sleepy' : ''}${grow}${hurt}">${cardHtml(f.id, { mini: true, now: { power: f.now, heart: f.heart } })}<span class="chips">${chips.map((c) => `<i>${c}</i>`).join('')}</span></div>`;
+    return `<div class="du-friend${f.sleepy ? ' sleepy' : ''}${grow}${hurt}">${cardHtml(f.id, { mini: true, shiny, now: { power: f.now, heart: f.heart } })}<span class="chips">${chips.map((c) => `<i>${c}</i>`).join('')}</span></div>`;
   }
   function draw() {
     if (!view) return;
@@ -69,7 +70,7 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
     if (face.getAttribute('src') !== look) face.src = look;          // only the picture, so a floating number keeps floating
     put(spotEl({ side: 0, lane: HERO }), heroHtml(me, 'cards/art_lara_hero'));
     put($('.du-foe'), `<b>${them.name}</b><small>${them.hand.length} cards in hand</small>`);
-    view.sides.forEach((s, side) => s.lanes.forEach((f, lane) => { const n = spotEl({ side, lane }); put(n.firstChild, f ? friendHtml(f) : ''); n.classList.toggle('loud', view.loud === lane); }));
+    view.sides.forEach((s, side) => s.lanes.forEach((f, lane) => { const n = spotEl({ side, lane }); put(n.firstChild, f ? friendHtml(f, side === 0 && ownCards.isShiny(f.id)) : ''); n.classList.toggle('loud', view.loud === lane); }));
     const trick = !mine ? null : duel.canTakeBack() ? 'back' : duel.canSteal() ? 'steal' : null;
     const turn = TALK.turn(view.active === 0 ? me.name : them.name), round = (rule ? TALK.roundShort : TALK.round)(Math.max(1, me.turn), RULES.bedtime);      // a rule's sign and button need room beside it
     put($('.du-mid'), marked || !me.turn ? TALK.firstHand : trick ? round : `${turn} · ${round}`);
@@ -84,7 +85,7 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
     $('.du-end').disabled = !mine && !choosing;
     $('.du-hint').disabled = !mine;
     $('.du-end').classList.toggle('glow', mine && (hint?.do === 'end' || !duel.playable().length));
-    put(cards, me.hand.map((id, i) => `<div class="du-card" data-hand="${i}">${cardHtml(id, { mini: true, cost: view.active === 0 ? duel.costOf(id) : null })}</div>`).join(''));
+    put(cards, me.hand.map((id, i) => `<div class="du-card" data-hand="${i}">${cardHtml(id, { mini: true, shiny: ownCards.isShiny(id), cost: view.active === 0 ? duel.costOf(id) : null })}</div>`).join(''));
     cards.style.setProperty('--n', Math.max(2, me.hand.length));
     cards.classList.toggle('fan', me.hand.length >= FAN);
     el.querySelectorAll('.du-card').forEach((c, i) => { c.classList.toggle('sel', sel?.hand === i); c.classList.toggle('off', !choosing && (!mine || !!duel.blocked(i))); c.classList.toggle('away', !!marked?.has(i)); c.classList.toggle('hinted', mine && !sel && nudge === i); });

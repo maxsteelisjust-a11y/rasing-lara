@@ -147,6 +147,10 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - The Card Cup, how hard: with a deck that fits the rank, a whole rank is won 31, 28, 32 and 34 times in 100 (Paper to Moonlit). For that the opponents have 1 Heart more in Paper, 2 fewer in Lantern and 3 fewer in Moonlit than in their normal battles.
 - The Card Cup, prizes: a lost try pays 5 coins plus 5 for every battle won in it. A rank won again gives a Friend Pack, or 60 coins once packs are sold out. The shiny Legendary waits if she has no Legendary yet.
 - The four trophies are the star cup in other colours. They stand on the lounge's left shelf with the other cups; the right shelf stays free for the keepsakes.
+- The binder has a page per world: Jujutsu Kaisen 7 cards, Hazbin Hotel 7, Digital Circus 8, SMG4 5, the Grinch 2, Lara's own 11 (with Pierrot, who has no world of his own). A full page pays 5 coins per card on it, once: 200 for the whole binder.
+- "How to get it" is worked out from the game's own data, so it is always true for this save: a prize that is already won is not promised again, and a friend Lara hasn't met isn't named.
+- Shiny: the third copy of a Common, Rare or Epic. Copies after the third are the spares now, worth the same coins as before. Old saves with three or more copies have shiny cards at once and keep every copy. A Legendary is only ever one copy: it turns shiny in the Card Cup.
+- Digs can now also give Husk, Panda and Caine, but only once Lara has them from their friends. Without that their third copy could have become impossible.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

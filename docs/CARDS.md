@@ -243,13 +243,11 @@ When she owns every copy a deck can use of all 18, the packs are **sold out for 
 **Choosing a card** (`systems/prizes.js` + `ui/cardPick.js`): a prize may be "choose one of these". It waits in `cards.picks` until Daddy chooses; the button is on top of the binder.
 The old promise of an Epic in every tenth pack ended in save v46: whoever had started towards the next one chooses an Epic she is missing.
 
-### Duplicates
-- Keep any number of copies. A deck may hold **2 copies of a Common or Rare, 1 of an Epic or Legendary.**
-- The binder shows how many spares you have. **Trade spares for coins** (button on the card): Common 3, Rare 8,
-  Epic 20. **Never above the deck limit** (it only offers copies you cannot use). A Legendary can never be a duplicate:
-  you get each exactly once.
-- Built 22 Dec 2026: spares are kept until Daddy trades them (before, they turned into coins by themselves). A button on the big card, or "Trade all" on top of the binder.
-- Not now: a "shiny" version for 3 copies (parked in IDEAS).
+### The binder, shiny cards and spares (BUILT 24 Dec 2026)
+- **A page per world** (`data/cardPages.js`, `ui/binderPage.js`); every live card is on exactly one page. A full page pays 5 coins per card, once (`systems/cardPages.js`, `ECONOMY.cardPage`).
+- **How to get it**: under every missing card the surest way, a tap tells all of them. Worked out from the data (`systems/cardWays.js`), nothing to write with a new card; the checker fails when a card can't be got.
+- **Shiny**: the third copy of a Common, Rare or Epic (`SHINY_COPIES`), saved in `cards.shiny`. Looks only: `.sheen` in `ui/cards.css`, moving only in the binder and on big cards. A Legendary is one copy for ever and turns shiny in the Card Cup.
+- **Spares** = copies after the third. They are kept until Daddy trades them, on the big card or all at once: Common 3, Rare 8, Epic 20 coins.
 
 ## 9. Where it lives in the game
 - **Lounge = collection area.** Tap the **card binder** or the lounge dock's **Cards** button: the **Collection page** in

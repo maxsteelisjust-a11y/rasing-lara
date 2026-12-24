@@ -189,7 +189,7 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 .journal .tabs{gap:3px}
 .journal .tabs button{padding:4px 6px;font-size:12px}
 .journal .tabs button:not(.on) .lbl{display:none}   /* 7 tabs fit a phone: only the open page shows its name */
-.journal .tabs{position:sticky;top:0;z-index:2;background:var(--paper) 0 0/256px repeat,var(--cream);margin:0 -2px;padding:2px 2px 8px}
+.journal .tabs{position:sticky;top:0;z-index:5;background:var(--paper) 0 0/256px repeat,var(--cream);margin:0 -2px;padding:2px 2px 8px}
 .journal .grid{grid-template-columns:repeat(4,1fr)}
 .journal .item{min-height:78px}
 .journal .item img{height:44px}

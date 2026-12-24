@@ -33,6 +33,7 @@ await g.ev(async (id) => {
   CARD_CUP.ranks[3].hearts = -12;                                              // the walk through the screens is what counts here, not the odds
 }, one);
 const bot = robot(g, { patience: 100000, on: one === 'cup' });
+setInterval(() => { if (g.errors.length) { console.log(g.errors.slice(0, 3).join('\n')); process.exit(1); } }, 500).unref();      // a broken page: no use playing on
 if (one === 'cup') await cup();
 await g.sleep(500);
 /** From the sign to the trophy (or the end of the try). */

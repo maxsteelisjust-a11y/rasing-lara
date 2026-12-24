@@ -1,6 +1,6 @@
 // The character friend cards (Common, Rare, Epic): friends from the shows we already have (docs/CARDS.md section 5). Same shape
 // as data/cards.js, which joins them into CARDS.
-const DIG = 'Dig spots', SHOP = { shop: true, source: 'Friend Packs and dig spots' };
+const SHOP = { shop: true };
 const heal = (amount, target) => [{ when: 'onPlay', kind: 'heal', amount, target }];
 export const CHARACTER_CARDS = {
   // Common
@@ -19,12 +19,12 @@ export const CHARACTER_CARDS = {
   charlie:  { name: 'Charlie Morningstar', rarity: 'rare', type: 'friend', cost: 2, power: 2, heart: 2, text: 'When played: heal 2 to a friend.', wave: 1, ...SHOP, effects: heal(2, 'friend') },
   zooble:   { name: 'Zooble', rarity: 'rare', type: 'friend', cost: 3, power: 2, heart: 4, text: 'When played: draw 1 (swaps parts).', wave: 1, ...SHOP,
     effects: [{ when: 'onPlay', kind: 'draw', amount: 1 }] },
-  husk:     { name: 'Husk', rarity: 'rare', type: 'friend', cost: 4, power: 4, heart: 5, keywords: ['Fluffy'], text: 'All feathers and grumbling.', wave: 2, source: 'Vox’s friendship (2 hearts)' },
-  panda:    { name: 'Panda', rarity: 'rare', type: 'friend', cost: 4, power: 3, heart: 4, text: 'When played: heal 2 to every friend you have.', wave: 2, source: 'Gojo’s friendship (2 hearts)', effects: heal(2, 'allFriends') },
+  husk:     { name: 'Husk', rarity: 'rare', type: 'friend', cost: 4, power: 4, heart: 5, keywords: ['Fluffy'], text: 'All feathers and grumbling.', wave: 2 },
+  panda:    { name: 'Panda', rarity: 'rare', type: 'friend', cost: 4, power: 3, heart: 4, text: 'When played: heal 2 to every friend you have.', wave: 2, effects: heal(2, 'allFriends') },
   // Epic
-  alastor:  { name: 'Alastor', rarity: 'epic', type: 'friend', cost: 4, power: 4, heart: 5, text: 'Start of your turn: heal 1 to every friend you have (a cheery radio tune).', wave: 1, source: DIG,
+  alastor:  { name: 'Alastor', rarity: 'epic', type: 'friend', cost: 4, power: 4, heart: 5, text: 'Start of your turn: heal 1 to every friend you have (a cheery radio tune).', wave: 1,
     effects: [{ when: 'startTurn', kind: 'heal', amount: 1, target: 'allFriends' }] },
-  caine:    { name: 'Caine', rarity: 'epic', type: 'friend', cost: 5, power: 5, heart: 7, keywords: ['Fluffy'], text: 'A huge, bouncy ringmaster.', wave: 2, source: 'Pierrot’s friendship (2 hearts)' },
-  vaggie:   { name: 'Vaggie', rarity: 'epic', type: 'friend', cost: 3, power: 2, heart: 3, text: 'Start of your turn: a friend gets +1 Heart.', wave: 1, source: DIG,
+  caine:    { name: 'Caine', rarity: 'epic', type: 'friend', cost: 5, power: 5, heart: 7, keywords: ['Fluffy'], text: 'A huge, bouncy ringmaster.', wave: 2 },
+  vaggie:   { name: 'Vaggie', rarity: 'epic', type: 'friend', cost: 3, power: 2, heart: 3, text: 'Start of your turn: a friend gets +1 Heart.', wave: 1,
     effects: [{ when: 'startTurn', kind: 'boost', heart: 1, target: 'friend' }] },
 };

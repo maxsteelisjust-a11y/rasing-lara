@@ -5,7 +5,7 @@ import { packs } from '../systems/packs.js';
 import { wallet } from '../systems/wallet.js';
 import { SHOP_TEXT, CRAFTER } from '../data/shops.js';
 import { openSheet } from './sheet.js';
-import { packCounter } from './cardsPage.js';
+import { packCounter } from './binderPage.js';
 import { pic, sureTap, awayText } from './shopSheet.js';
 import { toast } from './toast.js';
 

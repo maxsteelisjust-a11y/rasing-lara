@@ -60,6 +60,9 @@ export const ECONOMY = {
   // What a spare copy is worth = RARITY.spare in data/cards.js.
   packs: { price: 60, cards: 3, perDay: 1, odds: { common: 80, rare: 20 }, wanted: 2 },
 
+  // A full page of the binder (systems/cardPages.js) pays this much per card on it, once: 200 coins for the whole binder.
+  cardPage: 5,
+
   // Card battles with visitors (systems/battles.js). Small on purpose: the fun is the battle, the cards come from digs and friendship.
   // win = coins per step (gentle, clever, tricky) for the first win of the day against that visitor, plus `points` of friendship; later wins that day pay
   // `winAgain`. firstTime = once, for each step beaten for the first time. lose = the soft treat, once a day per visitor, then `loseAgain`.

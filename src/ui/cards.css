@@ -18,8 +18,10 @@
 /* a shiny card: a soft rainbow over the picture and a gleam that wanders over it now and then (only transform moves) */
 .card .sheen{position:absolute;inset:3% 4%;z-index:1;overflow:hidden;border-radius:8cqw;pointer-events:none;background:linear-gradient(125deg,#ff9fd63d 5%,#ffe98a33 28%,#8fe8c333 50%,#8fbcff3d 72%,#dba0ff3d 95%);box-shadow:0 0 5cqw 1.5cqw #ffe28fcc}
 .card .sheen i{position:absolute;inset:-20% auto -20% 0;width:34%;background:linear-gradient(90deg,#fff0,#ffffff80,#fff0);transform:translateX(-160%) skewX(-16deg);animation:sheen 5.5s ease-in-out infinite}
+/* small cards only shimmer in the binder: decks and the battle table keep still */
+.card.mini .sheen i{display:none}.grid.cards .card.mini .sheen i{display:block}
 @keyframes sheen{0%,62%{transform:translateX(-160%) skewX(-16deg)}100%{transform:translateX(420%) skewX(-16deg)}}
-.card.locked .art{filter:brightness(0) opacity(.16)}
+.card.locked .art{display:grid;place-items:center;background:#efe2f3;color:#c9a5d6;font:900 30cqw/1 "Trebuchet MS",sans-serif;box-shadow:none}
 .card.locked .frame{filter:grayscale(.7) opacity(.75)}
 .duel .card .cost.less{color:#1f7a34}
 .card.locked .cost{filter:grayscale(1);opacity:.5}
@@ -32,10 +34,15 @@
 .bignum .card.mini .cost{background-image:var(--ic-star);color:#5c3600;font-size:17cqw;padding-top:2cqw;left:14%!important;top:10%!important}
 .bignum .card.mini .name{font-size:8cqw;line-height:1.3;left:20%;right:20%}.bignum .card.mini .name.long{font-size:6.4cqw}.bignum .card.mini .name.longer{font-size:5.4cqw}
 
-.grid.cards{grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.journal .grid.cards{grid-template-columns:repeat(3,1fr);gap:12px 10px}
 .cardcell{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
-.cardcell small{font-size:10px;opacity:.6;text-align:center;line-height:1.1}
-.cardcell .n{position:absolute;z-index:3;right:2px;bottom:16px;background:#fff;border:2px solid var(--pink);border-radius:10px;font:800 11px/1 sans-serif;padding:2px 5px;color:#a3457a}
+.cardcell small{font-size:12px;opacity:.85;text-align:center;line-height:1.15}.cardcell small.way{opacity:1;font-weight:700;color:#7b4bb0}
+/* the pages of the binder, one per world */
+.worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 2px}
+.worlds button{position:relative;min-height:46px;padding:4px 2px;border:2px solid #f1c9da;border-radius:14px;background:#fffdf8;color:var(--plum);line-height:1.2}
+.worlds b{display:block;font-size:13px}.worlds small{font-size:12px}.worlds .on{border-color:#c25584;background:#fbe3f1}
+.worlds .dot{position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--rose)}
+.cardcell .n{position:absolute;z-index:3;right:-2px;top:20px;background:#fff;border:2px solid var(--pink);border-radius:10px;font:800 11px/1 sans-serif;padding:2px 5px;color:#a3457a}
 .cardcell .new{position:absolute;right:-2px;top:-2px;z-index:3;background:var(--rose);color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;
   font:900 13px/1 sans-serif;box-shadow:0 2px 4px #9a3e6a55;animation:cardpop .6s ease-out}
 .tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-left:4px;vertical-align:middle}
@@ -45,6 +52,8 @@
   background:radial-gradient(circle at 50% 45%,#fff6fbee,#e9d3f0f2 70%);animation:fadein .25s ease-out}
 .card-view.out,.reveal.out{opacity:0;transition:opacity .22s}
 .card-view .holder{width:min(76vw,330px)}
+.card-view .told{width:min(84vw,350px);margin-top:12px;padding:10px 14px;border-radius:16px;background:#fffdf8;border:2px solid #f1c9da;color:var(--plum);font-size:14px;line-height:1.35}
+.card-view .told p{margin:0 0 4px}.card-view .told ul{margin:2px 0 0;padding-left:18px}.card-view .told:has(ul){max-height:34vh;overflow-y:auto}
 .card-view .foot{margin-top:14px;min-height:46px;border:0;border-radius:16px;background:#c25584;color:#fff;font-weight:800;font-size:15px;padding:0 18px;box-shadow:0 3px 0 #94395f}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes twinkle{50%{opacity:.35;transform:scale(.9)}}
@@ -53,7 +62,7 @@
 
 /* the Friend Pack counter and the spares row on top of the binder */
 .packshop{display:flex;gap:10px;align-items:center;padding:9px;border-radius:18px;background:linear-gradient(120deg,#fbe3f1,#eadcfb);border:2px solid #f1c9da}
-.packshop>img{width:84px;height:84px;object-fit:contain;flex:none}
+.packshop>img{width:62px;height:62px;object-fit:contain;flex:none}
 .packshop>div{flex:1;min-width:0}
 .packshop b{font-size:16px}.packshop p{margin:2px 0;font-size:12.5px;line-height:1.3}
 .packshop .sure{font-weight:800;color:#7b4bb0}

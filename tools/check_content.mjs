@@ -546,6 +546,12 @@ for (const l of [...Object.values(BANTER.max), ...Object.entries(VISITORS.max.li
 if (CARD_CUP.ranks.length !== STEPS.length) err('the Card Cup needs one rank per battle step');
 for (const r of CARD_CUP.ranks) { art(`Card Cup ${r.id}`, r.trophy); if (!STEPS[r.step]) err(`Card Cup ${r.id}: no battle step ${r.step}`); }
 for (const [kind, lines] of Object.entries(CARD_CUP.says)) for (const l of lines) if (!l.startsWith('*') || l.split('*')[1].split(/\s+/).length > 12) err(`Card Cup, ${kind}: Pierrot mimes (*…*), at most 12 words: "${l}"`);
+// The binder: every live card on exactly one page, and everybody can get every card (a new game, before anything is known).
+const { liveIds } = await load('src/core/content.js'), { CARD_PAGES } = await load('src/data/cardPages.js'), { lostCards, waysTo } = await load('src/systems/cardWays.js');
+for (const id of liveIds(CARDS)) { const n = Object.values(CARD_PAGES).filter((p) => p.cards.includes(id)).length; if (n !== 1) err(`card "${id}" is on ${n} pages of the binder (data/cardPages.js)`); }
+for (const [id, p] of Object.entries(CARD_PAGES)) for (const c of p.cards) if (!CARDS[c]) err(`binder page "${id}": no card "${c}"`);
+for (const id of lostCards()) err(`card "${id}" can't be got anywhere`);
+for (const id of liveIds(CARDS)) for (const [who, v] of Object.entries(VISITORS)) for (const w of waysTo(id)) if (`${w.short} ${w.long}`.includes(v.name) && !w.long.includes('hasn’t met yet')) err(`how to get "${id}" names ${v.name} before Lara has met them`);
 const KNOWN_RULES = ['dodge', 'mix', 'loud', 'cheaper', 'steal', 'takeTwo', 'noHeal', ...Object.keys(RULES)];
 for (const id of Object.keys(FOES)) {
   const r = FRIEND_RULES[id];

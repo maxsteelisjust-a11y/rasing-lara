@@ -5,6 +5,7 @@ import { bus } from '../core/bus.js';
 import { state } from '../core/state.js';
 import { scenes } from '../core/scenes.js';
 import { battles } from '../systems/battles.js';
+import { cards as ownCards } from '../systems/cards.js';
 import { decks, DECK_SLOTS } from '../systems/decks.js';
 import { prizes } from '../systems/prizes.js';
 import { VISITORS } from '../data/visitors.js';
@@ -72,7 +73,7 @@ export function matRow(all) {
     return button('mat', `${img(m.thumb)}<b>${m.name}</b>`, { v: id, cls: `${id === on ? 'on' : ''}${open ? '' : ' locked'}`, note: m.free ? TALK.matFree : open && !all ? '✓' : all ? matNames(m) : `🔒 ${MENU.matHow(matNames(m))}` });
   }).join('')}</div>`;
 }
-export const deckFan = (cards) => `<div class="fan10">${cards.map((id) => `<div>${cardHtml(id, { mini: true })}</div>`).join('')}</div>`;
+export const deckFan = (cards) => `<div class="fan10">${cards.map((id) => `<div>${cardHtml(id, { mini: true, shiny: ownCards.isShiny(id) })}</div>`).join('')}</div>`;
 
 /** Which deck she plays with, and the care bonus. */
 export function deckPart() {

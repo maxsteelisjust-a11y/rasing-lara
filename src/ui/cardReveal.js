@@ -82,12 +82,12 @@ const DRAW = {
     new Image().src = url(PACK.open);
   },
   packEnd(el, s) {
-    el.innerHTML = `<h3>${PACK.got}</h3><div class="three">${s.cards.map((c) => `<div class="cardcell">${cardHtml(c.id, { mini: true })}${c.isNew ? '<i class="new">!</i>' : ''}<small>${c.isNew ? 'New!' : c.spare ? `spare · ${c.spare} 🪙` : 'one more'}</small></div>`).join('')}</div>
+    el.innerHTML = `<h3>${PACK.got}</h3><div class="three">${s.cards.map((c) => `<div class="cardcell">${cardHtml(c.id, { mini: true, shiny: cards.isShiny(c.id) })}${c.isNew ? '<i class="new">!</i>' : ''}<small>${c.isNew ? 'New!' : c.shiny ? 'Shiny! ✨' : c.spare ? `spare · ${c.spare} 🪙` : 'one more'}</small></div>`).join('')}</div>
       <div class="ends"><button class="go" data-act="done">${PACK.done}</button><p>${packs.soldOut() ? PACK.sold : PACK.left(packs.left())}</p></div>`;
   },
   card(el, s) {
     const c = CARDS[s.id], r = RARITY[c.rarity], R = REVEAL[c.rarity];
-    const line = s.shiny ? SPARE.shiny : s.spare ? SPARE.found(s.spare) : s.isNew ? 'New card! It’s in the binder 🃏' : 'Another copy for the deck';
+    const line = s.shiny ? (c.rarity === 'legendary' ? SPARE.shiny : SPARE.third) : s.spare ? SPARE.found(s.spare) : s.isNew ? 'New card! It’s in the binder 🃏' : 'Another copy for the deck';
     el.innerHTML = `${R.rays ? '<span class="rays"></span>' : ''}<div class="stage"><span class="halo"></span>
         <div class="turn${R.tremble ? ' tremble' : ''}"><div class="flip down">${cardHtml(s.id, { shiny: s.shiny || cards.isShiny(s.id) })}${cardHtml(null, { back: true })}</div></div></div>
       <div class="told"><h3><img src="${url(r.gem)}" alt="">${r.label}!</h3><p>${line}</p></div>${tap}`;

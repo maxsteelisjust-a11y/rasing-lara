@@ -13,9 +13,8 @@ export const REVEAL = {
 
 export const PACK = {
   name: 'Friend Pack', closed: 'cards/friend_pack', open: 'cards/friend_pack_open', tearMs: 420, waitMs: 750,
-  what: (p) => `${p.cards} different cards. About every second pack holds a Rare, and what Lara doesn’t have yet comes more often.`,
-  range: (sold, all) => `${sold} of the ${all} cards are sold here: all 12 Commons and 6 Rares`,
-  rest: 'The best ones are won in battles, dug up, or come from friends.',
+  what: (p) => `${p.cards} different cards, often new ones.`,
+  range: (sold, all) => `Packs hold ${sold} of the ${all} cards: all 12 Commons and 6 Rares (one in about every second pack). The best cards are won or come from friends.`,
   buy: (n) => `Open one · ${n} 🪙`, done: 'Done',
   left: (n) => (n ? 'One pack a day' : 'Today’s pack is open. A new one tomorrow!'),
   coins: (have) => `You have ${have} 🪙`, poor: 'Not enough coins yet',
@@ -36,8 +35,8 @@ export const PICK = {
 export const SPARE = {
   all: (copies, coins) => `Trade ${copies} spare ${copies === 1 ? 'copy' : 'copies'} for ${coins} 🪙`,
   one: (copies, coins) => `Trade ${copies === 1 ? 'the spare copy' : `${copies} spare copies`} · +${coins} 🪙`,
-  hint: 'A spare is a copy no deck can use. Trading one never weakens a deck.',
+  hint: 'Three copies make a card shiny. Copies after that are spares.',
   found: (coins) => `A spare copy: worth ${coins} 🪙 in the binder`,
   done: (coins) => `+${coins} 🪙 for the spare copies`,
-  shiny: 'It sparkles! A shiny card, just for looks ✨',
+  shiny: 'It sparkles! A shiny card, just for looks ✨', third: 'The third copy: now it is shiny! ✨',
 };

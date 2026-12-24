@@ -12,6 +12,7 @@ import { CUPS, skillCap } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
 import { CARD_CUP } from '../data/cardCup.js';
+import { CARD_PAGES } from '../data/cardPages.js';
 import { PICK } from '../data/reveals.js';
 import { MATS, POWERS } from '../data/duels.js';
 import { CARE_DAYS } from '../data/careDays.js';
@@ -100,6 +101,7 @@ export function sanitize() {
   c.packs.done = c.packs.done === true;
   c.picks = (Array.isArray(c.picks) ? c.picks : []).filter((p) => isObj(p) && Array.isArray(p.ids)).map((p) => ({ ...p, ids: p.ids.filter((id) => CARDS[id]) })).filter((p) => (p.ids.length || p.why === 'shiny') && PICK.why[p.why] && (!p.who || FOES[p.who]) && (p.why !== 'cup' || CARD_CUP.ranks[p.rank]));
   c.shiny = (Array.isArray(c.shiny) ? c.shiny : []).filter((id, i, all) => CARDS[id] && all.indexOf(id) === i);
+  c.pages = (Array.isArray(c.pages) ? c.pages : []).filter((id, i, all) => CARD_PAGES[id] && all.indexOf(id) === i);
   cleanCup();
   if (!Object.hasOwn(POWERS, c.hero)) c.hero = 'cuddle';
   state.duels.lesson = state.duels.lesson === true;

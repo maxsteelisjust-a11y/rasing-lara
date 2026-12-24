@@ -321,4 +321,11 @@ export const MIGRATIONS = {
   47: (d) => { d.careDays = { day: 0, did: [], good: 0 }; d.version = 48; return d; },
   // v48 -> v49: the Card Cup, and cards that shimmer. Nothing to carry over: nobody has either yet.
   48: (d) => { d.version = 49; return d; },
+  // v49 -> v50: the third copy of a card makes it shiny. Whoever has three or more already has shiny ones; every copy stays.
+  49: (d) => {
+    const three = Object.entries(d.cards?.owned || {}).filter(([, n]) => n >= 3).map(([id]) => id);
+    if (d.cards) d.cards.shiny = [...new Set([...(d.cards.shiny || []), ...three])];
+    d.version = 50;
+    return d;
+  },
 };
