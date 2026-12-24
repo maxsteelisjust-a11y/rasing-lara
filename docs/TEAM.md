@@ -30,14 +30,14 @@ Playable from start to a long way in:
 - **Friends:** Gojo, Mahito, Vox, Pierrot, Pomni, Jax, SMG4, the Grinch and Max, with hearts, quests, presents and get-togethers.
 - **Cards:** collecting, packs, decks and battles.
 
-Now: `docs/REFINE_PLAN.md`; section 7 is the road to finished. All four house rooms are done (24 Dec 2026).
+Now: the list on `docs/BOARD.md` is the road to the finished game. All art for it is ready (24 Dec 2026).
 Not built yet: sound, the APK. Parked: egg and growing up, garden. Dropped: meadow and trails.
 
 Where to play it: download `RaisingLara.html` from the repo's `play-build` Release (built by a GitHub
 Action, `DESIGN.md` §14; works offline). The Claude artifact is only refreshed on request.
 
 ## 3. Decisions the owner already made (don't re-ask)
-- What comes next: `docs/REFINE_PLAN.md`.
+- What comes next: the list on `docs/BOARD.md`.
 - Controls: **tap the floor = Lara walks there; hold = she follows your finger**; tap/stroke on Lara =
   pet. Camera follows Lara; **no drag-to-look**.
 - Rooms connect: walking to an edge or door slides into the next room. The bedroom's front door goes to the park.
@@ -53,7 +53,7 @@ Nothing lives only in a chat. Plans, ideas, decisions and progress go into these
 
 | File | What it's for | Who edits |
 |---|---|---|
-| `docs/BOARD.md` | Task board: Now / Next / Later, each task with an owner name | everyone |
+| `docs/BOARD.md` | The one to-do list, in order (finished work: `docs/BOARD_HISTORY.md`) | everyone |
 | `docs/LOG.md` | Diary: one entry per work session, newest on top | everyone, add only |
 | `docs/IDEAS.md` | Idea pool: proposals waiting for the owner's yes/no | everyone |
 | `DESIGN.md` | Approved design only | after the owner says yes |

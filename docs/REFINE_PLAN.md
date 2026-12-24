@@ -83,26 +83,22 @@ No ages and no new size: growing up stays parked.
 - **Each friend teaches one trick** at 4 hearts, where they stand, with poses she already has: Gojo "Untouchable" (she dodges one tap, then boops), Mahito "Puppet" (one stiff paw), Vox "Star pose", Pierrot "The bow", Pomni "Big breath", Jax "Wasn't me" (innocent head tilt), SMG4 "Take two" (the same sneeze again), Grinch "Grumble". Do them from the talk menu; friends react to each other's.
 - **Habits.** What Daddy did most in the last seven game days tints her idle behaviour: cuddles, training, digging, playing or cooking. Small weights on `data/behaviours.js` (the lounge spots already count which ones Daddy uses: `systems/cosy.js`, build on that), one line on her Journal page ("Lately: a proper little digger"). It drifts back; nothing is ever lost or locked.
 
-## 6. Step 5, last: collecting with a story
-- **Keepsakes:** three small, silly things from each friend, found where that friend lives or stands, by sniffing or digging. Shown on the lounge's small right shelf (above the binder, kept empty for them), each with a one-line story in their voice. Needs art: do the list with Astra first.
-- **Dig spots** in more places than the park (circus grass, academy garden), each with its own finds.
-- **New games earn their furniture** instead of owning it. Existing saves keep it all.
-- **No meadow (owner, 24 Dec 2026).** Track is taught on the park mat like the other lessons, and she follows scents in the places we already have (park, town, circus, friends' places) to find the keepsakes.
-  To move when this is built: Gojo's first meeting (now the locked meadow gate), the lilac moon rug (`explore: 'meadow'`, make it a tracking prize), the park's Meadow sign and the Journal hint. Existing saves lose nothing.
+## 6. Tracking and keepsakes
+**No meadow (owner, 24 Dec 2026).** She learns Track on the park mat like the other lessons, and follows scents in the places we already have.
+- **A scent:** now and then (once a game day at most) little paw prints and a wiggling nose show in the park, town, circus or a friend's place. Daddy follows them with her, a few taps, no clock and no losing. More levels: longer trails, less obvious prints.
+- **Eight keepsakes,** one from each friend (the Grinch and Max share), found where that friend lives or stands. Art: `assets/incoming/final_set/keepsake_*`. They stand on the lounge's small right shelf, kept empty for them; a tap tells in one short funny line, in the friend's voice, where it came from. No coins, no strength.
+  Gojo: the empty sweet box. Mahito: the sock that is nearly a duck. Vox: his own picture. Jax: Daddy's missing spoon. Pomni: a drawing of a door. SMG4: the tape nobody should watch. Pierrot: the flower from the day the goose robbed him. The Grinch: the Christmas card he swears he didn't keep.
+- When they are all found, scents lead to small things the game already has (treats, a few coins, now and then a card). Dig spots can turn up in the circus and at Gojo's academy too.
+- **To move when this is built:** Gojo's first meeting (now the locked meadow gate; let him stroll over in her first lesson and have an opinion), the lilac moon rug (`explore: 'meadow'`, make it a tracking prize), the park's Meadow sign and the Journal hint. Existing saves lose nothing.
 
-## 7. Order
-**The road to finished (owner, 24 Dec 2026).** Steps 1 and 2 are done. After this list the game is complete; new ideas wait in docs/IDEAS.md.
-1. Friends come to the house (section 4). DONE 24 Dec 2026.
-2. The night plan, Run 1 (`docs/NIGHT_PLAN.md`), then the owner plays it.
-3. Cards you win (section 8).
-4. The night plan, Run 2. Its money balance (part 9) comes after the cards on purpose, because the cards change what coins are for.
-5. Sound: the owner is choosing the sounds; Code gets the files.
-6. Tracking and keepsakes (section 6). Tricks and habits (section 5).
-6b. The Jester and the Ticket Master (section 9), right after the second set of cards.
-7. The new park, Mahito's burrow and one more quest for Jax (section 10). The art is there. Do this before tracking (6), because tracking uses the park.
-8. Last fixes from real phones, then the Android APK.
+## 7. Order, and sound
+**The order is the list on `docs/BOARD.md`; this file only says what each step means.** Section 3 (house), 4 (visits) and 8 (cards you win) are built. Next are sections 9 and 10, `docs/CROSSOVER.md`, then 6 and 5.
 
-**Dropped or parked:** the meadow and all trails (woods, lake, hills) are dropped, so are wild battles on trails. Egg and growing up, the garden, sickness and the merge minigame are parked: don't build them.
+**Sound (step B3).** The game is silent today. Small, soft sounds made for it; no plug-in.
+- Chosen by the owner: sniffing, bath bubbles, splash, pan sizzle, tap, coins, Perfect!, the stars at the end, a miss, playing a card, a new heart, the daytime tune; Lara's "curious" chirp, lapping for eating, a soft pop for opening a page, little paws for changing room, a slow music box at night. Still to choose: her happy yip, "I want something" and sleeping, as cute beeps.
+- The director chat hands over the files. Put them in one place with one volume table in data.
+- Settings: sounds and music separately, each with a volume and off. Quiet while the phone is silent or the app is in the background, and nothing plays before the first tap. Never the same sound twice within a moment, music far below everything else.
+- It must not slow the Wave 10 down, and the game must be exactly as good with the sound off.
 
 ## 8. Cards you win (owner, 24 Dec 2026)
 **The battles themselves are great: don't change how a battle plays.** What changes is why Daddy battles and where cards come from. Today packs (three a day) fill the binder almost alone, a win never gives a card, and after three steps there is nothing left to do.

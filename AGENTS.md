@@ -8,7 +8,7 @@ Skip `docs/director/`: private notes for the Claude chat, not for helpers.
 ## New Astra session or account? Catch up here
 **Astra makes the art. Claude writes the code and puts the art in the game.** The owner approves every picture.
 1. Read this file, `docs/TEAM.md`, `ART_GUIDE.md`, then only "Now" on `docs/BOARD.md` and the newest 3 entries of `docs/LOG.md`.
-2. Your open task is the one marked for Astra under "Now". Nothing else on the board is waiting for art.
+2. All needed art is done (24 Dec 2026). Only the small art named under the list on the board is open; otherwise do what the owner asks.
 3. **Look at the real pictures** your task names before you draw. Finished style to match: `assets/rooms/lounge_day.webp`, `assets/rooms/lounge_night.webp`. Lara: `assets/lara/idle.webp`.
 4. Show the owner a picture in the chat and wait for a yes. Then upload it to `assets/incoming/<name>/` with a short README (what it is, size, where things are), tick the board, add a LOG entry, push to `main`.
 5. Only use the `main` branch. The `claude/...` branches are old and already merged: ignore them.

@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude (director chat) · One clean list, and the crossover
+Did: `docs/BOARD.md` is now one short list in order (A1 to C3) with what is parked and dropped; everything finished moved to `docs/BOARD_HISTORY.md`. REFINE_PLAN sections 6 and 7 rewritten to match. New: `docs/CROSSOVER.md`, 52 chats, lines about each other and five scenes for friends from different shows, all optional, no quest touched. Only plans changed, no game code.
+For Claude: finish part 13, then the list from the top. When you next update CLAUDE.md, let its "Next" line point at docs/BOARD.md.
+
 ## 2026-12-24 · Claude (director chat) · The last art set, staged
 Did: `assets/incoming/final_set/`: Mahito's burrow inside (day and night, lined up) and outside, one training ring for the park, 8 keepsakes, 4 Card Cup trophies, the app icon. What to build is REFINE_PLAN section 10. No game code changed.
 For Claude: keepsakes wait for tracking, the app icon for the APK. Everything on the art must-have list is done.
