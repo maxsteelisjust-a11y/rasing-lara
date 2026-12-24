@@ -31,7 +31,7 @@ export class QuestItems {
     for (const s of friends.searching()) {
       const { find } = s.quest.need;
       (sc.room.finds[find] || []).forEach((at, spot) => { if (!s.found.includes(spot)) wanted[`${s.id}:${spot}`] = { who: s.id, item: find, at, spot }; });
-      if (s.quest.found && friends.questState(s.id) === 'ready') {
+      if (s.quest.found && friends.questState(s.id) === 'ready' && sc.room.finds[find]) {   // it plays where the things lay
         for (const key of Object.keys(wanted)) if (key.startsWith(`${s.id}:`)) delete wanted[key];
         sc.time.delayedCall(SCENE_MS, () => sc.meetings.playQuest(s.id));
       }

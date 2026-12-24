@@ -183,7 +183,7 @@ export function robot(g, { patience = 90000 } = {}) {
     for (let i = 0; i < 30 && !await there(); i++) await sleep(200);
     if (!await there()) return null;
     for (let i = 0; i < 6; i++) {
-      await tapAt((room, who) => { const { img } = room.visitors.list[who]; return { x: img.x, y: img.y - img.displayHeight * 0.45 }; }, id);
+      await tapAt((room, [who, up]) => { const { img } = room.visitors.list[who]; return { x: img.x, y: img.y - img.displayHeight * up }; }, [id, [0.45, 0.72, 0.8][i % 3]]);   // Lara may sit in front of them: then higher up
       for (let k = 0; k < 40 && await busy() === 'free'; k++) await sleep(100);
       if (await busy() !== 'free') return settle({ answers });
     }

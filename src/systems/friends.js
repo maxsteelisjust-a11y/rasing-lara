@@ -7,6 +7,7 @@ import { fridge } from './fridge.js';
 import { skills } from './skills.js';
 import { cards } from './cards.js';
 import { VISITORS, FRIENDSHIP as F, heartsOf } from '../data/visitors.js';
+import { ROOMS } from '../data/rooms.js';
 import { whereabouts } from './whereabouts.js';
 import { guests, voiced } from './guests.js';
 import { presents } from './presents.js';
@@ -109,7 +110,9 @@ export const friends = {
     return null;
   },
   /** May their quest be talked about here? One that is ready and ends in a little scene (`found`) waits for the place it plays in. */
-  fits(id, place = state.place) { const q = this.quest(id); return !q?.found || this.questState(id) !== 'ready' || place === VISITORS[id].zone || place === q.need.visit; },
+  fits(id, place = state.place) { const q = this.quest(id); return !q?.found || this.questState(id) !== 'ready' || place === this.sceneAt(id); },
+  /** Where their quest is finished with its little scene: the place it asked her to visit, where the lost things lay, or where they always meet. */
+  sceneAt(id) { const n = this.quest(id)?.need || {}; return n.visit || Object.keys(ROOMS).find((zone) => ROOMS[zone].finds?.[n.find]) || VISITORS[id].zone; },
   /** 'new' (not asked yet) | 'active' | 'ready' (can be handed in) | null (chain finished or waiting). */
   questState(id) {
     const q = this.quest(id), f = this.of(id);
@@ -133,6 +136,7 @@ export const friends = {
     const q = this.quest(id), f = this.of(id);
     if (!q || !f.questOn) return '';
     const n = q.need, k = counted(n), of = (have, need, word) => `${Math.min(need, have)} of ${need} ${word}`;
+    if (q.alone && this.done(id) && !this.alone(id)) return 'served, now find a quiet moment with nobody else around';
     if (k) return of(f.count, n[k], { serve: 'served', great: 'three-star', clean: 'clean shifts', goose: 'geese chased', craft: 'reshaped', act: 'good shows' }[k]);
     if (n.dig) return of((state.stats.digs || 0) - f.questDigs, n.dig, 'dug');
     if (n.find) return of(f.questFound?.length || 0, n.count, 'found');

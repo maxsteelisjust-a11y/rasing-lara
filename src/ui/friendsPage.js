@@ -42,7 +42,7 @@ export function friendsPage(el) {
         <i class="bar"><u style="width:${Math.round(friends.toNext(id) * 100)}%"></u></i>
         ${atHome(id) ? `<p>${VISIT_TEXT.page(ROOMS[visitNow().room].name)}</p>` : starts ? '' : `<p>${whereabouts.words(id)}</p>`}${v.den && v.den.zone !== v.zone && places.open(v.den.zone) ? `<p>At home: ${ROOMS[v.den.zone].name} (Map)</p>` : ''}${starts}
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
-        ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? '· done, talk to hand in!' : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>`
+        ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? `· done, ${friends.fits(id) ? 'talk to hand in!' : `hand it in here: ${ROOMS[friends.sceneAt(id)].name}`}` : `· ${q.hint} <small>${friends.questProgress(id)}</small>`}</p>`
           : `<p class="quest">📜 ${waits(v, f) ? meetings.hintFor(id) : friends.held(id) || 'All quests done for now ✨'}</p>`}
         ${presentJob.can(id) ? `<p class="quest">${JOB_TEXT.page}</p>` : ''}
         ${bigScene(id)}

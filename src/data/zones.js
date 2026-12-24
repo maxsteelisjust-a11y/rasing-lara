@@ -60,7 +60,7 @@ export const ZONES = {
     stroll: true,
     note: { at: [605, 822], small: true },   // in front of the burrow
     digs: [[450, 1350], [420, 900], [95, 1080], [560, 960], [620, 1230]],   // where a sparkle crack can appear (one at a time)
-    finds: { duck: [[450, 780], [80, 1190], [604, 1372]] },   // Mahito's extra ducks
+    finds: { duck: [[655, 925], [80, 1190], [604, 1372]] },   // Mahito's extra ducks
     exits: {
       left:  { to: 'town', spot: [24, 700], sign: [64, 572], label: 'Town' },
       right: { to: 'meadow', spot: [696, 700], sign: [656, 620], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },

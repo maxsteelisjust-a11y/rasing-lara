@@ -17,6 +17,7 @@ import { whereabouts } from '../systems/whereabouts.js';
 import { presents } from '../systems/presents.js';
 import { PRESENT_TEXT } from '../data/presents.js';
 import { VISITORS, FRIENDSHIP, MOODS } from '../data/visitors.js';
+import { ROOMS } from '../data/rooms.js';
 import { LESSON, FOE_HEARTS } from '../data/duelFoes.js';
 import { MENU } from '../data/duels.js';
 import { FOODS } from '../data/food.js';
@@ -147,7 +148,7 @@ async function talk(id, play = false) {
     if (pool !== 'greet') room?.visitors.pose(id, pool, 2600);
     if (!first) await say([(pool === 'greet' && notices.line(id)) || friends.line(id, pool)], MOODS[pool]);
     for (;;) {
-      const home = atHome(id), qs = friends.questState(id), q = friends.fits(id) ? friends.quest(id) : null, at = stageOf(id);   // a quest that ends in a scene waits for its own place
+      const home = atHome(id), qs = friends.questState(id), q = friends.quest(id), fits = friends.fits(id), at = stageOf(id);   // fits: a quest that ends in a scene waits for its own place
       const options = [
         { id: 'chat', label: '💬 Chat', off: friends.of(id).talkDay === state.clock.day },
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
@@ -155,7 +156,7 @@ async function talk(id, play = false) {
         id === 'smg4' && state.place === v.den.zone && { id: 'reel', label: '🎞️ Blooper reel' },
         id === 'grinch' && presentJob.ask().length && { id: 'job', label: JOB_TEXT.label },
         battles.ids().includes(id) && battleOption(id),
-        q && { id: 'quest', label: `📜 ${q.title}`, note: qs === 'new' ? 'New!' : qs === 'ready' ? 'Done!' : 'In progress', hot: qs !== 'active' },
+        q && { id: 'quest', label: `📜 ${q.title}`, note: !fits ? `Done! → ${ROOMS[friends.sceneAt(id)].name}` : qs === 'new' ? 'New!' : qs === 'ready' ? 'Done!' : 'In progress', hot: fits && qs !== 'active', off: !fits },
         { id: 'bye', label: '👋 Bye' },
       ].filter(Boolean);
       const pick = first || await choose(options, { prompt: `What shall we do with ${v.name}?` });
@@ -218,12 +219,19 @@ async function talk(id, play = false) {
         if (await scenesOf(id, reached)) return;
       }
       if (pick === 'quest') {
-        if (qs === 'new') {
+        if (!fits) {
+          await say([`(This one is handed in here: ${ROOMS[friends.sceneAt(id)].name}.)`]);
+        } else if (qs === 'new') {
           await say(friends.voice(id, q.ask), MOODS.ask);
           const yes = await choose([{ id: 'yes', label: '✨ Okay!', hot: true }, { id: 'no', label: 'Maybe later' }]);
-          if (yes === 'yes') { friends.accept(id); toast(`📜 New quest: ${q.title}`, 2200); room?.visitors.sync(); }
+          if (yes === 'yes') {
+            friends.accept(id);
+            toast(`📜 New quest: ${q.title}`, 2200);
+            room?.visitors.sync();
+            if (q.need.visit === state.place && room) { closePanel(); await room.meetings.playQuest(id); return; }   // they asked her to come where she already is
+          }
         } else if (qs === 'active') {
-          await say(friends.voice(id, [q.nudge || q.hint]), MOODS.hint);
+          await say(friends.voice(id, [(friends.done(id) && q.later) || q.nudge || q.hint]), MOODS.hint);   // later = all done, but not with the others here
         } else if (q.found && room) { closePanel(); await room.meetings.playQuest(id); return; }   // its little scene ends in the hand-in
         else if (await handIn(id)) return;
       }
