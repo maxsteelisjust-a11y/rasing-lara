@@ -37,7 +37,13 @@
 
 .du-board{flex:1;min-height:0;display:flex;flex-direction:column;padding:2px}
 .du-row{flex:1;min-height:0;display:flex;gap:8px}
-.du-mid{flex:none;align-self:center;margin:3px 0;padding:2px 12px;border-radius:12px;background:var(--du-paper);text-align:center;font-size:12px;font-weight:700;line-height:17px}
+.du-midrow{flex:none;position:relative;display:flex;justify-content:center}
+/* a Friend's rule: its sign (tap to read it), its one-time move, and the lane the audience picked */
+.du-rule,.du-trick{position:absolute;z-index:6;top:50%;transform:translateY(-50%);height:34px;border:2px solid #b98ad6;border-radius:17px;background:#fff;color:var(--plum);font-weight:800;font-size:13px}
+.du-rule{left:2px;width:34px;padding:0;font-size:17px}.du-trick{right:2px;padding:0 10px;background:#fff0c4;border-color:#e59a1c}.du-trick[hidden]{display:none}
+.du-midrow.ruled{justify-content:flex-start;padding-left:40px}
+.du-lane.loud{background:#ffe9a8d9;border-color:#e59a1c}
+.du-mid{margin:3px 0;padding:2px 12px;border-radius:12px;background:var(--du-paper);text-align:center;font-size:12px;font-weight:700;line-height:17px}
 .du-lane{position:relative;flex:1;min-width:0;display:grid;place-items:center;border:2px dashed #a85c8899;border-radius:16px;background:#fffafc85;container-type:size}
 .s1 .du-lane{border-color:#7a62ad99}
 .du-in{width:100%;height:100%;display:grid;place-items:center}
@@ -108,6 +114,7 @@
 .du-panel section button.slim{min-height:40px;margin-top:4px;font-size:13.5px}
 .du-panel .goline{position:sticky;z-index:6;bottom:-18px;margin:8px -18px -18px;padding:2px 18px 14px;background:linear-gradient(#fff7fb00,var(--cream) 25%)}
 .du-panel .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.du-panel .steps.four{grid-template-columns:repeat(4,1fr);gap:5px}.du-panel .steps.four button{font-size:12px}.du-panel .steps.four .du-ic{width:13px;height:13px;margin:0 -1px}.du-panel .steps.four b{font-size:13px;line-height:1.15}
 .du-panel .steps button{margin:0;padding:5px 2px;border:2px solid transparent;font-size:14px;line-height:1.25;color:#a86a12}.du-panel .steps button b{display:block;color:var(--plum)}
 .du-panel .steps button small{color:var(--plum);font-size:11.5px}
 .du-panel section .steps button.on{border-color:var(--rose);background:#fff0c4}

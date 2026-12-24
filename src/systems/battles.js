@@ -1,4 +1,4 @@
-// Card battles with the visitors (docs/CARDS.md §13, data/duelFoes.js): who can be battled, the three steps per visitor, Lara's Hearts with the care bonus, the
+// Card battles with the visitors (docs/CARDS.md §13, data/duelFoes.js): who can be battled, the four steps per visitor, Lara's Hearts with the care bonus, the
 // table mats won so far, and what a battle gives (economy.js `duels`). Saved in state.duels. The screens are ui/duelMenu.js + ui/battlePage.js.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
@@ -27,7 +27,7 @@ export const battles = {
     if (!isOn(VISITORS[id]) || !FOES[id] || !this.met(id)) return 'meet';
     return !this.lessonDone() ? 'lesson' : friends.hearts(id) < FOE_HEARTS ? 'hearts' : null;
   },
-  /** The three steps: open = may be picked, beaten = done already. */
+  /** The four steps: open = may be picked, beaten = done already. */
   steps(id) { const { best } = this.of(id); return stepsOf(id).map((s, i) => ({ ...s, i, open: i <= best, beaten: i < best })); },
 
   /** Lara's Hearts: her age, plus the care bonus when none of her needs is low (never a penalty). */

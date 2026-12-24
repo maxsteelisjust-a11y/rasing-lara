@@ -21,6 +21,7 @@ const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL, MATS, ICONS, MARKS } = await lo
 const { KINDS, TARGETS } = await load('src/systems/duel.js');
 const { FOES, STEPS, LESSON } = await load('src/data/duelFoes.js');
 const { CARE_DAYS } = await load('src/data/careDays.js');
+const { FRIEND_RULES } = await load('src/data/friendRules.js');
 const { BANTER, BANTER_RULES } = await load('src/data/banter.js');
 const { MOMENTS, LINE_MAX, BLOCK_MOMENT } = await load('src/data/cardMoments.js');
 const { REVEAL, PACK } = await load('src/data/reveals.js');
@@ -541,6 +542,14 @@ for (const [id, f] of Object.entries(FOES)) {
 }
 for (const [id, f] of Object.entries(FOES)) if (f.pal) { point(`${id}'s battle`, 'visitor', VISITORS, f.pal); if (FOES[f.pal]) err(`${f.pal} fights beside ${id} and may not have a deck too`); if (!f.cards.includes(f.pal)) err(`${id}'s battle deck lacks ${f.pal}'s card`); }
 for (const l of [...Object.values(BANTER.max), ...Object.entries(VISITORS.max.lines).filter(([k]) => k !== 'away').map(([, l]) => l)].flat().concat(Object.values(VISITORS.max.hearts).flatMap((h) => h.lines))) if (!DOG.test(l.text ?? l)) err(`Max only barks: "${l.text ?? l}"`);
+const KNOWN_RULES = ['dodge', 'mix', 'loud', 'cheaper', 'steal', 'takeTwo', 'noHeal', ...Object.keys(RULES)];
+for (const id of Object.keys(FOES)) {
+  const r = FRIEND_RULES[id];
+  if (!r?.name || !r.icon || !r.text || !r.say) { err(`${id} has no Friend's rule for the last battle step (data/friendRules.js)`); continue; }
+  for (const k of Object.keys(r.rules)) if (!KNOWN_RULES.includes(k)) err(`${id}'s rule uses "${k}", which the battle engine does not know`);
+  if (!r.say.startsWith('*') && r.say.split(/\s+/).length > 12) err(`${id}'s rule line has more than 12 words`);
+  if (FOES[id].ruleCards) legal(`${id}'s deck for Friend's rules`, FOES[id].ruleCards, RULES.deck);
+}
 for (const s of [...STEPS, LESSON]) if (!LEVELS[s.level]) err(`battle step has unknown level "${s.level}"`);
 legal('the lesson deck lent to Lara', LESSON.deck, RULES.deck); legal('Gojo’s lesson deck', LESSON.cards, LESSON.cards.length);
 for (const t of ['start', 'picked', 'placed', 'hurt', 'late', ...LESSON.order]) if (!LESSON.tips[t]) err(`Gojo's lesson has no tip "${t}"`);

@@ -17,6 +17,7 @@ const { chooseMove } = await load('src/systems/duelAI.js');
 const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL } = await load('src/data/duels.js');
 const { CARDS, RARITY, STARTER } = await load('src/data/cards.js');
 const { FOES, STEPS, LESSON, stepsOf } = await load('src/data/duelFoes.js');
+const { FRIEND_RULES } = await load('src/data/friendRules.js');
 const { autoFill, clean } = await load('src/systems/decks.js');
 const { liveIds } = await load('src/core/content.js');
 
@@ -272,6 +273,97 @@ test('an empty deck is refilled from the discard pile', () => {
   d.endTurn();                                                        // nothing left at all: no draw, no crash
   assert.equal(d.sides[0].hand.length, 0);
 });
+// Friend's rules (data/friendRules.js), one check each
+const rule = (id, more = {}) => table({ hearts: [30, 30], rules: FRIEND_RULES[id].rules, ...more });
+test('Infinity: the first hit of every turn does nothing, whoever makes it', () => {
+  const d = rule('gojo');
+  put(d, 'a', 0); put(d, 'a', 1);
+  assert.ok(types(d.endTurn()).includes('block'));
+  assert.equal(d.sides[1].heart, 28);
+  put(d, 'a', 2); d.endTurn();
+  assert.equal(d.sides[0].heart, 30);
+  d.endTurn();
+  assert.equal(d.sides[1].heart, 26, 'every turn again');
+});
+test('Soul swap: two friends of the side whose turn begins trade lanes, one friend stays', () => {
+  const d = rule('mahito');
+  put(d, 'a', 0); put(d, 'wall', 1); d.endTurn(); put(d, 'a', 2);
+  const log = d.endTurn();
+  assert.deepEqual(d.sides[0].lanes.map((f) => f?.id), ['wall', 'a', undefined]);
+  assert.ok(log.find((e) => e.type === 'swap').rule);
+  assert.equal(lane(d, 1, 2).id, 'a');
+});
+test('Prime time: one loud lane a round, the same for both, and friends there hit 2 harder', () => {
+  const d = rule('vox'), first = d.loud;
+  assert.ok([0, 1, 2].includes(first));
+  put(d, 'a', first); put(d, 'a', (first + 1) % 3);
+  assert.deepEqual([d.powerOf({ side: 0, lane: first }), d.powerOf({ side: 0, lane: (first + 1) % 3 })], [4, 2]);
+  d.endTurn();
+  assert.equal(d.loud, first);
+  assert.equal(d.sides[1].heart, 24);
+  assert.equal(new Set(Array.from({ length: 12 }, () => { d.sides[0].heart = d.sides[1].heart = 30; d.sides[0].turn = 1; d.endTurn(); d.endTurn(); return d.loud; })).size, 3, 'another lane now and then');
+});
+test('First one is cheap: only the first card of a turn costs one less', () => {
+  const d = rule('pierrot', { mine: 'collar' });
+  const s = d.sides[0];
+  s.hand = ['a', 'zoom', 'fluff']; s.stars = 1;
+  assert.equal(d.costOf('a'), 0);
+  d.play(0, { lane: 0 });
+  assert.deepEqual([s.stars, d.costOf('zoom')], [1, 1]);
+  d.play(0, { lane: 1 });
+  assert.deepEqual([s.stars, d.blocked(0)], [0, 'stars']);
+  d.endTurn();
+  assert.equal(d.costOf('a'), 0, 'the other side too');
+});
+test('Too many cards: two a turn, four at most', () => {
+  const d = rule('pomni');
+  assert.deepEqual(d.sides.map((s) => s.hand.length), [4, 4]);
+  d.sides[1].hand = ['a']; d.endTurn();
+  assert.equal(d.sides[1].hand.length, 3);
+});
+test('Sticky fingers: he steals once, then Lara may, once', () => {
+  const d = rule('jax', { yours: 'wall' }), total = () => d.sides.map((s) => s.hand.length + s.deck.length);
+  d.endTurn(); d.sides[1].hand.length = 2;
+  assert.equal(d.canSteal(), false, 'not on turn 1');
+  d.endTurn();
+  assert.equal(d.canSteal(), false, 'Lara never begins');
+  d.endTurn();
+  const before = total(), log = d.steal();
+  assert.deepEqual([log[0].side, log[0].id, d.sides[1].hand.at(-1), d.canSteal()], [1, 'a', 'a', false]);
+  assert.deepEqual(total(), [before[0] - 1, before[1] + 1]);
+  d.endTurn(); d.sides[0].hand.length = 2; d.sides[1].hand = ['wall'];
+  assert.ok(d.actions().some((a) => a.do === 'steal'));
+  d.steal();
+  assert.deepEqual([d.sides[0].hand.at(-1), d.sides[1].hand.length, d.canSteal()], ['wall', 0, false]);
+});
+test('Take two: the card just played goes back, once, and everything is as before', () => {
+  const d = rule('smg4');
+  put(d, 'a', 0);
+  const now = () => JSON.stringify(d.sides.map((s) => [s.heart, s.stars, s.played, s.hand, s.discard, s.lanes, [...s.deck].sort()])), before = now();
+  d.sides[0].stars = 9; d.sides[0].hand[0] = 'show';
+  const table1 = now();
+  d.play(0, { lane: 1, picks: {} });
+  assert.notEqual(now(), table1);
+  d.takeBack();
+  assert.equal(now(), table1);
+  assert.equal(d.canTakeBack(), false);
+  put(d, 'a', 2);
+  assert.equal(d.canTakeBack(), false, 'only once');
+  const late = rule('smg4'); put(late, 'a', 0); late.endTurn(); late.endTurn();
+  assert.equal(late.canTakeBack(), false, 'only right after playing it');
+  const him = rule('smg4', { hearts: [60, 60] }), seen = [];
+  while (!him.over && him.sides[1].turn < 6) { const log = him.active ? him.apply(chooseMove(him, LEVELS.tricky, him.rng)) : him.endTurn(); seen.push(...types(log)); }
+  assert.equal(seen.filter((t) => t === 'back').length, 1, 'SMG4 bungles one card and takes it back');
+});
+test('No healing: hearts never go up, cards that only heal can not be played', () => {
+  const d = rule('grinch');
+  put(d, 'wall', 0); lane(d, 0, 0).heart = 2; d.sides[0].heart = 9; d.sides[0].stars = 5;
+  assert.equal(d.powerBlocked(), 'target');
+  d.sides[0].hand[0] = 'hug';
+  assert.equal(d.blocked(0), 'target');
+  put(d, 'nurseAll', 1);
+  assert.deepEqual([lane(d, 0, 0).heart, d.sides[0].heart], [2, 9]);
+});
 test('hero at 0 Hearts: the duel ends at once', () => {
   const d = table({ hearts: [15, 2] });
   put(d, 'zoom', 0); put(d, 'zoom', 1);
@@ -360,16 +452,18 @@ function randomDeck(rng) {
   return deck;
 }
 function playOut(mine, foe, level, rng, hearts = 15) {
-  const d = new Duel({ cards: CARDS, words: WORDS, powers: POWERS, rules: RULES, rng, sides: [{ name: 'Lara', hearts, power: 'cuddle', cards: mine }, { ...foe }] });
+  const rules = { ...RULES, ...foe.rule?.rules }, d = new Duel({ cards: CARDS, words: WORDS, powers: POWERS, rules, rng, sides: [{ name: 'Lara', hearts, power: 'cuddle', cards: mine }, { ...foe }] });
+  const piles = (s) => s.deck.length + s.hand.length + s.discard.length + s.lanes.filter(Boolean).reduce((n, f) => n + 1 + f.gifts.length, 0);
   if (swaps) { d.deal(); d.swap(d.sides[0].hand.flatMap((id, i) => (CARDS[id].cost > RULES.firstStars + 1 ? [i] : []))); }   // a decent player gives the dear cards back
   d.start();
   for (let steps = 0; !d.over; steps++) {
     assert.ok(steps < 200, 'a duel must end');
     d.apply(chooseMove(d, d.active ? LEVELS[foe.level] : level, rng));
+    assert.equal(piles(d.sides[0]) + piles(d.sides[1]), foe.cards.length + mine.length, 'no card is lost or copied');
     for (const s of d.sides) {
       const onTable = s.lanes.filter(Boolean);
-      assert.equal(s.deck.length + s.hand.length + s.discard.length + onTable.length + onTable.reduce((n, f) => n + f.gifts.length, 0), s === d.sides[1] ? foe.cards.length : mine.length, 'no card is lost or copied');
-      assert.ok(s.stars >= 0 && s.hand.length <= RULES.hand && s.heart >= 0 && s.heart <= s.max);
+      if (!rules.steal) assert.equal(piles(s), s === d.sides[1] ? foe.cards.length : mine.length, 'no card is lost or copied');
+      assert.ok(s.stars >= 0 && s.hand.length <= rules.hand && s.heart >= 0 && s.heart <= s.max);
       for (const f of onTable) assert.ok(f.heart > 0 && f.heart <= f.max);
     }
   }
@@ -401,7 +495,7 @@ const collector = (n) => (rng) => { const owned = tally(STARTER); for (let k = 0
 /** Everything about one visitor: the Starter Deck on step 1, a small collection on every step, a big one on step 2. */
 function visitorShares(id) {
   const at = stepsOf(id).map((s) => ({ name: id, ...FOES[id], ...s }));
-  return { first: share(() => STARTER, at[0], 17), later: at.map((foe) => share(collector(12), foe, 17, 3)), rich: share(collector(45), at[1], 17, 3) };
+  return { first: share(() => STARTER, at[0], 17), later: at.slice(0, 3).map((foe) => share(collector(12), foe, 17, 3)), rich: share(collector(45), at[1], 17, 3), rule: share(collector(45), at[3], 17, 5), plain: share(collector(45), { ...at[3], rule: null }, 17, 5) };
 }
 if (visitor) { console.log(JSON.stringify(visitorShares(visitor))); process.exit(0); }
 const run = promisify(execFile);
@@ -410,10 +504,11 @@ const lesson = share(() => LESSON.deck, { name: 'Gojo', ...LESSON }, 15);
 console.log(`Gojo's lesson: won ${lesson}%`);
 assert.ok(lesson >= 85, 'the lesson must be nearly impossible to lose');
 const mean = (a) => Math.round(a.reduce((x, y) => x + y, 0) / a.length);
-const grown = STEPS.map(() => []);
-for (const [id, { first, later }] of played) {
+const grown = [[], [], []];
+for (const [id, { first, later, rule, plain }] of played) {
   later.forEach((x, i) => grown[i].push(x));
-  console.log(`${id.padEnd(8)} Starter Deck, step 1: ${first}%   Auto-fill after 12 finds, steps 1 to 3: ${later.join('% ')}%`);
+  console.log(`${id.padEnd(8)} Starter Deck, step 1: ${first}%   Auto-fill after 12 finds, steps 1 to 3: ${later.join('% ')}%   Friend's rules, a good deck: ${rule}% (the same without the rule: ${plain}%)`);
+  assert.ok(rule >= 40 && rule <= 62, `${id}: Friend's rules must be won about half the time with a good deck`);
   assert.ok(first >= 55, `${id}: step 1 must be fair with the Starter Deck`);
   assert.ok(later[0] >= later[1] && later[1] >= later[2] - 5, `${id}: the steps must get harder`);
   assert.ok(later[1] >= 48, `${id}: Clever must be won about half the time with a small collection`);

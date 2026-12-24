@@ -234,10 +234,11 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | **Cups** | Puppy Cup: pick 1 of 3 Rares · Garden Cup: pick 1 of 2 Epics · **Moon Cup: Moon Sprite** · Star Cup: pick any Epic. First win only; later wins give coins | fixed or choice |
 | **Seven good care days** | the other Legendary: **Daddy's Warm Hug** (in the game "Daddy's Got You") | fixed. `data/careDays.js` (what a day needs), `systems/careDays.js`; a missed day only pauses the count |
 | **Friend Packs (binder and Curio Shop, one shared limit)** | **3 different cards for 60 coins, one pack a day** | the 18 cards with `shop: true` only: 12 Commons and 6 Rares (Meggy, Toge, Charlie, Zooble, Tickle Time, Golden Collar). About every second pack holds a Rare; cards she doesn't have yet come more often (`ECONOMY.packs.wanted`). No Epics |
-| **Battles, first win of a step** | choose 1 of 3 cards (`prizes` per friend in `data/duelFoes.js`) | step 1 Commons, step 2 Rares, step 3 the item of their world or an Epic. Never a Legendary |
+| **Battles, first win of a step** | choose 1 of 3 cards (`prizes` per friend in `data/duelFoes.js`) | step 1 Commons, step 2 Rares, steps 3 and 4 the item of a world or an Epic. Never a Legendary |
 | **Battles, first win of the day against a friend** | half the time a Common or Rare of their deck or choices, on top of the coins | Common 70 / Rare 30, two a day in all (`ECONOMY.duels.rematch`, `systems/battleCards.js`) |
 
 When she owns every copy a deck can use of all 18, the packs are **sold out for good** (`cards.packs.done`), whatever happens to the copies later. Rules `systems/packs.js`, numbers `ECONOMY.packs`, words `data/reveals.js`.
+**Friend's rules** = the fourth step of every friend: one silly rule each, the same for both sides (`data/friendRules.js`, switches read by `systems/duel.js`), shown on the page before the battle and behind the sign on the table. Won about half the time with a good deck (`tools/test_duel.mjs`); `tools/test_battle_screen.mjs` plays all of them by taps.
 **Choosing a card** (`systems/prizes.js` + `ui/cardPick.js`): a prize may be "choose one of these". It waits in `cards.picks` until Daddy chooses; the button is on top of the binder.
 The old promise of an Epic in every tenth pack ended in save v46: whoever had started towards the next one chooses an Epic she is missing.
 

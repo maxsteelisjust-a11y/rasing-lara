@@ -64,7 +64,7 @@ export const ECONOMY = {
   // win = coins per step (gentle, clever, tricky) for the first win of the day against that visitor, plus `points` of friendship; later wins that day pay
   // `winAgain`. firstTime = once, for each step beaten for the first time. lose = the soft treat, once a day per visitor, then `loseAgain`.
   // lesson = winning Gojo's lesson the first time. gain = what a battle does for her needs. care = extra Hearts when none of her needs is low.
-  duels: { win: [8, 12, 16], winAgain: 3, firstTime: 15, points: 2, lose: 5, loseAgain: 1, lesson: 20, gain: { win: { fun: 8, affection: 3 }, lose: { affection: 6 } }, care: 2,
+  duels: { win: [8, 12, 16, 18], winAgain: 3, firstTime: 15, points: 2, lose: 5, loseAgain: 1, lesson: 20, gain: { win: { fun: 8, affection: 3 }, lose: { affection: 6 } }, care: 2,
     // cards of a rematch: at most perDay a day (all friends together), only the first win of the day against a friend, chance = how often that gives one, odds per rarity in %
     rematch: { perDay: 2, chance: 0.5, odds: { common: 70, rare: 30 } } },
 

@@ -17,6 +17,7 @@
 .card .ht{color:#d0567f}
 .card.locked .art{filter:brightness(0) opacity(.16)}
 .card.locked .frame{filter:grayscale(.7) opacity(.75)}
+.duel .card .cost.less{color:#1f7a34}
 .card.locked .cost{filter:grayscale(1);opacity:.5}
 .card.mini .name{font-size:7cqw}.card.mini .name.long{font-size:5.4cqw}.card.mini .name.longer{font-size:4.4cqw}
 

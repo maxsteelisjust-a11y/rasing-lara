@@ -2,8 +2,7 @@
 // Nothing is lost by deciding later: the choice waits, and pickNotice() puts it on top of the binder and the Battle tab. Styles in ui/reveal.css.
 import { bus } from '../core/bus.js';
 import { CARDS } from '../data/cards.js';
-import { LEVELS } from '../data/duels.js';
-import { STEPS, foeName } from '../data/duelFoes.js';
+import { foeName, stepName } from '../data/duelFoes.js';
 import { PICK } from '../data/reveals.js';
 import { cards } from '../systems/cards.js';
 import { prizes } from '../systems/prizes.js';
@@ -19,7 +18,7 @@ export async function openPicks() { while (await openPick()); }
 export function openPick(pick = prizes.waiting()[0]) {
   if (!pick) return Promise.resolve(null);
   const words = PICK.why[pick.why], el = document.createElement('div');
-  const title = words.title.replace('{who}', () => foeName(pick.who)).replace('{step}', () => LEVELS[STEPS[pick.step].level].label);
+  const title = words.title.replace('{who}', () => foeName(pick.who)).replace('{step}', () => stepName(pick.step));
   const one = pick.ids.length === 1;                     // a prize of one card: nothing to compare
   let on = one ? pick.ids[0] : null;
   el.className = 'reveal pick';

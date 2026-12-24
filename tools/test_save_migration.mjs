@@ -155,7 +155,7 @@ test(async (boot, page) => {
   assert.deepEqual([v21.cards.decks[1], v21.cards.deck, v21.cards.hero, v21.duels], [mine, 1, 'moon', { lesson: true, foes: { gojo }, cards: UNUSED }], 'decks and wins kept');
   const torn = await boot({ ...v11, version: 21, cards: { owned: {}, seen: [], pity: 0, starter: true, decks: [{ auto: false, cards: ['nope', 'tari'] }, 'x'], deck: 7, hero: 'nope' }, duels: { lesson: 'yes', foes: { gojo: { best: 9, wins: 'x', losses: -1 }, nobody: { wins: 3 } } } });
   assert.deepEqual([torn.cards.decks, torn.cards.deck, torn.cards.hero], [[{ auto: false, cards: ['tari'] }, AUTO[0], AUTO[0]], 0, 'cuddle'], 'decks repaired');
-  assert.deepEqual(torn.duels, { lesson: false, foes: { gojo: { best: 3, wins: 0, losses: 0, winDay: 0, loseDay: 0 } }, cards: UNUSED }, 'battle record repaired');
+  assert.deepEqual(torn.duels, { lesson: false, foes: { gojo: { best: 4, wins: 0, losses: 0, winDay: 0, loseDay: 0 } }, cards: UNUSED }, 'battle record repaired');
 });
 
 test(async (boot, page) => {

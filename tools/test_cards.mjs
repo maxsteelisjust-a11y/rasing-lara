@@ -91,7 +91,7 @@ test('beating a step for the first time: one of three cards to choose, once; the
       assert.deepEqual([pay.pick.who, pay.pick.step, pay.pick.ids], [id, step, FOES[id].prizes[step]]);
       assert.equal(battles.finish(id, step, true).pick, null, 'only once');
     });
-    assert.deepEqual(prizes.waiting().map((p) => new Set(p.ids.map((c) => CARDS[c].rarity)).size), [1, 1, 1].map((n, i) => (i < 2 ? n : new Set(FOES[id].prizes[2].map((c) => CARDS[c].rarity)).size)));
+    assert.ok(prizes.waiting().every((p, i) => p.ids.every((c) => (i < 2 ? CARDS[c].rarity === ['common', 'rare'][i] : CARDS[c].rarity === 'epic' || CARDS[c].type === 'gift'))), id);
   }
   fresh();
   assert.equal(battles.finish('gojo', 0, false).pick, null, 'not for losing');

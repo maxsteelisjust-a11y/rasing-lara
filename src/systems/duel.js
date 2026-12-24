@@ -3,6 +3,7 @@
 //   const duel = new Duel({ cards, words, powers, rules, sides: [{ name, hearts, power, cards: [ids] } ×2], rng });
 //   duel.deal() = the first hands · duel.swap([hand indexes]) = side 0 changes cards of the first hand, once · duel.start() = turn 1 (deals too if nobody did)
 //   duel.play(handIndex, { lane, picks }) · duel.usePower({ picks }) · duel.scoot(from, to) · duel.endTurn() · duel.apply(one of actions())
+//   Friend's rules (data/friendRules.js) are switches in `rules`; two of them bring a move: duel.steal() and duel.takeBack().
 // Each call returns the list of things that happened, in order: { type, …, view } (view = the table right after it, for the
 // screen to show step by step). A move the rules do not allow throws; ask first with playable() / powerReady() / asks().
 // A spot on the table is { side, lane }; the hero's spot is { side, lane: HERO }. picks = { <target>: [spots] }.
@@ -54,7 +55,7 @@ export const KINDS = {
     run(d, e, [a, b]) {
       const lanes = d.sides[a.side].lanes;
       [lanes[a.lane], lanes[b.lane]] = [lanes[b.lane], lanes[a.lane]];
-      d.say('swap', { a, b });
+      d.say('swap', { a, b, rule: !!e?.rule });
     },
   },
   draw: { free: true, run(d, e, spots, side) { d.draw(side, e.amount); } },          // free = needs no target
@@ -63,12 +64,13 @@ export const KINDS = {
 
 export class Duel {
   constructor({ cards, words, powers, rules, sides, rng = Math.random }) {
-    Object.assign(this, { cards, words, powers, rules, rng, active: 0, over: null, log: [], uid: 0 });
-    this.sides = sides.map((s) => {
+    Object.assign(this, { cards, words, powers, rules, rng, active: 0, over: null, log: [], uid: 0, loud: null });
+    this.sides = sides.map((s, i) => {
       for (const id of s.cards) if (!isOn(cards[id])) throw new Error(`deck card "${id}" does not exist or is off`);
       return {
         name: s.name, heart: s.hearts, max: s.hearts, power: s.power, powerUsed: false, scooted: false, stars: 0, starsMax: 0, turn: 0,
         deck: this.shuffle([...s.cards]), hand: [], discard: [], lanes: Array(rules.lanes).fill(null),
+        played: 0, steals: rules.steal && i === 1 ? 1 : 0, takes: rules.takeTwo ? 1 : 0, undo: null,       // cards played this turn; Friend's rules: thefts and retakes left, the table before the last card
       };
     });
   }
@@ -83,14 +85,17 @@ export class Duel {
   // ---- looking at the table ----
   at({ side, lane }) { return lane === HERO ? this.sides[side] : this.sides[side].lanes[lane]; }
   friends(side) { return this.sides[side].lanes.flatMap((f, lane) => (f ? [{ side, lane }] : [])); }
-  missing(p) { const t = this.at(p); return t.max - t.heart; }
+  /** Hearts a heal could give back here. */
+  missing(p) { const t = this.at(p); return this.rules.noHeal ? 0 : t.max - t.heart; }
   word(f, key) { return f.words.reduce((n, w) => n + Number(this.words[w]?.[key] || 0), 0); }
-  /** Power right now: its own + this turn's boost + the Duo bonus when its partner stands on the same side. */
+  /** Power right now: its own + this turn's boost + the Duo bonus when its partner stands on the same side + the loud lane's. */
   powerOf(p) {
     const f = this.at(p), partner = this.cards[f.id].duo;
     const paired = partner && this.sides[p.side].lanes.some((x) => x?.id === partner);
-    return f.power + f.turnPower + (paired ? this.word(f, 'duo') : 0);
+    return f.power + f.turnPower + (paired ? this.word(f, 'duo') : 0) + (p.lane === this.loud ? this.rules.loud : 0);
   }
+  /** What a card costs the active side now. */
+  costOf(id) { return Math.max(0, this.cards[id].cost - (this.sides[this.active].played ? 0 : this.rules.cheaper || 0)); }
   powerCost(side = this.active) {
     let cost = this.powers[this.sides[side].power].cost;
     for (const p of this.friends(side)) for (const e of this.effects(this.at(p).id, 'whileInPlay')) if (e.kind === 'heroCost') cost += e.amount;
@@ -99,8 +104,8 @@ export class Duel {
   effects(id, when) { return (this.cards[id].effects || []).filter((e) => e.when === when); }
   view() {
     return clone({
-      active: this.active, over: this.over,
-      sides: this.sides.map((s, i) => ({ ...s, deck: s.deck.length, discard: s.discard.length, cost: this.powerCost(i),
+      active: this.active, over: this.over, loud: this.loud,
+      sides: this.sides.map((s, i) => ({ ...s, undo: !!s.undo, deck: s.deck.length, discard: s.discard.length, cost: this.powerCost(i),
         lanes: s.lanes.map((f, lane) => f && { ...f, now: this.powerOf({ side: i, lane }) }) })),
     });
   }
@@ -132,7 +137,7 @@ export class Duel {
   /** Why a card of the active side can't be played now: 'stars' | 'lanes' | 'target', or null when it can. */
   blocked(hand) {
     const s = this.sides[this.active], c = this.cards[s.hand[hand]];
-    if (c.cost > s.stars) return 'stars';
+    if (this.costOf(s.hand[hand]) > s.stars) return 'stars';
     if (c.type === 'friend') return this.openLanes().length ? null : 'lanes';
     // a gift needs somebody to wear it: its first effect says who; the rest is a bonus
     return this.anyUse(this.effects(s.hand[hand], 'onPlay').slice(0, c.type === 'gift' ? 1 : undefined)) ? null : 'target';
@@ -149,6 +154,10 @@ export class Duel {
   }
 
   canScoot() { const s = this.sides[this.active]; return !this.over && !s.scooted && s.lanes.some(Boolean); }
+  /** May the active side steal a card (Friend's rules)? From its second turn on, with room in the hand. */
+  canSteal() { const s = this.sides[this.active]; return !this.over && s.steals > 0 && s.turn > 1 && s.hand.length < this.rules.hand && this.sides[1 - this.active].hand.length > 0; }
+  /** May the active side take its last card back (Friend's rules)? Only right after playing it. */
+  canTakeBack() { const s = this.sides[this.active]; return !this.over && s.takes > 0 && !!s.undo; }
   /** Every move the active side could make now (ending the turn is always possible too): what apply() takes. */
   actions() {
     if (this.over) return [];
@@ -162,6 +171,7 @@ export class Duel {
       const effects = this.effects(s.hand[hand], 'onPlay');
       for (const lane of this.cards[s.hand[hand]].type === 'friend' ? this.openLanes() : [undefined]) for (const picks of ways(effects, lane)) out.push({ do: 'play', hand, lane, picks });
     }
+    if (this.canSteal()) out.push({ do: 'steal' });
     if (!this.powerBlocked()) for (const picks of ways(this.powers[s.power].effects)) out.push({ do: 'power', picks });
     if (this.canScoot()) s.lanes.forEach((f, from) => s.lanes.forEach((g, to) => { if (f && from !== to && (!g || from < to)) out.push({ do: 'scoot', from, to }); }));
     return out;
@@ -169,6 +179,8 @@ export class Duel {
   apply(a) {
     if (a.do === 'play') return this.play(a.hand, a);
     if (a.do === 'power') return this.usePower(a);
+    if (a.do === 'steal') return this.steal();
+    if (a.do === 'back') return this.takeBack();
     return a.do === 'scoot' ? this.scoot(a.from, a.to) : this.endTurn();
   }
 
@@ -216,7 +228,9 @@ export class Duel {
     const effects = this.effects(id, 'onPlay');
     const chosen = this.settle(effects, picks, { lane });       // before the friend stands there: "a friend" means another friend
     return this.record(() => {
-      s.stars -= c.cost;
+      const before = s.takes && !this.quiet ? clone(this.sides.map((x) => ({ ...x, undo: null }))) : null;
+      s.stars -= this.costOf(id);
+      s.played++;
       s.hand.splice(hand, 1);
       if (c.type === 'friend') {
         if (s.lanes[lane]) this.toBed({ side, lane });
@@ -227,6 +241,33 @@ export class Duel {
       if (c.type === 'gift') this.at(on).gifts.push(id);
       if (c.type === 'move') s.discard.push(id);
       this.run(effects, chosen);
+      s.undo = before;
+    });
+  }
+
+  /** Friend's rules: a card out of the other side's hand, nobody knows which. The thief's victim may then do the same, once. */
+  steal() {
+    if (!this.canSteal()) throw new Error('no stealing now');
+    const side = this.active, s = this.sides[side], other = this.sides[1 - side];
+    return this.record(() => {
+      const [id] = other.hand.splice(Math.floor(this.rng() * other.hand.length), 1);
+      s.steals--;
+      if (side === 1) other.steals++;
+      s.undo = null;
+      s.hand.push(id);
+      this.say('steal', { side, id });
+    });
+  }
+
+  /** Friend's rules: the last card goes back to the hand and the table is as it was before it. The decks are shuffled, so nobody has seen the next card. */
+  takeBack() {
+    if (!this.canTakeBack()) throw new Error('nothing to take back');
+    const side = this.active;
+    return this.record(() => {
+      this.sides = this.sides[side].undo;
+      this.sides[side].takes--;
+      for (const s of this.sides) this.shuffle(s.deck);
+      this.say('back', { side });
     });
   }
 
@@ -237,6 +278,7 @@ export class Duel {
     return this.record(() => {
       s.stars -= this.powerCost();
       s.powerUsed = true;
+      s.undo = null;
       this.say('power', { side: this.active, power: s.power });
       this.run(p.effects, chosen);
     });
@@ -248,6 +290,7 @@ export class Duel {
     if (!this.canScoot() || !s.lanes[from] || from === to || !(to in s.lanes)) throw new Error('no scoot now');
     return this.record(() => {
       s.scooted = true;
+      s.undo = null;
       KINDS.swap.run(this, null, [{ side: this.active, lane: from }, { side: this.active, lane: to }]);
     });
   }
@@ -258,11 +301,15 @@ export class Duel {
     return this.record(() => {
       const side = this.active, other = 1 - side;
       this.say('playtime', { side });
+      this.sides[side].undo = null;
+      let dodge = this.rules.dodge;
       for (const from of this.friends(side)) {
         const f = this.at(from);
         if (f.sleepy) { this.say('rest', { at: from }); continue; }
         const past = f.isNew && this.word(f, 'dash');                              // Zoomies: straight past everyone on arrival
-        this.bop(from, { side: other, lane: this.sides[other].lanes[from.lane] && !past ? from.lane : HERO });
+        const to = { side: other, lane: this.sides[other].lanes[from.lane] && !past ? from.lane : HERO };
+        if (dodge) { dodge = false; this.say('block', { from, at: to }); continue; }
+        this.bop(from, to);
         if (this.over) return;
       }
       for (const p of this.friends(side)) Object.assign(this.at(p), { isNew: false, sleepy: false, turnPower: 0 });
@@ -277,13 +324,24 @@ export class Duel {
     s.turn++;
     s.stars = s.starsMax = Math.min(this.rules.stars, this.rules.firstStars + s.turn - 1 + (side === 1 && s.turn === 1 ? this.rules.lateStar : 0));
     s.powerUsed = s.scooted = false;
+    s.played = 0;
+    if (side === 0) this.loud = null;
     this.say('turn', { side });
     if (side === 0 && this.bedtime()) return;
+    this.twist(side);
     this.draw(side, this.rules.draw);
     for (const p of this.friends(side)) {
       const effects = this.effects(this.at(p).id, 'startTurn');
       if (effects.length) this.run(effects, this.settle(effects, {}, { auto: true }));
     }
+  }
+
+  /** What a Friend's rule does at the start of a turn. A player thinking ahead (quiet) can't know it. */
+  twist(side) {
+    if (this.quiet) return;
+    if (side === 0 && this.rules.loud) { this.loud = Math.floor(this.rng() * this.rules.lanes); this.say('loud', { lane: this.loud }); }
+    const pair = this.rules.mix ? this.shuffle(this.friends(side)).slice(0, 2) : [];
+    if (pair.length === 2) KINDS.swap.run(this, { rule: true }, pair);
   }
 
   /** Sudden Death (rule `bedtime`): from that round on both heroes lose 1 Heart, the next round 2, then 3… True when that ends the duel. */

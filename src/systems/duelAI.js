@@ -16,8 +16,9 @@ function score(duel, side) {
 
 /** The next move for the active side: something duel.apply() takes ({ do: 'end' } when nothing helps). */
 export function chooseMove(duel, level, rng = Math.random) {
-  const side = duel.active, end = { do: 'end' };
-  if (rng() < level.slip) {
+  const side = duel.active, end = { do: 'end' }, retake = side === 1 && duel.sides[1].takes > 0 && duel.sides[1].turn > 1;       // "Take two": he bungles one card, once, and takes it back
+  if (retake && duel.canTakeBack()) return { do: 'back' };
+  if (retake || rng() < level.slip) {
     const any = duel.actions().filter((a) => a.do === 'play');
     return any[Math.floor(rng() * any.length)] || end;
   }

@@ -13,7 +13,7 @@ import { prizes } from '../systems/prizes.js';
 import { VISITORS } from '../data/visitors.js';
 import { NEEDS } from '../data/needs.js';
 import { LEVELS, TEST_DUEL, TALK, CHEER, MENU, MATS } from '../data/duels.js';
-import { FOES, LESSON, foeName } from '../data/duelFoes.js';
+import { FOES, LESSON, foeName, stepName } from '../data/duelFoes.js';
 import { BANTER } from '../data/banter.js';
 import { bigNumbers, cardHtml, holdToSee } from './cardView.js';
 import { openPick } from './cardPick.js';
@@ -87,11 +87,12 @@ function prizeRow(id, step) {
 
 /** Before a battle: resolves with the step to play, or null. */
 async function beforePage(t, id, step) {
-  const v = VISITORS[id], line = banter(id, 'start');
+  const v = VISITORS[id], line = banter(id, 'start'), steps = battles.steps(id);
   const html = () => {
     const { low, bonus } = battles.care(), { cards, lent } = decks.forBattle();
-    return `${says(headOf(v.head, 'happy'), v.name, line)}
-      <h3>${MENU.level}</h3><div class="steps">${battles.steps(id).map((s) => button('step', `${'★'.repeat(s.i + 1)}<b>${LEVELS[s.level].label}</b>`, { v: s.i, cls: `${s.i === step ? 'on' : ''}${s.open ? '' : ' locked'}`, note: s.open ? `${s.hearts} 💗${s.beaten ? ' ✓' : ''}` : `🔒 ${MENU.stepLocked}` })).join('')}</div>
+    return `${says(headOf(v.head, 'happy'), v.name, steps[step].rule?.say || line)}
+      <h3>${MENU.level}</h3><div class="steps four">${battles.steps(id).map((s) => button('step', `${'★'.repeat(s.i + 1)}<b>${stepName(s.i)}</b>`, { v: s.i, cls: `${s.i === step ? 'on' : ''}${s.open ? '' : ' locked'}`, note: s.open ? `${s.hearts} 💗${s.beaten ? ' ✓' : ''}` : '🔒' })).join('')}</div>${steps.some((s) => !s.open) ? `<p class="matnote">🔒 ${MENU.stepLocked}</p>` : ''}
+      ${steps[step].rule ? `<p class="care good"><b>${steps[step].rule.icon} ${steps[step].rule.name}</b> (${MENU.rule}): ${steps[step].rule.text}</p>` : ''}
       ${prizeRow(id, step)}
       <h3>${MENU.deck}</h3><div class="steps">${Array.from({ length: DECK_SLOTS }, (_, i) => button('deck', `<b>Deck ${i + 1}</b>`, { v: i, cls: i === state.cards.deck ? 'on' : '', note: MENU.deckNote(decks.list(i).length, decks.slot(i).auto, decks.forBattle(i).lent) })).join('')}</div>
       ${deckFan(cards)}${lent ? `<p class="matnote">${lent} lent by Daddy until Lara has ten of her own.</p>` : ''}
@@ -136,14 +137,14 @@ async function afterPage(t, { name, head, line = null, r, pay, next = null, note
 
 export async function openBattle(id) {
   const v = VISITORS[id], { pal } = FOES[id], name = foeName(id), t = openTable(battles.mat()), reached = [];
-  const steps = () => battles.steps(id), level = (s) => LEVELS[steps()[s].level].label;
+  const steps = () => battles.steps(id), level = (s) => stepName(s);
   let step = steps().filter((s) => s.open).at(-1).i, then = 'change';
   while (then) {
     if (then === 'change') { step = await beforePage(t, id, step); if (step === null) break; }
-    const { level: lv, hearts } = steps()[step];
+    const { level: lv, hearts, cards, rule } = steps()[step];
     const r = await playDuel(t.el, {
       me: { cards: decks.forBattle().cards, power: battles.hero(), hearts: battles.hearts() + battles.care().bonus },
-      foe: { ...FOES[id], name, img: headOf(v.head), level: lv, hearts }, voice: id, head: v.head, pal: pal && { voice: pal, name: VISITORS[pal].name, head: VISITORS[pal].head } });
+      foe: { ...FOES[id], cards, name, img: headOf(v.head), level: lv, hearts }, rule, voice: id, head: v.head, pal: pal && { voice: pal, name: VISITORS[pal].name, head: VISITORS[pal].head } });
     if (!r) break;
     const pay = battles.finish(id, step, r.won), more = pay.step && step + 1 < steps().length;
     reached.push(...pay.scenes);

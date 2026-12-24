@@ -14,7 +14,7 @@ import { makeTalk } from './duelTalk.js';
 import { playMoment, sayLine, warmMoments } from './cardMoment.js';
 import { MOMENTS, BLOCK_MOMENT } from '../data/cardMoments.js';
 
-const STEP = { turn: 420, playtime: 320, bop: 400, block: 420, nap: 280, play: 620, power: 380, heal: 360, boost: 360, sleepy: 380, swap: 420, bedtime: 900, over: 500 };   // ms each step stays on screen (the others: 0)
+const STEP = { turn: 420, playtime: 320, bop: 400, block: 420, nap: 280, play: 620, power: 380, heal: 360, boost: 360, sleepy: 380, swap: 420, bedtime: 900, over: 500, loud: 700, steal: 1300, back: 1000 };   // ms each step stays on screen (the others: 0)
 const FAN = 4;      // from this many cards the hand overlaps: the numbers move to the part that shows
 const key = (p) => `${p.side}-${p.lane}`;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -24,9 +24,9 @@ const MARK = new RegExp(Object.keys(MARKS).join('|'), 'g');
 export const signs = (html) => html.replace(MARK, (m) => pic(MARKS[m]));
 const wordName = (w) => WORDS[w]?.name || w;
 
-/** Play one duel inside el (the .duel layer). me = { cards, power, hearts }, foe = { name, img, cards, power, hearts, level }, voice / head / pal / lesson: see
+/** Play one duel inside el (the .duel layer). me = { cards, power, hearts }, foe = { name, img, cards, power, hearts, level }, rule = a Friend's rule (data/friendRules.js), voice / head / pal / lesson: see
  *  ui/duelTalk.js. Resolves { won, hearts: [Lara, foe] }, or null when Daddy leaves. */
-export function playDuel(el, { me, foe, voice = null, head = null, pal = null, lesson = null }) {
+export function playDuel(el, { me, foe, rule = null, voice = null, head = null, pal = null, lesson = null }) {
   let finish;
   const result = new Promise((r) => { finish = r; });
   const taps = new AbortController();
@@ -35,16 +35,18 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
   let sel = null;      // what Daddy is doing: { hand }, { power } or { scoot: lane }, plus lane, picks and ask (the choice being made)
   let hint = null;     // the move the Hint button suggests, until something is played
   let info = null;     // a card on the table he is reading
+  let reading = false; // … or the Friend's rule
   let marked = null;   // choosing the first hand: the cards to swap (null = the battle is on)
   let nudge = null;    // the hand card the lesson points at on turn 1
   const end = (r) => { closed = true; taps.abort(); finish(r); };
 
-  const duel = new Duel({ cards: CARDS, words: WORDS, powers: POWERS, rules: RULES, sides: [{ name: 'Lara', ...me }, foe] });
+  const ruleText = rule && `<b>${rule.icon} ${rule.name}.</b> ${rule.text}`;
+  const duel = new Duel({ cards: CARDS, words: WORDS, powers: POWERS, rules: { ...RULES, ...rule?.rules }, sides: [{ name: 'Lara', ...me }, foe] });
   const talk = makeTalk(el, { voice, name: foe.name, head, pal, lesson, redraw: () => { if (!closed) draw(); } });
   el.classList.remove('late');
   el.innerHTML = `
     <header><div class="du-hero" data-spot="1-${HERO}"></div><span class="du-foe"></span><button class="du-hint" data-hint>${pic('hint')} Hint</button><button class="x" data-x aria-label="Run along">✕</button></header>
-    <div class="du-board">${[1, 0].map((s) => `<div class="du-row s${s}">${Array.from({ length: RULES.lanes }, (_, l) => `<div class="du-lane" data-spot="${s}-${l}"><div class="du-in"></div></div>`).join('')}</div>`).join('<p class="du-mid"></p>')}</div>
+    <div class="du-board">${[1, 0].map((s) => `<div class="du-row s${s}">${Array.from({ length: RULES.lanes }, (_, l) => `<div class="du-lane" data-spot="${s}-${l}"><div class="du-in"></div></div>`).join('')}</div>`).join(`<div class="du-midrow${rule ? ' ruled' : ''}">${rule ? `<button class="du-rule" data-rule aria-label="${rule.name}">${rule.icon}</button>` : ''}<p class="du-mid"></p><button class="du-trick" data-trick hidden></button></div>`)}</div>
     <div class="du-me"><div class="du-hero" data-spot="0-${HERO}"></div><div class="du-stars"></div><button class="du-power" data-power></button><button class="du-end" data-end></button></div>
     <p class="du-info"></p><div class="du-hand"></div>`;
   warmMoments([...me.cards, ...foe.cards]);
@@ -67,8 +69,12 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
     if (face.getAttribute('src') !== look) face.src = look;          // only the picture, so a floating number keeps floating
     put(spotEl({ side: 0, lane: HERO }), heroHtml(me, 'cards/art_lara_hero'));
     put($('.du-foe'), `<b>${them.name}</b><small>${them.hand.length} cards in hand</small>`);
-    put($('.du-mid'), marked || !me.turn ? TALK.firstHand : `${TALK.turn(view.active === 0 ? me.name : them.name)} · ${TALK.round(Math.max(1, me.turn), RULES.bedtime)}`);
-    view.sides.forEach((s, side) => s.lanes.forEach((f, lane) => put(spotEl({ side, lane }).firstChild, f ? friendHtml(f) : '')));
+    view.sides.forEach((s, side) => s.lanes.forEach((f, lane) => { const n = spotEl({ side, lane }); put(n.firstChild, f ? friendHtml(f) : ''); n.classList.toggle('loud', view.loud === lane); }));
+    const trick = !mine ? null : duel.canTakeBack() ? 'back' : duel.canSteal() ? 'steal' : null;
+    const turn = TALK.turn(view.active === 0 ? me.name : them.name), round = (rule ? TALK.roundShort : TALK.round)(Math.max(1, me.turn), RULES.bedtime);      // a rule's sign and button need room beside it
+    put($('.du-mid'), marked || !me.turn ? TALK.firstHand : trick ? round : `${turn} · ${round}`);
+    $('.du-trick').hidden = !trick;
+    if (trick) put($('.du-trick'), `${rule.icon} ${TALK.trick[trick]}`);
     put($('.du-stars'), Array.from({ length: Math.max(RULES.stars, me.stars) }, (_, i) => (i < me.stars ? pic('star') : pic('starEmpty', i < me.starsMax ? '' : 'later'))).join(''));
     const p = POWERS[me.power];
     put($('.du-power'), `<img src="${url(p.img)}" alt=""><span>${p.name}<small>${me.cost} ★</small></span>`);
@@ -78,7 +84,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
     $('.du-end').disabled = !mine && !choosing;
     $('.du-hint').disabled = !mine;
     $('.du-end').classList.toggle('glow', mine && (hint?.do === 'end' || !duel.playable().length));
-    put(cards, me.hand.map((id, i) => `<div class="du-card" data-hand="${i}">${cardHtml(id, { mini: true })}</div>`).join(''));
+    put(cards, me.hand.map((id, i) => `<div class="du-card" data-hand="${i}">${cardHtml(id, { mini: true, cost: view.active === 0 ? duel.costOf(id) : null })}</div>`).join(''));
     cards.style.setProperty('--n', Math.max(2, me.hand.length));
     cards.classList.toggle('fan', me.hand.length >= FAN);
     el.querySelectorAll('.du-card').forEach((c, i) => { c.classList.toggle('sel', sel?.hand === i); c.classList.toggle('off', !choosing && (!mine || !!duel.blocked(i))); c.classList.toggle('away', !!marked?.has(i)); c.classList.toggle('hinted', mine && !sel && nudge === i); });
@@ -90,7 +96,8 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
   const says = (id) => { const c = CARDS[id]; return `<b>${c.name}</b> ${(c.keywords || []).map((k) => `<b>${wordName(k)}</b> (${WORDS[k].says}). `).join('')}${c.text}`; };
   function infoHtml(mine) {
     if (leaving) return `<em>${TALK.leave}</em>`;
-    if (marked) return `<em>${teach ? TALK.firstHow : TALK.firstAsk}</em>`;
+    if (marked) return `${ruleText ? `${ruleText} ` : ''}<em>${teach && !rule ? TALK.firstHow : TALK.firstAsk}</em>`;
+    if (reading) return ruleText;
     if (talk.tip && mine) return `<span class="du-tip"><img src="${url(foe.img)}" alt=""><span>${talk.tip}</span></span>`;
     if (hint?.do === 'end') return `<em>${TALK.hintEnd}</em>`;
     if (sel?.scoot !== undefined) return `${hint ? '' : says(view.sides[0].lanes[sel.scoot].id)} <em>${TALK.scoot}</em>`;
@@ -99,7 +106,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
     if (sel?.power) return `<b>${POWERS[view.sides[0].power].name}</b> ${POWERS[view.sides[0].power].text}`;
     if (sel) {
       const id = duel.sides[0].hand[sel.hand], why = duel.blocked(sel.hand);
-      const tip = why === 'stars' ? TALK.needs(CARDS[id].cost) : why === 'target' ? TALK.noTarget : CARDS[id].type === 'friend' ? (duel.emptyLanes().length ? TALK.pickLane : TALK.makeRoom) : glowing().length ? TALK.pickGlow : TALK.tapAgain;
+      const tip = why === 'stars' ? TALK.needs(duel.costOf(id)) : why === 'target' ? noTarget(effects()) : CARDS[id].type === 'friend' ? (duel.emptyLanes().length ? TALK.pickLane : TALK.makeRoom) : glowing().length ? TALK.pickGlow : TALK.tapAgain;
       return `${says(id)} <em>${tip}</em>`;
     }
     if (view.active === 1) return TALK.foeTurn(foe.name);
@@ -108,6 +115,8 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
 
   // ---- choosing ----
   const effects = () => (sel.power ? POWERS[duel.sides[0].power].effects : duel.effects(duel.sides[0].hand[sel.hand], 'onPlay'));
+  /** Why nobody can be chosen: nobody needs it, or a Friend's rule forbids healing. */
+  const noTarget = (list) => (rule?.rules.noHeal && list.every((e) => e.kind === 'heal') ? `${rule.icon} ${rule.name}!` : TALK.noTarget);
   const isFriend = () => sel.hand !== undefined && CARDS[duel.sides[0].hand[sel.hand]].type === 'friend';
   /** The spots that glow: the choice being made, else the free lanes for a friend. */
   function glowing() {
@@ -125,8 +134,11 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
   }
   function giveHint() {
     const move = chooseMove(duel, LEVELS.tricky);
+    if (move.do === 'steal') return useTrick();                  // nothing to think about
     choose(move.do === 'play' ? { hand: move.hand } : move.do === 'power' ? { power: true } : move.do === 'scoot' ? { scoot: move.from } : null, move);
   }
+  /** The one-time move of a Friend's rule: take the last card back, or steal one. */
+  function useTrick() { sel = info = hint = null; reading = false; act(duel.canTakeBack() ? duel.takeBack() : duel.steal()); }
   /** Go on to the next open choice, or play when everything is chosen. */
   function advance() {
     sel.ask = duel.asks(effects(), sel.lane).find((c) => (sel.picks[c.target] ||= []).length < c.count) || null;
@@ -136,7 +148,7 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
     act(power ? duel.usePower({ picks }) : duel.play(hand, { lane, picks }), () => lane !== undefined && talk.placed());
   }
   function choose(next, tip = null) {
-    info = null; hint = tip;
+    info = null; reading = false; hint = tip;
     sel = next && { ...next, picks: {} };
     // A move, gift or power with something to choose asks straight away; one without a choice waits for a second tap (so nothing is played by accident).
     if (sel && sel.scoot === undefined && !(sel.hand !== undefined && duel.blocked(sel.hand)) && !isFriend()) sel.ask = duel.asks(effects())[0] || null;
@@ -230,7 +242,10 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
       if (e.type === 'nap') floatText(e.at, TALK.knockedOut, 'minus');
       if (e.type === 'play' && e.side === 1) put($('.du-info'), `${TALK.foePlays(foe.name)} ${says(e.id)}`);
       if (e.type === 'power' && e.side === 1) put($('.du-info'), TALK.foePower(foe.name, POWERS[e.power].name));
-      if (e.type === 'swap' && e.view.active === 1 && e.a.side === 1) put($('.du-info'), TALK.foeScoots(foe.name));
+      if (e.type === 'swap') { if (e.rule) put($('.du-info'), `${rule.icon} ${rule.name}!`); else if (e.view.active === 1 && e.a.side === 1) put($('.du-info'), TALK.foeScoots(foe.name)); }
+      if (e.type === 'loud') { for (const side of [0, 1]) bump({ side, lane: e.lane }, 'hit'); put($('.du-info'), `<em>${rule.icon} ${TALK.loud}</em>`); }
+      if (e.type === 'steal') put($('.du-info'), `<em>${rule.icon} ${TALK.stole(e.side ? foe.name : 'Lara', CARDS[e.id].name)}</em>`);
+      if (e.type === 'back') put($('.du-info'), `<em>${rule.icon} ${TALK.tookBack(e.side ? foe.name : 'Lara')}</em>`);
       if (e.type === 'playtime') put($('.du-info'), `<em>${TALK.fight}</em>`);
       if (STEP[e.type]) await wait(STEP[e.type]);
     }
@@ -250,12 +265,14 @@ export function playDuel(el, { me, foe, voice = null, head = null, pal = null, l
     if (busy || duel.over || duel.active !== 0) return;
     if (marked) return hit('[data-end]') ? begin([...marked]) : hit('[data-hand]') ? mark(+hit('[data-hand]').dataset.hand) : undefined;
     if (hit('[data-hint]')) return giveHint();
-    if (hit('[data-end]')) { sel = info = hint = null; talk.quiet(); return act(duel.endTurn()); }
+    if (hit('[data-trick]')) return useTrick();
+    if (hit('[data-rule]')) { const read = !reading; choose(null); reading = read; return draw(); }
+    if (hit('[data-end]')) { sel = info = hint = null; reading = false; talk.quiet(); return act(duel.endTurn()); }
     if (hit('[data-power]')) {
       const why = duel.powerBlocked();
       if (!why) return choose(sel?.power ? null : { power: true });
       choose(null);
-      return put($('.du-info'), why === 'used' ? TALK.used : why === 'stars' ? TALK.needs(duel.powerCost()) : `${POWERS[duel.sides[0].power].text} ${TALK.noTarget}`);
+      return put($('.du-info'), why === 'used' ? TALK.used : why === 'stars' ? TALK.needs(duel.powerCost()) : `${POWERS[duel.sides[0].power].text} ${noTarget(POWERS[duel.sides[0].power].effects)}`);
     }
     if (hit('[data-hand]')) {
       const hand = +hit('[data-hand]').dataset.hand;
