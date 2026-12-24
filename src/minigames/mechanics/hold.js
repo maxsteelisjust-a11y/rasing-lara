@@ -2,14 +2,17 @@
 // and "Let go!" shows. Held too long, the gauge sinks back and rises again, so it never fails. Rated by how far from the zone's middle it was let go
 // (RATING.share).
 // Step: count (tries), fillMs (time to fill), zone [from, to], img (thing being filled / sprayed),
-// spray: 'water' | 'milk' = a stream while holding, from [x, y] (area shares), washes: true = each try rinses off a
+// spray: 'water' | 'milk' | 'batter' = a stream while holding, from [x, y] (area shares), washes: true = each try rinses off a
 // share of the foam the last step left on the stage, gauge = the gauge's height (0 top .. 1 bottom of the area),
 // onLara: true = Lara stays centre stage and keeps still. tool = picture the stream comes out of (the shower nozzle),
 // held at `from`; steam: true = steam wisps rise from the thing while Daddy holds (simmering, baking); wriggle: true =
-// the thing squirms until a finger holds it still.
+// the thing squirms until a finger holds it still. What Daddy sees change (food.js; share = how far the step is): raw = [from, to] it cooks from pale to done,
+// tin = batter in the cake tin, boil: true = the pot rattles and froths over when held too long, pours = [x, y] of the picture where the milk splashes.
+// Lara: she sniffs at the steam; comes: true = she runs nearer while Daddy calls; waits: true = she can hardly sit still.
 import { rate } from '../rating.js';
 import { LOOK } from '../look.js';
 import { popText } from '../feedback.js';
+import { Raw, Tin } from '../food.js';
 
 const rect = (b) => ({ x: b.x, y: b.y, w: b.width, h: b.height });
 const NOZZLE_HEAD = [0.66, 0.2];   // where the spray face is in the nozzle picture (it is turned so the face points down-left)
@@ -31,7 +34,8 @@ export class Hold {
     this.v = 0;
     this.dir = 1;
     this.holding = false;
-    this.holdsLara = !!step.onLara;   // rinsing her: she keeps still so the foam stays on her
+    this.holdsLara = !!step.washes;   // rinsing her: she keeps still so the foam stays on her
+    if (step.comes) mg.her?.come(0);
     const beside = mg.her?.corner, gy = step.gauge ?? 0.86;
     this.frame = sc.add.image(a.x + (beside ? BESIDE.x - 0.5 : 0) * a.s, a.y + a.s * (gy - 0.5), 'ui/mg_gauge_power').setDepth(9);
     this.frame.setScale((a.s * (beside ? BESIDE.w : WIDE)) / this.frame.width);
@@ -44,6 +48,11 @@ export class Hold {
       const at = mg.at(...(step.at || [0.5, 0.38]));
       this.thing = sc.add.image(at.x, at.y, step.img).setDepth(5);
       this.thing.setScale((a.s * (step.size ?? 0.3)) / Math.max(this.thing.width, this.thing.height));
+      this.food = step.tin ? new Tin(sc, this.thing, step.tin) : step.raw ? new Raw(sc, this.thing, step.raw) : null;
+      this.shown = 0;
+      const drops = step.boil ? { x: 0, y: -0.32, look: 'mg-bubble', size: 0.55 } : step.pours && { x: step.pours[0] - 0.5, y: step.pours[1] - 0.5, look: 'mg-drop', size: 0.42 };
+      if (drops) this.drops = sc.add.particles(at.x + drops.x * this.thing.displayWidth, at.y + drops.y * this.thing.displayHeight, drops.look, { speedX: { min: -120, max: 120 }, speedY: { min: -190, max: -80 }, gravityY: 620, lifespan: 520,
+        scale: { start: drops.size, end: drops.size * 0.4 }, alpha: { start: 1, end: 0.2 }, frequency: 70, emitting: false, tint: 0xffffff, tintFill: !!step.pours }).setDepth(6);
       if (step.wriggle) this.squirm = sc.tweens.add({ targets: this.thing, angle: { from: -11, to: 11 }, x: { from: at.x - 9, to: at.x + 9 }, duration: 130, yoyo: true, repeat: -1 });
     }
     if (step.spray) {
@@ -55,10 +64,26 @@ export class Hold {
       this.spray = sc.add.particles(from.x, from.y, 'mg-drop', {
         speedX: { min: -260, max: -140 }, speedY: { min: 120, max: 260 }, gravityY: 500, lifespan: 900,
         scale: { start: 0.7, end: 0.3 }, alpha: { start: 0.9, end: 0 }, frequency: 25, emitting: false,
-        tint: step.spray === 'milk' ? 0xffffff : 0xbfe6ff,
+        tint: { milk: 0xffffff, batter: 0xf2a94f }[step.spray] ?? 0xbfe6ff, tintFill: step.spray !== 'water',
       }).setDepth(7);
     }
     this.draw();
+  }
+
+  /** How far the food is while this try goes on, and how much too long it has been held (0..1). */
+  get cooked() { return Math.min(1, (this.n + (this.holding ? Math.min(1, this.v / ((this.zone[0] + this.zone[1]) / 2)) : 0)) / this.count); }
+  get burn() { return this.holding ? Math.min(1, Math.max(0, (this.v - this.zone[1]) / (1 - this.zone[1]))) : 0; }
+
+  /** What the holding does to the food and to Lara. */
+  live(dt) {
+    const { step, thing } = this, her = this.mg.her;
+    if (this.food) { this.shown += (this.cooked - this.shown) * Math.min(1, dt / 110); this.scorched = (this.scorched || 0) + (this.burn * 0.6 - (this.scorched || 0)) * Math.min(1, dt / 160); this.food.set(this.shown, this.scorched); }
+    if (step.boil && this.holding) thing.setAngle(Math.sin(this.clock / 34) * this.v * 2.4);
+    if (this.drops) this.drops.emitting = this.holding && (!!step.pours || this.burn > 0);
+    if (step.pours) thing.setAngle(this.holding ? -this.v * 5 : 0);
+    if (!her) return;
+    if (step.comes && this.holding) her.come(Math.min(1, this.v / this.zone[1]));
+    her.tremble = this.holding ? (step.waits ? this.v * 1.7 : step.washes ? 0.5 : 0) : 0;
   }
 
   get inZone() { return this.holding && this.v >= this.zone[0] && this.v <= this.zone[1]; }
@@ -82,6 +107,9 @@ export class Hold {
   down() {
     if (this.over || this.holding) return;
     this.holding = true;
+    if (this.step.steam) { this.mg.her?.feel('sniff'); this.mg.her?.watch(this.thing); }
+    if (this.step.waits) this.mg.her?.emote('…');
+    if (this.step.washes) this.mg.her?.emote('!');
     this.squirm?.pause();
     this.thing?.setAngle(0);
     this.v = 0;
@@ -102,6 +130,7 @@ export class Hold {
   focus() { const b = this.box; return { x: b.x + b.w * this.v, y: b.y + b.h / 2 }; }
 
   update(dt) {
+    this.live(dt);
     if (!this.holding) return;
     this.clock += dt;
     this.v += (this.dir * dt) / this.fillMs;
@@ -116,6 +145,8 @@ export class Hold {
     this.squirm?.resume();
     this.spray?.stop();
     this.steamTimer?.remove();
+    if (this.step.steam) { this.mg.her?.feel(null); this.mg.her?.watch(null); }
+    if (this.step.boil) this.thing.setAngle(0);
     if (this.tool) { this.mg.scene.tweens.killTweensOf(this.tool); this.tool.setAngle(NOZZLE_ANGLE); }
     const [z0, z1] = this.zone, mid = (z0 + z1) / 2, half = (z1 - z0) / 2;
     const off = Math.abs(this.v - mid) / half;
@@ -131,8 +162,13 @@ export class Hold {
     else this.mg.scene.time.delayedCall(250, () => { if (!this.holding) { this.v = 0; this.draw(); } });
   }
 
+  /** The gauge and the shower go, the food stays on the table for a moment. */
+  rest() { this.food?.set(1); for (const o of [this.frame, this.g, this.cue, this.tool]) o?.setVisible(false); }
+
   destroy() {
     this.timer?.remove();
+    this.food?.destroy();
+    this.drops?.destroy();
     this.steamTimer?.remove();
     this.squirm?.remove();
     for (const o of [this.frame, this.g, this.cue, this.thing, this.spray, this.tool]) o?.destroy();

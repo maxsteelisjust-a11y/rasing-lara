@@ -12,6 +12,7 @@ import manifest from '../assets/manifest.js';
 import { RING, ringAround, startSize, closingSize, keepClear } from '../src/minigames/ringPlan.js';
 import { visibleArcs } from '../src/minigames/look.js';
 import { StageLara } from '../src/minigames/stageLara.js';
+import { FUN, SURPRISES, SNEEZE_BITS } from '../src/data/surprises.js';
 import { help } from '../src/systems/help.js';
 import { state } from '../src/core/state.js';
 
@@ -51,6 +52,8 @@ const circle = (c, r) => Array.from({ length: 90 }, (_, i) => ({ x: c.x + Math.c
 
 for (const [id, def] of Object.entries(games)) {
   if (def.stage?.back) size(def.stage.back);
+  if (def.dish) size(def.dish);
+  if (def.fun) { ok(FUN[def.fun] && SNEEZE_BITS[def.fun], `${id}: its surprises exist`); for (const k of FUN[def.fun]) ok(def.steps.some((s) => (SURPRISES[k].after || SURPRISES[k].on).includes(s.mechanic)), `${id}: ${k} fits one of its steps`); }
   def.steps.forEach((step, i) => {
     const name = `${id} step ${i + 1}`, her = lara(def.stage?.lara, step), face = her?.face();
     if (step.mechanic === 'ring') {
@@ -83,7 +86,10 @@ for (const [id, def] of Object.entries(games)) {
       }
     }
     if (step.mechanic === 'hold') { const [a, b] = step.zone; ok(a > 0 && a < b && b < 1, `${name}: the zone is on the gauge`); }
-    for (const k of ['img', 'imgDone', 'tool']) if (step[k]?.includes('/')) size(step[k]);
+    for (const k of [step.img, step.imgDone, step.tool, step.onto?.img, step.onto?.done, ...(step.mix?.lumps || [])]) if (typeof k === 'string' && k.includes('/')) size(k);
+    ok(!step.act || ['spin', 'hop', 'serve', 'toss', 'leap'].includes(step.act), `${name}: a known act`);
+    ok(!step.raw || step.raw[0] >= step.raw[1], `${name}: food cooks, it never gets raw again`);
+    if (step.onto) { const c = at(...step.at), R = ringAround((step.imgSize * area.s) / 2), d = at(...step.onto.at); ok(d.y - (step.onto.size * area.s) / 2 > c.y + R - 40 && d.y + (step.onto.size * area.s) / 2 < win.y + win.h + 1, `${name}: the dish stands under the ring, in the window`); }
   });
 }
 for (const [pose, spots] of Object.entries(SPOTS)) { ok(POSES[pose], `SPOTS.${pose} is a pose`); for (const s of Object.values(spots)) ok(s.length === 3 && s.every((n) => n > 0 && n < 1), `SPOTS.${pose} are shares`); }

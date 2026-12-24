@@ -1,10 +1,11 @@
 // Circle stir: draw circles round the bowl at a steady speed; the one spoon follows the finger. The speed guide is the big arc round the bowl: blue = too
 // slow, pink = good (gold while Daddy is in it), orange = too fast, with a marker for the speed right now. Each full circle is rated by how close its
 // speed was to the middle of the good band; going much too fast spills a little and costs a tier.
-// Step: turns (circles to stir), speed = [slow, fast] good band in circles per second, img = the bowl.
+// Step: turns (circles to stir), speed = [slow, fast] good band in circles per second, img = the bowl, mix = how the batter changes (food.js Mix).
 import { rate } from '../rating.js';
 import { LOOK } from '../look.js';
 import { text, popText } from '../feedback.js';
+import { Mix } from '../food.js';
 
 const TAU = Math.PI * 2;
 const ARC = { from: 155, sweep: 230, r: 1.34 };                    // the speed guide: degrees, clockwise, open at the bottom; r = share of the stir circle
@@ -34,6 +35,7 @@ export class Stir {
     for (let i = 0; i < 3; i++) for (const [w, c] of [[9, 0xe2b98a], [4, 0xffffff]]) {
       this.swirl.lineStyle(w, c, 0.9).beginPath(); this.swirl.arc(0, 0, this.batter.rx * (0.3 + i * 0.25), i * 2, i * 2 + 2.6); this.swirl.strokePath();
     }
+    this.food = step.mix ? new Mix(sc, this.batter, this.pool, step.mix) : null;
     this.dent = sc.add.ellipse(0, 0, s * 0.12, s * 0.035, 0xd9ab78, 0.9).setDepth(7);
     this.spoon = sc.add.image(0, 0, 'ui/mg_spoon').setDepth(8);
     const cut = this.spoon.height * SPOON.dip;                       // the head's tip is in the batter, so it is left out
@@ -67,6 +69,7 @@ export class Stir {
     const x = b.x + (dx / d) * b.rx * 0.78, y = b.y + (dy / d) * b.ry * 0.6;
     this.spoon.setPosition(x, y).setAngle(180 + (dx / d) * SPOON.lean);
     this.dent.setPosition(x, y + 2);
+    this.mg.her?.watch(this.since ? { x, y } : null);
   }
 
   /** Where praise must not land: the bowl, the guide round it and the word above. */
@@ -116,7 +119,9 @@ export class Stir {
     this.acc += Math.abs(da);
     this.recent.push({ t: now, da: Math.abs(da) });
     this.swirl.rotation += da;
-    this.mg.progress((this.done + Math.min(1, this.acc / TAU)) / this.turns);
+    const share = (this.done + Math.min(1, this.acc / TAU)) / this.turns;
+    this.food?.turn(da, share);
+    this.mg.progress(share);
     if (this.speed > this.fast * 1.35) this.spill(p);
     if (this.acc >= TAU * 0.96) this.turn(now);   // a touch forgiving: a circle needn't close exactly
   }
@@ -150,8 +155,12 @@ export class Stir {
     this.drawMeter();
   }
 
+  /** The bowl stays on the table for a moment, without the guide. */
+  rest() { for (const o of [this.meter, this.marker, ...this.words]) o.setVisible(false); }
+
   destroy() {
     this.timer?.remove();
+    this.food?.destroy();
     for (const o of [this.bowl, this.pool, this.dent, this.spoon, this.meter, this.marker, ...this.words]) o.destroy();
   }
 }

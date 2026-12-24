@@ -14,11 +14,13 @@ import { makeMinigameTextures, ghostHand } from './stage.js';
 import { StageGuest, stagePicture } from './stageGuest.js';
 import { StageLara } from './stageLara.js';
 import { StageMeter } from './stageMeter.js';
+import { StageSurprise } from './surprise.js';
 import { StageWindow } from './stageWindow.js';
 import { MECHANICS } from './mechanics/index.js';
 import { help } from '../systems/help.js';
 
 const TIP_MS = 3500, QUICK_TIP_MS = 1900;
+const PAUSE_MS = 950, FADE_MS = 220;   // between two steps (what was made stays on the table so long), and how fast one step melts into the next
 let game = null;
 export function initMinigames(g) { game = g; }
 let coming = false;   // its pictures are still loading
@@ -35,12 +37,12 @@ export function startMinigame(def, opts = {}) {
 
 /** Every picture a minigame uses (its steps, props and stage). */
 function imagesOf(def, guest) {
-  const out = [...(def.images || []), ...[def.stage?.picture, def.stage?.back].filter(Boolean), ...StageGuest.images(guest)];
+  const out = [...(def.images || []), ...(def.dish ? [def.dish] : []), ...StageSurprise.images(def.fun), ...[def.stage?.picture, def.stage?.back].filter(Boolean), ...StageGuest.images(guest)];
   for (const s of def.steps) {
     out.push(...(MECHANICS[s.mechanic]?.images || []));
     out.push(...(s.odd || []));
-    for (const k of ['img', 'imgDone', 'icon', 'on', 'tool']) if (typeof s[k] === 'string' && s[k].includes('/')) out.push(s[k]);
-    if (s.steam) out.push('fx/steam');
+    for (const k of [s.img, s.imgDone, s.icon, s.on, s.tool, s.onto?.img, s.onto?.done, ...(s.mix?.lumps || [])]) if (typeof k === 'string' && k.includes('/')) out.push(k);
+    if (s.steam || s.act === 'serve' || def.dish) out.push('fx/steam');
   }
   return out;
 }
@@ -90,6 +92,7 @@ export class MinigameScene extends Phaser.Scene {
     this.makeButtons(a.y + s / 2 + 106);
     this.fb = new Feedback(this);
     this.api = this.makeApi();
+    this.surprise = new StageSurprise(this, this.def.fun, this.def.steps, this.opts.surprise);
 
     this.input.on('pointerdown', (p, over) => this.down(p, over));
     this.input.on('pointermove', (p) => { if (p.isDown && this.mech) { this.touch = { x: p.x, y: p.y }; this.fb.trail(p); this.mech.move?.(p); } });
@@ -151,6 +154,7 @@ export class MinigameScene extends Phaser.Scene {
     if (this.index >= this.def.steps.length) { this.finish(); return; }
     const step = this.def.steps[this.index], move = step.mechanic, card = help.wants(move) && !this.taught.has(move);
     if (card) { this.taught.add(move); help.shown(move); }
+    if (card) this.clearOld();
     this.her?.place(step);
     this.tipText.setText(this.taught.has(move) ? step.tip || '' : '');
     if (card) this.showTip(step);
@@ -191,11 +195,37 @@ export class MinigameScene extends Phaser.Scene {
     this.combo = 0;
     this.fb.combo(0);
     this.window.progress(0);
+    const there = new Set(this.children.list);
     this.mech = new MECHANICS[step.mechanic](this.api, grown(step, this.level));
+    this.mech.parts = this.children.list.filter((o) => !there.has(o));
+    this.coming = this.old && { parts: this.mech.parts.filter((o) => o.alpha === 1), t: 0 };     // the new things come in while the old ones go
+    this.comeIn(0);
+    this.clearOld();
+    this.surprise.begin(this.index);
     this.buttons.forEach((b) => b.setVisible(true));
   }
 
+  /** Bit by bit, by hand: the moves stop and start tweens on their own pieces. */
+  comeIn(dt) {
+    const c = this.coming;
+    if (!c) return;
+    c.t = Math.min(1, c.t + dt / FADE_MS);
+    for (const o of c.parts) if (o.active) o.setAlpha(c.t);
+    if (c.t >= 1) this.coming = null;
+  }
+
+  /** What the last step left on the table goes: it melts away while the next one comes in. */
+  clearOld(ms = FADE_MS) {
+    const old = this.old;
+    if (!old) return;
+    this.old = null;
+    if (!ms) { old.destroy(); return; }
+    const parts = [...old.parts.filter((o) => o.active), ...(old.dish ? [old.dish] : [])];
+    this.tweens.add({ targets: parts, alpha: 0, duration: ms, onComplete: () => { old.destroy(); old.dish?.destroy(); } });
+  }
+
   stopMech() {
+    this.coming = null;
     this.mech?.destroy();
     this.mech = null;
     this.buttons.forEach((b) => b.setVisible(false));
@@ -239,11 +269,26 @@ export class MinigameScene extends Phaser.Scene {
     if (!this.mech) return;
     const s = score ?? mean(this.hits) ?? scoreOf('good');
     this.results.push(s);
-    this.stopMech();
+    this.clearOld();
+    const old = this.old = this.mech, spot = old.focus?.();
+    this.mech = null;
+    this.buttons.forEach((b) => b.setVisible(false));
+    old.rest?.();                              // the gauge and the rings go, what he made stays
+    if (this.index === this.def.steps.length - 1 && this.def.dish) this.serve(old);
+    this.her?.watch(null);
+    this.surprise.end(this.index, spot && { x: spot.x, y: spot.y });
     this.dots[this.index].setFillStyle(DOT.done[tierFor(s)]);
     const move = this.def.steps[this.index].mechanic;
     if (help.played(move, tierFor(s) !== 'almost')) this.taught.delete(move);   // it went badly twice: its card comes back once
-    this.time.delayedCall(950, () => this.next());
+    this.time.delayedCall(PAUSE_MS, () => this.next());
+  }
+
+  /** The finished dish, warm from the stove, in the place of what it was made of. */
+  serve(old) {
+    const a = this.area, d = old.dish = this.add.image(a.x, a.y - a.s * 0.04, this.def.dish).setDepth(5.8), k = (a.s * 0.5) / Math.max(d.width, d.height);
+    this.tweens.add({ targets: old.parts.filter((o) => o.active), alpha: 0, duration: FADE_MS });
+    this.tweens.add({ targets: d.setScale(k * 0.4), scale: k, duration: 300, ease: 'Back.easeOut' });
+    this.fxAt('steam', { x: d.x, y: d.y - d.height * k * 0.3 }, 2.4, 1);
   }
 
   skip() {
@@ -273,6 +318,8 @@ export class MinigameScene extends Phaser.Scene {
 
   cleanup() {
     this.stopMech();
+    this.clearOld(0);
+    this.surprise.destroy();
     if (this.room?.input) this.room.input.enabled = true;
     document.body.classList.remove('minigame');
     bus.emit('minigame:closed', this.outcome);
@@ -291,6 +338,6 @@ export class MinigameScene extends Phaser.Scene {
     });
   }
 
-  update(_t, dt) { this.mech?.update?.(dt); }
+  update(_t, dt) { this.comeIn(dt); this.mech?.update?.(dt); this.her?.update(dt); this.surprise?.update(dt); }
 }
 

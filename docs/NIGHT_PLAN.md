@@ -89,7 +89,7 @@ Every screen, sheet and pop-up at 360x820, then 412x880.
 - The same thing has the same name and icon everywhere. Never more than one message at a time.
 - Improve what is there, don't redesign it.
 
-### [ ] 12. Nicer minigames, same playing time
+### [x] 12. Nicer minigames, same playing time
 Time, difficulty and rewards stay the same. In cooking, bathing, brushing and training Lara reacts as Daddy plays, food visibly changes as it cooks, steps flow into each other, and there is a small surprise now and then (a bubble on her nose, a sneeze, a stolen lick). Only pictures we already have.
 
 ### [ ] 13. Check 2, the big one
@@ -173,6 +173,10 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 11: fewer taps: tap Lara's face, tap a ring, and a button does what helps. "To bed" is new in the Care menu, and a tap on her bed tucks her in when it is dark or she is tired (by day, rested, it only tells how).
 - Part 11: one name for one thing: Toys, Friends, Decorate, Dress up, Cook, Fridge, Job.
 - Part 11: the lounge: at some places she walked to, the camera cut a friend's present in the corner in half. The whole width of the lounge is on screen now, like the other three rooms (everything there looks about an eighth smaller). A test checks every present in every corner.
+- Part 12: food changes while Daddy plays, with pictures we have plus shapes drawn by code: eggs crack one by one, batter gets its colour and loses its lumps, the pancake flips and browns, carrots, tomato and chicken are really cut, sauce and icing stay where he drew them, the cheese and the berries land on the dish, the cake rises and the pizza bakes. Held too long, it gets darker for a moment; it never spoils.
+- Part 12: Lara watches his finger, sniffs at the steam, trembles while she has to wait, runs nearer when he calls, and goes over the hurdle with his finger.
+- Part 12: a step's things stay on the table and melt into the next step in the pause that was already there. No game got longer: times, counts, windows and stars were compared with the version before and are the same.
+- Part 12: six small surprises (a stolen lick, a sneeze, a yawn, zoomies, a bubble on her nose, a tuft of fur): at most one a game, in a bit less than half of the games, never while a ring closes over it. Not at her jobs, in the circus acts or in the friends' own games: they have their own jokes.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

@@ -5,7 +5,7 @@
 // nothing happened for a moment, the ones left pulse and a hollow ring marks the biggest patch.
 // Step: mode, look ('foam' | 'drops' | 'dirt' | 'crumbs'), on ('lara' or an img), goal, secs, brush (finger size),
 // keep: true = what was painted stays on the stage for the next step (foam that rinsing washes off),
-// tool = picture that follows the finger (sponge, towel).
+// tool = picture that follows the finger (sponge, towel). Lara leans into his hand; dug-up earth flies, and she digs along from the corner.
 import { tierFor, scoreOf } from '../rating.js';
 import { LOOK, ring } from '../look.js';
 
@@ -33,6 +33,7 @@ export class Rub {
       this.target = this.own;
       if (step.look === 'dirt') this.own.setAlpha(0.4);     // dug-away soil looks pale, the clods still to do dark
     }
+    if (step.look === 'dirt') this.clods = sc.add.particles(0, 0, 'mg-dirt', { speedX: { min: -240, max: 240 }, speedY: { min: -330, max: -130 }, gravityY: 900, lifespan: 560, scale: { start: 0.6, end: 0.3 }, rotate: { min: 0, max: 360 }, emitting: false }).setDepth(6);
     this.cells = this.buildCells();
     this.pointer = sc.add.graphics().setDepth(7);
     this.idle = 0;
@@ -76,14 +77,15 @@ export class Rub {
 
   down(p) { this.showTool(p); this.rub(p); }
   move(p) { this.showTool(p); this.rub(p); }
-  up() { this.tool?.setVisible(false); }
+  up() { this.tool?.setVisible(false); this.mg.her?.watch(null); }
 
   /** The sponge / towel wiggles under the finger. */
   showTool(p) { this.tool?.setPosition(p.x, p.y).setAngle(Math.sin(this.t / 70) * 14).setVisible(!this.over); }
 
   rub(p) {
     if (this.over) return;
-    const r2 = this.brush * this.brush, sc = this.mg.scene;
+    const r2 = this.brush * this.brush, sc = this.mg.scene, before = this.covered;
+    this.mg.her?.watch(p);
     for (const c of this.cells) {
       if (c.done || (c.x - p.x) ** 2 + (c.y - p.y) ** 2 > r2) continue;
       c.done = true;
@@ -96,6 +98,10 @@ export class Rub {
         this.marks.push(m);
       }
       sc.tweens.add({ targets: c.mark, scale: c.s * (this.mode === 'add' ? 0.3 : 1.5), alpha: 0, duration: 220, onComplete: (_, [o]) => o.destroy() });
+    }
+    if (this.clods && this.covered > before) {
+      this.clods.emitParticleAt(p.x, p.y, 2);
+      if (this.t > (this.dugAt || 0)) { this.dugAt = this.t + 520; this.mg.her?.act('pounce', 260, 16); }
     }
     const share = this.covered / Math.max(1, this.cells.length);
     this.mg.progress(share / this.goal);
@@ -152,6 +158,7 @@ export class Rub {
     for (const m of this.marks) m.destroy();
     for (const c of this.cells) { this.mg.scene.tweens.killTweensOf(c.mark); c.mark.destroy(); }
     this.pointer.destroy();
+    this.clods?.destroy();
     this.own?.destroy();
     this.tool?.destroy();
   }

@@ -137,5 +137,12 @@ The bakery's **tray** (tap the pieces of an order) is not an engine mechanic: it
 `walkOff: true` = Skip leaves the game with no result. What a round will do is planned first by the pure `actPlans.js`, so `tools/test_acts.mjs` can prove it is fair.
 A mechanic reports a judged action with `mg.hit(tier)` (no position: the engine places the praise) and lists its
 targets in `avoid()`.
-Settings → Test helpers → Practice tries every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there
+**Lively looks** (Dec 2026, night plan part 12): none of it touches time, windows, counts or stars.
+`food.js` = what the food does while he plays: `Raw` (pale skin that cooks away, dark when it burns), `Mix` (lumps and colour of the batter), `Tin`, `Pancake`, `Slices`, `Topping`. A step asks for it with
+`raw`, `tin`, `mix`, `act: 'toss'`, `cuts`, `chips`, `ink`, `onto`, `boil`, `pours`; a whole game with `dish` (the finished dish at the end). Only pictures we have plus code-made shapes.
+`stageLara.js`: she watches the finger (`watch`), sniffs at steam (`feel`), trembles while she waits (`tremble`), runs nearer (`come`), rides over the hurdle (`ride`), leaps (`leap`), goes somewhere and back (`visit`).
+Between two steps the old things stay on the table for the usual pause (`rest()` of a mechanic hides its gauge and rings) and melt into the next ones (`engine.clearOld`, `comeIn`).
+`surprise.js` + `data/surprises.js`: at most one small surprise a game (chance `SURPRISE_CHANCE`), in the pause or on a quiet moment, never over a ring or a gauge. `fun: 'cook' | 'bath' | 'brush' | 'train'` on a game says which list it uses; the bakery's touches, circus acts and friends' games have none.
+Tests: `node tools/test_minigames.mjs` (data) and `node tools/test_minigame_play.mjs` (every game played to the end in headless Chrome).
+Settings → Extras → Practice tries every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there
 than on the phone.

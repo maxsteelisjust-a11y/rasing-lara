@@ -1,6 +1,6 @@
 // A robot that plays the open game (tools/game_page.mjs) with real taps, for tests that play from start to finish: it taps talks away, plays every minigame move,
 // card battles, shifts, cup shows, card reveals and the taps a scene asks for. `const bot = robot(g)` · bot.busy() = what is on the screen · bot.settle({ answers }) = goes on
-// until Lara is free again · bot.friend(id, [answers]) = talks to a friend · bot.tapThing(name) · bot.go(place) by the Map. answers = choice ids to pick when a talk offers them. robot(g, { on: true }) goes on to the next battle where one is offered.
+// until Lara is free again · bot.friend(id, [answers]) = talks to a friend · bot.tapThing(name) · bot.go(place) by the Map · bot.mini() = one move of a minigame. answers = choice ids to pick when a talk offers them. robot(g, { on: true }) goes on to the next battle where one is offered.
 const SKIP = ['bye', 'later', 'back', 'skip', 'no'];
 
 export function robot(g, { patience = 90000, on = false } = {}) {
@@ -190,5 +190,5 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     }
     throw new Error(`${id} does not answer a tap at ${JSON.stringify(await g.place())}`);
   }
-  return { busy, tap, center, settle, tapAt, go, friend, said, sleep };
+  return { busy, tap, center, settle, tapAt, go, friend, said, sleep, mini: STEP.mini };
 }
