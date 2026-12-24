@@ -9,7 +9,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Astra] Small lounge trophies — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: 7 transparent 256×256 pastel cups and circus medals in `assets/incoming/lounge_trophies/`, shelf placement README. PROCESSED (Claude, 24 Dec 2026).
 - [x] [Claude] DONE 23 Dec 2026. Lounge overhaul (owner 23 Dec 2026): Astra's repaint in, painted sofa / TV / fireplace / shelves alive, trophies and friends' photos, rug slot, Lara lives in the room — docs/REFINE_PLAN.md §3.
 - [x] [Claude] DONE 24 Dec 2026. Kitchen repaint in the game, bathroom tub and toilet moved, lounge cups (owner 24 Dec 2026) — docs/REFINE_PLAN.md §3.
-- [ ] [ ] Refine step 2, the rest of the house: bathroom, then the bedroom, each after its art — docs/REFINE_PLAN.md §3.
+- [x] [Claude] DONE 24 Dec 2026. Refine step 2, the rest of the house: bedroom and bathroom repaints in the game, tap-tap potty (owner 24 Dec 2026) — docs/REFINE_PLAN.md §3.
 - [ ] [ ] Refine step 3: friends come to the house — docs/REFINE_PLAN.md §4.
 - [ ] [ ] Refine step 4: Lara you can watch growing (tricks, habits) — docs/REFINE_PLAN.md §5.
 - [ ] [ ] Refine step 5, last: keepsakes, dig spots, earned furniture — docs/REFINE_PLAN.md §6 (art list first).

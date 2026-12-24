@@ -141,7 +141,7 @@ Pastel, cute, Light-Lara style, one subject on a soft background, 512 px square,
 - [x] **Batch 2 source staged (Astra, 22 Dec):** Yuji, Ragatha, Kinger, Charlie, Zooble, Vaggie, six individual 512×512 WebP tiles in `assets/incoming/card_characters2/` with README. Owner asked to continue after Batch 1 corrections; keep both batches OFF until activation explicitly authorised. Full mapping and the held-back list: docs/CARDS.md section 5. Card art for the Grinch and Max is in the Grinch + Max block.
 
 ## Potty (owner approved 21 Dec 2026; BUILT 22 Dec with the idle pose as a placeholder on the seat)
-Lara sitting on the toilet (`furniture/toilet` already exists): 1 pose, same pixel/painted style as her other poses, 2 optional frames of a happy little wiggle, plus an optional tiny flush sparkle (8 frames of 96x96). Not requested from Astra yet; wait for the owner.
+Lara sitting on the toilet (painted into the bathroom, seen from the front): 1 pose, seen from the front, same pixel/painted style as her other poses, 2 optional frames of a happy little wiggle, plus an optional tiny flush sparkle (8 frames of 96x96). Not requested from Astra yet; wait for the owner.
 
 ## Portrait room art (owner decision 21 Dec 2026; source staged 22 Dec 2026)
 Current rooms are square (1024x1024) and phones are tall (owner's Samsung about 19.5:9, the player's Blackview Wave 10 (main phone) 20.5:9), so the screen has empty bands. Plan: remake rooms as portrait pictures,
@@ -194,7 +194,7 @@ Same pastel style, day and night versions. Code re-places slots, digs and exits 
 - [x] **Christmas string lights for the lounge wall** — OWNER APPROVED + SOURCE STAGED (Astra, 23 Dec 2026): one 864×75 RGBA strand with warm rose, cream and lilac bulbs and tiny bows. Day/night placement mockup approved. `assets/incoming/christmas_lights/`; Claude to process. — **PROCESSED (Claude, 23 Dec 2026), in the game.**
 - [x] **Lounge repaint** (day + night with the furniture painted in, and Vox's TV screen) — OWNER APPROVED (Astra, 23 Dec 2026) — **PROCESSED (Claude, 23 Dec 2026), in the game.** It replaces the loose sofa, TV and shelf binder; those pictures are gone.
 - [x] **Small lounge trophies** — OWNER APPROVED + SOURCE STAGED (Astra, 23 Dec 2026): 7 separate transparent 256×256 WebPs (Manners, Come, Jump, Dig cups; Ticket, Big Top, Starlit Gala medals) in `assets/incoming/lounge_trophies/`. PROCESSED (Claude, 24 Dec 2026): `items/trophy_*`.
-- [ ] **Next room repaints** (Refine step 2): the bathroom next (tub under the window, toilet in the tiled nook); the bedroom is paused. Each day + night, 1080×2400, big furniture painted in.
+- [x] **Next room repaints** (Refine step 2): bathroom and bedroom, day + night. IN GAME 24 Dec 2026.
 - [ ] LATER (Refine step 5): **keepsakes**, three small silly things per friend for the lounge's little right shelf, about a fifth of Lara's height. Make the list with the owner first.
 - [x] **The snowy mountain (REFINE_PLAN step 1b):** 2 backgrounds, 1080×2400: the snowy ledge and the Grinch's den — OWNER APPROVED + SOURCE STAGED (Astra, 23 Dec 2026) in `assets/incoming/christmas_mountain/`; Claude to process. — **PROCESSED (Claude, 23 Dec 2026), in the game.**
 - [x] **The Grinch's handmade gift** (his 8-heart scene): lumpy knitted hat/bowl, one hole, 256×169 transparent, about half as wide as Lara — OWNER APPROVED + SOURCE STAGED (Astra, 23 Dec 2026) in `assets/incoming/christmas_mountain/handmade_hat.webp`; replaces `items/handmade_hat` stand-in when Claude processes. — **PROCESSED (Claude, 23 Dec 2026), in the game.**

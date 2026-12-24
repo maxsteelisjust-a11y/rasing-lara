@@ -17,6 +17,7 @@ const nameOf = (side) => (side < 0 ? 'left' : side > 0 ? 'right' : 'down');
 const EDGE = 8;           // how close to the floor edge counts as "at the edge" (places that are not open yet)
 const ZONE = 80;          // open rooms: pointing this far in from the floor edge (and being that near it) is a way out
 const DOOR_PAD = 36;      // doorways can be tapped this far outside the painted door
+const GLOW = [130, 250];  // a doorway's soft glow is never bigger than this, so a big painted door stays visible
 const STEP_IN = 110;      // how far she walks into a room after coming in
 
 /** The little rounded label of a sign, centred on 0,0 (also the stepping stones' sign, scenes/creek.js). `fit` redraws it for new words. */
@@ -91,11 +92,11 @@ export class RoomExits {
     sign.setData('glow', glow).setData('baseY', at.y);
     sc.tweens.add({ targets: sign, y: at.y - 6, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     const go = () => this.walkOut(name);
-    sign.setSize(Math.max(t.width + 24, EXITS.tap[0]), EXITS.tap[1]).setInteractive().setData('tap', go);
+    sign.setSize(Math.max(t.width + 24, EXITS.tap[0]), EXITS.tap[1]).setInteractive().setData('tap', go).setData('exit', true);
     const objs = [sign];
     if (ex.door) {
       const d = ex.door;
-      const spark = sc.add.image(d.x, d.y + d.h * 0.25, 'glow-big').setTint(0xfff0b8).setBlendMode(Phaser.BlendModes.ADD).setDepth(49).setScale(d.w / 90, d.h / 90).setAlpha(0.35);
+      const spark = sc.add.image(d.x, d.y + d.h * 0.25, 'glow-big').setTint(0xfff0b8).setBlendMode(Phaser.BlendModes.ADD).setDepth(49).setScale(Math.min(d.w, GLOW[0]) / 90, Math.min(d.h, GLOW[1]) / 90).setAlpha(0.35);
       sc.tweens.add({ targets: spark, alpha: 0.75, scaleX: spark.scaleX * 1.15, scaleY: spark.scaleY * 1.15, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       objs.push(spark);
       if (d.mark) {   // a glowing arch outline over an archway the picture barely shows
@@ -105,7 +106,7 @@ export class RoomExits {
         sc.tweens.add({ targets: g, alpha: { from: 0.5, to: 1 }, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
         objs.push(g);
       }
-      objs.push(sc.add.zone(d.x, d.y, d.w + DOOR_PAD * 2, d.h + DOOR_PAD).setDepth(50).setInteractive().setData('tap', go));
+      objs.push(sc.add.zone(d.x, d.y, d.w + DOOR_PAD * 2, d.h + DOOR_PAD).setDepth(50).setInteractive().setData('tap', go).setData('exit', true));
     }
     this.signs.push({ name, objs, sign, side, at, w: t.width + 24 + (side ? 56 : 0) });
   }

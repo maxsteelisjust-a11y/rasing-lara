@@ -19,8 +19,8 @@ export class RoomCare {
       bus.on('sheet:closed', (id) => { if (id === 'fridge') room.painted.setState('fridge', null); }),
       bus.on('cook:start', () => { room.painted.setState('stove', 'lit'); this.steam(true); }),
       bus.on('cook:end', () => room.time.delayedCall(2500, () => { room.painted.setState('stove', null); this.steam(false); })),
-      bus.on('care:start', (id) => { if (id === 'bath') room.props.setState('tub', 'foam'); }),
-      bus.on('minigame:closed', () => room.time.delayedCall(FOAM_AFTER_MS, () => room.props.setState('tub', null))),
+      bus.on('care:start', (id) => { if (id === 'bath') room.painted.setState('tub', 'foam'); }),
+      bus.on('minigame:closed', () => room.time.delayedCall(FOAM_AFTER_MS, () => room.painted.setState('tub', null))),
       bus.on('lara:eat', (e) => this.eat(e)),
       bus.on('care:done', (e) => this.afterCare(e)),
     ];
@@ -59,8 +59,8 @@ export class RoomCare {
     const { room } = this, { brain, lara: L } = room;
     if (room.leaving) return;
     if (brain.sleeping) brain.wake(true);
-    const tub = id === 'bath' && room.props.spot('tub');
-    if (tub) { brain.stopWalk(); L.setPosition(tub.x - tub.w * 0.1, Phaser.Math.Clamp(tub.y + 50, room.room.floor.top, room.room.floor.bottom)); }
+    const tub = id === 'bath' && room.painted.defs.tub;
+    if (tub) { brain.stopWalk(); L.setPosition(...tub.stand); }
     brain.setPlan([
       id === 'bath' && { pose: 'shake', ms: 1500, call: () => room.fx('rinse_shake', L, 1.2) },
       { pose: 'happy', ms: 2000, say, call: () => { L.hop(30); room.fx('magic_twinkle', L, 1.2); } },

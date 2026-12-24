@@ -170,7 +170,11 @@ export class Lara extends Phaser.GameObjects.Container {
   /** Perspective: the room sets how big she is; bubbles keep their size. */
   setDepthScale(s) {
     this.setScale(s);
-    if (this.bubble) this.bubble.setScale(this.bubble.getData('s') / s);
+    const b = this.bubble;
+    if (!b) return;
+    b.setScale(b.getData('s') / s);
+    const v = this.scene.cameras.main.worldView, half = b.getData('half');   // near a side of the screen the bubble moves in, so no word is cut off
+    if (v.width) b.x = (Phaser.Math.Clamp(this.x, v.left + half, v.right - half) - this.x) / s;
   }
 
   restartBreath() {
@@ -244,7 +248,7 @@ export class Lara extends Phaser.GameObjects.Container {
     g.lineBetween(-11, h / 2, 0, h / 2 + 15).lineBetween(11, h / 2, 0, h / 2 + 15);
     const s = 1 / this.scaleX;
     const b = sc.add.container(0, -this.dh - (h / 2 + 22) * s, [g, t]).setScale(0.5 * s).setAlpha(0);
-    b.setData('s', 0.5);
+    b.setData('s', 0.5).setData('half', w / 2 + 6);
     this.add(b);
     this.bubble = b;
     const pop = { v: 0.5 };

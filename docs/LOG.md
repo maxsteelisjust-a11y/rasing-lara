@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · Bedroom and bathroom repaints in, tap-tap potty
+Did: both approved pairs are live, unchanged. Bedroom: den under the window, lamp against the shelf, bigger bowls (they now match the bowl in her eating picture; the kitchen's grew too and moved apart), bigger basket, rug and wall picture, both corners and both exits free.
+Bathroom: tub and toilet are painted in and tappable; the loose ones and the corner plants are gone. I drew new foam for the painted tub (day + night). The floor ends before the painted towels, so Lara never walks through them.
+Potty: once she sits, every tap of Daddy's fills a small bar (12 taps) and he cheers her on; lines come in shuffled rounds. No clock, no failing, no oops on the way. The little water splash at the end is a sparkle now, so nothing more is shown than her sitting there.
+Fixed on the way: a lit lamp (every evening) and a bowl that had changed its picture did not answer taps; Lara walked through the side of her den to bed; Daddy's "up you hop" line was never said; speech bubbles near the screen's side were cut off.
+Tested: all plain Node tests, content checker, costume fit, old saves (v11 to v39 → v40), screen tour (no missing pictures); lights out and on, bed, bowls, toy basket, corners, bath foam, potty (also walking away in the middle), exits; played at 360x820, then 412x880, day and night.
+Open: not yet on the real phone.
+Art needed: optional, Lara sitting on the toilet (she uses her normal sitting picture).
+
 ## 2026-12-24 · Claude (director chat) · Bathroom art staged for the owner
 Did: the owner made and approved a bathroom day/night pair and asked me to upload it. Staged at 1080×2400 in `assets/incoming/bathroom_revamp/` with a placement README; board and inbox note updated. No game code changed, not tested in the game.
 For Claude: process it with painted tub and toilet; remove the loose copies and corner plants.

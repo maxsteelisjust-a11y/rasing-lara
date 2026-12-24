@@ -136,8 +136,7 @@ export class RoomProps {
     it.state = tex === it.def.img ? null : name;
     it.img.setTexture(tex).setOrigin(it.def.origin?.[it.state] ?? 0.5, 1);
     this.room.tweens.killTweensOf(it.img);
-    it.img.setScale(...it.base);   // state pictures are cut at the same scale as the normal one
-    if (it.img.input) it.img.removeInteractive().setInteractive({ pixelPerfect: true, alphaTolerance: 60 });
+    it.img.setScale(...it.base);   // state pictures are cut at the same scale as the normal one; touch follows the new picture by itself
   }
 
   topOf(it) { return isFlat(it.def) ? { x: it.slot.x, y: it.slot.y } : { x: it.slot.x, y: it.slot.y - it.h * 0.75 }; }
@@ -176,12 +175,12 @@ export class RoomProps {
     it.img.setTint(it.lit ?? this.tintColor);
   }
 
-  /** Where Lara curls up: on the bed piece's cushion. */
+  /** Where Lara curls up: on the bed piece's cushion. front = the floor before it, so she climbs in from there and never walks through its side. */
   denPoint() {
     const it = Object.values(this.items).find((i) => i.def.slot === 'bed');
     if (!it) return null;
     const [sx, sy] = it.def.sleep || [0, 0.1];
-    return { x: it.slot.x + sx * it.w, y: it.slot.y - sy * it.h, depth: it.img.depth + 1 };
+    return { x: it.slot.x + sx * it.w, y: it.slot.y - sy * it.h, depth: it.img.depth + 1, front: { x: it.slot.x + sx * it.w, y: it.slot.y + 16 } };
   }
 
   /** Where a piece stands (for walking up to it). */

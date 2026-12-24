@@ -135,3 +135,5 @@
 - Playthrough + puppet stories (23 Dec 2026, Claude): a new save played to day 11, findings and owner decisions in `docs/PLAYTHROUGH.md`. New games say hello and the Journal's Lara page has **What next?** (`data/nextSteps.js`: add a step for every new unlock).
   **Pierrot's puppet stories**: 5 short shows on the circus Stage, one a game day after `pierrot_friend` (`data/puppetShows.js`, rules `systems/puppetShows.js`, played by `scenes/meetingScene.js`, card in the Acts sheet `ui/puppetTheatre.js`). A new story = data only.
   After any change run `node tools/test_puppets.mjs`. Save **v31**. Tested 360x820 + 412x880, not yet on the real phone.
+- Playthrough decisions (23 Dec 2026, Claude): Gojo's card lesson from day 2 (`LESSON.day`); the circus tent from day 4 (a place that has appeared stays, `state.unlocked.rooms`); Pomni's quest "Looking for the exit" from day 8
+  (quest gate `day`); once the Noodle Bar hires, one of the 3 shifts is only for it (`keeps` in data/noodleBar.js); new games don't own the three plush prizes. Egg: waits for the growing-up update. Save **v32**. Tested 360x820 + 412x880, not yet on the real phone.

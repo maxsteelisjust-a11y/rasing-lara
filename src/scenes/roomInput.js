@@ -5,6 +5,7 @@
 // the floor's left or right edge tells the exits (roomExits.js) Daddy wants to walk into the next room.
 // During a tug game every swipe anywhere is a pull; while she waits to fetch, holding the floor aims the
 // throw (dotted arch) and letting go throws (toyPlay.js).
+// While she sits on the toilet every tap cheers her on (roomPotty.js); only the ways out still work.
 // There is no drag-to-look: the camera always follows Lara (roomCamera.js).
 import { STEER } from '../data/behaviours.js';
 import { toast } from '../ui/toast.js';
@@ -19,7 +20,7 @@ const TUG_STEP = 50;     // finger travel in one direction that counts as a tug 
 export class RoomInput {
   constructor(room) {
     this.room = room;
-    this.mode = null;      // 'lara' | 'cuddle' | 'floor' | 'prop' | 'follow' | 'tug' | 'aim'
+    this.mode = null;      // 'lara' | 'cuddle' | 'floor' | 'prop' | 'follow' | 'tug' | 'aim' | 'potty'
     this.pointer = null;
     this.hushAt = 0;
     const inp = room.input;
@@ -38,9 +39,10 @@ export class RoomInput {
     this.travelled = 0;
     this.stroked = false;
     this.last = { x: p.x, y: p.y };
-    const { lara, play } = this.room;
+    const { lara, play, potty } = this.room;
     if (play.capturing()) { this.mode = 'tug'; this.tugDir = 0; return; }
     if (play.aiming()) { this.mode = 'aim'; play.aimDown(this.world(p)); return; }
+    if (potty.holding && !over.some((o) => o.getData?.('exit'))) { this.mode = 'potty'; return; }   // on the seat: every tap cheers her on
     if (over.includes(lara.img)) { this.mode = 'lara'; this.zone = this.room.petting.zoneAt(this.world(p)); return; }
     this.prop = over.find((o) => o.getData?.('tap')) || null;
     this.slot = over.find((o) => o.getData?.('slot'))?.getData('slot') || null;   // furniture under the finger
@@ -56,21 +58,22 @@ export class RoomInput {
     else if (this.mode === 'aim') this.room.play.aimMove(this.world(p));
     else if (this.mode === 'lara') {
       if (this.travelled > STROKE_STEP) { this.travelled = 0; this.stroked = true; this.room.petting.stroke(this.zone, p.worldX, p.worldY); }
-    } else if (this.mode !== 'follow' && this.mode !== 'cuddle' && this.travelled > TAP_TRAVEL) this.startFollow();
+    } else if (this.mode !== 'follow' && this.mode !== 'cuddle' && this.mode !== 'potty' && this.travelled > TAP_TRAVEL) this.startFollow();
   }
 
   up(p) {
     const mode = this.mode, quick = this.room.time.now - this.downAt < TAP_MS && this.travelled < TAP_TRAVEL;
     this.mode = null;
     const { brain } = this.room;
-    if (mode === 'aim') this.room.play.aimRelease();
+    if (mode === 'potty') this.room.potty.tap();
+    else if (mode === 'aim') this.room.play.aimRelease();
     else if (mode === 'follow') { brain.endFollow(); bus.emit('steer', false); }
     else if (mode === 'cuddle') this.room.petting.holdEnd();
     else if (mode === 'lara' && quick && !this.stroked) { if (this.zone === 'tail') this.room.petting.tail(); else bus.emit('lara:tapped'); }
     else if (mode === 'prop' && quick) this.room.tapProp(this.prop);
     else if (mode === 'floor' && quick) {
       this.room.exits.aim(this.world(p));
-      const at = this.room.clampToFloor(this.world(p));
+      const at = this.room.standPoint(this.world(p));
       if (brain.command(at)) this.room.tapMark(at);
       else this.hush();
     }
@@ -85,7 +88,7 @@ export class RoomInput {
   }
 
   startFollow() {
-    if (!this.room.brain.followTo(this.room.clampToFloor(this.world(this.pointer)))) { this.mode = null; this.hush(); return; }
+    if (!this.room.brain.followTo(this.room.standPoint(this.world(this.pointer)))) { this.mode = null; this.hush(); return; }
     this.mode = 'follow';
     bus.emit('steer', true);
   }
@@ -109,7 +112,7 @@ export class RoomInput {
     if (this.mode === 'follow') {
       const raw = this.world(this.pointer);
       this.room.exits.aim(raw);
-      this.room.brain.followTo(this.room.clampToFloor(raw));
+      this.room.brain.followTo(this.room.standPoint(raw));
     }
   }
 }

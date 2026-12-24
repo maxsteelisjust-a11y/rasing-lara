@@ -1,57 +1,122 @@
-// A potty trip in the room (systems/potty.js starts it). Lara trots to the toilet, hops up and sits (placeholder: her idle pose on the seat until a
-// sitting picture exists), Daddy coaches her in lilac bubbles ("Hold it, hold it… Go!" then "Good girl!"), she hops down with a sparkle and a splash.
-// Also her oops (a gentle accident, Daddy tidies up) and the "not yet" answer. Nothing is ever shown beyond her sitting on the seat.
+// A potty trip in the room (systems/potty.js starts it). Lara trots to the painted toilet (data/rooms.js `painted.toilet`), hops up and sits (placeholder: her idle
+// pose on the seat until a sitting picture exists). Every tap of Daddy's then moves a small bar and he cheers her on in lilac bubbles; when it is full: "Go!",
+// "Good girl!", her happy line, and she hops down with a sparkle. No clock and no failing: without taps she just sits and waits. Nothing is shown beyond her sitting there.
+// Also her oops (a gentle accident, Daddy tidies up) and the "not yet" answer.
 import { bus } from '../core/bus.js';
-import { FLOOR_DEPTH } from './roomProps.js';
 import { SPEECH } from '../data/speech.js';
+import { ECONOMY } from '../data/economy.js';
 import { potty } from '../systems/potty.js';
 import { toast } from '../ui/toast.js';
+import { FONT } from '../minigames/feedback.js';
 
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const S = SPEECH.potty;
+const S = SPEECH.potty, { taps: TAPS, stages: STAGES } = ECONOMY.potty;
+const TALK_MS = 1300;                       // a cheer stays readable at least this long, however fast Daddy taps
+const BAR = { w: 124, h: 20, below: 122 };  // the little bar, this far under her feet on the seat
+const decks = {};                           // every line of a kind is heard once before one comes back
+
+function next(kind) {
+  if (!decks[kind]?.length) {
+    const lines = Phaser.Utils.Array.Shuffle([...S[kind]]);
+    if (lines.at(-1) === decks[kind]?.last) lines.reverse();
+    decks[kind] = lines;
+  }
+  const line = decks[kind].pop();
+  decks[kind].last = line;
+  return line;
+}
 
 export class RoomPotty {
   constructor(room) {
     this.room = room;
-    this.seatDepth = null;   // set while she sits on the toilet, so she is drawn in front of it
+    this.on = false;       // a trip is under way
+    this.up = false;       // she is on the seat
+    this.bar = null;       // the bar while Daddy's taps count
     const offs = [
       bus.on('potty:start', () => this.start()),
       bus.on('potty:notYet', () => this.notYet()),
       bus.on('potty:oops', () => this.oops()),
     ];
-    room.events.once('shutdown', () => offs.forEach((off) => off()));
+    room.events.once('shutdown', () => { offs.forEach((off) => off()); if (this.on) potty.trip = false; });
   }
+
+  /** On the seat, taps are for her (scenes/roomInput.js), also while the last happy lines play. */
+  get holding() { return this.up; }
+
+  daddy(kind, ms = 1900) { this.saidAt = this.room.time.now; this.room.lara.say(next(kind), ms, true); }
 
   notYet() {
     const { room } = this;
     if (room.leaving || room.brain.sleeping) return;
-    room.lara.say(pick(S.notYet));
+    room.lara.say(next('notYet'));
   }
 
   start() {
-    const { room } = this, { brain, lara: L } = room;
-    const t = room.props.spot('toilet');
-    if (room.leaving || !t) return;
+    const { room } = this, { brain, lara: L } = room, t = room.painted.defs.toilet;
+    if (room.leaving || !t || this.on) return;
     if (brain.sleeping) brain.wake(true);
-    const sit = { x: t.x + t.w * 0.02, y: t.y - t.h * 0.26 };   // her feet on the seat
-    const by = { x: t.x - t.w * 0.45, y: Phaser.Math.Clamp(t.y + 40, room.room.floor.top, room.room.floor.bottom) };   // on the floor in front of it
-    const daddy = (lines, ms = 1900) => () => L.say(pick(lines), ms, true);
+    this.on = potty.trip = true;
     brain.setPlan([
-      { walk: by, call: daddy(S.coax, 2200) },
-      { pose: 'idle', ms: 800, call: () => { brain.stopWalk(); L.hop(34); L.setPosition(sit.x, sit.y); this.seatDepth = FLOOR_DEPTH + t.y + 2; } },
-      { pose: 'tilt', ms: 2000, call: daddy(S.hold) },
-      { pose: 'idle', ms: 1600, call: () => { daddy(S.go, 1500)(); room.fx('magic_twinkle', { x: t.x, y: t.y - t.h * 0.5 }, 0.8); } },
-      { pose: 'happy', ms: 2200, call: () => {
-        daddy(S.good, 2000)();
-        const coins = potty.done();
-        L.hop(26); room.fx('belly_hearts', L);
-        room.time.delayedCall(900, () => { L.say(pick(S.happy), 1800); toast(`Good potty trip! +${coins} 🪙`, 1600); });
-      } },
-      { pose: 'happy', ms: 1500, call: () => {   // hop down with a little flush splash
-        room.fx('water_splash', { x: t.x, y: t.y - t.h * 0.35 }, 0.7);
-        L.hop(30); L.setPosition(by.x, by.y); this.seatDepth = null;
-      } },
+      { call: () => this.daddy('coax', 2200) },
+      { walk: { x: t.stand[0], y: t.stand[1] } },
+      { pose: 'idle', ms: 900, call: () => { brain.stopWalk(); this.up = true; L.hop(34); L.setPosition(...t.seat); } },
+      { pose: 'tilt', ms: 1e9, call: () => this.wait(t) },
     ], 'potty');
+  }
+
+  /** She sits and waits for Daddy's taps, as long as he likes. */
+  wait({ seat: [x, y] }) {
+    const sc = this.room;
+    const back = sc.add.graphics(), fill = sc.add.graphics();
+    back.fillStyle(0xfff7fb, 0.96).fillRoundedRect(-BAR.w / 2, -BAR.h / 2, BAR.w, BAR.h, BAR.h / 2).lineStyle(3, 0xb8a6ec, 1).strokeRoundedRect(-BAR.w / 2, -BAR.h / 2, BAR.w, BAR.h, BAR.h / 2);
+    const hint = sc.add.text(0, 29, 'Tap, tap! 💜', { fontFamily: FONT, fontSize: '24px', fontStyle: 'bold', color: '#4f4380', stroke: '#ffffff', strokeThickness: 5, padding: { x: 3, y: 4 } }).setOrigin(0.5);
+    this.bar = sc.add.container(x, y + BAR.below, [back, fill, hint]).setDepth(2700);
+    this.fill = fill;
+    this.taps = 0;
+    this.daddy(STAGES[0].say);
+  }
+
+  /** Daddy taps: the bar moves on and he cheers for how far she is. */
+  tap() {
+    if (!this.bar) return;
+    const { room } = this, share = ++this.taps / TAPS, w = (BAR.w - 8) * share, h = BAR.h - 8;
+    this.fill.clear().fillStyle(0xb79cf0, 1).fillRoundedRect(-BAR.w / 2 + 4, -h / 2, Math.max(h, w), h, h / 2);
+    room.lara.squish();
+    navigator.vibrate?.(10);
+    room.tweens.killTweensOf(this.bar);
+    this.bar.setScale(1);
+    room.tweens.add({ targets: this.bar, scale: 1.08, duration: 80, yoyo: true });
+    if (share >= 1) { this.finish(); return; }
+    if (room.time.now - this.saidAt >= TALK_MS) this.daddy(STAGES.findLast((s) => share >= s.from).say);
+  }
+
+  /** The bar is full. The need and the reward count from here, whatever Daddy does next. */
+  finish() {
+    const { room } = this, { brain, lara: L } = room, { seat: [x, y] } = room.painted.defs.toilet;
+    this.dropBar();
+    const coins = potty.done();
+    brain.setPlan([
+      { pose: 'idle', ms: 1500, call: () => { this.daddy('go', 1400); room.fx('magic_twinkle', { x, y: y - 60 }, 0.8); } },
+      { pose: 'happy', ms: 1500, call: () => { this.daddy('good', 1500); L.hop(26); room.fx('belly_hearts', L); } },
+      { pose: 'happy', ms: 1800, call: () => { L.say(next('happy'), 1800); toast(`Good potty trip! +${coins} 🪙`, 1600); } },
+      { pose: 'happy', ms: 1300, call: () => { this.hopDown(); room.fx('magic_twinkle', L); } },
+    ], 'potty');
+  }
+
+  dropBar() { this.bar?.destroy(); this.bar = null; }
+
+  hopDown() {
+    if (!this.up) return;
+    this.up = false;
+    this.room.lara.hop(30);
+    this.room.lara.setPosition(...this.room.painted.defs.toilet.stand);
+  }
+
+  /** Every frame: the trip is over when its plan is, also when something else called her away (then she is off the seat at once). */
+  update() {
+    if (!this.on || this.room.brain.busyWith('potty')) return;
+    this.on = potty.trip = false;
+    this.dropBar();
+    this.hopDown();
   }
 
   /** An accident: she is sorry, Daddy is kind, a sparkle tidies up. */
@@ -60,7 +125,7 @@ export class RoomPotty {
     if (room.leaving || brain.sleeping) return;
     brain.setPlan([
       { pose: 'bow', ms: 2200, say: S.oops },
-      { pose: 'idle', ms: 2400, call: () => { L.say(pick(S.tidy), 2300, true); room.fx('magic_twinkle', { x: L.x, y: L.y }, 1.1); toast('Daddy tidied up ✨', 1800); } },
+      { pose: 'idle', ms: 2400, call: () => { this.daddy('tidy', 2300); room.fx('magic_twinkle', { x: L.x, y: L.y }, 1.1); toast('Daddy tidied up ✨', 1800); } },
       { pose: 'happy', ms: 1200 },
     ], 'oops');
   }

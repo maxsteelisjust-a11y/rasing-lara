@@ -89,7 +89,7 @@ export class RoomScene extends Phaser.Scene {
 
     const start = state.place === this.place && !this.enter ? state.lara : r.home;
     const way = this.enter && this.exits.entry({ ...this.enter, y: state.lara.y });
-    const at = way ? way.start : this.clampToFloor({ x: start.x ?? r.home.x, y: start.y ?? r.home.y });
+    const at = way ? way.start : this.standPoint({ x: start.x ?? r.home.x, y: start.y ?? r.home.y });
     this.lara = new Lara(this, at.x, at.y);
     this.lara.face(state.lara.facing);
     this.lara.setWear(state.lara.wear);
@@ -181,6 +181,15 @@ export class RoomScene extends Phaser.Scene {
   /** Nearest walkable point (taps on the wall send her to the floor below, taps in water to the bank or the bridge). */
   clampToFloor(p) { return dryPoint(this.room.floor, this.room.creek, p); }
 
+  /** The same, but never inside a standing piece: she stops just in front of it (or behind it, where there is no floor in front). */
+  standPoint(p) {
+    const at = this.clampToFloor(p), taken = (y) => this.props.blocks({ x: at.x, y }) || this.painted.blocks({ x: at.x, y });
+    if (!taken(at.y)) return at;
+    const { top, bottom } = this.room.floor;
+    for (let d = 6; d < bottom - top; d += 6) for (const y of [at.y + d, at.y - d]) if (y >= top && y <= bottom && !taken(y)) return this.clampToFloor({ x: at.x, y });
+    return at;
+  }
+
   /** The next step on the way to `to` (round water: over the bridge). */
   via(from, to) { return waypoint(this.room.creek, from, to); }
 
@@ -253,6 +262,7 @@ export class RoomScene extends Phaser.Scene {
     this.dreams.update(dt);
     this.play.update();
     this.bowls.update(dt);
+    this.potty.update();
     this.needBubble.update(_t);
     // Homing: the camera shows the home spot until she gets there (or Daddy sends her elsewhere).
     const g = this.brain.goal;
@@ -262,7 +272,7 @@ export class RoomScene extends Phaser.Scene {
     // In front of everything at her spot; curled up in the bed she lies on top of its cushion.
     const den = this.denPoint();
     const inDen = den && Math.abs(L.x - den.x) < 40 && Math.abs(L.y - den.y) < 30;
-    L.setDepth(inDen ? den.depth : this.potty.seatDepth ?? FLOOR_DEPTH + L.y + 0.5);   // sitting on the toilet she is drawn in front of it
+    L.setDepth(inDen ? den.depth : FLOOR_DEPTH + L.y + 0.5);
     this.cam.update(dt);
   }
 }

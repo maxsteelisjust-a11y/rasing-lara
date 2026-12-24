@@ -262,6 +262,13 @@ const MIGRATIONS = {
     d.version = 39;
     return d;
   },
+  // v39 -> v40: the tub and the toilet are part of the bathroom's picture now, so they leave the bag and the picks.
+  39: (d) => {
+    if (Array.isArray(d.bag?.furniture)) d.bag.furniture = d.bag.furniture.filter((id) => id !== 'tub_rose' && id !== 'toilet_rose');
+    for (const slot of ['tub', 'toilet']) delete d.home?.bathroom?.[slot];
+    d.version = 40;
+    return d;
+  },
 };
 
 

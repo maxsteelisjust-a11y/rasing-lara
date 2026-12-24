@@ -2,7 +2,7 @@
 // Adding a new carpet = one picture + one line here, no code.
 // slot   = which kind of slot it fits (SLOT_TYPES; flat = laid on the floor like a carpet; fills = the need a bowl
 //          tops up, see systems/bowls.js). img = picture. empty = picture when used up (bowls).
-// states = other pictures for the same piece ({ on: '…' } lamp lit, { foam: '…' } bath running); they keep
+// states = other pictures for the same piece ({ on: '…' } lamp lit); they keep
 //          the piece's size. origin = { state: x } where the piece's middle is in that picture (0..1), for
 //          pictures that grow to one side. wall = hangs on the wall (no floor shadow).
 // size   = how tall it is next to Lara standing at the same spot (2.5 = two and a half Laras tall).
@@ -26,8 +26,6 @@ export const SLOT_TYPES = {
   lamp:       { label: 'Lamp',       icon: '💡' },
   wall_art:   { label: 'Wall art',   icon: '🖼️' },
   mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
-  tub:        { label: 'Bathtub',    icon: '🛁' },
-  toilet:     { label: 'Toilet',     icon: '🚽' },
   tree:       { label: 'Christmas tree', icon: '🎄' },
   train_mat:  { label: 'Training mat', icon: '🏅', flat: true },
   training:   { label: 'Training kit', icon: '🚧' },
@@ -53,18 +51,18 @@ export const FURNITURE = {
   carpet_cream: { name: 'Cream bow rug',  slot: 'carpet', img: 'furniture/carpet_cream', unlock: { shop: 60 } },
   carpet_lilac: { name: 'Lilac moon rug', slot: 'carpet', img: 'furniture/carpet_lilac', unlock: { explore: 'meadow' } },
 
-  food_bowl_rose:  { name: 'Rose paw bowl',  slot: 'food_bowl', img: 'furniture/food_bowl_rose',  empty: 'furniture/food_bowl_rose_empty',  size: 0.25, unlock: { start: true } },
-  food_bowl_cream: { name: 'Cream rose bowl', slot: 'food_bowl', img: 'furniture/food_bowl_cream', empty: 'furniture/food_bowl_cream_empty', size: 0.25, unlock: { shop: 30 } },
-  food_bowl_lilac: { name: 'Moon bowl',       slot: 'food_bowl', img: 'furniture/food_bowl_lilac', empty: 'furniture/food_bowl_lilac_empty', size: 0.25, unlock: { cup: true } },
-  food_bowl_noodle: { name: 'Noodle bowl',    slot: 'food_bowl', img: 'furniture/food_bowl_noodle', empty: 'furniture/food_bowl_noodle_empty', size: 0.27, unlock: { shop: 140 }, stock: 'bow' },
+  food_bowl_rose:  { name: 'Rose paw bowl',  slot: 'food_bowl', img: 'furniture/food_bowl_rose',  empty: 'furniture/food_bowl_rose_empty',  size: 0.36, unlock: { start: true } },
+  food_bowl_cream: { name: 'Cream rose bowl', slot: 'food_bowl', img: 'furniture/food_bowl_cream', empty: 'furniture/food_bowl_cream_empty', size: 0.36, unlock: { shop: 30 } },
+  food_bowl_lilac: { name: 'Moon bowl',       slot: 'food_bowl', img: 'furniture/food_bowl_lilac', empty: 'furniture/food_bowl_lilac_empty', size: 0.36, unlock: { cup: true } },
+  food_bowl_noodle: { name: 'Noodle bowl',    slot: 'food_bowl', img: 'furniture/food_bowl_noodle', empty: 'furniture/food_bowl_noodle_empty', size: 0.38, unlock: { shop: 140 }, stock: 'bow' },
 
-  water_bowl_rose:  { name: 'Rose paw water',  slot: 'water_bowl', img: 'furniture/water_bowl_rose',  empty: 'furniture/water_bowl_rose_empty',  size: 0.25, unlock: { start: true } },
-  water_bowl_cream: { name: 'Cream rose water', slot: 'water_bowl', img: 'furniture/water_bowl_cream', empty: 'furniture/water_bowl_cream_empty', size: 0.25, unlock: { shop: 30 } },
-  water_bowl_lilac: { name: 'Moon water',       slot: 'water_bowl', img: 'furniture/water_bowl_lilac', empty: 'furniture/water_bowl_lilac_empty', size: 0.25, unlock: { cup: true } },
+  water_bowl_rose:  { name: 'Rose paw water',  slot: 'water_bowl', img: 'furniture/water_bowl_rose',  empty: 'furniture/water_bowl_rose_empty',  size: 0.36, unlock: { start: true } },
+  water_bowl_cream: { name: 'Cream rose water', slot: 'water_bowl', img: 'furniture/water_bowl_cream', empty: 'furniture/water_bowl_cream_empty', size: 0.36, unlock: { shop: 30 } },
+  water_bowl_lilac: { name: 'Moon water',       slot: 'water_bowl', img: 'furniture/water_bowl_lilac', empty: 'furniture/water_bowl_lilac_empty', size: 0.36, unlock: { cup: true } },
 
-  basket_rose:  { name: 'Rose basket',  slot: 'toy_basket', img: 'furniture/basket_rose',  size: 0.8, unlock: { start: true } },
-  basket_cream: { name: 'Cream basket', slot: 'toy_basket', img: 'furniture/basket_cream', size: 0.8, unlock: { shop: 80 } },
-  basket_lilac: { name: 'Moon basket',  slot: 'toy_basket', img: 'furniture/basket_lilac', size: 0.8, unlock: { friend: 'Pomni', level: 1 } },
+  basket_rose:  { name: 'Rose basket',  slot: 'toy_basket', img: 'furniture/basket_rose',  size: 0.95, unlock: { start: true } },
+  basket_cream: { name: 'Cream basket', slot: 'toy_basket', img: 'furniture/basket_cream', size: 0.95, unlock: { shop: 80 } },
+  basket_lilac: { name: 'Moon basket',  slot: 'toy_basket', img: 'furniture/basket_lilac', size: 0.95, unlock: { friend: 'Pomni', level: 1 } },
 
   // Plush display (lounge, the collection area): pads = where each plush sits, as [x, y] shares of the picture
   // (from its top-left). Plush n (toys.js `spot`) sits on pad n; the shelf is drawn behind them.
@@ -82,24 +80,18 @@ export const FURNITURE = {
   lamp_moon:  { name: 'Crescent lamp',   slot: 'lamp', img: 'furniture/lamp_moon_off',  states: { on: 'furniture/lamp_moon_on' },  size: 0.95, glow: [0.55, 0.3], unlock: { explore: 'woods' } },
 
   // Bedroom wall art (hangs on the wall; size = height next to Lara at the back of the room).
-  bedroom_art_moon:  { name: 'Moon frame',  slot: 'wall_art', img: 'furniture/bedroom_art_moon',  size: 0.52, wall: true, unlock: { start: true } },
-  bedroom_art_roses: { name: 'Rose cloud',  slot: 'wall_art', img: 'furniture/bedroom_art_roses', size: 0.5, wall: true, unlock: { shop: 70 } },
-  bedroom_art_paw:   { name: 'Paw hoop',    slot: 'wall_art', img: 'furniture/bedroom_art_paw',   size: 0.55, wall: true, unlock: { friend: 'Pomni', level: 1 } },
-  bakery_wall_art:   { name: 'Bakery picture', slot: 'wall_art', img: 'furniture/bakery_wall_art', size: 0.5, wall: true, unlock: { shop: 160 }, stock: 'bow' },
+  bedroom_art_moon:  { name: 'Moon frame',  slot: 'wall_art', img: 'furniture/bedroom_art_moon',  size: 0.78, wall: true, unlock: { start: true } },
+  bedroom_art_roses: { name: 'Rose cloud',  slot: 'wall_art', img: 'furniture/bedroom_art_roses', size: 0.75, wall: true, unlock: { shop: 70 } },
+  bedroom_art_paw:   { name: 'Paw hoop',    slot: 'wall_art', img: 'furniture/bedroom_art_paw',   size: 0.83, wall: true, unlock: { friend: 'Pomni', level: 1 } },
+  bakery_wall_art:   { name: 'Bakery picture', slot: 'wall_art', img: 'furniture/bakery_wall_art', size: 0.75, wall: true, unlock: { shop: 160 }, stock: 'bow' },
 
   // Kitchen floor mats (the fridge, stove and table are part of the room's picture: `painted` in data/rooms.js).
   mat_butter:  { name: 'Butter moon mat', slot: 'mat', img: 'furniture/kitchen_mat_butter', unlock: { start: true } },
   mat_cream:   { name: 'Cream rose mat',  slot: 'mat', img: 'furniture/kitchen_mat_cream',  unlock: { shop: 40 } },
   mat_sage:    { name: 'Sage bow mat',    slot: 'mat', img: 'furniture/kitchen_mat_sage',   unlock: { shop: 40 } },
 
-  // Bathroom: tap the tub for a bath. It shows its foam while a bath runs (and a little after).
-  tub_rose: { name: 'Bubble tub', slot: 'tub', img: 'furniture/tub_empty', states: { foam: 'furniture/tub_foam' }, size: 1.05, unlock: { start: true } },
-
   // Christmas: the lounge tree, from the end of The Present Job (data/presentJob.js); it stands there while the season is on.
   tree_christmas: { name: 'Christmas tree', slot: 'tree', img: 'furniture/tree_christmas', size: 1.5, unlock: { job: 'end' } },
-
-  // Bathroom: tap the toilet for a potty trip (systems/potty.js). Lara sits on its seat.
-  toilet_rose: { name: 'Rose toilet', slot: 'toilet', img: 'furniture/toilet', size: 1.2, unlock: { start: true } },
 
   // Park training spot (Stage E2). The mat is painted already foreshortened, so it is laid flat with little taper.
   train_mat:      { name: 'Paw training mat', slot: 'train_mat', img: 'furniture/train_mat', unlock: { start: true } },

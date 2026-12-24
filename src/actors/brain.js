@@ -210,6 +210,7 @@ export class Brain {
     this.setPlan([
       daddy && { pose: 'idle', ms: 1300, call: () => this.lara.say(pick(daddy), 1500, true) },
       { say: say || (this.nap ? SPEECH.low.energy : SPEECH.bedtime), pose: 'yawn', ms: 1600 },
+      den?.front && { walk: den.front },
       den && { walk: den },
       { pose: 'settle', ms: 1300 },
       { call: () => this.sleepNow() },

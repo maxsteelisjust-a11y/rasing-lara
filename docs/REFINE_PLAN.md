@@ -56,14 +56,8 @@ A home that looks lived in, where Lara does things by herself. A room is done wh
 
 **Lounge: DONE 23 Dec 2026.** Sofa cuddles, nine TV shows, naps by the fire, the garden window, trophies on the left shelf, her two closest friends in the frames, a rug. The small right shelf stays empty for step 5.
 **Kitchen: painting in, 24 Dec 2026.** Everything painted can be tapped, the fridge opens, the stove lights, her bowls stand there too. Still open for later: spots she goes to alone, and something that remembers.
-**Then** bathroom and last the bedroom (paused by the owner, 24 Dec 2026). The painting comes first. Until the bathroom's painting is there: tub under the window, toilet in the nook.
-
-**Bedroom (owner, 24 Dec 2026): revamp the original, don't replace it.** The new designs we tried are dropped: they lost what made the room special.
-- Start from `assets/rooms/bedroom_day.webp` and `bedroom_night.webp`. **Keep:** the angled front door on the left wall, the two back corners and the right wall coming towards us, the thick flowering vines, the lanterns, the hanging moon and stars, the curtained window, the shelf with its ivy.
-- The owner gives a reference picture for the new look. That picture and the owner's words in the chat decide; this list only helps.
-- **Owner wishes:** a super cute, cosy, deep-looking open den for Lara near the window; the lamp off the middle of the floor; a nicer toy basket; bigger bowls in a better place; everything drawn as one matching set.
-- Keep the middle of the floor open. No characters or text in the painting. The original wall and floor lines stay where they are, even where `docs/ART_PERSPECTIVE.md` gives other numbers.
-- Room versions in other themes: an idea for later, not now.
+**Bathroom: painting in, 24 Dec 2026.** Tub and toilet painted in and tappable, potty by tapping. **Bedroom: painting in, 24 Dec 2026** (the original room, closer): den under the window, lamp by the shelf, bigger bowls and basket, open middle.
+Still open for later in both: spots she goes to alone, and something that remembers. Room versions in other themes: an idea for later, not now.
 
 ## 4. Step 3: friends come to the house
 - At most **one knock a game day**, from 2 hearts, when Lara is home and awake, never in the first three days or during a scene. A knock, then "Let them in" or "Not now" (no penalty, no sulking).

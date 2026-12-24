@@ -1,8 +1,8 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting for Claude right now:** `bedroom_revamp/` and `bathroom_revamp/` (owner-approved day/night art; placement READMEs included).
+**Waiting for Claude right now:** nothing.
 
-**Owner-approved bedroom revamp staged 24 Dec 2026 (Astra):** `bedroom_revamp/` → `bedroom_day.webp`, `bedroom_night.webp` (1080×2400). Close scale to lounge, wider shelf, shorter window moved right, original decorations and empty floor. Claude to process both and adjust placement as required.
+**Processed 24 Dec 2026 (Claude):** `bedroom_revamp/` and `bathroom_revamp/` → `rooms/bedroom_day|night`, `rooms/bathroom_day|night`, copied as they were. The tub's foam (`furniture/bathroom_tub_foam_day|night`) is drawn by code. Sources removed.
 
 **Processed 24 Dec 2026 (Claude):** `kitchen_revamp/` → `rooms/kitchen_day`, `rooms/kitchen_night` (quality 90), plus `furniture/kitchen_table_front_*`, `kitchen_fridge_open_*`, `kitchen_stove_lit` made from it. `lounge_trophies/` → `items/trophy_<name>` (trimmed). Sources removed, the placement READMEs stay.
 

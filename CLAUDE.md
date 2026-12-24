@@ -81,7 +81,7 @@ tools/test_friend_places.mjs  the three friends' places (opening, who is home, w
 tools/test_friend_rewards.mjs  friends' presents, Friends' corners, movie night and picnic (who, when, 7 days, coins once), plain Node: `node tools/test_friend_rewards.mjs`
 tools/test_christmas.mjs  season dates, The Present Job (0 to 7 friends, rewards once), the Grinch and Max, plain Node: `node tools/test_christmas.mjs`
 tools/test_lounge.mjs    her lounge spots (favourites, hours, tree), TV shows, trophies, photos, old saves, plain Node: `node tools/test_lounge.mjs`
-tools/test_house.mjs     kitchen + bathroom (painted taps, open fridge, lit stove, on screen, tub and toilet out of her way), shelf cups, plain Node: `node tools/test_house.mjs`
+tools/test_house.mjs     bedroom + kitchen + bathroom (painted taps, open fridge, lit stove, on screen, she never stands in a piece or a bowl), potty lines, shelf cups, plain Node: `node tools/test_house.mjs`
 tools/test_minigames.mjs  rings (meet exactly, inside the window, off her face), lines on her fur, tuned numbers unchanged, plain Node: `node tools/test_minigames.mjs`
 tools/check_fit.py      every wearable on every pose: painted bow hidden, eyes + ear bows clear (marks in tools/lara_marks.json)
 tools/make_bare.py      makes assets/bare/<pose>.webp, the fur patch over her painted neck bow (run after new pose art)
@@ -109,8 +109,6 @@ Accessories: only pastel pieces that match Light Lara (the dark collars collar0�
 
 ## Status
 Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the history).
-- Playthrough decisions (23 Dec 2026, Claude): Gojo's card lesson from day 2 (`LESSON.day`); the circus tent from day 4 (a place that has appeared stays, `state.unlocked.rooms`); Pomni's quest "Looking for the exit" from day 8
-  (quest gate `day`); once the Noodle Bar hires, one of the 3 shifts is only for it (`keeps` in data/noodleBar.js); new games don't own the three plush prizes. Egg: waits for the growing-up update. Save **v32**. Tested 360x820 + 412x880, not yet on the real phone.
 - Circus growth (23 Dec 2026, Claude): the circus is now Park ⇄ **Willow Bridge** ⇄ **Lantern Lane** ⇄ Tent Gate. Water is not walkable (`creek` in data/zones.js, `core/walk.js`); stepping stones hop at Jump 3 with a one-time skill gate hint (`scenes/creek.js`).
   Lantern Lane is decoration only. All three open with the gate (`opens: { place }`). Save **v33**. Run `node tools/test_creek.mjs` after circus zone changes. Tested 360x820 + 412x880, not yet on the real phone.
 - Friends update A + B (23 Dec 2026, Claude): all seven friends to 10 hearts: 6-heart quests + closer lines (`data/closeFriends.js`), their scenes (`closeScenes.js`), the 8 and 10 heart scenes (`bigScenes.js`, rules `systems/bigScenes.js`: one a game day, in order, never missed; 💗 over the head).
@@ -131,5 +129,8 @@ Older status entries: docs/STATUS_HISTORY.md (read only if a task needs the hist
   New for painted pieces: `looks` = pictures over the painting (fridge `open`, stove `lit`), `front` = a cut-out Lara can walk behind (the table); both crossfade day / night (`scenes/roomPainted.js`). Her bowls also stand in the kitchen (same food as the bedroom's).
   Bathroom (old art until its revamp): tub under the window, toilet in the nook, the floor starts in front of both. Seven little cups on the lounge shelf (`SHELF` in data/cups.js, `shelf` in data/circusCups.js).
   Run `node tools/test_house.mjs` after changes there. Save **v39**. Tested 360x820 + 412x880, not yet on the real phone.
-- Next: `docs/REFINE_PLAN.md` step 2: the bathroom revamp when its art is there (bedroom paused by the owner); then friends visiting, tricks and habits, keepsakes last; the extras left in DESIGN §18 after that.
+- Bedroom + bathroom repaint, tap-tap potty (24 Dec 2026, Claude; Refine step 2 done): Astra's bedroom and the owner's bathroom at the lounge's scale, whole width on screen. Bedroom: den under the window, lamp by the shelf, bigger bowls, basket and rug, open middle.
+  Bathroom: tub and toilet are `painted` (`stand` = floor in front, `seat` = on the toilet, `looks.foam`); the loose ones are gone. Lara climbs into bed from the front, and `standPoint` in Room.js keeps Daddy's taps out of furniture.
+  Potty (`scenes/roomPotty.js`): on the seat every tap fills a bar (`ECONOMY.potty.taps` / `stages`, lines in `SPEECH.potty`); no clock, no failing, no oops during a trip. Run `node tools/test_house.mjs` after changes there. Save **v40**. Tested 360x820 + 412x880, not yet on the real phone.
+- Next: `docs/REFINE_PLAN.md` step 3: friends visiting; then tricks and habits, keepsakes last; the extras left in DESIGN §18 after that.
 - Playable build: download `RaisingLara.html` from the `play-build` release, or use Claude artifact slug 98751c60-4e41-4679-aa02-dadadb45b7d9.
