@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude (director chat) · The road to finished: no meadow, cards you win, plans tidied
+Did: wrote down the owner's decisions. The meadow, trails and wild battles are dropped everywhere they were still planned; tracking will use the places we have. New plan for cards (REFINE_PLAN section 8) and one order for everything that is left (section 7). Night plan added in small parts. Only plans changed, no game code.
+For Claude: REFINE_PLAN section 7 is the order. Where an older text disagrees with it, section 7 wins. The locked meadow path stays in the game until tracking is built.
+Art needed: later, see the top of ART_WISHLIST.
+
 ## 2026-12-24 · Claude · Bathroom rug and softer floor; three more rooms come alive
 Did: (A) rug slot in the bathroom with the cream bow rug, free for everyone, 60 coins back to whoever owned it since the Bow Shop opened (a save cannot tell bought from given, so all of those get them). Light streaks on both bathroom pictures cut by two thirds: only floor pixels changed, files stay lossless. The whole width was already on screen since the repaint; a test guards it now.
 (B) Spots for the bedroom, kitchen and bathroom in the lounge's own system, her daily rhythm, and asking at doors. `late` in data/homeSpots.js became `instead` (any condition, not only hours). The yarn ball picture is cut out of the bedroom painting, no new art.

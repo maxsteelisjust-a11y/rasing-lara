@@ -35,13 +35,13 @@ Owner:
 ## Parked
 (none yet)
 
-## Merge minigame (owner idea, 20 Dec 2026; Claude recommends YES, low priority)
+## Merge minigame (owner idea, 20 Dec 2026; PARKED until the game is finished, 24 Dec 2026)
 Suika-style: drop balls into a jar, two the same merge into the next bigger one, a soft overflow line (no game over, "match the top pair to recover").
 Owner's video shows a dark CRT look with face balls; we would restyle it pastel. Best homes: the **lounge TV arcade** (daily coin cap) and/or a **Pomni and Jax circus game**.
 Chain idea: bunny > hedgehog > duckling > fox > stag > Lara, so it matches the cards. Touch: drag to aim, release to drop. Needs a physics engine (Phaser's Matter, check).
 Plan: one Sonnet High session as a new minigame mechanic, after Stage E4. Owner has not said yes yet.
 
-## SMG4 photo shoot and "Blooper reel" (proposed by Claude, 20 Dec 2026; owner has not said yes)
+## SMG4 photo shoot and "Blooper reel" (BUILT, 23 Dec 2026)
 SMG4's signature activity: he asks Lara to pose (Sit, Paw, Jump, a nap) and takes pictures; the snaps collect on a Journal page
 called "Blooper reel", with a funny caption per pose and a flash effect. At 10 hearts the best ones play as "Lara: The Movie" on the
 lounge TV. Pure data for poses and captions plus one small scene; needs a screenshot or sprite-capture helper. Cost: small to medium.

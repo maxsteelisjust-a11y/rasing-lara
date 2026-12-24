@@ -223,6 +223,7 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | Cups (Puppy → Star) | 12, 14, 16, 18 | grows by cup | clever, the last cup tricky | |
 
 ## 8. Collecting (where cards come from)
+**Being reworked (owner, 24 Dec 2026): `docs/REFINE_PLAN.md` section 8 is the plan and wins over this section** (one pack a day, only 18 cards for sale, cards won in battles, Friend's rules, the Card Cup). This is how it works until that is built. Meadow, trails and wild duels are dropped.
 | Source | What you get | Odds / rule |
 |---|---|---|
 | **First dig** | the **Starter Deck** from a buried chest: Meadow Bunny ×2, Fluttery Butterfly ×2, Little Hedgehog ×2, Pond Duckling, Garden Mouse, Happy Hop, Cosy Bow (all W1 Commons; after the character swap read it as Tari ×2, Niffty ×2, Gangle ×2, Luigi, Megumi, Happy Hop, Cosy Bow, see the mapping table in section 5) | once |

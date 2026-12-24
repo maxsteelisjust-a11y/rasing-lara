@@ -217,7 +217,7 @@ win also gives the Moon Sprite card. Numbers in `ECONOMY.cups`.
 3. **Lounge** — cosy room, **collection area** (plush dolls, card binder; §4.8, §8). 4. **Garden** — dig with Lara, plant.
 5. **Park** (home door → park; training area, cup stage, **first visitor**, fetch).
 6. **Town** — Lara's Bakery (job), Bow Shop, Curio Shop (§6.1).
-7. **Trails** — from the park path: meadows → woods → deep woods → lake → hills…, each gated by skills (§5.3).
+7. ~~Trails~~ dropped (owner, 24 Dec 2026): no meadow, woods or lake. Tracking happens in the places that exist (docs/REFINE_PLAN.md §6).
 
 **Build order (owner decision):** finish the **house** first (care loop, kitchen + cooking, bathroom,
 den, decorating basics), then the **park** (owner's chosen pixel park in assets/incoming), first visitor
@@ -252,6 +252,8 @@ each scene toward the next (scenery continues across the edge). *Code session: r
 logic once and copy it; do not invent a different one.*
 
 ### 6.2 Trails & exploring
+**DROPPED (owner, 24 Dec 2026): do not build the meadow, the other trail zones or wild battles.** Tracking and keepsakes use the existing places: docs/REFINE_PLAN.md §6. What is below is only history.
+
 Zones in a chain, each its own scene and each opened by a skill gate (§5.3): **Park → Meadow → Woods → Deep
 woods → Lake → Hills** (extendable in `src/data/zones.js`). Inside a zone: forage items, **dig spots**
 (sparkle cracks, Animal-Crossing style: treasure, seeds, rare **cards**), obstacles, hidden paths, villagers.

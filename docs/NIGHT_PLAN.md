@@ -8,6 +8,7 @@ One chat works through this file, one part at a time. **Re-read the rules and th
 - One part at a time, straight to main, in small commits, only when its own tests and the content check pass. Pull before every push. Never force-push or rewrite history.
 - main must always work. If a part goes wrong, revert it with a new commit, note why, go on to the next.
 - Old saves keep working. Nobody loses coins, items, hearts, quests or places.
+- Leave these alone, they have their own turn: where cards come from, packs and battle prizes (REFINE_PLAN §8), tracking, and the locked meadow path in the park (it goes with tracking; Gojo's first meeting depends on it).
 - No new art, no sound yet. Don't change stories, characters or the look of rooms beyond what is written here. Bigger ideas go in docs/IDEAS.md.
 - Test at 360x820 first, then 412x880. Keep effects light for the Blackview Wave 10.
 - During a part, run only the tests it touches. The full round is in the two checks.
@@ -60,6 +61,7 @@ Their own places feel empty: the owner never finds them there. First find out wh
 Run every test, the content check and the old-save test. Play by tapping: a new game for 5 days, and a late save. Go through every exit and every friend. Fix what you find. Update CLAUDE.md, board, log and the play build, and check the published file opens. **The game must be good to play here, even if nothing below gets done.**
 
 ## Run 2: make it better
+**Not in the first night.** The owner plays Run 1 first, then the cards are built (docs/REFINE_PLAN.md §8), then parts 9 to 13. Only part 8 may be done early, when Run 1 is finished.
 ### [ ] 8. Every quest, start to finish
 The owner can't test these. Play every quest of Gojo, Mahito, Vox, Pierrot, Pomni, Jax, SMG4 and the Grinch with Max, up to 10 hearts. Each must start, be possible to finish, give its reward once, survive closing and reopening, and never block another. Speeding up time or setting hearts to reach a quest is fine; skipping the quest itself is not. Fix every real bug, with a test where it helps.
 
