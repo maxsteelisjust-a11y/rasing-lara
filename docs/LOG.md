@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Astra · Bedroom scale, shelf and window, day/night
+Did: owner resumed bedroom and approved close-scaled art based on the original pink room. Enlarged wall decorations and room features, widened the shelf, shifted the shortened window right to avoid overlap; no furniture added, floor kept empty. Night version adds cosy purple ambient lighting and glowing existing lanterns. Staged the two approved 1080×2400 WebPs in `assets/incoming/bedroom_revamp/` with placement README.
+Tested: compared the bedroom and lounge at the same Lara scale, checked day/night visually and image dimensions, matched uploaded Git blob checksums. Not tested in-game; day/night are close matched repaints, not guaranteed pixel-identical.
+For Claude: install the two backgrounds together, retain interactive furniture separately, adjust floor edge and exits, and check phone layout and day/night crossfade. Right arch partly cropped as in approved art. No game code, live art or manifest changed by Astra.
+Art needed: bathroom revamp remains on the board.
+
 ## 2026-12-24 · Claude · Kitchen repaint in, bathroom re-laid, lounge cups
 Did: the kitchen pair is live (saved at quality 90). Fridge, stove, table and cushion are painted in and tappable (Market, food menu, food menu); the loose fridge, stove, table, stools, corner plant, basket and jar are out of the room. From the old sprites and the new painting I made: the fridge's lower door open (day + night), the lit stove, a cut-out of the table so Lara walks behind it. Kitchen: whole room width on screen, exit signs over the open floor, her two bowls front middle, the Friends' corner under the stove, she eats beside the table.
 Bathroom, same art: tub against the wall under the window, toilet (bigger) on the ledge of the tiled nook, the floor starts in front of both. Lounge shelf: Astra's seven cups and medals (also in the "Lara's cups" sheet; the cup shows keep the old pictures).

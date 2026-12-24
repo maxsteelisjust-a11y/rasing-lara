@@ -5,7 +5,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 ## Now (owner decisions waiting to be built on top of step 1)
 - [x] [Astra] **Kitchen revamp** — OWNER APPROVED + SOURCE STAGED 24 Dec 2026: matching full-width 1080×2400 kitchen day/night paintings, larger fridge/sink/stove and window, warm pendants, no archways (owner's final decision), left table and cushion. PROCESSED (Claude, 24 Dec 2026).
 - [ ] [Astra] **Bathroom revamp** (after the kitchen) — edit the ORIGINAL `assets/rooms/bathroom_day.webp`, same way. Stage in `assets/incoming/bathroom_revamp/`.
-- [ ] PAUSED by the owner 24 Dec 2026: Bedroom revamp. Don't work on it until the owner asks. Brief for later: docs/REFINE_PLAN.md §3 "Bedroom".
+- [x] [Astra] **Bedroom revamp** — OWNER APPROVED + SOURCE STAGED 24 Dec 2026: 1080×2400 bedroom day/night scaled to lounge, wider shelf, shorter window moved right, original decor and clear empty floor; no added furniture. `assets/incoming/bedroom_revamp/`; Claude to process.
 - [x] [Astra] Small lounge trophies — OWNER APPROVED + SOURCE STAGED 23 Dec 2026: 7 transparent 256×256 pastel cups and circus medals in `assets/incoming/lounge_trophies/`, shelf placement README. PROCESSED (Claude, 24 Dec 2026).
 - [x] [Claude] DONE 23 Dec 2026. Lounge overhaul (owner 23 Dec 2026): Astra's repaint in, painted sofa / TV / fireplace / shelves alive, trophies and friends' photos, rug slot, Lara lives in the room — docs/REFINE_PLAN.md §3.
 - [x] [Claude] DONE 24 Dec 2026. Kitchen repaint in the game, bathroom tub and toilet moved, lounge cups (owner 24 Dec 2026) — docs/REFINE_PLAN.md §3.
