@@ -6,7 +6,7 @@ Only one Claude Code chat works at a time.
 **Part A: people and stories** (all art and all lines are ready)
 - [x] [Claude] DONE 24 Dec 2026. **A1. Cards, set 2:** 8 new cards, new art for Gojo and the Goose — docs/CARDS.md §5
 - [x] [Claude] DONE 24 Dec 2026. **A2. The Jester and the Ticket Master** at the circus, the story "One little star", Pierrot jealous — docs/REFINE_PLAN.md §9
-- [ ] [ ] **A3. The new park, Mahito's burrow inside, one more Jax quest, Card Cup trophies** — docs/REFINE_PLAN.md §10
+- [ ] [Claude] **A3. The new park, Mahito's burrow inside, one more Jax quest, Card Cup trophies** — docs/REFINE_PLAN.md §10
 - [ ] [ ] **A4. Crossover:** 52 chats, 13 lines about each other, five little scenes — docs/CROSSOVER.md
 
 **Part B: Lara and the world**
