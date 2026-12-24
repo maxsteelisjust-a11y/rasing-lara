@@ -12,6 +12,14 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · Friends come to the house
+Did: a knock at most once a game day (card above the dock, "Let them in" / "Not now", they leave quietly without an answer), eight visits with two versions each, a small sign with the room, and friends who notice their presents, a new trick, a cup or a dirty Lara, in the park and at home. Everything they say and do is in data/visits.js and data/notices.js.
+A visit: they walk in, Lara runs up, 3 friendship and 12 fun once, one thing to tap (three gags in turn), a goodbye after a game hour, one diary line. Fridge, bed, tub, bowls, corners and exits stay free; Jax gets off the lid as soon as Lara needs the potty.
+Choices: Gojo's head is hidden behind the open fridge door (that part of the picture is drawn in front of him). While a friend is at the house, park games that need the park are hidden from their talk, and a quest that ends in a scene waits for its own place. The Grinch and Max come together as one visit.
+Tested: new tools/test_visits.mjs, all plain Node tests, content checker, old saves (v11 to v42 → v43); every visit at 360x820, then a few at 412x880; knock, sign, talk, fridge, potty trip, tour, goodbye, leaving for the park.
+Open: not yet on the real phone. How often somebody knocks is one number (`ECONOMY.visits.every`).
+Art needed: none.
+
 ## 2026-12-24 · Claude · Bathroom rug and softer floor; three more rooms come alive
 Did: (A) rug slot in the bathroom with the cream bow rug, free for everyone, 60 coins back to whoever owned it since the Bow Shop opened (a save cannot tell bought from given, so all of those get them). Light streaks on both bathroom pictures cut by two thirds: only floor pixels changed, files stay lossless. The whole width was already on screen since the repaint; a test guards it now.
 (B) Spots for the bedroom, kitchen and bathroom in the lounge's own system, her daily rhythm, and asking at doors. `late` in data/homeSpots.js became `instead` (any condition, not only hours). The yarn ball picture is cut out of the bedroom painting, no new art.

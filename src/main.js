@@ -36,6 +36,8 @@ import { initBakerySheet } from './ui/bakerySheet.js';
 import { initNoodleSheet } from './ui/noodleSheet.js';
 import { initShops } from './ui/shopSheet.js';
 import { initPuppets } from './ui/puppetTheatre.js';
+import { initVisits } from './ui/visitSign.js';
+import { notices } from './systems/notices.js';
 import { initMemories } from './systems/memories.js';
 
 const away = loadGame();
@@ -67,6 +69,8 @@ initShops();
 initPuppets();
 initBakery();
 initMemories();
+notices.init();
+initVisits();
 startAutosave();
 
 // The canvas has the same shape as the screen (720 wide, as tall as needed) so the room fills it.

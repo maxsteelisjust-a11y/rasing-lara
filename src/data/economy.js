@@ -94,6 +94,10 @@ export const ECONOMY = {
   // Movie night and the picnic (systems/groupEvents.js): how many friends at how many hearts it takes; friendship for each friend there and coins the first time, later friendship only; game days between two.
   groupEvents: { friends: 3, hearts: 4, points: 5, coins: 60, pointsAgain: 3, every: 7 },
 
+  // Friends who come to the house (systems/visits.js): the first game day somebody may knock, hearts it takes, about how many free game minutes it takes until they do, how long they stay, how long
+  // (real seconds) a knock waits for an answer; friendship with each of them and fun for Lara, once a visit. No coins.
+  visits: { fromDay: 4, hearts: 2, every: 40, stay: 60, waitSecs: 25, points: 3, fun: 12 },
+
   // The Present Job at Christmas (systems/presentJob.js): presents a game day, friendship with the Grinch and Max for each one and at the end, with the friend she took it from, coins
   // at the end (once). bakerBelow = with fewer friends than this the bakery window is a job too. scarfAt = the present that earns the scarf.
   presentJob: { perDay: 3, each: 4, end: 10, friend: 1, coins: 40, bakerBelow: 2, scarfAt: 3 },

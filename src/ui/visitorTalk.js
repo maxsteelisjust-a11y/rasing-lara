@@ -11,6 +11,8 @@ import { battles } from '../systems/battles.js';
 import { presentJob } from '../systems/presentJob.js';
 import { JOB_TEXT } from '../data/presentJob.js';
 import { playGame, stageOf } from '../systems/playShow.js';
+import { notices } from '../systems/notices.js';
+import { atHome } from '../systems/atHome.js';
 import { presents } from '../systems/presents.js';
 import { PRESENT_TEXT } from '../data/presents.js';
 import { VISITORS, FRIENDSHIP, MOODS } from '../data/visitors.js';
@@ -142,13 +144,13 @@ async function talk(id, play = false) {
     const n = state.lara.needs;
     const pool = n.hunger < 30 && v.lines.hungry ? 'hungry' : n.energy < 25 && v.lines.sleepy ? 'sleepy' : 'greet';
     if (pool !== 'greet') room?.visitors.pose(id, pool, 2600);
-    if (!first) await say([friends.line(id, pool)], MOODS[pool]);
+    if (!first) await say([(pool === 'greet' && notices.line(id)) || friends.line(id, pool)], MOODS[pool]);
     for (;;) {
-      const q = friends.quest(id), qs = friends.questState(id);
+      const home = atHome(id), qs = friends.questState(id), q = home && qs === 'ready' && friends.quest(id).found ? null : friends.quest(id);   // at Lara's house: a quest that ends in a scene waits for its own place
       const options = [
         { id: 'chat', label: '💬 Chat', off: friends.of(id).talkDay === state.clock.day },
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
-        v.play && { id: 'play', label: `${v.play.icon} ${v.play.label}`, off: !friends.canPlay(id) },
+        v.play && !(home && v.play.kind !== 'orb') && { id: 'play', label: `${v.play.icon} ${v.play.label}`, off: !friends.canPlay(id) },
         id === 'smg4' && state.place === v.den.zone && { id: 'reel', label: '🎞️ Blooper reel' },
         id === 'grinch' && presentJob.ask().length && { id: 'job', label: JOB_TEXT.label },
         battles.ids().includes(id) && battleOption(id),

@@ -59,7 +59,7 @@ A home that looks lived in, where Lara does things by herself. A room is done wh
 **Bathroom: painting in, 24 Dec 2026.** Tub and toilet painted in and tappable, potty by tapping. **Bedroom: painting in, 24 Dec 2026** (the original room, closer): den under the window, lamp by the shelf, bigger bowls and basket, open middle.
 Her spots are in both (24 Dec 2026), and her day has a gentle rhythm. Still open for later: something in these rooms that remembers. Room versions in other themes: an idea for later, not now.
 
-## 4. Step 3: friends come to the house
+## 4. Step 3: friends come to the house (DONE 24 Dec 2026: `data/visits.js`, `data/notices.js`)
 - At most **one knock a game day**, from 2 hearts, when Lara is home and awake, never in the first three days or during a scene. A knock, then "Let them in" or "Not now" (no penalty, no sulking).
 - They stay about one game hour, then leave by themselves. Nobody lives there. A friend who is at the house is not in the park. Pick those not seen lately first.
 - Each has a room, a bit of trouble and **one thing to tap**. Two versions each, so it does not repeat. Nothing is ever taken, broken or moved for good.
@@ -90,4 +90,4 @@ No ages and no new size: growing up stays parked.
 - Then, on its own: the **meadow** and the Track lesson.
 
 ## 7. Order
-1 and 1b (done) → 2 the house (lounge done, then the other rooms) → 3 friends visiting → 4 tricks and habits → 5 keepsakes, last. A play test on the real phone goes in as soon as the owner has time; its fixes come before the next step.
+1 and 1b (done) → 2 the house (done) → 3 friends visiting (done) → 4 tricks and habits → 5 keepsakes, last. A play test on the real phone goes in as soon as the owner has time; its fixes come before the next step.

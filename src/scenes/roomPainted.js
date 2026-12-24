@@ -46,6 +46,7 @@ export class RoomPainted {
   /** `at` = the room point Daddy tapped. */
   tap(id, at) {
     const { room } = this, d = this.defs[id], [x0, y0, x1, y1] = d.box;
+    if (room.visit?.takes(id)) return;   // a visiting friend is busy with it (Vox on the TV)
     room.fx('magic_twinkle', d.anywhere ? at : { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, 0.8);
     navigator.vibrate?.(10);
     if (d.tap) bus.emit(`prop:${d.tap}`, { slot: id }); else if (HOME_SPOTS[id]) room.cosy.daddy(id, d.anywhere && at);
@@ -57,6 +58,13 @@ export class RoomPainted {
     const list = partsOf(d).map((key, i) => { const o = this.room.add.image(d.at[0], d.at[1], key).setOrigin(0).setDepth(depth + i * 0.001); return o.setScale(d.at[2] / o.width); });
     if (!d.glows) this.parts.push(list);
     return list;
+  }
+
+  /** Part of a look once more, in front of whoever stands there: everything right of `share` of its width. Returns a function that takes it away. */
+  over(id, name, share, depth) {
+    const list = this.lay(this.defs[id].looks[name], depth), night = this.night ?? 0, tint = this.shellTint ?? 0xffffff;
+    list.forEach((o, i) => { o.setCrop(o.width * share, 0, o.width, o.height).setTint(tint); if (i) o.setAlpha(night); });
+    return () => { this.parts = this.parts.filter((p) => p !== list); list.forEach((o) => o.destroy()); };
   }
 
   /** The room's day and night pictures crossfade; the pieces laid over them do the same. */

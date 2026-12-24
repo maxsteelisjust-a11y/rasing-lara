@@ -4,6 +4,7 @@
 import { state } from '../core/state.js';
 import { isOn } from '../core/content.js';
 import { VISITORS, heartsOf } from '../data/visitors.js';
+import { atHome } from './atHome.js';
 import { GUESTS, GUESTS_PER_SHIFT } from '../data/guests.js';
 
 /** The lines that may be said now; a line is a string, or { text, needs: visitor id }. */
@@ -31,7 +32,7 @@ export const guests = {
 
   /** May this visitor be in town now? place = a job, for the few with other hours there (`at` in data/guests.js). */
   may(id, place = null) {
-    if (!this.earned(id)) return false;
+    if (!this.earned(id) || atHome(id)) return false;   // at her house: not in town
     const m = state.clock.minutes, [from, to] = GUESTS[id].at?.[place] || GUESTS[id].hours;
     return m >= from && m < to;
   },

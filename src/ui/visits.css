@@ -1,0 +1,13 @@
+/* A friend at the door (ui/visitSign.js): the knock card above the dock, and the little sign that says which room they are in. */
+#knock{position:absolute;left:12px;right:12px;bottom:calc(var(--dock-h) + 14px);z-index:18;display:flex;gap:10px;align-items:center;padding:10px 12px;background:#fffaf3;border:3px solid #8e4a6f;border-radius:20px;box-shadow:0 0 0 2px #fbd9e8,var(--shadow);animation:knockin .5s cubic-bezier(.3,1.6,.5,1)}
+#knock.out{opacity:0;transform:translateY(14px);transition:.24s}
+#knock img{flex:none;width:58px;height:58px;object-fit:contain;padding:3px;border-radius:50%;border:3px solid #e6c8ff;background:radial-gradient(circle at 50% 40%,#fff,#fde3ee 70%)}
+#knock div{flex:1;min-width:0}
+#knock b{font-size:16px}
+#knock p{margin:3px 0 0;font-size:14px;line-height:1.3;color:#5b3050}
+#knock span{display:flex;gap:8px;margin-top:8px}
+#knock button{flex:1;min-height:42px;border:2px solid var(--pink);border-radius:14px;background:#fff;font-weight:700;font-size:14px}
+#knock .yes{flex:1.4;background:#fde3ee;border-color:var(--rose)}
+@keyframes knockin{0%{opacity:0;transform:translateY(24px)}55%{transform:translateX(-5px)}70%{transform:translateX(5px)}85%{transform:translateX(-3px)}100%{opacity:1;transform:none}}
+#visitSign{position:absolute;left:10px;top:calc(66px + env(safe-area-inset-top));z-index:4;display:flex;align-items:center;gap:5px;height:32px;padding:0 11px 0 3px;border:2px solid var(--pink);border-radius:17px;background:#fff7fbe8;box-shadow:var(--shadow);font-weight:700;font-size:13px}
+#visitSign img{width:26px;height:26px;object-fit:contain;border-radius:50%;background:#fde3ee}

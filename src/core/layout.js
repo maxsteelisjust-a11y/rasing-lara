@@ -60,6 +60,12 @@ export function pieceBox(manifest, room, slot, def) {
   return b;
 }
 
+/** The box of a visitor's picture with their feet at a spot, at the biggest Visitor size setting (`sprite` = another of their pictures). */
+export function visitorBox(manifest, room, vid, [x, y], sprite = 'idle') {
+  const v = VISITORS[vid], idle = dims(manifest, v.sprites.idle), m = dims(manifest, v.sprites[sprite]);
+  return idle && m ? inkBox(m, x, y, (v.size * (v.fixedSize ? 1 : FIT.size.max) * FIT.scale * laraH(room, y)) / idle.h) : null;
+}
+
 /** Everything tappable (and every standing piece, since a piece in front blocks taps behind it) of a place.
  *  pick = { slotId: furnitureId } to try other Decorate options. Returns [{ kind, id, box, tap }]: kind = prop | flat | painted | exit | door | dig | find | visitor | shop. */
 export function placeItems(manifest, placeId, pick = {}, envelope = false) {
@@ -101,11 +107,11 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
     const m = dims(manifest, QUEST_ITEMS[item].img), size = QUEST_ITEMS[item].size * laraH(room, y), w = Math.max(size, FIND.tap), h = Math.max(size * (m ? m.h / m.w : FIND.tall), FIND.tap);
     out.push({ kind: 'find', id: `${item}${i}@${x},${y}`, box: { x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 }, tap: true, at: [x, y] });
   });
-  for (const [vid, v] of Object.entries(VISITORS)) {
+  for (const vid of Object.keys(VISITORS)) {
     const stand = standOf(vid, placeId);
     if (!stand) continue;
-    const m = dims(manifest, v.sprites.idle);
-    if (m) out.push({ kind: 'visitor', id: vid, box: inkBox(m, stand.spot[0], stand.spot[1], (v.size * (v.fixedSize ? 1 : FIT.size.max) * FIT.scale * laraH(room, stand.spot[1])) / m.h), tap: true, hours: stand.hours });
+    const box = visitorBox(manifest, room, vid, stand.spot);
+    if (box) out.push({ kind: 'visitor', id: vid, box, tap: true, hours: stand.hours });
   }
   for (const [i, d] of (room.scenery || []).entries()) {   // dressing only, not tappable: signs and cracks must not sit on it
     const m = dims(manifest, d.img);

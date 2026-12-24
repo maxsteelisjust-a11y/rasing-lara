@@ -1,6 +1,6 @@
 // Visitors in a zone (data/visitors.js, systems/friends.js): each one whose hours it is stands at their spot, lit like
 // the zone, breathing gently, with a "!" above their head when they have a quest to give or to hand in and a 💗 when a big heart scene waits (a tap plays that one first). They come and
-// go with the clock. Tap one: Lara trots over and the talk starts (ui/visitorTalk.js). Their activity runs here too
+// go with the clock. A friend who visits the house (data/visits.js, scenes/roomVisit.js) stands here too: walks in at the door, may lean or sit up on something. Tap one: Lara trots over and the talk starts (ui/visitorTalk.js). Their activity runs here too
 // (Gojo's orb fetch: he throws, she runs to it and brings it back).
 import { bus } from '../core/bus.js';
 import { ensure, info } from '../core/assets.js';
@@ -15,10 +15,15 @@ import { presentJob } from '../systems/presentJob.js';
 import { JOB_TEXT } from '../data/presentJob.js';
 import { VISITORS as FIT } from '../data/roomFit.js';
 import { FLOOR_DEPTH } from './roomProps.js';
+import { HOUSE } from '../data/rooms.js';
+import { WAYS_IN } from '../data/visits.js';
+import { visits } from '../systems/visits.js';
+import { atHome } from '../systems/atHome.js';
 import { playTake } from './presentJobScenes.js';
 
 const CHECK_MS = 3000;       // how often arrivals / departures and the "!" are checked
 const LARA_HALF = 0.5;       // half of Lara's width, as a share of her height there
+const GLIDE_MS = 4.2;        // a visiting friend walks: ms per room unit
 const AIR = 8;               // room units between a visitor and Lara standing beside them
 const ORB_REACH = { x: [220, 320], y: [40, 160] };   // a place can have its own (data/zones.js orbReach)
 const ORB = 'items/throw_orb', ORB_SIZE = 0.25;   // its picture, and its height next to Lara
@@ -43,7 +48,7 @@ export class Visitors {
   constructor(room) {
     this.room = room;
     this.list = {};      // id → { img, mark, shadow }
-    if (!liveEntries(VISITORS).some(([id]) => standOf(id, room.place))) return;
+    if (!HOUSE.includes(room.place) && !liveEntries(VISITORS).some(([id]) => standOf(id, room.place))) return;   // at home somebody may come by any time
     this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => this.sync() });
     const offs = [bus.on('quest:done', () => this.sync()), bus.on('friend:heart', () => this.sync()), bus.on('visitors:size', () => this.resize())];
     room.events.once('shutdown', () => offs.forEach((off) => off()));
@@ -55,6 +60,7 @@ export class Visitors {
   /** A first-meeting scene plays: everyone else steps out of the picture (and cannot be tapped) until it is over. */
   hush(on) {
     this.hushed = on;
+    this.room.visit?.hush(on);
     for (const it of Object.values(this.list)) {
       this.room.tweens.add({ targets: it.img, alpha: on ? 0 : 1, duration: 400 });
       this.room.tweens.add({ targets: it.shadow, alpha: on ? 0 : 0.35, duration: 400 });
@@ -85,13 +91,48 @@ export class Visitors {
     this.list[id] = { img, shadow, mark: null };
     this.fit(id);
     sc.tweens.add({ targets: [img, shadow], alpha: { from: 0, to: (t) => (t === shadow ? 0.35 : 1) }, duration: 500 });
-    this.pose(id, 'wave', 1500);
+    if (!standOf(id, sc.place).visit) { this.pose(id, 'wave', 1500); return; }
+    if (visits.fresh) { this.place(id, WAYS_IN[sc.place]); this.settle(id); }
+  }
+
+  // ---- moving about (a visit to the house) --------------------------------------------------------
+  /** Put them somewhere: size, depth and shadow follow. */
+  place(id, [x, y]) {
+    const { img, shadow } = this.list[id];
+    img.setPosition(x, y).setDepth(FLOOR_DEPTH + y).setScale(standScale(this.room, id, VISITORS[id].size, y));
+    shadow.setPosition(x, y - 2).setDepth(FLOOR_DEPTH + y - 1);
+  }
+
+  /** Trot to a spot on the floor, or hop there (`up`: onto or off a seat). Resolves when they are there. */
+  glide(id, [x, y], up = false) {
+    const it = this.list[id], sc = this.room, from = { x: it.img.x, y: it.img.y }, far = Math.hypot(x - from.x, y - from.y), ms = up ? 380 : Math.max(350, far * GLIDE_MS), t = { k: 0 };
+    if (far < 4) return Promise.resolve();
+    clearTimeout(it.back);
+    sc.tweens.killTweensOf(it.img);
+    it.mark?.destroy(); it.mark = null;
+    it.img.setTexture(VISITORS[id].sprites[up ? 'idle' : VISITORS[id].sprites.trot ? 'trot' : 'idle']).setAngle(0).setFlipX(!up && !!VISITORS[id].sprites.trot && x < from.x);
+    return new Promise((done) => sc.tweens.add({ targets: t, k: 1, duration: ms, onUpdate: () => {
+      if (!it.img.active) return;
+      this.place(id, [from.x + (x - from.x) * t.k, from.y + (y - from.y) * t.k]);
+      if (up) it.img.y -= Math.sin(t.k * Math.PI) * 46; else it.img.setAngle(Math.sin(t.k * far / 14) * 2.5);
+    }, onComplete: () => { if (it.img.active) this.place(id, [x, y]); done(); } }));
+  }
+
+  /** To where they stand today (by way of the floor in front of a seat), and make themselves at home. */
+  async settle(id) {
+    const it = this.list[id], stand = standOf(id, this.room.place);
+    it.busy = true;
+    if (stand.beside && Math.abs(it.img.x - stand.spot[0]) > 60) await this.glide(id, stand.beside);
+    await this.glide(id, stand.spot, !!stand.beside || it.up);
+    it.busy = false;
+    it.up = !!stand.beside;
+    if (this.list[id] === it) { this.fit(id); this.mark(id); }
   }
 
   /** Standing picture at the current size, with its shadow and its breathing. */
   fit(id) {
-    const { img, shadow } = this.list[id], v = VISITORS[id], sc = this.room;
-    img.setTexture(restOf(id)).setScale(standScale(sc, id, v.size, img.y));
+    const { img, shadow } = this.list[id], v = VISITORS[id], sc = this.room, stand = standOf(id, sc.place);
+    img.setTexture(restOf(id)).setScale(standScale(sc, id, v.size, img.y)).setAngle(stand?.lean || 0).setFlipX(!!stand?.flip);
     shadow.setDisplaySize(img.displayWidth * 0.8, img.displayWidth * 0.16);
     sc.tweens.add({ targets: img, scaleY: img.scaleY * 1.015, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
@@ -112,6 +153,7 @@ export class Visitors {
   leave(id) {
     const it = this.list[id], sc = this.room;
     delete this.list[id];
+    clearTimeout(it.back);
     it.mark?.destroy();
     sc.tweens.add({ targets: [it.img, it.shadow], alpha: 0, duration: 600, onComplete: () => { it.img.destroy(); it.shadow.destroy(); } });
   }
@@ -123,11 +165,12 @@ export class Visitors {
   mark(id) {
     const it = this.list[id];
     if (!it) return;
-    const st = friends.questState(id), want = presentJob.can(id) ? JOB_TEXT.icon : this.bigScene(id) ? '💗' : st === 'new' || st === 'ready' ? '!' : null;
+    const st = friends.questState(id), later = st === 'ready' && atHome(id) && friends.quest(id).found, want = presentJob.can(id) ? JOB_TEXT.icon : this.bigScene(id) ? '💗' : (st === 'new' || st === 'ready') && !later ? '!' : null;   // later: its last scene plays in its own place
     if (it.mark && it.mark.text !== want) { it.mark.destroy(); it.mark = null; }
     if (want && !it.mark) {
       const sc = this.room;
-      it.mark = sc.add.text(it.img.x, it.img.y - it.img.displayHeight - 14, want, { fontFamily: 'Trebuchet MS', fontSize: '34px', fontStyle: 'bold', color: '#ffffff', stroke: '#d9789f', strokeThickness: 8 })
+      const lean = Phaser.Math.DegToRad(it.img.angle), tall = it.img.displayHeight + 14;
+      it.mark = sc.add.text(it.img.x + Math.sin(lean) * tall, it.img.y - Math.cos(lean) * tall, want, { fontFamily: 'Trebuchet MS', fontSize: '34px', fontStyle: 'bold', color: '#ffffff', stroke: '#d9789f', strokeThickness: 8 })
         .setOrigin(0.5, 1).setDepth(20000);
       sc.tweens.add({ targets: it.mark, y: it.mark.y - 8, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     }
@@ -141,9 +184,9 @@ export class Visitors {
     const moment = MOMENTS[name] || name;
     const key = [moment, ...(MOMENT_FALLBACK[moment] || [])].map((n) => v.sprites[n]).find(Boolean);
     if (!key || key === restOf(id) || !this.room.textures.exists(key)) return;
-    it.img.setTexture(key).setScale(standScale(this.room, id, v.size, it.img.y));
+    it.img.setTexture(key).setScale(standScale(this.room, id, v.size, it.img.y)).setAngle(0);
     clearTimeout(it.back);
-    it.back = setTimeout(() => { if (it.img.active) it.img.setTexture(restOf(id)).setScale(standScale(this.room, id, v.size, it.img.y)); }, ms);
+    it.back = setTimeout(() => { if (it.img.active) it.img.setTexture(restOf(id)).setScale(standScale(this.room, id, v.size, it.img.y)).setAngle(standOf(id, this.room.place)?.lean || 0); }, ms);
   }
 
   /** p on the floor, kept far enough from the walls that all of her stays on screen. */
@@ -165,7 +208,9 @@ export class Visitors {
 
   /** Where Lara stands to talk: beside them, on the side she is coming from unless that one covers somebody more. */
   besidePoint(id) {
-    const [x, y] = standOf(id, this.room.place).spot, gap = besideGap(this.room, id, VISITORS[id].size, y), side = this.room.lara.x < x ? -1 : 1;
+    const { beside } = standOf(id, this.room.place);
+    if (beside) return this.inside({ x: beside[0], y: beside[1] });
+    const { x, y } = this.list[id].img, gap = besideGap(this.room, id, VISITORS[id].size, y), side = this.room.lara.x < x ? -1 : 1;
     const spots = [side, -side].map((s) => this.inside({ x: x + s * gap, y: y + 10 }));
     return this.cover(spots[1]) < this.cover(spots[0]) ? spots[1] : spots[0];
   }

@@ -2,7 +2,7 @@
 // (roomProps.js), the big pieces painted into the picture (roomPainted.js) and what Lara does at them (cosySpots.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
-// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
+// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js, a friend's visit to the house in roomVisit.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
 import { queue, ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -19,6 +19,7 @@ import { RoomBowls } from './roomBowls.js';
 import { NeedBubble } from './needBubble.js';
 import { DigSpots, DIG_IMAGES } from './digSpots.js';
 import { Visitors, visitorImages } from './visitors.js';
+import { RoomVisit } from './roomVisit.js';
 import { MeetingScenes } from './meetingScene.js';
 import { QuestItems, itemImages } from './questItems.js';
 import { ShopFloor, shopImages } from './shopFloor.js';
@@ -105,6 +106,7 @@ export class RoomScene extends Phaser.Scene {
     this.potty = new RoomPotty(this);
     this.bowls = new RoomBowls(this);
     this.needBubble = new NeedBubble(this);
+    this.visit = new RoomVisit(this);
     if (way) this.brain.setPlan([{ walk: way.to }, { pose: 'idle', ms: STEER.resumeMs }]);
     if (way?.door) { this.lara.setAlpha(0); this.tweens.add({ targets: this.lara, alpha: 1, duration: 350 }); }
 

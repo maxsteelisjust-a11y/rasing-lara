@@ -9,6 +9,7 @@ import { CLOSE_QUESTS } from '../data/closeFriends.js';
 import { VISITORS, heartsOf } from '../data/visitors.js';
 import { ECONOMY } from '../data/economy.js';
 import { friends } from './friends.js';
+import { atHome } from './atHome.js';
 import { guests, questDone } from './guests.js';
 import { wallet } from './wallet.js';
 
@@ -35,7 +36,7 @@ export const bigScenes = {
   /** The ones that can start in this place right now: the friend stands there, or (with a `mark`) is not in town. */
   here(place) {
     return Object.keys(state.friends).map((who) => this.due(who)).filter(Boolean)
-      .filter((id) => this.place(id) === place && (BIG_SCENES[id].mark ? !guests.may(BIG_SCENES[id].who) : friends.here(BIG_SCENES[id].who, place)));
+      .filter((id) => this.place(id) === place && (BIG_SCENES[id].mark ? !guests.may(BIG_SCENES[id].who) && !atHome(BIG_SCENES[id].who) : friends.here(BIG_SCENES[id].who, place)));
   },
   /** Is anybody waiting to play one today? (the What next? guide) */
   any() { return Object.keys(state.friends).some((who) => this.due(who)); },

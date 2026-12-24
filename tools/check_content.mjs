@@ -32,6 +32,8 @@ const { VISITORS } = await load('src/data/visitors.js');
 const { PRESENTS } = await load('src/data/presents.js');
 const { presents } = await load('src/systems/presents.js');
 const { GROUP_EVENTS } = await load('src/data/groupEvents.js');
+const { VISITS, WAYS_IN } = await load('src/data/visits.js');
+const { NOTICES } = await load('src/data/notices.js');
 const JOB = await load('src/data/presentJob.js');
 const DOG = /^(?:\[[a-z ]+\]|\*[^*]+\*|…|\s|Woof|woof|Arf|arf|Zzz|Grr|[!?.,♥])+$/i;   // Max: barks, [wag], *acts*, never a word
 const { MEETINGS, QUEST_SCENES, ACTORS } = await load('src/data/meetings.js');
@@ -330,6 +332,48 @@ for (const [id, e] of liveEntries(GROUP_EVENTS)) {
       if (left.length < 3) err(`${from}: only ${left.length} bubbles with ${cast.join(', ')}`);
     }
   });
+}
+// Visits to the house (data/visits.js) and what friends notice (data/notices.js): real rooms, pictures, poses and people, two versions each, 12 words at most, one swear a visit, nobody named too early,
+// Pierrot mimes, Max barks; two lines for every thing a friend can notice.
+{
+  const LARA = (await load('src/data/lara.js')).POSES, text = (l) => [l.text ?? l, l.words].filter(Boolean);
+  const check = (from, who, l) => {
+    const v = VISITORS[who];
+    for (const t of text(l)) if (wordCount(t.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${t}"`);
+    if (v.silent && /\p{L}/u.test((l.text ?? l).replace(/\*[^*]*\*/g, ''))) err(`${from}: silent visitor speaks: "${l.text ?? l}"`);
+    if (who === 'max' && !DOG.test(l)) err(`${from}: Max only barks: "${l}"`);
+    leaks(from, who, [l]);
+  };
+  for (const [id, d] of liveEntries(VISITS)) {
+    point(`visit ${id}`, 'visitor', VISITORS, id);
+    if (!ROOMS[d.room]?.floor || !WAYS_IN[d.room]) err(`visit ${id}: no way into the room "${d.room}"`);
+    if (d.versions.length < 2) err(`visit ${id}: fewer than two versions`);
+    for (const l of [d.knock, d.later]) check(`visit ${id}, at the door`, id, l);
+    for (const v of d.versions) {
+      const from = `visit ${v.id}`, room = ROOMS[d.room], cast = v.cast.map((c) => c.who), first = cast[0], said = [];
+      const say = (who, l) => { said.push(...text(l)); if (who === 'tv') { if (wordCount(l) > 12) err(`${from}: over 12 words: "${l}"`); } else if (!cast.includes(who)) err(`${from}: ${who} speaks but is not there`); else check(from, who, l); };
+      for (const c of v.cast) if (!VISITORS[c.who]?.sprites[c.sprite]) err(`${from}: ${c.who} has no picture "${c.sprite}"`);
+      for (const [p, look] of Object.entries(v.state || {})) if (!room.painted?.[p]?.looks?.[look] && p !== 'tv') err(`${from}: ${p} has no look "${look}"`);
+      if (!v.note || !v.join?.length || !(v.idle?.length >= 3 || v.tour?.length >= 3) || v.thing.taps.length < 3) err(`${from}: something is missing (diary line, join, three idle lines, three taps)`);
+      if (v.thing.img) art(from, v.thing.img); else if (!room.painted?.[v.thing.painted]) err(`${from}: nothing painted is called "${v.thing.painted}"`);
+      for (const s of [...v.hello, ...v.thing.taps.flat(), ...v.bye]) {
+        if (s.fx) art(from, `fx/${s.fx}`);
+        if (s.thing?.img) art(from, s.thing.img);
+        if (s.pose && !VISITORS[s.say]?.sprites[s.pose] && !['liked', 'laugh', 'bye', 'play', 'talk', 'sleepy', 'disliked'].includes(s.pose)) err(`${from}: ${s.say} has no picture "${s.pose}"`);
+        if (s.lara && !LARA[s.lara]) err(`${from}: Lara has no pose "${s.lara}"`);
+        if (s.say) say(s.say, s.line); else if (s.line && wordCount(s.line) > 8) err(`${from}: Lara says too much: "${s.line}"`);
+      }
+      for (const s of v.join) if (!LARA[s.pose]) err(`${from}: Lara has no pose "${s.pose}"`);
+      for (const l of v.idle || []) say(l.who || first, l.who ? l.line : l);
+      for (const t of [...(v.tour || []), ...(v.way ? [v.way] : [])]) { if (!VISITORS[first].sprites[t.sprite]) err(`${from}: ${first} has no picture "${t.sprite}"`); say(first, t.line); for (const l of t.idle || []) say(first, l); }
+      if (said.filter((l) => SWEARS.test(l)).length > 1) err(`${from}: more than one swear`);
+    }
+  }
+  for (const [id, v] of liveEntries(VISITORS)) for (const k of [...(v.loner ? [] : ['placed', 'worn']), 'trick', 'cup', 'dirty']) {
+    const lines = NOTICES[id]?.[k] || [];
+    if (lines.length !== 2) err(`${id} notices "${k}" with ${lines.length} lines, not two`);
+    for (const l of lines) check(`${id} notices ${k}`, id, l);
+  }
 }
 // The Present Job (data/presentJob.js): a job for every friend who can have one, scenes that work for any three of them, short lines that leak nobody, one swear a scene, Pierrot mimes, pictures exist.
 {

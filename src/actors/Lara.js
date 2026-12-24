@@ -1,6 +1,7 @@
 // Lara's rig: draws any pose with breathing, blinking (laraBlink.js), facing, hops, size, soft contact shadow, warm rim
 // light, room light tint, a carried toy, speech bubbles and accessories pinned to each pose's anchors (data/lara.js +
 // data/accessories.js). The softened outline, rim, bow-less and front-piece pictures are made at start-up (laraLook.js).
+import { drawBubble, BUBBLE } from './speechBubble.js';
 import { POSES, SHADOW, SIZE, LOOK } from '../data/lara.js';
 import { ACCESSORIES, SLOTS } from '../data/accessories.js';
 import { ensure } from '../core/assets.js';
@@ -236,18 +237,9 @@ export class Lara extends Phaser.GameObjects.Container {
   say(text, ms = 2800, daddy = false) {
     this.bubble?.destroy();
     const sc = this.scene;
-    const t = sc.add.text(0, 0, text, {
-      fontFamily: '"Trebuchet MS", system-ui, sans-serif', fontSize: '24px', fontStyle: 'bold',
-      color: daddy ? '#4f4380' : '#7a3b66', align: 'center', wordWrap: { width: 260 },
-    }).setOrigin(0.5);
-    const w = t.width + 30, h = t.height + 20;
-    const g = sc.add.graphics();
-    g.fillStyle(daddy ? 0xf3efff : 0xfff7fb, 0.97).lineStyle(3, daddy ? 0xb8a6ec : 0xf2a9c8, 1);
-    g.fillRoundedRect(-w / 2, -h / 2, w, h, 18).strokeRoundedRect(-w / 2, -h / 2, w, h, 18);
-    g.fillTriangle(-11, h / 2 - 2, 11, h / 2 - 2, 0, h / 2 + 15);
-    g.lineBetween(-11, h / 2, 0, h / 2 + 15).lineBetween(11, h / 2, 0, h / 2 + 15);
+    const { parts, w, h } = drawBubble(sc, text, daddy ? BUBBLE.daddy : BUBBLE.lara);
     const s = 1 / this.scaleX;
-    const b = sc.add.container(0, -this.dh - (h / 2 + 22) * s, [g, t]).setScale(0.5 * s).setAlpha(0);
+    const b = sc.add.container(0, -this.dh - (h / 2 + 22) * s, parts).setScale(0.5 * s).setAlpha(0);
     b.setData('s', 0.5).setData('half', w / 2 + 6);
     this.add(b);
     this.bubble = b;

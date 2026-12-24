@@ -27,6 +27,8 @@ import { ACTS } from '../data/acts.js';
 import { FOLK } from '../data/townsfolk.js';
 import { HOME_SPOTS, COSY } from '../data/homeSpots.js';
 import { DREAMS, MEMORY_KEEP } from '../data/bedtime.js';
+import { VISITS } from '../data/visits.js';
+import { ECONOMY } from '../data/economy.js';
 
 const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0 };
 
@@ -138,6 +140,18 @@ export function sanitize() {
     if (!HOME_SPOTS[id] || !isObj(c) || !(c.n > 0) || !Number.isFinite(c.day)) { delete state.cosy[id]; continue; }
     c.n = Math.min(COSY.most, c.n);
   }
+  const vs = state.visits, whole = (n) => (Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0);
+  vs.day = whole(vs.day);
+  if (!isObj(vs.who)) vs.who = {};
+  for (const [id, r] of Object.entries(vs.who)) {
+    if (!VISITS[id] || !isObj(r)) { delete vs.who[id]; continue; }
+    for (const k of ['asked', 'seen', 'n']) r[k] = whole(r[k]);
+  }
+  const at = state.clock.day * 1440 + state.clock.minutes, on = vs.now;   // a visit going on: someone real, and never longer than a visit lasts
+  vs.now = isObj(on) && VISITS[on.who]?.versions[on.v] && Number.isFinite(on.until) ? { who: on.who, v: on.v, until: Math.min(on.until, at + ECONOMY.visits.stay), met: on.met === true, way: on.way === true } : null;
+  const nt = state.notices;
+  for (const k of ['trick', 'cup']) nt[k] = whole(nt[k]);
+  for (const k of ['said', 'last']) if (!isObj(nt[k])) nt[k] = {};
   const j = state.job;
   for (const k of ['on', 'turned', 'done']) j[k] = j[k] === true;
   for (const k of ['day', 'today']) j[k] = Number.isFinite(j[k]) ? Math.max(0, Math.floor(j[k])) : 0;
