@@ -57,7 +57,7 @@ Their own places feel empty: the owner never finds them there. First find out wh
 - Marked cards go back into the deck, it is shuffled, he draws the same number. Once per battle. The opponent never does this. Not in Gojo's card lesson.
 - Run the duel tests. Each opponent stays about as hard as now.
 
-### [ ] 7. Check 1
+### [x] 7. Check 1
 Run every test, the content check and the old-save test. Play by tapping: a new game for 5 days, and a late save. Go through every exit and every friend. Fix what you find. Update CLAUDE.md, board, log and the play build, and check the published file opens. **The game must be good to play here, even if nothing below gets done.**
 
 ## Run 2: make it better
@@ -121,6 +121,8 @@ Play by tapping at 360x820: a new game for 14 days, a late save with everything 
 - Part 5: the saving code was at its size limit, so the steps for old saves have their own file now (src/core/saveSteps.js). Save version 45.
 - Part 6: the button that ends a turn is the "Keep all" / "Swap 2" button during the first hand, so nothing new covers the table. After a swap there is still always a friend that can be played on turn 1, the rule every first hand already had. The practice battle in Settings has it too.
 - Part 6: measured in 200 battles per opponent and step. All opponents together are won 97, 68 and 43 of 100 times on steps 1 to 3; before it was 97, 69 and 44. So no numbers had to change.
+- Part 7: a robot player that only taps (tools/play_bot.mjs) played a new game for five days (pet, cook, bath, potty, train, dig, Gojo, Pierrot, Vox, Mahito, the first bakery shift, the card lesson, the nights) and a finished game with every friend, a cup, shifts and shops.
+- Part 7, found and fixed: with two "!" marks waiting in the park a third friend stayed out of sight although the Map said they were there; B.'s first note could pop up over an open Map and the shift then played under it; and in the result card of a minigame the coins could hide behind the Done button.
 
 ## Morning report
 Short and in plain words: what you fixed, what you decided, what you couldn't test, what is left, the new day table, the list of settings, and one picture of the new park and bedroom.

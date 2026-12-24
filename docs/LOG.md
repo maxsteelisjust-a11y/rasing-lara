@@ -12,6 +12,14 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · Night plan, Run 1
+Did: all seven parts of docs/NIGHT_PLAN.md; every choice is under its "Decisions". Moving between places never gets stuck. Three quarters of the playing time is light, a long absence ends in daylight, and "Sleep until morning" skips the night. Bedroom and park have clear middles. Friends live by a timetable, stay in one place at a time, walk about in the park and in town, and leave a note on the door. Help cards stop after a few times. Card battles let you swap your first hand once.
+Fixed on the way: a friend who stayed invisible while two "!" marks waited in the park, B.'s first note over an open Map, coins behind the Done button of a minigame.
+Tested: all plain Node tests, content checker, old saves up to v45, moving tests, every screen for missing pictures, a new game for five days and a finished game played by taps at 360x820, changed screens at 412x880.
+Open: not yet on the real phone. A headless browser is too slow to judge how smooth it is.
+For Claude: tools/play_bot.mjs plays the game by taps; use it before a big change goes out.
+Art needed: none.
+
 ## 2026-12-24 · Claude · Friends come to the house
 Did: a knock at most once a game day (card above the dock, "Let them in" / "Not now", they leave quietly without an answer), eight visits with two versions each, a small sign with the room, and friends who notice their presents, a new trick, a cup or a dirty Lara, in the park and at home. Everything they say and do is in data/visits.js and data/notices.js.
 A visit: they walk in, Lara runs up, 3 friendship and 12 fun once, one thing to tap (three gags in turn), a goodbye after a game hour, one diary line. Fridge, bed, tub, bowls, corners and exits stay free; Jax gets off the lid as soon as Lara needs the potty.

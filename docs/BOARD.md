@@ -13,7 +13,7 @@ Format: `- [ ] [Name] task — where it's described`. No name = free to take. Ow
 - [x] [Claude] DONE 24 Dec 2026. Bathroom floor: rug slot with the cream bow rug, softer light on the tiles (owner 24 Dec 2026).
 - [x] [Claude] DONE 24 Dec 2026. Bedroom, kitchen and bathroom as alive as the lounge: her own spots, a gentle daily rhythm (owner 24 Dec 2026) — docs/REFINE_PLAN.md §3.
 - [x] [Claude] DONE 24 Dec 2026. Refine step 3: friends come to the house — docs/REFINE_PLAN.md §4.
-- [ ] [Claude] Night plan, Run 1 — docs/NIGHT_PLAN.md. In a new chat, only after the house visits are on main.
+- [x] [Claude] DONE 24 Dec 2026. Night plan, Run 1 — docs/NIGHT_PLAN.md.
 - [ ] [ ] Cards you win: shop, prizes, Friend's rules, the Card Cup, binder — docs/REFINE_PLAN.md §8. After the owner has played Run 1.
 - [ ] [ ] Night plan, Run 2 — docs/NIGHT_PLAN.md. After the cards.
 - [ ] [ ] Tracking and keepsakes in the places we have (no meadow) — docs/REFINE_PLAN.md §6.

@@ -162,10 +162,10 @@ export class Feedback {
   /** Results banner: ribbon, 1–3 stars, a result word, reward lines and a Done button. */
   results({ stars, tier, title, ribbon = 'blank', lines = [], onDone }) {
     const sc = this.scene, W = sc.scale.width, H = sc.scale.height, d = this.depth + 20;
-    const cy = H * 0.46;
+    const cy = H * 0.46, by = cy + Math.max(228, 134 + lines.length * 40), h = by - cy + 312;   // the button stands under the last line
     const veil = sc.add.rectangle(W / 2, H / 2, W, H, 0x7a3b66, 0.25).setDepth(d).setInteractive();
-    const card = sc.add.graphics().setDepth(d).fillStyle(0xfff7fb, 0.98).fillRoundedRect(70, cy - 250, W - 140, 540, 42)
-      .lineStyle(6, 0xe6c8ff, 1).strokeRoundedRect(70, cy - 250, W - 140, 540, 42);
+    const card = sc.add.graphics().setDepth(d).fillStyle(0xfff7fb, 0.98).fillRoundedRect(70, cy - 250, W - 140, h, 42)
+      .lineStyle(6, 0xe6c8ff, 1).strokeRoundedRect(70, cy - 250, W - 140, h, 42);
     const rib = sc.add.image(W / 2, cy - 250, `ui/award_ribbon_${ribbon}`).setDepth(d);
     rib.setScale(470 / rib.width);
     const parts = [veil, card, rib];
@@ -174,10 +174,9 @@ export class Feedback {
     sc.tweens.add({ targets: st, scale: 420 / st.width, duration: 420, delay: 150, ease: 'Back.easeOut' });
     parts.push(st, text(sc, W / 2, cy + 42, pick(RESULT_WORDS[tier]), 44).setDepth(d));
     lines.forEach((l, i) => parts.push(text(sc, W / 2, cy + 100 + i * 40, l, 29, { strokeThickness: 0 }).setDepth(d)));
-    const by = cy + 228;
     const btn = sc.add.graphics().setDepth(d).fillStyle(0xd9789f, 1).fillRoundedRect(W / 2 - 130, by - 38, 260, 76, 38);
     const bt = text(sc, W / 2, by, 'Done ✨', 34, { color: '#ffffff', strokeThickness: 0 }).setDepth(d);
-    const hit = sc.add.zone(W / 2, by, 260, 76).setDepth(d + 1).setInteractive();
+    const hit = this.doneButton = sc.add.zone(W / 2, by, 260, 76).setDepth(d + 1).setInteractive();
     parts.push(btn, bt, hit);
     hit.once('pointerup', () => { parts.forEach((o) => o.destroy()); onDone?.(); });
     this.confetti(W / 2, cy - 200);

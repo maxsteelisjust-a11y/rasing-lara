@@ -46,7 +46,7 @@ export class Strolls {
   extras() {
     const sc = this.room, box = (o) => { const b = o.getBounds(); return { x0: b.left, y0: b.top, x1: b.right, y1: b.bottom }; };
     return [sc.digs?.crack, ...Object.values(sc.questItems?.items || {})].filter((o) => o?.active).map(box)
-      .concat(Object.values(sc.meetings?.wanted() || {}).map(({ at: [x, y] }) => ({ x0: x - MARK.half, x1: x + MARK.half, y0: y - MARK.up, y1: y + 20 })));
+      .concat(Object.values(sc.meetings?.wanted() || {}).map(({ at: [x, y] }) => ({ x0: x - MARK.half, x1: x + MARK.half, y0: y - MARK.up, y1: y + 20, soft: true })));
   }
 
   /** Where a friend who comes in stands; the ones who are there already make room if they have to. */
@@ -66,7 +66,7 @@ export class Strolls {
     const id = stuck || (now > this.walkAt && free.length && !Object.values(this.list).some((it) => it.way) ? pick(free) : null);
     if (id) {
       const { img, shadow } = this.list[id], from = [img.x, shadow.y + 2], L = sc.lara, r = L ? sc.props.laraHeightAt(L.y) / 2 : 0;
-      const to = this.plan.next(id, from, this.others(id), L ? [...more, { x0: L.x - r, x1: L.x + r, y0: L.y - r, y1: L.y + 10 }] : more) || (stuck && this.plan.arrange([id], {}, more)[id]);
+      const to = this.plan.next(id, from, this.others(id), L ? [...more, { x0: L.x - r, x1: L.x + r, y0: L.y - r, y1: L.y + 10 }] : more) || (stuck && this.spotFor(id));
       this.walkAt = now + between(S.rest);
       if (to) { this.walk(id, to); return; }
     }

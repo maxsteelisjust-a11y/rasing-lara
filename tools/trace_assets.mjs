@@ -7,7 +7,7 @@
 // Output: SHOTS dir (default /tmp/lara_shots, set SHOTS=…) gets one PNG per screen; dist/trace.json (git-ignored) has a row per manifest
 //   image { key, file, loaded (fetched in the tour), named (its key is written in src/), mention (its bare name appears) }, the new images
 //   per step, failed steps, console errors and 404s. Findings are written up by hand in docs/CLEANUP_REPORT.md.
-// PART=screens, PART=meetings or PART=parties walks only that part (run them side by side for a quick --check; the full comparison needs one whole run).
+// PART=screens (places, sheets, Journal), talks, games (minigames, cup shows, styles), meetings or parties walks only that part (run two or three side by side for a quick --check; the full comparison needs one whole run).
 // Nothing in the repo is changed. `node tools/trace_assets.mjs --check` exits 1 if any image the game asked for returned 404.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -163,6 +163,8 @@ for (const id of pages) {
 await S('card_big', async () => { await ev(async () => (await import('/src/ui/cardView.js')).openCard('moon_sprite')); }, { wait: 900 });
 await closeAll();
 
+}
+if (PART === 'all' || PART === 'talks') {
 // ---- 5. visitors: the talk panel for each, in the zone where they live -----------------------------------------
 const visitors = await ev(async () => (await import('/src/data/visitors.js')).VISITOR_IDS || Object.keys((await import('/src/data/visitors.js')).VISITORS));
 for (const id of visitors) {
@@ -187,6 +189,8 @@ for (const id of visitors) {
   }, { wait: 400, pic: false });
 }
 
+}
+if (PART === 'all' || PART === 'games') {
 // ---- 6. minigames -----------------------------------------------------------------------------------------------
 const mgs = await ev(async () => Object.keys((await import('/src/data/minigames.js')).MINIGAMES));
 for (const id of mgs) {

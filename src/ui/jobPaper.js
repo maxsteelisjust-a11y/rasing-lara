@@ -30,18 +30,21 @@ export function paperNote(lines, buttons) {
 /** One picture with its name (a special of the day). */
 export const pieceTag = (piece) => `<span class="bk-item">${pic(piece.img)}<small>${piece.name}</small></span>`;
 
-/** B.'s note on the counter, the first time she walks into this job. */
+/** B.'s note on the counter, the first time she walks into this job. It waits until nothing else is open (the Map, a talk). */
 export function leaveFirstNote(job) {
   const waiting = () => state.place === job.def.id && !job.save.sign.noted;
   bus.on('room:ready', () => {
-    if (!waiting()) return;
-    setTimeout(async () => {
-      if (!waiting() || scenes.moving) return;   // on her way out already: next time
-      job.save.sign.noted = true;
-      bus.emit('save:now');
-      const { notes } = job.def, why = job.blocked();   // no first shift now (shut, sold out for the day…): the note says why instead of offering one
-      const buttons = why ? [{ id: 'no', label: 'Look around' }] : [{ id: 'go', label: '🔔 Start the first shift', hot: true }, { id: 'no', label: 'Look around first' }];
-      if (await paperNote(['Dear staff,', notes.first, ...(why ? [notes[why]] : [])], buttons) === 'go') startShift();
-    }, FIRST_NOTE_MS);
+    if (waiting()) setTimeout(show, FIRST_NOTE_MS);
   });
+  async function show() {
+    if (!waiting() || scenes.moving) return;   // on her way out already: next time
+    const busy = document.body.classList.contains('shift-on');   // she started a shift by herself: no invitation to the first one any more
+    if (!busy && document.querySelector('.sheet, .dialogue, .bk-note')) { setTimeout(show, FIRST_NOTE_MS); return; }
+    job.save.sign.noted = true;
+    bus.emit('save:now');
+    if (busy) return;
+    const { notes } = job.def, why = job.blocked();   // no first shift now (shut, sold out for the day…): the note says why instead of offering one
+    const buttons = why ? [{ id: 'no', label: 'Look around' }] : [{ id: 'go', label: '🔔 Start the first shift', hot: true }, { id: 'no', label: 'Look around first' }];
+    if (await paperNote(['Dear staff,', notes.first, ...(why ? [notes[why]] : [])], buttons) === 'go') startShift();
+  }
 }

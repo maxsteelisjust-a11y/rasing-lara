@@ -1,0 +1,193 @@
+// A robot that plays the open game (tools/game_page.mjs) with real taps, for tests that play from start to finish: it taps talks away, plays every minigame move,
+// card battles, shifts, cup shows, card reveals and the taps a scene asks for. `const bot = robot(g)` · bot.busy() = what is on the screen · bot.settle({ answers }) = goes on
+// until Lara is free again · bot.friend(id, [answers]) = talks to a friend · bot.tapThing(name) · bot.go(place) by the Map. answers = choice ids to pick when a talk offers them.
+const SKIP = ['bye', 'later', 'back', 'skip', 'no'];
+
+export function robot(g, { patience = 90000 } = {}) {
+  const { page } = g, mouse = page.mouse, sleep = g.sleep;
+  const said = [];                                   // everything a friend said, for a look afterwards
+
+  /** What is on top of the room just now ('free' = nothing). */
+  const busy = () => g.ev(() => {
+    const L = window.__lara, app = document.getElementById('app'), has = (s) => !!app.querySelector(s), room = L.scenes.room();
+    if (L.game.scene.isActive('Minigame')) return 'mini';
+    if (has('.reveal:not(.out)')) return 'reveal';
+    if (has('.dialogue:not(.out)')) return 'talk';
+    if (has('.duel')) return 'duel';
+    if (has('.bk-end')) return 'shiftEnd';
+    if (has('.bk-note')) return 'note';
+    if (has('.digtap')) return 'dig';
+    if (has('.cupshow')) return 'cup';
+    if (has('.shift')) return 'shift';
+    if (has('.cutscene') || room?.meetings?.running) return 'scene';
+    if (!room || L.scenes.moving || room.leaving) return 'moving';
+    return 'free';
+  });
+  const center = async (sel) => page.evaluate((s) => { const e = [...document.querySelectorAll(s)].at(-1); if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; }, sel);
+  /** Tap the middle of an element, where a finger would. False when it is not there. */
+  async function tap(sel) { const at = await center(sel); if (!at) return false; await mouse.click(...at); return true; }
+
+  // ---- minigames ------------------------------------------------------------------------------
+  /** The running move with everything a player sees, in screen pixels. */
+  const look = () => g.ev(() => {
+    const L = window.__lara, game = L.game, sc = game.scene.getScene('Minigame'), room = L.scenes.room();
+    // Headless Chrome draws a few frames a second: without this the engine would play in slow motion. The room behind the stage is not drawn meanwhile.
+    game.loop.smoothStep = false;
+    if (room?.sys.settings.visible) { room.sys.setVisible(false); sc.events.once('shutdown', () => room.sys?.setVisible(true)); }
+    const box = game.canvas.getBoundingClientRect(), k = box.width / sc.scale.width;
+    const px = (p) => [box.x + p.x * k, box.y + p.y * k], m = sc.mech, a = sc.area;
+    if (sc.tip) return { do: 'tap', at: px(a) };
+    if (!m) { const done = sc.outcome && sc.fb.doneButton; return { do: done?.active ? 'tap' : 'wait', at: done?.active ? px(done) : px(a) }; }
+    const move = sc.def.steps[sc.index].mechanic, out = { do: move, at: px(a), k };
+    if (move === 'ring') return { ...out, left: m.state === 'closing' ? m.ms - m.t : null };
+    if (move === 'juggle') { const b = m.balls.find((x) => x.state === 'air'); return { ...out, left: b ? b.at - m.t : null }; }
+    if (move === 'hold') return { ...out, over: !!m.over };
+    if (move === 'stir') return { ...out, at: px(m.c), R: m.R * k };
+    if (move === 'rub') { const b = m.target.getBounds(); return { ...out, box: [...px(b), b.width * k, b.height * k], over: !!m.over }; }
+    if (move === 'trace') return { ...out, pts: m.pts && !m.over ? m.pts.map(px) : null };
+    if (move === 'hats') return { ...out, spots: m.picking ? [0, 1, 2].map((s) => px({ x: m.spot(s).x, y: m.spot(s).y - 60 })) : null };
+    return out;
+  });
+  /** One finger stroke along these screen points, spread over ms (made in the page: a move from outside waits for the next picture every time). */
+  const stroke = (pts, ms) => page.evaluate(([list, time]) => new Promise((done) => {
+    const c = window.__lara.game.canvas, send = (type, [x, y]) => c.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, button: 0, buttons: type === 'mouseup' ? 0 : 1, bubbles: true }));
+    const t0 = performance.now();
+    let i = 0;
+    send('mousedown', list[0]);
+    const tick = () => {
+      const to = Math.min(list.length, Math.ceil(((performance.now() - t0) / time) * list.length));
+      while (i < to) send('mousemove', list[i++]);
+      if (i < list.length) { setTimeout(tick, 8); return; }
+      send('mouseup', list.at(-1));
+      done();
+    };
+    tick();
+  }), [pts, ms]);
+  const PLAY = {
+    wait: () => sleep(80),
+    tap: async ({ at }) => { await mouse.click(...at); await sleep(150); },
+    ring: async ({ left, at }) => { if (left === null) return sleep(40); if (left > 60) return sleep(Math.min(90, left - 50)); await mouse.click(...at); },
+    juggle: async (l) => PLAY.ring(l),
+    async hold({ over, at }) {
+      if (over) return sleep(100);
+      await mouse.move(...at); await mouse.down();
+      await page.waitForFunction(() => { const m = window.__lara.game.scene.getScene('Minigame').mech; return !m || m.over || m.v >= m.zone[0] + (m.zone[1] - m.zone[0]) * 0.35; }, null, { timeout: 8000, polling: 'raf' }).catch(() => {});
+      await mouse.up(); await sleep(350);
+    },
+    stir: ({ at: [x, y], R }) => stroke(Array.from({ length: 160 }, (_, i) => { const a = (i / 80) * Math.PI * 2; return [x + Math.cos(a) * R, y + Math.sin(a) * R]; }), 2300),
+    async rub({ box: [x, y, w, h], over }) {
+      if (over) return sleep(100);
+      await stroke(Array.from({ length: 13 * 12 }, (_, i) => { const r = Math.floor(i / 12), k = (i % 12) / 11; return [x + w * (r % 2 ? 1 - k : k), y + (h * r) / 12]; }), 900);
+    },
+    async trace({ pts }) {
+      if (!pts) return sleep(100);
+      await stroke(pts, 700);
+      await sleep(200);
+    },
+    async hats({ spots }) { if (!spots) return sleep(120); await mouse.click(...spots[Math.floor(Math.random() * 3)]); await sleep(200); },
+  };
+
+  // ---- everything else ------------------------------------------------------------------------
+  async function talk(answers) {
+    const s = await g.ev(() => {
+      const el = [...document.querySelectorAll('.dialogue:not(.out)')].at(-1); if (!el) return null;
+      return { name: el.querySelector('.head b').textContent, text: el.querySelector('.bubble p').textContent, choices: [...el.querySelectorAll('.choices button')].map((b) => ({ id: b.dataset.id, off: b.classList.contains('off'), hot: b.classList.contains('hot') })) };
+    });
+    if (!s) return;
+    if (!s.choices.length) { if (said.at(-1) !== `${s.name}: ${s.text}`) said.push(`${s.name}: ${s.text}`); await sleep(170); await tap('.dialogue:not(.out) .bubble'); await sleep(60); return; }
+    const i = answers.findIndex((a) => s.choices.some((c) => c.id === a)), can = s.choices.filter((c) => !c.off && !SKIP.includes(c.id));
+    const pick = i >= 0 ? answers.splice(i, 1)[0] : s.choices.find((c) => c.id === 'bye')?.id ?? (can.find((c) => c.hot) || can[0] || s.choices[0]).id;
+    await tap(`.dialogue:not(.out) .choices button[data-id="${pick}"]`);
+    await sleep(120);
+  }
+  async function duel() {
+    const s = await g.ev(() => {
+      const el = document.querySelector('.duel'), q = (x) => el.querySelector(x), panel = q('.du-panel');
+      if (panel) return { panel: [...panel.querySelectorAll('[data-act]:not(.locked)')].map((b) => b.dataset.act) };
+      return { end: q('.du-end')?.disabled === false, label: q('.du-end')?.textContent, hint: q('.du-hint')?.disabled === false, sel: !!q('.du-card.sel'), power: q('.du-power')?.classList.contains('sel'),
+        spot: q('.hinted[data-spot]')?.dataset.spot, glow: [...el.querySelectorAll('.glow[data-spot]')].map((n) => n.dataset.spot), stop: q('.du-end')?.classList.contains('glow') };
+    });
+    if (s.panel) { const act = ['done', 'go', 'play'].find((a) => s.panel.includes(a)) || s.panel[0]; if (!act || !await tap(`.du-panel [data-act="${act}"]`)) await tap('.du-panel [data-x]'); return sleep(350); }
+    if (!s.end) return sleep(150);
+    if (!s.hint || s.stop) { await tap('.du-end'); return sleep(300); }                      // the first hand is kept, or nothing left to do
+    if (s.spot || s.glow.length) await tap(`.duel [data-spot="${s.spot || s.glow[0]}"]`);
+    else if (s.sel) await tap('.du-card.sel');
+    else if (s.power) await tap('.du-power');
+    else await tap('.du-hint');
+    await sleep(120);
+  }
+  /** One look at the shift: fill the tray as ordered, the touch, the bell, and whatever a customer pulls. */
+  async function shift() {
+    if (await tap('.shift .barkzone') || await tap('.shift .juggle')) return sleep(150);
+    const s = await g.ev(async () => {
+      const { currentShift } = await import('/src/ui/shift.js'), el = document.querySelector('.shift'), sh = currentShift?.();
+      return el && { want: sh?.want || null, tray: sh?.tray || [], ready: !!sh?.ready, touch: el.querySelector('.touch')?.disabled === false, bell: el.querySelector('.bell')?.disabled === false };
+    });
+    if (!s) return;
+    if (s.bell) { await tap('.shift .bell'); return sleep(250); }
+    if (!s.want || s.ready) return sleep(150);
+    const next = s.want.find((id) => !s.tray.includes(id)), wrong = s.tray.find((id) => !s.want.includes(id));
+    if (next || wrong) { await tap(`.shift [data-piece="${next || wrong}"]`); return sleep(90); }
+    if (s.touch) await tap('.shift .touch');
+    await sleep(200);
+  }
+  const STEP = {
+    mini: async () => { const l = await look().catch(() => null); if (l) await PLAY[l.do](l); },
+    reveal: async () => { if (!await tap('.reveal:not(.out) [data-act="done"]')) await mouse.click(180, 640); await sleep(320); },
+    talk, duel, shift,
+    shiftEnd: async () => { await tap('.bk-end .hot'); await sleep(200); },
+    note: async () => { if (!await tap('.bk-note .hot')) await tap('.bk-note button'); await sleep(200); },
+    dig: async () => { await mouse.click(180, 420); await sleep(60); },
+    cup: async () => { await tap('.cupshow:not(.away) .cs-go'); await sleep(300); },
+    async scene() { if (!await tap('.cutscene .pawmark:not([disabled])') && await center('.cutscene .cuetip')) await mouse.click(180, 330); await sleep(130); },
+    moving: () => sleep(120),
+  };
+
+  /** Play on until nothing is on top of the room any more (and stays that way for a moment). Throws when that takes too long. */
+  async function settle({ answers = [], quiet = 700 } = {}) {
+    const t0 = Date.now(), left = [...answers];
+    let free = 0;
+    for (;;) {
+      const now = await busy().catch(() => 'moving');
+      if (now === 'free') { free ||= Date.now(); if (Date.now() - free >= quiet) return left; await sleep(100); continue; }
+      free = 0;
+      await STEP[now](left);
+      if (Date.now() - t0 > patience) throw new Error(`stuck in "${await busy()}" at ${JSON.stringify(await g.place())}; last words: ${said.slice(-2).join(' | ')}`);
+    }
+  }
+
+  /** Tap something in the room by what it is: a room point from the page function `find(room)`. */
+  async function tapAt(find, arg) {
+    const at = await g.ev(([f, a]) => { const r = window.__lara.scenes.room(), p = new Function('room', 'arg', `return (${f})(room, arg)`)(r, a); return p && [p.x, p.y]; }, [find.toString(), arg]);
+    if (!at) return false;
+    await g.tapRoom(...at);
+    return true;
+  }
+  /** Go somewhere by the Map, as Daddy does. */
+  async function go(place) {
+    if ((await g.place()).room === place) return;
+    await tap('#dock button:last-child'); await sleep(450);
+    const sel = await g.ev(async (id) => {
+      const { meetings } = await import('/src/systems/meetings.js'), h = meetings.homes().find((x) => x.zone === id || x.also?.includes(id));
+      return document.querySelector(`.sheet [data-go="${id}"]`) ? `[data-go="${id}"]` : h ? `[data-home="${h.id}"]` : null;
+    }, place);
+    if (!sel) { await tap('.sheet .x'); throw new Error(`${place} is not on the Map`); }
+    await page.locator(`.sheet ${sel}`).click({ timeout: 4000 });
+    await page.waitForFunction(() => !window.__lara.scenes.moving, null, { timeout: 15000 });
+    await sleep(500);
+    await g.settled(null, 15000);
+  }
+  /** Tap a friend who is in this room and talk; answers = what to pick, in any order. */
+  async function friend(id, answers = []) {
+    const there = () => g.ev((i) => !!window.__lara.scenes.room().visitors.list[i], id);
+    for (let i = 0; i < 30 && !await there(); i++) await sleep(200);
+    if (!await there()) return null;
+    for (let i = 0; i < 6; i++) {
+      await tapAt((room, who) => { const { img } = room.visitors.list[who]; return { x: img.x, y: img.y - img.displayHeight * 0.45 }; }, id);
+      for (let k = 0; k < 40 && await busy() === 'free'; k++) await sleep(100);
+      if (await busy() !== 'free') return settle({ answers });
+    }
+    throw new Error(`${id} does not answer a tap at ${JSON.stringify(await g.place())}`);
+  }
+  return { busy, tap, center, settle, tapAt, go, friend, said, sleep };
+}

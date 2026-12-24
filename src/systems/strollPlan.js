@@ -11,6 +11,7 @@ export class StrollPlan {
   constructor(st) {
     this.st = st;
     this.close = 0;    // how far two friends may overlap: 0, or more (CLOSE, a share of their width) when the group there now has no room otherwise
+    this.near = false; // may they stand right by a waiting "!" (a `soft` box)? Only when there is no room for everybody otherwise
     this.known = {};   // friend → every spot they may stand on, as long as nobody is in the way
     const { floor } = st.room, solid = (it) => (['prop', 'painted', 'scenery'].includes(it.kind));
     this.feet = st.still.filter(({ it }) => solid(it)).map(({ b }) => { const w = b.x1 - b.x0, h = b.y1 - b.y0; return { x0: b.x0 + w * 0.1, x1: b.x1 - w * 0.1, y0: b.y1 - Math.min(S.deep, h * 0.4), y1: b.y1 }; });
@@ -21,11 +22,11 @@ export class StrollPlan {
   /** [{ spot, box }] */
   spots(id) { return (this.known[id] ||= this.grid.filter((p) => this.st.alone(id, p)).map((spot) => ({ spot, box: this.st.boxOf(id, spot) }))); }
 
-  /** Is this spot fine for them right now? others = [{ id, spot }], more = [boxes] that come and go. */
+  /** Is this spot fine for them right now? others = [{ id, spot }], more = [boxes] that come and go (a `soft` one gives way before anybody has to stay out). */
   fine(id, spot, others = [], more = []) { return this.st.alone(id, spot) && this.clear(this.st.boxOf(id, spot), others.map((o) => this.st.boxOf(o.id, o.spot)), more); }
   clear(b, friends, more) {
     const gap = (f) => (this.close ? -this.close * Math.min(b.x1 - b.x0, f.x1 - f.x0) : SAFE.gap);
-    return !friends.some((f) => overlap(b, f, gap(f))) && !more.some((m) => overlap(b, m, SAFE.gap));
+    return !friends.some((f) => overlap(b, f, gap(f))) && !more.some((m) => !(this.near && m.soft) && overlap(b, m, SAFE.gap));
   }
 
   /** Can they walk straight there without going through furniture or somebody's feet? */
@@ -53,7 +54,7 @@ export class StrollPlan {
   /** A spot for everybody in `ids`: whoever stands well (`at`: { id: spot }) stays if that leaves room for the others. Returns { id: spot }, without the ones nothing is left for. */
   arrange(ids, at = {}, more = [], random = Math.random) {
     let best = {};
-    for (this.close of CLOSE) {
+    for ([this.near, this.close] of [false, true].flatMap((near) => CLOSE.map((close) => [near, close]))) {
       const free = Object.fromEntries(ids.map((id) => [id, this.spots(id).filter((s) => this.clear(s.box, [], more))])), stay = ids.filter((id) => at[id] && this.fine(id, at[id], [], more));
       const order = [...ids].sort((a, b) => free[a].length - free[b].length);   // whoever has the fewest spots first
       for (let t = 0; t < S.arrange; t++) {

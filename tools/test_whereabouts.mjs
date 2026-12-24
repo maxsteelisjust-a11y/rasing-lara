@@ -105,16 +105,20 @@ state.clock.minutes = 23 * 60; assert.match(whereabouts.note('circus_stage').who
 // ---- nobody on or in anything: every group that can be there, every Decorate pick, with the crack, the lost things and the marks that may come up ----
 let shown = 0, walks = 0, tight = 0, seed = 7;
 const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const waiting = {};   // place → a crack and every "!" that can wait there, all at once
 const extrasOf = (place) => {
   const items = placeItems(manifest, place), cracks = items.filter((i) => i.kind === 'dig').map((i) => [i.box]), finds = {};
   for (const i of items.filter((x) => x.kind === 'find')) (finds[i.id.split(' ')[0].split(':')[0]] ||= []).push(i.box);
   const marks = Object.values(GROUP_EVENTS).filter((e) => e.place === place).map((e) => [{ x0: e.mark[0] - 46, x1: e.mark[0] + 46, y0: e.mark[1] - 150, y1: e.mark[1] + 20 }]);
+  waiting[place] = [...(cracks[0] || []), ...[...Object.values(MEETINGS).filter((m) => m.trigger.zone === place && !m.trigger.prop).map((m) => m.at), ...Object.values(GROUP_EVENTS).filter((e) => e.place === place).map((e) => e.mark)]
+    .map(([x, y]) => ({ x0: x - 46, x1: x + 46, y0: y - 150, y1: y + 20, soft: true }))];
   return [[], ...cracks, ...Object.values(finds), ...marks, [...(cracks[0] || []), ...(Object.values(finds)[0] || []), ...(marks[0] || [])]];
 };
 for (const [place, groups] of Object.entries(seen)) {
   const picks = [{}, ...decorateOptions(place).map((o) => ({ [o.slotId]: o.pieceId }))], extras = extrasOf(place);
   for (const size of [FIT.size.base, FIT.size.max]) for (const pick of size === FIT.size.max ? picks : [{}]) {
     const plan = new StrollPlan(standing(manifest, place, pick, size));
+    for (const who of [...groups].map((g) => g.split(','))) assert.equal(Object.keys(plan.arrange(who, {}, waiting[place], random)).length, who.length, `${place}, size ${size}: somebody of ${who} stays out while "!" marks wait`);
     for (const who of [...groups].map((g) => g.split(','))) for (const more of extras) {
       let at = plan.arrange(who, {}, more, random);
       assert.equal(Object.keys(at).length, who.length, `${place}, size ${size}, ${JSON.stringify(pick)}: no room for ${who} together (only ${Object.keys(at)})`);

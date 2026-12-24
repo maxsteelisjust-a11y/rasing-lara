@@ -24,6 +24,8 @@ const pic = (id, cls = '') => `<img class="${cls}" src="${url(id)}" alt="" dragg
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let shift = null;
+/** The shift on screen (tools/play_bot.mjs looks at it), or null. */
+export const currentShift = () => shift;
 
 /** Start a shift in the shop she is in, if it is open and she can work. */
 export function startShift() {
