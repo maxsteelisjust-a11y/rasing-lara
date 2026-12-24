@@ -6,6 +6,9 @@ Only one Claude Code chat works at a time.
 **Running**
 - [ ] [Claude] Night plan, Run 2, parts 9 to 13 — docs/NIGHT_PLAN.md. After the cards, same session. (Part 8, the quests: DONE 24 Dec 2026.)
 
+**First**
+- [ ] [ ] **S. Sound** (owner, 24 Dec 2026: now): 18 sounds and 2 tunes are ready — docs/REFINE_PLAN.md §7, `assets/incoming/sounds/README.md`
+
 **Part A: people and stories** (all art and all lines are ready)
 - [ ] [ ] **A1. Cards, set 2:** 8 new cards, new art for Gojo and the Goose — `assets/incoming/cards_set_2/README.md`
 - [ ] [ ] **A2. The Jester and the Ticket Master** at the circus, the story "One little star", Pierrot jealous — docs/REFINE_PLAN.md §9
@@ -15,7 +18,6 @@ Only one Claude Code chat works at a time.
 **Part B: Lara and the world**
 - [ ] [ ] **B1. Tracking and the 8 keepsakes** in the places we have; the meadow sign goes, Gojo gets a new entrance — docs/REFINE_PLAN.md §6
 - [ ] [ ] **B2. Tricks and habits** — docs/REFINE_PLAN.md §5
-- [ ] [ ] **B3. Sound:** the owner still picks three of Lara's beeps, then Claude gets the files — docs/REFINE_PLAN.md §7
 
 **Part C: finish**
 - [ ] [ ] **C1. The owner plays it on the real phones;** what they find is fixed first
@@ -25,7 +27,7 @@ Only one Claude Code chat works at a time.
 **Small art, whenever the owner feels like it (nothing waits for it):** bath foam for the new tub, Lara on the toilet from the front, walking pictures for the 8 town customers.
 
 ## Parked (don't build; the owner can bring one back)
-Growing up and the egg · the garden · sickness · the merge minigame · park animals and house upgrades (DESIGN §18.1, §18.2) · new games earning their furniture · a fitting room in Settings · more foods and a daily wish.
+Growing up and the egg · the garden · sickness · the merge minigame · new games earning their furniture · a fitting room in Settings · more foods and a daily wish.
 
 ## Dropped (don't build, don't suggest)
-The meadow, woods, lake and hills · trails and wild card battles · a shop outside the town.
+The meadow, woods, lake and hills · trails and wild card battles · park animals · house upgrades (both removed by the owner, 24 Dec 2026) · a shop outside the town.

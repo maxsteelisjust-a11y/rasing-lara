@@ -94,9 +94,9 @@ No ages and no new size: growing up stays parked.
 ## 7. Order, and sound
 **The order is the list on `docs/BOARD.md`; this file only says what each step means.** Section 3 (house), 4 (visits) and 8 (cards you win) are built. Next are sections 9 and 10, `docs/CROSSOVER.md`, then 6 and 5.
 
-**Sound (step B3).** The game is silent today. Small, soft sounds made for it; no plug-in.
-- Chosen by the owner: sniffing, bath bubbles, splash, pan sizzle, tap, coins, Perfect!, the stars at the end, a miss, playing a card, a new heart, the daytime tune; Lara's "curious" chirp, lapping for eating, a soft pop for opening a page, little paws for changing room, a slow music box at night. Still to choose: her happy yip, "I want something" and sleeping, as cute beeps.
-- The director chat hands over the files. Put them in one place with one volume table in data.
+**Sound (step S on the board).** The game is silent today. The files and what each is for: `assets/incoming/sounds/README.md`. No plug-in needed.
+- One small sound system and one table in data (`data/sounds.js`: which file, how loud, how often). Everything else only says what happened, through the event bus where there is one. A later sound = data only.
+- Steps, new places and people that come later in the list use the same sounds.
 - Settings: sounds and music separately, each with a volume and off. Quiet while the phone is silent or the app is in the background, and nothing plays before the first tap. Never the same sound twice within a moment, music far below everything else.
 - It must not slow the Wave 10 down, and the game must be exactly as good with the sound off.
 

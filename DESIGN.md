@@ -527,11 +527,13 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 Order and models: see the roadmap rows 4c and 6. Art for each is listed in `docs/ART_WISHLIST.md`. Never add the data before its art exists (the binder and Friends page show everything).
 
 ### 18.1 House upgrades (long goals for coins and friendship)
+**DROPPED (owner, 24 Dec 2026): do not build.**
 Four rooms Daddy can add: **attic nursery**, **library nook**, **balcony garden** (needs the garden), **bigger kitchen** (a restyle of the existing kitchen shell).
 Each is a room in `data/rooms.js` plus a new `data/houseUpgrades.js` table: `{ id, room, price, needs: { hearts?, skill?, item? }, unlocks }`. A "Home upgrades" tab on the Map or Decorate sheet shows what can be built, price, and what is missing.
 Built rooms join the home map and use the shell + slots rule (day/night pair, furniture sized as a share of Lara's height). Start with the nursery and the library nook; they need only coins.
 
 ### 18.2 Park animals as friends
+**DROPPED (owner, 24 Dec 2026): do not build.**
 The six park animals (bunny, hedgehog, duckling, fox, owl, stag) live in the park as small actors, so the park feels busy. They are no longer cards (22 Dec: cards are characters now). Data: `data/critters.js` `{ id, hours, spots, likes, hearts, card }`.
 They wander and nap, keep their distance, and come closer if Lara is calm and Daddy offers their favourite treat. Three trust steps (watching, sniffing, friend). Becoming friends gives that animal's **Move or Gift card** once (Claude's suggestion, not yet confirmed by the owner; Warm Cuddle, the seventh Move/Gift card, stays a normal find: bunny = Happy Hop, hedgehog = Cosy Bow, duckling = Jingle Bell, fox = Tickle Time, owl = Wishing Star, stag = Golden Collar; owner can change it). No fighting, no fleeing forever, nothing is hurt.
 Uses the visitors' actor code (idle, walk, sleep, a heart pop). Critters never talk in the dialogue panel; they use an emoji bubble.
