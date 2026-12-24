@@ -98,6 +98,7 @@ No ages and no new size: growing up stays parked.
 4. The night plan, Run 2. Its money balance (part 9) comes after the cards on purpose, because the cards change what coins are for.
 5. Sound: the owner is choosing the sounds; Code gets the files.
 6. Tracking and keepsakes (section 6). Tricks and habits (section 5).
+6b. The Jester and the Ticket Master (section 9), right after the second set of cards.
 7. Mahito's burrow gets an inside (one background, needs art) and Jax gets one more quest (he has three, the others four or five).
 8. Last fixes from real phones, then the Android APK.
 
@@ -134,3 +135,23 @@ If a rule is not fun or can't be made fair, simplify it and say so in the LOG.
 
 **Balance, checked by `tools/test_duel.mjs`:** steps 1 to 3 stay as hard as they are now. Friend's rules: a good deck wins about half. Card Cup: a fitting deck wins the whole rank about 1 time in 3. A keen player owns all shop cards in roughly three weeks and the whole binder much later. No source of coins gets better by repeating it.
 Old saves keep every card, copy, deck, mat and win. Art: up to four small trophies; until then reuse the ones on the shelf in other colours.
+
+## 9. The Jester and the Ticket Master (owner, 24 Dec 2026)
+Two circus residents who give the circus a boss, a gatekeeper and a story, and make Pierrot jealous. Art: `assets/incoming/circus_residents/`. Personality and sample lines: CHARACTERS.md sections 10 and 11. **Residents, not friends:** no hearts, gifts, battles, house visits, town jobs or get-togethers, and they never count as one of the friends in any rule, list or test about friends.
+
+**Being there**
+- The **Ticket Master** stands at the Tent Gate, day and night (sits on his stool late). Tap to talk. Once a day he punches Lara's ticket, with a line that is true about her day: last place, last meal, a cup, a new trick, a card she won, a lost battle, how long Daddy was away. At least 15 such lines, 10 others.
+- The **Jester** is on the Stage in the afternoon and evening and whenever a show, a circus cup or the Card Cup is on. He opens each with one line and says one at the end, different for winning and losing. At least 20 lines, 5 of them said by the staff.
+- **Together:** small exchanges between the two, and with Pierrot, Pomni and Jax, a few lines each, once in a while.
+- They come on top of today's places: they must not push a friend out, cover a sign or prop, stand in a scene, or make the circus feel crowded. Never more than one new line of theirs on screen at a time.
+- When Lara talks to one of them and Pierrot is there, he sometimes reacts, jealous and silent (CHARACTERS.md, below section 11). Not every time.
+
+**The story: "One little star" (four short scenes, one a game day at most, never missed, can be done in any mood)**
+1. **"Ticket, please."** The first time after the tent is open and Pierrot is met. The Ticket Master won't let Lara in: dogs need a ticket. He looks through his roll and finds one with her paw print on it, old and faded. "Ah. You're late. By some years." He stamps it. Lara licks the stamp.
+2. **"The headline."** After 1 and Pierrot's quest "The smallest show". The Jester watches Lara do a trick, slow clap. "Little act. You're the headline now." He has Pierrot's poster taken down for hers. Pierrot smiles, bows, and goes to stand very still behind the curtain.
+3. **"The missing staff."** The next day the Jester's puppet staff is gone and he is, for once, lost for words. Quest: find it. Lara finds it in Pierrot's trunk, wrapped in a blanket, with a flower. Daddy may **keep quiet** or **let Pierrot say it**; both are kind and both lead on. Pierrot, softly: "He took my poster. So I took his friend."
+4. **"One little star."** The show. Lara walks out as the headline, looks round, and fetches Pierrot out of the wings by his sleeve. The Jester knew all along: "I've run this circus for years. You think I can't count my own damn sticks?" He hangs a new poster with both of them on it. The Ticket Master punches one ticket: "Admit one little star, and her clown." Pierrot has to turn round for a moment.
+   Reward: the new poster stands at the Tent Gate for good (make it from the existing pictures), the **Ticket Master** card after scene 1 or as this reward, and Pierrot's friendship. If set 2 of the cards is not in yet, build it first.
+**After the story:** the Jester calls Pierrot "my clowns, plural", Pierrot is only a little jealous, and there are a few new lines.
+
+**Tone:** funny first, a little creepy, warm underneath. Crude humour and a rare swear for the Jester are fine. Nothing sexual or romantic, no blood, nobody is hurt or shut in, nothing from the original's plot.
