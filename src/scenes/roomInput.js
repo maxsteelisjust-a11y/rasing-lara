@@ -5,7 +5,7 @@
 // the floor's left or right edge tells the exits (roomExits.js) Daddy wants to walk into the next room.
 // During a tug game every swipe anywhere is a pull; while she waits to fetch, holding the floor aims the
 // throw (dotted arch) and letting go throws (toyPlay.js).
-// While she sits on the toilet every tap cheers her on (roomPotty.js); only the ways out still work.
+// During a potty trip, the walk included, every tap is for her and cheers her on (roomPotty.js); only the ways out still work.
 // There is no drag-to-look: the camera always follows Lara (roomCamera.js).
 import { STEER } from '../data/behaviours.js';
 import { help } from '../systems/help.js';
@@ -43,7 +43,7 @@ export class RoomInput {
     const { lara, play, potty } = this.room;
     if (play.capturing()) { this.mode = 'tug'; this.tugDir = 0; return; }
     if (play.aiming()) { this.mode = 'aim'; play.aimDown(this.world(p)); return; }
-    if (potty.holding && !over.some((o) => o.getData?.('exit'))) { this.mode = 'potty'; return; }   // on the seat: every tap cheers her on
+    if (potty.holding && !over.some((o) => o.getData?.('exit'))) { this.mode = 'potty'; return; }
     if (over.includes(lara.img)) { this.mode = 'lara'; this.zone = this.room.petting.zoneAt(this.world(p)); return; }
     this.prop = over.find((o) => o.getData?.('tap')) || null;
     this.slot = over.find((o) => o.getData?.('slot'))?.getData('slot') || null;   // furniture under the finger
@@ -94,10 +94,16 @@ export class RoomInput {
     bus.emit('steer', true);
   }
 
-  hush() {
-    if (!this.room.brain.sleeping || this.room.time.now - this.hushAt < 4000) return;   // mid-hop she just finishes it
-    this.hushAt = this.room.time.now;
+  /** Daddy tapped something she would have to walk to. True while she sleeps, and he hears why nothing happens. */
+  asleep() {
+    if (!this.room.brain.sleeping) return false;
     toast(`Shh… Lara is sleeping 💤${help.first('wake') ? ' Tap her to wake her up' : ''}`, 2600);
+    return true;
+  }
+
+  hush() {
+    if (this.room.time.now - this.hushAt < 4000) return;
+    if (this.asleep()) this.hushAt = this.room.time.now;      // mid-hop she just finishes it
   }
 
   /** Every frame: a long press turns into "follow me", and the follow target tracks the finger. */

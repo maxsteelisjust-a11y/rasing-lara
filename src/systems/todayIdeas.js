@@ -52,7 +52,7 @@ const about = {
   train() {
     const next = cups.skills().map((skill) => ({ skill, cup: Object.keys(CUPS).find((c) => !cups.won(skill, c)) })).filter((x) => x.cup && !skills.atCap(x.skill) && cups.lock(x.skill, x.cup));
     const x = least(next, (y) => CUPS[y.cup].need - skills.level(y.skill));
-    return x ? { skill: SKILLS[x.skill].short, now: skills.level(x.skill), need: CUPS[x.cup].need, cup: CUPS[x.cup].name } : null;
+    return x ? { trains: x.skill, skill: SKILLS[x.skill].short, now: skills.level(x.skill), need: CUPS[x.cup].need, cup: CUPS[x.cup].name } : null;
   },
   shop() {
     if (!bowShop.open() || !places.open('town')) return null;
@@ -62,17 +62,16 @@ const about = {
   party() { const id = liveIds(GROUP_EVENTS).find((x) => groupEvents.of(x).count && groupEvents.ready(x)); return id ? { name: GROUP_EVENTS[id].name, icon: GROUP_EVENTS[id].icon } : null; },
   puppet() { return puppetShows.today() ? { when: puppetShows.away() || '' } : null; },
   reel() { return places.open('glitch_studio') && !bloopers.spent() && bloopers.tape().length ? {} : null; },
-  page() {
-    const missing = (p) => p.cards.filter((id) => !cards.owns(id)).length;
-    const p = state.cards.starter ? least(cardPages.list().filter(missing), missing) : null;
-    return p ? { name: p.name, n: missing(p) } : null;
+  page() {   // the fullest page she has started
+    const p = state.cards.starter ? least(cardPages.list().filter((x) => x.own && !x.full), (x) => x.cards.length - x.own) : null;
+    return p ? { name: p.name, n: p.cards.length - p.own } : null;
   },
 };
 
-/** What can be done today, the one whose turn it is first: [{ id, icon, text }]. */
+/** What can be done today, the one whose turn it is first: [{ id, icon, text, trains: the skill it asks to train }]. */
 export function todayIdeas() {
   const list = IDEAS.list.map((idea) => ({ idea, words: about[idea.id]() })).filter((x) => x.words)
-    .map(({ idea, words }) => ({ id: idea.id, icon: words.icon || idea.icon, text: idea.text(words) }));
+    .map(({ idea, words }) => ({ id: idea.id, icon: words.icon || idea.icon, text: idea.text(words), trains: words.trains }));
   const at = list.length ? state.clock.day % list.length : 0;
   return [...list.slice(at), ...list.slice(0, at)];
 }

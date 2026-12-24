@@ -56,7 +56,7 @@ export class Creek {
   /** Daddy tapped the stones: hop over from the bank she is on, or hear what is missing. */
   tap() {
     const sc = this.room, b = sc.brain, { gate, path, text } = this.stones;
-    if (b.sleeping || b.hopping) return;
+    if (sc.touch.asleep() || b.hopping) return;
     const points = path.map(([x, y]) => ({ x, y }));
     const middle = (sc.room.creek.far + sc.room.creek.near) / 2, side = sideOf(sc.room.creek, sc.lara.y);
     if (side === 'far' || (side === 'deck' && sc.lara.y < middle)) points.reverse();

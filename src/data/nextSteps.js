@@ -68,7 +68,7 @@ export const IDEAS = {
     { id: 'puppet', icon: '🎭', text: (w) => `Pierrot has a puppet story for today on the circus stage${w.when ? `, from ${w.when}` : ''}.` },
     { id: 'train', icon: '🐾', text: (w) => `${w.skill} is at level ${w.now}. With ${w.need} she may enter the ${w.cup}.` },
     { id: 'reel', icon: '🎞️', text: () => 'SMG4 has a new blooper to print in the Edit Bay.' },
-    { id: 'page', icon: '🃏', text: (w) => `${w.n} card${w.n === 1 ? '' : 's'} to go for the ${w.name} page of the binder.` },
+    { id: 'page', icon: '🃏', text: (w) => `${w.n} card${w.n === 1 ? '' : 's'} to go and the page “${w.name}” in the binder is full.` },
     { id: 'stars', icon: '🌟', text: (w) => `${w.name}: ${w.n} of 3 stars so far. Cook it again?` },
   ],
 };

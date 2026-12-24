@@ -256,26 +256,37 @@ export class Visitors {
   /** Lara walks over and it starts: the Present Job, their big scene, or the talk. play = straight to their game (the dock of their own place, or on the way from the park). */
   tap(id, play = false) {
     const sc = this.room, it = this.list[id];
-    if (!it || it.busy || sc.brain.sleeping || sc.meetings.running) return;
+    if (!it || it.busy || sc.meetings.running || sc.touch.asleep()) return;
     it.busy = true;
     this.halt(id);   // they stop and wait for her
-    const p = this.besidePoint(id);
+    const p = this.besidePoint(id), coming = `to:${id}`;
+    let there = false;
+    const wait = sc.time.addEvent({ delay: 200, loop: true, callback: () => {   // Daddy tapped something else on the way: they go on with their day, and can be tapped again
+      if (!there && sc.brain.busyWith(coming)) return;
+      wait.remove();
+      if (!there) { it.busy = false; this.sync(); }
+    } });
     sc.brain.setPlan([{ walk: p }, { pose: 'happy', ms: 300, call: () => {
+      there = true;
       sc.lara.face(it.img.x - sc.lara.x);
       if (!play && presentJob.can(id)) { playTake(sc.meetings, id, [it.img.x, it.img.y]).finally(() => { it.busy = false; this.sync(); }); return; }
       const big = !play && this.bigScene(id);
       if (big) { sc.meetings.playBig(big).finally(() => { it.busy = false; this.sync(); }); return; }
       bus.emit('visitor:talk', { id, play, done: () => { it.busy = false; this.sync(); } });
-    } }]);
+    } }], coming);
   }
 
-  /** Gojo's orb fetch: he throws, she runs to it, brings it back; resolves when she is back beside him. */
+  /** Gojo's orb fetch: he throws, she runs to it, brings it back; resolves when she is back beside him. A clear layer keeps taps off meanwhile, as in every little scene: a tap on the grass would call her away for good. */
   async playOrb(id) {
     const sc = this.room, L = sc.lara;
     await ensure([ORB]);
     const it = this.list[id];
     if (!it || !sc.sys.isActive()) return;
+    const layer = document.createElement('div');
+    layer.className = 'cutscene';
+    document.getElementById('app').append(layer);
     await new Promise((done) => {
+      sc.events.once('shutdown', done);
       const f = sc.room.floor, from = { x: it.img.x, y: it.img.y - it.img.displayHeight * 0.6 };
       const dir = it.img.x > (f.left + f.right) / 2 ? -1 : 1;
       const reach = sc.room.orbReach || ORB_REACH;
@@ -296,5 +307,6 @@ export class Visitors {
         { pose: 'idle', ms: 3000 },
       ]);
     });
+    layer.remove();
   }
 }

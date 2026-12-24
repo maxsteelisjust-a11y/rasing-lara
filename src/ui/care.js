@@ -41,6 +41,7 @@ export function initCare() {
 
 /** Start a care routine, going to its room first if it has one. */
 export function care(id) {
+  if (potty.trip) { toast('Potty first, then the rest 🚽', 1800); return; }
   const room = CARE[id]?.room;
   if (state.lara.activity === 'sleeping') toast('Shh… Lara wakes up for a little pampering 💤', 1800);
   if (room) scenes.goThen(room, () => startCare(id));

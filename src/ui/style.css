@@ -46,7 +46,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .need.low{animation:wobble 1.2s infinite}
 .need.low .track{stroke:#ffc2d6}
 .need.on{box-shadow:0 0 0 3px var(--pink)}
-.lows .need{flex:0 1 32px;width:auto;min-width:0;height:auto;aspect-ratio:1}.lows .need span{font-size:13px}
+.lows .need{flex:0 1 32px;width:32px;min-width:0;height:auto;aspect-ratio:1}.lows .need span{font-size:13px}
+.lows .need::before{content:'';position:absolute;inset:-6px -1px;--reach:6px}
 @keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 /* Tap Lara's face: every need in one card under the bar. */
 .needs-card{position:absolute;left:8px;right:8px;top:calc(100% + 6px);background:#fff7fbf2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid #fbd9e8;border-radius:22px;padding:8px 10px 9px;box-shadow:var(--shadow);transform-origin:24px 0;transform:scale(.6) translateY(-20px);opacity:0;pointer-events:none;transition:.22s cubic-bezier(.3,1.4,.5,1)}

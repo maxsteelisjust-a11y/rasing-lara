@@ -59,7 +59,7 @@ export class QuestItems {
   tap(key) {
     const sc = this.room, img = this.items[key], b = sc.brain;
     if (!img) return;
-    if (b.sleeping) { toast('Shh… Lara is sleeping 💤', 2000); return; }
+    if (sc.touch.asleep()) return;
     const side = sc.lara.x < img.x ? -1 : 1;
     b.setPlan([{ walk: sc.clampToFloor({ x: img.x + side * REACH, y: img.y + 6 }) },
       { pose: 'sniff', ms: 550, call: () => sc.lara.face(img.x - sc.lara.x) },

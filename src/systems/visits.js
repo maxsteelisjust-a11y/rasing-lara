@@ -33,6 +33,7 @@ export const visits = {
   /** Would this friend come by now? */
   able(id) {
     const f = state.friends[id], v = VISITORS[id], def = VISITS[id], m = state.clock.minutes;
+    if (id === 'grinch' && state.job.on && !state.job.done) return false;   // he and Max have a Christmas to steal
     return !!f?.met && isOn(v) && !v.locked && state.clock.day >= (f.from || 0) && friends.hearts(id) >= V.hearts && m >= def.hours[0] && m < def.hours[1] && this.free(id)
       && !HOUSE.some((room) => f.questOn && friends.quest(id)?.need.visit === room);   // a quest scene of theirs is waiting in the house: that comes first
   },
@@ -46,7 +47,7 @@ export const visits = {
 
   /** May somebody knock now? busy = everything Lara and Daddy are in the middle of (empty = free). */
   canKnock(busy = []) {
-    return !busy.length && !state.visits.now && state.clock.day >= V.fromDay && state.visits.day < state.clock.day && !state.job.on
+    return !busy.length && !state.visits.now && state.clock.day >= V.fromDay && state.visits.day < state.clock.day && !(state.job.turned && !state.job.done)   // the presents go home in the lounge: that scene comes first
       && HOUSE.includes(state.place) && state.lara.activity === 'awake' && !clock.isBedtime() && this.next().length > 0;
   },
   /** `minutes` of game time went by: who knocks now (or nobody). A knock comes about `every` minutes after one could. */

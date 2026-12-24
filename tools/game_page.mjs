@@ -28,8 +28,8 @@ async function start() {
   return { port: server.address().port, browser: await chromium.launch() };
 }
 
-/** Open the game. save = the whole save, or a function that changes a finished one; slow = ms every picture takes to load. */
-export async function openGame({ save = null, width = 360, height = 820, slow = 0, scale = 1 } = {}) {
+/** Open the game. save = the whole save, or a function that changes a finished one; slow = ms every picture takes to load; date = '2027-03-01' plays on that day (the seasons go by the phone's date). */
+export async function openGame({ save = null, width = 360, height = 820, slow = 0, scale = 1, date = null } = {}) {
   const { port, browser } = await startGames();
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, hasTouch: true });
   const page = await context.newPage();
@@ -37,6 +37,7 @@ export async function openGame({ save = null, width = 360, height = 820, slow = 
   page.on('pageerror', (e) => g.errors.push(`page: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error' || /Missing asset/.test(m.text())) g.errors.push(`console: ${m.text()}`); });
   await page.route('**/assets/**/*.webp', async (route) => { if (g.slow) await new Promise((r) => setTimeout(r, g.slow)); route.continue().catch(() => {}); });
+  if (date) await page.addInitScript((by) => { const Real = Date; window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + by); } static now() { return Real.now() + by; } }; }, new Date(`${date}T10:00:00`) - Date.now());
   if (save) await page.addInitScript((s) => { if (!localStorage.getItem('raisingLara.save')) localStorage.setItem('raisingLara.save', s); }, JSON.stringify(save));
   await page.goto(`http://127.0.0.1:${port}/index.html`);
   g.sleep = (ms) => page.waitForTimeout(ms);

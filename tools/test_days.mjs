@@ -108,6 +108,7 @@ test('every idea for today is short, and is only told when it is true', () => {
   Object.assign(friends.of('gojo'), { met: true, points: 47 }); state.duels.lesson = true; state.cards.starter = true; state.bakery.shifts = 4; state.skills.manners.level = 3; state.stats.digs = 1; cards.add('gojo');
   const ids = todayIdeas().map((i) => i.id);
   for (const id of ['heart', 'battle', 'show', 'shop', 'page', 'care']) assert.ok(ids.includes(id), id);
+  { state.clock.day = 5; state.bakery.shifts = Math.max(1, state.bakery.shifts); const all = nextSteps(), sit = all.filter((n) => /\bSit\b/.test(n.text)); assert.ok(sit.length < 2, sit.map((n) => n.text).join(' | ')); }
   for (const i of todayIdeas()) assert.ok(i.text.length <= 100, `${i.text} (${i.text.length})`);
   for (const s of NEXT.steps) assert.ok(s.text.length <= 130, s.id);
   assert.equal(IDEAS.list.length, 12); assert.equal(nextSteps().length, NEXT.show);

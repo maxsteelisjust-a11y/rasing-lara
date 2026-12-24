@@ -11,6 +11,7 @@ const fill = { job: () => presentJob.who(), sit: () => skills.level('manners'), 
 /** The hints to show now, first things first: [{ id, icon, text }]. One place is kept for something she can do today, once the first days are over. */
 export function nextSteps() {
   const steps = NEXT.steps.filter((s) => holds(s.when) && !holds(s.done)).map((s) => ({ ...s, text: s.text.replace(/\{(\w+)\}/g, (_, k) => fill[k]()) }));
-  const ideas = state.clock.day >= NEXT.ideasFrom ? todayIdeas() : [];
+  const told = steps.slice(0, NEXT.show).map((s) => s.done?.skill?.skill);                              // one hint a skill is enough
+  const ideas = state.clock.day >= NEXT.ideasFrom ? todayIdeas().filter((i) => !i.trains || !told.includes(i.trains)) : [];
   return [...steps.slice(0, ideas.length ? NEXT.show - 1 : NEXT.show), ...ideas].slice(0, NEXT.show);
 }

@@ -73,7 +73,7 @@ export class DigSpots {
   tap() {
     const sc = this.room, b = sc.brain;
     if (this.busy || !this.crack) return;
-    if (b.sleeping) { toast('Shh… Lara is sleeping 💤', 2000); return; }
+    if (sc.touch.asleep()) return;
     const side = sc.lara.x < this.crack.x ? -1 : 1;
     const at = sc.clampToFloor({ x: this.crack.x + side * REACH, y: this.crack.y + 4 });
     const ok = skills.meets(DIG_SPOTS.gate);

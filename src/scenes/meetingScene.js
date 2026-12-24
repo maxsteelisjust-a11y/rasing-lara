@@ -93,7 +93,7 @@ export class MeetingScenes {
 
   walkTo([x, y], go) {
     const sc = this.room;
-    if (this.running || sc.brain.sleeping) return;
+    if (this.running || sc.touch.asleep()) return;
     sc.brain.setPlan([{ walk: sc.clampToFloor({ x, y: y + 70 }) }, { pose: 'tilt', ms: 400, call: go }]);
   }
 

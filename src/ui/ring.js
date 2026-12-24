@@ -81,7 +81,7 @@ function close() {
 
 function act(id, room) {
   const { brain } = room;
-  if (id === 'pet') brain.onTap();
+  if (id === 'pet') { if (!asleep()) bus.emit('lara:petted'); brain.onTap(); }   // asleep it wakes her
   else if (id === 'cuddle') brain.cuddle();
   else if (id === 'praise') room.petting.praise();
   else if (id === 'talk') openTalk();

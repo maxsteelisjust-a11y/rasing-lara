@@ -167,7 +167,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
   /** Go somewhere by the Map, as Daddy does. */
   async function go(place) {
     if ((await g.place()).room === place) return;
-    await tap('#dock button:last-child'); await sleep(450);
+    await tap('#dock button:last-child'); await page.waitForSelector('.sheet.open [data-go], .sheet.open [data-home]', { timeout: 4000 }).catch(() => {}); await sleep(450);
     const sel = await g.ev(async (id) => {
       const { meetings } = await import('/src/systems/meetings.js'), h = meetings.homes().find((x) => x.zone === id || x.also?.includes(id));
       return document.querySelector(`.sheet [data-go="${id}"]`) ? `[data-go="${id}"]` : h ? `[data-home="${h.id}"]` : null;

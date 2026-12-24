@@ -8,6 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { potty } from '../systems/potty.js';
 import { help } from '../systems/help.js';
 import { toast } from '../ui/toast.js';
+import { minigameOpen } from '../minigames/engine.js';
 import { FONT } from '../minigames/feedback.js';
 
 const S = SPEECH.potty, { taps: TAPS, stages: STAGES } = ECONOMY.potty;
@@ -40,8 +41,8 @@ export class RoomPotty {
     room.events.once('shutdown', () => { offs.forEach((off) => off()); if (this.on) potty.trip = false; });
   }
 
-  /** On the seat, taps are for her (scenes/roomInput.js), also while the last happy lines play. */
-  get holding() { return this.up; }
+  /** During the trip taps are for her (scenes/roomInput.js), from the walk to the last happy line: no bath starts because Daddy taps along early. */
+  get holding() { return this.on || this.up; }
 
   daddy(kind, ms = 1900) { this.saidAt = this.room.time.now; this.room.lara.say(next(kind), ms, true); }
 
@@ -53,7 +54,7 @@ export class RoomPotty {
 
   start() {
     const { room } = this, { brain, lara: L } = room, t = room.painted.defs.toilet;
-    if (room.leaving || !t || this.on) return;
+    if (room.leaving || !t || this.on || minigameOpen()) return;   // a bath he tapped a blink earlier comes first
     if (brain.sleeping) brain.wake(true);
     this.on = potty.trip = true;
     brain.setPlan([

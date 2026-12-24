@@ -48,7 +48,7 @@ for (const id of ids) {
 }
 assert.ok(ids.every((id) => VISITORS[id]) && Object.keys(VISITORS).every((id) => VISITS[id] || Object.values(VISITS).some((v) => v.versions.every((x) => x.cast.some((c) => c.who === id)))), 'every friend comes');
 
-// 2. When: never in the first three days, only at home, awake, free, not at bedtime, not during the Present Job.
+// 2. When: never in the first three days, only at home, awake, free, not at bedtime, not while the Christmas presents wait to go home.
 start();
 for (const day of [1, 2, 3]) { state.clock.day = day; assert.ok(!visits.canKnock(), `day ${day}`); }
 state.clock.day = 4; assert.ok(visits.canKnock(), 'day 4');
@@ -56,7 +56,9 @@ for (const place of Object.keys(ROOMS)) { state.place = place; assert.equal(visi
 state.place = 'bedroom';
 for (const what of ['moving', 'minigame', 'potty', 'scene', 'lara', 'dialogue', 'sheet']) assert.ok(!visits.canKnock([what]), `not during: ${what}`);
 state.lara.activity = 'sleeping'; assert.ok(!visits.canKnock()); state.lara.activity = 'awake';
-state.job.on = true; assert.ok(!visits.canKnock()); state.job.on = false;
+state.job.on = true; assert.ok(visits.canKnock() && !visits.next().includes('grinch'), 'the Christmas job goes on: the others still come, the Grinch is busy');
+state.job.turned = true; assert.ok(!visits.canKnock(), 'the lounge scene comes first');
+state.job.done = true; at(17.5 * 60); assert.ok(visits.canKnock() && visits.able('grinch'), 'after the job everybody comes again'); at(12 * 60); Object.assign(state.job, { on: false, turned: false, done: false });
 friends.of('vox').questOn = true; const lounge = VISITORS.vox.quests.findIndex((q) => q.need.visit === 'lounge'); friends.of('vox').quest = lounge;
 assert.ok(lounge >= 0 && !visits.able('vox'), 'his own scene in the lounge comes first');
 
