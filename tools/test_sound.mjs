@@ -76,7 +76,7 @@ await test('the whole table: every line is heard when its news comes', async () 
   for (const r of WHEN.filter((x) => !['click', 'screen'].includes(x.on) && x.play !== 'sleep')) {
     await g.ev(async () => { const S = await import('/src/systems/sounds.js'); S.forget(); });
     const is = [].concat(r.is ?? 'x')[0];
-    await say(g, r.on, r.on === 'fx' ? { name: is, laps: r.play === 'eat' } : news[r.on] ?? is, true);
+    await say(g, r.on, r.on === 'fx' ? { name: is } : news[r.on] ?? is, true);
     await g.sleep((r.after || 0) + 250);
     const h = (await heard(g)).filter((x) => !x.endsWith('~'));
     assert.ok(h.length === 1 && (SOUNDS[r.play].takes || [r.play]).includes(h[0]), `${JSON.stringify(r)}: heard ${h.join() || 'nothing'}`);

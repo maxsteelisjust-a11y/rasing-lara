@@ -17,8 +17,6 @@ export const SOUNDS = {
   sizzle:  { vol: 0.7, every: 1700 },
   bubbles: { vol: 0.8, every: 1800 },
   splash:  { vol: 0.8, every: 1800 },
-  sniff:   { vol: 0.8, every: 5000, by: 'lara' },
-  eat:     { vol: 0.8, every: 1500, by: 'lara' },
   curious: { vol: 0.9, every: 9000, by: 'lara' },
   happy:   { vol: 0.9, every: 5000, by: 'lara', takes: ['happy', 'happy_2', 'happy_3'] },
   want:    { vol: 0.8, every: 30000, by: 'lara', takes: ['want', 'want_2', 'want_3'] },
@@ -88,10 +86,6 @@ export const WHEN = [
   { on: 'fx', is: 'water_splash', if: (e) => !e.laps, play: 'splash' },
   { on: 'creek:hop', play: 'splash', vol: 0.8 },
   // ---- Lara
-  { on: 'fx', is: 'food_crumbs', play: 'eat' },
-  { on: 'fx', is: 'water_splash', if: (e) => e.laps, play: 'eat' },
-  { on: 'dig:sniff', play: 'sniff' },
-  { on: 'lara:pose', is: 'sniff', play: 'sniff', chance: 0.6, rest: 6000, room: true },
   { on: 'lara:pose', is: 'tilt', play: 'curious', chance: 0.6, rest: 12000, room: true },
   { on: 'lara:pose', is: 'look', play: 'curious', chance: 0.25, rest: OWN, room: true },
   { on: 'lara:pose', is: 'howl', play: 'happy', rest: 3000, room: true },                       // her "Woof!"

@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · B4: Lara's softer voice
+Did: the ten softer sounds are in (happy, want, sleep with three takes each, and curious), same names, same numbers in the table. Sniffing and eating are silent now, also on a trail and when Odin eats; lapping water stays silent as well.
+Tested: `test_sound`, content check.
+Open: nothing.
+Art needed: none.
+
 ## 2026-12-25 · Claude · B3: Odin lives here
 Did: Odin is in the house: bedroom, lounge, kitchen, bathroom, one room at a time, from the start and in every old save. He wanders, sits, naps (sometimes upside down), trots after Lara, waits by the door when she comes home, plays, begs when somebody cooks, eats or visits, and some nights sleeps beside her. A tap = a scratch, another one = a belly rub, asleep = one ear moves. He never talks: poses and a small sign over his head.
 Mischief: carries off one of her toys and sits on it, looks at the wall beside the cookie jar, lies on exactly the thing you wanted, walks in and out again, steals the sofa, copies her tricks badly, steals her bed. For looking after him he gets new ideas (one after every fifth time): the toy hidden behind him, fainting, her shadow, staring at nothing, boo, collecting toys.

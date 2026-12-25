@@ -5,11 +5,12 @@ Only one Claude Code chat works at a time.
 ## Now: the road to the finished game (owner, 24 Dec 2026)
 **Part A: people and stories** is finished (24 Dec 2026): docs/BOARD_HISTORY.md.
 
-**Part B: Lara and the world**
-- [ ] [ ] **B4. Lara's softer voice** (small): ten sounds swapped, sniffing and eating go — `assets/incoming/sounds_soft/README.md`
+**Part B: Lara and the world** is finished (25 Dec 2026): docs/BOARD_HISTORY.md.
 
 **Part C: finish**
+- [ ] [Claude] **C0. Light for the Blackview Wave 10** (owner, 25 Dec 2026): pictures of places she has left are let go (under 120 MB however long somebody plays), the big room pictures saved lighter, unused files and finished `assets/incoming` folders out, the slowest moments faster (`SLOW_CPU=6`). Nothing may look or play differently.
 - [ ] [ ] **P1. Playtest 1:** what the owner found on the phone: ways out, the training ring in the way, long sleep, less waiting, quicker training, Settings button, doll stand — docs/PLAYTEST_1.md. After B3, B4 and the light version
+- [ ] [ ] **C0b. Everything together** (owner, 25 Dec 2026): after P1, once: two game weeks by taps with a new game and an old save, every test, the new screens at both sizes
 - [ ] [ ] **C1. The owner plays it on the real phones;** what they find is fixed first
 - [ ] [ ] **C2. Last check:** everything played once more, speed on the Blackview Wave 10, old saves, leftovers and unused files out — docs/NIGHT_PLAN.md part 13 is the recipe
 - [ ] [ ] **C3. The Android app (APK)** with the new icon (`assets/incoming/final_set/app_icon_*`) — DESIGN §15
