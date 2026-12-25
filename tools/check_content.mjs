@@ -542,7 +542,6 @@ for (const [id, it] of [...liveEntries(ACCESSORIES), ...liveEntries(TOYS), ...li
 for (const [id, f] of liveEntries(FINDS)) {
   const price = ECONOMY.shops.sell[id];
   if (f.uses.includes('sell') !== price > 0) err(`find ${id}: 'sell' use and a price in ECONOMY.shops.sell must go together`);
-  if (f.kind === 'seed' && Object.values(DIG_LOOT).some((l) => l.forage.includes(id))) err(`seed ${id} can be dug up: there is no garden to plant it in`);
 }
 
 // ---- 7. no shared ids -------------------------------------------------------------------------------------------

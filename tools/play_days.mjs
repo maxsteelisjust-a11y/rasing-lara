@@ -199,7 +199,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
     log.push(today);
     if (state.daddy.giftDay < state.clock.day) { state.daddy.giftDay = state.clock.day; why = 'morning'; S.wallet.earn(state.bakery.shifts ? D.ECONOMY.bakery.morning : D.ECONOMY.dailyGift); }
   };
-  const closeDay = () => { if (today) Object.assign(today, { coins: state.daddy.coins, love: Math.round(state.lara.needs.affection) }); };
+  const closeDay = () => { if (today) Object.assign(today, { coins: state.daddy.coins, cards: Object.keys(state.cards.owned).length, love: Math.round(state.lara.needs.affection) }); };
   const turn = () => { if (today?.day !== state.clock.day) { closeDay(); newDay(); } };
   let slept = !sleepOn;
   const has = () => ({ coins: state.daddy.coins, needs: { ...state.lara.needs }, met: [...state.meetings.done], hearts: Object.fromEntries(Object.entries(state.friends).map(([id, f]) => [id, f.points])), quests: Object.keys(state.friends).filter((id) => ['active', 'ready'].includes(S.friends.questState(id))).map((id) => S.friends.next(id).id), cards: { ...state.cards.owned }, day: state.clock.day, next: nextSteps().map((x) => x.text) });

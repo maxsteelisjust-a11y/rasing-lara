@@ -63,9 +63,9 @@ function rest(el) {
     <h3>👗 Accessories <span class="hint">${acc.length} of ${liveIds(ACCESSORIES).length}</span></h3>
     <div class="grid">${acc.map((id) => card(ACCESSORIES[id].img, ACCESSORIES[id].name)).join('')}</div>
     ${state.reel.got.length || places.open('glitch_studio') ? `<h3>🎞️ ${REEL.title} <span class="hint">${reelCount()} · ${REEL.locked}</span></h3>${filmStrip()}` : ''}
-    <h3>🌱 Finds <span class="hint">dug up in the park</span></h3>
+    <h3>✨ Finds <span class="hint">dug up in the park</span></h3>
     ${finds.length ? `<div class="grid">${finds.map((id) => `<div class="item"><img src="${url(FINDS[id].img)}" alt="" loading="lazy"><small>${FINDS[id].name}</small><i class="count">×${state.bag.finds[id]}</i></div>`).join('')}</div>`
-      : '<div class="scrap soon small"><p>Seeds and little treasures Lara digs up show here. Cards live on the Cards page.</p></div>'}`;
+      : '<div class="scrap soon small"><p>The little treasures Lara digs up show here. Cards live on the Cards page.</p></div>'}`;
 }
 
 const TABS = { dolls: ['🎀 Dolls', dolls], rest: ['🧺 Everything else', rest] };

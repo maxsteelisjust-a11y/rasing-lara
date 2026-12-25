@@ -131,7 +131,7 @@ First batch, all new (prizes from cups and friends are never sold):
 **What she already owns:** existing saves keep every piece of furniture and every toy. In a **brand-new** game, the 15 furniture pieces already marked `shop` in `data/furniture.js` are sold here at their written prices instead of being free.
 
 ### The Curio Shop
-- **Sell spare finds** (tune): Wild berries 3, Soft feather 4, Wild rose 5, Moonstone 8. Add `sell` to their `uses`. Seeds (old saves only, they are no longer dug up): 4.
+- **Sell spare finds** (tune): Wild berries 3, Soft feather 4, Wild rose 5, Moonstone 8. Add `sell` to their `uses`. (No seeds any more, owner 25 Dec 2026.)
 - **Mahito's reshaping** (when he qualifies): 3 feathers = Feather charm, 3 roses = Rose charm, 3 moonstones = Moon charm, one of each = Locket. 15 coins each. Reshaping is what his power does, so here it is a craft bench with bad manners. Pictures for these exist (`ui/craft56_*`).
 - **Friend Packs:** the same packs as in the binder, same price, the same one a day in total. A second counter, not extra packs.
 
@@ -210,7 +210,7 @@ New quest needs: `find`, `serve`, `craft`, `shifts`, plus `hearts` as a gate. Th
 ## 11. How it grows
 | Later update | What it adds to town |
 |---|---|
-| Garden | her own crops become daily specials; seeds go on sale |
+| Garden | her own crops become daily specials |
 | Growing up | Young Lara carries two trays at once |
 | Trails | rare ingredients and rare finds for reshaping |
 | House upgrades | plans and paint at the Bow Shop |

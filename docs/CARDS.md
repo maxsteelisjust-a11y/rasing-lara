@@ -246,7 +246,7 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 | Source | What you get | Odds / rule |
 |---|---|---|
 | **First dig** | the **Starter Deck** from a buried chest: Meadow Bunny ×2, Fluttery Butterfly ×2, Little Hedgehog ×2, Pond Duckling, Garden Mouse, Happy Hop, Cosy Bow (all W1 Commons; after the character swap read it as Tari ×2, Niffty ×2, Gangle ×2, Luigi, Megumi, Happy Hop, Cosy Bow, see the mapping table in section 5) | once |
-| **Dig spots** (park, DESIGN §6.2) | a card in 40 of 100 digs (the rest are coins and forage; no seeds, owner 25 Dec 2026); **bad-luck guard:** the 5th dig in a row without a card always gives one | Park: Common 70 / Rare 25 / Epic 5. Meadow: 55/35/10. Woods and beyond: 45/40/15. Never Legendary |
+| **Dig spots** (park, DESIGN §6.2) | a card in 40 of 100 digs (34 coins, 26 a little treasure; no seeds, owner 25 Dec 2026); **bad-luck guard:** the 5th dig in a row without a card always gives one | Park: Common 70 / Rare 25 / Epic 5. Meadow: 55/35/10. Woods and beyond: 45/40/15. Never Legendary |
 | **Quests** | fixed cards named in the quest (no luck) | per quest |
 | **Visitors** | **4 hearts: their Legendary.** 2 hearts: a Rare from their favourites. 6 hearts: an Epic. Plush toys stay as in DESIGN §7 | fixed, never random |
 | **Cups** | Puppy Cup: pick 1 of 3 Rares · Garden Cup: pick 1 of 2 Epics · **Moon Cup: Moon Sprite** · Star Cup: pick any Epic. First win only; later wins give coins | fixed or choice |

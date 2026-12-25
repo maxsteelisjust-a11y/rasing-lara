@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 60;
+export const SAVE_VERSION = 61;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');

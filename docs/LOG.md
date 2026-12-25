@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · P3 part 1 finished: digging by the plan's numbers
+Did (docs/POLISH_PLAN.md section 1, written while my first version was on its way): card 40, coins 34, little treasure 26 of 100; after four finds without a card the next is one. **Seeds are gone altogether,** also from the bag, the Collection, the Curio Shop and the code; in an old save each becomes 6 coins and the diary says so once (save v61). The three pictures wait in `not_used_yet/items/`.
+**How long the collection takes** (48 cards, ten games on paper each): hardly changed, because the bad-luck guard already gave most of them. A keen player has 44 cards on day 21 (before 44), a calm one 34 (before 34), 40 on day 45 (before 39). Coins a day: 410 and 113 (before 417 and 113).
+Tested: `test_save_migration` (seeds become coins, nothing else changes), `test_shops`, `test_quests`, `test_days`, content check.
+Next: P3 part 2, the battles.
+Art needed: none.
+
 ## 2026-12-25 · Claude · P3 a: digging without seeds
 Did (owner): no more seeds in the ground. **A card comes in 40 of 100 digs** (was 34), coins in 36, a small find in 24; after four digs without a card the fifth always has one. Nothing is lost: whoever still has seeds sells them in the Curio Shop, 4 coins each.
 Found on the way: **Gojo's dessert.** He wants to be served between 19:00 and 21:00, but whoever had worked the day's three shifts by then could not, and his academy opens only after it. Now the bakery's door opens for a friend who has asked to be served, in their hour, even when the day is sold out (it says so on the job page, and it is not one of the three shifts).

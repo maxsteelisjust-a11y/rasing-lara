@@ -77,8 +77,8 @@ export const ECONOMY = {
   cardCup: { lose: 5, beaten: 5, again: 60 },
 
   // The town's shops (systems/bowShop.js, curio.js). Item prices live with each item. shelf = what the Bow Shop shows a day (clothes or toys, and home pieces);
-  // sell = what the Curio Shop pays for one spare find (seeds: old saves only).
-  shops: { shelf: { goods: 3, home: 1 }, sell: { forage_berry: 3, forage_feather: 4, forage_rose: 5, forage_moonstone: 8, seed_blossom: 4, seed_sprout: 4, seed_lavender: 4 } },
+  // sell = what the Curio Shop pays for one spare find.
+  shops: { shelf: { goods: 3, home: 1 }, sell: { forage_berry: 3, forage_feather: 4, forage_rose: 5, forage_moonstone: 8 } },
 
   // Lara's Bakery (systems/bakery.js, docs/TOWN_PLAN.md §5 and §7; `node tools/test_bakery.mjs` plays it out). perDay = paid shifts a game day, energy = what one costs
   // her (energyMin to start). Lists are by bakery stars (1 to 5): pay = coins per customer, customers = how many per shift. tip = coins for a 1, 2 or 3 star customer

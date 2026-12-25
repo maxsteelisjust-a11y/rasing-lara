@@ -420,4 +420,15 @@ export const MIGRATIONS = {
     d.version = 60;
     return d;
   },
+  // v60 -> v61: no more seeds. Every one in the bag becomes 6 coins, told once
+  60: (d) => {
+    const finds = d.bag?.finds || {}, seeds = ['seed_blossom', 'seed_sprout', 'seed_lavender'].reduce((n, id) => n + (finds[id] > 0 ? Math.floor(finds[id]) : 0), 0);
+    if (d.bag) d.bag.finds = Object.fromEntries(Object.entries(finds).filter(([id]) => !id.startsWith('seed_')));
+    if (seeds && Number.isFinite(d.daddy?.coins)) {
+      d.daddy.coins += seeds * 6;
+      d.notes = [{ t: Date.now(), icon: '🪙', text: `There are no seeds in the ground any more. Hers became ${seeds * 6} 🪙, and she digs up more cards now.`, when: `Day ${d.clock?.day || 1}` }, ...(Array.isArray(d.notes) ? d.notes : [])];
+    }
+    d.version = 61;
+    return d;
+  },
 };

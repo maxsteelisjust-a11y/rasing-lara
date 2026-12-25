@@ -45,7 +45,7 @@ export const dig = {
   roll(zone) {
     const L = DIG_LOOT[zone] || DIG_LOOT.park;
     let kind = weighted(L.weights);
-    if (kind !== 'card' && state.cards.pity + 1 >= L.pity) kind = 'card';
+    if (kind !== 'card' && state.cards.pity >= L.pity) kind = 'card';
     if (kind === 'card') {
       state.cards.pity = 0;
       return { kind: 'card', ...cards.add(pick(cards.pool(weighted(L.cardOdds)))) };

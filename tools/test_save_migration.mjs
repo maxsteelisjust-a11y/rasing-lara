@@ -96,7 +96,7 @@ test(async (boot, page) => {
   assert.deepEqual(bad.cards.owned, { tari: 2 }, 'unknown and empty cards dropped');
   assert.deepEqual(bad.cards.seen, ['tari'], 'unknown seen card dropped');
   assert.equal(bad.cards.pity, 0, 'bad pity reset');
-  assert.deepEqual(bad.bag.finds, { seed_sprout: 2 }, 'unknown finds dropped');
+  assert.deepEqual(bad.bag.finds, {}, 'unknown finds dropped');
   assert.equal(bad.lara.favToy, null, 'unknown favourite toy dropped');
   assert.ok(!bad.friends.nobody, 'unknown visitor dropped');
   assert.equal(bad.friends.gojo.points, 0, 'bad friendship points reset');
@@ -398,6 +398,15 @@ test(async (boot) => {
   assert.deepEqual([old.version, old.cross, old.friends.gojo.points, old.daddy.coins], [NOW, { day: 0, seen: [], heard: {} }, 70, 77]);
   const broken = await boot({ ...v11, version: NOW, daddy: { ...v11.daddy, giftDay: 999 }, cross: { day: 'x', seen: ['one_bow', 'one_bow', 'nobody'], heard: { 'gojo+mahito': [1, 'x', 3], 'a+b': 5 } } });
   assert.deepEqual(broken.cross, { day: 0, seen: ['one_bow'], heard: { 'gojo+mahito': [1, 3] } });
+});
+
+tests.push(async (boot) => {
+  // v61: no more seeds. Six coins each and a line in the diary; the other finds stay.
+  const old = await boot({ ...v11, version: 60, daddy: { ...v11.daddy, giftDay: 999, coins: 50 }, bag: { ...v11.bag, finds: { seed_sprout: 2, seed_lavender: 1, forage_rose: 3 } } });
+  assert.deepEqual([old.bag.finds, old.daddy.coins], [{ forage_rose: 3 }, 68]);
+  assert.ok(old.notes[0].text.includes('18 🪙'), 'told once');
+  const none = await boot({ ...v11, version: 60, daddy: { ...v11.daddy, giftDay: 999, coins: 50 }, bag: { ...v11.bag, finds: { forage_rose: 1 } }, notes: [] });
+  assert.deepEqual([none.bag.finds, none.daddy.coins, none.notes.length], [{ forage_rose: 1 }, 50, 0]);
 });
 
 const { port, browser } = await startGames(), URL = `http://127.0.0.1:${port}`;

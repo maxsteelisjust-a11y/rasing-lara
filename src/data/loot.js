@@ -4,7 +4,7 @@
 // DIG_LOOT[zone]: weights = chance of each kind of find (card / coins / forage); coins = [min, max];
 //   forage = which finds can come up; cardOdds = rarity weights for a card; pity = digs in a row without a card
 //   before the next one always gives a card. The very first dig gives the Starter Deck chest instead (STARTER in cards.js).
-// FINDS: every find (the seeds are no longer in the ground, owner 25 Dec 2026; who still has some sells them in the Curio Shop): name, picture, kind (kept in the bag, shown in the Journal Collection), uses ('sell' = the Curio Shop buys it,
+// FINDS: every little find: name, picture, kind (kept in the bag, shown in the Journal Collection), uses ('sell' = the Curio Shop buys it,
 //   'craft' = Mahito reshapes it, 'cook' = the bakery's wild berry; 'gift' is meant for later).
 export const DIG_SPOTS = { respawnMin: 90, rest: { circus_gate: 1440, gojo_academy: 1440 }, gate: { skill: 'dig', level: 1 } };
 
@@ -19,18 +19,15 @@ export const DIG_ACTION = { taps: 16, fewerPerLevel: 2, minTaps: 8, stars: { 3: 
 
 export const DIG_LOOT = {
   park: {
-    weights: { card: 40, coins: 36, forage: 24 },   // a card in 40 of 100 (owner)
+    weights: { card: 40, coins: 34, forage: 26 },   // a card in 40 of 100 (owner)
     coins: [4, 12],
     forage: ['forage_berry', 'forage_feather', 'forage_moonstone', 'forage_rose'],
     cardOdds: { common: 70, rare: 25, epic: 5 },
-    pity: 5,
+    pity: 4,
   },
 };
 
 export const FINDS = {
-  seed_blossom:     { name: 'Blossom seeds', img: 'items/seed_blossom', kind: 'seed', uses: ['sell'] },
-  seed_sprout:      { name: 'Sprout seeds', img: 'items/seed_sprout', kind: 'seed', uses: ['sell'] },
-  seed_lavender:    { name: 'Lavender seeds', img: 'items/seed_lavender', kind: 'seed', uses: ['sell'] },
   forage_berry:     { name: 'Wild berries', img: 'items/forage_berry', kind: 'forage', uses: ['cook', 'gift', 'sell'] },
   forage_feather:   { name: 'Soft feather', img: 'items/forage_feather', kind: 'forage', uses: ['craft', 'sell'] },
   forage_moonstone: { name: 'Moonstone', img: 'items/forage_moonstone', kind: 'forage', uses: ['craft', 'sell'] },
