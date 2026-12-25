@@ -8,3 +8,4 @@
 
 **The Care menu too (owner, 26 Dec 2026)**, everywhere `data/careMenu.js` shows an icon (Care sheet, the buttons on the needs card). All pictures are there:
 Cook a meal = `place_kitchen` (the pot) · Snacks & drinks = `ui/icon_pantry` · Bath = `ui/icon_bath` · Brush her fur = `ui/icon_brush` · Potty = `icon_potty` · To bed = `place_bedroom` (her cosy cage) · Toys = `ui/icon_play`.
+**Only the weak ones (owner):** what is a plain emoji button in the places named here gets a picture. Icons that are painted already stay as they are, and so do layout, words and the small signs of her needs (🍖 💧 ⚡ …).
