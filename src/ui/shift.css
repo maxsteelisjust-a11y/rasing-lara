@@ -70,6 +70,8 @@
 .bk-note .btns{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center}
 
 .bk-stars{display:flex;justify-content:center;gap:5px}.bk-stars img{width:32px;height:32px}
+.bk-hours{margin:0 0 9px;padding:7px 12px;border-radius:14px;background:#fdeef5;text-align:center;font-weight:700}
+.bk-asks{margin:0 0 8px;text-align:center}
 .bk-next{margin:4px 0 8px;text-align:center}
 .bk-day{display:flex;align-items:center;gap:10px;background:#fff3e2;border:2px solid #f0d2ae;border-radius:18px;padding:6px 12px;margin-bottom:9px}
 .bk-day>div{flex:1}.bk-day>div small{display:block;opacity:.75}

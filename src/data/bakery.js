@@ -1,7 +1,10 @@
 // Lara's Bakery as data (docs/TOWN_PLAN.md §5): what lies on the shelf, what each bakery star needs and opens, the one short touch per order, the
 // surprises, and B.'s notes (B. owns the place and is always napping). BAKERY at the end puts it together as a job (what the fields mean: data/shift.js).
 // Rules: systems/shiftJob.js + systems/bakery.js, numbers: ECONOMY.bakery, customers: data/townsfolk.js.
+import { span24 } from '../core/hours.js';
 import { FOLK, GUEST_LINES } from './townsfolk.js';
+
+const OPEN = [8 * 60, 24 * 60];   // game minutes
 
 export const PIECES = {
   bun:       { name: 'Bun', kind: 'base', img: 'items/bake_bun', star: 1 },
@@ -57,7 +60,7 @@ const B = {
   first: 'Gone napping. You’re in charge. —B.',
   sold: 'Sold out. Go home. —B.',
   kept: 'Enough bread. Your last shift is at the Noodle Bar. —B.',
-  shut: 'Shut. Even bread sleeps. Open 8 to 21. —B.',
+  shut: `Shut. Even bread sleeps. Open ${span24(OPEN)}. —B.`,
   asleep: 'The staff is asleep. Fair. —B.',
   tired: 'Too tired to carry a bun. Nap first. —B.',
   // under the coins at the end of a shift, by its rating (1 to 3)
@@ -71,7 +74,7 @@ const B = {
 export const TEXT = {
   hired: 'Lara has a job! The bakery door is open 🥐',
   star: (n) => (n === 5 ? '🌟 Five stars! It says “Lara’s Bakery” on the sign now!' : `🌟 The bakery has ${n} star${n > 1 ? 's' : ''}!`),
-  late: (name, shut) => `${shut ? 'Closed' : 'Sold out for today'}. The door is open just for ${name} 🤫`,
+  late: (name, sold) => (sold ? `Sold out for today. The door is open just for ${name} 🤫` : `The next one is only for ${name}, nobody else comes in 🤫`),
   notHiring: 'The bakery window is empty. Maybe after the goose is dealt with 🪿',
   sniff: 'Lara keeps sniffing at the paper in the bakery window 🥐',
   morning: 'Lara earns her own coins now, so the morning coins are smaller',
@@ -80,6 +83,6 @@ export const TEXT = {
 };
 
 export const BAKERY = {
-  id: 'bakery', save: 'bakery', hours: [8 * 60, 21 * 60], pieces: PIECES, touches: TOUCHES, surprises: SURPRISES, goosePays: GOOSE_PAYS,
+  id: 'bakery', save: 'bakery', hours: OPEN, pieces: PIECES, touches: TOUCHES, surprises: SURPRISES, goosePays: GOOSE_PAYS,
   notes: B, text: TEXT, lines: { ...FOLK, ...GUEST_LINES }, cheapest: 'bun',
 };

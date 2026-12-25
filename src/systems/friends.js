@@ -166,12 +166,12 @@ export const friends = {
   },
   /** Has a counted quest all it asked for? */
   done(id) { const q = this.quest(id), k = q && counted(q.need); return !!k && this.of(id).questOn && this.of(id).count >= q.need[k]; },
-  /** Something countable happened: kind = serve ({ who, right, flawless, afterHours }) | great | clean | goose | craft | act ({ game, stars }). */
+  /** Something countable happened: kind = serve ({ who, right, flawless, late = alone }) | great | clean | goose | craft | act ({ game, stars }). */
   tally(kind, what = {}) {
     for (const id of Object.keys(state.friends)) {
       const f = this.of(id), n = f.questOn ? this.quest(id)?.need : null;
       if (!n || n[kind] === undefined) continue;
-      if (kind === 'serve' && (what.who !== id || (n.right && !what.right) || (n.flawless && !what.flawless) || (n.afterHours && !what.afterHours))) continue;
+      if (kind === 'serve' && (what.who !== id || (n.right && !what.right) || (n.flawless && !what.flawless) || (n.from && !what.late))) continue;
       if (kind === 'act' && (what.game !== n.game || what.stars < n.stars)) continue;
       f.count++;
     }

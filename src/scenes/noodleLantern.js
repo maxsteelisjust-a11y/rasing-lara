@@ -1,13 +1,15 @@
 // The noodle lantern over the lane in town (`lantern` of the town in data/zones.js): it hangs from the cherry tree all day, dark while the Noodle Bar is shut and
-// glowing from 18:00 to 21:00 once Lara may work there. Tap it to go in. The Help wanted paper hangs under it until she has done her first shift there
+// glowing in its hours once Lara may work there. Tap it to go in. The Help wanted paper hangs under it until she has done her first shift there
 // (words and job sheet: ui/noodleSheet.js, when it is open: systems/places.js).
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { noodleBar } from '../systems/noodleBar.js';
 import { places } from '../systems/places.js';
+import { jobHours } from '../systems/jobHours.js';
 import { openNoodleHelp } from '../ui/noodleSheet.js';
 import { toast } from '../ui/toast.js';
 import { hangPaper, PAPER } from './helpPaper.js';
+import { hoursPill } from './hoursPill.js';
 
 const LANTERN = 'scenery/noodle_lantern_sign', TO = 'noodle_bar';
 const DEPTH = 63;            // over the wall and the shop fronts, behind everybody
@@ -40,6 +42,8 @@ export class NoodleLantern {
     const lit = places.open(TO), hiring = noodleBar.hiring() && !noodleBar.hired();
     this.glow.setVisible(lit);
     this.img.setTint(lit ? 0xffffff : DARK);
+    const words = noodleBar.hiring() ? jobHours.door(TO).text : '';
+    if (words !== this.words) { this.words = words; this.tag?.destroy(); this.tag = words ? hoursPill(this.room, this.at.hours, words) : null; }
     if (hiring === this.papers.length > 0) return;
     this.papers.forEach((o) => o.destroy());
     this.papers = hiring ? hangPaper(this.room, { ...this.at.paper, sniff: this.at.spot }, DEPTH, openNoodleHelp) : [];

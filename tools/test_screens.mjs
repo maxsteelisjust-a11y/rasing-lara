@@ -58,6 +58,7 @@ export const SCREENS = {
   'bow shop': { at: 'town', open: [ui('shopSheet', 'openBowShop')] },
   curio: { at: 'town', open: [ui('curioSheet', 'openCurio')] },
   jobs: { at: 'town', open: [ui('bakerySheet', 'openJobs')] },
+  'jobs noodle': { at: 'town', open: [ui('noodleSheet', 'openNoodleJobs')] },
   'help wanted': { at: 'town', open: [async (g) => { await g.ev(async () => { const { paperNote } = await import('/src/ui/jobPaper.js'); const { BAKERY: B } = await import('/src/data/bakery.js'); paperNote(B?.sign || ['Help wanted!', 'Can you carry a tray?', 'Come in.'], [{ id: 'yes', label: '🥐 Take the job', hot: true }, { id: 'no', label: 'Maybe later' }]); }); }] },
   shift: { at: 'bakery', open: [still(false), async (g) => { await g.ev(async () => { (await import('/src/ui/shift.js')).startShift(); }); await g.page.waitForSelector('.shift .order:not([hidden])', { timeout: 40000 }); }], wait: 900 },
   'shift leave': { at: 'bakery', open: [tap('.shift .x')], keep: true },

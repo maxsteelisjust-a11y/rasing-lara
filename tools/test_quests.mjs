@@ -15,7 +15,8 @@ const { places } = await import('../src/systems/places.js');
 const { whereabouts } = await import('../src/systems/whereabouts.js');
 const { seasons } = await import('../src/systems/seasons.js');
 const { VISITORS, FRIENDSHIP } = await import('../src/data/visitors.js');
-const { TIMETABLES, PLANS } = await import('../src/data/timetables.js');
+const { jobHours } = await import('../src/systems/jobHours.js');
+const { guests } = await import('../src/systems/guests.js');
 const { MEETINGS } = await import('../src/data/meetings.js');
 const { BIG_SCENES } = await import('../src/data/bigScenes.js');
 const { GROUP_EVENTS } = await import('../src/data/groupEvents.js');
@@ -42,7 +43,7 @@ function world(day = 3) {
   friends.of('pierrot').points = 2 * FRIENDSHIP.perHeart;
   state.unlocked.rooms.push('circus_gate');   // the circus is open, or nobody had met Pomni and Jax
 }
-const HOUR = { gojo: 19.5, mahito: 11, pierrot: 9, smg4: 10, jax: 13, pomni: 13, vox: 21.5 };
+const HOUR = { gojo: 19.5, mahito: 11, pierrot: 15.5, smg4: 10, jax: 13, pomni: 15.5, vox: 21.5 };
 /** A bakery shift worked well (or with one wrong tray). Returns who came. */
 function shift(hour, { right = true, goose = true } = {}) {
   if (state.clock.minutes > hour * 60) state.clock.day++;
@@ -152,10 +153,21 @@ for (const date of [new Date(2026, 5, 1), new Date(2026, 11, 24)]) {
   }
 }
 seasons.today = today;
+// When they come: the running quest says it (systems/jobHours.js), and at every hour it says "here now" she can really serve them.
 let hours = 0;
-for (const who of WHO) for (const q of VISITORS[who].quests) for (const [, a, b] of (q.hint || '').matchAll(/(\d+):00–(\d+):00/g)) {
-  hours++;
-  for (const plan of PLANS) { const t = TIMETABLES[who][plan]; for (let h = +a; h < +b; h += 0.5) assert.equal(t.filter(([from]) => from <= h).at(-1)[1], 'town', `${q.id}: "${q.hint}", but not at ${h}:00 on plan ${plan}`); }
+for (const who of WHO) for (const [n, q] of VISITORS[who].quests.entries()) {
+  assert.doesNotMatch(q.hint || '', /\d:00–|\bcomes \d/, `${q.id}: hours are not typed into a hint`);
+  world(20); assert.equal(jobHours.comes(who), '');
+  Object.assign(friends.of(who), { points: 9 * FRIENDSHIP.perHeart, quest: n, questOn: true });
+  if (q.need.serve === undefined && q.need.craft === undefined) { assert.equal(jobHours.comes(who), '', `${q.id} waits for nobody`); continue; }
+  for (let day = 20; day < 23; day++) for (let m = 0; m < 1440; m += 15) {
+    Object.assign(state.clock, { day, minutes: m }); state.bakery.day = 0; state.lara.needs.energy = 100;
+    const text = jobHours.comes(who), here = text.endsWith('here now'), can = q.need.craft ? guests.may(who) : !bakery.blocked() && (q.need.from ? bakery.lateGuest() === who : guests.may(who, 'bakery'));
+    assert.match(text, /^\S+ comes \d+:\d\d to \d+:\d\d · (here now|in \d+ (minutes|hours?)|tomorrow from \d+:\d\d)$/, `${q.id} at ${m / 60}`);
+    assert.equal(here, can, `${q.id}, day ${day}, ${m / 60}:00: "${text}"`);
+    if (here && q.need.serve) { const plan = bakery.plan(); assert.ok(plan.customers.some((c) => c.who === who), `${q.id}: they come`); assert.equal(!!plan.late, !!q.need.from); if (plan.late) assert.equal(plan.customers.length, 1, 'nobody else'); }
+    hours++;
+  }
 }
 // All three shifts worked by day, and only then does Gojo come: the door opens for him alone, in his hour and only while he has asked.
 world(20);
@@ -168,4 +180,4 @@ const alone = bakery.plan();
 assert.deepEqual([alone.late, alone.customers.map((c) => c.who)], [true, ['gojo']]);
 settle(bakery, [{ who: 'gojo', guest: true, right: true, flawless: true, stars: 3, coins: 5, tip: 0 }], 1, { late: true });
 assert.equal(friends.questState('gojo'), 'ready'); assert.equal(state.bakery.today, 3, 'not one of the three'); assert.ok(bakery.blocked(), 'and shut again');
-console.log(`Quests OK: ${played} quests of ${WHO.length} friends, one by one and all together, ${hours} hours in hints checked.`);
+console.log(`Quests OK: ${played} quests of ${WHO.length} friends, one by one and all together, ${hours} times asked when somebody comes.`);

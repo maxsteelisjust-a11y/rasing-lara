@@ -1,5 +1,5 @@
 // Lara's Bakery (docs/TOWN_PLAN.md §5): a job like any other (systems/shiftJob.js) plus what only the bakery has: the stars, which are the town's progression, the wild
-// berry and a guest after closing time. Star needs + pieces = data/bakery.js, points = ECONOMY.bakery, what a running quest wants = bakery.wants (systems/shiftPay.js
+// berry and a guest who comes in alone. Star needs + pieces = data/bakery.js, points = ECONOMY.bakery, what a running quest wants = bakery.wants (systems/shiftPay.js
 // plugs friends in). Only reads and writes `state` (tools/test_bakery.mjs).
 import { state } from '../core/state.js';
 import { canUse } from '../core/content.js';
@@ -26,15 +26,15 @@ class Bakery extends ShiftJob {
   left() {
     const all = super.left();
     if (state.bakery.stars < OPENS_AT) return all;
-    const evening = state.noodle.day === state.clock.day ? state.noodle.today : 0, here = E.perDay - all - evening;
+    const evening = state.noodle.day === this.today() ? state.noodle.today : 0, here = E.perDay - all - evening;
     return Math.max(0, Math.min(all, E.perDay - NOODLE_BAR.keeps - here));
   }
   soldWhy() { return super.left() > 0 ? 'kept' : 'sold'; }
-  /** Somebody a quest wants served, after closing time or in their own hour when the day's shifts are used up: the door opens just for them (not one of the day's shifts). Returns their id. */
+  /** Somebody a quest wants served alone, not one of the day's shifts: from the hour it names on (`from`), or in their own time in town once the day's shifts are used up. Returns their id. */
   lateGuest() {
-    const shut = state.clock.minutes >= this.def.hours[1];
-    if (!shut && (this.left() > 0 || !this.inHours())) return null;
-    return Object.entries(this.wants()).find(([id, need]) => need.serve && (shut ? need.afterHours && guests.earned(id) : !need.afterHours && guests.may(id, this.def.id)))?.[0] || null;
+    if (!this.inHours()) return null;
+    const sold = this.left() <= 0;
+    return Object.entries(this.wants()).find(([id, need]) => need.serve && guests.may(id, this.def.id) && (need.from ? state.clock.minutes >= need.from * 60 : sold))?.[0] || null;
   }
 
   // ---- stars ---------------------------------------------------------------------------------

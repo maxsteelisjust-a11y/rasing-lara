@@ -10,6 +10,9 @@
 // waits: true = nothing to do about it today: with only such steps on the page the day is done (the tip about the long sleep, ui/longSleep.js).
 // Text: {sit} {jump} {stars} = where she is now. From day NEXT.ideasFrom on one of the places goes to something for today.
 // IDEAS.list = the things for today (systems/todayIdeas.js works out if one is true, and its words): { id, icon, text(words) }, in turn a different one first each day.
+import { span } from '../core/hours.js';
+import { OPEN as NOODLE_HOURS } from './noodleBar.js';
+
 export const NEXT = {
   show: 3, ideasFrom: 3,
   title: 'What next?',
@@ -49,7 +52,7 @@ export const NEXT = {
     { id: 'cup', icon: '🏆', text: 'She knows Sit 3: ready for the Puppy Cup! Tap Cups in the park.', when: { skill: { skill: 'manners', level: 3 } }, done: { cup: 'puppy' } },
     { id: 'sit3', icon: '🐾', text: 'Train Sit to level 3 (now {sit}). The bakery and the cups both ask for it.', when: { shifts: 1 }, done: { skill: { skill: 'manners', level: 3 } } },
     { id: 'stars', icon: '⭐', text: 'Four bakery stars open an evening job; she has {stars}. Tap Stars in the bakery to see what is missing.', when: { shifts: 1 }, done: { stars: 4 } },
-    { id: 'noodle', icon: '🍜', text: 'The Noodle Bar is hiring. Tap its lantern in town, 18:00 to 21:00, and one of the day’s three shifts is kept for it.', when: { stars: 4 }, done: { noodle: 1 } },
+    { id: 'noodle', icon: '🍜', text: `The Noodle Bar is hiring. Tap its lantern in town, ${span(NOODLE_HOURS)}, and one of the day’s three shifts is kept for it.`, when: { stars: 4 }, done: { noodle: 1 } },
     { id: 'exit', icon: '🎪', text: 'Pomni has something to ask. Visit the circus in the evening.', when: { day: 6, quest: ['pomni', 2] }, done: { quest: ['pomni', 3] } },
     { id: 'puppets', icon: '🎭', text: 'Pierrot has puppet stories now: a new one each day on the circus stage.', when: { quest: ['pierrot', 4] }, done: { puppets: 1 } },
     { id: 'close', icon: '💗', text: 'A close friend has something to ask. Look for the “!” over their head.', when: { close: true }, done: { close: false } },

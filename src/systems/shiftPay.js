@@ -20,11 +20,11 @@ export function checkStars() {
 }
 
 /** job = where she worked. served = [{ who, guest, stars, right, flawless, coins, tip }], planned = customers of the full shift. more = { extra: coins on top (the goose's buttons, the
- *  window), goosed: the goose was barked off, late: the after-closing visit (not one of the day's shifts) }. Nobody served = nothing happened.
+ *  window), goosed: the goose was barked off, late: a guest who came in alone (not one of the day's shifts) }. Nobody served = nothing happened.
  *  Returns { coins, tips, points, star, first, flower (Pierrot left a rose), scenes: [{ id, list }] (heart scenes reached), ready: [ids whose quest can be handed in here] }. */
 export function settle(job, served, planned, { extra = 0, goosed = false, late = false } = {}) {
   if (!served.length) return null;
-  const b = state.bakery, own = job.save, first = !own.shifts, points = job.rating(served, planned);   // b = the day's shifts, points and stars, shared by all jobs
+  const b = state.bakery, own = job.save, first = !own.shifts, points = job.rating(served, planned), day = job.today();   // b = the day's shifts, points and stars, shared by all jobs
   const tally = (...what) => { if (job === bakery) friends.tally(...what); };                           // quests are about her bakery
   const coins = sum(served, 'coins'), tips = sum(served, 'tip') + extra;
   const scenes = [];
@@ -32,9 +32,9 @@ export function settle(job, served, planned, { extra = 0, goosed = false, late =
   for (const s of served) {
     if (s.stars >= E.stars.great) tally('great');
     if (!s.guest) continue;
-    tally('serve', { who: s.who, right: s.right, flawless: s.flawless, afterHours: late });
-    if (b.served[s.who] === state.clock.day) continue;
-    b.served[s.who] = state.clock.day;
+    tally('serve', { who: s.who, right: s.right, flawless: s.flawless, late });
+    if (b.served[s.who] === day) continue;
+    b.served[s.who] = day;
     const gift = REGULARS[s.who]?.flower;
     if (gift && s.right && state.shop.curio) { state.bag.finds[gift] = (state.bag.finds[gift] || 0) + 1; flower = true; }   // once a day, once she has a bag of finds
     const list = friends.addPoints(s.who, E.friend);
@@ -43,12 +43,12 @@ export function settle(job, served, planned, { extra = 0, goosed = false, late =
   if (served.length === planned && !late && served.every((s) => s.right)) tally('clean');
   if (goosed) tally('goose');
   if (!late) {
-    b.today = b.day === state.clock.day ? b.today + 1 : 1;
-    b.day = state.clock.day;
+    b.today = b.day === day ? b.today + 1 : 1;
+    b.day = day;
     own.last = served.filter((s) => !s.guest).map((s) => s.who);
     if (own !== b) {   // a second job also counts its own shifts of the day, for what is kept for it
-      own.today = own.day === state.clock.day ? own.today + 1 : 1;
-      own.day = state.clock.day;
+      own.today = own.day === day ? own.today + 1 : 1;
+      own.day = day;
     }
   }
   own.shifts++;

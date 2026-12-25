@@ -3,6 +3,8 @@
 // come out within 20% of TOWN_PLAN §7 (or a day either way for small numbers). Like the plan it leaves out packs, skills and cups.
 import assert from 'node:assert/strict';
 import { bakery } from '../src/systems/bakery.js';
+import { settle } from '../src/systems/shiftPay.js';
+import { jobHours } from '../src/systems/jobHours.js';
 import { ECONOMY } from '../src/data/economy.js';
 import { PIECES, STARS } from '../src/data/bakery.js';
 import { FOLK } from '../src/data/townsfolk.js';
@@ -56,10 +58,31 @@ assert.ok(bakery.special().id !== 'cream' && !state.bakery.special.berry, 'a new
 // 4. Hours, three a day, tired, asleep.
 reset(1);
 assert.equal(bakery.blocked(), null);
-for (const [h, want] of [[7.9, 'shut'], [8, null], [20.9, null], [21, 'shut']]) { state.clock.minutes = h * 60; assert.equal(bakery.blocked(), want, `${h}h`); }
+for (const [h, want] of [[7.9, 'shut'], [8, null], [23.9, null], [0, 'shut']]) { state.clock.minutes = h * 60; assert.equal(bakery.blocked(), want, `${h}h`); }
 state.clock.minutes = 600;
 Object.assign(state.bakery, { day: 5, today: 3 }); assert.equal(bakery.blocked(), 'sold');
 state.clock.day = 6; assert.equal(bakery.blocked(), null, 'a new day');
+// A shift that began before midnight belongs to that evening to its end: her three of the new day stay whole, and today's special does not change under a customer.
+{
+  Object.assign(state.clock, { day: 6, minutes: 1435 }); Object.assign(state.bakery, { day: 6, today: 1 });
+  bakery.since = 6; const plan = bakery.plan(), special = bakery.special().id;
+  Object.assign(state.clock, { day: 7, minutes: 12 });
+  assert.equal(bakery.special().id, special);
+  settle(bakery, plan.customers.map((c) => ({ who: c.who, guest: false, right: true, flawless: true, stars: 3, coins: 5, tip: 0 })), plan.customers.length);
+  bakery.since = null;
+  assert.deepEqual([state.bakery.day, state.bakery.today, bakery.left()], [6, 2, 3]);
+  Object.assign(state.clock, { day: 6, minutes: 600 }); reset(1); Object.assign(state.clock, { day: 6, minutes: 600 });
+}
+// The door says it in words, from the data's own hours.
+{
+  const [from, to] = bakery.def.hours, at = (m) => { state.clock.minutes = m; };
+  state.bakery.shifts = 1;
+  at(from); assert.deepEqual(jobHours.door('bakery'), { open: true, text: 'Open 8:00 to 24:00' }); assert.equal(jobHours.brief('bakery'), 'Open until 24:00');
+  at(to - 30); assert.equal(jobHours.now('bakery'), '🕐 23:30 · Closes at 24:00');
+  at(from - 60); assert.deepEqual(jobHours.door('bakery'), { open: false, text: 'Closed · opens at 8:00' }); assert.equal(jobHours.brief('bakery'), 'Opens at 8:00');
+  at(600); Object.assign(state.bakery, { day: 6, today: 3 }); assert.deepEqual(jobHours.door('bakery'), { open: false, text: 'Sold out · opens at 8:00' });
+  Object.assign(state.bakery, { day: 0, today: 0 });
+}
 state.lara.needs.energy = E.energyMin - 1; assert.equal(bakery.blocked(), 'tired');
 state.lara.activity = 'sleeping'; assert.equal(bakery.blocked(), 'asleep');
 

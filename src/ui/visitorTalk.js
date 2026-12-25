@@ -7,6 +7,7 @@ import { state } from '../core/state.js';
 import { scenes } from '../core/scenes.js';
 import { fridge } from '../systems/fridge.js';
 import { friends } from '../systems/friends.js';
+import { jobHours } from '../systems/jobHours.js';
 import { battles } from '../systems/battles.js';
 import { presentJob } from '../systems/presentJob.js';
 import { JOB_TEXT } from '../data/presentJob.js';
@@ -247,7 +248,8 @@ async function talk(id, play = false) {
           const yes = await choose([{ id: 'no', label: 'Maybe later' }, { id: 'yes', label: '✨ Okay!', hot: true }]);
           if (yes === 'yes') {
             friends.accept(id);
-            news(`📜 New quest: ${q.title}`, 2200);
+            const comes = jobHours.comes(id);   // when they come in, for a quest that waits for them in town
+            news(`📜 New quest: ${q.title}${comes ? `. ${comes}` : ''}`, comes ? 3800 : 2200);
             room?.visitors.sync();
             if (q.need.visit === state.place && room) { closePanel(); await room.meetings.playQuest(id); return; }   // they asked her to come where she already is
           }

@@ -1,6 +1,9 @@
-// The Noodle Bar as data (docs/TOWN_PLAN.md §8): Lara's evening job, 18:00 to 21:00, once the bakery has OPENS_AT stars. Same shift as the bakery (what the
+// The Noodle Bar as data (docs/TOWN_PLAN.md §8): Lara's evening job, once the bakery has OPENS_AT stars. Same shift as the bakery (what the
 // fields mean: data/shift.js), other things on the shelf: everything here is open from the first shift, no recipe or quest needed. Its lines: data/noodleLines.js.
+import { span, span24 } from '../core/hours.js';
 import { NOODLE_LINES } from './noodleLines.js';
+
+export const OPEN = [18 * 60, 21 * 60];   // game minutes
 
 export const OPENS_AT = 4;   // bakery stars (data/zones.js asks for the same)
 
@@ -33,13 +36,13 @@ const SURPRISES = {
 
 export const NOODLE_BAR = {
   keeps: 1,   // of the day's paid shifts (ECONOMY.bakery.perDay), once it is hiring, this many can only be worked here
-  id: 'noodle_bar', save: 'noodle', hours: [18 * 60, 21 * 60], pieces: PIECES, touches: TOUCHES, surprises: SURPRISES,
+  id: 'noodle_bar', save: 'noodle', hours: OPEN, pieces: PIECES, touches: TOUCHES, surprises: SURPRISES,
   goosePays: { shout: 'honk.', sub: '[table for one]', done: 'He paid in buttons. B. swapped them for coins.' },
   notes: {   // B. owns this one too
-    sign: ['HELP WANTED', 'Noodle Bar, 18 to 21.', 'No slurping the stock.', '—B.'],
+    sign: ['HELP WANTED', `Noodle Bar, ${span24(OPEN)}.`, 'No slurping the stock.', '—B.'],
     first: 'I own this one too. I nap here too. Good luck. —B.',
     sold: 'Sold out. My two shops share three shifts a day. —B.',
-    shut: 'Shut. Noodles need their sleep. Open 18 to 21. —B.',
+    shut: `Shut. Noodles need their sleep. Open ${span24(OPEN)}. —B.`,
     asleep: 'The staff is asleep in the noodles. Fair. —B.',
     tired: 'Too tired to carry soup. Nap first. —B.',
     end: {
@@ -50,7 +53,7 @@ export const NOODLE_BAR = {
   },
   text: {
     hired: 'Lara has an evening job! 🍜',
-    hiredLater: 'The job is yours! Come back between 18:00 and 21:00 🍜',
+    hiredLater: `The job is yours! The Noodle Bar is open ${span(OPEN)} 🍜`,
     news: 'The Noodle Bar is hiring! Look for the noodle lantern in town 🍜',
     diary: (coins) => `Lara worked at the Noodle Bar: +${coins} 🪙.`, icon: '🍜',
     keep: 'Keep cooking', points: 'Bakery points',

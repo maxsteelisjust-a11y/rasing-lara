@@ -1,5 +1,5 @@
-// The bakery's paper work: the Help wanted note (tap the paper in the window), the job sheet (stars, what the next one needs, today's special, the wild berry, shifts
-// left, the way to the Noodle Bar's sheet, the counter with the friends' treats). Notes on paper: ui/jobPaper.js. Stars earned outside a shift (a lesson, a cup) are told here. Rules: systems/bakery.js; the shift itself: ui/shift.js.
+// The bakery's paper work: the Help wanted note (tap the paper in the window), the job sheet (the time, the hours and the shifts left, stars, what the next one needs, today's special, the wild berry,
+// whom a quest waits for, the way to the Noodle Bar's sheet, the counter with the friends' treats). Notes on paper: ui/jobPaper.js. Stars earned outside a shift (a lesson, a cup) are told here. Rules: systems/bakery.js; the shift itself: ui/shift.js.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
@@ -8,6 +8,7 @@ import { ECONOMY } from '../data/economy.js';
 import { PIECES, TEXT, BERRY, BERRY_PIECE } from '../data/bakery.js';
 import { bakery } from '../systems/bakery.js';
 import { noodleBar } from '../systems/noodleBar.js';
+import { jobHours } from '../systems/jobHours.js';
 import { guests } from '../systems/guests.js';
 import { fridge } from '../systems/fridge.js';
 import { wallet } from '../systems/wallet.js';
@@ -50,15 +51,18 @@ function jobSheet(body, close) {
   const late = bakery.lateGuest();
   const item = (id) => pieceTag(PIECES[id]);
   const berry = special.berry ? item(BERRY_PIECE) : state.bag.finds[BERRY] && special.id !== BERRY_PIECE ? `<button class="bk-berry">${pic('items/forage_berry')}<small>Add a wild berry<br>(${state.bag.finds[BERRY]} in the bag)</small></button>` : '';
-  body.innerHTML = `${starRow(b.stars)}
+  const sold = left <= 0, asks = jobHours.guests().map((id) => jobHours.comes(id)).filter(Boolean);
+  body.innerHTML = `<p class="bk-hours">${jobHours.now(SHOP)}<br><b>${left} of ${ECONOMY.bakery.perDay - (noodleBar.hiring() ? noodleBar.def.keeps : 0)}</b> shifts left today</p>
+    ${starRow(b.stars)}
     ${next?.n === 1 ? `<p class="hint bk-next">⬜ ${next.ask} for the first star.<br>Opens: ${next.opens}</p>`
       : next ? `<div class="bar-row"><span>⭐</span><b>Star ${next.n}</b><i><u style="width:${Math.min(100, Math.round((b.points / next.points) * 100))}%;background:#f0c25a"></u></i><small>${b.points}/${next.points}</small></div>
       <p class="hint bk-next">${next.met.points ? '✅' : '⬜'} ${next.points} points · ${next.met.need ? '✅' : '⬜'} ${next.ask}<br>Opens: ${next.opens}</p>`
       : '<p class="hint bk-next">Five stars. Her name is on the sign. B. is very proud, asleep.</p>'}
     <div class="bk-day"><div><b>Today’s special</b><small>double tips</small></div>${item(special.id)}${berry}</div>
+    ${asks.length ? `<p class="hint bk-asks">${asks.map((text) => `📜 ${text}`).join('<br>')}</p>` : ''}
     <button class="bk-go"${why && state.place === SHOP ? ' disabled' : ''}>${state.place === SHOP ? `🔔 Start a shift` : '🚪 To the bakery'}</button>
-    <p class="hint bk-left">${why ? B[why] : late ? TEXT.late(VISITORS[late].name, !bakery.inHours()) : `${noodleBar.hiring() ? `${left} of ${ECONOMY.bakery.perDay - noodleBar.def.keeps} bakery shifts left today (${noodleBar.def.keeps} more is only for the Noodle Bar)` : `${left} of ${ECONOMY.bakery.perDay} shifts left today`} · ⚡ ${ECONOMY.bakery.energy} each`}</p>
-    ${noodleBar.hiring() && state.place !== SHOP ? '<button class="bk-other">🍜 The Noodle Bar <small>evenings, 18:00 to 21:00</small></button>' : ''}
+    <p class="hint bk-left">${why ? B[why] : late ? TEXT.late(VISITORS[late].name, sold) : `⚡ ${ECONOMY.bakery.energy} a shift${noodleBar.hiring() ? `. ${noodleBar.def.keeps} more is only for the Noodle Bar` : ''}`}</p>
+    ${noodleBar.hiring() && state.place !== SHOP ? `<button class="bk-other">🍜 The Noodle Bar <small>${jobHours.brief(noodleBar.def.id)}</small></button>` : ''}
     ${counterHtml()}`;
   body.querySelector('.bk-other')?.addEventListener('click', () => { close(); openNoodleJobs(); });
   body.querySelectorAll('[data-treat]').forEach((el) => el.addEventListener('click', () => {

@@ -81,7 +81,7 @@ reset(4); state.lara.needs.energy = E.energyMin - 1; assert.equal(noodleBar.bloc
 // 4. The guest rule: only visitors who are met, have the hearts and are in town at that hour; never more than two, and a bakery quest neither sends nor counts them here.
 const came = new Set();
 for (let h = 18; h < 21; h += 0.5) for (let i = 0; i < 300; i++) {
-  reset(5, h);
+  reset(5, h); state.clock.day += i % 3;   // all the day plans
   for (const id of Object.keys(GUESTS)) state.friends[id] = { points: 10 * FRIENDSHIP.perHeart, met: true, from: 0 };
   const guests = noodleBar.plan().customers.filter((c) => c.guest).map((c) => c.who);
   assert.ok(guests.length <= 2);
@@ -90,7 +90,7 @@ for (let h = 18; h < 21; h += 0.5) for (let i = 0; i < 300; i++) {
     assert.equal(whereabouts.at(id).zone, 'town', `${id} at ${h}h is in town and nowhere else`);
   }
 }
-assert.deepEqual([...came].sort(), ['gojo', 'smg4', 'vox'], 'the evening visitors, nobody else');
+assert.deepEqual([...came].sort(), ['gojo', 'pierrot', 'pomni', 'smg4', 'vox'], 'the evening visitors, nobody else');
 assert.deepEqual(noodleBar.wants(), {}, 'quests are about the bakery');
 
 // 5. Money: a noodle shift is worth what a bakery shift is (within 8%), for the three players of test_bakery.mjs, with and without evening visitors.

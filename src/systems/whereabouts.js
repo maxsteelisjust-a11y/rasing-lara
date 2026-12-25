@@ -3,6 +3,7 @@
 // Data and state only, so plain Node can test it (tools/test_whereabouts.mjs).
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
+import { hm as time } from '../core/hours.js';
 import { isOn } from '../core/content.js';
 import { VISITORS } from '../data/visitors.js';
 import { ROOMS } from '../data/rooms.js';
@@ -13,7 +14,6 @@ import { guests } from './guests.js';
 import { places } from './places.js';
 
 const DAY = 1440;
-const time = (m) => `${String(Math.floor((m % DAY) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const ON_THE_WAY = 10;   // game minutes they wait for Lara to get there too
 let along = null;        // { id, zone, since }: came along with Lara, for as long as she is there
 bus.on('place:changed', (place) => { if (along && place !== along.zone) along = null; });
@@ -66,6 +66,8 @@ export const whereabouts = {
   who(place) { return Object.keys(VISITORS).filter((id) => this.in(id, place)); },
   /** The stretch in one of these places that is going on or comes next: { from, to }, or null. */
   next(id, ...zones) { return stretches(id).find((s) => zones.includes(s.zone) && s.to > state.clock.minutes) || null; },
+  /** Every stretch in a place that is going on or comes in these three days. */
+  stays(id, zone) { return stretches(id).filter((s) => s.zone === zone && !s.noodle && s.to > state.clock.minutes); },
   /** The next one that Lara can walk to: now, or later. */
   reach(id) { return stretches(id).find((s) => s.zone && s.to > state.clock.minutes); },
   /** Everywhere this friend may turn up in the next hours (their pictures are fetched ahead). */

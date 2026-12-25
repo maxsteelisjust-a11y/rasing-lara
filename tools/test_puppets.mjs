@@ -41,10 +41,10 @@ assert.ok(ECONOMY.puppets.friend <= FRIENDSHIP.play, 'a small reward');
 // 3. Not while he is in town.
 state.clock.day++;
 state.bakery.stars = 1;
-state.clock.minutes = 9 * 60;
-assert.equal(puppetShows.away(), '12:00');
+state.clock.minutes = 16 * 60;
+assert.match(puppetShows.away(), /^[89]:00$/, 'tomorrow morning');
 assert.equal(puppetShows.due(P.place), null);
-state.clock.minutes = 12 * 60;
+state.clock.minutes = 10 * 60;
 assert.ok(puppetShows.due(P.place));
 
 // 4. The stories themselves.

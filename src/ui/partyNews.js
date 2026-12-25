@@ -5,7 +5,7 @@ import { liveEntries } from '../core/content.js';
 import { GROUP_EVENTS, EVENT_TEXT as T } from '../data/groupEvents.js';
 import { ECONOMY } from '../data/economy.js';
 import { ROOMS } from '../data/rooms.js';
-import { clock } from '../core/clock.js';
+import { span } from '../core/hours.js';
 import { groupEvents } from '../systems/groupEvents.js';
 import { addNote } from './notes.js';
 import { news } from './toast.js';
@@ -20,7 +20,7 @@ export function initPartyNews() {
 function status(id, e) {
   const left = groupEvents.missing(), next = groupEvents.nextDay(id);
   if (left) return T.need(left, ECONOMY.groupEvents.hearts);
-  return next > state.clock.day ? T.later(next) : T.ready(ROOMS[e.place].name, e.hours.map((m) => clock.time(m)).join('–'));
+  return next > state.clock.day ? T.later(next) : T.ready(ROOMS[e.place].name, span(e.hours));
 }
 
 /** The card on the Friends page. */

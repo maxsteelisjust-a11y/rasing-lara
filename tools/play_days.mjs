@@ -45,7 +45,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
   let today = null, left = 0;
   const seen = new Set();
   const roll = () => { const r = Math.random(); return r < P.stars[0] ? 3 : r < P.stars[0] + P.stars[1] ? 2 : 1; };
-  const news = (id, text, big = false) => { if (!seen.has(id)) { seen.add(id); today.news.push({ big, text, opens: big && /^(open_|meet_|job_|bow|card_cup$|act_|lesson|starter)/.test(id) }); } };
+  const news = (id, text, big = false) => { if (!seen.has(id)) { seen.add(id); today.news.push({ big, text, opens: big && /^(open_|meet_|job_|bow|card_cup$|act_|lesson|starter)/.test(id) && !(/^act_/.test(id) && [...seen].some((o) => o !== id && /^act_/.test(o))) }); } };   // the two circus acts open together: one new thing
   book = (way, n) => { const k = why.split(':')[0]; today[way][k] = (today[way][k] || 0) + n; };
   const time = (what, n = 1) => { const real = COST[what] * n; if (left < real) return false; left -= real; if (!['walk', 'wait'].includes(what)) why = what; const gm = (real / 60) * 10 * clock.pace(); S.needs.tick(gm, { quiet: true }); clock.add(gm, { quiet: true }); return true; };
   const go = (place) => { if (state.place !== place) { time('walk'); state.place = place; bus.emit('place:changed', place); } };
@@ -134,7 +134,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
     if (r.finds.some((f) => f.kind === 'prize')) news('rug', 'the moon rug');
   };
   const work = () => {
-    const late = !!S.bakery.lateGuest(), job = !late && S.noodleBar.hiring() && !S.noodleBar.blocked() ? S.noodleBar : S.bakery;   // late = a quest: somebody wants to be served after closing time
+    const late = !!S.bakery.lateGuest(), job = !late && S.noodleBar.hiring() && !S.noodleBar.blocked() ? S.noodleBar : S.bakery;   // late = a quest: somebody who comes in alone
     const asked = Object.entries(S.bakery.wants()).some(([id, need]) => need.serve && S.guests.may(id, 'bakery'));   // a quest wants somebody served, and here they are: he works for them
     if ((today.shifts >= P.shifts && !late && !asked) || !job.hiring() || !S.places.open(job === S.bakery ? 'bakery' : 'noodle_bar') || job.blocked() || !time('shift')) return false;
     go(job === S.bakery ? 'bakery' : 'noodle_bar'); today.shifts++;

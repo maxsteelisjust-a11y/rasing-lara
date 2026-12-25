@@ -6,6 +6,7 @@ import { scenes } from '../core/scenes.js';
 import { ECONOMY } from '../data/economy.js';
 import { noodleBar } from '../systems/noodleBar.js';
 import { places } from '../systems/places.js';
+import { jobHours } from '../systems/jobHours.js';
 import { openSheet } from './sheet.js';
 import { startShift } from './shift.js';
 import { paperNote, pieceTag, starRow, leaveFirstNote } from './jobPaper.js';
@@ -28,11 +29,12 @@ export function openNoodleJobs() {
 
 function jobSheet(body, close) {
   const here = state.place === BAR, why = noodleBar.blocked(), { perDay, energy } = ECONOMY.bakery;
-  body.innerHTML = `${starRow(state.bakery.stars)}
+  body.innerHTML = `<p class="bk-hours">${jobHours.now(BAR)}<br><b>${noodleBar.left()} of ${perDay}</b> shifts left today, both jobs (${noodleBar.def.keeps} is kept for here) · ⚡ ${energy} each</p>
+    ${starRow(state.bakery.stars)}
     <p class="hint bk-next">The evening job. It pays like the bakery and earns the same star points.</p>
     <div class="bk-day"><div><b>Today’s special</b><small>double tips</small></div>${pieceTag(pieces[noodleBar.special().id])}</div>
     <button class="bk-go"${why && (here || why === 'shut') ? ' disabled' : ''}>${here ? '🔔 Start a shift' : '🚪 To the Noodle Bar'}</button>
-    <p class="hint bk-left">${why ? notes[why] : `${noodleBar.left()} of ${perDay} shifts left today, both jobs (${noodleBar.def.keeps} is kept for here) · ⚡ ${energy} each`}</p>`;
+    ${why ? `<p class="hint bk-left">${notes[why]}</p>` : ''}`;
   body.querySelector('.bk-go').addEventListener('click', () => { close(); if (here) startShift(); else if (places.open(BAR)) scenes.go(BAR); else toast(places.lockText(BAR), 3000); });
 }
 

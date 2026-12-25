@@ -1,4 +1,4 @@
-// Map sheet (last dock button): the rooms of the house in order, tap one to go there (soft fade); the places outside (the park) follow,
+// Map sheet (last dock button): the rooms of the house in order, tap one to go there (soft fade); the places outside (the park) follow, then her jobs in town with their hours (systems/jobHours.js),
 // then Friends' places: homes of visitors Lara has met (data/meetings.js HOMES; teleport when built and open, "later" otherwise). Small faces show who is where right now, a nose where paw prints lie today (data/scents.js).
 // Also shows the room's name for a moment when Daddy arrives somewhere new.
 import { state } from '../core/state.js';
@@ -11,6 +11,7 @@ import { places } from '../systems/places.js';
 import { friends } from '../systems/friends.js';
 import { scents } from '../systems/scents.js';
 import { whereabouts } from '../systems/whereabouts.js';
+import { jobHours } from '../systems/jobHours.js';
 import { help } from '../systems/help.js';
 import { VISITORS } from '../data/visitors.js';
 import { openSheet } from './sheet.js';
@@ -52,6 +53,8 @@ export function openMap() {
     build(body, close) {
       const card = (id) => { const r = ROOMS[id]; const here = id === state.place, later = !here && !places.open(id);
         return `<button class="item room${here ? ' on' : ''}${later ? ' soon' : ''}" data-go="${id}">${later ? '' : faces(id)}<span class="big">${r.icon || '🏠'}</span><small>${r.name}</small><i>${here ? '📍 You are here' : later ? 'Later' : 'Go'}</i></button>`; };
+      const jobs = Object.keys(jobHours.all()).map((id) => { const r = ROOMS[id], here = id === state.place, shut = !here && !places.open(id);   // her work in town, with the hours
+        return `<button class="item room${here ? ' on' : ''}${shut ? ' soon' : ''}" data-go="${id}"><span class="big">${r.icon}</span><small>${r.name}</small><i>${here ? '📍 You are here' : jobHours.brief(id)}</i></button>`; });
       const homes = meetings.homes();
       const shut = (h) => !h.zone || !places.open(h.zone);   // not built yet, or not earned yet (data/zones.js `opens`)
       const pin = (h) => {   // who is in, or when somebody is back
@@ -61,6 +64,7 @@ export function openMap() {
       body.innerHTML = `${help.first('map') ? '<p class="hint">Walk Lara to a door or the edge of a room, or jump straight there.</p>' : ''}
         <div class="grid rooms">${HOUSE.map(card).join('')}
         ${OUTSIDE.map(card).join('')}</div>
+        ${jobs.length ? `<h3>Lara’s jobs</h3><div class="grid rooms">${jobs.join('')}</div>` : ''}
         ${homes.length ? `<h3>Friends’ places</h3><div class="grid rooms">${homes.map(pin).join('')}</div>` : ''}`;
       body.addEventListener('click', (e) => {
         const b = e.target.closest('button.item'); if (!b) return;

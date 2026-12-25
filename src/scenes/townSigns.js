@@ -1,5 +1,5 @@
 // What the bakery shows to the town street (positions: `signs` of the town in data/zones.js): the Help wanted paper in its window until Lara takes the job, then the
-// open / closed plaque on the door, her stars on the signboard (her name at five) and the dog-show cups she won in the window. Leave the paper hanging for a
+// open / closed plaque on the door with its hours under the sign, her stars on the signboard (her name at five) and the dog-show cups she won in the window. Leave the paper hanging for a
 // day and she goes and sniffs at it, once. The paper's words and the job sheet are ui/bakerySheet.js.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
@@ -8,11 +8,14 @@ import { cups } from '../systems/cups.js';
 import { CUPS, TROPHY } from '../data/cups.js';
 import { TEXT } from '../data/bakery.js';
 import { FONT } from '../minigames/feedback.js';
+import { jobHours } from '../systems/jobHours.js';
 import { openHelpWanted } from '../ui/bakerySheet.js';
 import { toast } from '../ui/toast.js';
 import { hangPaper, PAPER } from './helpPaper.js';
+import { hoursPill } from './hoursPill.js';
 
 const OPEN = 'items/plaque_open', CLOSED = 'items/plaque_closed', FULL = 'items/star_full', EMPTY = 'items/star_empty';
+const SHOP = 'bakery';
 const DEPTH = 60;            // on the wall, over the door's glow, behind everybody
 const SHOW_CUPS = 3;         // as many as fit in the window
 const CHECK_MS = 4000;
@@ -37,7 +40,7 @@ export class TownSigns {
 
   /** Redraw when something changed (the hour, a shift, the scene with the goose). */
   sync() {
-    const look = !bakery.hiring() ? 'none' : !bakery.hired() ? 'paper' : `${bakery.doorOpen()}:${bakery.stars()}`;
+    const look = !bakery.hiring() ? 'none' : !bakery.hired() ? 'paper' : `${jobHours.door(SHOP).text}:${bakery.stars()}`;
     if (look !== this.look) {
       this.look = look;
       this.objs.forEach((o) => o.destroy());
@@ -60,8 +63,9 @@ export class TownSigns {
   }
 
   shopFront() {
-    const { plaque, board, cups: c } = this.at, stars = bakery.stars(), top = stars >= 5;
-    this.add(bakery.doorOpen() ? OPEN : CLOSED, plaque.x, plaque.y, plaque.w);
+    const { plaque, board, cups: c, hours } = this.at, stars = bakery.stars(), top = stars >= 5, door = jobHours.door(SHOP);
+    this.add(door.open ? OPEN : CLOSED, plaque.x, plaque.y, plaque.w);
+    this.objs.push(hoursPill(this.room, hours, door.text));
     if (top) this.objs.push(this.room.add.text(board.x, board.y - 13, 'Lara’s Bakery', { fontFamily: FONT, fontSize: '25px', fontStyle: 'bold', color: '#b0446f' }).setOrigin(0.5).setDepth(DEPTH));
     for (let i = 0; i < 5; i++) this.add(i < stars ? FULL : EMPTY, board.x + (i - 2) * (top ? 24 : board.gap), board.y + (top ? 17 : 0), top ? 20 : board.star);
     trophies().slice(0, SHOW_CUPS).forEach((key, i) => { if (this.room.textures.exists(key)) this.add(key, c.x + i * c.gap, c.y, c.w); });

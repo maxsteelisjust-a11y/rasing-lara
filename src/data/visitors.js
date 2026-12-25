@@ -13,7 +13,7 @@
 //   who doesn't speak), done (lines), reward ({ points, coins, toy }: a toy already owned turns into coins), after (a meeting id:
 //   the quest waits until that scene has played), found (a data/meetings.js QUEST_SCENES id, played where the quest comes true).
 //   Other needs, counted while the quest runs: { serve: n } that visitor at the bakery (right: the right tray; flawless: and no wrong
-//   piece touched; order: exactly that; afterHours) | { great: n } three-star customers | { clean: n } shifts without a wrong tray |
+//   piece touched; order: exactly that; from = only from this hour on, and then nobody else comes in) | { great: n } three-star customers | { clean: n } shifts without a wrong tray |
 //   { goose: n } shifts with the goose barked off | { craft: n } things reshaped | { visit: place } go there, a zone or a room of the house (plays `found`).
 //   { act: n, game (data/acts.js id), stars } n shows of that circus act with at least so many stars.
 //   den = their own place, once it is open (data/zones.js `opens`): { zone, spot }; no spot = they walk about there (Mahito round his burrow).
@@ -90,7 +90,7 @@ export const VISITORS = {
         reward: { points: 10, toy: 'plush_gojo' } },
       { id: 'gojo_secret', title: 'The strongest dessert', gate: { earned: true },
         ask: ['I’m ordering the strongest dessert known to man.', 'Serve me at the bakery between seven and nine tonight. Every single extra, kiddo. I want the person behind me to have to sit down.'],
-        need: { serve: 1, right: true }, hint: 'Serve Gojo at the bakery (19:00–21:00), with every one of his extras.',
+        need: { serve: 1, right: true }, hint: 'Serve Gojo at the bakery, with every one of his extras.',
         done: ['Every extra. Flawless. Did you see the guy behind me? He had to sit down.', 'You get my ramen recipe. The first step is to finish dessert. I’ll demonstrate.'],
         reward: { points: 10, recipe: 'ramen' } },
     ],
@@ -123,12 +123,12 @@ export const VISITORS = {
     quests: [
       { id: 'mahito_shapes', title: 'What is it really?', gate: { earned: true },
         ask: ['When you pick something up, how do you know it’s finished being whatever you found?', 'Come to my bench in the Curio Shop before noon. Reshape two finds for me.'],
-        need: { craft: 2 }, hint: 'Reshape 2 finds at Mahito’s bench in the Curio Shop (he works 10:00–12:00).',
+        need: { craft: 2 }, hint: 'Reshape 2 finds at Mahito’s bench in the Curio Shop.',
         done: ['I liked the first one. I think the second one liked you.', 'Here, your coins. I left them round so you can spend them.'],
         reward: { points: 10, coins: 25 } },
       { id: 'mahito_cake', title: 'It moved', gate: { earned: true, hearts: 3 },
         ask: ['I want a cake that squirms. Make it for me.', 'Serve me the right shape at the bakery before noon. You might have to hold it still.'],
-        need: { serve: 1, right: true }, hint: 'Serve Mahito the right shape at the bakery (10:00–12:00).',
+        need: { serve: 1, right: true }, hint: 'Serve Mahito the right shape at the bakery.',
         done: ['It wriggled the whole way down. Delicious.', 'Here are your coins. Did you feel it trying to get away? Good puppet.'],
         reward: { points: 10, coins: 30 } },
       { id: 'mahito_friend', title: 'Better this way', gate: { hearts: 4 },
@@ -173,7 +173,7 @@ export const VISITORS = {
         reward: { points: 10, coins: 40 } },
       { id: 'vox_friend', title: 'One viewer', gate: { earned: true, hearts: 4 },
         ask: ['Start a shift at the bakery after nine tonight, darling. I’m coming in without a camera crew.', 'Serve me yourself. I’m testing a new format. One viewer, close enough to see if the smile slips.'],
-        need: { serve: 1, afterHours: true }, hint: 'After 21:00, start a shift at the bakery and serve Vox.',
+        need: { serve: 1, from: 21 }, hint: 'Start a shift at the bakery after 21:00 and serve Vox. Nobody else comes in.',
         done: ['Well? At what point did you want to change the channel? …You were watching my tie? Get my tailor on the phone.', 'A plush of me. Limited edition. There are nine thousand of them.'],
         reward: { points: 10, toy: 'plush_vox' } },
     ],
@@ -207,7 +207,7 @@ export const VISITORS = {
       { id: 'pierrot_table', title: 'A table for one', gate: { hired: true }, alone: true,
         ask: ['*sets a tiny table with one chair, looks at you* 🍽️ ♥', '*mimes a little tart with berries, hopes* 🥧 🍓'],
         need: { serve: 1, order: ['tart', 'berry'], right: true },
-        hint: 'Serve Pierrot a Berry Tart at the bakery (he comes 8:00–12:00).', nudge: '*mimes a berry tart, glances at the bakery* 🥧 🍓', later: '*looks at the others, a finger on his lips* 🤫 🌙',
+        hint: 'Serve Pierrot a Berry Tart at the bakery.', nudge: '*mimes a berry tart, glances at the bakery* 🥧 🍓', later: '*looks at the others, a finger on his lips* 🤫 🌙',
         done: ['*the shop empties. He sits, very still* 🕯️', 'You came back.', 'They never come back.', 'Thank you, little star.'],
         reward: { points: 10, coins: 25, food: 'treat_pierrot' } },
       { id: 'pierrot_goose', title: 'It returns', gate: { hired: true },
@@ -271,7 +271,7 @@ export const VISITORS = {
         reward: { points: 10, toy: 'plush_smg4' } },
       { id: 'smg4_pasta', title: 'Prop food', gate: { earned: true },
         ask: ['I need two bakery orders for a before and after shot. Mario put the first one through a time machine and now I’ve got wheat.', 'Serve me twice at the bakery, in the morning, before eleven. I’m filming in real time before that idiot invents farming.'],
-        need: { serve: 2 }, hint: 'Serve SMG4 two orders at the bakery (9:00–11:00).',
+        need: { serve: 2 }, hint: 'Serve SMG4 two orders at the bakery.',
         done: ['Great. Two matching shots. Hang on, why’s there a little Mario in the background teaching a caveman to plough?', 'The spaghetti recipe. Guard it with your life.'],
         reward: { points: 10, recipe: 'spaghetti' } },
     ],
@@ -355,7 +355,7 @@ export const VISITORS = {
         reward: { points: 10, toy: 'plush_duo' } },
       { id: 'jax_shift', title: 'Employee of the month', gate: { earned: true },
         ask: ['I’m gonna swap your labels. For science.', 'Serve me at the bakery between noon and four. Right tray, first try, no wrong taps. Go on. I wanna see you read.'],
-        need: { serve: 1, right: true, flawless: true }, hint: 'Serve Jax at the bakery (12:00–16:00): right tray, no wrong taps.',
+        need: { serve: 1, right: true, flawless: true }, hint: 'Serve Jax at the bakery: right tray, no wrong taps.',
         done: ['First try? Ugh, disgusting. Employee of the month.', 'Pizza recipe. Stole it. Don’t ask from who.'],
         reward: { points: 10, recipe: 'pizza' } },
     ],

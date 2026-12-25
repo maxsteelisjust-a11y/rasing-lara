@@ -27,7 +27,8 @@
 //     door = a doorway drawn in the art that can be tapped, spot = where she stands to go through.
 // Park art: portrait 1080×2400 shown 720×1600. Town path leaves left (y≈690), the path on the right (y≈690) leads nowhere, the open back arch leads to the circus, the home path is at the bottom centre.
 // Town art: bakery left, Bow Shop middle, the shuttered third shop right; the path to the park leaves on the right, under the moon arch.
-import { OPENS_AT } from './noodleBar.js';
+import { span } from '../core/hours.js';
+import { OPENS_AT, OPEN as NOODLE_HOURS } from './noodleBar.js';
 import { FRIEND_ZONES } from './zonesFriends.js';   // the friends' own places and the Grinch's mountain
 
 export const ZONES = {
@@ -96,12 +97,12 @@ export const ZONES = {
       { x: 360, y: 1120, poses: ['idle', 'happy'] },        // the open cobbles
       { x: 205, y: 1360, poses: ['sniff'] },                // the flower tub
     ],
-    // on the bakery's front: the Help wanted paper in the window, the open / closed plaque on the door, stars or her name on the blank signboard, her cups in the window
-    signs: { paper: { x: 217, y: 590, w: 84, sniff: [217, 785] }, plaque: { x: 105, y: 572, w: 50 }, board: { x: 173, y: 423, star: 30, gap: 36 }, cups: { x: 184, y: 636, w: 36, gap: 34 } },
+    // on the bakery's front: the Help wanted paper in the window, the open / closed plaque on the door, stars or her name on the blank signboard, her cups in the window, hours = where the tag with its hours hangs
+    signs: { paper: { x: 217, y: 590, w: 84, sniff: [217, 785] }, plaque: { x: 105, y: 572, w: 50 }, board: { x: 173, y: 423, star: 30, gap: 36 }, cups: { x: 184, y: 636, w: 36, gap: 34 }, hours: [118, 733] },
     // the two shop fronts (scenes/townShops.js): tap box round the window / the third shutter, and where Lara stands to sniff
     shops: { bow: { x: 395, y: 595, w: 116, h: 150, spot: [420, 790] }, curio: { x: 545, y: 562, w: 80, h: 102, spot: [548, 790] } },
     // the noodle lantern, hanging from the cherry tree over the lane (scenes/noodleLantern.js): its middle and size, the Help wanted paper under it, where Lara stands
-    lantern: { x: 618, y: 304, w: 104, h: 108, spot: [618, 800], paper: { x: 618, y: 392, w: 70 } },
+    lantern: { x: 618, y: 304, w: 104, h: 108, spot: [618, 800], paper: { x: 618, y: 392, w: 70 }, hours: [584, 372] },
     entries: { bakery: { start: [128, 762], to: [190, 850] }, noodle_bar: { start: [640, 780], to: [560, 870] } },
     stroll: true,
     finds: { flyer: [[130, 830], [468, 905], [285, 1235], [505, 1050]] },
@@ -146,7 +147,7 @@ export const ZONES = {
     day: 'rooms/noodle_bar_evening', night: 'rooms/noodle_bar_evening',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xfbe2d4,
-    opens: { stars: OPENS_AT, hours: [18 * 60, 21 * 60], text: `This lantern waits for somebody with ${OPENS_AT} bakery stars 🍜`, early: 'The Noodle Bar is shut. It opens from 18:00 to 21:00 🍜' },
+    opens: { stars: OPENS_AT, hours: NOODLE_HOURS, text: `This lantern waits for somebody with ${OPENS_AT} bakery stars 🍜`, early: `The Noodle Bar is shut. It is open ${span(NOODLE_HOURS)} 🍜` },
     slots: {},
     lanterns: [{ x: 138, y: 435, r: 50 }, { x: 578, y: 428, r: 50 }, { x: 655, y: 590, r: 70, soft: true }],
     floor: { left: 130, right: 590, top: 760, bottom: 895 },

@@ -80,7 +80,7 @@ export const CROSS_SCENES = {
   },
   // An hour of Vox against one small bow.
   one_bow: {
-    title: 'One bow', place: 'circus_stage', hours: [12, 18], here: [P], over: [V, J],
+    title: 'One bow', place: 'circus_stage', hours: [8, 13], here: [P], over: [V, J],
     note: ['🙇', 'Vox did a whole hour on the circus stage. Pierrot bowed once. Guess who got the applause.'],
     steps: [
       { walk: [330, 1060] }, { actor: V, sprite: 'glitch', at: [500, 890], fx: 'vox_glitch' }, look(V, 'talk'), says(V, '[happy] An empty stage! How sad for it. I’ve arrived.'),

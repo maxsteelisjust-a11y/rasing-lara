@@ -20,12 +20,14 @@ const sameTray = (a, b) => a.length === b.length && a.every((id) => b.includes(i
 
 export class ShiftJob {
   constructor(def) { this.def = def; }
+  /** The day this job counts on: a shift that began before midnight belongs to that day to its end (ui/shift.js sets `since`). */
+  today() { return this.since ?? state.clock.day; }
   /** This job's own part of the save: { shifts, special, last, sign, … }. */
   get save() { return state[this.def.save]; }
 
   /** What running quests ask of this job: { visitor id: need } (only the bakery has any, systems/shiftPay.js). */
   wants() { return {}; }
-  /** Somebody the door opens for although there is no shift left or the shop is shut: their id, or null. */
+  /** Somebody the door opens for alone, although there may be no shift left: their id, or null. */
   lateGuest() { return null; }
   /** What the numbers go by: the bakery's stars; a first shift is worked like 1 star. */
   rank() { return Math.max(1, state.bakery.stars); }
@@ -33,7 +35,7 @@ export class ShiftJob {
   // ---- the job -------------------------------------------------------------------------------
   hired() { return this.save.shifts > 0; }
   /** Paid shifts left today, all jobs together. */
-  left() { return E.perDay - (state.bakery.day === state.clock.day ? state.bakery.today : 0); }
+  left() { return E.perDay - (state.bakery.day === this.today() ? state.bakery.today : 0); }
   inHours() { const m = state.clock.minutes, [from, to] = this.def.hours; return m >= from && m < to; }
   /** Why no shift can start now: 'sold' | 'kept' | 'shut' | 'asleep' | 'tired', or null. */
   blocked() {
@@ -54,9 +56,9 @@ export class ShiftJob {
   /** Today's special: the same one all day, never yesterday's. */
   special(random = Math.random) {
     const s = this.save.special;
-    if (s.day !== state.clock.day) {
+    if (s.day !== this.today()) {
       const open = [...this.pieces('base'), ...this.pieces('topping')].filter((id) => id !== s.id);
-      this.save.special = { day: state.clock.day, id: pick(open, random), berry: false };
+      this.save.special = { day: this.today(), id: pick(open, random), berry: false };
     }
     return this.save.special;
   }
@@ -93,7 +95,7 @@ export class ShiftJob {
     const late = this.lateGuest();
     if (late) return { customers: [this.guestCustomer(late, this.wants()[late], random)], surprise: null, late: true };
     const n = E.customers[this.rank() - 1], specials = this.specials(random), wants = this.wants();
-    const asked = Object.keys(wants).filter((id) => wants[id].serve && !wants[id].afterHours);   // a quest wants them served: they come if they may
+    const asked = Object.keys(wants).filter((id) => wants[id].serve && !wants[id].from);   // a quest wants them served: they come if they may
     const who = guests.forShift(this.def.id, random, asked).filter((id) => asked.includes(id) || random() < GUEST_CHANCE).map((id) => ({ who: id, guest: true }));
     const folk = shuffle(Object.keys(FOLK), random), seen = (id) => this.save.last.includes(id);
     folk.sort((a, b) => seen(a) - seen(b));   // the ones who came last time only fill the gaps

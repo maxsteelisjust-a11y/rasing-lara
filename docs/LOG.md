@@ -12,6 +12,17 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · P3 part 1b: the bakery is open from 8:00 to 24:00
+Did (docs/POLISH_PLAN.md 1b, the owner's final hours): **the bakery opens at 8:00 and shuts at 24:00**, the Noodle Bar stays 18:00 to 21:00.
+**Always easy to see:** a small tag under the bakery's sign in town and under the noodle lantern ("Open 8:00 to 24:00" / "Closed · opens at 8:00" / "Sold out · opens at 8:00") · the Jobs pages begin with the time, the hours and the shifts left, in the last hour "Closes at 24:00" · the Map has a new row "Lara's jobs" ("Open until 24:00", "Opens at 18:00"). Every hour comes from the data now, also in B.'s notes and the hints.
+**Friends with a bakery quest** stay at least five hours in town while the bakery is open: SMG4 8 to 13, Mahito 10 to 15, Jax 12 to 17, Pierrot 13 to 18, Vox 18 to 24, Gojo 19 to 24 (on some days an hour or two different). The running quest says so on the Friends page, on the Jobs page and when it is taken: "Mahito comes 10:00 to 15:00 · here now" / "in 2 hours" / "tomorrow from 9:00".
+**Vox** wants to be served after nine without anybody watching: from 21:00 the next order is his alone, although the bakery is open. His words are as they were.
+Decided: Pierrot is in town in the afternoon now and practises on his stage in the morning (that was the only way to have at most three friends together and everybody there at the hour they name themselves); "One bow" on the stage moved to the morning with him; until the stage is open he looks round the park from 11 to 13 · a shift that begins before midnight counts for that evening, so the new day keeps its three · while the third shift is used up, the tag says "Sold out", not "Closed".
+Tested: `test_whereabouts` (now also: five hours, and there when they said), `test_quests` (every quest that waits for somebody, asked every quarter of an hour for three days: whenever it says "here now" they really come), `test_bakery`, `test_noodle`, `test_guests`, `test_puppets`, `test_acts`, `test_visits`, `test_crossover`, `test_days`, the new pages at 360x820 and 412x880.
+Open: the calm paper player still seldom plays late enough for Gojo's evening order; part 4 (Go button, the offer to nap until then) is meant to mend it.
+Next: P3 part 3, the five training games.
+Art needed: none.
+
 ## 2026-12-25 · Claude · P3 part 2: fair battles
 Did (docs/POLISH_PLAN.md section 2): every friend was measured by themselves with an ordinary player who makes mistakes, 600 battles a number, and tuned until it is fair. **Won before and now: Clever 52 → 63%, Tricky 30 → 58%, Friend's rules 36 → 57%.** No friend is further than two points outside the goal; the whole table is in docs/CARDS.md section 7. Turned: the friends' Hearts, how often Tricky slips (once in ten moves), one card of Mahito's. Lara's cards, the rules and the prizes are as they were.
 **Nobody peeks:** checked, the opponents never see her hand or the next card.

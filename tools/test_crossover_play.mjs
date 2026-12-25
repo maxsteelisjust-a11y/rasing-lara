@@ -6,7 +6,7 @@ import { openGame, finishedSave, closeGames } from './game_page.mjs';
 import { CROSS_SCENES } from '../src/data/crossScenes.js';
 
 const width = +(process.argv[2] || 360), height = width === 360 ? 820 : 880, only = process.argv.slice(3);
-const HOURS = { eyes_on_you: 15.5, eyes_shut: 15.5, two_directors: 13.2, perfect_prank: 9.6, one_bow: 13, the_meanest: 20.6 }, PLAN = { the_meanest: 13 };   // day 15 has plan c, 13 plan a (data/timetables.js)
+const HOURS = { eyes_on_you: 15.5, eyes_shut: 15.5, two_directors: 13.2, perfect_prank: 9.6, one_bow: 10, the_meanest: 20.6 }, PLAN = { the_meanest: 13 };   // day 15 has plan c, 13 plan a (data/timetables.js)
 const go = async (g, place) => { await g.ev(async (p) => { (await import('/src/core/scenes.js')).scenes.go(p); }, place); await g.settled(place); };
 const until = (g, what, fn, arg = null, ms = 30000) => g.page.waitForFunction(fn, arg, { timeout: ms, polling: 60 }).catch(async () => { if (process.env.SHOTS) await g.page.screenshot({ path: `${process.env.SHOTS}/stuck_${width}.png` }); assert.fail(`${width}: never ${what}`); });
 /** What must not move: everything in the save but the clock, Lara, her needs, the diary and the scenes' own page. */

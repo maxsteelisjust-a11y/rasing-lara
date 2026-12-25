@@ -5,10 +5,11 @@ import assert from 'node:assert/strict';
 const { state, freshState, replaceState } = await import('../src/core/state.js');
 const manifest = (await import('../assets/manifest.js')).default;
 const { VISITORS, FRIENDSHIP } = await import('../src/data/visitors.js');
-const { TIMETABLES, SEASON_TIMES, PLANS, MOST, AWAY } = await import('../src/data/timetables.js');
+const { TIMETABLES, SEASON_TIMES, PLANS, MOST, TOWN_HOURS, AWAY } = await import('../src/data/timetables.js');
 const { STROLL, WORDS, CHATS } = await import('../src/data/strolls.js');
 const { ROOMS } = await import('../src/data/rooms.js');
 const { ZONES } = await import('../src/data/zones.js');
+const { BAKERY } = await import('../src/data/bakery.js');
 const { GUESTS } = await import('../src/data/guests.js');
 const { GROUP_EVENTS } = await import('../src/data/groupEvents.js');
 const { MEETINGS } = await import('../src/data/meetings.js');
@@ -45,6 +46,15 @@ for (const id of ids) {
     assert.ok(!blocks.some((b) => ['town', 'noodle'].includes(b[1])) || GUESTS[id], `${id} never comes to town`);
     assert.ok(!blocks.some((b) => b[1] === 'away') || AWAY[id], `${id}: words for being away`);
   }
+}
+
+// ---- everybody who may want to be served: long enough in town while the bakery is open, and at the hour their own words name ----
+const [opens, shuts] = BAKERY.hours.map((m) => m / 60);
+const SAID = { gojo_secret: [19, 21], mahito_shapes: [10, 12], mahito_cake: [10, 12], vox_friend: [21, 24], smg4_pasta: [9, 11], jax_shift: [12, 16] };   // "between seven and nine tonight", "before noon", "after nine tonight"…
+for (const id of ids) for (const q of VISITORS[id].quests || []) if (q.need.serve !== undefined || q.need.craft !== undefined) for (const plan of PLANS) {
+  const t = TIMETABLES[id][plan], stays = t.map(([h, where], i) => [where, Math.max(h, opens), Math.min(t[i + 1]?.[0] ?? 24, shuts)]).filter(([where]) => where === 'town');
+  assert.ok(stays.some(([, a, b]) => b - a >= TOWN_HOURS), `${id}, plan ${plan}: less than ${TOWN_HOURS} hours in town while the bakery is open`);
+  if (SAID[q.id]) assert.ok(stays.some(([, a, b]) => a <= SAID[q.id][0] && b >= SAID[q.id][1]), `${q.id}, plan ${plan}: not there when they said`);
 }
 
 // ---- 30 days ----
@@ -99,8 +109,8 @@ state.place = 'park'; bus.emit('place:changed', 'park'); assert.ok(whereabouts.i
 state.clock.minutes = 9 * 60 + 30;
 const n = whereabouts.note('gojo_academy'); assert.match(n.who, /Gojo is in the park/); assert.equal(n.back, 'Back at 13:00');
 assert.equal(whereabouts.note('lara_live'), null, 'Vox is in: no note');
-state.clock.minutes = 12 * 60 + 30; assert.match(whereabouts.note('circus_gate').who, /Pomni and Jax are in town/);
-state.clock.minutes = 23 * 60; assert.match(whereabouts.note('circus_stage').who, /Pierrot is asleep backstage/); assert.equal(whereabouts.note('circus_stage').back, 'Back at 12:00');
+state.clock.minutes = 15 * 60 + 30; assert.match(whereabouts.note('circus_gate').who, /Pomni and Jax are in town/);
+state.clock.minutes = 23 * 60; assert.match(whereabouts.note('circus_stage').who, /Pierrot is asleep backstage/); assert.equal(whereabouts.note('circus_stage').back, 'Back at 9:00');
 
 // ---- nobody on or in anything: every group that can be there, every Decorate pick, with the crack, the lost things and the marks that may come up ----
 let shown = 0, walks = 0, tight = 0, seed = 7;

@@ -42,6 +42,7 @@ class Shift {
     this.job = job;
     this.pieces = job.def.pieces;
     this.world = room.shop;
+    job.since = state.clock.day;
     this.plan = job.plan();
     this.served = [];
     this.extra = 0;               // coins on top (the goose's buttons, the window)
@@ -99,6 +100,7 @@ class Shift {
   }
 
   close() {
+    this.job.since = null;
     this.el.remove();
     this.room.events.off('shutdown', this.stop);
     document.body.classList.remove('shift-on');

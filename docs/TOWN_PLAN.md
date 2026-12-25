@@ -56,12 +56,12 @@ One function decides it for the street, the shifts, the stock and the events: `g
 
 | Visitor | Hearts | Bakery stars | Hours in town (about; the days differ a little) | Role in town |
 |---|---|---|---|---|
-| Pierrot | met | 1 | 8 to 12 | corner table, watches |
-| SMG4 | 2 | 2 | 9 to 11, and 20 to 21 at the Noodle Bar | films the bakery |
-| Mahito | 2 | 2 | 9 to 12 or 13 | reshapes finds at the Curio Shop; orders at 3 hearts |
-| Gojo | 2 | 2 | 19 to 21 | clears out the sweets |
-| Pomni and Jax | 2 | 3 | 12 to 16 | worst fast-food veterans in town |
-| Vox | 3 | 3 | 18 to 21 | adverts and the Premium rack |
+| Pierrot | met | 1 | 13 to 18 | corner table, watches |
+| SMG4 | 2 | 2 | 8 to 13, and 20 to 21 at the Noodle Bar | films the bakery |
+| Mahito | 2 | 2 | 10 to 15 | reshapes finds at the Curio Shop; orders at 3 hearts |
+| Gojo | 2 | 2 | 19 to 24 | clears out the sweets |
+| Pomni and Jax | 2 | 3 | Jax 12 to 17, Pomni 15 to 19 | worst fast-food veterans in town |
+| Vox | 3 | 3 | 18 to 24 | adverts and the Premium rack |
 
 - One timetable decides where everybody is (`systems/whereabouts.js`), so nobody is in two places. In their hour they also walk about in the street, at most three at once.
 - Until friends qualify, customers are **parody townsfolk**: the card characters who are not visitors (table below). They are never official visitors: no friendship, hearts or visits, so the guest rule does not lock them. No animal townsfolk.
@@ -81,7 +81,7 @@ One function decides it for the street, the shifts, the stock and the events: `g
 Stars: right tray = 2, plus a good touch = 3, wrong tray = 1. Always paid, never a game over, **no countdown timer**. The only new mechanic is `tray` (tap to pick). Everything else exists.
 
 **Daily special:** one item a day tips double. If she has a Wild berry from digging, it can be used for a second special.
-**Limits:** 3 paid shifts per game day, 12 energy each, open 8 to 21. After the third: "Sold out. Go home. —B." Once the Noodle Bar hires, one of the three can only be worked there (owner, 23 Dec 2026).
+**Limits:** 3 paid shifts per game day, 12 energy each, open 8 to 24 (owner, 25 Dec 2026; was 21). After the third: "Sold out. Go home. —B." Once the Noodle Bar hires, one of the three can only be worked there (owner, 23 Dec 2026).
 
 **As built (T2, 22 Dec 2026), small choices the plan left open:** sprinkles open at 3 stars and pumpkin at 4 · from 3 stars an order may want a second topping · Husk's warm milk
 lies on the shelf only when he is in the queue, and he leaves 2 coins extra · closing early pays who was served and gives fewer points; an app killed mid-shift counts for nothing · surprises
@@ -204,6 +204,8 @@ New quest needs: `find`, `serve`, `craft`, `shifts`, plus `hearts` as a gate. Th
 | **Jax** | `jax_shift` Employee of the month | serve him after a label swap, first try | Pizza recipe |
 | **SMG4** | `smg4_pasta` Prop food | serve him 2 orders | Spaghetti recipe |
 | **Gojo** | `gojo_secret` The strongest dessert | serve him with all his extras | Ramen recipe |
+
+**Hours, reworked 25 Dec 2026 (docs/POLISH_PLAN.md 1b):** the bakery is open 8:00 to 24:00, the Noodle Bar 18:00 to 21:00 as before (`hours` in `data/bakery.js` and `data/noodleBar.js`; no text has an hour typed in, `core/hours.js` writes them). The street door and the lantern carry a small tag with the hours, the Jobs pages begin with the time, the hours and the shifts left, the Map has "Lara's jobs" with open or shut (`systems/jobHours.js`). Every friend who can want to be served is in town at least five hours in a row while the bakery is open (SMG4 8 to 13, Mahito 10 to 15, Jax 12 to 17, Pierrot 13 to 18, Vox 18 to 24, Gojo 19 to 24, an hour or two different on some days) and always at the hour their own words name; a running quest says when they come and how that fits now. Vox's "One viewer" is by the clock (`from: 21`): from 21:00 on the next order is his alone, and like any guest who comes in alone it is not one of the three shifts. A shift that began before midnight counts for the evening it began on.
 
 **As built (T4, 22 Dec 2026), small choices the plan left open:** all of §10 plus Gojo's and Pierrot's quests are live; save v28. A quest guest always comes to a shift when they may. Pierrot pays the normal price and leaves a rose once a day (once the Curio Shop is open). "Serve him a wriggling cake" is any right order (every Mahito order wriggles). Mahito orders at 3 hearts, reshapes from 2. SMG4's "Take two!" keeps the better take. Vox's late visit is from 21:00, costs no shift of the day. Recipes and their ingredients stay hidden until taught. Plushes for Mahito, Pierrot and Vox are no longer in a new game's basket (old saves keep them). Goose Attack is a Legendary move, cost 4: every enemy friend is Stunned, draw 1.
 
