@@ -19,6 +19,7 @@ const TAP_MS = 320;      // a press shorter than this is a tap (by the finger's 
 const STROKE_STEP = 70;  // finger travel on Lara per petting "stroke"
 const ODIN_STEP = 45, ODIN_FAR = 150;   // finger travel on Odin per stroke; so far from him (room units) the finger is after something else
 const HOLD_RING = { from: 120, r: 46, up: 64, width: 9, track: 0xfff7fb, fill: 0x9b7be0 };   // the ring over the finger on her bed: it shows after this many ms
+const AGAIN = 60;       // room units: so near the last tap on a thing a new one is the same finger, impatient
 const TUG_STEP = 50;     // finger travel in one direction that counts as a tug pull (back and forth = 2)
 
 export class RoomInput {
@@ -45,6 +46,7 @@ export class RoomInput {
     this.stroked = false;
     this.last = { x: p.x, y: p.y };
     const { lara, play, potty } = this.room;
+    if (this.again(p)) { this.mode = 'again'; return; }
     if (play.capturing()) { this.mode = 'tug'; this.tugDir = 0; return; }
     if (play.aiming()) { this.mode = 'aim'; play.aimDown(this.world(p)); return; }
     if (potty.holding && !over.some((o) => o.getData?.('exit'))) { this.mode = 'potty'; return; }
@@ -53,6 +55,12 @@ export class RoomInput {
     this.prop = over.find((o) => o.getData?.('tap')) || null;
     this.slot = over.find((o) => o.getData?.('slot'))?.getData('slot') || null;   // furniture under the finger
     this.mode = this.prop?.getData('odin') ? 'odin' : this.prop ? 'prop' : 'floor';
+  }
+
+  /** An impatient finger where it has just been, while Lara is on her way to that thing or bends over it: she is at it already, this is no stroke and no new walk. */
+  again(p) {
+    const { brain } = this.room, at = this.asked && brain.onWay() && this.world(p);
+    return !!at && Math.hypot(at.x - this.asked.x, at.y - this.asked.y) < AGAIN;
   }
 
   /** Odin is on top: everything under the finger, him last, so he never takes a tap that was meant for something else. */
@@ -88,7 +96,7 @@ export class RoomInput {
     else if (mode === 'cuddle') this.room.petting.holdEnd();
     else if (mode === 'lara' && quick && !this.stroked) { this.room.exits.letGo(); if (this.room.tricks.dodged()) return; if (this.zone === 'tail') this.room.petting.tail(); else { bus.emit('tap'); bus.emit('lara:tapped'); } }
     else if (mode === 'odin') { if (quick && !this.stroked) this.room.odin.tap(); }
-    else if (mode === 'prop' && quick) this.room.tapProp(this.prop, this.world(p));
+    else if (mode === 'prop' && quick) { this.asked = this.world(p); this.room.tapProp(this.prop, this.asked); }
     else if (mode === 'floor' && quick) {
       if (this.room.exits.tap(this.world(p))) return;
       const at = this.room.openPoint(this.world(p));

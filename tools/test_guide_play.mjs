@@ -1,6 +1,6 @@
-// The guidance by taps (plain part: tools/test_guide.mjs): `node tools/test_guide_play.mjs [w] [first|ways|button|wait]`, everything about four minutes. first = a new game in which only what glows is
+// The guidance by taps (plain part: tools/test_guide.mjs): `node tools/test_guide_play.mjs [w] [first|ways|button|wait|impatient]`, everything about four minutes. first = a new game in which only what glows is
 // tapped, until Lara has been stroked, has eaten, learned Sit and dug; ways = every kind of Go leads there and the thing glows on the screen; button = the 🧭 opens, closes and keeps quiet when it should,
-// and a locked thing says what opens it; wait = somebody who isn't there yet: the card says when, the nap brings Lara to that hour. Run after touching ui/guide*.js, ui/goThere.js or systems/wayTo.js. SHOTS=folder keeps pictures.
+// and a locked thing says what opens it; wait = somebody who isn't there yet: the card says when, the nap brings Lara to that hour; impatient = a finger that taps the same thing four times a second still gets it. Run after touching ui/guide*.js, ui/goThere.js or systems/wayTo.js. SHOTS=folder keeps pictures.
 import assert from 'node:assert/strict';
 import { openGame, finishedSave, closeGames } from './game_page.mjs';
 import { robot } from './play_bot.mjs';
@@ -141,6 +141,20 @@ if (wanted('wait')) {
   s = await until(g, (x) => x.place === who.way.to && !x.moving && x.glow, 15000); assert.ok(!s.late, `${who.id} is there: ${JSON.stringify(s)}`);
   await shot(g, 'there');
   console.log(`  ${who.id} from ${Math.floor(who.way.from / 60)}:00: the card says so, she naps until then, and there they are`);
+  await end(g);
+}
+
+if (wanted('impatient')) {
+  const { g } = await start();
+  await finishedSave(g, { day: 21, minutes: 12 * 60 });
+  const go = (p) => g.ev((x) => { window.__lara.state.cross.day = 21; window.__lara.scenes.go(x, 0); }, p), opens = async (what, at, sel) => {
+    const t0 = Date.now();
+    while (!await g.ev((s) => !!document.querySelector(s), sel)) { assert.ok(Date.now() - t0 < 20000, `${what}: tapped again and again and nothing happens`); const p = await g.ev(at); if (p) await g.tapRoom(...p); await g.sleep(250); }
+  };
+  await go('park'); await g.settled('park'); await g.sleep(1200);
+  await g.ev(() => { const r = window.__lara.scenes.room(); r.lara.setPosition(300, 1300); r.digs.sync(); });
+  await opens('the crack', () => { const c = window.__lara.scenes.room().digs.crack; return c && [c.x, c.y - 4]; }, '.digtap');
+  console.log('  an impatient finger digs too');
   await end(g);
 }
 

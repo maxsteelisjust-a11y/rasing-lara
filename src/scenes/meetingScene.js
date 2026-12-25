@@ -107,16 +107,16 @@ export class MeetingScenes {
     if (this.marks[id]) return;
     const sc = this.room, look = icon === '!' ? { fontSize: '40px', stroke: '#d9789f' } : { fontSize: '66px', stroke: '#fff3f8' };   // a picture needs more room than a "!"
     const t = sc.add.text(x, y - 40, icon, { fontFamily: 'Trebuchet MS', fontStyle: 'bold', color: '#ffffff', strokeThickness: 9, padding: { x: 4, y: 6 }, ...look })
-      .setOrigin(0.5, 1).setDepth(20000).setInteractive({ useHandCursor: true }).setData('tap', () => this.walkTo([x, y], go));
+      .setOrigin(0.5, 1).setDepth(20000).setInteractive({ useHandCursor: true }).setData('tap', () => this.walkTo([x, y], go, id));
     t.input.hitArea.setTo(-30, -20, t.width + 60, t.height + 50);
     sc.tweens.add({ targets: t, y: t.y - 10, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.marks[id] = t;
   }
 
-  walkTo([x, y], go) {
+  walkTo([x, y], go, id = go) {
     const sc = this.room;
     if (this.running || sc.touch.asleep()) return;
-    sc.brain.setPlan([{ walk: sc.clampToFloor({ x, y: y + 70 }) }, { pose: 'tilt', ms: 400, call: go }]);
+    sc.brain.goDo(id, [{ walk: sc.clampToFloor({ x, y: y + 70 }) }, { pose: 'tilt', ms: 400, call: go }]);
   }
 
   imagesOf(m) {

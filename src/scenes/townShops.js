@@ -46,6 +46,6 @@ export class TownShops {
     if (!shop.open()) { toast(SHOP_TEXT[key].shut, 3000, { go: { shop: key } }); return; }
     if (b.sleeping) { shop.enter(); return; }
     const [x, y] = at.spot;
-    b.setPlan([{ walk: { x, y } }, { pose: 'sniff', ms: 500, call: shop.enter }, { pose: 'look', ms: 2500 }]);
+    b.goDo(key, [{ walk: { x, y } }, { pose: 'sniff', ms: 500, call: shop.enter }, { pose: 'look', ms: 2500 }]);
   }
 }

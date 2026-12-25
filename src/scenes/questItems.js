@@ -61,7 +61,7 @@ export class QuestItems {
     if (!img) return;
     if (sc.touch.asleep()) return;
     const side = sc.lara.x < img.x ? -1 : 1;
-    b.setPlan([{ walk: sc.clampToFloor({ x: img.x + side * REACH, y: img.y + 6 }) },
+    b.goDo(img, [{ walk: sc.clampToFloor({ x: img.x + side * REACH, y: img.y + 6 }) },
       { pose: 'sniff', ms: 550, call: () => sc.lara.face(img.x - sc.lara.x) },
       { pose: 'happy', ms: 500, call: () => this.pick(key) }]);
   }

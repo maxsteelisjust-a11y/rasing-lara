@@ -30,7 +30,7 @@ export function goThere(go) {
   closeSheet();
   paw.lead(null);   // the last one is over
   if (!way) { toast(T.notNow, 2400); return; }
-  if (way.open) PAGES[way.open]();
+  if (way.open) { PAGES[way.open](); paw.lead(way); }
   else if (way.shut) toast(way.shut, SHUT_MS, { go: way.key });
   else if (way.from) wait(way, go);
   else scenes.goThen(way.to, () => paw.lead(way));

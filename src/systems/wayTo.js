@@ -129,8 +129,8 @@ const WAYS = {
   bed: () => ({ open: 'sleep' }),
   /** Her bed, when she is sleepy. */
   nap: () => ({ to: HOME_ROOM, at: 'bed' }),
-  /** Her Journal, or something in it: 'picks' | 'battle' | 'cards'. */
-  open: (page) => ({ open: page }),
+  /** Her Journal, or something in it: 'picks' | 'battle' | 'cards' (there the Friend Pack lights up). */
+  open: (page) => ({ open: page, ...(page === 'cards' ? { pick: '[data-pack]:not([disabled])' } : {}) }),
 };
 /** The names a `go` may use (the checker looks). */
 export const GO = ['to', ...Object.keys(WAYS)];

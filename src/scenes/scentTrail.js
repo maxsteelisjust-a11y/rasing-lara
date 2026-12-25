@@ -94,10 +94,10 @@ export class ScentTrail {
 
   tap() {
     const sc = this.room, on = this.on, [x, y] = on.points[on.i];
-    if (this.taking || sc.touch.asleep()) return;
+    if (this.taking || sc.touch.asleep() || sc.brain.onWay(on.points[on.i])) return;
     const side = sc.lara.x < x ? -1 : 1, last = on.i === on.points.length - 1;
     this.nose.setVisible(false);
-    sc.brain.setPlan([{ walk: sc.clampToFloor({ x: x + side * 26, y: y + 6 }) },
+    sc.brain.goDo(on.points[on.i], [{ walk: sc.clampToFloor({ x: x + side * 26, y: y + 6 }) },
       { pose: 'sniff', ms: 620, call: () => { sc.lara.face(x - sc.lara.x || 1); sc.fx('sniff_puff', { x, y: y - 14 }, 0.9); if (!on.i) sc.lara.say(on.thing ? KEEPSAKES[on.thing].smell : pick(SMELLS)); } },
       { pose: last ? 'pounce' : 'look', ms: last ? 700 : 260, call: () => (last ? this.dig() : this.next()) }], this);
   }

@@ -15,5 +15,5 @@ export function hangPaper(room, at, depth, open) {
 function read(room, { sniff: [x, y] }, open) {
   const b = room.brain;
   if (b.sleeping) { open(); return; }
-  b.setPlan([{ walk: { x, y } }, { pose: 'sniff', ms: 500, call: open }, { pose: 'look', ms: 2500 }]);
+  b.goDo('paper', [{ walk: { x, y } }, { pose: 'sniff', ms: 500, call: open }, { pose: 'look', ms: 2500 }]);
 }

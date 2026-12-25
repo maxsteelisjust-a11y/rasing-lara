@@ -44,6 +44,6 @@ export class CupSign {
     const b = this.room.brain, [x, y] = this.at.sniff;
     navigator.vibrate?.(10);
     if (b.sleeping) { atStage(); return; }
-    b.setPlan([{ walk: { x, y } }, { pose: 'happy', ms: 500, call: atStage }, { pose: 'look', ms: 2500 }]);
+    b.goDo('cups', [{ walk: { x, y } }, { pose: 'happy', ms: 500, call: atStage }, { pose: 'look', ms: 2500 }]);
   }
 }

@@ -15,6 +15,7 @@ Art needed: (or "none")
 ## 25 Dec 2026 · Claude · P5: what the checks found
 A newcomer who only follows What next? was told "Train Sit" fourteen times on day 1. Now **no idea asks for another lesson after three on one day** (`NEXT.drills`), so cooking, digging, a cup or "The town opens tomorrow" (hold her bed) come forward. The button in the park works as before.
 Odin's shadow joke could end with him sitting before Lara at the side of the bathroom: now he only sits level with her or behind, or drops the joke. An egg tapped in the very moment it was gone made an error: mended. The friends' own scenes test did not know that the day's main thing goes first: it does now.
+**An impatient finger**: tapping a crack, a paw print, a shop window, a "!" or a sign again while Lara was on her way made her begin anew, and the next tap landed on Lara herself as she bent over it: whoever tapped faster than about once a second never got to dig. Now she goes on with what she is doing (`brain.goDo`, `roomInput.again`; test_guide_play `impatient` taps four times a second). "Fill the page …" is only suggested when a Friend Pack can be opened, and its button lights up in the binder.
 
 ## 25 Dec 2026 · Claude · P5 part 5: big moments and small ones
 Did: every reward of the game is on a list now (`docs/REWARDS.md`: what it did before, what it does now) and goes one of two ways.

@@ -38,11 +38,11 @@ export class BurrowDoor {
 
   knock() {
     const { room } = this;
-    if (!this.shut || room.leaving || room.meetings.running) return;
+    if (!this.shut || room.leaving || room.meetings.running || room.brain.onWay('curtain')) return;
     if (room.brain.sleeping) { room.touch.hush(); return; }
     const pool = this.pool(), list = CURTAIN[pool], i = this.said[pool] = ((this.said[pool] ?? Math.floor(Math.random() * list.length) - 1) + 1) % list.length;
     const [x, y] = room.room.exits.burrow.spot;
-    room.brain.setPlan([{ walk: { x: x - 70, y: y + 14 } }, { pose: 'sniff', ms: 1100, fx: 'sniff_puff', call: () => room.lara.face(1) }, { pose: 'tilt', ms: 700, call: () => this.answer(pool, list[i]) }, { pose: 'idle', ms: LET_GO }], 'curtain');
+    room.brain.goDo('curtain', [{ walk: { x: x - 70, y: y + 14 } }, { pose: 'sniff', ms: 1100, fx: 'sniff_puff', call: () => room.lara.face(1) }, { pose: 'tilt', ms: 700, call: () => this.answer(pool, list[i]) }, { pose: 'idle', ms: LET_GO }], 'curtain');
   }
 
   answer(pool, line) {

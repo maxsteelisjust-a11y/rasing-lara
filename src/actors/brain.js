@@ -69,6 +69,14 @@ export class Brain {
     this.timer = 0;
   }
 
+  /** She goes and does what a finger asked for. An impatient finger on the same thing again, while the best of it is still to come, does not make her begin anew. */
+  goDo(thing, steps, owner = null) {
+    if (this.onWay(thing)) return;
+    this.setPlan(steps, owner);
+    this.going = { thing, plan: this.plan };
+  }
+  onWay(thing = this.going?.thing) { return !!this.going && this.going.thing === thing && this.going.plan === this.plan && this.plan.some((s) => s.call); }
+
   /** True while the plan made by `owner` is still running. */
   busyWith(owner) { return this.planOwner === owner && (this.plan.length > 0 || this.goal || this.timer > 0); }
 

@@ -57,6 +57,6 @@ export class NoodleLantern {
     if (!places.open(TO)) { toast(places.lockText(TO), 3000, { go: keyOf(TO) }); return; }
     if (b.sleeping) { scenes.go(TO); return; }
     const [x, y] = this.at.spot;
-    b.setPlan([{ walk: { x, y } }, { pose: 'happy', ms: 350, call: () => { if (!this.room.leaving) scenes.go(TO); } }, { pose: 'look', ms: 2500 }]);
+    b.goDo('lantern', [{ walk: { x, y } }, { pose: 'happy', ms: 350, call: () => { if (!this.room.leaving) scenes.go(TO); } }, { pose: 'look', ms: 2500 }]);
   }
 }
