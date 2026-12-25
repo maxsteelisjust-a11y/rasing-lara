@@ -7,14 +7,14 @@ const clamp = (v) => Math.max(0, Math.min(100, Number.isFinite(v) ? v : 50));
 const alerted = {}; // need -> 'low' | 'critical', so each dip alerts once
 
 export const needs = {
-  /** Run the simulation for some game minutes. activity defaults to what Lara is doing now. */
-  tick(gameMinutes, { activity = state.lara.activity, quiet = false } = {}) {
+  /** Run the simulation for some game minutes. activity defaults to what Lara is doing now. pace = how fast they go down (0 = not at all, in the middle of a scene: systems/needsPace.js); what she gains stays. */
+  tick(gameMinutes, { activity = state.lara.activity, quiet = false, pace = 1 } = {}) {
     const act = ACTIVITIES[activity] || ACTIVITIES.awake;
     const n = state.lara.needs;
     for (const [k, def] of Object.entries(NEEDS)) {
       const mult = act.mult[k] ?? act.mult['*'] ?? 1;
       const gain = act.gain[k] ?? 0;
-      n[k] = clamp(n[k] + ((gain - def.drain * mult) * gameMinutes) / 60);
+      n[k] = clamp(n[k] + ((gain - def.drain * mult * pace) * gameMinutes) / 60);
     }
     this.checkLow(quiet);
     if (!quiet) bus.emit('needs:changed', n);

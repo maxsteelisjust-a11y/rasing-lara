@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 25 Dec 2026 · Claude · P5 part 3: caring stays cosy
+Did: her needs go down a third slower while the day's main thing is still to come and **stand still in a scene, talk, page, visit, shift, battle or lesson** (`systems/needsPace.js`; what she gains stays). She asks **once**, sweetly, then only the picture by her head shows it until Daddy has looked after it. No more "almost empty!" message; the Diary has one soft line per need and day ("Lara's tummy rumbled a little."). Too sleepy for a lesson, a show or a shift: the message has a Go to her bed, and the lesson's end offers "To her bed 💤" instead of "Again".
+Tested: test_needs (new, in the browser: 5.0 an hour, 3.3 with the main thing open, 0 in scenes; one ask), test_lesson, test_days (the paper players use the same pace), test_reopen beat. The whole suite of the P4 state (p6a): all passed but test_duel (mended above), test_reopen "beat" (the test itself made an impossible save, mended) and test_circus_play story1 (passes alone).
+Open: parts 4, 5 and the checks at the end of P5, then C0b.
+
 ## 25 Dec 2026 · Claude · P5 part 1 and 2: every day has its main thing (docs/STORY_DAYS.md)
 Did:
 - **The main thing of the day** (`systems/chapter.js`, `data/chapters.js`, save v65): picked in the morning from everything the story can offer (somebody new, circus story, big scenes, the friends among themselves, a 6-heart quest, a new place, get-togethers; then keepsakes, quests, talks; after the last big one puppet stories, the Card Cup, acts, cups, battles, a hello). Big ones first, those waiting longest first, everybody's first big scene before somebody's second. It leads What next? until it is done; what was first for two mornings lets others go before it and is not lost.

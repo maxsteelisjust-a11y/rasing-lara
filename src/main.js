@@ -56,6 +56,9 @@ import { habits } from './systems/habits.js';
 import { odin } from './systems/odin.js';
 import { initMemories } from './systems/memories.js';
 import { chapter } from './systems/chapter.js';
+import { needsPace } from './systems/needsPace.js';
+import { visitNow } from './systems/atHome.js';
+import { screenBusy } from './ui/toast.js';
 import { careDays } from './systems/careDays.js';
 import { initSounds } from './systems/sounds.js';
 
@@ -115,6 +118,8 @@ const screenHeight = () => {
   return Math.round(Math.min(1800, Math.max(560, (720 * r.height) / Math.max(1, r.width))));
 };
 
+/** A scene, a talk, a page, a visit, a job, a battle or a lesson: her needs wait. */
+const busy = () => screenBusy() || !!visitNow() || scenes.moving || !!scenes.room()?.meetings?.running;
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
@@ -128,7 +133,7 @@ const game = new Phaser.Game({
   callbacks: {
     postBoot: (g) => {
       // One simulation tick for the whole game, whichever scene is showing.
-      g.events.on('step', (_t, dt) => needs.tick(clock.advance(Math.min(dt, 250))));
+      g.events.on('step', (t, dt) => needs.tick(clock.advance(Math.min(dt, 250)), { pace: needsPace(busy, t) }));
     },
   },
 });

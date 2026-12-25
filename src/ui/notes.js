@@ -31,10 +31,8 @@ export function diaryPage(body) {
 /** Hook game events to notes. away = what loadGame() reported. */
 export function initNotes(away) {
   bus.on('needs:low', ({ key, level }) => {
-    const def = NEEDS[key];
-    const text = level === 'critical' ? `${state.lara.name} really needs help: ${def.label} is almost empty!` : `${state.lara.name}'s ${def.label.toLowerCase()} is getting low.`;
-    addNote(def.icon, text);
-    if (level === 'critical') news(`${def.icon} ${def.label} is almost empty!`);
+    const { icon, note } = NEEDS[key], today = `Day ${state.clock.day} `;
+    if (level === 'low' && !state.notes.some((n) => n.text === note && n.when.startsWith(today))) addNote(icon, note);   // once a day; no message: she asks herself, and the picture by her head stays
   });
   bus.on('clock:newDay', (d) => addNote('🌅', `Day ${d} begins. ${state.lara.name} is one day older!`));
   bus.on('careDay:done', (n) => { const C = CARE_DAYS; addNote('💗', C.diary(n, C.need)); news(n >= C.need ? C.ready : C.toast(n, C.need)); });

@@ -63,7 +63,7 @@ function train(id) {
   const room = scenes.room();
   if (!room || state.place !== PARK) return;
   if (room.brain.sleeping) { toast('Shh… Lara is sleeping 💤 Train her when she wakes up', 2400); return; }
-  if (!skills.canTrain()) { room.lara.say('Too sleepy to train… 💤'); return; }
+  if (!skills.canTrain()) { room.lara.say('Too sleepy to train… 💤'); toast('A nap helps 💤', 2600, { go: { nap: true } }); return; }
   const [x, y] = room.painted.defs.ring.mat, stay = (ms, first = null) => room.brain.setPlan([{ walk: { x, y }, run: true }, first, { pose: 'idle', ms }].filter(Boolean));
   const finish = (stars) => {
     const was = { ...skills.of(id) };

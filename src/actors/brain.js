@@ -4,6 +4,7 @@
 import { state } from '../core/state.js';
 import { clock, DAY } from '../core/clock.js';
 import { needs } from '../systems/needs.js';
+import { LOW } from '../data/needs.js';
 import { BEHAVIOURS, REACTIONS, SLEEP, STEER } from '../data/behaviours.js';
 import { SPEECH } from '../data/speech.js';
 import { CUDDLE } from '../data/ring.js';
@@ -12,7 +13,7 @@ import { habits } from '../systems/habits.js';
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const between = ([a, b]) => a + Math.random() * (b - a);
 const gameNow = () => state.clock.day * DAY + state.clock.minutes;
-const NAG_MS = 90000, told = {};   // need → { at, n }: she says the same wish again after this long at the earliest, in other words (the little picture by her head stays)
+const told = {};   // need → { asked, n }: she has said it; the next time in other words
 const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
 
 export class Brain {
@@ -74,6 +75,7 @@ export class Brain {
   choose() {
     this.room.exits.letGo();   // her own idea: nothing Daddy pointed at earlier may take her out of the room
     const n = state.lara.needs, mood = needs.mood(), night = clock.sky().night > 0.5;
+    for (const k in told) if (state.lara.needs[k] > LOW + 5) told[k].asked = false;   // he has looked after it
     const ok = BEHAVIOURS.filter((b) => {
       if (b.night !== undefined && b.night !== night) return false;
       if (b.act && !this.room.canAct?.(b.act)) return false;
@@ -102,18 +104,19 @@ export class Brain {
     ]);
   }
 
-  /** What she says about a need that is low, or null while Daddy has only just heard it. */
+  /** What she says about a need that is low: once, sweetly; then only the picture by her head shows it, until he has looked after it. */
   wish(need) {
     if (!need) return null;
-    const now = this.scene.time.now, last = told[need], all = SPEECH.low[need];
-    if (last && now - last.at < NAG_MS) return null;
-    told[need] = { at: now, n: last ? last.n + 1 : Math.floor(Math.random() * all.length) };
-    return [all[told[need].n % all.length]];
+    const last = told[need], all = SPEECH.low[need];
+    if (last?.asked) return null;
+    const n = last ? last.n + 1 : Math.floor(Math.random() * all.length);
+    return Object.assign([all[n % all.length]], { said: () => { told[need] = { asked: true, n }; } });   // counts once it is really said
   }
 
   say(lines) {
     if (!lines?.length) return;
     this.lara.say(pick(lines));
+    lines.said?.();
     this.talkCd = 18000;
   }
 

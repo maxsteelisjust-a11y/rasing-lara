@@ -66,7 +66,7 @@ function cupRow(id, c) {
 function enter(cup, close) {
   const lock = cups.lock(skill, cup);
   if (lock) { toast(lock, 2400, { go: cups.key(skill, cup) }); return; }
-  if (cups.tired()) { toast('Lara is too tired for a show… 💤 Let her rest first', 2600); return; }
+  if (cups.tired()) { toast('Lara is too tired for a show. A nap helps 💤', 2600, { go: { nap: true } }); return; }
   close();
   const stage = stageOf(skill);
   scenes.goThen(stage, () => {

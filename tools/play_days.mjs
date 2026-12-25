@@ -18,7 +18,7 @@ const D = {};
 for (const [f, k] of [['economy', 'ECONOMY'], ['visitors', 'VISITORS'], ['meetings', 'MEETINGS'], ['skills', 'TRAIN'], ['skills', 'XP'], ['skills', 'SKILLS'], ['food', 'FOODS'], ['recipes', 'RECIPES'], ['cups', 'CUPS'], ['circusCups', 'CIRCUS_CUPS'],
   ['circusCups', 'CIRCUS_ID'], ['rooms', 'ROOMS'], ['cards', 'CARDS'], ['duelFoes', 'stepName'], ['bigScenes', 'BIG_SCENES'], ['crossScenes', 'CROSS_SCENES'], ['needs', 'ACTIVITIES'], ['visits', 'VISITS'], ['acts', 'ACTS'], ['groupEvents', 'GROUP_EVENTS'],
   ['care', 'CARE'], ['petting', 'PETTING']]) D[k] = (await load(`data/${f}.js`))[k];
-const { wayTo } = await load('systems/wayTo.js'), { GUIDE } = await load('data/guide.js'), { BEDTIME } = await load('data/sky.js');
+const { CHAPTERS } = await load('data/chapters.js'), { wayTo } = await load('systems/wayTo.js'), { GUIDE } = await load('data/guide.js'), { BEDTIME } = await load('data/sky.js');
 S.seasons.today = () => new Date(2027, 2, 1);
 
 /** sitting = real minutes he plays in one go, away = real minutes until the next one; stars = chances of 3 and 2 stars; wins = share of battles won by step; shifts, lessons, digs = most a day; shop = share of the coins above `keep` spent on nice things. */
@@ -28,6 +28,7 @@ export const PLAYERS = {
 };
 /** What they say is drawn with dice of its own: the lines never change his luck. */
 const words = (fn) => { const luck = Math.random; Math.random = () => 0.5; try { return fn(); } finally { Math.random = luck; } };
+const HELD = new Set(['scene', 'quest', 'chat', 'lesson', 'shift', 'battle', 'party', 'act', 'puppet', 'visit', 'cup', 'shop', 'pack']);   // her needs wait meanwhile (systems/needsPace.js)
 const COST = { cook: 75, drink: 8, bath: 60, brush: 45, potty: 20, pet: 15, toy: 25, lesson: 60, dig: 20, scent: 35, shift: 150, chat: 14, gift: 10, play: 45, quest: 25, meeting: 75, battle: 200, cup: 170, act: 80, puppet: 55, party: 120, scene: 75, visit: 25, pack: 20, shop: 20, walk: 8, wait: 30 };   // real seconds
 
 let onGoodDay = () => {}, why = '', book = () => {};   // why = what the coins are for right now
@@ -52,7 +53,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
   const roll = () => { const r = Math.random(); return r < P.stars[0] ? 3 : r < P.stars[0] + P.stars[1] ? 2 : 1; };
   const news = (id, text, big = false) => { if (!seen.has(id)) { seen.add(id); today.news.push({ big, text, opens: big && /^(open_|meet_|job_|bow|card_cup$|act_|lesson|starter)/.test(id) && !(/^act_/.test(id) && [...seen].some((o) => o !== id && /^act_/.test(o))) }); } };   // the two circus acts open together: one new thing
   book = (way, n) => { const k = why.split(':')[0]; today[way][k] = (today[way][k] || 0) + n; };
-  const time = (what, n = 1) => { const real = COST[what] * n; if (left < real) return false; left -= real; if (!['walk', 'wait'].includes(what)) why = what; const gm = (real / 60) * 10 * clock.pace(); S.needs.tick(gm, { quiet: true }); clock.add(gm, { quiet: true }); return true; };
+  const time = (what, n = 1) => { const real = COST[what] * n; if (left < real) return false; left -= real; if (!['walk', 'wait'].includes(what)) why = what; const gm = (real / 60) * 10 * clock.pace(); S.needs.tick(gm, { quiet: true, pace: HELD.has(what) ? 0 : S.chapter.open() ? CHAPTERS.slow : 1 }); clock.add(gm, { quiet: true }); return true; };
   const go = (place) => { if (state.place !== place) { time('walk'); state.place = place; bus.emit('place:changed', place); } };
   const heard = (id, scenes) => { for (const s of scenes || []) news(`${id}${s.hearts}${s.finds?.[0]?.kind || ''}`, `${D.VISITORS[id].name} ${s.hearts}♥${s.finds?.length ? ` (${s.finds.map((f) => (f.kind === 'card' ? 'card' : 'present')).join(', ')})` : ''}`); };
   const buyFood = (need) => { const miss = Object.fromEntries(Object.entries(need).map(([f, n]) => [f, n - S.fridge.count(f)]).filter(([, n]) => n > 0)); return !Object.keys(miss).length || S.fridge.buy(miss); };
@@ -153,7 +154,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
     return true;
   };
   /** Does a running quest want customers? What next? says so, and he goes there before he chats. */
-  const asked = () => Object.keys(state.friends).some((id) => S.friends.questState(id) === 'active' && ['serve', 'great', 'clean', 'goose'].some((k) => S.friends.quest(id).need[k] !== undefined));
+  const asked = () => Object.keys(state.friends).some((id) => S.friends.questState(id) === 'active' && !S.friends.quest(id).need.from && ['serve', 'great', 'clean', 'goose'].some((k) => S.friends.quest(id).need[k] !== undefined));
   const showCups = () => {
     if (today.cups) return;
     for (const [ladder, table] of [...S.cups.skills().map((s) => [s, D.CUPS]), [D.CIRCUS_ID, D.CIRCUS_CUPS]]) for (const cup of Object.keys(table)) {

@@ -32,7 +32,7 @@ export const currentShift = () => shift;
 export function startShift() {
   const room = scenes.room(), job = jobAt(room?.place), why = job?.blocked();
   if (shift || !job) return;
-  if (why) { toast(job.def.notes[why], 3000); return; }
+  if (why) { toast(job.def.notes[why], 3000, { go: why === 'tired' ? { nap: true } : null }); return; }
   shift = new Shift(room, job);
   shift.run().finally(() => { shift = null; });
 }

@@ -1,6 +1,7 @@
 // The end of a lesson (ui/training.js): one small card over the lawn with the stars, the XP bar filling up, a new level with its own little moment, and "Again" (at once) or "Done".
 import { SKILLS, TRAIN, XP } from '../data/skills.js';
 import { NEEDS } from '../data/needs.js';
+import { bus } from '../core/bus.js';
 import { skills } from '../systems/skills.js';
 import { card } from './ask.js';
 
@@ -19,9 +20,10 @@ export async function lessonEnd(id, stars, was) {
       <div class="xp"><b>${def.short} ${was.level}</b><i><u style="width:${share(was.level, was.xp) * 100}%"></u></i><small>${top ? 'full' : `+${XP.base + XP.stars[stars]} XP`}</small></div>
       <p class="up" ${ups ? '' : 'hidden'}>🎉 ${def.short} ${now.level}!</p>
       <p class="note">${note}<br>${tired ? 'She is too sleepy for one more 💤' : gains}</p>`,
-    buttons: [{ id: 'no', label: 'Done' }, ...(tired ? [] : [{ id: 'again', label: 'Again', hot: true }])],
+    buttons: [{ id: 'no', label: 'Done' }, tired ? { id: 'nap', label: 'To her bed 💤', hot: true } : { id: 'again', label: 'Again', hot: true }],
     shown: (el) => fill(el, was.level, now.level, share(now.level, now.xp), def.short),
   });
+  if (pick === 'nap') bus.emit('guide:go', { nap: true });
   return pick === 'again';
 }
 
