@@ -9,9 +9,9 @@ const FRAME = 0xd9b4f2;
 export class StageWindow {
   constructor(scene, a, stage = {}) {
     Object.assign(this, { scene, a });
-    const s = a.s + PAD * 2, x = a.x - s / 2, y = a.y - s / 2, r = s * 0.06;
-    this.rect = { x, y, w: s, h: s, r };
-    scene.add.graphics().fillStyle(stage.bg ?? 0xfff7fb, 1).fillRoundedRect(x, y, s, s, r);
+    const w = a.s + PAD * 2, h = (a.h || a.s) + PAD * 2, x = a.x - w / 2, y = a.y - h / 2, r = w * 0.06;     // a.h = a tall one (a lesson)
+    this.rect = { x, y, w, h, r };
+    scene.add.graphics().fillStyle(stage.bg ?? 0xfff7fb, 1).fillRoundedRect(x, y, w, h, r);
     if (stage.back) this.picture(stage.back);
     this.frame = scene.add.graphics().setDepth(1);
     this.draw(FRAME, 8);

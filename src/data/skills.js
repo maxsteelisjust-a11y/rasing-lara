@@ -18,15 +18,15 @@ export const TRAIN = { gain: { fun: 6, affection: 5, energy: -6 }, energyMin: 15
 
 export const SKILLS = {
   manners: { name: 'Sit / Wait / Paw', short: 'Sit', icon: '🐾', game: 'train_manners',
-    what: 'Sit on cue, wait nicely, give a paw' },
+    what: 'Do what Daddy’s bubble says, and remember it' },
   come:    { name: 'Come', short: 'Come', icon: '📣', game: 'train_come',
-    what: 'Run back to Daddy when called' },
+    what: 'Down the lawn to Daddy, past everything in the way' },
   jump:    { name: 'Jump', short: 'Jump', icon: '🌟', game: 'train_jump',
-    what: 'Hop over hurdles and logs' },
+    what: 'A course of hurdles, cones and more: hop or big jump' },
   dig:     { name: 'Dig', short: 'Dig', icon: '⛏️', game: 'train_dig',
-    what: 'Dig without hitting the stones' },
+    what: 'Her nose tells how near the bones are' },
   track:   { name: 'Track', short: 'Track', icon: '👃', game: 'train_track', trails: [3, 8],
-    what: 'Follow a scent trail' },
+    what: 'Follow the prints: who was here?' },
 };
 
 /** The top level of a skill that grows with the scents she has followed (n of them). */

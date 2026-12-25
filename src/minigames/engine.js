@@ -2,13 +2,15 @@
 // recipe's steps) one step at a time: the step's name for a moment, its mechanic, praise + combo for every hit, Skip and Retry buttons, then the results
 // banner with 1–3 stars. There is no game over. A move Daddy does not know yet gets a tip card with a ghost hand first (how often: systems/help.js).
 // A `quick: true` game (one touch at the bakery) has a shorter tip card and no results banner: whoever started it says how it went.
-// A `flow: true` game (a lesson) runs from step to step without a stop. With opts.result it ends in the caller's own small card instead of the banner, and may start over at once.
+// A `flow: true` game (a lesson) starts at once and ends quickly. With opts.result it ends in the caller's own small card instead of the banner, and may start over at once.
+// A `tall: true` game (a lesson's world, src/minigames/lessons/) has a tall window, small Retry and Skip buttons in the top corners and the thumb area below it; opts.seed plays the same game again.
 // A `walkOff: true` game (a circus act, a friend's own game) ends at once when Daddy taps Skip, with no result. A stage may have a picture behind it and a friend on it (stageGuest.js).
 // startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }), guest + lines (the friend on the stage and what they say), known: true = no tip cards,
 //   result(outcome) → a promise of { level, known } to play it again, or null }). fetchMinigame(ids) = have their pictures ready before one of them is chosen.
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { ensure } from '../core/assets.js';
+import { seeded } from '../core/random.js';
 import { MINIGAMES, PACE } from '../data/minigames.js';
 import { Feedback, FEEDBACK_IMAGES, text } from './feedback.js';
 import { windows, scoreOf, mean, starsFor, tierFor } from './rating.js';
@@ -19,6 +21,7 @@ import { StageMeter } from './stageMeter.js';
 import { StageSurprise } from './surprise.js';
 import { StageWindow } from './stageWindow.js';
 import { MECHANICS } from './mechanics/index.js';
+import { worldImages } from './lessons/world.js';
 import { help } from '../systems/help.js';
 
 const TIP_MS = 3500, QUICK_TIP_MS = 1900;
@@ -42,7 +45,7 @@ export const fetchMinigame = (ids) => { if (!minigameOpen()) ensure([...FEEDBACK
 
 /** Every picture a minigame uses (its steps, props and stage). */
 function imagesOf(def, guest) {
-  const out = [...(def.images || []), ...(def.dish ? [def.dish] : []), ...StageSurprise.images(def.fun), ...[def.stage?.picture, def.stage?.back].filter(Boolean), ...StageGuest.images(guest)];
+  const out = [...(def.images || []), ...(def.dish ? [def.dish] : []), ...StageSurprise.images(def.fun), ...[def.stage?.picture, def.stage?.back].filter(Boolean), ...(def.tall ? worldImages(def.stage) : []), ...StageGuest.images(guest)];
   for (const s of def.steps) {
     out.push(...(MECHANICS[s.mechanic]?.images || []));
     out.push(...(s.odd || []));
@@ -51,6 +54,10 @@ function imagesOf(def, guest) {
   }
   return out;
 }
+
+/** Where a minigame plays: a square with its buttons under it; a tall game (a lesson) takes most of the phone and leaves room for the thumb below. */
+const squareArea = (W, H) => { const s = Math.min(640, W - 60, H - 470); return { x: W / 2, y: Math.max(s / 2 + 250, H * 0.48), s }; };
+const tallArea = (W, H) => { const top = 166, h = Math.max(560, H - top - 434); return { x: W / 2, y: top + h / 2, s: W - 72, h: h - 32 }; };
 
 /** A step's numbers at this level: grow = { field: change per level above 1 } (count rounds: 0.5 = one more every 2 levels). */
 function grown(step, level) {
@@ -80,23 +87,21 @@ export class MinigameScene extends Phaser.Scene {
     if (this.room?.input) this.room.input.enabled = false;
     makeMinigameTextures(this);
 
-    const s = Math.min(640, W - 60, H - 470);
-    this.area = { x: W / 2, y: Math.max(s / 2 + 250, H * 0.48), s };
-    const a = this.area, top = a.y - s / 2;
+    this.area = this.def.tall ? tallArea(W, H) : squareArea(W, H);
+    const a = this.area, { s } = a, top = a.y - (a.h || s) / 2;
     this.add.rectangle(W / 2, H / 2, W, H, 0xfbe4ef, 0.8);
     this.window = new StageWindow(this, a, this.def.stage);
-    if (this.def.stage?.picture) stagePicture(this, a, this.def.stage);
-    this.title = text(this, W / 2, top - 150, this.def.title, 44);
-    this.tipText = text(this, W / 2, top - 62, '', 27, { wordWrap: { width: W - 80 }, strokeThickness: 0 });
+    if (this.def.stage?.picture && !this.def.tall) stagePicture(this, a, this.def.stage);
+    this.title = text(this, W / 2, top - (this.def.tall ? 92 : 150), this.def.title, 44);
+    this.tipText = text(this, W / 2, top - (this.def.tall ? 38 : 62), '', 27, { wordWrap: { width: W - 80 }, strokeThickness: 0 });
     this.dots = this.def.steps.map((_, i) => this.add.circle(W / 2 + (i - (this.def.steps.length - 1) / 2) * 34, top - 106, 11, DOT.todo)
-      .setStrokeStyle(3, 0xd9b8e8));
+      .setStrokeStyle(3, 0xd9b8e8).setVisible(!this.def.tall));
     this.her = this.def.stage?.lara ? new StageLara(this, this.def.stage.lara) : null;
     this.kept = [];
     this.guest = this.opts.guest ? new StageGuest(this, this.opts.guest, this.def.stage.guest, this.opts.lines) : null;
     this.meter = this.def.stage?.meter ? new StageMeter(this, this.def.stage.meter) : null;
-    this.makeButtons(a.y + s / 2 + 106);
+    if (this.def.tall) this.makeButtons([54, W - 54], top - 86, 88); else this.makeButtons([W / 2 - 110, W / 2 + 110], a.y + s / 2 + 106, 150);
     this.fb = new Feedback(this);
-    this.api = this.makeApi();
     this.input.on('pointerdown', (p, over) => this.down(p, over));
     this.input.on('pointermove', (p) => { if (p.isDown && this.mech) { this.touch = { x: p.x, y: p.y }; this.fb.trail(p); this.mech.move?.(p); } });
     this.input.on('pointerup', (p) => { if (this.mech) this.touch = { x: p.x, y: p.y }; this.mech?.up?.(p); });
@@ -107,8 +112,10 @@ export class MinigameScene extends Phaser.Scene {
 
   /** From the first step, also when it is played again right away. */
   begin() {
+    this.luck = seeded(this.opts.seed ?? Math.random() * 2 ** 32);
     this.surprise?.destroy();
     this.surprise = new StageSurprise(this, this.def.fun, this.def.steps, this.opts.surprise);
+    this.api = this.makeApi();
     this.outcome = null;
     this.results = [];
     this.index = -1;
@@ -117,15 +124,14 @@ export class MinigameScene extends Phaser.Scene {
     this.next();
   }
 
-  makeButtons(y) {
-    const W = this.scale.width;
+  makeButtons([retry, skip], y, size) {
     const make = (x, key, fn) => {
       const b = this.add.image(x, y, key).setDepth(20).setInteractive();
-      b.setScale(150 / b.width);
+      b.setScale(size / b.width);
       b.on('pointerup', () => { if (!this.mech) return; bus.emit('tap'); fn(); });
       return b;
     };
-    this.buttons = [make(W / 2 - 110, 'ui/mg_btn_retry', () => this.retry()), make(W / 2 + 110, 'ui/mg_btn_skip', () => this.skip())];
+    this.buttons = [make(retry, 'ui/mg_btn_retry', () => this.retry()), make(skip, 'ui/mg_btn_skip', () => this.skip())];
     this.buttons.forEach((b) => b.setVisible(false));
   }
 
@@ -134,13 +140,15 @@ export class MinigameScene extends Phaser.Scene {
     const a = this.area;
     return {
       scene: this, area: a, level: this.level, fb: this.fb,
-      window: this.window.rect,
+      window: this.window.rect, stage: this.def.stage || {},
+      luck: this.luck, surprise: this.opts.surprise,     // a lesson draws its game from this row of luck
       her: this.her,                 // Lara on the stage (stageLara.js), lara = her picture
       lara: this.her?.img,
       guest: this.guest,
       at: (u, v) => ({ x: a.x + (u - 0.5) * a.s, y: a.y + (v - 0.5) * a.s }),
       windows: (kind) => windows(kind, this.level),
       hit: (tier) => this.hit(tier),
+      nibble: (at) => { bus.emit('tap'); this.fb.mark('good', at); },     // a small good thing on the way: seen and heard, not rated
       note: (str, at) => this.fb.note(str, at || { x: a.x, y: a.y - a.s * 0.3 }),
       // A try that does not count (the line has to start again): shown like a miss, nothing is rated.
       oops: (at, str) => { bus.emit('minigame:hit', 'almost'); this.fb.mark('almost', at); this.window.flash(false); this.fb.note(str, { x: a.x, y: a.y - a.s * 0.3 }); },
@@ -251,7 +259,7 @@ export class MinigameScene extends Phaser.Scene {
     this.fb.ripple(p);
     const hits = this.hits.length;
     this.mech.down?.(p);
-    if (this.hits.length === hits) { bus.emit('tap'); if (this.def.flow) this.her?.nudge(); }   // nothing to judge yet: he hears and sees all the same that she noticed
+    if (this.hits.length === hits) bus.emit('tap');   // nothing to judge yet: he hears all the same that it was noticed
   }
 
   /** One judged action inside a step. Praise pops above the finger (or Lara's head), clear of what the mechanic
@@ -262,7 +270,7 @@ export class MinigameScene extends Phaser.Scene {
     this.combo = tier === 'almost' ? 0 : this.combo + 1;
     const a = this.area;
     const at = this.fb.praise(tier, this.praiseAnchor(), this.mech?.avoid?.() || []);
-    this.fb.combo(this.combo, { x: a.x + a.s / 2 - 26, y: a.y - a.s / 2 - 14 });
+    this.fb.combo(this.combo, a.h ? { x: a.x + a.s / 2 - 46, y: a.y - a.h / 2 + 46 } : { x: a.x + a.s / 2 - 26, y: a.y - a.s / 2 - 14 });
     if (tier === 'perfect') this.fb.burst(at);
     const spot = this.mech?.focus?.() || this.touch || a;
     this.fb.mark(tier, { x: spot.x, y: spot.y });
@@ -275,6 +283,7 @@ export class MinigameScene extends Phaser.Scene {
 
   /** Where praise pops from: above Lara's head when the step is done on her, else just above the finger. */
   praiseAnchor() {
+    if (this.mech?.anchor) return this.mech.anchor();
     const step = this.def.steps[this.index], L = this.her;
     if (L && (step.on === 'lara' || step.onLara)) return { x: L.x, y: L.y - L.img.displayHeight * 0.92 - 8 };
     const p = this.touch || this.area;
@@ -309,7 +318,7 @@ export class MinigameScene extends Phaser.Scene {
 
   skip() {
     if (this.def.walkOff) { this.stopMech(); this.close(); return; }
-    this.results.push(null); this.stopMech(); this.dots[this.index].setFillStyle(DOT.todo); this.next();
+    this.results.push(this.def.tall ? scoreOf('almost') : null); this.stopMech(); this.dots[this.index].setFillStyle(DOT.todo); this.next();
   }
   retry() { this.stopMech(); this.startStep(); }
 

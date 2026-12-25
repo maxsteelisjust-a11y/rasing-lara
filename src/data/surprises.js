@@ -6,10 +6,9 @@ export const SURPRISES = {
   lick:    { when: 'after', after: ['stir', 'ring', 'trace', 'hold'], words: ['*slurp*', 'Just tasting!', '*lick*', 'Mine?'] },     // she hops over and steals a lick of the food
   sneeze:  { when: 'after', after: ['stir', 'ring', 'trace', 'hold', 'rub'], never: 'keep', words: ['Choo!', 'A-choo!', 'Pff-choo!'] },
   yawn:    { when: 'after', after: ['ring', 'trace'], words: ['So cosy…', '*yaaawn*'] },
-  zoomies: { when: 'after', after: ['ring', 'hold', 'rub'], words: ['Wheee!', 'Zoom!'] },
   bubble:  { when: 'during', on: ['rub', 'hold'], words: ['Pop!'] },                                   // a bubble grows on her nose
   tuft:    { when: 'during', on: ['trace'], then: 'sneeze', words: [] },                               // a bit of fluff lands on her nose, and at the end of the step she sneezes it off
 };
-export const FUN = { cook: ['lick', 'lick', 'sneeze'], bath: ['bubble', 'sneeze'], brush: ['tuft', 'yawn'], train: ['zoomies', 'sneeze'] };
+export const FUN = { cook: ['lick', 'lick', 'sneeze'], bath: ['bubble', 'sneeze'], brush: ['tuft', 'yawn'] };
 /** What flies when she sneezes: a picture made in stage.js or loaded, and its size. */
-export const SNEEZE_BITS = { cook: ['mg-bubble', 0.35, 0xffffff], bath: ['mg-bubble', 0.5], brush: ['ui/mg_tangle_smooth', 0.12], train: ['mg-heart', 0.5] };
+export const SNEEZE_BITS = { cook: ['mg-bubble', 0.35, 0xffffff], bath: ['mg-bubble', 0.5], brush: ['ui/mg_tangle_smooth', 0.12] };

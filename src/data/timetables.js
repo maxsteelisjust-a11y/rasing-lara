@@ -27,9 +27,9 @@ export const TIMETABLES = {
     c: [[0, 'own'], [8, 'town'], [13, 'own'], [15, 'park'], [19, 'own'], [20, 'noodle'], [21, 'own']],
   },
   mahito: {   // until Lara is asked in he spends those hours in the park, and the evening down in his burrow
-    a: [[0, 'away'], [6, 'own', 'park'], [10, 'town'], [15, 'park'], [17, 'own', 'park'], [19, 'own', 'away'], [22, 'away']],
-    b: [[0, 'away'], [7, 'own', 'park'], [10, 'town'], [15, 'park'], [17, 'own', 'park'], [19, 'own', 'away'], [22, 'away']],
-    c: [[0, 'away'], [6, 'own', 'park'], [9, 'town'], [14, 'park'], [19, 'own', 'away'], [22, 'away']],
+    a: [[0, 'away'], [6, 'own', 'park'], [10, 'town'], [15, 'park'], [19, 'own', 'away'], [22, 'away']],
+    b: [[0, 'away'], [7, 'own', 'park'], [10, 'town'], [15, 'own', 'park'], [16, 'park'], [20, 'own', 'away'], [22, 'away']],
+    c: [[0, 'away'], [6, 'own', 'park'], [9, 'town'], [14, 'park'], [18, 'own', 'park'], [19, 'own', 'away'], [22, 'away']],
   },
   pierrot: {   // own = the empty Stage, where he practises; until it is open, a look round the park before noon
     a: [[0, 'away'], [8, 'own'], [11, 'own', 'park'], [13, 'town'], [18, 'park'], [22, 'away']],

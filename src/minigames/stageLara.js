@@ -1,6 +1,6 @@
-// Lara on the minigame stage (bath, brushing, training, cooking): centre stage for steps done on her, watching from the corner for the others; where her
+// Lara on the minigame stage (bath, brushing, cooking, the friends' own games): centre stage for steps done on her, watching from the corner for the others; where her
 // paw, tail or face are right now (SPOTS in data/lara.js), how she answers every hit, and what she does while Daddy plays: she leans towards his hand,
-// sniffs, trembles, comes running, hops the hurdle. All of it is looks only.
+// sniffs, trembles. All of it is looks only. (In the lessons she is lessons/pup.js.)
 import { POSES, SPOTS, FACES } from '../data/lara.js';
 import { popText } from './feedback.js';
 
@@ -9,7 +9,6 @@ const REACT_MS = 800;      // how long her happy face stays
 const HEARTS = { perfect: 6, great: 4, good: 3 };
 const LEAN = { corner: 6, centre: 1.6, ms: 150 };   // degrees she leans towards his hand at most (little when foam or a line lies on her), and how fast
 const SIGN_MS = 2400;      // between two little signs (♪) over her head
-const FAR = { x: 0.13, y: 0.4, k: 0.42 }, NEAR = { x: 0.47, y: 0.77, k: 1.5 };   // coming when called: from here to there (shares of the area), k = size against the corner's
 
 export class StageLara {
   constructor(scene, spec) {
@@ -117,29 +116,6 @@ export class StageLara {
     this.img.setAngle(this.lean + (this.tremble ? Math.sin(this.clock / 22) * this.tremble : 0));
   }
 
-  /** Coming when called: p = 0 far away … 1 right here. */
-  come(p) {
-    const a = this.scene.area, mix = (k) => FAR[k] + (NEAR[k] - FAR[k]) * p;
-    this.calm();
-    this.x = a.x + (mix('x') - 0.5) * a.s; this.y = a.y + (mix('y') - 0.5) * a.s; this.h = this.spec.h * a.s * CORNER * mix('k');
-    this.pose(this.now);
-    this.img.setPosition(this.x, this.y - Math.abs(Math.sin(this.clock / 70)) * 14 * p);
-  }
-
-  /** Carried along a line over the hurdle: her tummy is at the point. */
-  ride(at) { this.calm(); this.x = at.x; this.y = at.y + this.h * 0.42; this.img.setDepth(4).setPosition(this.x, this.y); this.pose(this.now); }
-
-  /** Over the hurdle at `over` to the other side of the window; the next leap goes back. */
-  leap(over, ms = 430) {
-    const a = this.scene.area, from = { x: this.x, y: this.y }, right = from.x < a.x, to = a.x + (right ? 0.38 : -0.38) * a.s, o = { t: 0 };
-    this.calm();
-    this.pose(POSES.pounce);
-    this.img.setFlipX(!right).setDepth(6);
-    this.x = to;
-    this.scene.tweens.add({ targets: o, t: 1, duration: ms, onUpdate: () => this.img.active && this.img.setPosition(from.x + (to - from.x) * o.t, from.y - Math.sin(o.t * Math.PI) * (from.y - over.y + this.h * 0.35)),
-      onComplete: () => { if (this.img.active && this.x === to) { this.pose(this.now); this.img.setPosition(this.x, this.y); } } });
-  }
-
   // ---- in the pause between two steps ------------------------------------------------------
   /** A pose for a moment; hop = how high she jumps with it. */
   act(name, ms, hop = 0) {
@@ -161,23 +137,6 @@ export class StageLara {
       { angle: 5, duration: stay / 6, yoyo: true, repeat: 2 },
       { ...home, duration: ms, ease: 'Quad.easeIn', onComplete: () => { this.img.setDepth(2); this.pose(this.now); } },
     ] });
-  }
-
-  /** Once across the window and back, as fast as she can. */
-  zoom(ms) {
-    const a = this.scene.area, x = this.x, far = x < a.x ? a.x + a.s * 0.3 : a.x - a.s * 0.3, away = far > x;
-    this.calm();
-    this.pose(POSES.run);
-    this.img.setFlipX(!away);
-    this.scene.tweens.chain({ targets: this.img, tweens: [{ x: far, duration: ms * 0.42, ease: 'Sine.easeInOut', onComplete: () => this.img.setFlipX(away) }, { x, duration: ms * 0.42, ease: 'Sine.easeInOut', onComplete: () => { this.img.setFlipX(!!this.spec.flip); this.pose(this.now); } }] });
-  }
-
-  /** He touched the window and nothing was to be judged: a small bounce, and she looks at him. */
-  nudge() {
-    if (this.going || this.back?.getRemaining() > 0 || this.scene.tweens.isTweening(this.img)) return;
-    const s = this.img.scaleY;
-    this.scene.tweens.add({ targets: this.img, scaleY: s * 0.965, duration: 70, yoyo: true, ease: 'Quad.easeOut', onComplete: () => this.img.setScale(this.scaleFor(this.now)) });
-    this.sign('♪');
   }
 
   /** Her answer to a hit: hearts and a happy hop, or a head tilt for a miss. still = she may not change her pose (foam or a line lies on her): a happy

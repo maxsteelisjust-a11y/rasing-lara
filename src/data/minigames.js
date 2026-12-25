@@ -19,14 +19,13 @@
 //        img = thing under the lines (a carrot to chop).
 // stage: what stands in the play area: lara = { pose, at: [x, y], h: share of the area's height }, back = painted
 //        background (ui/mg_bg_*), or bg = a plain colour.
-// What the food does meanwhile (looks only, src/minigames/food.js): ring act 'hop' | 'serve' | 'toss' | 'leap', again, onto · stir mix · hold raw, tin, boil, pours (comes, waits = what Lara
-//        does) · trace cuts, chips, ink, raw (rider = Lara) ; each is explained at the top of its mechanic. dish (a whole game) = the finished dish that appears at the end.
-// flow: true = a lesson: its steps run into each other without a stop.
+// What the food does meanwhile (looks only, src/minigames/food.js): ring act 'hop' | 'serve' | 'toss', again, onto · stir mix · hold raw, tin, boil, pours · trace cuts, chips, ink, raw ; each is explained at the top of its mechanic. dish (a whole game) = the finished dish that appears at the end.
+// flow: true = a lesson: it starts at once and ends quickly. tall: true = it plays in a world of its own in the tall window (src/minigames/lessons/); its one step only names the mechanic, all numbers are in data/lessons.js.
 // fun = which small surprises may happen now and then (data/surprises.js).
 // Any step: pose = the stage Lara's pose during that step; onLara: true = Lara stays centre stage for it.
 // level: 1 = gentle windows; higher levels tighten them (RATING.tighten). Training plays at the skill's level.
 // grow (any step): { field: change per level above 1 }, e.g. { count: 0.5, ms: -60 } = one more ring every 2 levels, each 60 ms
-//        quicker. Used by training so higher skill levels are harder.
+//        quicker (the circus acts).
 
 // Rating, the same for every minigame. score = what a hit is worth (a step = average of its hits, a game = average
 // of its steps). Windows are forgiving: timing in ms either side of the perfect moment; share = how far off as a
@@ -54,9 +53,6 @@ export const PACE = { ring: 0.8, ringFirst: 350, ringLeast: 850, hold: 0.85, bet
 
 // Cooking games and the bakery's one touch share one stage: Lara watches from the corner, begging with her paw.
 export const COOK_STAGE = { lara: { pose: 'paw', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_kitchen' };
-// Training games (training ring, data/skills.js): Lara on the lawn.
-const TRAIN_STAGE = { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_park' };
-const HURDLE = 'furniture/train_hurdle';
 
 export const MINIGAMES = {
   // Opened from Settings → Test helpers: one step of every mechanic.
@@ -182,52 +178,23 @@ export const MINIGAMES = {
 
   // Training (training ring, data/skills.js). Never a game over; stars give bonus XP.
   train_manners: {
-    title: 'Sit, wait, paw', icon: '🐾', stage: TRAIN_STAGE, fun: 'train', flow: true,
-    steps: [
-      { mechanic: 'ring', title: 'Sit!', tip: 'Tap when the ring closes and she sits', count: 3, ms: 1500, spot: 'seat', size: 0.088,
-        onLara: true, pose: 'look', grow: { count: 0.5, ms: -60 } },
-      { mechanic: 'hold', title: 'Wait…', tip: 'Hold while she waits, let go in the pink zone', count: 2, fillMs: 1800, zone: [0.62, 0.84],
-        onLara: true, pose: 'look', gauge: 0.1, waits: true, grow: { count: 0.34, fillMs: -80 } },
-      { mechanic: 'ring', title: 'Paw!', tip: 'Tap when the ring meets the biscuit', count: 3, ms: 1400, img: 'items/biscuit', imgSize: 0.13, at: [0.8, 0.6], act: 'hop',
-        onLara: true, pose: 'paw', stand: [0.38, 0.97], grow: { count: 0.5, ms: -60 } },
-    ],
+    title: 'Daddy says', icon: '🐾', tall: true, flow: true,
+    steps: [{ mechanic: 'says', title: 'Daddy says', tip: 'Tap what the bubble says' }],
   },
   train_come: {
-    title: 'Come here!', icon: '📣', stage: TRAIN_STAGE, fun: 'train', flow: true,
-    steps: [
-      { mechanic: 'hold', title: 'Call her', tip: 'Hold to call, let go when she is close', count: 3, fillMs: 1500, zone: [0.6, 0.82],
-        pose: 'run', comes: true, grow: { count: 0.34, fillMs: -70 } },
-      { mechanic: 'ring', title: 'Catch her', tip: 'Tap as she reaches you', count: 3, ms: 1300, spot: 'tummy', size: 0.075,
-        onLara: true, pose: 'happy', stand: [0.5, 0.92], fx: 'happy_bounce', grow: { count: 0.5, ms: -50 } },
-    ],
+    title: 'Run to Daddy', icon: '📣', tall: true, flow: true,
+    steps: [{ mechanic: 'dash', title: 'Run to Daddy', tip: 'Tap or swipe left and right' }],
   },
   train_jump: {
-    title: 'Hop the hurdles', icon: '🌟', stage: TRAIN_STAGE, fun: 'train', flow: true,
-    steps: [
-      { mechanic: 'trace', title: 'Over she goes', tip: 'Swipe over the hurdle, left to right', img: HURDLE, size: 0.5, pose: 'pounce', rider: true,
-        paths: [[[0.12, 0.62], [0.3, 0.38], [0.5, 0.3], [0.7, 0.38], [0.88, 0.62]], [[0.12, 0.7], [0.32, 0.44], [0.5, 0.36], [0.68, 0.44], [0.88, 0.7]]] },
-      { mechanic: 'ring', title: 'Jump!', tip: 'Tap when the ring closes on the hurdle', count: 3, ms: 1400, img: HURDLE, imgSize: 0.4,
-        at: [0.5, 0.46], act: 'leap', pose: 'celebrate', fx: 'landing_poof', grow: { count: 0.5, ms: -60 } },
-    ],
+    title: 'The course', icon: '🌟', tall: true, flow: true,
+    steps: [{ mechanic: 'course', title: 'The course', tip: 'Tap: hop · Hold: big jump' }],
   },
   train_dig: {
-    title: 'Dig, dig, dig!', icon: '⛏️', stage: TRAIN_STAGE, fun: 'train', flow: true,
-    steps: [
-      { mechanic: 'rub', title: 'Dig', tip: 'Rub the soil away with quick strokes', mode: 'clear', look: 'dirt', on: 'items/soil_mound', goal: 0.8, secs: 14,
-        size: 0.6, pose: 'pounce' },
-      { mechanic: 'ring', title: 'Mind the stone', tip: 'Tap when the ring closes, before the paw hits a stone', count: 3, ms: 1400,
-        img: 'items/soil_mound', imgSize: 0.36, at: [0.5, 0.48], act: 'hop', pose: 'sniff', fx: 'landing_poof', grow: { count: 0.5, ms: -60 } },
-    ],
+    title: 'Where is it?', icon: '⛏️', tall: true, flow: true,
+    steps: [{ mechanic: 'search', title: 'Where is it?', tip: 'Tap a patch to dig, watch her nose' }],
   },
   train_track: {
-    title: 'Follow that smell', icon: '👃', stage: TRAIN_STAGE, fun: 'train', flow: true,
-    steps: [
-      { mechanic: 'ring', title: 'Sniff…', tip: 'Tap when the ring closes on the paw print', count: 3, ms: 1500, img: 'particles/px_paws_1', imgSize: 0.24, at: [0.5, 0.44],
-        act: 'hop', pose: 'sniff', fx: 'sniff_puff', grow: { count: 0.5, ms: -60 } },
-      { mechanic: 'trace', title: 'Nose down', tip: 'Follow the trail with your finger', pose: 'sniff', rider: true,
-        paths: [[[0.14, 0.42], [0.32, 0.34], [0.5, 0.44], [0.68, 0.34], [0.86, 0.42]], [[0.86, 0.62], [0.68, 0.54], [0.5, 0.64], [0.32, 0.54], [0.14, 0.62]], [[0.14, 0.68], [0.34, 0.42], [0.54, 0.62], [0.7, 0.38], [0.86, 0.5]]] },
-      { mechanic: 'ring', title: 'Found it!', tip: 'Tap when the ring closes on the spot', count: 2, ms: 1400, img: 'items/soil_mound', imgSize: 0.36, at: [0.5, 0.48],
-        act: 'hop', pose: 'happy', fx: 'happy_bounce', grow: { count: 0.34, ms: -50 } },
-    ],
+    title: 'Who was here?', icon: '👃', tall: true, flow: true,
+    steps: [{ mechanic: 'trail', title: 'Who was here?', tip: 'Watch the prints, then tap along' }],
   },
 };

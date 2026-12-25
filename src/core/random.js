@@ -9,3 +9,8 @@ export function weighted(table) {
   for (const [k, w] of entries) { if ((r -= w) < 0) return k; }
   return entries[0][0];
 }
+/** Luck that can be repeated: the same number gives the same row of numbers 0..1 (the lessons, src/minigames/lessons/: a new game every time, and one a test can play again). */
+export function seeded(n) {
+  let a = n >>> 0;
+  return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}

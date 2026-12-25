@@ -88,16 +88,24 @@ chop (rhythm lanes or trace) · crack egg (ring) · stir (circle) · pour/measur
 · heat control (zone) · flip (ring with heat gauge, per `docs/reference/minigame_cooking_style.jpg`) · plate (drag or remember).
 Result: 1–3 stars → bonus (happiness, coins, rare recipe unlock). Always fully feeds her.
 
-**Training (park, per skill; see DESIGN §5)**
-Sit/Wait/Paw: ring cue; Wait = keep in the zone while distractions pass · Come: hold & release to time her run
-back · Jump: rhythm lanes of hurdles · Agility: 3-lane swipe course · Track: keep a needle in the zone along a
-scent trail, avoid false trails · Dig: dig rhythm · Swim: hold & release strokes against a current ·
-Performance: remember & repeat poses.
+**Training (park):** the five lessons, see "The lessons" below.
 
 **Cups:** 3 rounds mixing the skill's minigames with a judge and crowd, harder than training, 1–3 rosettes.
 
 **Garden (later):** till rows (trace) · water (hold & release) · plant (dig rhythm) · harvest (tap + hold).
 **Exploring (later):** sniff-out (hot & cold) · dig spot (dig rhythm).
+
+## The lessons (owner, 25 Dec 2026: "they seem a little boring after time")
+Five little games, one a skill, 20 to 30 seconds each, one more thing to look out for at levels 2, 4, 6 and 8. Numbers: `src/data/lessons.js`. Every game is drawn anew (`lessons/plans.js`, pure, repeatable with `opts.seed`), so none is like the last.
+| Skill | The game | New at 2 · 4 · 6 · 8 |
+|---|---|---|
+| Sit | **Daddy says:** tap what the bubble says, Sit or Paw; Wait = hold while something tempting goes past, let go when it is gone. The faster, the better | rows of 2 to remember · rows of 3 · the goose holds up a wrong bubble · rows of 4 |
+| Come | **Run to Daddy:** she runs towards us down three lanes; tap the arrows or swipe. Treats and hearts, puddles, socks, balls; a big jump into his arms at the end | a squeaky toy: tap her name four times · the goose crosses · balls that roll · a row of treats that bends |
+| Jump | **The course:** she runs by herself; tap = hop, hold = big jump (cones, goose) | two hurdles in a row · the tunnel (don't jump) · a treat in the air · the goose on the track |
+| Dig | **Where is it?** three bones under a lawn of patches; three quick taps dig, then her nose says cold, warm or hot. Few digs, more stars | a stone costs a dig · a chest gives one · 16 patches · a mole moves a bone |
+| Track | **Who was here?** prints show one by one and fade; tap along the way, she trots after it and finds who it was | duck feet lead the wrong way · the way crosses itself · leaves lie over prints · a second piece of trail |
+`tall: true` on a game = the tall window with a **world** in it (`lessons/world.js`: the park as it is now, day or night, or the circus stage), Lara as `lessons/pup.js`, big buttons under the thumbs (`pads.js`), a mechanic a game (`mechanics/says, dash, course, search, trail`). Things in a world are ordered by `layer` (`world.put(key, x, y, layer)`), never by Phaser's `z`: a moved picture forgets that. In about one lesson of three a friend she knows cheers, a butterfly sits down on her or the goose walks past (`extras.js`).
+**How hard:** `node tools/test_lessons.mjs` prints the seconds and the stars somebody gets who plays all right (110 ms off, one in twelve wrong): three stars in about 80 of 100 games at level 1, about 40 at level 10, a rosette (2 stars) nearly always. Circus cups play the same games on the stage, up to level 12.
 
 ## Feedback kit (owner-approved lavender artwork staged; code draws text with the game font where possible)
 For implementation use `assets/incoming/minigame_feedback/` (five replacement lavender atlases and the exact `good_girl_hero.png` preferred popup); the old pink atlases are archived and superseded. See inbox README for layout.
@@ -131,7 +139,7 @@ Built so far: practice, 4 cooking games (pancakes, porridge, stew, cake), bath, 
 `src/systems/rewards.js` `play()` (pays the stars, and a game that closes without a result still counts: no game
 over). Any step can set the stage Lara's `pose`; rub can show a `tool` under the finger; hold's `gauge` can move.
 **Help** (`systems/help.js`, numbers `data/help.js`): a move gets its tip card + ghost hand in the first two games it appears in, once per game; the first step then starts with "Ready? Go!". After that only the step's name shows for a moment while it starts. Two bad goes in a row at a move bring its card back once. Other how-to lines in the game use `help.first(id)` (three times). Settings has "Show help again".
-**Lessons** (`flow: true`, `ui/training.js`): one step runs into the next without a stop, no tip card after two lessons in a skill, and `opts.result` ends them in one small card (`ui/lessonEnd.js`) with "Again", which starts over at once. Every tap answers, also one that comes too early (a sound, a small bounce).
+**Lessons** (`flow: true`, `ui/training.js`): no tip card after two lessons in a skill, and `opts.result` ends them in one small card (`ui/lessonEnd.js`) with "Again", which starts over at once. Every tap answers, also one that comes too early (a sound, a small bounce).
 A game with `quick: true` (the bakery's one touch, `TOUCHES` in data/bakery.js) has one step, a shorter tip card and no results banner.
 The bakery's **tray** (tap the pieces of an order) is not an engine mechanic: it lives on the shift screen, `src/ui/shift.js`.
 **Circus acts** (`data/acts.js`): a stage can have a room picture behind it (`stage.picture`, `crop`) and a friend on it (`stage.guest`, `stageGuest.js`: poses + speech bubble, `mg.guest.pose()` / `.say(pool)`; `say(pool, { calm: true })` waits its turn).
@@ -141,9 +149,9 @@ targets in `avoid()`.
 **Lively looks** (Dec 2026, night plan part 12): none of it touches time, windows, counts or stars.
 `food.js` = what the food does while he plays: `Raw` (pale skin that cooks away, dark when it burns), `Mix` (lumps and colour of the batter), `Tin`, `Pancake`, `Slices`, `Topping`. A step asks for it with
 `raw`, `tin`, `mix`, `act: 'toss'`, `cuts`, `chips`, `ink`, `onto`, `boil`, `pours`; a whole game with `dish` (the finished dish at the end). Only pictures we have plus code-made shapes.
-`stageLara.js`: she watches the finger (`watch`), sniffs at steam (`feel`), trembles while she waits (`tremble`), runs nearer (`come`), rides over the hurdle (`ride`), leaps (`leap`), goes somewhere and back (`visit`).
+`stageLara.js`: she watches the finger (`watch`), sniffs at steam (`feel`), trembles while she waits (`tremble`), goes somewhere and back (`visit`).
 Between two steps the old things stay on the table for the usual pause (`rest()` of a mechanic hides its gauge and rings) and melt into the next ones (`engine.clearOld`, `comeIn`).
-`surprise.js` + `data/surprises.js`: at most one small surprise a game (chance `SURPRISE_CHANCE`), in the pause or on a quiet moment, never over a ring or a gauge. `fun: 'cook' | 'bath' | 'brush' | 'train'` on a game says which list it uses; the bakery's touches, circus acts and friends' games have none.
+`surprise.js` + `data/surprises.js`: at most one small surprise a game (chance `SURPRISE_CHANCE`), in the pause or on a quiet moment, never over a ring or a gauge. `fun: 'cook' | 'bath' | 'brush'` on a game says which list it uses; the bakery's touches, circus acts and friends' games have none, the lessons have their own (`EXTRAS`).
 Tests: `node tools/test_minigames.mjs` (data) and `node tools/test_minigame_play.mjs` (every game played to the end in headless Chrome).
-`node tools/test_lesson.mjs` (a lesson from the tap to "Again"). Settings → Extras → Practice tries every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there
+`node tools/test_lessons.mjs` (the five lessons without a screen: fair, playable, long enough) and `node tools/test_lesson.mjs` (a lesson from the tap to "Again"). Settings → Extras → Practice tries every mechanic. Headless Chrome runs ~3x slow, so timing feels slower there
 than on the phone.

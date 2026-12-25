@@ -6,5 +6,10 @@ import { Hold } from './hold.js';
 import { Trace } from './trace.js';
 import { Juggle } from './juggle.js';
 import { Hats } from './hats.js';
+import { Course } from './course.js';
+import { Says } from './says.js';
+import { Dash } from './dash.js';
+import { Search } from './search.js';
+import { Trail } from './trail.js';
 
-export const MECHANICS = { ring: Ring, stir: Stir, rub: Rub, hold: Hold, trace: Trace, juggle: Juggle, hats: Hats };
+export const MECHANICS = { ring: Ring, stir: Stir, rub: Rub, hold: Hold, trace: Trace, juggle: Juggle, hats: Hats, course: Course, says: Says, dash: Dash, search: Search, trail: Trail };

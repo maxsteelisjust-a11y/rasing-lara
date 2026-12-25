@@ -182,14 +182,16 @@ Skills are **useful in the world**: they open paths, beat obstacles and win cups
 tier's top level Lara must **win that skill's Cup** (§5.2). So cups gate skill growth, skills gate zones.
 
 ### 5.1 The skills (starter list, easy to extend in `src/data/skills.js`)
+The five lessons are little games of their own since 25 Dec 2026: docs/MINIGAMES.md "The lessons".
+
 | Skill | How you train it (short minigame, harder per level) | Used in the world |
 |---|---|---|
-| **Sit / Wait / Paw** (Manners) | tap on cue; Wait = hold still while distractions pass | stay on a pressure plate, wait while Daddy opens a gate, visitor quests |
-| **Come** (Recall) | call her back from a growing distance, timing tap as she runs | call her across gaps, lure her out of danger, recall in a cup |
-| **Jump** | swipe over logs/hurdles, rhythm | logs, ditches, low fences, shortcuts |
+| **Sit / Wait / Paw** (Manners) | ✔ "Daddy says" (25 Dec 2026): do what the bubble says, remember rows, wait while something tempting goes past | stay on a pressure plate, wait while Daddy opens a gate, visitor quests |
+| **Come** (Recall) | ✔ "Run to Daddy": down three lanes, treats in, puddles and balls around, into his arms | call her across gaps, lure her out of danger, recall in a cup |
+| **Jump** | ✔ "The course": she runs by herself; tap = hop, hold = big jump | logs, ditches, low fences, shortcuts |
 | **Agility** | swipe left/right/duck through a mini course | dodge swinging branches, rolling rocks, wild critters |
-| **Track** (Scent) | ✔ built (25 Dec 2026): rings on a paw print, then along the trail with her nose | once a day a trail of paw prints outside, with a keepsake at its end (`data/scents.js`). No cup: following scents lifts its cap |
-| **Dig** | rub/tap in rhythm without hitting the rock | dig spots, buried treasure, cards, planting, ways under fences |
+| **Track** (Scent) | ✔ "Who was here?": prints show and fade, tap along the way | once a day a trail of paw prints outside, with a keepsake at its end (`data/scents.js`). No cup: following scents lifts its cap |
+| **Dig** | ✔ "Where is it?": her nose says cold, warm or hot; three bones in few digs | dig spots, buried treasure, cards, planting, ways under fences |
 | **Swim** | hold-and-release strokes against a current | rivers, the lake, water routes |
 | **Performance** | repeat a growing pose/trick sequence | cups, Vox's "Lara Live", town shows |
 **Tricks** ✔ built (25 Dec 2026, `data/tricks.js`): Daddy asks for one with Talk. What a lesson taught her goes by its level (0 = a sweet wrong try, 1 wobbly, 3 neat, 6 showing off);

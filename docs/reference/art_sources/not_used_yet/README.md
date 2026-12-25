@@ -1,6 +1,6 @@
 # Pictures the game doesn't use (yet)
 
-Checked on 25 Dec 2026 (Claude): no code, no name put together in code, no old save and no open plan on the board uses these 168 pictures, so they are not in the download any more. **Nothing is lost:** to use one, move it back to `assets/<folder>/`, run `python3 tools/make_manifest.py`, and it is there again.
+Checked on 25 Dec 2026 (Claude): no code, no name put together in code, no old save and no open plan on the board uses these 167 pictures, so they are not in the download any more. **Nothing is lost:** to use one, move it back to `assets/<folder>/`, run `python3 tools/make_manifest.py`, and it is there again.
 
 **For the owner: which of these may go for good?** Say the numbers.
 
@@ -8,7 +8,7 @@ Checked on 25 Dec 2026 (Claude): no code, no name put together in code, no old s
 2. **`furniture/planter*`: garden planters** in their growing stages (parked with the garden).
 3. **`furniture/kitchen_*` and `wall_art_*`:** 20 kitchen decorations. The painted kitchen has all of that painted in.
 4. **`furniture/crate_*`:** the light crate bed in 7 parts, never built.
-5. **`furniture/art67_*`, `park_gate`:** an old chest, sofa and plinth, an agility tunnel, an optional park gate.
+5. **`furniture/art67_*`, `park_gate`:** an old chest, sofa and plinth, an optional park gate. (The agility tunnel is in the game since 25 Dec 2026: the Jump lesson.)
 6. **`furniture/bedroom_art_*`, `bakery_wall_art`:** four wall pictures. You took them out of the bedroom, everybody got the coins back.
 7. **`items/`:** the first pixel-art toys, bowls, meals, crates and orbs, spare shampoos, towels and collars, and the three bags of seeds (25 Dec 2026: seeds are out of the game, the garden is parked). You kept them on 21 Dec for future toys and foods.
 8. **`particles/`, `fx/`:** small effect pictures left over from the sheets.

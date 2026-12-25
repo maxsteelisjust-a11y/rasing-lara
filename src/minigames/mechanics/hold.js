@@ -8,7 +8,7 @@
 // held at `from`; steam: true = steam wisps rise from the thing while Daddy holds (simmering, baking); wriggle: true =
 // the thing squirms until a finger holds it still. What Daddy sees change (food.js; share = how far the step is): raw = [from, to] it cooks from pale to done,
 // tin = batter in the cake tin, boil: true = the pot rattles and froths over when held too long, pours = [x, y] of the picture where the milk splashes.
-// Lara: she sniffs at the steam; comes: true = she runs nearer while Daddy calls; waits: true = she can hardly sit still.
+// Lara: she sniffs at the steam.
 import { bus } from '../../core/bus.js';
 import { PACE } from '../../data/minigames.js';
 import { rate } from '../rating.js';
@@ -37,7 +37,6 @@ export class Hold {
     this.dir = 1;
     this.holding = false;
     this.holdsLara = !!step.washes;   // rinsing her: she keeps still so the foam stays on her
-    if (step.comes) mg.her?.come(0);
     const beside = mg.her?.corner, gy = step.gauge ?? 0.86;
     this.frame = sc.add.image(a.x + (beside ? BESIDE.x - 0.5 : 0) * a.s, a.y + a.s * (gy - 0.5), 'ui/mg_gauge_power').setDepth(9);
     this.frame.setScale((a.s * (beside ? BESIDE.w : WIDE)) / this.frame.width);
@@ -84,8 +83,7 @@ export class Hold {
     if (this.drops) this.drops.emitting = this.holding && (!!step.pours || this.burn > 0);
     if (step.pours) thing.setAngle(this.holding ? -this.v * 5 : 0);
     if (!her) return;
-    if (step.comes && this.holding) her.come(Math.min(1, this.v / this.zone[1]));
-    her.tremble = this.holding ? (step.waits ? this.v * 1.7 : step.washes ? 0.5 : 0) : 0;
+    her.tremble = this.holding && step.washes ? 0.5 : 0;
   }
 
   get inZone() { return this.holding && this.v >= this.zone[0] && this.v <= this.zone[1]; }
@@ -110,7 +108,6 @@ export class Hold {
     if (this.over || this.holding) return;
     this.holding = true;
     if (this.step.steam) { this.mg.her?.feel('sniff'); this.mg.her?.watch(this.thing); }
-    if (this.step.waits) this.mg.her?.emote('…');
     if (this.step.washes) this.mg.her?.emote('!');
     this.squirm?.pause();
     this.thing?.setAngle(0);

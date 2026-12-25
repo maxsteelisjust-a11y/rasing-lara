@@ -65,6 +65,73 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     };
     tick();
   }), [pts, ms]);
+  /** Looks at the running lesson before every picture and says where the finger is: play(mechanic, mem) → [x, y] in the game's own pixels = down there, false = up, null = as it is. */
+  const finger = (at, play) => page.evaluate(([start, code]) => new Promise((done) => {
+    const sc = window.__lara.game.scene.getScene("Minigame"), m = sc.mech, c = window.__lara.game.canvas, how = (0, eval)(code), mem = window.bot ||= {}, t0 = performance.now();
+    if (mem.of !== m) window.bot = Object.assign(mem, { of: m, down: false, at: start, m: null });
+    const send = (type) => c.dispatchEvent(new MouseEvent(type, { clientX: mem.at[0], clientY: mem.at[1], button: 0, buttons: type === 'mouseup' ? 0 : 1, bubbles: true }));
+    const look = () => {
+      if (sc.mech !== m || !m || performance.now() - t0 > 900) { sc.events.off('update', look); clearTimeout(timer); done(); return; }
+      const want = m && how(m, mem.m ||= {}, sc), box = c.getBoundingClientRect(), k = box.width / sc.scale.width;
+      if (want === null) return;
+      if (want) mem.at = [box.x + want[0] * k, box.y + want[1] * k];
+      if (!!want !== mem.down) { mem.down = !!want; send(want ? 'mousedown' : 'mouseup'); }
+    };
+    const timer = setTimeout(() => { sc.events.off('update', look); done(); }, 1500);
+    sc.events.on('update', look);
+  }), [at, `(${play})`]);
+  const LESSON = {
+    course: (m, mem) => {
+      if (!m.pads || !m.plan) return false;
+      const pad = [m.pads.list[0].x, m.pads.list[0].y], now = performance.now();
+      if (mem.until) { if (now < mem.until) return pad; mem.until = 0; return false; }
+      const t = m.things.find((x) => !x.done && x.jump !== 'none');
+      if (!t || m.hop.air) return false;
+      const ms = ((t.at - (t.kind === 'treat' ? 105 : 0) - m.d) / m.plan.speed) * 1000 - (t.jump === 'hold' ? 510 : 315);
+      if (ms > 12) return false;
+      mem.until = now + (t.jump === 'hold' ? 420 : 60);
+      return pad;
+    },
+    dash: (m, mem) => {
+      if (!m.pads) return false;
+      const now = performance.now(), of = (id) => { const p = m.pads.of(id); return [p.x, p.y]; };
+      if (mem.down) { mem.down = false; mem.next = now + 90; return false; }
+      if (now < (mem.next || 0)) return false;
+      const tap = (id) => { mem.down = true; return of(id); };
+      if (m.toy) return tap('left');
+      const t = m.things.find((x) => !x.done && (x.kind === 'treat' || x.kind === 'heart') && x.at - m.d > -20);
+      if (!t || t.at - m.d > m.plan.speed * 0.95 || t.lane === m.lane) return false;
+      return tap(t.lane < m.lane ? 'left' : 'right');
+    },
+    trail: (m, mem) => {
+      const now = performance.now(), p = m.state === 'tap' && m.prints[m.n];
+      if (mem.down) { mem.down = false; mem.next = now + (p?.leaves ? 90 : 220); return false; }
+      if (!p || now < (mem.next || 0)) return false;
+      mem.down = true;
+      return [m.world.box.x + p.x + ((m.n * 37) % 60) - 30, m.world.box.y + p.y + ((m.n * 53) % 60) - 30];
+    },
+    // Quick taps on one patch after the other, beside a hot hole first, never where the bone was seen: like somebody who reads the signs.
+    search: (m, mem) => {
+      if (m.over || m.busy) return false;
+      const now = performance.now(), cols = m.plan.cols, far = (a, b) => Math.abs((a % cols) - (b % cols)) + Math.abs(Math.floor(a / cols) - Math.floor(b / cols));
+      if (mem.down) { mem.down = false; mem.next = now + 70; return false; }
+      if (now < (mem.next || 0) || m.queue > 1) return false;
+      let p = m.at && !m.at.open ? m.at : null;
+      if (!p) {
+        const signs = m.patches.filter((q) => q.heat), fits = (i) => signs.reduce((n, q) => { const d = far(q.i, i); return n + (q.heat === 'hot' ? (d === 1 ? 3 : 0) : q.heat === 'warm' ? (d < 2 ? -9 : d === 2 ? 2 : 0) : d < 3 ? -9 : 1); }, 0);
+        p = m.patches.filter((q) => !q.open).sort((a, b) => fits(b.i) - fits(a.i) || ((a.i * 7 + 5) % 13) - ((b.i * 7 + 5) % 13))[0];
+      }
+      mem.down = true;
+      return [m.world.box.x + p.x, m.world.box.y + p.y];
+    },
+    says: (m, mem) => {
+      const of = (id) => { const p = m.pads.of(id); return [p.x, p.y]; };
+      if (!m.pads) return false;
+      if (m.state === 'tempt') return m.gone > 60 ? false : of('wait');
+      if (m.state !== 'ask' || m.waited < 260) return false;
+      return mem.up !== (mem.up = m.done.length + m.i * 10) || m.orders[m.done.length] === 'wait' ? of(m.orders[m.done.length]) : false;
+    },
+  };
   const PLAY = {
     wait: () => sleep(80),
     tap: async ({ at }) => { await mouse.click(...at); await sleep(150); },
@@ -86,6 +153,12 @@ export function robot(g, { patience = 90000, on = false } = {}) {
       await stroke(pts, 700);
       await sleep(200);
     },
+    // The lessons (src/minigames/lessons/): a finger inside the page, or it would come too late in a slow browser. Each plays on for a moment and stops when its game is over.
+    course: ({ at }) => finger(at, LESSON.course),
+    says: ({ at }) => finger(at, LESSON.says),
+    dash: ({ at }) => finger(at, LESSON.dash),
+    search: ({ at }) => finger(at, LESSON.search),
+    trail: ({ at }) => finger(at, LESSON.trail),
     async hats({ spots }) { if (!spots) return sleep(120); await mouse.click(...spots[Math.floor(Math.random() * 3)]); await sleep(200); },
   };
 

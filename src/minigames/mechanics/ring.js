@@ -4,7 +4,7 @@
 // Step: count, ms (closing time) and gap (pause between rings), both at the pace of PACE in data/minigames.js, img (the thing inside the ring), imgSize (its size as a share of the area), imgDone (the
 // picture it turns into after a good tap), at ([x, y] of the area) or, on the stage Lara, spot / spots (names in SPOTS, data/lara.js; a list = one ring on
 // each in turn), size (ring size when there is neither thing nor spot), fx (effect on a good tap), onLara: true = it is played on her.
-// act = what a good tap does with the thing: 'spin' (it flips over in the air, the usual), 'hop', 'serve' (a hop and steam), 'toss' (the pancake, food.js), 'leap' (Lara jumps over it).
+// act = what a good tap does with the thing: 'spin' (it flips over in the air, the usual), 'hop', 'serve' (a hop and steam), 'toss' (the pancake, food.js).
 // again: true = after imgDone a new one comes (the next egg); onto = the dish below that gets a copy of it (food.js Topping).
 import { bus } from '../../core/bus.js';
 import { rate } from '../rating.js';
@@ -113,7 +113,6 @@ export class Ring {
         thing.setVisible(false);
         this.used = this.n < this.count;
       } else if (this.food) { bus.emit('minigame:sound', 'heat'); this.food.toss(this.n / this.count); }
-      else if (act === 'leap') this.mg.her?.leap(c);
       else if (act === 'hop' || act === 'serve') {
         sc.tweens.add({ targets: thing, y: c.y - 26, duration: 130, yoyo: true, ease: 'Quad.easeOut' });
         if (act === 'serve') sc.fxAt('steam', { x: c.x, y: c.y - thing.displayHeight * 0.25 }, thing.displayWidth / 125, 1);

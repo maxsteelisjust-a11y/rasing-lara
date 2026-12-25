@@ -98,7 +98,6 @@ export class StageSurprise {
   }
 
   yawn() { const L = this.scene.her; L.act('yawn', 760); this.word(L.x, L.nose().y - 90); }
-  zoomies() { const L = this.scene.her; L.zoom(780); this.word(L.x, L.nose().y - 90); }
 
   destroy() { this.nose?.destroy(); this.nose = null; }
 }

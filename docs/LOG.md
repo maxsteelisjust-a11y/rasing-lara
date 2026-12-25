@@ -12,6 +12,19 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · P3 part 3: five real training games
+Did (docs/POLISH_PLAN.md section 3): the lessons were rings and gauges, now every skill has a little game of its own, 20 to 30 seconds, in a tall window with big buttons under the thumbs. **Sit "Daddy says":** do what the bubble says, hold for Wait while something tempting goes past, remember rows of two, three, four; the goose holds up wrong bubbles. **Come "Run to Daddy":** down three lanes to him, treats in, puddles, socks, balls and the goose around, a big jump into his arms. **Jump "The course":** she runs by herself; tap = hop, hold = big jump; hurdles, cones, a tunnel, a treat in the air, the goose. **Dig "Where is it?":** her nose says cold, warm or hot; three bones in as few digs as possible; stones, a chest, a mole. **Track "Who was here?":** prints show and fade, tap along the way, she trots after it and finds who it was; duck feet, crossings, leaves.
+Something new comes at levels 2, 4, 6 and 8, and no game is like the last. The park is as it is now, day or night; the circus cups play the same games on the stage. In about one lesson of three a friend she knows cheers, a butterfly sits down on her or the goose walks past. Quick start and "Again" are as before; hearts, prizes, levels and cups too.
+New: `src/minigames/lessons/`, `mechanics/says, dash, course, search, trail`, numbers `src/data/lessons.js`, `tools/test_lessons.mjs`. Gone: the old training steps and the code only they used. More: docs/MINIGAMES.md "The lessons".
+**How hard:** somebody who plays all right gets two stars nearly always; three stars in about 80 of 100 games at level 1, 40 to 60 at level 10 (as before: 82 and 38).
+**Mended, from part 1b:** Mahito was only two hours a day in the park, too short for his big scene. Now it is four again (15 to 19, 16 to 20, 14 to 18), and he is still in town from 10 to 15.
+Mended: "Sleep until morning" no longer lies over the buttons of a minigame.
+Decided: Come, Sit and Jump are also circus acts, so they work up to level 12 · skipping a lesson pays like "almost" · Dig: four digs for three bones is full marks, every further one takes a little off · Track shows the next print by itself after four seconds · the agility tunnel came back from the unused pictures (group 5) · no sound of its own yet for the squeaky toy.
+Tested: `test_lessons` (1800 games of every skill, levels 1 to 12), `test_minigames`, `test_minigame_play`, `test_lesson` at 360 and 412, a dog show and the circus stage, content check, contact sheets at 360 and 412, day, night and stage; with SLOW_CPU=6 a lesson starts in 1.5 s and the game itself needs 22 to 28 ms a picture (the old Jump lesson 35).
+Open: `test_back` fails now and then when four tests run at once, alone it passes.
+Next: P3 part 4, guidance.
+Art needed: none.
+
 ## 2026-12-25 · Claude (director chat) · Quests with something to do, and small chapters
 Did: two plans for after P3. **P4, docs/QUEST_TWISTS.md:** ten quests get a little scene of their own, sixteen heart scenes one thing for the fingers, five lines lose clock times that no longer fit; all words are written there. **P5, docs/STORY_DAYS.md:** every day a small chapter. No game code changed.
 Tested: nothing to test; every quest and big scene read, pictures looked at.

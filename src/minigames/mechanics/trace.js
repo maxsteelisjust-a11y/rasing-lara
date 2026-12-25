@@ -3,7 +3,7 @@
 // Step: paths = lines as lists of [x, y] (area shares), tool = picture that follows the finger (a brush),
 // img = thing under the lines, glint = fx played on a good stroke (e.g. 'brush_glint'), onLara: true = over her.
 // What changes: cuts: true = the picture is sliced along the lines; chips = [colour, colour] slices that hop off; ink = [colour, light] a stripe of sauce or icing that stays;
-// raw = [from, to] (food.js); rider: true = Lara goes over the hurdle with his finger.
+// raw = [from, to] (food.js).
 import { tierFor } from '../rating.js';
 import { LOOK, line } from '../look.js';
 import { Raw, Slices } from '../food.js';
@@ -67,7 +67,6 @@ export class Trace {
     bits.forEach((o) => o.setVisible(!!pts));
     if (!pts) { this.g.clear(); return; }
     const n = pts.length - 1, turn = (i) => Math.atan2(pts[Math.min(n, i + 1)].y - pts[Math.min(n - 1, i)].y, pts[Math.min(n, i + 1)].x - pts[Math.min(n - 1, i)].x);
-    if (this.step.rider) this.mg.her?.ride(pts[0]);
     this.start.setPosition(pts[0].x, pts[0].y).setRotation(turn(0)).setScale(1);
     this.goal.setPosition(pts[n].x, pts[n].y).setScale(1).setAngle(0);
     sc.tweens.add({ targets: this.start, scale: 1.22, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
@@ -104,7 +103,7 @@ export class Trace {
   move(p) {
     if (!this.tracing) return;
     this.tool?.setPosition(p.x, p.y);
-    if (!this.step.rider) this.mg.her?.watch(p);
+    this.mg.her?.watch(p);
     let best = Infinity, fresh = false;
     this.pts.forEach((d, i) => {
       const dist = Math.hypot(d.x - p.x, d.y - p.y);
@@ -114,7 +113,6 @@ export class Trace {
     this.errs.push(Math.min(best, REACH * 2));
     if (!fresh) return;
     const sc = this.mg.scene;
-    if (this.step.rider) this.mg.her?.ride(this.pts[this.hit.lastIndexOf(true)]);
     this.draw();
     if (this.hit[0]) { sc.tweens.killTweensOf(this.start); this.start.setVisible(false); }
     if (this.hit[this.hit.length - 1] && !sc.tweens.isTweening(this.goal)) sc.tweens.add({ targets: this.goal, scale: 1.4, angle: 72, duration: 260, ease: 'Back.easeOut' });

@@ -41,27 +41,34 @@ export function makeMinigameTextures(scene) {
   g.destroy();
 }
 
+/** What the hand taps on in the lessons (their games have the pictures anyway). */
+const TAPS = { course: 'furniture/train_hurdle', says: 'lara/paw', search: 'items/soil_mound' };
+
 /** Ghost hand showing the gesture for a mechanic, around point `at`. Returns the objects (caller destroys them). */
 export function ghostHand(scene, mechanic, at) {
   const hand = scene.add.image(at.x, at.y, 'ui/hand62').setOrigin(1, 0.35).setAlpha(0.92);
   hand.setScale(150 / hand.width);
   const out = [hand];
+  const thing = TAPS[mechanic] && scene.add.image(at.x, at.y - 2, TAPS[mechanic]);
+  if (thing) out.unshift(thing.setScale(116 / Math.max(thing.width, thing.height)));
   const loop = (cfg) => scene.tweens.add({ targets: hand, repeat: -1, ...cfg });
   if (mechanic === 'stir') {
     const t = { a: 0 };
     scene.tweens.add({ targets: t, a: Math.PI * 2, duration: 1300, repeat: -1, onUpdate: () => hand.setPosition(at.x + Math.cos(t.a) * 70, at.y + Math.sin(t.a) * 45) });
     out.push(scene.add.ellipse(at.x, at.y, 150, 100).setStrokeStyle(16, LOOK.edge), scene.add.ellipse(at.x, at.y, 150, 100).setStrokeStyle(8, LOOK.pink));
-  } else if (mechanic === 'rub') {
+  } else if (mechanic === 'rub' || mechanic === 'dash') {
     hand.x = at.x - 70;
     loop({ x: at.x + 70, y: { from: at.y - 20, to: at.y + 20 }, duration: 380, yoyo: true, ease: 'Sine.easeInOut' });
   } else if (mechanic === 'hold') {
     loop({ y: at.y + 14, scale: hand.scale * 0.92, duration: 260, yoyo: true, hold: 900, repeatDelay: 300, ease: 'Quad.easeOut' });
     out.push(scene.add.rectangle(at.x, at.y + 62, 220, 24, 0x5a2a5c).setStrokeStyle(4, LOOK.edge), scene.add.rectangle(at.x + 50, at.y + 62, 50, 24, LOOK.pink));
-  } else if (mechanic === 'trace') {
+  } else if (mechanic === 'trace' || mechanic === 'trail') {
     hand.x = at.x - 110;
     for (let i = 1; i < 6; i++) out.push(scene.add.circle(at.x - 110 + i * 37, at.y, 8, LOOK.white).setStrokeStyle(4, LOOK.edge));
     out.push(scene.add.image(at.x - 110, at.y, 'mg-start').setScale(0.75), scene.add.image(at.x + 110, at.y, 'mg-goal').setScale(0.75));
     loop({ x: at.x + 110, duration: 1100, repeatDelay: 350, ease: 'Sine.easeInOut' });
+  } else if (thing) {
+    loop({ y: at.y - 4, scale: hand.scale * 0.9, duration: 150, yoyo: true, repeatDelay: 520, ease: 'Quad.easeOut' });
   } else {
     const g = scene.add.graphics(), o = { r: 80 };
     out.push(g);
