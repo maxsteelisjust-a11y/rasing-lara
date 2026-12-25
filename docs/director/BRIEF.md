@@ -16,7 +16,7 @@ Quicker, less waiting, fun taps, clear minigames. Home is the heart. Personal, n
 
 ## Where we are (25 Dec 2026, 18:00, save v60)
 **In the game:** everything from parts A and B, the playtest fixes (P1) and the new lines (P2).
-**Next: P3**, the owner's wishes of 25 Dec, afternoon: `docs/POLISH_PLAN.md`. The Code chat that had started was stopped by the owner by mistake; it had saved everything and not begun P3.
+**Next: P3**, the owner's wishes of 25 Dec, afternoon: `docs/POLISH_PLAN.md`. **A Code chat is running and works on it** (25 Dec, 18:00): it has found the plan, part 1 (digging) is in the game and checked. Give the P3 prompt below only if that chat has ended and P3 is not ticked.
 **Lara's own lines stay exactly as they are** (owner, 25 Dec).
 **Not checked by the director yet:** P1 and P2 themselves. **Never seen on a real phone:** Odin, the light version, P1, P2.
 
