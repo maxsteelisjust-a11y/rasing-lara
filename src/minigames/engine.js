@@ -11,6 +11,7 @@ import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { ensure } from '../core/assets.js';
 import { seeded } from '../core/random.js';
+import { vary } from './vary.js';
 import { MINIGAMES, PACE } from '../data/minigames.js';
 import { Feedback, FEEDBACK_IMAGES, text } from './feedback.js';
 import { windows, scoreOf, mean, starsFor, tierFor } from './rating.js';
@@ -73,8 +74,8 @@ export class MinigameScene extends Phaser.Scene {
   constructor() { super('Minigame'); }
 
   init({ def, opts }) {
-    this.def = def;
     this.opts = opts || {};
+    this.def = vary(def, seeded(this.opts.seed ?? Math.random() * 2 ** 32));
     this.level = this.opts.level || def.level || 1;
     this.outcome = null;   // the scene is reused: a game closed early must not end with the last game's stars
   }
@@ -256,6 +257,7 @@ export class MinigameScene extends Phaser.Scene {
     if (this.tip) { bus.emit('tap'); this.closeTip(); return; }
     if (!this.mech || over.some((o) => this.buttons.includes(o))) return;
     this.touch = { x: p.x, y: p.y };
+    if (this.surprise.down(p)) return;
     this.fb.ripple(p);
     const hits = this.hits.length;
     this.mech.down?.(p);

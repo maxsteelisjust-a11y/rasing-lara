@@ -16,6 +16,8 @@ import { StageLara } from '../src/minigames/stageLara.js';
 import { FUN, SURPRISES, SNEEZE_BITS } from '../src/data/surprises.js';
 import { help } from '../src/systems/help.js';
 import { state } from '../src/core/state.js';
+import { vary, quickly } from '../src/minigames/vary.js';
+import { seeded } from '../src/core/random.js';
 
 const size = (id) => { const [g, n] = id.split('/'); assert.ok(manifest[g][n], `${id} exists`); return manifest[g][n]; };
 let checks = 0;
@@ -52,7 +54,19 @@ const games = { ...MINIGAMES, ...Object.fromEntries(Object.entries(PLAY_GAMES).f
 const inFace = (f, x, y, pad = 0) => f && ((x - f.x) / (f.rx + pad)) ** 2 + ((y - f.y) / (f.ry + pad)) ** 2 < 1;
 const circle = (c, r) => Array.from({ length: 90 }, (_, i) => ({ x: c.x + Math.cos((i / 45) * Math.PI) * r, y: c.y + Math.sin((i / 45) * Math.PI) * r }));
 
-for (const [id, def] of Object.entries(games)) {
+// Cooking, bath and brushing vary a little every time (minigames/vary.js): what holds for a game holds for each of its versions.
+const care = Object.entries(MINIGAMES).filter(([, d]) => d.fun), versions = care.flatMap(([id, d]) => Array.from({ length: 60 }, (_, n) => [`${id} (version ${n})`, vary(d, seeded(n * 7919 + 1))]));
+for (const [id, d] of care) {
+  const all = versions.filter(([v]) => v.startsWith(`${id} (`)).map(([, v]) => v), beats = (v) => v.steps.reduce((n, s) => n + (s.count || s.turns || s.paths?.length || 1), 0);
+  ok(new Set(all.map((v) => JSON.stringify(v.steps))).size > 40, `${id}: hardly ever the same twice`);
+  ok(Math.abs(all.reduce((n, v) => n + beats(v), 0) / all.length / beats(d) - 1) < 0.25, `${id}: about as long as before`);
+  ok(all.every((v) => v.steps.length === d.steps.length && d.steps.every((s) => v.steps.some((x) => x.title === s.title))), `${id}: every step is still there`);
+  ok(!d.swap || new Set(all.map((v) => v.steps.map((s) => s.title).join())).size > 1, `${id}: the steps come in another order`);
+  const short = vary(quickly(d), seeded(5)).steps;
+  ok(short.length === 1 && short[0]?.mechanic, `${id}: the short way is one step`);
+}
+assert.deepEqual(vary(MINIGAMES.train_dig, Math.random), MINIGAMES.train_dig, 'a lesson stays as it is');
+for (const [id, def] of [...Object.entries(games), ...versions]) {
   if (def.stage?.back) size(def.stage.back);
   if (def.dish) size(def.dish);
   if (def.fun) { ok(FUN[def.fun] && SNEEZE_BITS[def.fun], `${id}: its surprises exist`); for (const k of FUN[def.fun]) ok(def.steps.some((s) => (SURPRISES[k].after || SURPRISES[k].on).includes(s.mechanic)), `${id}: ${k} fits one of its steps`); }

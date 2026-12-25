@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 65;
+export const SAVE_VERSION = 66;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -69,6 +69,7 @@ export function freshState() {
     job: { on: false, got: [], day: 0, today: 0, turned: false, done: false }, // the Present Job at Christmas (systems/presentJob.js): hired, presents in the sack, the last job's game day and how many that day, counted, all home
     meetings: { done: [], again: [] },     // meeting events played (data/meetings.js, systems/meetings.js); again = ones to see once more (their visitor is already known)
     cooked: asMap(),                       // best stars per recipe: { pancakes: 3 }
+    threes: asMap(),                       // how often a recipe was cooked with three stars: from ECONOMY.quickFrom on there is a short way
     home: asMap(),                         // decor picks per room: { bedroom: { bed: 'den_rose', ... } }
     burrow: { n: 0, day: 0 },              // Mahito's hellos in his burrow (scenes/burrowDoor.js): how many, the last one's game day
     cosy: asMap(),                         // the cosy spots at home (systems/cosy.js): { sofa: { n: Daddy's taps, fading, day: the last one's game day } }

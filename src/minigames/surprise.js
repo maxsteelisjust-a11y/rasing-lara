@@ -2,6 +2,7 @@
 import { bus } from '../core/bus.js';
 import { SURPRISES, SURPRISE_CHANCE, FUN, SNEEZE_BITS } from '../data/surprises.js';
 import { popText } from './feedback.js';
+import { Passer, PASSERS, passerImages, mayCome } from './passer.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const BUBBLE_MS = 2600;      // how long the bubble stays on her nose
@@ -9,17 +10,18 @@ let last = null;             // not the same one twice in a row
 
 export class StageSurprise {
   /** The pictures a list of surprises needs. */
-  static images(fun) { const key = SNEEZE_BITS[fun]?.[0]; return key?.includes('/') ? [key] : []; }
+  static images(fun) { const key = SNEEZE_BITS[fun]?.[0]; return [...(key?.includes('/') ? [key] : []), ...(FUN[fun] || []).filter((k) => PASSERS.includes(k)).flatMap(passerImages)]; }
 
   /** want = a kind to play for sure (tests). */
   constructor(scene, fun, steps, want = null) {
     Object.assign(this, { scene, fun, kind: null });
     if (!scene.her || !FUN[fun] || (!want && Math.random() >= SURPRISE_CHANCE)) return;
-    const kind = want || pick(FUN[fun].filter((k) => k !== last)), s = SURPRISES[kind];
-    const fits = steps.map((step, i) => i).filter((i) => (s.after || s.on).includes(steps[i].mechanic) && !(s.never && steps[i][s.never]));
+    const kind = want || pick(FUN[fun].filter((k) => k !== last && mayCome(k))), s = SURPRISES[kind];
+    const fits = steps.map((step, i) => i).filter((i) => (s.after || s.on).includes(steps[i].mechanic) && !(s.never && steps[i][s.never]) && !(s.only && !steps[i][s.only]));
     if (!fits.length) return;
     last = kind;
     Object.assign(this, { kind, s, at: pick(fits) });
+    if (kind === 'stubborn') Object.assign(steps[this.at], { twice: Math.floor(Math.random() * steps[this.at].spots.length), stubborn: pick(s.words) });
   }
 
   word(x, y, list = this.s.words) {
@@ -33,7 +35,8 @@ export class StageSurprise {
   /** The step has begun. */
   begin(i) {
     this.i = i;
-    if (this.kind && this.s.when === 'during' && i === this.at) this.wait = 900 + Math.random() * 1100;
+    this.passer?.destroy(); this.passer = null;
+    if (this.kind && this.kind !== 'stubborn' && this.s.when === 'during' && i === this.at) this.wait = 900 + Math.random() * 1100;
   }
 
   update(dt) {
@@ -45,8 +48,12 @@ export class StageSurprise {
     if (this.kind === 'bubble' && this.t > BUBBLE_MS) this.pop();
   }
 
-  /** The bubble or the tuft comes to sit on her nose. */
+  /** A tap that was meant for what came along. */
+  down(p) { return !!this.passer?.down(p); }
+
+  /** The bubble or the tuft comes to sit on her nose; the others come in from the side. */
   land() {
+    if (PASSERS.includes(this.kind)) { this.passer = new Passer(this, this.kind); return; }
     const { scene: sc, kind } = this, n = sc.her.nose(), bubble = kind === 'bubble', o = this.nose = sc.add.image(n.x, n.y, bubble ? 'mg-bubble' : 'ui/mg_tangle_smooth').setDepth(6).setOrigin(0.5, bubble ? 0.72 : 0.6), s = (n.r * 2) / o.width;
     this.t = 0;
     if (bubble) sc.tweens.add({ targets: o.setScale(0.05).setTint(0xbfe3ff), scale: s * 1.7, duration: 1300, ease: 'Sine.easeOut' });
@@ -69,6 +76,7 @@ export class StageSurprise {
   end(i, spot) {
     this.wait = 0;
     if (this.kind === 'bubble') this.pop();
+    this.passer?.end();
     if (!this.kind || i !== this.at) return;
     const what = this.s.then || (this.s.when === 'after' && this.kind);
     if (what) this[what](spot);
@@ -99,5 +107,5 @@ export class StageSurprise {
 
   yawn() { const L = this.scene.her; L.act('yawn', 760); this.word(L.x, L.nose().y - 90); }
 
-  destroy() { this.nose?.destroy(); this.nose = null; }
+  destroy() { this.passer?.destroy(); this.passer = null; this.nose?.destroy(); this.nose = null; }
 }

@@ -8,6 +8,7 @@ import { FUN } from '../src/data/surprises.js';
 const args = process.argv.slice(2), part = args.find((a) => /^\d\/\d$/.test(a))?.split('/').map(Number), only = args.filter((a) => !a.includes('/')), PAGES = 2, PATIENCE = 60000;
 const jobs = Object.keys(MINIGAMES).filter((id) => !only.length || only.includes(id)).map((id, i) => ({ id, surprise: FUN[MINIGAMES[id].fun]?.[i % FUN[MINIGAMES[id].fun].length] || null }));
 if (!only.length) jobs.push(...['cook_pizza', 'cook_spaghetti', 'cook_pancakes', 'train_come'].map((id) => ({ id, fiddle: true })));
+if (!only.length) for (const [id, kinds] of Object.entries({ bath: FUN.bath, brush: FUN.brush })) for (const surprise of kinds) if (!jobs.some((j) => j.id === id && j.surprise === surprise)) jobs.push({ id, surprise });
 if (part) jobs.splice(0, jobs.length, ...jobs.filter((_, i) => i % part[1] === part[0] - 1));
 const bad = [];
 
@@ -21,6 +22,7 @@ const left = (g) => scene(g, "(sc) => ({ follow: sc.events.listenerCount('postup
 
 async function play(g, bot, { id, surprise = null, fiddle }) {
   const before = await left(g), t0 = Date.now();
+  await g.ev((home) => { window.__lara.state.visits.now = home ? { who: 'jax', v: 0 } : null; }, surprise === 'friend');     // somebody has to be there to put in a word
   await start(g, id, surprise);
   await g.page.waitForFunction(() => window.__lara.game.scene.getScene('Minigame')?.index >= 0 && window.__lara.game.scene.isActive('Minigame'), null, { timeout: 15000 });
   if (fiddle) {   // every step: begin it, start it again, skip it; the last time the scene is stopped in the middle

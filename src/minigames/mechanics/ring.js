@@ -5,6 +5,7 @@
 // picture it turns into after a good tap), at ([x, y] of the area) or, on the stage Lara, spot / spots (names in SPOTS, data/lara.js; a list = one ring on
 // each in turn), size (ring size when there is neither thing nor spot), fx (effect on a good tap), onLara: true = it is played on her.
 // act = what a good tap does with the thing: 'spin' (it flips over in the air, the usual), 'hop', 'serve' (a hop and steam), 'toss' (the pancake, food.js).
+// twice = the number of the place that takes two taps this time (surprise.js), stubborn = what is said then.
 // again: true = after imgDone a new one comes (the next egg); onto = the dish below that gets a copy of it (food.js Topping).
 import { bus } from '../../core/bus.js';
 import { rate } from '../rating.js';
@@ -37,13 +38,15 @@ export class Ring {
       if (!step.onLara) mg.her?.watch(this.places[0]);
     }
     this.places.forEach((c) => { c.R = c.r ? ringAround(c.r) : mg.area.s * (step.size ?? 0.15); });
+    this.turn = this.places.map((_, i) => i);                               // whose turn it is
+    if (step.twice != null) { this.turn.splice(step.twice, 0, step.twice); this.count++; }     // a stubborn one takes two taps
     this.g = sc.add.graphics().setDepth(7);
     this.aim();
   }
 
   /** Get ready for the next ring: its place and sizes. */
   aim() {
-    const { mg } = this, c = this.places[this.n % this.places.length];
+    const { mg } = this, c = this.places[this.turn[this.n % this.turn.length]];
     this.c = c;
     this.R = c.R;
     this.from = startSize(c, c.R, mg.window, mg.her?.head());
@@ -104,7 +107,8 @@ export class Ring {
     if (word) this.mg.note(word, this.under());
     if (tier !== 'almost') {
       const act = this.step.act;
-      if (thing && this.step.imgDone) {
+      if (this.step.twice === this.n - 1) { this.mg.note(this.step.stubborn, this.under()); sc.tweens.add({ targets: thing, angle: { from: -16, to: 16 }, duration: 70, yoyo: true, repeat: 2, onComplete: () => thing.setAngle(0) }); }
+      else if (thing && this.step.imgDone) {
         thing.setTexture(this.step.imgDone);
         if (this.step.again) { thing.setScale(c.size / Math.max(thing.width, thing.height)); this.used = this.n < this.count; }
         sc.tweens.add({ targets: thing, scale: thing.scale * (this.step.again ? 1.1 : 1.25), duration: 130, yoyo: true, ease: 'Quad.easeOut' });

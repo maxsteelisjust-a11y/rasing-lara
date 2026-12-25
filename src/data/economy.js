@@ -36,6 +36,7 @@ export const ECONOMY = {
 
   // Snacks are treats: they never fill hunger past this (meals from the kitchen fill her up).
   snackUpTo: 80,
+  quickFrom: 2,             // a dish cooked with three stars this often can also be cooked in one short step (systems/cooking.js)
 
   // Bowls are fillers (DESIGN §4.8): they lift hunger / thirst only up to `upTo`, then stay empty and refill
   // by themselves after `refillMins` game minutes (12 real minutes at normal speed). Free.

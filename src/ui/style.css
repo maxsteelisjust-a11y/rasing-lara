@@ -188,6 +188,8 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 .recipe b{font:700 14px Georgia,serif;display:block}
 .recipe .stars{display:block;font-style:normal;font-size:12px;color:var(--rose);margin:1px 0 3px}
 .recipe button.go{line-height:1.15;padding:7px 10px}
+.recipe .ways{display:flex;flex-direction:column;gap:5px}
+.recipe button.go.short{background:#fff;color:var(--rose);border:2px solid #f3c3da;padding:6px 8px;font-size:12.5px}
 .ings{display:flex;flex-wrap:wrap;gap:4px}
 .ing{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;background:#eaf6ec;color:#4f7a58;border-radius:10px;padding:1px 6px 1px 2px}
 .ing.miss{background:#ffe3ea;color:#a3304d}

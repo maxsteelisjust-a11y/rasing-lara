@@ -21,7 +21,8 @@
 //        background (ui/mg_bg_*), or bg = a plain colour.
 // What the food does meanwhile (looks only, src/minigames/food.js): ring act 'hop' | 'serve' | 'toss', again, onto · stir mix · hold raw, tin, boil, pours · trace cuts, chips, ink, raw ; each is explained at the top of its mechanic. dish (a whole game) = the finished dish that appears at the end.
 // flow: true = a lesson: it starts at once and ends quickly. tall: true = it plays in a world of its own in the tall window (src/minigames/lessons/); its one step only names the mechanic, all numbers are in data/lessons.js.
-// fun = which small surprises may happen now and then (data/surprises.js).
+// fun = which small surprises may happen now and then (data/surprises.js); such a game also varies a little every time (minigames/vary.js): swap = the steps that may change places.
+// quick = the one step of the short way (a dish he can cook in his sleep, systems/cooking.js); without it the last one.
 // Any step: pose = the stage Lara's pose during that step; onLara: true = Lara stays centre stage for it.
 // level: 1 = gentle windows; higher levels tighten them (RATING.tighten). Training plays at the skill's level.
 // grow (any step): { field: change per level above 1 }, e.g. { count: 0.5, ms: -60 } = one more ring every 2 levels, each 60 ms
@@ -51,6 +52,9 @@ export const RATING = {
 // runs into the next; end = ms after a step's last hit, endFlow = in a lesson. The windows for Perfect, Great and Good (RATING) are real time and stay.
 export const PACE = { ring: 0.8, ringFirst: 350, ringLeast: 850, hold: 0.85, between: 800, flow: 300, end: 470, endFlow: 300 };
 
+// How much a care game changes from one time to the next (minigames/vary.js): the ring's place [across, down] and the pink zone, each at most this far either way (shares of the area, of the gauge).
+export const VARY = { ring: [0.06, 0.03], zone: 0.05 };
+
 // Cooking games and the bakery's one touch share one stage: Lara watches from the corner, begging with her paw.
 export const COOK_STAGE = { lara: { pose: 'paw', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_kitchen' };
 
@@ -70,7 +74,7 @@ export const MINIGAMES = {
 
   // Cooking (kitchen stove, data/recipes.js).
   cook_pancakes: {
-    title: 'Puppy pancakes', icon: '🥞', level: 1, stage: COOK_STAGE, fun: 'cook', dish: 'items/dish_pancakes',
+    title: 'Puppy pancakes', icon: '🥞', level: 1, stage: COOK_STAGE, fun: 'cook', swap: [0, 1], dish: 'items/dish_pancakes',
     steps: [
       { mechanic: 'ring', title: 'Crack the egg', tip: 'Tap when the ring meets the egg', count: 2, ms: 1500, img: 'items/food_egg', imgDone: 'ui/cook_crack_egg', again: true, imgSize: 0.42, at: [0.5, 0.46] },
       { mechanic: 'hold', title: 'Pour the milk', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1600, zone: [0.6, 0.84], img: 'ui/cook_pour', size: 0.42, pours: [0.27, 0.58] },
@@ -90,7 +94,7 @@ export const MINIGAMES = {
     ],
   },
   cook_stew: {
-    title: 'Chicken carrot stew', icon: '🍲', level: 2, stage: COOK_STAGE, fun: 'cook',
+    title: 'Chicken carrot stew', icon: '🍲', level: 2, stage: COOK_STAGE, fun: 'cook', swap: [1, 2],
     steps: [
       { mechanic: 'trace', title: 'Chop the carrots', tip: 'Slice along each dotted line', img: 'ui/cook_chop', size: 0.72, chips: [0xffa24a, 0xe8792b],
         paths: [[[0.4, 0.46], [0.4, 0.74]], [[0.49, 0.46], [0.49, 0.74]], [[0.58, 0.46], [0.58, 0.74]]] },
@@ -115,7 +119,7 @@ export const MINIGAMES = {
 
   // The quests' recipes (docs/TOWN_PLAN.md §8): her favourites.
   cook_pizza: {
-    title: 'Moon pizza', icon: '🍕', level: 2, stage: COOK_STAGE, fun: 'cook',
+    title: 'Moon pizza', icon: '🍕', level: 2, stage: COOK_STAGE, fun: 'cook', quick: 2,
     steps: [
       { mechanic: 'stir', title: 'Knead the dough', tip: 'Round and round, nice and even', turns: 3, speed: [0.5, 1.4], img: 'ui/cook_bowl',
         mix: { from: 0xffffff, to: 0xf3d9a4, lumps: [0xffffff, 0xefdcb4, 0xffffff, 0xefdcb4] } },
@@ -127,7 +131,7 @@ export const MINIGAMES = {
     ],
   },
   cook_spaghetti: {
-    title: 'Spaghetti', icon: '🍝', level: 2, stage: COOK_STAGE, fun: 'cook',
+    title: 'Spaghetti', icon: '🍝', level: 2, stage: COOK_STAGE, fun: 'cook', swap: [0, 1],
     steps: [
       { mechanic: 'hold', title: 'Boil the noodles', tip: 'Hold to heat, let go before it bubbles over', count: 2, fillMs: 1500, zone: [0.6, 0.8], img: 'items/cooking_pot', size: 0.36, steam: true, boil: true },
       { mechanic: 'trace', title: 'Chop the tomatoes', tip: 'Slice along each dotted line', img: 'items/food_tomato', size: 0.62, cuts: true,
@@ -138,7 +142,7 @@ export const MINIGAMES = {
     ],
   },
   cook_ramen: {
-    title: 'Cosy ramen', icon: '🍜', level: 3, stage: COOK_STAGE, fun: 'cook',
+    title: 'Cosy ramen', icon: '🍜', level: 3, stage: COOK_STAGE, fun: 'cook', swap: [1, 2, 3],
     steps: [
       { mechanic: 'stir', title: 'Simmer the broth', tip: 'Slow and smooth', turns: 4, speed: [0.5, 1.3], img: 'ui/cook_bowl',
         mix: { from: 0xfdf0cf, to: 0xdf9738, lumps: [0xffd9a0, 0xffffff, 0xffd9a0] } },
@@ -152,7 +156,7 @@ export const MINIGAMES = {
 
   // Care (bathroom tub, Care button; data/care.js).
   bath: {
-    title: 'Bath time', icon: '🛁', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_bathroom' }, fun: 'bath',
+    title: 'Bath time', icon: '🛁', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_bathroom' }, fun: 'bath', swap: [2, 3],
     steps: [
       { mechanic: 'rub', title: 'Scrub', tip: 'Rub Lara all over to make bubbles', mode: 'add', look: 'foam', on: 'lara', goal: 0.85, secs: 18,
         keep: true, tool: 'items/bath_sponge' },
@@ -165,7 +169,7 @@ export const MINIGAMES = {
     ],
   },
   brush: {
-    title: 'Brushing', icon: '🪮', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_brushing' }, fun: 'brush',
+    title: 'Brushing', icon: '🪮', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_brushing' }, fun: 'brush', swap: [0, 1],
     steps: [
       { mechanic: 'trace', title: 'Brush her fur', tip: 'Brush down along each dotted line', onLara: true, tool: 'items/brush_rose', glint: 'brush_glint',
         paths: [[[0.315, 0.55], [0.275, 0.7]], [[0.725, 0.54], [0.755, 0.71]], [[0.33, 0.75], [0.25, 0.9]], [[0.5, 0.78], [0.52, 0.93]]] },

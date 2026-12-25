@@ -11,19 +11,25 @@ import { RECIPES } from '../data/recipes.js';
 import { FOODS } from '../data/food.js';
 import { canUse } from '../core/content.js';
 import { ECONOMY } from '../data/economy.js';
+import { MINIGAMES } from '../data/minigames.js';
+import { quickly } from '../minigames/vary.js';
 
 /** Does Daddy know this recipe? The quests' favourites are hidden until one teaches them. */
 export const knows = (id) => !RECIPES[id].learn || state.bag.recipes.includes(id);
 
-/** Cook a recipe whose ingredients are in the fridge. Returns false if they are not (or a game is running). */
-export function cook(id) {
+/** He has done it with three stars often enough: now there is a short way (one step, the same stars and rewards). */
+export const knowsQuick = (id) => (state.threes[id] || 0) >= ECONOMY.quickFrom;
+
+/** Cook a recipe whose ingredients are in the fridge; quick = the short way. Returns false if they are not (or a game is running). */
+export function cook(id, quick = false) {
   const r = RECIPES[id];
   if (!r || !knows(id) || !fridge.take(r.needs)) return false;
-  const started = play(r.game, {
+  const started = play(quick && knowsQuick(id) ? quickly(MINIGAMES[r.game]) : r.game, {
     first: '🍖 Tummy full!', gain: r.gain,
     onFinish: (stars) => {
       needs.add('hunger', 100);
       state.cooked[id] = Math.max(state.cooked[id] || 0, stars);
+      if (stars === 3) state.threes[id] = (state.threes[id] || 0) + 1;
       bus.emit('cook:end', id);
       bus.emit('lara:eat', { meal: id, say: r.say });
     },

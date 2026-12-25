@@ -10,7 +10,7 @@ import { RECIPES } from '../data/recipes.js';
 import { MINIGAMES } from '../data/minigames.js';
 import { fridge } from '../systems/fridge.js';
 import { wallet } from '../systems/wallet.js';
-import { cook, give, knows } from '../systems/cooking.js';
+import { cook, give, knows, knowsQuick } from '../systems/cooking.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 
@@ -90,7 +90,7 @@ export function openFoodMenu() {
         const r = RECIPES[b.dataset.cook], miss = fridge.missing(r.needs);
         if (Object.keys(miss).length && !fridge.buy(miss)) { toast('Not enough coins yet 🪙', 1800); return; }
         close();
-        setTimeout(() => { if (!cook(b.dataset.cook)) toast('The kitchen is busy, try again ✨'); }, 320);
+        setTimeout(() => { if (!cook(b.dataset.cook, b.dataset.quick === '1')) toast('The kitchen is busy, try again ✨'); }, 320);
       });
     },
   });
@@ -106,5 +106,5 @@ function recipeHtml(id) {
       : `<button class="go" disabled>Need ${cost - wallet.coins()} 🪙</button>`;
   return `<div class="recipe"><img src="${url(r.img)}" alt="">
     <div><b>${r.name}</b><i class="stars">${'★'.repeat(best)}${'☆'.repeat(3 - best)} · ${steps} steps</i><span class="ings">${chips}</span></div>
-    ${btn.replace('ID', id)}</div>`;
+    <span class="ways">${btn.replace('ID', id)}${knowsQuick(id) && wallet.can(cost) ? `<button class="go short" data-cook="${id}" data-quick="1">Quick ⚡</button>` : ''}</span></div>`;
 }

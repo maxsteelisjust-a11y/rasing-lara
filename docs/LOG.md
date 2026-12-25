@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 25 Dec 2026 · Claude · P5 part 4: cooking, bath and brushing, not the same twice
+Did: every time a little different (`minigames/vary.js`): one ring, try, circle or slice more or less, the ring a bit to the side, the pink zone a bit higher or lower, tangles and strokes in another order, and steps that may change places do (egg or milk first, tangles or strokes first, shake or towel first). Speed, windows, stars and rewards are the same, on average as long as before.
+Now and then something comes along (`minigames/passer.js`, a bit more than every second game, never the same twice running): Odin sits in the corner and begs, whoever is visiting puts in a word they already had, an egg rolls away (tap it, or Lara stops it with her nose), the rubber duck floats by (a tap squeaks), one tangle is stubborn and takes two taps. Always at the edge, behind rings and gauges.
+A dish done with three stars twice gets a second button "Quick ⚡": only its finishing step, same stars and rewards. Save version 66; a dish that has three stars already counts as done once.
+Tested: test_minigames (60 versions of each care game keep every rule of the rings and lines), the games by taps with every visitor, looked at once at 360, quick pancakes by taps, old saves, closing in the middle of cooking and a bath, content check.
+Open: part 5 (big and small rewards) and the checks at the end of P5, then C0b.
+
 ## 25 Dec 2026 · Claude · P5 part 3: caring stays cosy
 Did: her needs go down a third slower while the day's main thing is still to come and **stand still in a scene, talk, page, visit, shift, battle or lesson** (`systems/needsPace.js`; what she gains stays). She asks **once**, sweetly, then only the picture by her head shows it until Daddy has looked after it. No more "almost empty!" message; the Diary has one soft line per need and day ("Lara's tummy rumbled a little."). Too sleepy for a lesson, a show or a shift: the message has a Go to her bed, and the lesson's end offers "To her bed 💤" instead of "Again".
 Tested: test_needs (new, in the browser: 5.0 an hour, 3.3 with the main thing open, 0 in scenes; one ask), test_lesson, test_days (the paper players use the same pace), test_reopen beat. The whole suite of the P4 state (p6a): all passed but test_duel (mended above), test_reopen "beat" (the test itself made an impossible save, mended) and test_circus_play story1 (passes alone).

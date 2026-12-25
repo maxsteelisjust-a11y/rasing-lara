@@ -456,4 +456,10 @@ export const MIGRATIONS = {
     d.version = 65;
     return d;
   },
+  // v65 -> v66: a dish done with three stars twice can be cooked in one short step: a dish that has its three stars has done it once
+  65: (d) => {
+    d.threes = Object.fromEntries(Object.entries(d.cooked || {}).filter(([, stars]) => stars === 3).map(([id]) => [id, 1]));
+    d.version = 66;
+    return d;
+  },
 };
