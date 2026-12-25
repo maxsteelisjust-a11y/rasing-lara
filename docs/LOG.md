@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · The voices are their own job now
+Did: `tools/voice_script.mjs` writes every friend's lines as a script (docs/voices/script/, 2,417 codes) and puts new words back without touching anything else; tried with good and bad lines, quests stay whole. docs/voices/README.md = the guide for Astra. The board: P1 without lines, V = the voices, P2 = they go in. No game code changed.
+
 ## 2026-12-25 · Claude · B4: Lara's softer voice
 Did: the ten softer sounds are in (happy, want, sleep with three takes each, and curious), same names, same numbers in the table. Sniffing and eating are silent now, also on a trail and when Odin eats; lapping water stays silent as well.
 Tested: `test_sound`, content check.

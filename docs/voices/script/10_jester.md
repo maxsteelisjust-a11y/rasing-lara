@@ -1,0 +1,240 @@
+# The Jester: every line, in the order Daddy meets them
+_Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines go into docs/voices/new/ (see docs/voices/README.md). 🔒 = only to understand it, can’t be changed._
+
+## Every day at the circus
+
+### Hello
+- `JES001` You’re late. I hadn’t started. Obviously.
+- `JES002` Ah. My little act. And the one who carries things.
+- `JES003` [happy] Smile. That wasn’t a request.
+- `JES004` Don’t wander off. I’d find you. It would be embarrassing.
+- `JES005` You again. Good. I’d only have sent someone.
+- `JES006` Little act. Handler. In that order.
+- `JES007` I heard paws. I didn’t look up. I’m looking up now.
+
+### Chat
+- `JES008` My circus. My rules. My dog, if you’re careless.
+- `JES009` Applause is free. So is the exit.
+- `JES010` I don’t get nervous. I give nervous.
+- `JES011` I gave everyone here their job. Nobody has complained twice.
+- `JES012` I speak nine languages. ‘No’ is my favourite in all of them.
+- `JES013` I tell the stories here. The boring parts were your idea.
+- `JES014` I don’t make mistakes. I make rehearsals.
+- `JES015` Boat trips. I like boat trips.
+- `JES016` [annoyed] Tell anyone and you’ll swim.
+- `JES017` I know ‘sit’ in nine languages. She ignored all nine.
+- `JES018` The moon works for me. Nobody has told it yet.
+
+### petted
+- `JES019` [annoyed] Do not pet the ringmaster.
+- `JES020` [annoyed] Hands off. …Paws are under review.
+- `JES021` She may. You may not. It’s a dog matter.
+- `JES022` [surprised] That was a pat. I’m choosing to forget it.
+- `JES023` [annoyed] Handler. That hand has a budget. You’ve spent it.
+- `JES024` [surprised] The hat has bells. The bells told on you.
+
+### money
+- `JES025` Who bought eleven balloons? I know who.
+- `JES026` [happy] I want him to say it.
+- `JES027` The moon is not in the budget. The lantern is. Barely.
+- `JES028` Popcorn is an expense. Joy is an expense. Next.
+- `JES029` I counted it twice. It didn’t grow. Rude.
+- `JES030` Forty coins for glitter.
+- `JES031` [annoyed] I found it. All of it. In my hat.
+
+### morning
+- `JES032` [annoyed] Forty-one, forty-two… Speak and I start again.
+- `JES033` Lara may stay. She can’t count. I checked.
+- `JES034` We are rich in applause. That’s the bad news.
+- `JES035` Shh. The coins are nervous before noon.
+
+### The puppet staff speaks
+- `JES036` [staff] He practises that smile. Every morning. For an hour.
+- `JES037` [staff] You smell.
+- `JES038` I said nothing.
+- `JES039` [staff] He likes the dog! He likes the dog!
+- `JES040` [annoyed] Quiet. You’re wood.
+- `JES041` [staff] Your hair, handler. Was it a dare?
+- `JES042` [staff] He bought a cookbook. He burned water.
+- `JES043` [annoyed] It was a difficult water.
+- `JES044` [staff] He talks to me when you’re gone!
+- `JES045` [annoyed] I talk near you.
+- `JES046` [staff] He named a star after the dog!
+- `JES047` I named it Star Four. Coincidence.
+
+### Before a show
+- `JES048` Break a leg. Not mine.
+- `JES049` Impress me. Others have tried.
+- `JES050` Tail up. Chin up. Standards up.
+- `JES051` [happy] If you fall, fall magnificently.
+- `JES052` The house is full. Or she is. Same applause.
+- `JES053` Lights. Silence. That was for you, handler.
+- `JES054` No pressure, little act. That’s a lie. Lots. Go.
+
+### won
+- `JES055` [happy] Adequate. *claps for a full minute*
+- `JES056` [happy] I knew. I always know. Well done.
+- `JES057` Again. I wasn’t moved. Again.
+- `JES058` [happy] Fine. She’s better than the last three.
+- `JES059` They were human.
+- `JES060` [laugh] That’s my… that’s the act. Obviously.
+- `JES061` [happy] Somebody write that down. No. Carve it.
+
+### lost
+- `JES062` You lost. Beautifully. Never do it again.
+- `JES063` The judge blinked. I’ll have a word with his eyelids.
+- `JES064` Bad night. Good dog. Next.
+- `JES065` I’ve seen worse. I’ve hired worse.
+- `JES066` [happy] Everybody falls. Few look that good doing it.
+- `JES067` Second tonight. First tomorrow. I’ve seen the schedule.
+
+### puppetBefore
+- `JES068` I tell it better. Go on, though.
+- `JES069` If I’m in it, make me taller.
+- `JES070` One seat, I hear. I brought my own.
+
+### puppetAfter
+- `JES071` [annoyed] I’m taller than that.
+- `JES072` The goose was miscast. The rest was… fine.
+- `JES073` I didn’t laugh. That was the tent.
+
+### sweet
+- `JES074` [surprised] She sat on my foot. Nobody move.
+- `JES075` [annoyed] Stop licking the ringmaster. …I didn’t say now.
+- `JES076` She isn’t afraid of me. How damn irritating.
+- `JES077` I don’t have favourites. *looks at Lara*
+- `JES078` [annoyed] Shut up.
+- `JES079` [surprised] One paw. On the good coat. …Leave it.
+- `JES080` [happy] Warm little thing. That’s a complaint.
+
+### needs
+- `JES081` Mud. On my stage. Bold choice. _(if: dirty)_
+- `JES082` [happy] Asleep in the front row. Best review all year. _(if: sleepy)_
+- `JES083` Feed the act, handler. She’s eyeing the clown. _(if: hungry)_
+- `JES084` That coat had a colour yesterday. Find it. _(if: dirty)_
+- `JES085` She yawned at me. Nobody yawns at me. Bed. _(if: sleepy)_
+- `JES086` Her stomach growled. Nicely timed. Now feed it. _(if: hungry)_
+
+### About the others
+- `JES087` They’re all idiots. Mine, though.
+- `JES088` My clown doesn’t talk at work. My rule.
+- `JES089` [happy] He’s worth hearing. That’s why.
+- `JES090` The Ticket Master runs this place. I run him.
+- `JES091` He lets me.
+- `JES092` My clown practised one bow for a week. It shows.
+- `JES093` The nervous one counts the exits.
+- `JES094` I had one more built. Don’t tell her. _(met: pomni)_
+- `JES095` The rabbit steals. Badly. I let him think he’s good. _(met: jax)_
+
+### Goodbye
+- `JES096` Dismissed. Come back. That’s also an order.
+- `JES097` The tent gets quiet. I prefer it. *doesn’t*
+- `JES098` Go home. Eat. Sleep. Rehearse being small.
+- `JES099` Mind the last step. She’s expensive. …I checked.
+
+### Chat after the story “One little star”
+- `JES100` [happy] My clowns, plural.
+- `JES101` [laugh] He bowed first. I won.
+- `JES102` She has a poster. I have a bill for a poster.
+- `JES103` [happy] Come in. Sit. I kept… the floor. For her.
+- `JES104` Eight words he said. He’s been insufferable since. So have I.
+- `JES105` [staff] He tucks me in now!
+- `JES106` [annoyed] It gets cold.
+- `JES107` Rehearsal at nine. Both of them. Wear the good hat.
+- `JES108` [happy] I turned my back for a minute. Best minute all year.
+- `JES109` [staff] He told you himself! Brave clown!
+- `JES110` He did. I pretended to be angry. For nothing. _(if: told)_
+- `JES111` Found in a blanket. Sure. I never asked again. _(if: found)_
+- `JES112` The headline and her clown.
+- `JES113` [annoyed] I had the sign repainted. Twice. He cried on it.
+- `JES114` Two on one poster. Half the paper. I’m a genius.
+
+### Host of the circus acts and the Card Cup
+- _start:_
+- `JES115` Okay. Balls. Round ones. We’ve got this. Do we?
+- `JES116` I throw, you boop. Simple. Why is it never simple?
+- `JES117` You’re here. Good. Then I can do this. Probably.
+- _good:_
+- `JES118` You booped it! With your FACE!
+- `JES119` Good nose! Best nose! Keep the nose there!
+- `JES120` How are you so calm? Teach me. Later. BALL!
+- `JES121` That’s one! I’m not crying! You’re crying!
+- _miss:_
+- `JES122` It’s fine! The floor’s part of the act now!
+- `JES123` My fault! I blinked. I’m never blinking again.
+- `JES124` Nobody saw. Keep smiling. Why am I still smiling?
+- `JES125` You’re okay! I’m okay! Is anyone okay?!
+- _fast:_
+- `JES126` Why are they faster?! I’m not doing that!
+- `JES127` Shit, shit, sh… sorry, Lara! BALL!
+- `JES128` Is the music speeding up? THERE’S NO MUSIC!
+- _odd:_
+- `JES129` That’s not a ball. WHO GAVE ME THAT?!
+- `JES130` It looked at me! Boop it! BOOP IT!
+- _end1:_
+- `JES131` Gravity hates me personally. You were perfect, though.
+- `JES132` The floor caught most of them. Such a supportive floor.
+- _end2:_
+- `JES133` We dropped some and survived. That’s a standing ovation.
+- `JES134` That was good! I only left my body twice.
+- _end3:_
+- `JES135` We did it! They clapped! Are they real? Who cares!
+- `JES136` Every ball! I’m only shaking because I’m happy. I think.
+- _start:_
+- `JES137` Three hats, one biscuit. Eyes open, fluffball.
+- `JES138` No tricks tonight. Scout’s honour. I was never a scout.
+- `JES139` You again? Good. Pomni just screams at the hats.
+- _go:_
+- `JES140` Round and round. Dizzy yet? Good.
+- `JES141` Follow the hat. Or my gorgeous face. Your call.
+- `JES142` Watch closely. Or don’t. I win either way.
+- _fake:_
+- `JES143` Psych.
+- `JES144` Ooh, almost swapped. Almost.
+- _sneak:_
+- `JES145` What? Biscuits jump. It’s science.
+- `JES146` You saw nothing. Blink twice if you saw nothing.
+- _duck:_
+- `JES147` Look, a duck! Look at the damn duck!
+- `JES148` Wow. A flying duck. Ignore the hats.
+- _point:_
+- `JES149` It’s that one. Trust me. Everybody trusts me.
+- `JES150` That hat. Would this face lie to you?
+- _pick:_
+- `JES151` Go on. Use the nose.
+- `JES152` Tick tock, fluffball. No pressure. Some pressure.
+- _right:_
+- `JES153` Lucky sniff. Do it again, I dare you.
+- `JES154` Your nose is cheating. I respect that.
+- `JES155` Huh. Clever fluffball. Don’t let it go to your ears.
+- _wrong:_
+- `JES156` Wrong hat. …Fine, eat it anyway. Shut up.
+- `JES157` Nope! God, I love this job. Here. Biscuit.
+- `JES158` So wrong. So fluffy. Take the damn biscuit.
+- _end1:_
+- `JES159` Robbed by a rabbit. Don’t worry, it’s a big club.
+- `JES160` You lost, but cutely. I hate that it works.
+- _end2:_
+- `JES161` Not bad, fluffball. I went easy. I didn’t. Shut up.
+- `JES162` You keep coming back for this. …Good. I mean, whatever.
+- _end3:_
+- `JES163` Every hat? Disgusting. Same time tomorrow?
+- `JES164` You beat me. Tell anyone and I’ll deny everything.
+- _open:_
+- `JES165` *shuffles cards nobody can see, fans them, bows deeply* 🃏
+- `JES166` *dusts off the smallest stage, offers you the best chair* 🎪
+- `JES167` *rolls a drum on his own hat* 🥁 ✨
+- _next:_
+- `JES168` *holds up a paper number, upside down, then turns it* ✨
+- `JES169` *bows to you, bows to the other corner, steps back* 🎩
+- _win:_
+- `JES170` *throws confetti he cut out himself* 🎉
+- `JES171` *claps without a sound, very fast* 👏
+- `JES172` *draws a big star in the air, right over you* ⭐
+- _lose:_
+- `JES173` *gives you his handkerchief, then a coin from your ear* 🪙
+- `JES174` *bows lower to you than to the winner* ♥
+- `JES175` *mimes tomorrow: a sun, coming up again* ☀️
+- _champion:_
+- `JES176` *kneels, holds the trophy up to you with both hands* 🏆 ♥
+- `JES177` *writes LARA in the air, underlines it twice* 🏆 ✨

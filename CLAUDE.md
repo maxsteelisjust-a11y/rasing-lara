@@ -121,6 +121,7 @@ docs/MINIGAMES.md     minigame engine, mechanics, rating, feedback kit (read bef
 docs/CARDS.md         the card game: cards, rarity, duel rules, odds, art list (read before any card work)
 docs/TOWN_PLAN.md     town, bakery, shops: rules, numbers, art batches, build steps T1–T5
 docs/CHARACTERS.md    the visitors (seven plus the Grinch and Max): personality, likes, never-lists, heart ladders; docs/VOICES.md = line standard (read before ANY visitor text)
+docs/voices/         the lines as a script for Astra, and her new ones: leave it alone until board step P2 (tools/voice_script.mjs = makes the script, puts words back and nothing else)
 docs/director/       private planning notes for the Claude chat. Code, Astra and other helpers: skip this folder
 docs/TEAM.md          how helpers work together; docs/BOARD.md the to-do list in order (finished: docs/BOARD_HISTORY.md, look-up only), docs/LOG.md diary, docs/IDEAS.md ideas
 ART_GUIDE.md          look, palette, character-vs-world rule, how new art is made and processed
