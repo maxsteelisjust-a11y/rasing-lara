@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · Plan for step P3
+Did: the owner's wishes of this afternoon as a plan with numbers, docs/POLISH_PLAN.md. Measured for it: an ordinary player who makes mistakes wins 92 / 52 / 30 / 36% of the four battle steps (decent player: 97 / 69 / 44 / 49). P1 is ticked, its two weeks by taps belong to C0b. No game code changed.
+Tested: battles on paper, the five lessons looked at at 360x820.
+Art needed: none
+
 ## 2026-12-25 · Claude · What the long games found, and the owner's next wishes
 Did: **Dog show:** the button of the round before stayed alive for a blink; whoever tapped quickly played a round twice, and then neither the prize nor the coins came. Each round counts once now. **Her wishes:** "So sleepy…" came up to seven times on one evening. She tells a wish once, then again after a minute and a half at the earliest, in other words; the little picture by her head stays.
 The robot no longer tries to shop in a town that is shut or to visit a friend behind a closed door. Three newer screens (keepsake shelf, long sleep, end of a lesson) are in the screen test.
