@@ -72,7 +72,7 @@ export class Passer {
   /** A tap on the egg or the duck. True = it was for them. */
   down(p) {
     const { img, kind, sc } = this;
-    if (this.done || !['egg', 'duck'].includes(kind) || Math.hypot(p.x - img.x, p.y - img.y) > REACH) return false;
+    if (!img || this.done || !['egg', 'duck'].includes(kind) || Math.hypot(p.x - img.x, p.y - img.y) > REACH) return false;
     this.done = true;
     bus.emit('minigame:sound', 'pop');
     sc.fb.mark('good', img);

@@ -151,7 +151,7 @@ export const PLAY = {
     const her = L(t);
     t.with = true;
     /** At her side, on the one he is on if there is room; something in the way there = null, never in front of her. */
-    const byHer = () => { const dx = her.x < t.fig.x ? 105 : -105; return [dx, -dx].map((d) => beside(t, { x: her.x, y: her.y - 6 }, d)).find((p) => Math.abs(p.y - her.y) < 30 && Math.abs(p.x - her.x) > 90); };
+    const byHer = () => { const dx = her.x < t.fig.x ? 105 : -105; return [dx, -dx].map((d) => beside(t, { x: her.x, y: her.y - 6 }, d)).find((p) => p.y <= her.y && her.y - p.y < 30 && Math.abs(p.x - her.x) > 90); };
     for (let i = 0; i < 2; i++) {
       const to = t.room.randomPoint(), ends = t.lara([{ walk: to }]);
       for (let k = 0; k < 30 && t.room.brain.goal; k++) {
@@ -159,9 +159,9 @@ export const PLAY = {
         if (p && far(p, t.fig) > 40) await Promise.race([t.walk([p.x, p.y], 'walk', 1.15), t.wait(500)]); else await t.wait(200);
       }
       const p = byHer();
-      await t.walk(p ? [p.x, p.y] : t.spot('sit', { near: [her.x, her.y], from: 110 }), 'walk', 1.15);
+      if (p) await t.walk([p.x, p.y], 'walk', 1.15);
       t.fig.halt(); t.fig.show('sit');
-      if (!await ends) return;
+      if (!await ends || !byHer()) return;      // no room beside her here: another time
       if (!await t.lara([{ pose: 'look', ms: 1200, say: i ? null : LARA.shadow, call: () => her.face(t.fig.x - her.x) }])) return;
     }
     t.fig.show('tilt'); t.sign('❓');

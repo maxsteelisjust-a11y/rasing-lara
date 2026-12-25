@@ -10,7 +10,7 @@ const HOURS = { eyes_on_you: 15.5, eyes_shut: 15.5, two_directors: 13.2, perfect
 const go = async (g, place) => { await g.ev(async (p) => { (await import('/src/core/scenes.js')).scenes.go(p); }, place); await g.settled(place); };
 const until = (g, what, fn, arg = null, ms = 30000) => g.page.waitForFunction(fn, arg, { timeout: ms, polling: 60 }).catch(async () => { if (process.env.SHOTS) await g.page.screenshot({ path: `${process.env.SHOTS}/stuck_${width}.png` }); assert.fail(`${width}: never ${what}`); });
 /** What must not move: everything in the save but the clock, Lara, her needs, the diary and the scenes' own page. */
-const treasure = (g) => g.ev(() => { const { daddy, friends, cards, bag, unlocked, skills, meetings, stories } = window.__lara.state; return JSON.stringify([daddy.coins, Object.entries(friends).map(([k, f]) => [k, f.points, f.quest, f.questOn]), cards.owned, bag, unlocked, skills, meetings, stories]); });
+const treasure = (g) => g.ev(() => { const { daddy, friends, cards, bag, unlocked, skills, meetings, stories } = window.__lara.state; return JSON.stringify([daddy.coins, Object.entries(friends).map(([k, f]) => [k, f.points, f.quest, f.questOn]), cards.owned, bag, unlocked, skills, meetings, stories.seen]); });
 
 /** A finger on something that is there right now (no waiting for it to stand still: on a busy computer that takes longer than the tap). */
 const poke = async (g, sel) => { const p = await g.ev((q) => { const e = document.querySelector(q), r = e?.getBoundingClientRect(); return r?.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; }, sel); if (p) await g.page.mouse.click(...p); };
@@ -42,6 +42,7 @@ async function run(ids) {
       Object.assign(state.clock, { day, minutes });
       state.stories = { day: 0, seen: Object.keys(BIG_SCENES) }; state.cross = { day: 0, seen: all.filter((y) => y !== x), heard: {} };
       state.burrow = { n: 1, day }; Object.assign(state.circus.story, { n: 4, part: 0, day: 1 }); state.circus.moment.day = day; state.puppets.day = day; state.visits.day = day; state.settings.hints = false;
+      Object.assign(state.chapter, { day, key: null, done: 'talk:none' });     // the day's own main thing is over: it would go first
       for (const y of ['movie', 'picnic']) state.events[y] = { day, count: 1, told: true };
       for (const [y, f] of Object.entries(state.friends)) { f.quest = VISITORS[y].quests.length; f.questOn = false; f.count = 0; }
       state.friends[who].quest = 0;   // one of them has a "!" for her
