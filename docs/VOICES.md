@@ -12,10 +12,9 @@ One rule: **each visitor must sound like themselves, in as many words as the mom
   - Mix them: never three lines of the same length and rhythm in a row in one pool. Don't stretch a good short line, don't squeeze a good long one. The only fixed limit is the screen: a bubble holds about 35 words; more than that is two bubbles.
 - **In character first.** Owner decision (20 Dec 2026): they stay rude, smug and sharp like their originals. Jax insults, Gojo calls
   Lara weak, Vox looks down on everyone, Mahito pokes and pranks, SMG4 snarks, Pierrot clings. The warmth sits underneath and grows with
-  hearts. **Owner confirmed (22 Dec 2026): swearing, crude humour and jealousy are approved.** The game is light, crude and funny with a mature but cute theme: a swear is a punchline, used where it lands, not every line.
-  **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, swearing is fine where it fits the
-  character (damn, hell, shit, ass; Jax, Gojo, SMG4, Vox and the Grinch most, Pomni only when panicking, Pierrot never), never every line and never
-  cruelly at Lara; no slurs. **Tone stays nice overall:** at least a third of any pool shows they enjoy her company, in their own way (rude is fine, sweet is not needed before about 6 hearts). Full rule in CHARACTERS.md golden rule 2.
+  hearts. **Owner confirmed (22 Dec 2026): swearing, crude humour and jealousy are approved.** The game is light, crude and funny with a mature but cute theme: swearing follows the original character (CHARACTERS.md, "Their part in the story").
+  **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, swearing never cruelly
+  at Lara; no slurs. **Tone stays nice overall:** at least a third of any pool shows they enjoy her company, in their own way (rude is fine, sweet is not needed before about 6 hearts). Full rule in CHARACTERS.md golden rule 2.
 - **Don't soften them (owner 22 Dec 2026).** Villains and rivals keep their bite; kindness is earned over hearts. In battle banter
   there is no minimum share of kind lines. The hard lines above still hold.
 - **Lara is the audience.** Lines talk to her, name her, use a pet name, and mention what is around (the room, her
@@ -56,6 +55,7 @@ A talk is a small, real conversation. Afterwards Daddy knows something about thi
 - **SMG4** lives in internet logic: the disaster is always bigger and stranger than Mario eating something.
 - **Gojo** hides loneliness completely until his 8 heart scene. He is cleverer than he looks and enjoys that you forget it.
 - **The Grinch** really hates noise, cheer and joining in. It is not all a sad story. Max is never embarrassed about being happy.
+- **They play a part.** Before writing for anybody read "Their part in the story" in CHARACTERS.md: what they want from Lara, their chapters by hearts, how they swear.
 - **Test:** take away the picture, the name and the pet name. Is it still clear who is talking?
 
 **Written and ready to use** (H = from how many hearts; [mood] as always; Pierrot: *mime* and his few words)

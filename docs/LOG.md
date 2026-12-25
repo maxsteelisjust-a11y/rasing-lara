@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · Everybody has a part
+Did: CHARACTERS.md "Their part in the story": one thread, a part for each of the eleven, five questions for every line, swearing by original character. PLAYTEST_1 5c: each friend read through as one story. No game code changed.
+
 ## 2026-12-25 · Claude (director chat) · Line length
 Did: the owner left line length to us. No more 12 word rule and no fixed numbers: length follows the moment (VOICES.md, CHARACTERS.md, PLAYTEST_1 5a). Code takes the rule out of the checker in P1. No game code changed.
 

@@ -16,8 +16,7 @@ friendship hearts (DESIGN §7). A line or scene that breaks the "Canon core" is 
    with hearts. **Overall tone stays nice (owner, 20 Dec):** the game is cosy, so in every line pool at least a third of the lines
    show they enjoy her company, in their own way (sweet is not needed before about 6 hearts), rude lines are funny not bitter, and they all end up loving Lara. **Hard lines that stay (the only dial we do not turn):** nothing sexual;
    nobody really hurts, abandons or is cruel to Lara or any animal (the mean words are playful, she always ends up safe and
-   wanted); no gore, torture or graphic violence; no self-harm or suicide; swearing is **allowed where it fits the character** ("damn", "hell", "shit", "ass", "pain in the ass";
-   an occasional stronger word from Jax, Gojo, SMG4, Vox or the Grinch is fine) but **never every line, never at Lara cruelly, and no slurs**; Pierrot never speaks swearing, Pomni only in panic, Mahito rarely; nothing taken from the explicit parts of an 18+ original. If a line is rude, it should still
+   wanted); no gore, torture or graphic violence; no self-harm or suicide; swearing is **part of the character where it is in the original** (who and how: "Their part in the story"), never at Lara cruelly, and no slurs; nothing taken from the explicit parts of an 18+ original. If a line is rude, it should still
    be a *joke the character would make*, not cruelty for its own sake.
 3. **They are all drawn to Lara.** A small, warm, uncritical puppy is exactly what each of them is missing.
 4. **Each has a flaw that softens.** The heart ladder is that flaw slowly easing because of Lara.
@@ -25,6 +24,40 @@ friendship hearts (DESIGN §7). A line or scene that breaks the "Canon core" is 
 6. **No spoilers or plot of the originals** (no deaths, villain arcs, endings). Only personality.
 
 ---
+
+## Their part in the story (owner, 25 Dec 2026: this wins over older lines below where they disagree)
+Raising Lara is a story you play. "Infuse their original character into the game, give them a role, everything has to make sense, they must play their part."
+
+**The thread:** everybody wants to make something out of Lara. She stays Lara, and that is what gets to them. Daddy is the one who only wants her to grow up happy. Nobody says this out loud in the game; it shows in what each of them wants, how they go about it, and what they get instead.
+
+| Who | Their part | Wants to make her | Goes about it like the original | Gets instead | Pushes against |
+|---|---|---|---|---|---|
+| **Gojo** | the teacher | the strongest student ever, his proof | shows off, cheats, explains nothing, is annoyingly right | somebody who isn't impressed and stays anyway | Mahito (one eye on him), Vox (the spotlight) |
+| **Mahito** | the trickster | a new shape, any shape | asks what nobody asks, tries it out on things, giggles | the one thing he likes better not knowing the end of | Gojo; scares Pomni; plots with Jax |
+| **Vox** | the boss of the airwaves | a star he owns a share of | charms, sells, controls, glitches when it slips | one viewer he can't buy | SMG4 (whose star is she?), anything with *radio* |
+| **Pierrot** | the devoted one | his, only his | turns up, stares, gives, hoards, is jealous | she leaves, and comes back, every time | whoever stands next to her |
+| **Pomni** | the one who wants out | a way out, with that nose | checks every wall, panics, jokes about it, tries again | a reason to come back from the search | Jax; Vox's noise |
+| **Jax** | the troublemaker | an accomplice, or at least an audience | sets it up, watches it go wrong, never explains himself | somebody who sits down next to him without asking | Pomni, the Grinch (who is meaner?), every rule there is |
+| **SMG4** | the director | an actor who hits her mark once | plans a normal video; it isn't | his best footage, all of it by accident | Vox, and Mario, always |
+| **The Grinch** | the neighbour who complains | a quiet accomplice | schemes, loathes, overacts | company he didn't schedule | noise, joy, everybody |
+| **Max** | the one who knows better | a friend his own size | fetches, fixes, sighs, is happy | exactly that | nothing. He's a dog |
+| **The Jester** | the ringmaster | his headline act | gives everyone a role, stays a step ahead | the one act he can't direct | Pierrot's silence, loudness in others |
+| **The Ticket Master** | the keeper of the rules | an entry in the right column | counts, notes, stamps | an exception, properly filed | glitter, the goose, the Jester's sums |
+
+**How to use it, for every quest, scene, chat and visit:**
+1. *What do they want from her right now?* It follows from their part. A quest is something **they** would really ask for, for **their** reason ("dig two spots" is a lesson for Gojo, an exit for Pomni, a prop for SMG4).
+2. *Would they do it this way in their own show?* If not, change the way, not the character.
+3. *Does it know what already happened?* They remember the meeting, her last quest, their place in town, each other. Nobody meets her twice, nobody knows what they can't know.
+4. *Does it move something?* The hearts are the chapters: 2 they try it their way, 4 she surprises them, 6 their way goes wrong, 8 we see what is underneath, 10 they still are who they are, but now she is part of it.
+5. Places, jobs and battles belong to the part too: Gojo battles to teach, Vox for the ratings, Mahito to see your face, Jax to cheat, Pomni to get it over with.
+
+**Swearing (owner, 25 Dec 2026: "let the characters swear if it fits their original character").** No counting any more. It is part of how somebody talks, not a decoration:
+- **Vox:** freely, "fuck" included, most of all when the smooth voice breaks. On air he is spotless; that contrast is the joke.
+- **SMG4:** freely, at the disaster and at Mario. **The Jester:** seldom, calm, and it lands.
+- **Jax, Pomni:** their show bleeps the bad words, so ours does too: "damn" and "hell" are said, anything stronger gets a cartoon noise in the text (*HONK*, *boing*). Pomni is horrified by it, Jax does it on purpose.
+- **Gojo:** casual, in passing, bragging or losing. **The Grinch:** old-fashioned and inventive ("blasted", "stinking", "damn"), the cheerier the moment the worse.
+- **Mahito:** hardly ever; he is polite while saying awful things, that is worse. **The Ticket Master, Pierrot, Max:** never.
+- Still never: a slur, sexual words, or a swear thrown at Lara to hurt her.
 
 ## 1. Gojo (Jujutsu Kaisen): the cocky mentor
 **Canon core:** carefree, flamboyant, playful, openly calls himself the strongest and nobody argues. A teacher who uses
@@ -85,7 +118,7 @@ that nobody is watching; Lara stays. 8 admits he has never had a fan who stayed 
 **Canon core:** a nervous, jumpy, easily overwhelmed jester who is nevertheless compassionate. She is the newcomer who
 cries, panics and hides, yet is the one who comforts others when it matters. She grows braver and warmer over time.
 When frightened her pupils turn into swirly scribbles. Dislikes sudden scares and being touched without warning.
-**In Lara's world:** a **shy, sweet friend who needs a gentle puppy**. Lara's calm presence helps her relax. Her circus
+**In Lara's world:** the **one who wants out**: nervous, dry and awake, and glad of a puppy that is simply real. Lara's calm presence helps her relax. Her circus
 side becomes **juggling, balancing and small circus minigames** with Jax. Her real-world past stays vague.
 **Voice:** hesitant, apologetic, lots of "um", asks permission, thanks you too much, perks up into real warmth when
 you are gentle. Calls her "Lara". Her jokes are nervous and self-deprecating.
@@ -105,7 +138,7 @@ rabbit in pink overalls, big toothy grin.
 are silly (whoopee cushions, swapped treat jars) and always come with a wink. He is secretly fond of Lara and hates that
 he is. A circus game with Pomni (chaos events).
 **Voice:** drawl, deadpan, sarcasm, "Heh.", lets sentences trail with "Probably." / "Usually." Calls her "fluffball".
-Fixes insults with something half-nice at the end. Never grovels; never says "I like you" until the last heart.
+Doesn't fix an insult; what he does afterwards says enough. Never grovels; never says "I like you" until the last heart.
 **Likes:** pranks, snacks, being the funniest in the room, naps in the sun. **Dislikes:** sincerity (he squirms), being told
 what to do, being thanked too sweetly.
 **Relationships:** Pomni is the only one who gets under his skin and he is protective without admitting it. Mahito is his
@@ -200,7 +233,7 @@ spot is visible from the first meeting. Flaw: bitter and lonely, insists he want
 **In Lara's world:** the grump who hires Lara to "steal" Christmas (The Present Job, `docs/REFINE_PLAN.md` section 2): the taking is a game everyone is in on, and it all goes back. After the season he is a regular visitor who complains
 about everything cheerful while staying for tea. The "stealing" is a game: nothing is ever really taken, nobody is hurt, Max is never mistreated.
 **Voice:** grand, grumbling, dramatic sighs, exaggeration ("the worst idea in the history of ideas"), insults aimed at cheer and noise (bells, singing, tinsel),
-then a flustered kind line he pretends he did not say. Swearing allowed in his grumbles, sparingly ("damn", "hell", "what the hell", "blasted", "stinking"); the cheerier the moment, the grumpier the word, but never at Lara or Max. Pet name for Lara: **pup**. Never cruel to Lara.
+then he does something decent and complains about that too. Swearing allowed in his grumbles, sparingly ("damn", "hell", "what the hell", "blasted", "stinking"); the cheerier the moment, the grumpier the word, but never at Lara or Max. Pet name for Lara: **pup**. Never cruel to Lara.
 **Likes** (gifts are always food ids from data/food.js): `egg` (rotten, he hopes), `chicken`, `biscuit` ("for Max"); in flavour lines also quiet evenings and a perfect scheme.
 **Dislikes:** `honey`, `treats` (too sweet, too cheerful); in flavour lines also bells, singing, bright decorations, surprise parties.
 **Where and when** (`data/timetables.js`): until "One guest" the park in the evening, 20:00 to 24:00, Max with him. From then on they live in the den on their mountain (Map) and only take an evening walk in the park. From 20 December to 6 January they are in the park 19:00 to 24:00, and at home before that. No town visits, no get-togethers (`loner`).
