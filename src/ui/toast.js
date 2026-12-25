@@ -57,7 +57,7 @@ function tick() {
     if (shown.stood >= shown.ms) hide();
     else if (shown.news && screenBusy()) { if (unread()) queue.unshift(shown); hide(); }   // a screen opened: news steps aside
     else el().classList.toggle('top', !!document.querySelector(LOW));
-  } else if (!queue.length) { clearInterval(look); look = 0; } else if (now() >= until && !screenBusy()) show(queue.shift());
+  } else if (!queue.length) { clearInterval(look); look = 0; } else if (now() >= until && !screenBusy() && !document.getElementById('dayCard')) show(queue.shift());
 }
 
 bus.on('toast', (m) => toast(m));

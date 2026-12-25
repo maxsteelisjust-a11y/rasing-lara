@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 64;
+export const SAVE_VERSION = 65;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -83,6 +83,7 @@ export function freshState() {
     help: { cards: asMap(), poor: asMap(), tips: asMap() }, // how often help was shown (systems/help.js): per minigame move, bad goes in a row per move, per how-to line
     guide: { first: true, fed: false, lead: asMap() }, // the little guide (systems/nextSteps.js): the first ten minutes are still on, she has eaten, and on how many game days each hint was the first one { sit3: [days, the last one] }
     skillHint: false,                   // the stepping stones have explained skill gates once (scenes/creek.js)
+    chapter: { day: 0, key: null, done: null, line: null, card: 1, told: 0, since: asMap(), led: asMap(), been: [] }, // the main thing of the day (systems/chapter.js)
     told: [],                           // things that have opened and were told once (data/openings.js)
     memories: [],                       // what happened lately, for her dreams: { id, key, day } (systems/memories.js)
     notes: [],                          // bell notifications, newest first

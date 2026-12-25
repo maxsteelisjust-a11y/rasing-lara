@@ -37,6 +37,19 @@ test('three weeks: something new nearly every day, and never more than four new 
   assert.ok(empty.length <= 2, `${who}: nothing new on days ${empty}`);
   for (const d of weeks) { const big = d.news.filter((n) => n.opens); assert.ok(big.length <= (d.day === 2 ? 5 : 4), `${who}: day ${d.day} opens ${big.map((n) => n.text).join(', ')}`); }
 }));
+// docs/STORY_DAYS.md §1 and §6. A day he only sees the last minute of (he slept, and his quarter of an hour was over) counts for nothing here.
+const SCENE = /scene$|the friends:|circus story/, STORY = /^meets | done$|^keepsake|comes to the house|movie night|picnic/, BIG = /^(meet|circus|big|own|cross|place|party):/, FIVE = ['Gojo', 'Pierrot', 'Pomni', 'Jax', 'Vox'];
+const gap = (days, has) => days.reduce(([now, most], d) => (has(d) ? [0, most] : [now + 1, Math.max(most, now + 1)]), [0, 0])[1];
+test('every day has its main thing, for both players: never two days in a row without one up to day 35, a big one at least every third day in the first three weeks', () => each((log, who) => {
+  const days = log.filter((d) => d.hours.length && d.day > 1), told = (d) => !!d.chapter || d.news.some((n) => STORY.test(n.text)), big = (d) => BIG.test(d.chapter || '') || d.news.some((n) => SCENE.test(n.text) || /^meets /.test(n.text));
+  assert.ok(gap(days, told) <= 1, `${who}: nothing on days ${days.filter((d) => !told(d)).map((d) => d.day)}`);
+  assert.ok(gap(days.filter((d) => d.day <= 21), big) <= 2, `${who}: nothing big on days ${days.filter((d) => d.day <= 21 && !big(d)).map((d) => d.day)}`);
+}));
+test('never two big scenes on one day', () => each((log, who) => { for (const d of log) { const two = d.news.filter((n) => SCENE.test(n.text)); assert.ok(two.length < 2, `${who}: day ${d.day}: ${two.map((n) => n.text).join(' and ')}`); } }));
+test('the 8-heart scenes of the first five friends: the keen player has them by day 21, the calm one at least four of them, and the last by day 26', () => each((log, who, kind) => {
+  const at = FIVE.map((f) => log.find((d) => d.news.some((n) => n.text === `${f}’s 8♥ scene`))?.day || 99).sort((a, b) => a - b);
+  assert.ok(at[kind === 'keen' ? 4 : 3] <= 21 && at[4] <= 26, `${who}: days ${at}`);
+}));
 test('three long sleeps in a row on any day: nothing gets lost or stuck, everything still comes', () => {
   const opens = (l) => Object.fromEntries(l.flatMap((d) => d.news.filter((n) => n.opens).map((n) => [n.text, d.day])));
   for (const kind of Object.keys(PLAYERS)) { const later = {}; for (let on = 1; on <= 24; on++) {

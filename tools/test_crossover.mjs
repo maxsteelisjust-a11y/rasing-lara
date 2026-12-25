@@ -104,7 +104,7 @@ for (const id of IDS) {
   const before = structuredClone(state), said = [];
   const offs = ['coins:changed', 'friend:heart', 'quest:done', 'card:found'].map((e) => bus.on(e, () => said.push(e)));
   crossover.finish(id); crossover.chat(ALL); crossover.steps(id); offs.forEach((off) => off());
-  const after = structuredClone(state); delete before.cross; delete after.cross;
+  const after = structuredClone(state); delete before.cross; delete after.cross; assert.equal(after.stories.day, state.clock.day, 'today’s big moment'); delete before.stories.day; delete after.stories.day;
   assert.deepEqual(after, before, `${id}: only its own page changes`); assert.deepEqual(said, []);
 }
 

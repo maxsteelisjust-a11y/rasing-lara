@@ -450,4 +450,10 @@ export const MIGRATIONS = {
     d.version = 64;
     return d;
   },
+  // v64 -> v65: every day has a main thing (systems/chapter.js). been = null: the places that are open already are no news (filled in when the game starts)
+  64: (d) => {
+    d.chapter = { day: 0, key: null, done: null, line: null, card: 1, told: 0, since: {}, led: {}, been: null };
+    d.version = 65;
+    return d;
+  },
 };

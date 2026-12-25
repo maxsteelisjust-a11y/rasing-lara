@@ -440,7 +440,7 @@ test('actions() lists only moves that work, and thinking changes nothing on the 
 test('a good opponent takes the win when it is there', () => {
   const d = table({ hearts: [15, 3] });
   d.sides[0].hand = ['zoom', 'a', 'wall', 'fluff']; d.sides[0].stars = 2;
-  while (!d.over && d.active === 0) d.apply(chooseMove(d, LEVELS.tricky));
+  while (!d.over && d.active === 0) d.apply(chooseMove(d, { ...LEVELS.tricky, slip: 0 }));   // without the slip he makes now and then
   assert.equal(d.over?.winner, 0);
 });
 test('bad luck against one friend on one step: 2 Hearts fewer after two losses in a row, 3 after three, until she wins; prizes stay', () => {

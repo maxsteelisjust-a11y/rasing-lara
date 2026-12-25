@@ -9,16 +9,22 @@ import { MEETINGS } from '../data/meetings.js';
 
 export const memories = {
   add(id, key = null) {
-    const list = state.memories.filter((m) => !(m.id === id && m.key === key));
-    list.unshift({ id, key, day: state.clock.day });
+    const same = (m) => m.id === id && m.key === key, main = state.memories.some((m) => same(m) && m.main && m.day === state.clock.day), list = state.memories.filter((m) => !same(m));
+    list.unshift({ id, key, day: state.clock.day, ...(main && { main }) });
     state.memories = list.slice(0, MEMORY_KEEP);
   },
 
-  /** Today's memories, newest first. */
+  /** The main thing of her day (systems/chapter.js): the friend it was about, or null. She dreams of it first. */
+  main(who) {
+    this.add(who ? 'friend' : 'story', who);
+    state.memories[0].main = true;
+  },
+
+  /** Today's memories: the main thing first, then newest first. */
   today() {
     const { day, minutes } = state.clock;
     const from = clock.isBedtime() && minutes < BEDTIME.to ? day - 1 : day;
-    return state.memories.filter((m) => m.day >= from);
+    return state.memories.filter((m) => m.day >= from).sort((a, b) => !!b.main - !!a.main);
   },
 };
 

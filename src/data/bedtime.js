@@ -27,6 +27,7 @@ export const DREAMS = {
   brush:  { icon: '🪮', caption: 'soft brushies…', img: () => 'items/brush' },
   toy:    { icon: '🎾', caption: 'playing…',      img: (k) => (isOn(TOYS[k]) ? TOYS[k].img : null) },
   dig:    { icon: '🕳️', caption: 'digging…',      img: () => 'ui/dream_dig' },
+  story:  { icon: '📖', caption: 'what a day…' },   // the main thing of the day, when it was about nobody in particular
   friend: { icon: '💗', caption: (k) => `${VISITORS[k].name}…`, img: (k) => `${VISITORS[k].head}_happy`, ok: (k) => isOn(VISITORS[k]) },
   train:  { icon: '🎓', caption: 'my new trick…', iconOf: (k) => SKILLS[k]?.icon },
   cup:    { icon: '🏆', caption: 'the big show…', img: () => 'ui/dream_trophy' },

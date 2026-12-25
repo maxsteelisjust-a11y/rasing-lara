@@ -21,6 +21,7 @@ export const morning = {
   /** She sleeps until it is `to` o'clock the next time. */
   pass(to = S.wakeAt) {
     const before = { ...state.lara.needs }, all = this.left(to) || DAY;
+    if (state.clock.minutes + all >= DAY) bus.emit('night:falls');   // the day is over: its line in the diary (systems/chapter.js)
     for (let left = all; left > 0; left -= 10) needs.tick(Math.min(10, left), { activity: 'sleeping', quiet: true });
     needs.atLeast(S.floor, before);
     state.lara.needs.energy = 100;

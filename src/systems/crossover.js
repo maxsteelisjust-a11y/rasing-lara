@@ -13,6 +13,8 @@ import { presentJob } from './presentJob.js';
 import { residents } from './residents.js';
 import { whereabouts } from './whereabouts.js';
 
+const LEAST = 10;   // so many game minutes everybody has to be there for it
+const BIG = /^(meet|circus|big|cross|place|party):/;   // the big ones of data/chapters.js
 const C = () => state.cross;
 const company = (chat) => [...new Set(chat.map(([who]) => who))].sort().join('+');
 /** Every company that has chats, with its own in order (the save counts them by that number). */
@@ -43,13 +45,22 @@ export const crossover = {
   },
   /** Nobody in it has a "!", a 💗 or a 🎁 for Lara, or is at her house. */
   free: (id) => cast(CROSS_SCENES[id]).every((who) => !['new', 'ready'].includes(friends.questState(who)) && !bigScenes.due(who) && !presentJob.can(who) && !atHome(who)),
+  /** Minutes from today's midnight from which everybody it needs is there (now or later today), or null: not today. */
+  from(id) {
+    const { place, hours: [a, b] = [0, 24], here } = CROSS_SCENES[id];
+    let left = [[Math.max(state.clock.minutes, a * 60), b * 60]];
+    for (const who of here) left = left.flatMap(([f, t]) => whereabouts.stays(who, place).map((s) => [Math.max(f, s.from), Math.min(t, s.to)])).filter(([f, t]) => t - f >= LEAST);
+    return left.length ? left[0][0] : null;
+  },
   /** The scene that can begin in this place right now, or null. What else waits in the place itself: scenes/meetingScene.js. */
   due(place) {
-    if (C().day === state.clock.day) return null;
+    if (C().day === state.clock.day || bigScenes.spent()) return null;   // one big moment a day
+    const { day, key, done } = state.chapter, main = day === state.clock.day && !done ? key : null;   // today's main thing (systems/chapter.js): a big one goes first, and for one of these a quest can wait
+    if (BIG.test(main) && !main.startsWith('cross:')) return null;
     const hour = state.clock.minutes / 60;
     return Object.keys(CROSS_SCENES).find((id) => {
       const { place: where, hours: [from, to] = [0, 24], here } = CROSS_SCENES[id];
-      return where === place && !this.seen(id) && hour >= from && hour < to && here.every((who) => whereabouts.in(who, place)) && this.ready(id) && this.free(id);
+      return where === place && !this.seen(id) && hour >= from && hour < to && here.every((who) => whereabouts.in(who, place)) && this.ready(id) && (main === `cross:${id}` ? cast(CROSS_SCENES[id]).every((who) => !presentJob.can(who) && !atHome(who)) : !main?.startsWith('cross:') && this.free(id));
     }) || null;
   },
   cast: (id) => cast(CROSS_SCENES[id]),
@@ -61,7 +72,8 @@ export const crossover = {
   /** It has played. Returns its diary page. */
   finish(id) {
     if (!this.seen(id)) C().seen.push(id);
-    C().day = state.clock.day;
+    C().day = state.stories.day = state.clock.day;
+    bus.emit('cross:done', { id });
     bus.emit('save:now');
     return CROSS_SCENES[id].note;
   },

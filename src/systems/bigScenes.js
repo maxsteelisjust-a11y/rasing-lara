@@ -52,6 +52,7 @@ export const bigScenes = {
     state.stories.seen.push(id);
     state.stories.day = state.clock.day;
     wallet.earn(coins);
+    bus.emit('bigscene:done', { id });
     bus.emit('save:now');
     return coins;
   },

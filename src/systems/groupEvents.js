@@ -59,6 +59,7 @@ export const groupEvents = {
     state.events[id] = { day: state.clock.day, count: e.count + 1, told: true };
     if (coins) wallet.earn(coins);
     const scenes = cast.filter((who) => isOn(VISITORS[who])).map((who) => [who, friends.addPoints(who, first ? E.points : E.pointsAgain)]);
+    bus.emit('party:over', { id, first });
     bus.emit('save:now');
     return { coins, first, scenes };
   },

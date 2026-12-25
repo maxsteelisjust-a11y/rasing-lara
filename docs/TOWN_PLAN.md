@@ -110,8 +110,8 @@ The goose becomes a paying customer at 5 stars. He pays in buttons.
 |---|---|---|---|
 | 1 | 0 | first shift | bun, tart; berry, cream |
 | 2 | 10 | Come level 1 | mochi, honey; the baker's cap; Gojo, SMG4 and Mahito may come |
-| 3 | 28 | Sit level 3 | 4 customers; pizza bread; Pomni, Jax and Vox may come |
-| 4 | 58 | any Puppy Cup won | moon cake; a Noodle Bar Help wanted sign appears |
+| 3 | 18 | Sit level 3 | 4 customers; pizza bread; Pomni, Jax and Vox may come |
+| 4 | 50 | any Puppy Cup won | moon cake; a Noodle Bar Help wanted sign appears |
 | 5 | 100 | any Garden Cup won | 5 customers; her name on the sign; the goose pays |
 
 A shift gives 1 to 3 points (its average stars). Training and cups therefore matter in town, and the cups she wins hang in the bakery window.

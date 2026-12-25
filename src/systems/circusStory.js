@@ -31,7 +31,8 @@ export const circusStory = {
   waiting() {
     const s = this.scene();
     if (!s) return false;
-    if (S().part > 0 || !s.needs.apart) return true;             // one that has begun goes on; the first waits for nothing
+    if (!s.needs.apart) return true;             // the first waits for nothing
+    if (S().part > 0) return S().day === state.clock.day || !this.dayTaken();   // one that has begun goes on: today, or on a day of its own
     return state.clock.day >= S().day + s.needs.apart && (!s.needs.quest || questDone('pierrot', s.needs.quest)) && !this.dayTaken();
   },
   /** Can it play now, somewhere? */
@@ -52,17 +53,18 @@ export const circusStory = {
   finish(choice = null) {
     const s = this.scene(), c = S();
     if (choice) c.choice = choice;
-    if (c.part + 1 < s.parts.length) { c.part++; bus.emit('circus:story'); bus.emit('save:now'); return null; }
+    if (c.part + 1 < s.parts.length) { c.part++; c.day = state.stories.day = state.clock.day; bus.emit('circus:story', { id: s.id }); bus.emit('save:now'); return null; }
     Object.assign(c, { n: c.n + 1, part: 0, day: state.clock.day });
     const out = { id: s.id, title: s.title, note: s.note, first: c.n === 1, coins: 0, scenes: [], finds: [] };
-    if (out.first) ticket.begin(); else state.stories.day = state.clock.day;   // it was today's big moment
+    if (out.first) ticket.begin();
+    state.stories.day = state.clock.day;   // it was today's big moment
     if (this.over()) {
       out.coins = E.coins;
       wallet.earn(E.coins);
       out.finds.push({ kind: 'card', ...cards.add(E.card) });
       out.scenes = friends.addPoints('pierrot', E.points);
     }
-    bus.emit('circus:story');
+    bus.emit('circus:story', { id: s.id });
     bus.emit('save:now');
     return out;
   },

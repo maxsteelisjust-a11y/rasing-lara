@@ -87,7 +87,7 @@ export const ECONOMY = {
   bakery: {
     perDay: 3, energy: 12, energyMin: 15, gain: { fun: 6, affection: 5 },
     pay: [6, 7, 8, 9, 10], customers: [3, 3, 4, 4, 5], tip: { 1: 0, 2: 2, 3: 4 },
-    points: [0, 10, 28, 58, 100], stars: { wrong: 1, right: 2, great: 3 }, goodTouch: 0.74,
+    points: [0, 10, 18, 50, 100], stars: { wrong: 1, right: 2, great: 3 }, goodTouch: 0.74,
     friend: 2, morning: 20, huskTip: 2, buttons: 3,
   },
 

@@ -1,11 +1,41 @@
 # The first weeks: what happens on which day
-**Part 1 is how it is now (25 Dec 2026, Playtest 1). Part 2 below is the first long playthrough of 23 December, kept as "before".**
+**Part 1 is how it is now (25 Dec 2026, step P5, with the table before it). Part 2 below is the first long playthrough of 23 December, kept as "before".**
 
 ## Now: the day table
-Measured by a paper player that uses the game's own rules (`node tools/play_days.mjs`, held to its promises by `node tools/test_days.mjs`), 24 games of 28 days for each kind of player.
-**Keen** = an hour, twice a day. **Calm** = 15 minutes, once a day. Outside the Christmas weeks. The middle game is shown; quests, hearts, skill levels, single card battles and shopping come on top of this nearly every day.
+Measured on 25 December after step P5 (docs/STORY_DAYS.md: every day has its main thing) by a paper player that uses the game's own rules (`node tools/play_days.mjs`, held to its promises by `node tools/test_days.mjs`), 24 games of 40 days for each kind of player; the middle game is shown.
+**Keen** = an hour, twice a day. **Calm** = 15 minutes, once a day. Outside the Christmas weeks. Quests, hearts, skill levels, single card battles and shopping come on top of this nearly every day.
 
 | Day | Now: keen | Now: calm |
+|---|---|---|
+| 1 | Park, first lesson, first dig, Gojo | the same |
+| 2 | Town, Pierrot, bakery job, star 1, Bow Shop, card lesson, first keepsake | the same, no keepsake yet |
+| 3 | circus tent, Pomni and Jax, "Ticket, please", star 2, movie night | the same without star and movie night |
+| 4 | **Vox**, star 3, Gojo's academy and his 8 heart scene, first visit at home | **Vox**, first keepsake, first visit at home |
+| 5 | **Mahito**, picnic, circus acts, first Card Cup, Gojo's 10 heart scene | **Mahito** |
+| 6 | **SMG4** | **SMG4**, star 2 |
+| 7 | **the Grinch and Max**, Pierrot's 8 heart scene, first puppet story | **the Grinch and Max** |
+| 8 to 9 | Jax's 8, Pierrot's 10 heart scene, Mahito's burrow, star 4 | Pierrot's 8 heart scene, movie night, first puppet story, star 3 |
+| 10 to 12 | the Noodle Bar hires, Vox's studio, his 8 and 10 heart scenes, Pomni's 8 | Pierrot's 10 heart scene, picnic, circus acts, first Card Cup, Gojo's academy and his 8 heart scene |
+| 13 to 15 | Pomni's and Jax's 10 heart scenes, SMG4's Edit Bay | Mahito's burrow, Gojo's 10 and Pomni's 8 heart scene |
+| 16 to 18 | circus stories "The headline" and "The missing staff", the Grinch's mountain, SMG4's 8 | Pomni's 10 heart scene, "The headline", Jax's 8 heart scene |
+| 19 to 21 | SMG4's 10, the Grinch's 8, star 5, two scenes of the friends among themselves | "Two directors", Vox's studio and his 8 heart scene, "The missing staff", SMG4's Edit Bay |
+| 22 to 28 | the Grinch's 10, Mahito's 8, more scenes among the friends, the end of the circus story, Card Cup rank 4 | Vox's and Jax's 10, SMG4's 8 and 10, scenes among the friends, "One little star" |
+| 29 to 40 | Mahito's 10; after that small chapters: puppet stories, the Card Cup, acts, cups, get-togethers, talks | the Grinch's quests and scenes, then the same small chapters |
+
+**The promises, counted** (30 calm and 20 keen games of 21 days, 8 calm games of 40 days, before and after with the same players):
+| | Before P5: calm | Now: calm | Before: keen | Now: keen |
+|---|---|---|---|---|
+| days in a row without any story moment, at most | up to 3 | 0 in all thirty | 1 | 0 |
+| days in a row without a big one (three weeks), at most | 2 to 10, mostly 5 | 1 in most games, 2 in two of thirty | 1 to 3 | 0 |
+| days with two big scenes | 13 in 30 games | none | 75 in 20 games | none |
+| 8 heart scenes of the first five friends by day 21 | two of them (nobody had all five) | all five in 27 of 30 games, else three or four and the rest a few days later | all five | all five |
+| empty days up to day 40 | 37 of 320 | 1 of 320 | | |
+
+After day 30 the big moments are told (up to twelve days in a row are small chapters then): puppet stories, the Card Cup, acts, cups, get-togethers, talks.
+
+### Before P5 (the same players, 24 games of 28 days)
+
+| Day | Keen | Calm |
 |---|---|---|
 | 1 | Park, first lesson, first dig, Gojo | the same |
 | 2 | Town, Pierrot, bakery job, star 1, Bow Shop, card lesson, first keepsake | the same, no keepsake yet |

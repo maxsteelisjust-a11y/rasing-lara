@@ -4,6 +4,8 @@ import { ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
 import { RECIPES } from '../data/recipes.js';
 import { TOYS } from '../data/toys.js';
+import { CHAPTERS } from '../data/chapters.js';
+import { ROOMS } from '../data/rooms.js';
 import { settings } from './settings.js';
 import { SKILLS, trailCap } from '../data/skills.js';
 import { SCENTS, KEEPSAKES } from '../data/scents.js';
@@ -249,6 +251,9 @@ function cleanScents() {
 
 /** The little guide: how long each hint was the first one, [game days, the last of them]. */
 function cleanGuide() {
+  const ch = isObj(state.chapter) ? state.chapter : {}, whole = (n) => (Number.isInteger(n) && n > 0 ? Math.min(n, state.clock.day) : 0), key = (k) => (typeof k === 'string' && CHAPTERS.kinds[k.split(':')[0]] ? k : null);   // the main thing of the day
+  const byKey = (v) => Object.fromEntries(Object.entries(isObj(v) ? v : {}).filter(([k, n]) => key(k) && Number.isInteger(n) && n > 0));
+  state.chapter = { day: whole(ch.day), key: key(ch.key), done: key(ch.done), line: typeof ch.line === 'string' ? ch.line : null, card: whole(ch.card), told: whole(ch.told), since: byKey(ch.since), led: byKey(ch.led), been: Array.isArray(ch.been) ? ch.been.filter((z) => ROOMS[z]) : null };
   const g = isObj(state.guide) ? state.guide : {}, day = (n) => Number.isInteger(n) && n > 0;
   state.guide = { first: g.first === true, fed: g.fed === true, lead: Object.fromEntries(Object.entries(isObj(g.lead) ? g.lead : {}).filter(([, v]) => Array.isArray(v) && v.length === 2 && v.every(day) && v[1] <= state.clock.day)) };
 }

@@ -3,9 +3,11 @@
 // Data and state only (tools/test_guide.mjs). Saved in state.guide = { first: the first ten minutes are on, fed, lead: { hint id: [game days it was the first one, the last of them] } }.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
+import { CHAPTERS } from '../data/chapters.js';
 import { NEXT } from '../data/nextSteps.js';
 import { VISITORS } from '../data/visitors.js';
 import { holds } from './when.js';
+import { chapter } from './chapter.js';
 import { circusStory } from './circusStory.js';
 import { cups } from './cups.js';
 import { friends } from './friends.js';
@@ -72,12 +74,24 @@ function steps() {
 const ideas = () => (state.clock.day >= NEXT.ideasFrom || steps().every((s) => s.waits) ? hints(todayIdeas()).map((h) => ({ ...h, today: true })) : []);
 
 /** Nothing left to do today? Only things that wait for another day are on the list. */
-export const doneForToday = () => (state.clock.day >= NEXT.ideasFrom ? nextSteps() : steps()).every((s) => s.waits);
+export const doneForToday = () => !mainHint() && (state.clock.day >= NEXT.ideasFrom ? nextSteps() : steps()).every((s) => s.waits);
+
+/** Today's main thing as a hint (systems/chapter.js): the first one until it is done, or the second one while it still has to wait for hours. It stands for the hint that says the same (its `same`). */
+const SAME = { circus: 'circus', big: 'big', close: 'close', keep: 'scent', again: 'party', puppet: 'puppet', cardcup: 'card_cup', newcup: 'card_cup', cup: 'show', battle: 'battle' };
+export function mainHint() {
+  const t = !early() && chapter.today();
+  if (!t || t.done) return null;
+  const quest = ['own', 'done', 'quest', 'ask'].includes(t.kind) && t.id.slice(t.id.indexOf('/') + 1);
+  return { ...hints([{ id: t.step || (quest ? `quest:${quest}` : t.kind === 'party' ? t.id : SAME[t.kind] || `today:${t.kind}`), icon: t.icon, short: t.short, text: t.text, go: t.go }])[0], main: true };
+}
 
 /** The hints to show now, first things first: [{ id, icon, short, text, go, way, when }]. One place is kept for something she can do today; what has to wait for an hour stands behind it. */
 export function nextSteps() {
   const all = steps(), trained = all.slice(0, NEXT.show).map((s) => s.trains), today = ideas().filter((i) => !i.trains || !trained.includes(i.trains));
-  const own = all.slice(0, today.length ? NEXT.show - 1 : NEXT.show), list = [...own, ...today.slice(0, NEXT.show - own.length)], later = (h) => !early() && rank(h) > 3;
+  const lead = mainHint(), other = (h) => !lead || (h.id !== lead.id && !(lead.id === 'puppet' && h.id === 'puppets')), show = NEXT.show - (lead ? 1 : 0), able = today.filter(other);
+  const own = all.filter(other).slice(0, able.length ? show - 1 : show), list = [...own, ...able.slice(0, show - own.length)], later = (h) => !early() && rank(h) > 3;
   const sorted = [...list.filter((h) => !later(h)), ...list.filter(later)], [a, b] = sorted;
-  return !early() && b && !b.waits && led(a) >= NEXT.stale && led(b) < led(a) ? [b, a, ...sorted.slice(2)] : sorted;
+  const rest = !early() && b && !b.waits && led(a) >= NEXT.stale && led(b) < led(a) ? [b, a, ...sorted.slice(2)] : sorted;
+  if (lead) return (lead.way?.from - state.clock.minutes >= CHAPTERS.late || weary(lead)) && rest[0] && !later(rest[0]) ? [rest[0], lead, ...rest.slice(1)] : [lead, ...rest];
+  return !early() && chapter.today()?.done ? [...rest.slice(0, NEXT.show - 1), ...hints([{ id: 'evening', ...CHAPTERS.evening, go: { bed: true }, waits: true }])] : rest;
 }

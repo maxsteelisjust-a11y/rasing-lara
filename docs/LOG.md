@@ -12,6 +12,18 @@ Art needed: (or "none")
 
 ---
 
+## 25 Dec 2026 · Claude · P5 part 1 and 2: every day has its main thing (docs/STORY_DAYS.md)
+Did:
+- **The main thing of the day** (`systems/chapter.js`, `data/chapters.js`, save v65): picked in the morning from everything the story can offer (somebody new, circus story, big scenes, the friends among themselves, a 6-heart quest, a new place, get-togethers; then keepsakes, quests, talks; after the last big one puppet stories, the Card Cup, acts, cups, battles, a hello). Big ones first, those waiting longest first, everybody's first big scene before somebody's second. It leads What next? until it is done; what was first for two mornings lets others go before it and is not lost.
+- **Only one big scene a day**, for everybody: the friends among themselves, the parts of a circus story and the first "Ticket, please" count now too. (Before: 75 days with two in 20 keen games.)
+- **Morning card:** "Day 9 · Gojo has something to tell · Go". Any tap puts it away, it steps aside for scenes, other news waits. **Evening:** the first few times "That was today's chapter…", later the last row of What next? offers her bed; the night writes one line in the Diary ("Day 8: “Five minutes”, with Gojo.") and she dreams of it first.
+- **Numbers eased:** bakery star 3 at 18 points (was 28), star 4 at 50 (was 58): Jax and Vox wait for star 3. Prices, prizes and hearts are as they were.
+- **Counted** (docs/PLAYTHROUGH.md, both tables): calm player before: mostly 5 days without anything big, two of the first five friends' 8 heart scenes by day 21, 37 empty days in 320. Now: never more than two days without, all five in 27 of 30 games, 1 empty day in 320.
+Tested: test_chapters (new), test_chapters_play 360 (new), test_days with the new promises, test_guide, quests, talks, tracking, christmas, circus story, crossover, save migration, content check.
+Decided: more hearts were not needed (they were full by day 18; what was missing was time for the scenes that were ready). A part of a circus story that has begun waits a day when somebody else had the day.
+Found: test_duel failed now and then because a tricky opponent slips one time in ten since P3; the test plays without the slip.
+Open (the rest of P5, in this order): 3 needs a third slower and never in scenes, one sweet ask · 4 variety in cooking, bath, brushing · 5 list of rewards, big and small · 6 done, checked up to day 40 · then tests at both sizes, old saves on day 12 and 25, three first days by taps, then C0b.
+
 ## 2026-12-25 · Claude · P4: quests and heart scenes with something to do
 Did (docs/QUEST_TWISTS.md): **ten quests have their own little scene.** Gojo points at the wrong mound (twice) and Lara’s nose knows better · the staring match with Mahito’s pumpkin · Vox’s thirty seconds without looking at the biscuit · SMG4’s X, his two Garys and the parking space · breathing in and out with Pomni, and the way out that ends at the same tree · Jax and the bone on a string · the Grinch’s bell, fetched on tiptoe while he snores · his shiny thing, and Max sitting on it. **Fifteen heart scenes have one small thing for the fingers** (hold her close, run after Gojo, give Mahito her paw, put out the lights, don’t tap while Pierrot is searching for words, hat or bowl, pull up the quilt…); Vox’s duet had its howling already. All words went in exactly as written, no line had to stay out.
 **None of it can be lost:** whoever does it wrong hears something nice, after eight seconds without a touch the line nods, and it goes on. **▶ Again** on the friend’s page plays a finished one of these ten once more, for fun only.

@@ -40,7 +40,7 @@ export async function askSleep() {
   const no = notNow();
   if (no) { toast(no, 2400); return; }
   const napping = morning.canNap();
-  const id = await card({ title: '🌙 A long sleep?', text: 'The time goes by while she sleeps. She wakes up rested.', buttons: [
+  const id = await card({ title: '🌙 A long sleep?', text: `${state.chapter.done && state.chapter.day === state.clock.day ? 'Today’s chapter is told. ' : ''}The time goes by while she sleeps. She wakes up rested.`, buttons: [
     ...(napping ? [{ id: 'nap', label: '☀️ Nap until evening<small>she wakes at 17:00</small>', wide: true }] : []),
     { id: 'night', label: '🌙 Long sleep until tomorrow<small>she wakes at about 7:00</small>', hot: true, wide: true },
     { id: 'no', label: 'Not now', wide: true },

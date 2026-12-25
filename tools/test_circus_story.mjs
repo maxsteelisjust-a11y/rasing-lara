@@ -11,6 +11,7 @@ const { ticket } = await import('../src/systems/ticket.js');
 const { friends } = await import('../src/systems/friends.js');
 const { whereabouts } = await import('../src/systems/whereabouts.js');
 const { nextSteps } = await import('../src/systems/nextSteps.js');
+const { chapter } = await import('../src/systems/chapter.js');
 const { places } = await import('../src/systems/places.js');
 const { cards } = await import('../src/systems/cards.js');
 const { waysTo } = await import('../src/systems/cardWays.js');
@@ -155,7 +156,7 @@ assert.ok(NOTES[quiet.fact].lines.includes(quiet.lines[0]), `nothing happened: "
 /** Play the part that is due here. */
 const play = (place, choice) => { const p = story.due(place); assert.ok(p, `scene ${state.circus.story.n + 1}.${state.circus.story.part + 1} is due at ${place}`); assert.ok(story.hint(), 'What next? knows'); const r = story.finish(choice); reopen(); return r; };
 const none = (why) => { for (const p of ['circus_gate', 'circus_stage']) assert.equal(story.due(p), null, why); };
-const told2 = () => nextSteps().some((s) => s.id === 'circus');
+const told2 = () => nextSteps().some((s) => s.id === 'circus') || chapter.possible().some((k) => k.startsWith('circus:'));   // told today, or kept for one of the next days (systems/chapter.js)
 world({ quest: 0 });
 none('not while the tent is shut');
 assert.equal(told2(), false);
@@ -186,8 +187,10 @@ assert.equal(state.stories.day, 9, 'it was today’s big moment');
 at(10, 13);
 assert.equal(play('circus_stage'), null, 'part 1 of 3');
 assert.equal(story.due('circus_stage'), null, 'the next part is at the gate');
-at(12, 3);                                                         // two days later, in the night, on somebody else's big day: what has begun goes on
-state.stories.day = 12;
+at(11, 3);
+state.stories.day = 11;
+none('somebody else’s big day: what has begun goes on tomorrow');
+at(12, 3);                                                         // two days later, in the night
 assert.equal(play('circus_gate'), null);
 play('circus_stage', 'told');
 assert.equal(state.circus.story.choice, 'told');

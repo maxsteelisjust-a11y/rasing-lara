@@ -23,6 +23,9 @@ const look = (who) => {
     if (h.way.from) { waits++; assert.ok(h.when, h.id); assert.ok(h.way.from < 3 * 1440, `${h.id}: ${h.way.from}`); }
   }
   // something waiting that can be had now is never told after a thing of the story
+  const main = list.findIndex((h) => h.main);   // the day's main thing (systems/chapter.js) goes first whatever it is, or second while it waits for hours
+  assert.ok(main < 2, `${who}: the main thing stands at ${main}`);
+  if (main >= 0) return;
   const order = list.slice(0, 2).map((h) => (h.now && ready(h.way) ? 0 : ready(h.way) || h.way?.open ? 1 : 2));
   if (order.length > 1 && order[0] > order[1] && !Object.values(state.guide.lead).some(([n]) => n >= NEXT.stale)) assert.fail(`${who}: ${list.map((h) => h.id)} ${order}`);
   const top = `${list[0].today ? 'today:' : ''}${list[0].id}`, day = state.clock.day, was = first[who] ||= { id: null, days: new Set() };
@@ -49,9 +52,9 @@ const order = [];
 for (const done of [() => { state.stats.pets = 1; }, () => { state.guide.fed = true; }, () => { state.skills.manners.level = 1; }, () => { state.skills.dig.level = 1; }, () => { state.stats.digs = 1; }]) { const h = guide.first(); order.push(h.id); assert.equal(nextSteps()[0].id, h.id); assert.ok(ready(h.way)); done(); }
 assert.deepEqual([order, guide.first(), state.guide.first], [NEXT.first, null, false]);
 assert.ok(!nextSteps().some((h) => NEXT.first.includes(h.id)));
-// too sleepy for lessons, cups and shifts: the nap first, and none of those before what she can still do
+// too sleepy for lessons, cups and shifts: the day's main thing asks for no strength and stays first, then the nap, and none of those before what she can still do
 replaceState(freshState()); state.clock.day = 4; state.guide.first = false; state.lara.needs.energy = 20; state.skills.manners.level = 3; state.stats.digs = 2;
-assert.deepEqual([nextSteps()[0].id, nextSteps()[0].way.at], ['sleepy', 'bed']);
+assert.deepEqual([nextSteps()[0].main, nextSteps()[1].id, nextSteps()[1].way.at], [true, 'sleepy', 'bed']);
 assert.ok(!nextSteps().slice(0, 2).some((h) => h.trains || h.go?.cup || h.go?.shift), JSON.stringify(nextSteps().map((h) => h.id)));
 // a quest leads to what it asks for, then back to whoever asked
 replaceState(freshState()); state.clock.day = 6; state.guide.first = false;

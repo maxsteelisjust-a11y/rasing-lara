@@ -25,3 +25,12 @@ button.go.way{flex:none;min-width:48px;min-height:40px;padding:4px 12px}
 /* ways inside pages: What next? in the Journal, a friend's quest */
 .notes.next li{align-items:center}.notes.next li p{flex:1}.notes.next small{opacity:.75;font-weight:700}
 .friend .quest .way{float:right;margin:-2px 0 2px 8px}
+/* the morning card: "Day 8" and today's main thing (ui/dayCard.js) */
+#dayCard{position:absolute;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translateX(-50%);width:min(90%,350px);z-index:19;padding:9px 12px 11px;background:linear-gradient(#fffafd,#fdeef6);border:2px solid var(--pink);border-radius:20px;box-shadow:var(--shadow);color:var(--plum);text-align:center;animation:daycard .45s cubic-bezier(.3,1.5,.5,1)}
+#dayCard b{display:block;font:700 19px Georgia,serif}
+#dayCard p{display:flex;align-items:center;gap:9px;margin:5px 0 0;text-align:left;font-weight:700;font-size:15px;line-height:1.2}
+#dayCard p i{flex:none;font-style:normal;font-size:23px}
+#dayCard p span{flex:1}
+#dayCard small{display:block;font-weight:600;font-size:12.5px;opacity:.75}
+#dayCard.out{opacity:0;transition:opacity .22s;pointer-events:none}
+@keyframes daycard{from{opacity:0;transform:translate(-50%,-14px) scale(.94)}}

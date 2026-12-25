@@ -10,12 +10,14 @@ import { VISITORS } from '../data/visitors.js';
 import { MEETINGS } from '../data/meetings.js';
 import { GROUP_EVENTS } from '../data/groupEvents.js';
 import { BIG_SCENES } from '../data/bigScenes.js';
+import { CROSS_SCENES } from '../data/crossScenes.js';
 import { PUPPET_SHOWS } from '../data/puppetShows.js';
 import { bakery } from './bakery.js';
 import { bowShop } from './bowShop.js';
 import { bigScenes } from './bigScenes.js';
 import { cardCup } from './cardCup.js';
 import { circusStory } from './circusStory.js';
+import { crossover } from './crossover.js';
 import { curio } from './curio.js';
 import { dig } from './dig.js';
 import { friends } from './friends.js';
@@ -91,13 +93,15 @@ const WAYS = {
     return part && { to: part.place, at: 'mark:circus_story', from: circusStory.now() || !h ? 0 : inHours(h.map((x) => x * 60)) };
   },
   /** A big heart scene: at their own place or the park, when they are in; at home they come by. */
-  big() {
-    const ways = Object.keys(state.friends).map((who) => ({ who, id: bigScenes.due(who) })).filter((x) => x.id).map(({ who, id }) => {
+  big(only) {
+    const ways = Object.keys(state.friends).filter((who) => only === true || who === only).map((who) => ({ who, id: bigScenes.due(who) })).filter((x) => x.id).map(({ who, id }) => {
       const to = bigScenes.place(id), mark = BIG_SCENES[id].mark && `mark:${id}`;
       return HOUSE.includes(to) ? { to, at: mark } : { ...this.friend(who, { in: to }), at: mark || `friend:${who}` };
     });
     return ways.find((w) => !(w.from > now())) || ways[0] || null;
   },
+  /** The friends among themselves. */
+  cross: (id) => ({ to: CROSS_SCENES[id].place, at: `friend:${CROSS_SCENES[id].here[0]}`, from: crossover.from(id) ?? DAY }),
   /** The friend whose 6-heart quest is there to be asked for. */
   close() { const who = bigScenes.asker(); return who ? this.friend(who, {}) : null; },
   party: (id) => ({ to: GROUP_EVENTS[id].place, at: `mark:${id}`, from: inHours(GROUP_EVENTS[id].hours) }),
