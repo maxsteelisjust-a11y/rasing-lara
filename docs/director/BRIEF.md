@@ -14,18 +14,24 @@ Claude Code builds. Astra (ChatGPT) makes art and sounds and can read lines as a
 A cosy phone game that became **a story and parody game with some pet care in it** (owner, 25 Dec). Daddy (the player) raises Lara, a pink fluffy puppy. Around her live characters from the owner's fandoms (Jujutsu Kaisen, Hazbin Hotel, The Amazing Digital Circus, SMG4, Pierrot, the Grinch), true to their originals, who slowly become her friends (0 to 10 hearts). Everybody has a part in the story.
 Quicker, less waiting, fun taps, clear minigames. Home is the heart. Personal, never published. Main phone: the player's **Blackview Wave 10** (360x820), second: the owner's Samsung S26 Ultra (412x880). The end is an Android app (APK). It is **nearly finished: no new big ideas.**
 
-## Where we are (25 Dec 2026, 14:00, save v58)
+## Where we are (25 Dec 2026, 14:15, save v58)
 **In the game:** everything from parts A and B: the house, town, circus, park, friends' places, cards, tricks, tracking, sound, Odin (the owner's real dog) and the light version for the Wave 10.
-**On its way:** step **P1** (playtest fixes, docs/PLAYTEST_1.md sections 1 to 4 and 6) was claimed by a Claude Code chat. At 14:00 **nothing of it was on git yet.**
+**On its way:** step **P1** (playtest fixes, docs/PLAYTEST_1.md sections 1 to 4 and 6) is half built in the Claude Code chat "Raising Lara game development" (the owner's old account). That chat hit its usage limit; the limit resets at **15:50 on 25 Dec**. **Nothing of P1 is on git yet, the work only lives in that chat.** Seen in the owner's screen recording: the training ring, Lara's neck, the rings in minigames, the quicker first weeks (section 3), training (section 4) and something at the bed were being worked on; how far each one is, nobody knows. So **don't let a new chat start P1 again** while that chat can still be woken up.
 **Ready, not in the game:** the new voices. 484 changed lines and 207 new ones for eleven friends in `docs/voices/ready/`, approved by the owner. They go in with step **P2**.
 **Lara's own lines stay exactly as they are** (owner, 25 Dec).
-**Not checked by the director yet:** Odin (B3), Lara's softer sounds (B4) and the light version (C0). Only Code's own notes say they work. Check them together with P1.
+**Checked by the director (25 Dec, 360x820 only):** Odin (B3: `test_odin`, `test_odin_play` acts, taps, care, food, and pictures), Lara's softer sounds (B4: `test_sound`; nobody has listened) and the light version (C0: at most 92 MB by day, 97 in the evening). All good. The `play-build` download has all three in it.
 **Never seen on a real phone:** Odin, the light version, all new lines.
 
 ## The road, with the prompts
 **Step 1: P1.** First look at git: is it ticked on the board?
 - Ticked: check it (list below), then give step 2.
-- Not ticked and no Code chat is running any more: give this.
+- Paused at the limit (now): after 15:50 the owner sends this.
+
+**Send to the Claude Code chat that was paused (keep its model and effort):**
+
+> Before anything else, save your work so nothing can get lost: commit all of it, finished or not, and push it to a branch called p1-work. Then pull main, bring in every part of P1 that is finished and passes its tests, and push that to main. Write in docs/LOG.md what is done, what is half done and what is still missing from P1. Then carry on with the rest and push after every finished part.
+
+- Not ticked, the old chat can't be woken up any more: give this (look for a branch `p1-work` first and name it in the prompt).
 
 **Send to Claude Code, new chat. Model: Opus, effort: High:**
 

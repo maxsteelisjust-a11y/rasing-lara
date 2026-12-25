@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · Odin, the softer sounds and the light version checked
+Did: P1 is paused, not lost: its chat hit the usage limit (resets 15:50), the work is still in that chat and not on git. Nobody else starts P1. Meanwhile B3, B4 and C0 were checked. No game code changed.
+Tested: content check, `test_odin`, `test_odin_play` (acts, taps, care, food), `test_quests`, `test_whereabouts`, `test_day`, `test_park`, `test_sound`, `test_memory` (day 92 MB, evening 97 MB), all fine at 360x820.
+Open: 412x880 not looked at again; not yet on the real phone; nobody has listened to the sounds in the game.
+Art needed: none
+
 ## 2026-12-25 · Claude (director chat) · Notes brought up to date
 Did: the handbook's "where the game is today" and the director's own notes follow the newest state. The order stays: P1 (claimed, nothing on git yet), P2, C0b, C1, C2, C3. No game code changed.
 Tested: nothing to test.
