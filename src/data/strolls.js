@@ -1,6 +1,7 @@
 // Friends walking about in the park and in town (systems/strollPlan.js finds the way, scenes/strolls.js plays it): a slow walk, a stop, a look round, now and then a short word.
-// STROLL: the numbers. OPINIONS: about a thing they stand by. WORDS: what each one says out loud or to Lara (docs/VOICES.md). CHATS: a few words between friends, [who, line] in turn, only while all of them are there
-// (the test fails on a chat whose friends never meet). Pierrot only mimes, Max only barks.
+// STROLL: the numbers. OPINIONS: about a thing they stand by. WORDS: what each one says out loud or to Lara (docs/VOICES.md). CHATS: a few words between friends, [who, line] in turn, only while all of them are there; which one is next: systems/crossover.js
+// (a new one goes at the end of its people's: the save counts them per company)
+// (the test fails on a chat whose friends never meet: Gojo and Pomni, Vox and Jax). Pierrot only mimes, Max only barks.
 export const STROLL = {
   grid: 30, tries: 24, arrange: 150, deep: 56,   // room units between two possible stops, how often it looks for a way and for room for everybody, how deep furniture stands on the floor
   far: [90, 330],                  // how far one walk goes (room units)
@@ -40,6 +41,68 @@ export const CHATS = [
   [['gojo', 'Quiet one! Applause for my entrance?'], ['pierrot', '*claps twice, politely* 👏']],
   [['grinch', 'Stop wagging, Max. They’ll think we’re happy.'], ['max', 'Woof! [wag]']],
   [['grinch', 'Finally. Somebody who shuts up.'], ['pierrot', '*nods, one finger on his lips* 🤫']],
+  // Gojo and Mahito
+  [['gojo', 'Whatever you’re making, unmake it.'], ['mahito', 'It’s a sandwich.'], ['gojo', 'It’s looking at me.']],
+  [['mahito', 'Can I touch your face? For science.'], ['gojo', 'You can touch the air near it.']],
+  [['mahito', 'You sleep with that blindfold on?'], ['gojo', 'You sleep? That’s worse.']],
+  [['gojo', 'Stitches. Hands where I can’t be bothered to see them.'], ['mahito', 'Which hands? I’ve several.']],
+  [['mahito', 'I made a little you. It talks less.'], ['gojo', 'Then it’s a terrible likeness.']],
+  // Gojo and Vox
+  [['gojo', 'What’s your deal, telly?'], ['vox', 'Ratings, darling. What’s yours?'], ['gojo', 'Being fucking gorgeous.']],
+  [['vox', 'Nobody can even see your eyes.'], ['gojo', 'The insurance won’t cover it.']],
+  [['vox', 'Guest spot. Tonight. Don’t upstage me.'], ['gojo', 'I’d have to stay home for that.']],
+  [['gojo', 'Do you get the football?'], ['vox', 'I am prime-time entertainment!'], ['gojo', 'So that’s a no.']],
+  // Gojo and SMG4
+  [['smg4', 'Can you be in the background, maybe?'], ['gojo', 'I don’t have a background setting.']],
+  [['smg4', 'My whole stunt budget is four coins.'], ['gojo', 'I’ll do it for three and a cake.']],
+  [['gojo', 'Cast me as the hero.'], ['smg4', 'I’ve cast you as a tree.'], ['gojo', 'The strongest tree.']],
+  // Gojo and Pierrot
+  [['pierrot', '*builds an invisible wall, very politely* 🧱'], ['gojo', 'Hey. That’s my thing.']],
+  [['gojo', 'She likes me best. Nod if you agree.'], ['pierrot', '*shakes his head until his bells ring* 🔔']],
+  [['gojo', 'You’re a good listener, quiet one.'], ['pierrot', '*has been asleep standing up* 💤']],
+  // Gojo and Jax
+  [['jax', 'There’s something on your face.'], ['gojo', 'Yeah. Perfection.'], ['jax', 'I hate that I walked into that.']],
+  [['jax', 'Bet I can prank you.'], ['gojo', 'Bet you can’t reach me.'], ['jax', '…Shit.']],
+  // Vox and SMG4
+  [['vox', 'Nine million viewers last night, darling.'], ['smg4', 'I had nine. One was Mario.']],
+  [['smg4', 'Your show’s just you, talking.'], ['vox', 'And yet it never disappoints.']],
+  [['vox', 'Who does your lighting? Fire him.'], ['smg4', 'It’s the sun.'], ['vox', 'Fire it.']],
+  [['smg4', 'Do you have an off switch?'], ['vox', 'Do you have a career?'], ['smg4', 'Okay. Ow.']],
+  // Vox and Mahito
+  [['vox', 'You’re hiding something.'], ['mahito', 'Several someones. Hee hee.'], ['vox', '…We’ll cut that.']],
+  [['mahito', 'What’s behind the glass?'], ['vox', 'Talent.'], ['mahito', 'It rattles.']],
+  [['mahito', 'I could make you a flat screen.'], ['vox', 'Touch me and I’ll sue your stitching.']],
+  [['vox', 'Smile for the camera!'], ['mahito', 'I am. It’s the camera that isn’t.']],
+  // SMG4 and Mahito
+  [['mahito', 'I fixed your actor.'], ['smg4', 'Which actor?'], ['mahito', 'Both of him.']],
+  [['smg4', 'Did you eat my prop cheese?'], ['mahito', 'It asked me to.']],
+  [['smg4', 'Rule one: no real monsters on set.'], ['mahito', 'Then who does your catering?']],
+  // SMG4 and Pierrot
+  [['smg4', 'You’re the only one who hits his mark.'], ['pierrot', '*checks his mark, moves one inch, bows* 🎩']],
+  [['smg4', 'Say your line.'], ['pierrot', '*opens his mouth, closes it* 🤐'], ['smg4', 'Perfect. God, you’re good.']],
+  [['pierrot', '*mimes being trapped in a box* 📦'], ['smg4', 'That’s my whole career, man.']],
+  // Mahito and Pierrot
+  [['mahito', 'Your face never moves. I like it.'], ['pierrot', '*smiles exactly as much as before* 🙂']],
+  [['mahito', 'I could give you a voice.'], ['pierrot', '*covers his mouth, takes two steps back* 🤐']],
+  [['pierrot', '*tucks a flower into one of his stitches* 🌸'], ['mahito', 'Oh. How disgusting. Leave it there.']],
+  // Mahito and Pomni
+  [['pomni', 'Um, are you blinking on purpose?'], ['mahito', 'One of them is.']],
+  [['mahito', 'What are you scared of?'], ['pomni', 'Do you want the list?'], ['mahito', 'Oh, yes please.']],
+  // Mahito and Jax
+  [['jax', 'I hid a frog in the post.'], ['mahito', 'I hid the post in a frog.'], ['jax', 'Damn. Respect.']],
+  [['mahito', 'You laugh before the joke.'], ['jax', 'You are the joke, patches.']],
+  [['jax', 'So who’s next?'], ['mahito', 'You. Yesterday.'], ['jax', '…What did you do?']],
+  // Pomni and Jax
+  [['jax', 'You do anything besides cry?'], ['pomni', 'I scream. I’m very well-rounded.']],
+  [['pomni', 'You said the bridge was safe!'], ['jax', 'I said it was a bridge.']],
+  [['jax', 'You’re smiling. Gross. Stop it.'], ['pomni', 'No. It’s mine. I found it.']],
+  // Pierrot, the Grinch and Max
+  [['grinch', 'You again. Good. Don’t say anything.'], ['pierrot', '*says nothing, beautifully* 🎩'], ['grinch', 'Best talk I’ve had all year.']],
+  [['pierrot', '*offers him a flower* 🌹'], ['grinch', 'What the hell am I supposed to do with that?'], ['max', 'Woof! [wag]']],
+  // Three at once
+  [['smg4', 'Right. Who moved my tripod?'], ['gojo', 'Him.'], ['mahito', 'It moved itself. I only helped.']],
+  [['pomni', 'Why is my hat ticking?'], ['jax', 'Mahito.'], ['mahito', 'Jax.'], ['pomni', 'Oh my god.']],
+  [['vox', 'Group photo. I’m in the middle.'], ['gojo', 'I am the middle.'], ['mahito', 'I’m behind all of you. Hee hee.']],
 ];
 
 // Things in a place a friend has an opinion about while they stand by them. at = [x0, y0, x1, y1], where they stand then; often = how often a word is about it; lines = one of theirs each time.

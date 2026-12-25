@@ -18,12 +18,18 @@ function over(ms, who, key) {
 }
 
 export const circusSteps = {
-  /** Held up over somebody's head for all to see. */
-  async held(ms, { held, by, ms: t = 1400 }) {
-    const sc = ms.room, img = over(ms, by, held), k = img.scaleX;
+  /** Held up over somebody's head for all to see; to = then it goes on to somebody else, who holds it up as well. */
+  async held(ms, { held, by, to, flip, ms: t = 1400 }) {
+    const sc = ms.room, img = over(ms, by, held).setFlipX(!!flip), k = img.scaleX;
     sc.tweens.add({ targets: img, scale: { from: 0, to: k }, duration: 260, ease: 'Back.easeOut' });
     sc.tweens.add({ targets: img, angle: { from: -5, to: 5 }, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     await wait(t);
+    if (to) {
+      const there = over(ms, to, held), { x, y } = there;
+      there.destroy();
+      sc.tweens.add({ targets: img, x, y, duration: 700, ease: 'Sine.easeInOut' });
+      await wait(700 + t);
+    }
     sc.tweens.killTweensOf(img);
     sc.tweens.add({ targets: img, alpha: 0, duration: 220, onComplete: () => img.destroy() });
   },

@@ -97,13 +97,13 @@ for (const id of THEIRS) {
   assert.ok(hours >= 4, `${id} can be played ${hours} hours a day`);
 }
 
-// 7. Closer talk: three more lines, only from 6 hearts, and names only once met.
+// 7. Closer talk: three lines of their own and those about the others, only from 6 hearts, and names only once met.
 for (const id of SEVEN) {
   const texts = CLOSER[id].flatMap((l) => [l.text, l.words]).filter(Boolean), said = () => friends.voice(id, VISITORS[id].lines.chat).filter((l) => texts.includes(l)).length;
-  assert.equal(CLOSER[id].length, 3); assert.ok(CLOSER[id].filter((l) => l.needs).length <= 2);
+  const all = CLOSER[id].length; assert.ok(all >= 3 && CLOSER[id].some((l) => !l.needs), `${id}: something of their own`);
   reset(5); assert.equal(said(), 0, `${id}: silent about it at 5 hearts`);
-  reset(6); assert.equal(said(), 3, `${id}: all three at 6 hearts`);
-  for (const other of SEVEN) if (other !== id) delete state.friends[other];
-  assert.equal(said(), 3 - CLOSER[id].filter((l) => l.needs).length, `${id}: no names of strangers`);
+  reset(6); state.friends.grinch = { met: true, points: 0, from: 0, quest: 0 }; assert.equal(said(), all, `${id}: all of them at 6 hearts`);
+  for (const other of [...SEVEN, 'grinch']) if (other !== id) delete state.friends[other];
+  assert.equal(said(), all - CLOSER[id].filter((l) => l.needs).length, `${id}: no names of strangers`);
 }
 console.log('Close friends OK: 7 quests, 14 scenes on 14 days, closer talk from 6 hearts.');

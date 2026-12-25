@@ -9,6 +9,7 @@ import { ROOMS } from '../src/data/rooms.js';
 import { VISITORS } from '../src/data/visitors.js';
 import { MEETINGS, QUEST_SCENES, ACTORS } from '../src/data/meetings.js';
 import { BIG_SCENES } from '../src/data/bigScenes.js';
+import { CROSS_SCENES } from '../src/data/crossScenes.js';
 import { PUPPET_SHOWS } from '../src/data/puppetShows.js';
 import { STORY } from '../src/data/circusStory.js';
 import { personOf } from '../src/data/residents.js';
@@ -59,6 +60,7 @@ const under = ([x, y], place) => [x, Math.min(ROOMS[place].floor.bottom, Math.ma
 for (const [id, m] of Object.entries(MEETINGS)) { const place = m.trigger.zone || (m.trigger.prop ? 'lounge' : 'park'); scene(`meeting ${id}`, place, m.steps, m.trigger.zone && m.at && !m.auto ? under(m.at, place) : null); }
 for (const [id, m] of Object.entries(QUEST_SCENES)) { const need = VISITORS[m.who].quests.find((q) => q.found === id)?.need || {}; scene(`quest ${id}`, m.place || need.visit || Object.keys(ROOMS).find((z) => ROOMS[z].finds?.[need.find]) || VISITORS[m.who].zone, m.steps); }   // as friends.sceneAt
 for (const [id, m] of Object.entries(BIG_SCENES)) { const place = m.place || VISITORS[m.who].zone; scene(`big scene ${id}`, place, m.steps, m.mark && under(m.mark, place)); }
+for (const [id, s] of Object.entries(CROSS_SCENES)) scene(`${id}`, s.place, s.steps);
 for (const s of PUPPET_SHOWS.shows) scene(`puppets ${s.title}`, PUPPET_SHOWS.place, s.steps, under(PUPPET_SHOWS.mark.at, PUPPET_SHOWS.place));
 for (const { id, parts } of STORY) for (const [i, p] of parts.entries()) for (const way of p.steps.find((s) => s.pick)?.pick || [null]) scene(`circus story ${id} ${i + 1}`, p.place, p.steps.flatMap((s) => (s.pick ? way.steps : [s])), p.auto ? null : under(p.at, p.place));
 const GANG = Object.keys(VISITORS).filter((id) => !VISITORS[id].loner);

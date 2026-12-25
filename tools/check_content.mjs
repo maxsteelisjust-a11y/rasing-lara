@@ -439,6 +439,20 @@ for (const [id, s] of Object.entries(BIG_SCENES)) {
   if (bubbles > (s.hearts === 8 ? 4 : 6)) err(`big scene ${id}: ${bubbles} bubbles are too many`);
 }
 
+// The friends and each other (data/crossScenes.js): short lines, two swears at most (the owner's), Pierrot mimes and Max barks; they may name whoever is in the scene. People and pictures: tools/test_crossover.mjs.
+for (const [id, s] of Object.entries((await load('src/data/crossScenes.js')).CROSS_SCENES)) {
+  const from = `scene ${id}`, cast = [...s.here, ...s.over], said = s.steps.filter((x) => x.say);
+  point(from, 'place', ROOMS, s.place, true);
+  for (const { say: who, lines } of said) for (const l of lines) {
+    if (wordCount(l.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${l}"`);
+    if (VISITORS[who]?.silent && /\p{L}/u.test(l.replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`${from}: silent visitor speaks: "${l}"`);
+    if (who === 'max' && !DOG.test(l)) err(`${from}: Max only barks: "${l}"`);
+    if (VISITORS[who]) leaks(from, who, [cast.reduce((t, other) => (other === who ? t : t.replaceAll(VISITORS[other].name, 'friend')), l)]);
+  }
+  if (said.flatMap((x) => x.lines).filter((l) => SWEARS.test(l)).length > 2) err(`${from}: more than two swears`);
+  if (wordCount(s.note[1]) > 30) err(`${from}: its diary page is too long`);
+}
+
 // SMG4's Blooper reel: her own pictures, short captions without friends' names, and only memories the game keeps.
 const KEPT = [...readFileSync(new URL('../src/systems/memories.js', import.meta.url), 'utf8').matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
 for (const [id, b] of Object.entries(BLOOPERS)) {

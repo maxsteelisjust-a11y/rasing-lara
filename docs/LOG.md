@@ -12,6 +12,17 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-24 · Claude · A4: the friends and each other
+Did: 47 new chats while they walk (62 now); a chat doesn't come again before the friends have had all the others, also after closing the game. 13 lines about each other in their talks from 6 hearts on. The five little scenes, one of them in two parts: "Eyes on you", "Two directors", "The perfect prank", "One bow", "The meanest". Each has a tap or two for Lara, plays once and leaves a page in the diary.
+How they come: by themselves, five calm seconds after nothing else waits (no "!", 💗, 🎁, picnic or puppet show in that place, nobody in it with something for Lara), from day 10, 4 hearts with everybody in it, one a game day. Closed in the middle: it plays again another time. Whoever comes over is there on the Map and out by the note on his door.
+Left out: five chats, Gojo with Pomni (3) and Vox with Jax (2). They are never in the same place on a walk, and that would need another timetable. The words stay in docs/CROSSOVER.md.
+Choices: no coins, hearts, cards or news for any of it; nothing asks whether a scene was seen, and the What next? page doesn't know them. Pierrot holds up a rose instead of carrying a flower. The doll Mahito made is a small picture of Gojo the wrong way round. Vox's hour on the stage is a sign ("one whole hour of Vox"), the clock of the game doesn't jump. In "The meanest" both swears of the plan stay.
+Tested: new `tools/test_crossover.mjs` (rules, and that nothing else in the save moves), new `tools/test_crossover_play.mjs` (every scene by taps, closed in the middle), every quest test with the same results as before, everything else once more, both sizes.
+Fixed on the way: whoever came over for a little scene goes on with their day when Lara leaves in the middle of it. Two tests were behind the game: `test_busy_taps` tapped on the new training ring (it opens the lessons, as it should), `test_battle_screen` tapped the Card Cup's sign only once, while a circus scene was on. `test_circus_play` now also taps again when a finger misses.
+Open: not yet on the real phones.
+For Claude: several browser tests side by side = each its own program (one Chrome draws all its pages in one process), three at a time on four cores. A new chat = one line in `CHATS`, after the others of the same friends. A new little scene = data only.
+Art needed: nothing needed. Nice to have: a small Gojo doll, sewn a bit wrong (docs/ART_WISHLIST.md).
+
 ## 2026-12-24 · Claude · A3: the new park and Mahito's burrow
 Did, park: the training ring stands on the left of the lawn, Mahito's front door on the right by the cherry tree. The middle and the whole front are free. Lara walks round both, never through them, and is behind what stands in front of her. Tapping the ring opens the lessons and she sits on its mat. Now and then she trots through the tunnel by herself. A friend who stands by the ring has something to say about it.
 Did, burrow: a new place, opened by an invitation at 4 hearts with Mahito (an old save with 4 hearts gets it at once). Before that the curtain is shut, and a tap on it makes him rude through it. Inside: the armchair (only her ears are left), the duck teapot, the sock that moves when nobody looks, the clock that always says cuddles, the lamp that bends, the strings that lift the wrong paw. His string game works there too. He is home mornings and evenings; a note hangs there when he is not.

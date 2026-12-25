@@ -372,4 +372,10 @@ export const MIGRATIONS = {
     d.version = 54;
     return d;
   },
+  // v54 -> v55: the friends and each other. Nothing seen, nothing heard yet: a save that is far along gets the little scenes one a day.
+  54: (d) => {
+    d.cross = { day: 0, seen: [], heard: {} };
+    d.version = 55;
+    return d;
+  },
 };

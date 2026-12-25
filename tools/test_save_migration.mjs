@@ -392,6 +392,14 @@ test(async (boot) => {
   assert.deepEqual([young.unlocked.rooms.includes('mahito_burrow'), young.burrow], [false, { n: 0, day: 0 }]);
 });
 
+test(async (boot) => {
+  // v55: the friends and each other. A new, empty page; what is broken in one goes, what was seen and heard stays.
+  const old = await boot({ ...v11, version: 54, daddy: { ...v11.daddy, giftDay: 999, coins: 77 }, friends: { gojo: { ...met, points: 70 } } });
+  assert.deepEqual([old.version, old.cross, old.friends.gojo.points, old.daddy.coins], [NOW, { day: 0, seen: [], heard: {} }, 70, 77]);
+  const broken = await boot({ ...v11, version: NOW, daddy: { ...v11.daddy, giftDay: 999 }, cross: { day: 'x', seen: ['one_bow', 'one_bow', 'nobody'], heard: { 'gojo+mahito': [1, 'x', 3], 'a+b': 5 } } });
+  assert.deepEqual(broken.cross, { day: 0, seen: ['one_bow'], heard: { 'gojo+mahito': [1, 3] } });
+});
+
 const { port, browser } = await startGames(), URL = `http://127.0.0.1:${port}`;
 const errors = [];
 async function worker() {

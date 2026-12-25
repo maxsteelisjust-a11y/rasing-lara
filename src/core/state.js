@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 54;
+export const SAVE_VERSION = 55;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -50,6 +50,7 @@ export function freshState() {
     noodle: { shifts: 0, day: 0, today: 0, special: { day: 0, id: null, berry: false }, last: [], sign: { noted: false, told: false } }, // the Noodle Bar (systems/noodleBar.js): the same things for her evening job; the day's shifts, points and stars are the bakery's; day/today = how many of them were here. told = Daddy knows it is hiring
     acts: asMap(),                         // circus acts (systems/acts.js): { juggle: { day, today: paid shows that day, friendDay, best: [stars per level] } }
     puppets: { day: 0, count: 0 },         // Pierrot's puppet stories (systems/puppetShows.js): the last show's game day, shows seen
+    cross: { day: 0, seen: [], heard: {} },   // the friends and each other (systems/crossover.js): the last little scene's game day, scenes seen, chats heard per company
     stories: { day: 0, seen: [] },         // the 8 and 10 heart scenes (systems/bigScenes.js): the last one's game day, scenes seen
     circus: { story: { n: 0, part: 0, day: 0, choice: null }, // the two who run the circus: their story (systems/circusStory.js): scenes done, parts done of the one that is on, game day of the last one, what Daddy chose
       ticket: { n: 0, day: 0, full: 0, room: 0 },          // Lara's ticket (systems/ticket.js): punches on this card, game day of the last one, full cards, furniture she had then

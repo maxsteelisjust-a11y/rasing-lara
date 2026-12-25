@@ -17,6 +17,7 @@ const time = (m) => `${String(Math.floor((m % DAY) / 60)).padStart(2, '0')}:${St
 const ON_THE_WAY = 10;   // game minutes they wait for Lara to get there too
 let along = null;        // { id, zone, since }: came along with Lara, for as long as she is there
 bus.on('place:changed', (place) => { if (along && place !== along.zone) along = null; });
+let out = null;          // { ids, zone }: came over for a little scene with others (scenes/meetingScene.js), for as long as it plays
 const withLara = (id) => along?.id === id && (state.place === along.zone || Math.abs(state.clock.minutes - along.since) < ON_THE_WAY);
 
 /** The blocks of one game day. */
@@ -57,6 +58,7 @@ export const whereabouts = {
     const home = homeStand(id), m = state.clock.minutes;
     if (home) return { zone: home.zone, visit: true, from: m, to: m };
     const now = stretches(id).find((s) => m >= s.from && m < s.to);
+    if (out?.ids.includes(id)) return { ...now, zone: out.zone, noodle: false, why: undefined };
     return withLara(id) ? { ...now, zone: along.zone, noodle: false, why: undefined } : now;
   },
   in(id, place) { return this.at(id)?.zone === place; },
@@ -68,6 +70,8 @@ export const whereabouts = {
   reach(id) { return stretches(id).find((s) => s.zone && s.to > state.clock.minutes); },
   /** Everywhere this friend may turn up in the next hours (their pictures are fetched ahead). */
   soon(id, place, minutes = 60) { return this.about(id) && (this.in(id, place) || stretches(id).some((s) => s.zone === place && s.from < state.clock.minutes + minutes && s.to > state.clock.minutes)); },
+  /** A little scene with these friends begins in a place (ids = null: it is over, everybody goes on with their day). */
+  comeOver(ids, zone) { out = ids && { ids, zone }; },
   /** They walk along to their own place with Lara. */
   takeAlong(id, zone) { along = { id, zone, since: state.clock.minutes }; },
 

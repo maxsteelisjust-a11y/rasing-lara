@@ -13,7 +13,8 @@ const shot = (g, name) => (process.env.SHOTS ? g.page.screenshot({ path: `${proc
 const go = async (g, place) => { await g.ev(async (p) => { (await import('/src/core/scenes.js')).scenes.go(p); }, place); await g.settled(place); };
 const until = (g, what, fn, arg = null, ms = 30000) => g.page.waitForFunction(fn, arg, { timeout: ms, polling: 60 }).catch(async () => { await shot(g, 'stuck'); assert.fail(`${width}: never ${what}`); });
 const reopen = async (g) => { await g.ev(() => window.__lara.saveGame()); await g.page.reload(); await g.settled(null); };
-const at = (g, day, minutes) => g.ev(([d, m]) => { Object.assign(window.__lara.state.clock, { day: d, minutes: m }); }, [day, minutes]);
+/** The clock; the friends' own little scenes (data/crossScenes.js) have had their turn that day. */
+const at = (g, day, minutes) => g.ev(([d, m]) => { const s = window.__lara.state; s.cross.day = d; Object.assign(s.clock, { day: d, minutes: m }); }, [day, minutes]);
 const line = (g) => g.ev(() => document.querySelector('.dialogue:not(.out) .bubble p')?.textContent || '');
 
 /** Tap the mark of a scene where it is right now (the camera follows Lara); a finger that misses tries again. */
@@ -108,7 +109,7 @@ async function momentRun(place) {
 async function lifeRun() {
   const g = await openGame({ width, height, date: '2027-05-01' });
   await finishedSave(g, { day: 22, minutes: 12 * 60 + 20 });
-  await g.ev(() => { const s = window.__lara.state; s.stories.day = 22; s.puppets.day = 22; for (const f of Object.values(s.friends)) f.scenes = [2, 4, 6, 8, 10]; });
+  await g.ev(() => { const s = window.__lara.state; s.stories.day = 22; s.cross.day = 22; s.puppets.day = 22; for (const f of Object.values(s.friends)) f.scenes = [2, 4, 6, 8, 10]; });
   // Pierrot minds, one tap and it is over
   await at(g, 22, 12 * 60 + 20); await go(g, 'circus_stage'); await g.sleep(1200);
   await g.ev(async (d) => { window.__lara.state.circus.story.n = 1; window.__lara.state.circus.moment.day = d; window.__lara.state.circus.story.day = d; const real = Math.random; let n = 0; Math.random = () => (n++ ? real() : 0.01); const r = window.__lara.scenes.room().residents; await r.after('jester'); Math.random = real; }, 22);
@@ -132,7 +133,14 @@ async function talkRun() {
   await finishedSave(g, { day: 21, minutes: 10 * 60 });
   await g.ev(() => { const s = window.__lara.state; Object.assign(s.circus.story, { n: 1, day: 21 }); Object.assign(s.circus.ticket, { n: 8, day: 20 }); s.circus.moment.day = 21; s.stories.day = 21; });
   await go(g, 'circus_gate'); await g.sleep(1500);   // the camera has come to rest
-  const talk = async (id) => { const p = await g.ev((who) => { const { img } = window.__lara.scenes.room().residents.list[who]; return [img.x, img.y - img.displayHeight * 0.35]; }, id); await g.tapRoom(...p); await until(g, `${id} talks`, () => document.querySelector('.dialogue:not(.out)')); };
+  const talk = async (id) => {   // the picture glides after Lara: a finger that misses tries again
+    for (let i = 0; i < 5; i++) {
+      const p = await g.ev((who) => { const { img } = window.__lara.scenes.room().residents.list[who]; return [img.x, img.y - img.displayHeight * 0.35]; }, id);
+      await g.tapRoom(...p);
+      if (await g.page.waitForFunction(() => document.querySelector('.dialogue:not(.out)'), null, { timeout: 8000, polling: 60 }).catch(() => null)) return;
+    }
+    await shot(g, 'stuck'); assert.fail(`${width}: ${id} never talks`);
+  };
   const choices = async () => { for (let i = 0; i < 10 && !await g.ev(() => document.querySelector('.dialogue:not(.out) .choices button')); i++) { await g.page.locator('.dialogue:not(.out) .bubble').click({ timeout: 1500 }).catch(() => {}); await g.sleep(200); } };
   const pick = async (id) => { await g.page.locator(`.dialogue:not(.out) .choices [data-id="${id}"]`).click({ timeout: 10000 }); await g.sleep(250); };
   for (const n of [9, 10]) {

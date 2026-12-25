@@ -21,6 +21,7 @@ import { FINDS } from '../data/loot.js';
 import { VISITORS } from '../data/visitors.js';
 import { MEETINGS } from '../data/meetings.js';
 import { BIG_SCENES } from '../data/bigScenes.js';
+import { CROSS_SCENES } from '../data/crossScenes.js';
 import { BLOOPERS } from '../data/bloopers.js';
 import { presents } from '../systems/presents.js';
 import { GROUP_EVENTS } from '../data/groupEvents.js';
@@ -180,6 +181,9 @@ export function sanitize() {
   j.got = [...new Set((Array.isArray(j.got) ? j.got : []).filter((id) => JOBS[id] || id === 'baker'))];
   if (!Number.isFinite(state.stories.day)) state.stories.day = 0;
   state.stories.seen = [...new Set((Array.isArray(state.stories.seen) ? state.stories.seen : []).filter((id) => BIG_SCENES[id]))];
+  if (!isObj(state.cross)) state.cross = {};
+  const x = state.cross;   // the friends and each other
+  Object.assign(x, { day: whole(x.day), seen: [...new Set((Array.isArray(x.seen) ? x.seen : []).filter((id) => CROSS_SCENES[id]))], heard: Object.fromEntries(Object.entries(isObj(x.heard) ? x.heard : {}).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.filter(Number.isInteger)])) });
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
 }
 

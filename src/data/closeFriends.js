@@ -1,4 +1,4 @@
-// The close-friend update (docs/FRIENDS_PLAN.md §3), words for the seven friends and the Grinch from 6 hearts on. CLOSER = three more everyday lines each ({ text, from: hearts }; needs = another
+// The close-friend update (docs/FRIENDS_PLAN.md §3), words for the seven friends and the Grinch from 6 hearts on. CLOSER = more everyday lines: something of their own and what they say about each other ({ text, from: hearts }; needs = another
 // friend Lara has to know first), CLOSE_QUESTS = their 6-heart quest, LATER_QUESTS = one more after that (Jax). data/visitors.js puts both in place: a quest always goes at the END of its chain, because a save remembers
 // how far along the chain it is. Fields: data/visitors.js. The little scenes these quests play: data/closeScenes.js; the 8 and 10 heart scenes: data/bigScenes.js.
 const from = 6;
@@ -8,11 +8,15 @@ export const CLOSER = {
     { text: 'I don’t miss you. I counted. Eleven times today.', from },
     { text: 'Pierrot sat with me. We said nothing. Best talk ever.', from, needs: 'pierrot' },
     { text: 'Vox asked for an interview. I gave him a door.', from, needs: 'vox' },
+    { text: 'That television said hello. I said no.', from, needs: 'vox' },
+    { text: 'The nervous one apologised to my chair. I like her.', from, needs: 'pomni' },
+    { text: 'The tall one waved. Blindfolded. At a tree.', from, needs: 'gojo' },
   ],
   gojo: [
     { text: 'I bragged about you at work. For three hours.', from },
     { text: 'Mahito waved at me. I waved harder. I’m watching him.', from, needs: 'mahito' },
     { text: 'Vox says he’s the star. Cute. I’ve met you.', from, needs: 'vox' },
+    { text: 'I told the Grinch a joke. He aged. Worth it.', from, needs: 'grinch' },
   ],
   mahito: [
     { text: 'I practised being nice. It itches.', from },
@@ -23,26 +27,35 @@ export const CLOSER = {
     { text: 'I named a camera after you. The good one.', from },
     { text: 'Pierrot got more applause than me. He didn’t even speak!', from, needs: 'pierrot' },
     { text: 'SMG4 edits in his pyjamas. I edit in silk, darling.', from, needs: 'smg4' },
+    { text: 'That jester girl screamed on my show. Ratings doubled, darling.', from, needs: 'pomni' },
+    { text: 'The Grinch asked me to whisper. Whisper! Me!', from, needs: 'grinch' },
   ],
   pierrot: [
     { text: '*holds up a calendar: a tiny paw on every day* 🗓️ ♥', words: 'I saved today for you. Also tomorrow.', from },
     { text: '*mimes a loud TV, then switches it off* 📺 🤫', words: 'Vox talks. I clap. He thinks it is for him.', from, needs: 'vox' },
     { text: '*bows to a camera, then to you, much lower* 🎥 ♥', words: 'SMG4 says “action”. I only act for you.', from, needs: 'smg4' },
+    { text: '*holds up one sock, points at the circus gate* 🧦 😠', words: 'Jax took one sock. Only one. Who does that.', from, needs: 'jax' },
   ],
   smg4: [
     { text: 'I cut everybody today. Couldn’t cut you. Deeply unprofessional.', from },
     { text: 'Gojo photobombed nine shots. He waved in all of them.', from, needs: 'gojo' },
     { text: 'Vox offered me airtime. I’d rather film Mario chewing.', from, needs: 'vox' },
+    { text: 'Jax offered to do my stunts. On me.', from, needs: 'jax' },
+    { text: 'Pomni and I compared worries. She won. Now I’m worried.', from, needs: 'pomni' },
   ],
   pomni: [
     { text: 'I made a list of safe things. It’s you. That’s it.', from },
     { text: 'Jax held a door for me. Then let go. Progress!', from },
     { text: 'SMG4 worries about everything too. We compared lists. So nice.', from, needs: 'smg4' },
+    { text: 'Pierrot practises being stuck in a box. I gave him tips.', from, needs: 'pierrot' },
+    { text: 'Vox says I have a face for radio. Is that… good?', from, needs: 'vox' },
   ],
   jax: [
     { text: 'I told Pomni you’re my dog now. She cried. Win.', from },
     { text: 'Me and Mahito swapped every sock in town. Not yours.', from, needs: 'mahito' },
     { text: 'I kept your spot warm. With my foot. Shut up.', from },
+    { text: 'I swapped SMG4’s script for a pizza menu. Better film.', from, needs: 'smg4' },
+    { text: 'The Grinch called me a nuisance. Nicest thing all week.', from, needs: 'grinch' },
   ],
 };
 

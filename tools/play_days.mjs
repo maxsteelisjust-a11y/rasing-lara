@@ -9,14 +9,14 @@ const load = async (p) => import(pathToFileURL(path.join(root, 'src', p)).href);
 globalThis.Phaser = { Scene: class {}, Math: {} };   // the cups' rules import the minigame engine; nothing of it is started here
 const [{ state, freshState, replaceState }, { bus }, { clock, DAY }] = await Promise.all(['core/state.js', 'core/bus.js', 'core/clock.js'].map(load));
 const S = {};
-for (const f of ['friends', 'meetings', 'places', 'skills', 'cups', 'bakery', 'noodleBar', 'dig', 'packs', 'prizes', 'battles', 'bowShop', 'curio', 'needs', 'wallet', 'groupEvents', 'visits', 'bigScenes', 'puppetShows', 'bloopers', 'acts',
+for (const f of ['friends', 'meetings', 'places', 'skills', 'cups', 'bakery', 'noodleBar', 'dig', 'packs', 'prizes', 'battles', 'bowShop', 'curio', 'needs', 'wallet', 'groupEvents', 'visits', 'bigScenes', 'crossover', 'puppetShows', 'bloopers', 'acts',
   'careDays', 'circusStory', 'ticket', 'cardCup', 'seasons', 'fridge', 'whereabouts', 'cards', 'cardPages']) S[f] = (await load(`systems/${f}.js`))[f];
 const { settle, initBakery } = await load('systems/shiftPay.js');
 const { catchUp } = await load('core/save.js'), { morning } = await load('systems/morning.js');
 const { nextSteps } = await load('systems/nextSteps.js');
 const D = {};
 for (const [f, k] of [['economy', 'ECONOMY'], ['visitors', 'VISITORS'], ['meetings', 'MEETINGS'], ['skills', 'TRAIN'], ['skills', 'XP'], ['skills', 'SKILLS'], ['food', 'FOODS'], ['recipes', 'RECIPES'], ['cups', 'CUPS'], ['circusCups', 'CIRCUS_CUPS'],
-  ['circusCups', 'CIRCUS_ID'], ['rooms', 'ROOMS'], ['cards', 'CARDS'], ['duelFoes', 'stepName'], ['bigScenes', 'BIG_SCENES'], ['needs', 'ACTIVITIES'], ['visits', 'VISITS'], ['acts', 'ACTS'], ['groupEvents', 'GROUP_EVENTS'],
+  ['circusCups', 'CIRCUS_ID'], ['rooms', 'ROOMS'], ['cards', 'CARDS'], ['duelFoes', 'stepName'], ['bigScenes', 'BIG_SCENES'], ['crossScenes', 'CROSS_SCENES'], ['needs', 'ACTIVITIES'], ['visits', 'VISITS'], ['acts', 'ACTS'], ['groupEvents', 'GROUP_EVENTS'],
   ['care', 'CARE'], ['petting', 'PETTING']]) D[k] = (await load(`data/${f}.js`))[k];
 S.seasons.today = () => new Date(2027, 2, 1);
 
@@ -160,6 +160,7 @@ export function playGame(kind, days = 21, { shopping = true } = {}) {
     if (!S.packs.blocked() && state.daddy.coins > 90 && (kind === 'keen' || state.clock.day % 2) && time('pack')) { S.packs.buy(); news('pack', 'first Friend Pack'); }
     for (const id of Object.keys(D.GROUP_EVENTS)) if (S.groupEvents.ready(id) && !today.party && time('party')) { today.party = true; S.groupEvents.finish(id); news(`${id}${S.groupEvents.of(id).count}`, `${id === 'movie' ? 'movie night' : 'picnic'}${S.groupEvents.of(id).count > 1 ? ' again' : ''}`, S.groupEvents.of(id).count === 1); }
     for (const who of Object.keys(state.friends)) { const id = S.bigScenes.due(who); if (id && S.whereabouts.at(who)?.zone && time('scene')) { S.bigScenes.finish(id); news(`big_${id}`, `${D.VISITORS[who].name}’s ${D.BIG_SCENES[id].hearts}♥ scene`, true); } }
+    for (const place of ['park', 'circus_stage']) { const id = S.crossover.due(place); if (id && time('scene')) { S.crossover.finish(id); news(`cross_${id}`, `the friends: ${D.CROSS_SCENES[id].title}`, true); } }
     if (S.ticket.ready() && time('chat')) S.ticket.punch();
     for (const place of ['circus_gate', 'circus_stage', 'circus_stage']) if (S.circusStory.due(place) && time('scene')) { const r = S.circusStory.finish(); if (r) { news(`circus_${r.id}`, `circus story: ${r.title}`, true); heard('pierrot', r.scenes); } }
     if (S.puppetShows.today() && !S.puppetShows.away() && time('puppet')) { const n = state.puppets.count; heard('pierrot', S.friends.addPoints('pierrot', S.puppetShows.finish())); if (n < 5) news(`puppet${n}`, `puppet story ${n + 1}`); }

@@ -13,7 +13,7 @@
 //   knew the visitor is shown, once (state.meetings.again).
 //   steps = the little scene, in order:
 //     { prop, state }             a furniture piece (or the painted TV) shows one of its states (data/furniture.js, data/rooms.js `states`; state null = normal again)
-//     { actor, sprite, at, fx, flip, quick }   someone appears (flip: true = facing right, quick = the next step starts almost at once; sprite = a visitors.js sprite name; the goose = ACTORS below; as: 'duck2' = a name for a second one of the same)
+//     { actor, sprite, at, fx, flip, quick }   someone appears (flip: true = facing right, quick = the next step starts almost at once; sprite = a visitors.js sprite name; air = hangs so high over that spot; the goose = ACTORS below; as: 'duck2' = a name for a second one of the same)
 //     { sprite: { actor, name } } an actor changes picture        { leave: actor, to }   an actor walks off and fades
 //     { say: actor, lines, mood }  dialogue panel (mood = head for the lines, default neutral; '[happy] …' tags one line)                  { lara: pose, ms, line }   Lara poses (and speaks)
 //     { up: 'sofa' }              Lara hops up on a painted piece with a seat (data/rooms.js `painted`)
@@ -62,6 +62,7 @@ export const ACTORS = {
   odd:   { size: 0.36, sprites: { idle: 'items/present_badly_wrapped' } },
   loot:  { size: 0.62, sprites: { idle: 'items/present_sack' } },
   duck:  { size: 0.26, sprites: { idle: 'items/toy_duck' } },
+  bowl:  { size: 0.4, sprites: { idle: 'items/bowl_water_3' } },   // Jax's prank (data/crossScenes.js)
   bell:  { size: 0.17, sprites: { idle: 'items/hat_bell' } },   // Pomni's lost hat bell
   popcorn: { size: 0.34, sprites: { idle: 'items/popcorn_bowl' } },
   hurdle: { size: 0.72, sprites: { idle: 'furniture/train_hurdle' } },

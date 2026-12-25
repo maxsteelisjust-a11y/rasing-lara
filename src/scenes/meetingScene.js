@@ -23,6 +23,9 @@ import { puppetShows } from '../systems/puppetShows.js';
 import { PUPPET_SHOWS } from '../data/puppetShows.js';
 import { bigScenes } from '../systems/bigScenes.js';
 import { BIG_SCENES } from '../data/bigScenes.js';
+import { crossover } from '../systems/crossover.js';
+import { CROSS } from '../data/crossScenes.js';
+import { whereabouts } from '../systems/whereabouts.js';
 import { groupEvents } from '../systems/groupEvents.js';
 import { GROUP_EVENTS, EVENT_TEXT } from '../data/groupEvents.js';
 import { sceneProps, resting, tinted, LAMP_POST } from './sceneProps.js';
@@ -48,15 +51,16 @@ export class MeetingScenes {
       bus.on('gate:blocked', ({ to }) => { const id = meetings.forGate(to, room.place); if (id) this.run(id); }),
       bus.on('prop:tv', () => { const id = meetings.forProp('tv', room.place); if (id) this.run(id); else room.cosy.daddy('tv'); }),
     ];
-    room.events.once('shutdown', () => { offs.forEach((off) => off()); this.layer?.remove(); closePanel(); });
+    room.events.once('shutdown', () => { offs.forEach((off) => off()); this.layer?.remove(); closePanel(); if (this.running) whereabouts.comeOver(null); });
     room.time.delayedCall(AUTO_MS, () => this.arrived());
     this.sync();
   }
 
   /** A quest asked her to come here: its scene plays once she has walked in, or as soon as she is awake and nothing else is on the screen. */
   arrived() {
+    if (this.room.leaving || panelOpen() || document.querySelector('.sheet, .reveal, .duel, body.minigame')) return;
     const who = friends.visiting(this.room.place);
-    if (who && !this.room.leaving && !panelOpen() && !document.querySelector('.sheet, .reveal, .duel, body.minigame')) this.playQuest(who);
+    if (who) this.playQuest(who); else this.playCross();
   }
 
   /** "!" over each meeting due in this zone, a mask over the Stage while Pierrot has a new puppet story, a get-together's own picture, the Present Job. */
@@ -154,6 +158,18 @@ export class MeetingScenes {
     });
   }
 
+  /** The friends among themselves (data/crossScenes.js): begins by itself once Lara has been standing about for a while, nobody is busy and nothing else in this place waits for her. */
+  async playCross() {
+    const sc = this.room, id = !this.running && crossover.due(sc.place), { brain, visitors, residents, time } = sc;
+    const calm = id && !brain.sleeping && !brain.following && !(brain.planOwner && brain.busyWith(brain.planOwner)) && !residents?.playing && !Object.keys(this.wanted()).length
+      && !Object.values(visitors.list).some((it) => it.busy || it.mark) && !document.querySelector('.cupshow, .shift, .journal, .ask-card');
+    if (!calm) { this.calmAt = null; return; }
+    this.calmAt ??= time.now;
+    if (time.now - this.calmAt < CROSS.calm) return;
+    const steps = crossover.steps(id);
+    await this.stage(id, { steps, over: crossover.cast(id) }, () => addNote(...crossover.finish(id)));
+  }
+
   /** Pierrot's puppet story of the day (data/puppetShows.js), then his last word, a little friendship and any heart scene it reached. */
   async playShow() {
     const show = puppetShows.due(this.room.place), who = PUPPET_SHOWS.who, T = PUPPET_SHOWS.text;
@@ -219,7 +235,7 @@ export class MeetingScenes {
   /** Their lines in the open panel. */
   speak(who, lines, mood) { return say(VISITORS[who] ? friends.voice(who, lines) : lines, mood); }
 
-  /** Play a scene's steps with the room held still, then `after`. scene.stay = who of the circus stays to watch. Leaving the room in the middle drops it (it stays due). */
+  /** Play a scene's steps with the room held still, then `after`. scene.stay = who of the circus stays to watch, scene.over = who is here for it, whatever their day says. Leaving the room in the middle drops it (it stays due). */
   async stage(key, scene, after) {
     const sc = this.room;
     this.running = key;
@@ -235,6 +251,7 @@ export class MeetingScenes {
       await Promise.all([sc.visitors?.toPlaces(scene.steps), sc.residents?.toPlaces(scene.steps), first.walk && this.walk({ x: first.walk[0], y: first.walk[1] }, first.run)]);
       sc.visitors?.hush(true);
       sc.residents?.hush(true, scene.stay);
+      if (scene.over) whereabouts.comeOver(scene.over, sc.place);
       for (const step of scene.steps) { if (!sc.sys.isActive()) return; await this.step(step, scene); }
       await after();
     } finally {
@@ -246,6 +263,7 @@ export class MeetingScenes {
       this.actors = {};
       if (sc.brain.busyWith(HOLD)) sc.brain.setPlan([{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 2000 }]);
       this.running = null;
+      whereabouts.comeOver(null);
       Object.values(this.marks).forEach((t) => t.setVisible(true));
       sc.visitors?.hush(false);
       sc.residents?.hush(false);
@@ -276,7 +294,7 @@ export class MeetingScenes {
     if (act) {
       await sceneProps[act](this, s, scene);
     } else if (s.actor) {
-      const [x, y] = s.at === 'beside' ? this.besideLara(s.actor, this.sizeOf(s.actor, s)) : s.at, img = sc.add.image(x, y, this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
+      const [x, y] = s.at === 'beside' ? this.besideLara(s.actor, this.sizeOf(s.actor, s)) : s.at, img = sc.add.image(x, y - (s.air || 0), this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
       img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), y)).setTint(tinted(sc, s.tint));
       img.setData({ size: this.sizeOf(s.actor, s), kind: s.actor }).setFlipX(!!s.flip);
       this.actors[s.as || s.actor] = img;

@@ -6,8 +6,9 @@ import { standing } from '../core/layout.js';
 import { state } from '../core/state.js';
 import { VISITORS as FIT, VIEW } from '../data/roomFit.js';
 import { herBox } from '../core/cover.js';
-import { STROLL as S, WORDS, CHATS, OPINIONS } from '../data/strolls.js';
+import { STROLL as S, WORDS, OPINIONS } from '../data/strolls.js';
 import { decor } from '../systems/decor.js';
+import { crossover } from '../systems/crossover.js';
 import { friends } from '../systems/friends.js';
 import { StrollPlan } from '../systems/strollPlan.js';
 import { panelOpen } from '../ui/dialogue.js';
@@ -115,10 +116,9 @@ export class Strolls {
 
   /** Somebody says something: a few words with a friend who is there, or a line of their own. */
   async word(free) {
-    const chats = CHATS.filter((c) => c.every(([who]) => free.includes(who)) && c !== this.lastChat);
-    if (chats.length && Math.random() < S.chat) {
-      this.lastChat = pick(chats);
-      for (const [who, line] of this.lastChat) { if (this.quiet || !this.list[who]) return; await this.say(who, line); }
+    const chat = Math.random() < S.chat && crossover.chat(free.filter((id) => !this.list[id].mark));   // whoever has something for Lara has no mind for it
+    if (chat) {
+      for (const [who, line] of chat) { if (this.quiet || !this.list[who]) return; await this.say(who, line); }
       return;
     }
     const who = free.length ? pick(free) : null;

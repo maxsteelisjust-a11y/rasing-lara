@@ -1,5 +1,6 @@
 # Crossover: the friends and each other (owner, 24 Dec 2026)
 Friends from different shows know each other: they like, tease, compete with and annoy one another, crude and funny, each fully in character (CHARACTERS.md, VOICES.md). Built as step 5 of the list on `docs/BOARD.md`.
+**Built 24 Dec 2026 (Claude):** all of it but five chats: Gojo with Pomni (3) and Vox with Jax (2) are never in the same place on a walk, and the timetable stays as it is. They stand below, ready for the day these two pairs meet.
 
 ## The rules that keep it safe
 - **Everybody's own quest line comes first.** Nothing here is a quest, and no quest, heart, card, coin, item, place or unlock depends on it. Missing any of it costs nothing.
