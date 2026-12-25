@@ -7,7 +7,7 @@ What to build with it: `docs/REFINE_PLAN.md` section 10 (park and burrow), secti
 | `mahito_burrow_day` / `_night` | Inside of Mahito's burrow, 1080x2400, layouts lined up | a new place, like the other friends' homes |
 | `burrow_outside` | His front door in the park, 1369 wide, transparent | replaces `furniture/prank_burrow` |
 | `training_ring` | One arranged training corner, 1439 wide, transparent | replaces the loose hurdle, cones and mat in the park |
-| `keepsake_*` (8) | gojo sweet box, mahito duck sock, vox framed TV, jax bitten spoon, pomni drawn door, smg4 taped video, pierrot pressed flower, grinch card (shared with Max); 256x256 | the little right shelf in the lounge, with tracking (not before) |
+| `keepsake_*` (8), IN THE GAME: `assets/items/` | gojo sweet box, mahito duck sock, vox framed TV, jax bitten spoon, pomni drawn door, smg4 taped video, pierrot pressed flower, grinch card (shared with Max); 256x256 | the little right shelf in the lounge, with tracking (not before) |
 | `trophy_card_*` (4) | Card Cup trophies, 256x256, same names as today's | swap for `items/trophy_card_*` |
 | `app_icon_lara`, `_background`, `_full` | Android icon in two layers, 1024x1024; the middle two thirds is what phones show | keep for the APK (docs only, not loaded by the game); `_full` may be the page icon |
 | `preview_park` | A mock-up only, not game art | where the ring and burrow stand |

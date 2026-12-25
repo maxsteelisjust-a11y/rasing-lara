@@ -378,4 +378,12 @@ export const MIGRATIONS = {
     d.version = 55;
     return d;
   },
+  // v55 -> v56: tracking and the keepsakes. Nothing followed yet. Whoever bought the lilac moon rug keeps it; the shop doesn't sell it any more, it is a prize now.
+  55: (d) => {
+    d.scents = { n: 0, last: 0, now: null, zone: null, found: [], rug: false };
+    if (d.shop?.hold === 'carpet_lilac') d.shop.hold = null;
+    if (Array.isArray(d.shop?.shelf)) d.shop.shelf = d.shop.shelf.filter((id) => id !== 'carpet_lilac');
+    d.version = 56;
+    return d;
+  },
 };

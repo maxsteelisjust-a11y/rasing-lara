@@ -20,6 +20,13 @@ const between = ([a, b]) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** What lies about in a room for a while: a crack, a quest's lost things, the marks of scenes (`soft`), as boxes. Also for scenes/scentTrail.js. */
+export function thingsAbout(sc) {
+  const box = (o) => { const b = o.getBounds(); return { x0: b.left, y0: b.top, x1: b.right, y1: b.bottom }; };
+  return [sc.digs?.crack, ...Object.values(sc.questItems?.items || {})].filter((o) => o?.active).map(box)
+    .concat(Object.values(sc.meetings?.wanted() || {}).map(({ at: [x, y] }) => ({ x0: x - MARK.half, x1: x + MARK.half, y0: y - MARK.up, y1: y + 20, soft: true })));
+}
+
 export class Strolls {
   constructor(room, visitors) {
     this.room = room;
@@ -44,12 +51,8 @@ export class Strolls {
   /** Where everybody else is: the end of their way while they walk. */
   others(id) { return Object.entries(this.list).filter(([other]) => other !== id).map(([other, it]) => ({ id: other, spot: it.to || [it.img.x, it.shadow.y + 2] })); }
 
-  /** What comes and goes: a crack, a quest's lost things, the marks of scenes. */
-  extras() {
-    const sc = this.room, box = (o) => { const b = o.getBounds(); return { x0: b.left, y0: b.top, x1: b.right, y1: b.bottom }; };
-    return [sc.digs?.crack, ...Object.values(sc.questItems?.items || {})].filter((o) => o?.active).map(box)
-      .concat(Object.values(sc.meetings?.wanted() || {}).map(({ at: [x, y] }) => ({ x0: x - MARK.half, x1: x + MARK.half, y0: y - MARK.up, y1: y + 20, soft: true })));
-  }
+  /** What comes and goes, and the paw print of a scent. */
+  extras() { return thingsAbout(this.room).concat(this.room.scent?.box || []); }
 
   /** Where a friend who comes in stands; the ones who are there already make room if they have to. */
   spotFor(id) {

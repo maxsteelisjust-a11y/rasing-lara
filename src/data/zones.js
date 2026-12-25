@@ -6,8 +6,7 @@
 //     { from-place: { start: [x, y], to: [x, y] } }, she fades in at start and walks to `to`.
 //   digs = spots on the lawn where a dig crack can appear, [x, y] (scenes/digSpots.js, data/loot.js).
 //   exits: left / right as in rooms.js; `down` = a sign at the bottom edge, tap only (sign = where it floats, spot = where
-//     she stands). `gate` = { skill, level, later } from data/skills.js: shut until Lara has it ("Lara needs Track 2"; `later` is said instead while that skill cannot be trained yet);
-//     a place not built yet uses SOON in rooms.js.
+//     she stands).
 //   painted, blocks = big pieces laid over the picture (rooms.js), blocks = the ground they stand on: Lara walks round it (core/walk.js).
 //   creek = water across the floor that she cannot walk in (core/walk.js): the banks' edges and the bridge's planks; creek.stones = stepping stones over it
 //     behind a skill gate (scenes/creek.js): gate, path (near bank to far bank), tap box, sign spot and words.
@@ -26,7 +25,7 @@
 //   sky = { night, tint }: one fixed lighting instead of the day/night clock (the Moonlit Circus art is already lit; night only
 //     decides how much the lantern glows show).   exits other than left / right / down are tap-only: sign = where it floats,
 //     door = a doorway drawn in the art that can be tapped, spot = where she stands to go through.
-// Park art: portrait 1080×2400 shown 720×1600. Town path leaves left (y≈690), meadow path right (y≈690), the open back arch leads to the circus, the home path is at the bottom centre.
+// Park art: portrait 1080×2400 shown 720×1600. Town path leaves left (y≈690), the path on the right (y≈690) leads nowhere, the open back arch leads to the circus, the home path is at the bottom centre.
 // Town art: bakery left, Bow Shop middle, the shuttered third shop right; the path to the park leaves on the right, under the moon arch.
 import { OPENS_AT } from './noodleBar.js';
 import { FRIEND_ZONES } from './zonesFriends.js';   // the friends' own places and the Grinch's mountain
@@ -64,7 +63,6 @@ export const ZONES = {
     finds: { duck: [[655, 952], [80, 1190], [604, 1372]] },   // Mahito's extra ducks
     exits: {
       left:  { to: 'town', spot: [24, 700], sign: [64, 572], label: 'Town' },
-      right: { to: 'meadow', spot: [466, 700], sign: [656, 585], label: 'Meadow', gate: { skill: 'track', level: 2, later: 'The meadow opens later 🌼' } },
       down:  { to: 'bedroom', sign: [96, 1360], spot: [110, 1430], label: '⌂ Home' },
       burrow: { to: 'mahito_burrow', door: { x: 597, y: 790, w: 110, h: 100 }, spot: [592, 866], sign: [597, 852], label: 'Burrow' },   // hidden behind the shut curtain until he invites her
       circus: { to: 'circus_willow_bridge', sign: [442, 560], spot: [442, 694], label: '🎪 Circus' },   // the open back arch; appears once Pierrot is a friend (circus_gate `opens`)
@@ -279,6 +277,7 @@ export const ZONES = {
       { x: 245, y: 780, poses: ['sniff'] },                 // the flower bed
       { x: 360, y: 1000, poses: ['idle', 'happy'] },
     ],
+    digs: [[600, 1290], [470, 1000], [400, 1105]],
     note: { at: [555, 600] },
     entries: {
       circus_lantern_lane: { start: [360, 1480], to: [360, 1280] },

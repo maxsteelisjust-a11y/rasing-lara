@@ -12,7 +12,7 @@ import { cards } from './cards.js';
 import { startMinigame } from '../minigames/engine.js';
 import { MINIGAMES } from '../data/minigames.js';
 import { SKILLS } from '../data/skills.js';
-import { CUPS, SHOW } from '../data/cups.js';
+import { CUPS, SHOW, TROPHY } from '../data/cups.js';
 import { CIRCUS } from '../data/acts.js';
 import { CIRCUS_ID, CIRCUS_CUPS, CIRCUS_SHOW } from '../data/circusCups.js';
 import { ACCESSORIES } from '../data/accessories.js';
@@ -35,8 +35,8 @@ export const cups = {
   /** The words and crowd of the show. */
   words: (ladder) => (isCircus(ladder) ? CIRCUS_SHOW : SHOW),
 
-  /** Skills with a lesson to take to a show. */
-  skills: () => Object.keys(SKILLS).filter((id) => SKILLS[id].game),
+  /** Skills with cups to win (Track has none: it grows with the scents she follows). */
+  skills: () => Object.keys(SKILLS).filter((id) => TROPHY[id]),
   record: (skill, cup) => state.cups[skill]?.[cup] || { best: 0, runs: 0, prize: false },
   won(skill, cup) { return this.record(skill, cup).best >= E.winRosettes; },
 

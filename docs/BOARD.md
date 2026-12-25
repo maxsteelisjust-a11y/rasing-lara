@@ -6,7 +6,6 @@ Only one Claude Code chat works at a time.
 **Part A: people and stories** is finished (24 Dec 2026): docs/BOARD_HISTORY.md.
 
 **Part B: Lara and the world**
-- [ ] [Claude] **B1. Tracking and the 8 keepsakes** in the places we have; the meadow sign goes, Gojo gets a new entrance — docs/REFINE_PLAN.md §6
 - [ ] [ ] **B2. Tricks and habits** — docs/REFINE_PLAN.md §5
 - [ ] [ ] **B3. Odin,** the owner's own dog, lives in the house: wandering, mischief, begging and a little care (all 15 poses ready: `assets/incoming/odin/`) — docs/REFINE_PLAN.md §11 The 10 owner-approved sound effects are also ready in `assets/incoming/odin/sounds/` (25 Dec 2026).
 - [ ] [ ] **B4. Lara's softer voice** (small): ten sounds swapped, sniffing and eating go — `assets/incoming/sounds_soft/README.md`

@@ -22,6 +22,7 @@ import { friends } from './friends.js';
 import { groupEvents } from './groupEvents.js';
 import { places } from './places.js';
 import { puppetShows } from './puppetShows.js';
+import { scents } from './scents.js';
 import { skills } from './skills.js';
 import { ticket } from './ticket.js';
 import { whereabouts } from './whereabouts.js';
@@ -62,6 +63,7 @@ const about = {
   },
   party() { const id = liveIds(GROUP_EVENTS).find((x) => groupEvents.of(x).count && groupEvents.ready(x)); return id ? { name: GROUP_EVENTS[id].name, icon: GROUP_EVENTS[id].icon } : null; },
   puppet() { return puppetShows.today() ? { when: puppetShows.away() || '' } : null; },
+  scent() { return scents.today() ? { where: scents.where() } : null; },
   ticket() { const { n, of } = ticket.card(); return ticket.ready() ? { n: n % of, of } : null; },
   reel() { return places.open('glitch_studio') && !bloopers.spent() && bloopers.tape().length ? {} : null; },
   page() {   // the fullest page she has started

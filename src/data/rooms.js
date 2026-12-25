@@ -11,14 +11,14 @@
 // painted: { id: { box: [x0, y0, x1, y1] = tap area } } big pieces that are part of the picture (scenes/roomPainted.js), never in Decorate. An id of data/homeSpots.js = a cosy spot of Lara's
 //   (scenes/cosySpots.js): stand = where she goes, seat = up on it, beside = { slot, stand }: her place while something stands in that slot, den: true = where she sleeps in a room without a bed.
 //   face = which way she looks there (-1 left, 1 right), along = where she walks on to, glass = the window panes, spots = little stars that twinkle, at = where water, a bubble or a cookie appears, over = a piece this one lies in front of, anywhere: true = she goes to the spot Daddy tapped (the rug), brings = pictures of small things that come out of it.
-//   tap = an action instead: 'cards' (the binder), 'fridge' (stock + Market), 'cook' (food menu), 'bath' (stand = where she hops out), 'potty' (stand = in front of it, seat = her feet up on it), 'trophies', 'photos', 'tv' (a meeting, data/meetings.js, or else a show). The TV: screen = [x, y, width] of the glass, states = pictures for it (a scene's
+//   tap = an action instead: 'cards' (the binder), 'fridge' (stock + Market), 'cook' (food menu), 'bath' (stand = where she hops out), 'potty' (stand = in front of it, seat = her feet up on it), 'trophies', 'keepsakes', 'photos', 'tv' (a meeting, data/meetings.js, or else a show). The TV: screen = [x, y, width] of the glass, states = pictures for it (a scene's
 //   { prop: 'tv', state }). looks = pictures laid over a piece while something happens ({ open: { img, at: [left, top, width], glows } }: open fridge, lit stove, foam in the tub); front = a cut-out of it ({ img, at, y }) for a piece that stands out on the
 //   floor at y, so she can walk behind it. Both have a `_day` and a `_night` picture (glows: one picture with its own light).
 //   pieces = [{ img, at, y }]: a big thing that is not in the picture but laid over it (y = it stands out there and Lara may be behind it; without: always behind her; the ground it takes: `blocks` in data/zones.js), back: true = friends may stand in front of it. steam = where the stove steams. photos.frames = the inside of each frame, trophies.boards = [x0, x1, y, height of a cup] per board.
 // walls: [{ img, x, y, w, season }] decorations hung on the wall (middle + width) while that season is on; part of the picture, never tappable.
 // favourites: [{ x, y, poses }] places she likes to trot to and rest at (rug, window, sunbeam, flowers), unless = as in scenery; beams: soft sunbeams by day { x, y, w, h, angle, alpha }.
 // meal = where Lara sits to eat a cooked meal (kitchen, in front of the table).
-// exits: one per side ('left' / 'right'): to = the room next door (a place not in ROOMS yet says its SOON line). Walking her to
+// exits: one per side ('left' / 'right'): to = the room next door. Walking her to
 //   that floor edge while Daddy points past it slides the next room in. door = a doorway drawn in the room art (rooms with open archways have no door: the edge slide and a sign do it)
 //   ({ x, y, w, h }, middle + size): tapping it sends her through. spot = where she stands to go through the door
 //   (and where she arrives when she comes in that way). label = words on the little sign.
@@ -99,7 +99,8 @@ const HOUSE_ROOMS = {
       fire:     { box: [64, 808, 248, 938], stand: [166, 1004], beside: { slot: 'tree', stand: [345, 1006] }, den: true },
       photos:   { box: [82, 345, 232, 432], tap: 'photos', frames: [[91, 365, 144, 421], [169, 365, 221, 421]] },
       trophies: { box: [80, 446, 232, 576], tap: 'trophies', boards: [[93, 223, 495, 29], [93, 223, 550, 35]] },
-      binder:   { box: [568, 530, 646, 578], tap: 'cards' },   // the two boards above it stay empty for keepsakes (docs/REFINE_PLAN.md)
+      keepsakes: { box: [568, 446, 646, 526], tap: 'keepsakes', boards: [[573, 633, 486, 24], [573, 633, 527, 24]] },   // what her nose finds (data/scents.js)
+      binder:   { box: [568, 530, 646, 578], tap: 'cards' },
     },
     lanterns: [{ x: 233, y: 318, r: 58 }, { x: 563, y: 329, r: 58 }, { x: 150, y: 884, r: 78, soft: true }],   // the last one is the fire
     walls: [   // fairy lights over the curtain and along the window sill: the top bar would hide anything higher on a phone
@@ -201,4 +202,3 @@ export const ROOMS = { ...HOUSE_ROOMS, ...ZONES };
 export const OUTSIDE = liveIds(ZONES).filter((id) => ZONES[id].map !== false);
 
 // Places that are not built yet: what the way there says.
-export const SOON = { meadow: 'The meadow opens soon 🌼' };

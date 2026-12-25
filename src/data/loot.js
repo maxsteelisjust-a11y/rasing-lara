@@ -1,12 +1,12 @@
 // What a dig spot gives (DESIGN §6.2, docs/CARDS.md §8). systems/dig.js rolls it.
-// DIG_SPOTS: a zone shows one crack at a time; respawnMin = game minutes before the next crack appears;
+// DIG_SPOTS: a zone shows one crack at a time; respawnMin = game minutes before the next crack appears (rest = longer in these places: one a game day);
 //   gate = skill needed to dig (data/skills.js).
 // DIG_LOOT[zone]: weights = chance of each kind of find (card / coins / seed / forage); coins = [min, max];
 //   seeds / forage = which finds can come up; cardOdds = rarity weights for a card; pity = digs in a row without a card
 //   before the next one always gives a card. The very first dig gives the Starter Deck chest instead (STARTER in cards.js).
 // FINDS: every seed and forage item: name, picture, kind (kept in the bag, shown in the Journal Collection), uses ('sell' = the Curio Shop buys it,
 //   'craft' = Mahito reshapes it, 'cook' = the bakery's wild berry; 'gift' and 'plant' are meant for later).
-export const DIG_SPOTS = { respawnMin: 90, gate: { skill: 'dig', level: 1 } };
+export const DIG_SPOTS = { respawnMin: 90, rest: { circus_gate: 1440, gojo_academy: 1440 }, gate: { skill: 'dig', level: 1 } };
 
 // Tap-to-dig (scenes/digAction.js): taps needed (fewer per Dig level above 1, never below minTaps), stars by how fast
 // Daddy tapped (taps per second for 3 and 2 stars), what she says proudly, how long her proud turn takes (happy, celebrate)

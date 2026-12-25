@@ -263,7 +263,7 @@ if (PART === 'all' || PART === 'meetings') {
 // ---- 8. meetings (each plays once; auto-tap the dialogue so they run to the end) --------------------------------
 const mids = await ev(async () => Object.keys((await import('/src/data/meetings.js')).MEETINGS));
 for (const id of mids) {
-  const zone = await ev(async (i) => { const t = (await import('/src/data/meetings.js')).MEETINGS[i].trigger; return t.zone || (t.gate ? 'park' : 'lounge'); }, id);   // the shut gate is in the park, the TV in the lounge
+  const zone = await ev(async (i) => { const t = (await import('/src/data/meetings.js')).MEETINGS[i].trigger; return t.zone || 'lounge'; }, id);   // the shut gate is in the park, the TV in the lounge
   await S(`meeting_${id}`, async () => {
     await ev(async (i) => { const { state } = await import('/src/core/state.js'); const { MEETINGS } = await import('/src/data/meetings.js');
       state.meetings.done = state.meetings.done.filter((m) => m !== i); state.friends[MEETINGS[i].who].met = false; }, id);   // a friend she knows is never met twice

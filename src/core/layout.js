@@ -203,6 +203,18 @@ export function standing(manifest, placeId, pick = {}, size = FIT.size.max) {
   return { room, still, boxOf, alone };
 }
 
+/** Where a paw print of a scent may lie in a place (systems/trailPlan.js): lying(...)([x, y]) = is it on the screen, clear of the bars, of everything to tap, of whoever has a fixed place there, and of the
+ *  ground a big piece stands on? Cracks and lost things come and go: the scene looks at the ones that are there (scenes/scentTrail.js). */
+export function lying(manifest, placeId, pick = {}) {
+  const room = ROOMS[placeId], v0 = viewOf(room, ...SAFE.phones[0]), r = FIND.tap / 2;
+  const things = placeItems(manifest, placeId, pick).filter((it) => (it.tap || it.kind === 'prop') && it.kind !== 'dig' && it.kind !== 'find').map((it) => (it.kind === 'exit' ? signSweep(it, v0, room) : it.box));
+  for (const [id, days] of Object.entries(DAYS)) for (const key of new Set(Object.values(days).flat().map(([, k]) => k))) if (STANDS[key].zone === placeId) for (const spot of STANDS[key].spots) things.push(visitorBox(manifest, room, id, spot, STANDS[key].sprite));
+  return ([x, y]) => {
+    const it = { kind: 'find', id: 'print', box: { x0: x - r, x1: x + r, y0: y - r, y1: y + r }, tap: true };
+    return !(room.blocks || []).some(([x0, y0, x1, y1]) => overlap(it.box, { x0, y0, x1, y1 }, -r / 2)) && !things.some((b) => overlap(it.box, b, SAFE.gap)) && !cutOff(it, room, v0) && !underBars(it, room).length;
+  };
+}
+
 /** The two who run the circus, wherever they stand (data/residents.js): on the screen, and not over a sign, a door, a thing to tap or a friend's own place (a tenth of them may touch it, as they are
  *  drawn, not framed; friends at their normal size, as these two never grow with the setting). */
 export function residentClashes(manifest) {

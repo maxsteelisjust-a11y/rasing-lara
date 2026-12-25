@@ -8,6 +8,7 @@ import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
 import { friends } from './friends.js';
 import { places } from './places.js';
+import { skills } from './skills.js';
 import { presentJob } from './presentJob.js';
 import { MEETINGS, HOMES } from '../data/meetings.js';
 import { VISITORS } from '../data/visitors.js';
@@ -24,14 +25,14 @@ export const meetings = {
       && (this.isAgain(id) || (!this.isDone(id) && (MEETINGS[id].always || !state.friends[MEETINGS[id].who]?.met))));
   },
 
-  /** True when every condition of the trigger holds. ctx = { place, gate, prop } for the moment being checked. */
+  /** True when every condition of the trigger holds. ctx = { place, prop } for the moment being checked. */
   ready(id, ctx = {}) {
     const t = MEETINGS[id].trigger;
     if (t.day && state.clock.day < t.day) return false;
     if (t.digs && (state.stats.digs || 0) < t.digs) return false;
     if (t.friend && friends.hearts(t.friend.id) < t.friend.hearts) return false;
     if (t.zone && t.zone !== (ctx.place ?? state.place)) return false;
-    if (t.gate && t.gate !== ctx.gate) return false;
+    if (t.trained && !skills.trained()) return false;
     if (t.prop && t.prop !== ctx.prop) return false;
     if (t.season && !seasons.active(t.season)) return false;
     if (t.offSeason && seasons.active(t.offSeason)) return false;
@@ -40,8 +41,6 @@ export const meetings = {
 
   /** Meetings in this zone that are due now (they show a "!" at their spot; one that waits for a tap on the TV shows it over the TV). */
   dueHere(place) { return this.waiting().filter((id) => { const t = MEETINGS[id].trigger; return t.zone === place && this.ready(id, { place, prop: t.prop }); }); },
-  /** The meeting this blocked gate starts, if any. */
-  forGate(to, place) { return this.waiting().find((id) => MEETINGS[id].trigger.gate && this.ready(id, { place, gate: to })) || null; },
   /** The meeting tapping this furniture action starts, if any. */
   forProp(tap, place) { return this.waiting().find((id) => MEETINGS[id].trigger.prop && this.ready(id, { place, prop: tap })) || null; },
 

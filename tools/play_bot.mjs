@@ -1,6 +1,6 @@
 // A robot that plays the open game (tools/game_page.mjs) with real taps, for tests that play from start to finish: it taps talks away, plays every minigame move,
 // card battles, shifts, cup shows, card reveals and the taps a scene asks for. `const bot = robot(g)` · bot.busy() = what is on the screen · bot.settle({ answers }) = goes on
-// until Lara is free again · bot.friend(id, [answers]) = talks to a friend · bot.tapThing(name) · bot.go(place) by the Map · bot.mini() = one move of a minigame. answers = choice ids to pick when a talk offers them. robot(g, { on: true }) goes on to the next battle where one is offered.
+// until Lara is free again · bot.friend(id, [answers]) = talks to a friend · bot.tapThing(name) · bot.go(place) by the Map · bot.follow() = the paw prints here to their end · bot.mini() = one move of a minigame. answers = choice ids to pick when a talk offers them. robot(g, { on: true }) goes on to the next battle where one is offered.
 const SKIP = ['bye', 'later', 'back', 'skip', 'no'];
 
 export function robot(g, { patience = 90000, on = false } = {}) {
@@ -192,5 +192,21 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     }
     throw new Error(`${id} does not answer a tap at ${JSON.stringify(await g.place())}`);
   }
-  return { busy, tap, center, settle, tapAt, go, friend, said, sleep, mini: STEP.mini };
+  /** Follow the paw prints in this room to their end. Returns how many taps it took, 0 when there are none. */
+  async function follow(each = () => {}) {
+    const at = () => g.ev(() => window.__lara.scenes.room()?.scent?.on?.i ?? null);
+    for (let i = 0; i < 12 && await at() === null; i++) await sleep(300);
+    let taps = 0;
+    for (let i = await at(); i !== null && taps < 40;) {
+      await tapAt((room) => { const { on, nose } = room.scent, [x, y] = on.points[on.i]; return nose.visible && nose.alpha > 0.5 ? { x: nose.x, y: nose.y } : { x, y }; });
+      taps++;
+      for (const t0 = Date.now(); Date.now() - t0 < 5000 && await at() === i && await busy() === 'free';) await sleep(80);
+      if (await busy() !== 'free') await settle();
+      const now = await at();
+      if (now !== i) { await each(i); i = now; }
+    }
+    if (taps) { for (let i = 0; i < 30 && await busy() === 'free'; i++) await sleep(100); await settle(); }
+    return taps;
+  }
+  return { busy, tap, center, settle, tapAt, go, friend, follow, said, sleep, mini: STEP.mini };
 }

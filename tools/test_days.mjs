@@ -86,7 +86,7 @@ test('something that opens is told once; an old save hears nothing about what it
   state.clock.day = 30; state.skills.manners.level = 3; state.meetings.done = ['pierrot']; state.bakery.shifts = 3;
   assert.deepEqual([openings(), state.told], [[], ['town', 'bakery', 'bow_shop', 'cups']]);
   state.shop.curio = true; assert.deepEqual(openings().map((o) => o.id), ['curio']);
-  assert.equal(Object.keys(OPENINGS).length, 7);
+  assert.equal(Object.keys(OPENINGS).length, 8);
 });
 test('a new game owns the first set of furniture; the rest is sold or won, each in one way', () => {
   replaceState(freshState());
@@ -112,7 +112,7 @@ test('every idea for today is short, and is only told when it is true', () => {
   for (const i of todayIdeas()) assert.ok(i.text.length <= 100, `${i.text} (${i.text.length})`);
   for (const s of NEXT.steps) assert.ok(s.text.length <= 130, s.id);
   assert.ok(!ids.includes('ticket')); state.circus.story.n = 1; assert.ok(todayIdeas().some((i) => i.id === 'ticket')); state.circus.ticket.day = 5; assert.ok(!todayIdeas().some((i) => i.id === 'ticket'), 'punched today');
-  assert.equal(IDEAS.list.length, 13); assert.equal(nextSteps().length, NEXT.show);
+  assert.equal(IDEAS.list.length, 14); assert.equal(nextSteps().length, NEXT.show);
 });
 console.log(bad ? `${bad} failed` : 'all passed');
 process.exit(bad ? 1 : 0);

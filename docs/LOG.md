@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · B1: tracking and the eight keepsakes
+Did: Track is a real lesson on the mat (sniff a print, follow the trail with a finger, found it). From then on a trail of paw prints lies somewhere outside once a game day: the first in the park, then in every open place, also the friends' own. Tap print after print, Lara sniffs along; a wiggling nose shows the next one, at once for a beginner, after a while for a good nose. No clock, nothing to lose. The Map shows a nose on the place, What next? names it.
+Two of three trails lead to a keepsake (while some are left), each third to something small: a treat, a few coins, now and then a card. The eight keepsakes stand on the lounge's little right shelf; a tap tells in the friend's words where each came from. The meadow sign is gone. Gojo now strolls over after her very first lesson. One crack a day also at the Tent Gate and at Gojo's academy.
+Decided: a keepsake lies at the friend's own place, or, while that is still shut, where they stand (park or town), so every one can be found in every save. Track has no dog show cup (there is no trophy for it): 3 scents followed lift it to level 6, 8 scents to level 10. The Lilac moon rug left the shop and comes with the fourth keepsake; whoever has it keeps it and gets 60 coins then. Nobody follows a scent: it moves on after two days.
+Found and fixed: no skill could ever reach level 10 (a number was missing), and a skill at the very top still said "win the Cup". A friend could have stood inside the burrow's hill.
+Tested: `test_tracking` (40 new and 40 old games on paper: all eight found), `test_tracking_play` by taps with the game closed in the middle of a trail, every other test, 360x820 and 412x880. Not yet on the real phone.
+Open: nothing.
+Art needed: none. (A dog-show trophy for Track would be nice one day.)
+
 ## 2026-12-25 · Claude (director chat) · Lara's softer voice
 Did: ten softer sounds for Lara, chosen by the owner, wait in `assets/incoming/sounds_soft/`; step B4 on the board. The owner wants no sniffing and eating sounds any more. No game code changed.
 For Claude: small, do it after what you are building now.

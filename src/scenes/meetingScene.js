@@ -1,5 +1,5 @@
 // Meeting scenes in a room (data/meetings.js, systems/meetings.js): a "!" marks a meeting that is due in this zone (tap
-// it to start; an `auto` one starts by itself), a blocked gate or a tapped TV can start one too. The scene plays its steps:
+// it to start; an `auto` one starts by itself), a tapped TV can start one too. The scene plays its steps:
 // people appear and change pictures, the dialogue panel, Lara poses and trots, two tiny minigames (scenes/sceneGames.js)
 // and the acting bits of scenes/sceneProps.js. A clear layer keeps taps off the room meanwhile.
 // Afterwards the visitor is unlocked (systems/meetings.js). A quest's `found` scene plays the same way and ends in the hand-in; so do the 8 and 10 heart scenes, movie night, the picnic and the circus's own story.
@@ -48,7 +48,6 @@ export class MeetingScenes {
     this.autoSet = new Set();   // `auto` meetings already timed to start in this room
     this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => { this.sync(); this.arrived(); } });
     const offs = [
-      bus.on('gate:blocked', ({ to }) => { const id = meetings.forGate(to, room.place); if (id) this.run(id); }),
       bus.on('prop:tv', () => { const id = meetings.forProp('tv', room.place); if (id) this.run(id); else room.cosy.daddy('tv'); }),
     ];
     room.events.once('shutdown', () => { offs.forEach((off) => off()); this.layer?.remove(); closePanel(); if (this.running) whereabouts.comeOver(null); });
@@ -56,9 +55,12 @@ export class MeetingScenes {
     this.sync();
   }
 
+  /** Something has the screen already: a talk, a sheet, a card, a lesson. */
+  taken() { return panelOpen() || !!document.querySelector('.sheet, .reveal, .duel, .digtap, .cupshow, body.minigame'); }
+
   /** A quest asked her to come here: its scene plays once she has walked in, or as soon as she is awake and nothing else is on the screen. */
   arrived() {
-    if (this.room.leaving || panelOpen() || document.querySelector('.sheet, .reveal, .duel, body.minigame')) return;
+    if (this.room.leaving || this.taken()) return;
     const who = friends.visiting(this.room.place);
     if (who) this.playQuest(who); else this.playCross();
   }
@@ -71,7 +73,10 @@ export class MeetingScenes {
     for (const [id, m] of Object.entries(want)) {
       if (m.auto && !this.autoSet.has(id)) {
         this.autoSet.add(id);
-        sc.time.delayedCall(AUTO_MS, () => { if (!sc.leaving && !sc.brain.sleeping) this.wanted()[id]?.go(); });
+        sc.time.delayedCall(AUTO_MS, () => {
+          if (sc.leaving || sc.brain.sleeping) return;
+          if (this.taken()) this.autoSet.delete(id); else this.wanted()[id]?.go();   // busy just now: try again in a moment
+        });
       }
       this.mark(id, m.at, m.go, m.icon);
     }

@@ -1,9 +1,12 @@
 // The pieces that are part of a room's picture (data/rooms.js `painted`): a tap area over each (a cosy spot of Lara's, scenes/cosySpots.js, or a `tap` action like any furniture), the TV's
-// screen (a colour with a picture on it, or one of its `states`: Vox), her cups on the shelf and her closest friends in the frames, the fridge's open door and the lit oven (`looks`), and a cut-out of a piece
+// screen (a colour with a picture on it, or one of its `states`: Vox), her cups on the shelf, her keepsakes on the other one and her closest friends in the frames, the fridge's open door and the lit oven (`looks`), and a cut-out of a piece
 // that stands out on the floor (`front`: the kitchen table), so Lara can walk behind it. Outside a big piece may be laid over the picture (`pieces`: the training ring, Mahito's front door). Nothing here can be moved in Decorate.
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
+import { state } from '../core/state.js';
 import { cosy } from '../systems/cosy.js';
+import { KEEPSAKES } from '../data/scents.js';
+import { scents } from '../systems/scents.js';
 import { HOME_SPOTS } from '../data/homeSpots.js';
 import { VISITORS } from '../data/visitors.js';
 import { FLOOR_DEPTH } from './roomProps.js';
@@ -15,7 +18,7 @@ const headOf = (id) => `${VISITORS[id].head}_happy`;
 /** Pictures the painted pieces of a room need now. */
 export function paintedImages(def) {
   const p = def.painted || {};
-  return [...Object.values(p).flatMap((d) => Object.values(d.states || {})), ...Object.values(p).flatMap((d) => [...Object.values(d.looks || {}), d.front, ...(d.pieces || [])].filter(Boolean).flatMap(partsOf)), ...Object.values(p).flatMap((d) => d.brings || []), ...(p.trophies ? cosy.trophies().map((t) => t.img) : []), ...(p.photos ? cosy.closest().map(headOf) : [])];
+  return [...Object.values(p).flatMap((d) => Object.values(d.states || {})), ...Object.values(p).flatMap((d) => [...Object.values(d.looks || {}), d.front, ...(d.pieces || [])].filter(Boolean).flatMap(partsOf)), ...Object.values(p).flatMap((d) => d.brings || []), ...(p.trophies ? cosy.trophies().map((t) => t.img) : []), ...(p.keepsakes ? state.scents.found.map((id) => KEEPSAKES[id].img) : []), ...(p.photos ? cosy.closest().map(headOf) : [])];
 }
 
 export class RoomPainted {
@@ -36,6 +39,7 @@ export class RoomPainted {
     }
     if (this.defs.tv) this.buildScreen(this.defs.tv);
     if (this.defs.trophies) this.fillShelf(this.defs.trophies);
+    if (this.defs.keepsakes) this.keep(this.defs.keepsakes);
     if (this.defs.photos) {
       this.hang();
       room.events.once('shutdown', bus.on('friend:heart', () => ensure(paintedImages(room.room)).then(() => room.sys.isActive() && this.hang())));
@@ -126,6 +130,16 @@ export class RoomPainted {
       const img = this.room.add.image(x0 + ((n + 0.5) * (x1 - x0)) / Math.max(row.length, 3), y, t.img).setOrigin(0.5, 0.98).setDepth(WALL_DEPTH);
       this.things.push(img.setScale(h / img.height).setTint(this.tintColor));
     }));
+  }
+
+  /** The keepsakes her nose has found: each has its own place, four on a board, standing close together. */
+  keep({ boards }) {
+    const all = Object.keys(KEEPSAKES), row = Math.ceil(all.length / boards.length);
+    all.forEach((id, i) => {
+      if (!scents.found(id)) return;
+      const [x0, x1, y, h] = boards[Math.floor(i / row)], img = this.room.add.image(x0 + (((i % row) + 0.5) * (x1 - x0)) / row, y, KEEPSAKES[id].img).setOrigin(0.5, 0.96).setDepth(WALL_DEPTH + (i % 2) * 0.001);
+      this.things.push(img.setScale(h / img.height).setTint(this.tintColor));
+    });
   }
 
   /** Her closest friends' faces, one in each frame. */

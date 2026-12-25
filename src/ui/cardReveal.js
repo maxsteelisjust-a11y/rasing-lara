@@ -1,4 +1,4 @@
-// Finds shown one at a time (bus 'finds:show': what a dig brought up, systems/dig.js; a visitor's card gift or present, systems/friends.js; a Friend Pack, systems/packs.js),
+// Finds shown one at a time (bus 'finds:show': what a dig brought up, systems/dig.js; what lay at the end of a scent, systems/scents.js; a visitor's card gift or present, systems/friends.js; a Friend Pack, systems/packs.js),
 // tap to go on:
 // a card waits face down in the light of its rarity, then turns over and sparkles: the rarer, the bigger the show (data/reveals.js). Coins and finds pop up, the very
 // first dig opens the buried chest with the Starter Deck, and a pack is torn open first and ends with its cards side by side. Styles in ui/reveal.css.
@@ -11,6 +11,10 @@ import { presents } from '../systems/presents.js';
 import { PRESENT_TEXT } from '../data/presents.js';
 import { CARDS, RARITY } from '../data/cards.js';
 import { FINDS } from '../data/loot.js';
+import { KEEPSAKES, SCENT_TEXT } from '../data/scents.js';
+import { FOODS } from '../data/food.js';
+import { FURNITURE } from '../data/furniture.js';
+import { VISITORS } from '../data/visitors.js';
 import { REVEAL, PACK, SPARE } from '../data/reveals.js';
 import { cardHtml } from './cardView.js';
 import { bitsHtml } from './cardMoment.js';
@@ -114,7 +118,18 @@ const DRAW = {
     at(R.wait + R.flip, () => { delete el.dataset.busy; });
   },
   coins(el, s) {
-    el.innerHTML = `<div class="stage"><span class="coin">🪙</span></div><h3>+${s.amount} coins</h3><p>Lara dug up some shiny coins!</p>${tap}`;
+    el.innerHTML = `<div class="stage"><span class="coin">🪙</span></div><h3>+${s.amount} coins</h3><p>${s.sniffed ? SCENT_TEXT.coins : 'Lara dug up some shiny coins!'}</p>${tap}`;
+  },
+  keepsake(el, s) {
+    const k = KEEPSAKES[s.id];
+    el.innerHTML = `<div class="stage">${glow()}<img class="find present" src="${url(k.img)}" alt=""></div><h3>${k.name}</h3><p>${SCENT_TEXT.foundSub(VISITORS[k.who].name)}</p>${tap}`;
+  },
+  treat(el, s) {
+    el.innerHTML = `<div class="stage"><img class="find" src="${url(FOODS[s.id].img)}" alt=""></div><h3>${FOODS[s.id].name}</h3><p>${SCENT_TEXT.treat}</p>${tap}`;
+  },
+  prize(el, s) {
+    const f = FURNITURE[s.id];
+    el.innerHTML = `<div class="stage">${glow()}<img class="find present" src="${url(f.img)}" alt=""></div><h3>${f.name}</h3><p>${s.had ? SCENT_TEXT.rugOwned(s.coins) : SCENT_TEXT.rug}</p>${tap}`;
   },
   present(el, s) {
     const p = presents.item(s.id);

@@ -21,6 +21,7 @@ export const FRIEND_ZONES = {
       { x: 215, y: 1140, poses: ['sniff'] },                // the glowing crack in the path
       { x: 570, y: 1180, poses: ['sniff', 'idle'] },        // the flowers
     ],
+    digs: [[215, 1140], [560, 1210], [440, 960]],
     note: { at: [360, 740] },
     exits: { down: { to: 'park', sign: [360, 1350], spot: [360, 1410], label: '⌂ Park' } },
   },

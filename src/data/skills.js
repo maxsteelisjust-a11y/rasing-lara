@@ -1,14 +1,15 @@
 // Skills Lara learns by training in the park (DESIGN §5, §5.1). Data only: systems/skills.js reads it.
 // Levels run 1–10 in tiers (TIERS = the top level of each tier). Training adds XP inside a tier; going past a tier's top
 // needs a win at that skill's Cup (data/cups.js, DESIGN §5.2), so a skill starts capped at TIERS[0]. Level 0 = not learned yet.
+// Track has no cup: the scents she has followed lift its cap (`trails` = how many for each next tier, data/scents.js).
 // XP.need[n] = XP to go from level n to n+1. A training session gives XP.base plus XP.stars[stars] (stars = bonus XP).
 // TRAIN: what a session does to her needs, and the least energy she needs to train (she's too sleepy below it).
 // Each skill: name, short (used in "Lara needs Jump 2"), icon, game = its minigame in data/minigames.js,
-//   what = one line for the picker, soon = shown instead of training while its lessons are not built yet.
+//   what = one line for the picker, trails = see above.
 export const TIERS = [3, 6, 10];
 
 export const XP = {
-  need: [10, 20, 30, 45, 60, 80, 100, 125, 150],
+  need: [10, 20, 30, 45, 60, 80, 100, 125, 150, 180],
   base: 6,
   stars: { 1: 0, 2: 3, 3: 6 },
 };
@@ -24,6 +25,9 @@ export const SKILLS = {
     what: 'Hop over hurdles and logs' },
   dig:     { name: 'Dig', short: 'Dig', icon: '⛏️', game: 'train_dig',
     what: 'Dig without hitting the stones' },
-  track:   { name: 'Track', short: 'Track', icon: '👃',
-    what: 'Follow a scent trail', soon: 'Tracking lessons come later 👃' },
+  track:   { name: 'Track', short: 'Track', icon: '👃', game: 'train_track', trails: [3, 8],
+    what: 'Follow a scent trail' },
 };
+
+/** The top level of a skill that grows with the scents she has followed (n of them). */
+export const trailCap = (id, n) => TIERS[Math.min(TIERS.length - 1, SKILLS[id].trails.filter((t) => n >= t).length)];

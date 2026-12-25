@@ -7,7 +7,8 @@ import { FURNITURE } from '../data/furniture.js';
 import { RECIPES } from '../data/recipes.js';
 import { TOYS } from '../data/toys.js';
 import { settings } from './settings.js';
-import { SKILLS } from '../data/skills.js';
+import { SKILLS, trailCap } from '../data/skills.js';
+import { SCENTS, KEEPSAKES } from '../data/scents.js';
 import { CUPS, skillCap } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
@@ -87,9 +88,10 @@ export function sanitize() {
       r.prize = r.prize === true;
     }
   }
+  cleanScents();
   for (const [id, s] of Object.entries(state.skills)) {
     if (!SKILLS[id] || !isObj(s)) { delete state.skills[id]; continue; }
-    s.level = Number.isFinite(s.level) ? Math.min(skillCap(state.cups[id]), Math.max(0, Math.floor(s.level))) : 0;
+    s.level = Number.isFinite(s.level) ? Math.min(SKILLS[id].trails ? trailCap(id, state.scents.n) : skillCap(state.cups[id]), Math.max(0, Math.floor(s.level))) : 0;
     s.xp = Number.isFinite(s.xp) && s.xp > 0 ? s.xp : 0;
   }
   for (const id of Object.keys(SKILLS)) state.skills[id] ||= { level: 0, xp: 0 };
@@ -198,6 +200,19 @@ function cleanCircus() {
   c.log = Object.fromEntries(Object.entries(old(c.log)).filter(([k, v]) => (NOTES[k] || k === 'last') && isObj(v) && Number.isFinite(v.day)));
   c.told = Object.fromEntries(Object.entries(old(c.told)).filter(([k, v]) => NOTES[k] && Number.isInteger(v)));
   c.heard = Object.fromEntries(Object.entries(old(c.heard)).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.filter(Number.isInteger)]));
+}
+
+/** The scents: known keepsakes once each, today's trail only if it leads somewhere (else a new one is laid). */
+function cleanScents() {
+  if (!isObj(state.scents)) state.scents = freshState().scents;
+  const s = state.scents;
+  for (const k of ['n', 'last']) s[k] = Number.isFinite(s[k]) ? Math.max(0, Math.floor(s[k])) : 0;
+  s.found = (Array.isArray(s.found) ? s.found : []).filter((id, i, all) => KEEPSAKES[id] && all.indexOf(id) === i);
+  s.n = Math.max(s.n, s.found.length);
+  s.last = Math.min(s.last, state.clock.day);
+  s.rug = s.rug === true;
+  if (!isObj(s.now) || !SCENTS.zones.includes(s.now.zone) || !(s.now.thing === null || KEEPSAKES[s.now.thing]) || !Number.isFinite(s.now.day) || s.now.day > state.clock.day) s.now = null;
+  if (!SCENTS.zones.includes(s.zone)) s.zone = null;
 }
 
 /** The Card Cup: a running try needs a real rank, three real friends and a sensible count, or it is dropped. */

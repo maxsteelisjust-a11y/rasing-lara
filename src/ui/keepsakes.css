@@ -1,0 +1,13 @@
+/* The keepsake shelf's sheet (ui/keepsakeSheet.js): one row each, with the friend's own word, and the paw print on the Map. */
+.keepsakes{display:grid;gap:8px}
+.keepsake{display:flex;gap:10px;align-items:center;background:#fffdf8;border:2px solid #f1c9da;border-radius:18px;padding:8px 10px}
+.keepsake>img,.keepsake>span{flex:none;width:74px;height:74px;object-fit:contain;border-radius:14px;background:radial-gradient(circle at 50% 40%,#fff,#fde3ee 75%)}
+.keepsake>span{display:grid;place-items:center;font-size:34px;font-weight:800;color:#d9a3bf}
+.keepsake>div{min-width:0;flex:1}
+.keepsake b{display:block;font-size:15.5px}
+.keepsake small{font-size:13px;color:#8a5a74}
+.keepsake.not{border-style:dashed;background:#fff7fb}
+.keepsake q{quotes:none;display:flex;gap:7px;align-items:center;margin-top:5px;padding:5px 9px 5px 5px;border-radius:14px;font-size:14px;line-height:1.3;color:#4b2142}
+.keepsake q img{flex:none;width:32px;height:32px;object-fit:contain}
+.keepsake q em{font-style:italic}
+.item.room .face.nose{display:grid;place-items:center;font-size:17px;font-style:normal}

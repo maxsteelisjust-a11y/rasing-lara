@@ -218,11 +218,10 @@ const DO = {
   },
   /** Somebody new, or an old friend's scene. */
   async meet() {
-    const m = await ev(() => { const S = window.S; for (const id of S.meetings.waiting()) { const t = S.M[id].trigger, place = t.gate ? 'park' : t.zone; if (S.places.open(place) && S.meetings.ready(id, { place, gate: t.gate, prop: t.prop })) return { id, place, gate: t.gate, prop: t.prop }; } return null; });
+    const m = await ev(() => { const S = window.S; for (const id of S.meetings.waiting()) { const t = S.M[id].trigger, place = t.zone; if (S.places.open(place) && S.meetings.ready(id, { place, prop: t.prop })) return { id, place, prop: t.prop }; } return null; });
     if (!m) return false;
     await go(m.place);
     if (await ev((id) => window.__lara.state.meetings.done.includes(id), m.id)) { count(`met: ${m.id}`); return true; }
-    if (m.gate) { await bot.tapAt((room, to) => { const e = room.exits.signs.find((x) => room.exits.exit(x.name)?.to === to); return e && { x: e.at.x, y: e.at.y }; }, m.gate); await sleep(4000); }
     if (m.prop) { await bot.tapAt((room, p) => { const [a, b, c, d] = room.painted.defs[p].box; return { x: (a + c) / 2, y: (b + d) / 2 }; }, m.prop); await sleep(4000); }
     await sleep(1500); await settle(); await marks();
     if (await ev((id) => window.__lara.state.meetings.done.includes(id), m.id)) count(`met: ${m.id}`); else wrong(`the meeting ${m.id} did not play in ${m.place}`);

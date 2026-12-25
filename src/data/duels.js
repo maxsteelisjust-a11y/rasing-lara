@@ -125,7 +125,7 @@ export const MENU = {
     lessonDay: (day) => `From day ${day}`, lessonSoon: '(Gojo’s card lesson starts tomorrow.)',
     lessonLine: '(Gojo teaches card battles first. Find him in the park, or in the Journal: Cards, Battle.)', heartsLine: (need) => `(Card battles open at ${need} hearts. Chat, play and bring gifts!)`,
   },
-  noGojo: 'Gojo teaches card battles, but Lara hasn’t met him yet. Someone keeps an eye on the meadow gate in the park…',
+  noGojo: 'Gojo teaches card battles, but Lara hasn’t met him yet. Train her in the park: somebody has opinions about lessons…',
 };
 
 // Daddy cheers Lara on her big moments: a small bubble that never holds the duel up, at most one a turn.

@@ -22,6 +22,7 @@ Measured by a paper player that uses the game's own rules (`node tools/play_days
 | 15 to 21 | nothing left in What next? | friends' own places, Vox's and SMG4's big scenes, third Card Cup rank | picnic, circus acts, Pomni's big scenes |
 | 22 to 28 | nothing left in What next? | the Grinch's mountain and scenes | SMG4's Edit Bay, Jax's and SMG4's big scenes |
 
+Since 25 December her nose is new too: Track from day 2 or 3, then a keepsake from a friend on most days until about day 14 (keen) or 20 (calm), and the moon rug with the fourth.
 What makes the difference: the friends arrive every other day; a friend asks **one new quest a day**; movie night and the picnic keep three days between them; "What next?" always has something for today; and
 whoever plays once a day now sees mornings, afternoons and evenings in turn (before, a calm player came back to 17:30 every single day from day 5 on).
 
@@ -37,7 +38,7 @@ whoever plays once a day now sees mornings, afternoons and evenings in turn (bef
 - **Circus acts paid too well**: per minute a third more than a shift. The extra for harder levels went from 8 to 6 coins (a three star show on the hardest level: 34 instead of 38).
 - **Saving up:** most things cost 70 to 240 coins: a third of a day to one day for a keen player, one to two days for a calm one. The dear ones (Moonlight Veil 380, Bread-loaf bed 380, Aurora Bow 450, Golden Bell Crown 600, Vox's
   Premium bow 777) take a keen player one to two days and a calm one three to seven.
-- Before, a keen player had bought out the Bow Shop in about 25 days. A new game now starts with the first set of furniture only: Moon nest 320, Pearl seashell 260, Crescent lamp 220 and Lilac moon rug 160 are sold in the shop, and five more
+- Before, a keen player had bought out the Bow Shop in about 25 days. A new game now starts with the first set of furniture only: Moon nest 320, Pearl seashell 260, Crescent lamp 220 are sold in the shop (the Lilac moon rug is a tracking prize since 25 Dec 2026), and five more
   pieces are real cup prizes. The shop sells for about 6,000 coins in all, and old saves keep every piece they have.
 - **Love** no longer sinks to nothing on a busy day: a lesson, a shift and a circus act give 5 instead of 3, a bath 4 more.
 

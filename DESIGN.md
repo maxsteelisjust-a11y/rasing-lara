@@ -162,7 +162,7 @@ Each room has ONE clear purpose, so the house has a daily rhythm:
   (as in the original game); the camera follows Lara. No loading flashes.
 - **Unlocking variants:** every decor slot starts with 3 variants. More come from the shop (coins), friendship
   levels with visitors, quests, and exploring (finds on trails). Data: each furniture entry has `unlock:
-  {shop: price} | {friend: name, level} | {quest: id} | {explore: place}` in `src/data/furniture.js`.
+  {shop: price} | {friend: name, level} | {quest: id} | {scent: true}` in `src/data/furniture.js`.
 - **Lounge (owner: a cosy place):** the comfort room. Sofa for cuddles (raises Bond and happiness), TV for
   cosy shows, the **plush dolls** display and the **card binder**: the lounge is the **collection area** (§8).
   Training is NOT here: it is outside in the park (§5).
@@ -188,7 +188,7 @@ tier's top level Lara must **win that skill's Cup** (§5.2). So cups gate skill 
 | **Come** (Recall) | call her back from a growing distance, timing tap as she runs | call her across gaps, lure her out of danger, recall in a cup |
 | **Jump** | swipe over logs/hurdles, rhythm | logs, ditches, low fences, shortcuts |
 | **Agility** | swipe left/right/duck through a mini course | dodge swinging branches, rolling rocks, wild critters |
-| **Track** (Scent) | follow a scent trail with sniff-puffs, avoid false trails | find the way through dense flowers/fog, reveal hidden dig spots |
+| **Track** (Scent) | ✔ built (25 Dec 2026): rings on a paw print, then along the trail with her nose | once a day a trail of paw prints outside, with a keepsake at its end (`data/scents.js`). No cup: following scents lifts its cap |
 | **Dig** | rub/tap in rhythm without hitting the rock | dig spots, buried treasure, cards, planting, ways under fences |
 | **Swim** | hold-and-release strokes against a current | rivers, the lake, water routes |
 | **Performance** | repeat a growing pose/trick sequence | cups, Vox's "Lara Live", town shows |
@@ -296,7 +296,7 @@ Three kinds: **Arrives** (knocks or appears at a set time), **Found** (a trail o
 scene where Lara helps). After meeting, each gets a **home zone** that is teleportable from the Map (DESIGN §6.2).
 | Visitor | Kind | Trigger | What happens | Home zone |
 |---|---|---|---|---|
-| **Gojo** | Event | Lara first tries the locked meadow gate (skill too low) | he appears: "Not yet, kiddo. Want training?" Then he is a park regular | Gojo's academy (after his 6-heart quest) |
+| **Gojo** | Event | her first lesson in the park | he strolls over in the middle of it and has an opinion, then he is a park regular | Gojo's academy (after his 6-heart quest) |
 | **Mahito** | Found | from day 7, after her first dig: a toy goes missing | paw-print clue trail (uses Track/sniff), a giggle, he pops out of a hollow | the Prank Burrow (under a big tree in the park) |
 | **Vox** | Arrives | first time Lara turns on the lounge TV from day 5 on (later: buying a TV in town) | the screen fuzzes and his face appears and invites her to "Lara Live"; next day he is in the park | the Lara Live studio (a TV-set zone) |
 | **Pierrot** | Event (BUILT in town, T1) | the first walk into town (day 3 + Sit), starts by itself | he holds out a flyer nobody takes; the goose charges (HONK. [extremely rude]); Lara barks it off and Daddy taps to give him a plaster; not one word, only pantomime. Then his quest: find 4 flyers. A save that met him in the park sees it once as "The goose is back" | the Moonlit Circus (below) |

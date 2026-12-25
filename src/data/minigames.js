@@ -213,4 +213,15 @@ export const MINIGAMES = {
         img: 'items/soil_mound', imgSize: 0.36, at: [0.5, 0.48], act: 'hop', pose: 'sniff', fx: 'landing_poof', grow: { count: 0.5, ms: -60 } },
     ],
   },
+  train_track: {
+    title: 'Follow that smell', icon: '👃', stage: TRAIN_STAGE, fun: 'train',
+    steps: [
+      { mechanic: 'ring', title: 'Sniff…', tip: 'Tap when the ring closes on the paw print', count: 3, ms: 1500, img: 'particles/px_paws_1', imgSize: 0.24, at: [0.5, 0.44],
+        act: 'hop', pose: 'sniff', fx: 'sniff_puff', grow: { count: 0.5, ms: -60 } },
+      { mechanic: 'trace', title: 'Nose down', tip: 'Follow the trail with your finger', pose: 'sniff', rider: true,
+        paths: [[[0.14, 0.42], [0.32, 0.34], [0.5, 0.44], [0.68, 0.34], [0.86, 0.42]], [[0.86, 0.62], [0.68, 0.54], [0.5, 0.64], [0.32, 0.54], [0.14, 0.62]], [[0.14, 0.68], [0.34, 0.42], [0.54, 0.62], [0.7, 0.38], [0.86, 0.5]]] },
+      { mechanic: 'ring', title: 'Found it!', tip: 'Tap when the ring closes on the spot', count: 2, ms: 1400, img: 'items/soil_mound', imgSize: 0.36, at: [0.5, 0.48],
+        act: 'hop', pose: 'happy', fx: 'happy_bounce', grow: { count: 0.34, ms: -50 } },
+    ],
+  },
 };

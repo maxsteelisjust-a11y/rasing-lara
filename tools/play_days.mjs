@@ -10,7 +10,7 @@ globalThis.Phaser = { Scene: class {}, Math: {} };   // the cups' rules import t
 const [{ state, freshState, replaceState }, { bus }, { clock, DAY }] = await Promise.all(['core/state.js', 'core/bus.js', 'core/clock.js'].map(load));
 const S = {};
 for (const f of ['friends', 'meetings', 'places', 'skills', 'cups', 'bakery', 'noodleBar', 'dig', 'packs', 'prizes', 'battles', 'bowShop', 'curio', 'needs', 'wallet', 'groupEvents', 'visits', 'bigScenes', 'crossover', 'puppetShows', 'bloopers', 'acts',
-  'careDays', 'circusStory', 'ticket', 'cardCup', 'seasons', 'fridge', 'whereabouts', 'cards', 'cardPages']) S[f] = (await load(`systems/${f}.js`))[f];
+  'careDays', 'circusStory', 'ticket', 'cardCup', 'seasons', 'fridge', 'whereabouts', 'cards', 'cardPages', 'scents']) S[f] = (await load(`systems/${f}.js`))[f];
 const { settle, initBakery } = await load('systems/shiftPay.js');
 const { catchUp } = await load('core/save.js'), { morning } = await load('systems/morning.js');
 const { nextSteps } = await load('systems/nextSteps.js');
@@ -25,7 +25,7 @@ export const PLAYERS = {
   keen: { sitting: 60, away: 600, stars: [0.7, 0.27], wins: [0.97, 0.75, 0.5, 0.5], shifts: 3, lessons: 3, digs: 3, battles: 2 },
   calm: { sitting: 15, away: 1425, stars: [0.35, 0.5], wins: [0.9, 0.55, 0.3, 0.3], shifts: 1, lessons: 1, digs: 1, battles: 1 },
 };
-const COST = { cook: 75, drink: 8, bath: 60, brush: 45, potty: 20, pet: 15, toy: 25, lesson: 60, dig: 20, shift: 150, chat: 14, gift: 10, play: 45, quest: 25, meeting: 75, battle: 200, cup: 170, act: 80, puppet: 55, party: 120, scene: 75, visit: 25, pack: 20, shop: 20, walk: 8, wait: 30 };   // real seconds
+const COST = { cook: 75, drink: 8, bath: 60, brush: 45, potty: 20, pet: 15, toy: 25, lesson: 60, dig: 20, scent: 35, shift: 150, chat: 14, gift: 10, play: 45, quest: 25, meeting: 75, battle: 200, cup: 170, act: 80, puppet: 55, party: 120, scene: 75, visit: 25, pack: 20, shop: 20, walk: 8, wait: 30 };   // real seconds
 
 let onGoodDay = () => {}, why = '', book = () => {};   // why = what the coins are for right now
 const earn0 = S.wallet.earn, spend0 = S.wallet.spend;
@@ -65,8 +65,8 @@ export function playGame(kind, days = 21, { shopping = true } = {}) {
   };
   const meet = () => {
     for (const id of S.meetings.waiting()) {
-      const m = D.MEETINGS[id], t = m.trigger, place = t.gate ? 'park' : t.zone;
-      if (!S.places.open(place) || !S.meetings.ready(id, { place, gate: t.gate, prop: t.prop })) continue;
+      const m = D.MEETINGS[id], t = m.trigger, place = t.zone;
+      if (!S.places.open(place) || !S.meetings.ready(id, { place, prop: t.prop })) continue;
       if (!time('meeting')) return;
       go(place);
       const r = S.meetings.finish(id);
@@ -107,7 +107,7 @@ export function playGame(kind, days = 21, { shopping = true } = {}) {
   };
   const lesson = () => {
     if (today.lessons >= P.lessons || !S.skills.canTrain()) return;
-    const g = ['manners', 'jump', 'come', 'dig'].filter((s) => !S.skills.atCap(s)).sort((a, b) => S.skills.level(a) - S.skills.level(b))[0];
+    const g = ['manners', 'jump', 'come', 'dig', 'track'].filter((s) => !S.skills.atCap(s)).sort((a, b) => S.skills.level(a) - S.skills.level(b))[0];
     if (!g || !time('lesson')) return;
     go('park'); today.lessons++;
     const ups = S.skills.addXp(g, D.XP.base + D.XP.stars[roll()]);
@@ -123,6 +123,14 @@ export function playGame(kind, days = 21, { shopping = true } = {}) {
     for (const f of S.dig.dig('park', spots, roll())) if (f.kind === 'starter') news('starter', 'first dig: the starter cards', true); else if (f.kind === 'card' && f.isNew) news(`card_${f.id}`, 'a new card');
     if (had) news('curio', '', false);
   };
+  const follow = () => {
+    const now = S.scents.today();
+    if (!now || !time('scent')) return;
+    go(now.zone);
+    const r = S.scents.finish();
+    if (r.thing) news(`keepsake_${r.thing}`, `keepsake ${state.scents.found.length}`, state.scents.found.length === 1);
+    if (r.finds.some((f) => f.kind === 'prize')) news('rug', 'the moon rug');
+  };
   const work = () => {
     const job = S.noodleBar.hiring() && !S.noodleBar.blocked() ? S.noodleBar : S.bakery;
     if (today.shifts >= P.shifts || !job.hiring() || !S.places.open(job === S.bakery ? 'bakery' : 'noodle_bar') || job.blocked() || !time('shift')) return false;
@@ -136,7 +144,7 @@ export function playGame(kind, days = 21, { shopping = true } = {}) {
   };
   const showCups = () => {
     if (today.cups) return;
-    for (const [ladder, table] of [...Object.keys(D.SKILLS).filter((s) => D.SKILLS[s].game).map((s) => [s, D.CUPS]), [D.CIRCUS_ID, D.CIRCUS_CUPS]]) for (const cup of Object.keys(table)) {
+    for (const [ladder, table] of [...S.cups.skills().map((s) => [s, D.CUPS]), [D.CIRCUS_ID, D.CIRCUS_CUPS]]) for (const cup of Object.keys(table)) {
       if (S.cups.won(ladder, cup) || S.cups.lock(ladder, cup) || S.cups.tired() || (ladder === D.CIRCUS_ID && !S.places.open('circus_gate')) || !time('cup')) continue;
       today.cups++;
       const r = S.cups.finish(ladder, cup, [roll(), roll(), roll()]);
@@ -196,7 +204,7 @@ export function playGame(kind, days = 21, { shopping = true } = {}) {
     today.hours.push(clock.time());
     for (let round = 0; round < 40 && left > 30; round++) {
       opened(); meet(); care(); quests(); chats();
-      if (round % 2 === 0) { work(); lesson(); digging(); }
+      if (round % 2 === 0) { work(); lesson(); follow(); digging(); }
       if (!today.toy) { today.toy = true; if (time('toy')) { S.needs.add('fun', 10); bus.emit('toy:played'); bus.emit('lara:petted'); } }
       if (round % 3 === 2) showCups();
       if (round) { fights(); extras(); }

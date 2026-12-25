@@ -2,7 +2,7 @@
 // (roomProps.js), the big pieces painted into the picture (roomPainted.js) and what Lara does at them (cosySpots.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
-// roomBowls.js; dig spots outside in digSpots.js; visitors in visitors.js, the two who run the circus in residents.js, a friend's visit to the house in roomVisit.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
+// roomBowls.js; dig spots outside in digSpots.js, a trail of paw prints in scentTrail.js; visitors in visitors.js, the two who run the circus in residents.js, a friend's visit to the house in roomVisit.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
 import { ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -18,6 +18,7 @@ import { RoomPotty } from './roomPotty.js';
 import { RoomBowls } from './roomBowls.js';
 import { NeedBubble } from './needBubble.js';
 import { DigSpots, DIG_IMAGES } from './digSpots.js';
+import { ScentTrail, TRAIL_IMAGES } from './scentTrail.js';
 import { Visitors, visitorImages } from './visitors.js';
 import { Residents, residentImages } from './residents.js';
 import { DoorNote } from './doorNote.js';
@@ -35,6 +36,7 @@ import { STEER } from '../data/behaviours.js';
 import { state } from '../core/state.js';
 import { cosy } from '../systems/cosy.js';
 import { ROOMS } from '../data/rooms.js';
+import { SCENTS } from '../data/scents.js';
 import { LOOK } from '../data/lara.js';
 import { TOYS } from '../data/toys.js';
 import { isOn } from '../core/content.js';
@@ -60,7 +62,7 @@ const multiply = (a, b) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) =
 /** Every picture a place needs before it can show (core/scenes.js loads them while the last room is still up). */
 export function roomImages(place) {
   const room = ROOMS[place], toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null));
-  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...visitorImages(place), ...residentImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room), ...cupSignImages(room),
+  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...(SCENTS.zones.includes(place) ? TRAIL_IMAGES : []), ...visitorImages(place), ...residentImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room), ...cupSignImages(room),
     ...wallsOn(room).map((w) => w.img), ...paintedImages(room)];
 }
 
@@ -121,6 +123,8 @@ export class RoomScene extends Phaser.Scene {
     this.bowls = new RoomBowls(this);
     this.needBubble = new NeedBubble(this);
     this.visit = new RoomVisit(this);
+    this.scent = new ScentTrail(this);
+    this.scent.sync();
     if (way) this.brain.setPlan([{ walk: way.to }, { pose: 'idle', ms: STEER.resumeMs }]);
     if (way?.door) { this.lara.setAlpha(0); this.tweens.add({ targets: this.lara, alpha: 1, duration: 350 }); }
 
@@ -264,6 +268,7 @@ export class RoomScene extends Phaser.Scene {
     this.painted.shell(night, this.backdrop.light);
     this.plush.tint(tint);
     this.lamp.update(sky.night);
+    this.scent?.tint(tint);
     this.shop.applySky(night, tint);
     // Lara gets part of the room's light (LOOK.roomTint) times the room's own colour, plus a warm rim.
     const lit = mix(0xffffff, tint, LOOK.roomTint);

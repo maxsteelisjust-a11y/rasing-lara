@@ -5,9 +5,8 @@
 import { scenes } from '../core/scenes.js';
 import { ensure } from '../core/assets.js';
 import { bus } from '../core/bus.js';
-import { ROOMS, SOON } from '../data/rooms.js';
+import { ROOMS } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
-import { skills } from '../systems/skills.js';
 import { places } from '../systems/places.js';
 import { EXITS, SAFE } from '../data/roomFit.js';
 import { FONT } from '../minigames/feedback.js';
@@ -69,7 +68,7 @@ export class RoomExits {
   /** How far in from the floor edge counts as the way out: a wide strip for open rooms, the bare edge otherwise. */
   reach(side) { return this.isOpen(this.exit(side)) ? ZONE : EDGE; }
 
-  isOpen(ex) { return !!ROOMS[ex?.to] && skills.meets(ex.gate) && places.open(ex.to); }
+  isOpen(ex) { return !!ROOMS[ex?.to] && places.open(ex.to); }
 
   /** The point she walks to for an exit: its doorway spot, or the floor edge at her height. */
   spotFor(key) {
@@ -185,11 +184,9 @@ export class RoomExits {
     this.pending = null;
     this.push = 0;
     if (!ex) return;
-    const shut = !skills.meets(ex.gate);
     if (this.isOpen(ex)) { scenes.go(ex.to, side); return; }
     this.quietUntil = this.room.time.now + 2500;
-    toast(shut ? skills.needText(ex.gate) : places.lockText(ex.to) || SOON[ex.to] || 'Not open yet ✨', 2800);
-    if (shut) bus.emit('gate:blocked', { to: ex.to, gate: ex.gate });   // a meeting may start here (data/meetings.js)
+    toast(places.lockText(ex.to), 2800);
     this.room.brain.setPlan([{ pose: 'tilt', ms: 1200 }, { walk: { x: this.room.lara.x - side * 70, y: this.room.lara.y } }, { pose: 'idle', ms: 2500 }]);
   }
 

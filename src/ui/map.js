@@ -1,5 +1,5 @@
 // Map sheet (last dock button): the rooms of the house in order, tap one to go there (soft fade); the places outside (the park) follow,
-// then Friends' places: homes of visitors Lara has met (data/meetings.js HOMES; teleport when built and open, "later" otherwise). Small faces show who is where right now.
+// then Friends' places: homes of visitors Lara has met (data/meetings.js HOMES; teleport when built and open, "later" otherwise). Small faces show who is where right now, a nose where paw prints lie today (data/scents.js).
 // Also shows the room's name for a moment when Daddy arrives somewhere new.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
@@ -9,6 +9,7 @@ import { ROOMS, HOUSE, OUTSIDE } from '../data/rooms.js';
 import { meetings } from '../systems/meetings.js';
 import { places } from '../systems/places.js';
 import { friends } from '../systems/friends.js';
+import { scents } from '../systems/scents.js';
 import { whereabouts } from '../systems/whereabouts.js';
 import { help } from '../systems/help.js';
 import { VISITORS } from '../data/visitors.js';
@@ -39,9 +40,10 @@ export function initMap() {
 /** A small face for everybody who is in one of these places right now, with a "!" when they have something to ask or to finish. */
 const faces = (...zones) => {
   const who = [...new Set(zones)].flatMap((z) => whereabouts.who(z)).filter((id) => VISITORS[id].head);
-  if (!who.length) return '';
+  const nose = zones.includes(scents.today()?.zone) ? '<b class="face nose" title="Paw prints">👃</b>' : '';
+  if (!who.length && !nose) return '';
   const face = (id) => { const st = friends.questState(id), v = VISITORS[id]; return `<b class="face${st === 'new' || st === 'ready' ? ' asks' : ''}" title="${v.name}"><img src="${url(`${v.head}_neutral`)}" alt="${v.name}"></b>`; };
-  return `<span class="faces">${who.map(face).join('')}</span>`;
+  return `<span class="faces">${nose}${who.map(face).join('')}</span>`;
 };
 
 export function openMap() {

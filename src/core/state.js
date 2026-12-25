@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 55;
+export const SAVE_VERSION = 56;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -58,6 +58,7 @@ export function freshState() {
       heard: asMap(), moment: { day: 0, seen: [] } },      // systems/residents.js: lines heard per pool { 'jester:idle': [0, 3] }; the little moments: game day of the last one, the ones seen
     reel: { day: 0, got: [] },             // SMG4's Blooper reel (systems/bloopers.js): the last print's game day, stills printed
     digs: asMap(),
+    scents: { n: 0, last: 0, now: null, zone: null, found: [], rug: false }, // trails of paw prints (systems/scents.js): how many followed, game day of the last, today's { thing, zone, day }, keepsakes found, the prize is out
     friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)
     presents: { got: [], tell: [] },       // the friends' house pieces and costumes (systems/presents.js): handed over; ones an old save got whose words are still to be said
     events: asMap(),                       // movie night and the picnic (systems/groupEvents.js): { movie: { day: the last one, count, told: the invitation came } }

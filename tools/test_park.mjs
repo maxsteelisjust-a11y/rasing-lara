@@ -52,7 +52,7 @@ assert.ok(blocks.every((b) => b[3] <= 1112), 'the whole front is lawn');
 for (const it of placeItems(manifest, 'park').filter((i) => i.kind === 'exit' && i.id !== 'burrow')) for (const p of [ring, burrow]) assert.ok(!overlap(it.shown, { x0: p.box[0], y0: p.box[1], x1: p.box[2], y1: p.box[3] }), `the sign ${it.label} is free`);
 
 // 4. Every scene in the park: nobody stands or walks in a piece (Lara may go onto the mat).
-const scenes = [...Object.entries(MEETINGS).filter(([, m]) => m.trigger?.zone === 'park' || m.trigger?.gate === 'meadow').map(([id, m]) => [id, m.steps, m.at]), ...Object.entries(BIG_SCENES).filter(([, s]) => (s.place || VISITORS[s.who].zone) === 'park').map(([id, s]) => [id, s.steps]),
+const scenes = [...Object.entries(MEETINGS).filter(([, m]) => m.trigger?.zone === 'park').map(([id, m]) => [id, m.steps, m.at]), ...Object.entries(BIG_SCENES).filter(([, s]) => (s.place || VISITORS[s.who].zone) === 'park').map(([id, s]) => [id, s.steps]),
   ...Object.entries(CLOSE_SCENES).filter(([id, s]) => { const q = VISITORS[s.who].quests.find((x) => x.found === id); return (q.need.visit || (q.need.find ? 'park' : VISITORS[s.who].zone)) === 'park'; }).map(([id, s]) => [id, s.steps]),
   ...Object.entries(PLAY_GAMES).filter(([, g]) => VISITORS[g.who]?.zone === 'park').flatMap(([id, g]) => (g.ends || []).map((e) => [`${id} ${e.id}`, e.steps]))];
 assert.ok(scenes.length >= 10);

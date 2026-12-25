@@ -4,6 +4,7 @@ import { SAFE, VIEW } from '../data/roomFit.js';
 import { STROLL as S } from '../data/strolls.js';
 import { overlap } from '../core/layout.js';
 import { hides } from '../core/cover.js';
+import { blocked } from '../core/walk.js';
 
 const CLOSE = [0, 0.2, 0.4, 0.6, 0.8];
 
@@ -17,7 +18,7 @@ export class StrollPlan {
     const { floor } = st.room, solid = (it) => (['prop', 'painted', 'scenery'].includes(it.kind));
     this.feet = st.still.filter(({ it }) => solid(it)).map(({ it, b }) => { const w = b.x1 - b.x0, h = b.y1 - b.y0; return it.back ? b : { x0: b.x0 + w * 0.1, x1: b.x1 - w * 0.1, y0: b.y1 - Math.min(S.deep, h * 0.4), y1: b.y1 }; });
     this.grid = [];
-    for (let y = floor.top; y <= floor.bottom; y += S.grid) for (let x = floor.left; x <= floor.right; x += S.grid) this.grid.push([x, y]);
+    for (let y = floor.top; y <= floor.bottom; y += S.grid) for (let x = floor.left; x <= floor.right; x += S.grid) if (!blocked(st.room.blocks || [], { x, y })) this.grid.push([x, y]);
   }
 
   /** [{ spot, box }] */

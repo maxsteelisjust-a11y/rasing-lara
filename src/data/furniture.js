@@ -44,7 +44,7 @@ export const FURNITURE = {
 
   carpet_rose:  { name: 'Rose paw rug',   slot: 'carpet', img: 'furniture/carpet_rose',  unlock: { start: true } },
   carpet_cream: { name: 'Cream bow rug',  slot: 'carpet', img: 'furniture/carpet_cream', unlock: { start: true } },
-  carpet_lilac: { name: 'Lilac moon rug', slot: 'carpet', img: 'furniture/carpet_lilac', unlock: { shop: 160 } },
+  carpet_lilac: { name: 'Lilac moon rug', slot: 'carpet', img: 'furniture/carpet_lilac', unlock: { scent: true } },
 
   food_bowl_rose:  { name: 'Rose paw bowl',  slot: 'food_bowl', img: 'furniture/food_bowl_rose',  empty: 'furniture/food_bowl_rose_empty',  size: 0.36, unlock: { start: true } },
   food_bowl_cream: { name: 'Cream rose bowl', slot: 'food_bowl', img: 'furniture/food_bowl_cream', empty: 'furniture/food_bowl_cream_empty', size: 0.36, unlock: { shop: 30 } },
@@ -101,6 +101,6 @@ export function unlockText(u = {}) {
   if (u.cup) return 'Cup prize';
   if (u.quest) return 'Quest reward';
   if (u.job) return 'The Present Job';
-  if (u.explore) return `Found in the ${u.explore}`;
+  if (u.scent) return 'Follow the paw prints';
   return '';
 }

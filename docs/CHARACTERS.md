@@ -252,7 +252,7 @@ He is devoted to Lara as her clown and best audience, never a romance. When the 
 He never takes it out on Lara, never sulks at her for long, and one look from her fixes it.
 
 ## How each one is met (summary; full table in DESIGN §7.1)
-Gojo: appears when the meadow gate stops her. Mahito: missing-toy clue trail. Vox: the lounge TV switches on. Pierrot: Lara
+Gojo: strolls over after her first lesson in the park and has an opinion. Mahito: missing-toy clue trail. Vox: the lounge TV switches on. Pierrot: Lara
 shoos a grumpy goose off a lonely clown (replaces canon's "defending him in town"; his devotion starts here). Pomni and
 Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" from day 9 and two digs; Lara barks it back to life. The Grinch (and Max): met in the Christmas event, The Present Job (he hires her in the park, `docs/REFINE_PLAN.md` section 2). If the event is missed, a short park meeting plays later (he sulks on a bench with a sack of someone's decorations). Meeting scenes use the same voice rules as everything else.
 

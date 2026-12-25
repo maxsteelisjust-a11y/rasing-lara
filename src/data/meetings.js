@@ -5,7 +5,7 @@
 //   they are met (hintNow = said instead once their zone is open), locked = not playable yet (its place doesn't exist), at = where in the zone it happens.
 //   trigger = everything that must be true (all keys optional):
 //     season (a data/seasons.js event that is on today), offSeason (that event is NOT on), day (from this game day), digs (dug at least this many times), zone (Daddy is in this place: a "!" marks `at`
-//     and tapping it starts the scene), gate (Lara was stopped at the exit to this place), prop (Daddy tapped this
+//     and tapping it starts the scene), trained (she has had a lesson), prop (Daddy tapped this
 //     furniture action, e.g. 'tv'), friend ({ id, hearts }: another visitor's friendship).
 //   (the Moonlit Circus is a place that opens: data/zones.js `opens`, systems/places.js; its pin shows what to do until then)
 //   always = it plays even when Lara knows its visitor already (once all the same); result.job = The Present Job begins (data/presentJob.js).
@@ -43,7 +43,6 @@
 //   spot = where Lara arrives when Daddy jumps there from the Map, also = the rooms behind it (whoever is in there counts as there on the Map).
 // ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left. A step may add tint (a colour), float (it hangs in the air) or breathe.
 import { JOB_TEXT } from './presentJob.js';
-import { SKILLS } from './skills.js';
 import { CLOSE_SCENES } from './closeScenes.js';
 
 export const HOMES = {
@@ -114,17 +113,20 @@ export const QUEST_SCENES = {
 
 export const MEETINGS = {
   gojo: {
-    who: 'gojo', kind: 'event', hint: 'Someone keeps an eye on the meadow gate…', at: [430, 760],
-    trigger: { gate: 'meadow' },
+    who: 'gojo', kind: 'event', hint: 'Somebody has opinions about lessons. Train Lara in the park…', at: [455, 1170],
+    trigger: { zone: 'park', trained: true }, auto: true,   // he strolls over once her first lesson is over
     steps: [
-      { walk: [300, 768] },
-      { actor: 'gojo', sprite: 'idle', at: [425, 778], fx: 'gojo_infinity' },
-      { say: 'gojo', lines: ['Whoa there, kiddo. Nope. Not that way.', SKILLS.track.soon ? 'That meadow needs a nose. Yours is decorative.' : 'That meadow needs a nose. Track 2. Yours is decorative.', 'I’m Gojo. The strongest. Annoyingly great with puppies, too.', '[happy] Want training? I’m in the park in the daytime.'] },
+      { walk: [285, 1195] },
+      { actor: 'gojo', sprite: 'idle', at: [610, 1140], fx: 'gojo_infinity' },
+      { move: 'gojo', to: [455, 1180], ms: 1500 },
+      { say: 'gojo', mood: 'annoyed', lines: ['Hold on. That was a lesson? I’ve seen braver pancakes.'] },
+      { lara: 'tilt', ms: 700, line: '?' },
+      { say: 'gojo', lines: ['I’m Gojo. The strongest. Annoyingly great with puppies, too.', 'You’re weak, kiddo. Adorably weak. I can work with that.', '[happy] Want training? I’m in the park in the daytime.'] },
       { sprite: { actor: 'gojo', name: 'wave' } },
       { lara: 'happy', ms: 600, line: 'Woof!' },
       { say: 'gojo', mood: 'happy', lines: ['Ha! I’ll take that as “yes please, sensei”.'] },
     ],
-    result: { unlock: 'gojo', from: 'today', points: 10, coins: 15, home: 'gojo_academy', note: 'Lara met Gojo at the meadow gate. He wants to train her!' },
+    result: { unlock: 'gojo', from: 'today', points: 10, coins: 15, home: 'gojo_academy', note: 'Gojo strolled over in the middle of Lara’s training. He has opinions. He wants to train her!' },
   },
 
   mahito: {

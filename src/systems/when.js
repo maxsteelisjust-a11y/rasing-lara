@@ -16,18 +16,21 @@ import { cardCup } from './cardCup.js';
 import { prizes } from './prizes.js';
 import { seasons } from './seasons.js';
 import { circusStory } from './circusStory.js';
+import { scents } from './scents.js';
 
 const is = {
   day: (d) => state.clock.day >= d,
   before: (d) => state.clock.day < d,
   skill: (gate) => skills.meets(gate),
-  due: (id) => { const t = MEETINGS[id].trigger; return state.clock.day >= (t.day || 0) && (state.stats.digs || 0) >= (t.digs || 0) && (!t.season || seasons.active(t.season)) && !(t.offSeason && seasons.active(t.offSeason)); },
+  due: (id) => { const t = MEETINGS[id].trigger; return state.clock.day >= (t.day || 0) && (state.stats.digs || 0) >= (t.digs || 0) && (!t.trained || skills.trained()) && (!t.season || seasons.active(t.season)) && !(t.offSeason && seasons.active(t.offSeason)); },
   met: (id) => !!state.friends[id]?.met,
   lesson: (had) => state.duels.lesson === had,
   digs: (n) => (state.stats.digs || 0) >= n,
   shifts: (n) => state.bakery.shifts >= n,
   noodle: (n) => state.noodle.shifts >= n,
   stars: (n) => state.bakery.stars >= n,
+  scent: (yes) => !!scents.today() === yes,
+  trails: (n) => state.scents.n >= n,
   open: (place) => places.open(place),
   cup: (id) => Object.keys(state.cups).some((skill) => cups.won(skill, id)),
   cardCup: (yes) => cardCup.waiting() === yes,
