@@ -1,5 +1,5 @@
 // The game stays light (core/pictures.js): a walk through every place twice, by day and in the evening, with a minigame and a card battle on the way: never more than 120 MB of pictures, nothing let go that is still
-// needed (a missing picture is a mistake: game_page.mjs), and the place before is still there. `node tools/test_memory.mjs [w] [day|evening|stay]`, about a minute each. Run after touching core/pictures.js, core/assets.js, ensure() or roomImages.
+// needed (a missing picture is a mistake: game_page.mjs), and the place before is still there. `node tools/test_memory.mjs [w] [day|evening|stay|slow]`, about a minute each. Run after touching core/pictures.js, core/assets.js, ensure() or roomImages.
 import assert from 'node:assert/strict';
 import { openGame, finishedSave, closeGames } from './game_page.mjs';
 import { robot } from './play_bot.mjs';
@@ -52,7 +52,19 @@ async function stay() {
   return [g, `${ids.length} minigames, ${n} pieces of furniture, ${await mb(g)} MB at the end`];
 }
 
-const PARTS = { day: () => walk(660), evening: () => walk(1200), stay };
+/** A minigame whose pictures come slowly, while Daddy already walks her through three rooms: they wait for it. */
+async function slow() {
+  const { g } = await game(660);
+  for (const p of ['bedroom', 'bathroom']) { await go(g, p); await g.sleep(1500); }
+  g.slow = 300;
+  await g.ev(() => window.__lara.startMinigame('brush'));
+  for (const p of ['bedroom', 'bathroom', 'bedroom']) await go(g, p);
+  await g.page.waitForFunction(() => window.__lara.game.scene.isActive('Minigame'), null, { timeout: 60000 }); await g.sleep(3000);
+  assert.ok(await g.ev(() => ['ui/fb_star_burst', 'ui/fb_tap_ripple', 'items/comb_cream'].every((k) => window.__lara.game.textures.exists(k))), 'the minigame keeps its pictures');
+  return [g, 'an open minigame keeps its pictures, wherever she goes'];
+}
+
+const PARTS = { day: () => walk(660), evening: () => walk(1200), stay, slow };
 for (const p of process.argv[3] ? [process.argv[3]] : Object.keys(PARTS)) {
   const [g, says] = await PARTS[p](), [most, where] = await g.ev(() => window.most);
   assert.deepEqual(g.errors, []);

@@ -11,7 +11,7 @@ let game = null, imagesOf = null, place = null, before = null, going = null, vis
 const always = new Set();    // loaded at the start: Lara and what every place uses
 const asked = new Map();     // picture → the visit it was last asked for
 const ahead = new Set();     // pictures of the places next door
-const slots = new Map();     // 'game' → { ids, at: the visit } of the last minigame: the next one takes their place
+const slots = new Map();     // 'game' → { ids, at: the visit, open: still going on? } of the last minigame: the next one takes their place
 
 /** Ids for keys like 'rooms/bedroom_day' or 'lara/*' (empty keys are skipped, unknown ones reported). */
 export function idsOf(keys) {
@@ -49,7 +49,7 @@ function needed() {
   const out = new Set([...always, ...(going ? [] : ahead)]), since = going ? visit : visit - 1;
   for (const p of [place, going || before]) if (p) for (const id of idsOf(imagesOf(p))) out.add(id);
   for (const [id, n] of asked) if (n >= since) out.add(id); else asked.delete(id);
-  for (const [name, s] of slots) if (s.at >= since) for (const id of s.ids) out.add(id); else slots.delete(name);
+  for (const [name, s] of slots) if (s.at >= since || s.open?.()) for (const id of s.ids) out.add(id); else slots.delete(name);
   return out;
 }
 
@@ -60,9 +60,9 @@ export const pictures = {
   /** Loaded at the start: these never go. */
   keep(ids) { for (const id of ids) always.add(id); },
 
-  /** Somebody needs these now (assets.js ensure). slot = they take the place of the last ones asked for under this name; next = only fetched ahead; there = for the place she is going to. */
-  ask(ids, { slot = null, next = false, there = false } = {}) {
-    if (slot) slots.set(slot, { ids, at: visit });
+  /** Somebody needs these now (assets.js ensure). slot = they take the place of the last ones asked for under this name, and stay while open() says so, wherever she goes meanwhile; next = only fetched ahead; there = for the place she is going to. */
+  ask(ids, { slot = null, open = null, next = false, there = false } = {}) {
+    if (slot) slots.set(slot, { ids, at: visit, open });
     else if (!next) for (const id of ids) asked.set(id, there ? visit + 1 : visit);
   },
 

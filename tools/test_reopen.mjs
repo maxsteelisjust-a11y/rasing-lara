@@ -23,7 +23,7 @@ const journal = (tab) => ev(async (t) => (await import('/src/ui/journal.js')).op
 const minigame = () => until(() => window.__lara.game.scene.isActive('Minigame'));
 const there = (sel) => until((s) => !!document.querySelector(s), sel);
 
-/** Each: start it by taps, true when it is under way. change = the save it needs. */
+/** Each: start it by taps, true when it is under way. change = the save it needs; again = it may begin again by itself after opening (Gojo comes over): then it is played to its end. */
 const MIDDLE = {
   cook: { async start() { await bot.go('kitchen'); await dock('Cook'); await sleep(400); await page.locator('.sheet [data-cook]:not([disabled])').first().click(); return minigame(); } },
   bath: { async start() { await bot.go('bathroom'); await dock('Bath'); return minigame(); } },
@@ -32,7 +32,7 @@ const MIDDLE = {
   shift: { async start() { await bot.go('town'); await ev(async () => (await import('/src/core/scenes.js')).scenes.goThen('bakery', () => {})); await g.settled('bakery'); await bot.settle({ until: onShift }); if (!await onShift()) await dock('Shift'); return there('.shift'); } },
   cup: { async start() { await bot.go('park'); await bot.settle(); await dock('Cups'); await sleep(400); await page.locator('.sheet .cuprow:not(.locked)').first().click(); return there('.cupshow'); } },
   talk: { async start() { await bot.go('park'); await bot.settle(); const id = await ev(() => Object.keys(window.__lara.scenes.room().visitors.list)[0]); for (let i = 0; i < 8; i++) { await bot.tapAt((room, who) => { const { img } = room.visitors.list[who]; return { x: img.x, y: img.y - img.displayHeight * 0.7 }; }, id); if (await until(() => !!document.querySelector('.dialogue') || !!Object.values(window.__lara.scenes.room().visitors.list).some((v) => v.busy), null, 1500)) return there('.dialogue'); } return false; } },   // they walk about: the tap may just miss
-  scene: { change: (s) => { s.meetings.done = s.meetings.done.filter((m) => m !== 'gojo'); s.friends.gojo.met = false; }, async start() { await bot.go('park'); const mark = await ev(() => { const m = window.__lara.scenes.room().meetings; m.sync?.(); return Object.keys(m.marks)[0] || null; }); if (mark) await bot.tapAt((room, k) => { const t = room.meetings.marks[k]; return { x: t.x, y: t.y - t.height / 2 }; }, mark); return until(() => window.__lara.scenes.room()?.meetings.running); } },
+  scene: { again: true, change: (s) => { s.meetings.done = s.meetings.done.filter((m) => m !== 'gojo'); s.friends.gojo.met = false; }, async start() { await bot.go('park'); const mark = await ev(() => { const m = window.__lara.scenes.room().meetings; m.sync?.(); return Object.keys(m.marks)[0] || null; }); if (mark) await bot.tapAt((room, k) => { const t = room.meetings.marks[k]; return { x: t.x, y: t.y - t.height / 2 }; }, mark); return until(() => window.__lara.scenes.room()?.meetings.running); } },
   pack: { change: (s) => { s.cards.owned = {}; s.cards.spares = {}; }, async start() { await journal('cards'); await sleep(400); await page.locator('.sheet .go, .sheet button', { hasText: 'Open one' }).first().click(); return there('.reveal'); } },
   dig: { async start() { await bot.go('park'); await bot.settle(); for (let i = 0; i < 4; i++) { await bot.tapAt((room) => { room.digs.sync(); return room.digs.crack && { x: room.digs.crack.x, y: room.digs.crack.y - 4 }; }); if (await until(() => !!document.querySelector('.digtap'), null, 14000)) return true; await bot.settle({ answers: ['bye'] }); } return false; } },
   asleep: { change: (s) => { s.clock.minutes = 21 * 60; s.lara.needs.energy = 20; }, async start() { await bot.go('bedroom'); await dock('Care'); await sleep(400); await page.locator('.sheet [data-care="bed"]').click(); return until(() => window.__lara.state.lara.activity === 'sleeping', null, 20000); } },
@@ -60,9 +60,9 @@ for (const [name, job] of Object.entries(MIDDLE)) {
     for (const k of ['cards', 'hearts', 'skills', 'day']) if (after[k] < Math.min(before[k], during[k])) out.push(`${k} ${before[k]} → ${after[k]}`);
     if (before.coins - after.coins > 0) out.push(`note: ${before.coins - after.coins} coins spent, cards ${after.cards - before.cards >= 0 ? '+' : ''}${after.cards - before.cards}`);
     const now = await ev(() => ({ body: document.body.className, open: [...document.querySelectorAll('.duel, .shift, .cupshow, .cutscene, .digtap')].length, act: window.__lara.state.lara.activity }));
-    if (/minigame/.test(now.body) || now.open) out.push(`something is still open: ${JSON.stringify(now)}`);
+    if (/minigame/.test(now.body) || (now.open && !(job.again && await ev(() => !!document.querySelector('.cutscene'))))) out.push(`something is still open: ${JSON.stringify(now)}`);
     if (name === 'asleep') { if (now.act !== 'sleeping') out.push(`she is ${now.act}`); }
-    else { await bot.settle(); const from = (await g.place()).room, to = from === 'bedroom' ? 'lounge' : 'bedroom'; await bot.go(to); if ((await g.place()).room !== to) out.push(`she can't get to the ${to}`); }
+    else { await bot.settle(); if (job.again && await ev(() => !window.__lara.state.friends.gojo.met) && await ev(() => !!document.querySelector('.cutscene'))) out.push('the scene does not end'); const from = (await g.place()).room, to = from === 'bedroom' ? 'lounge' : 'bedroom'; await bot.go(to); if ((await g.place()).room !== to) out.push(`she can't get to the ${to}`); }
     if (g.errors.length) out.push(...g.errors.splice(0));
   } catch (e) { out.push(e.message.split('\n').filter((l) => !/waiting|retrying|scroll|attempting|visible/.test(l)).slice(0, 6).join(' | ')); }
   const real = out.filter((x) => !x.startsWith('note')); failed += real.length;

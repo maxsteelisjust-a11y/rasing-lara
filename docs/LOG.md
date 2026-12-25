@@ -31,7 +31,8 @@ Going straight back to the place before is as quick as ever (0.9 s there); a pla
 Big room pictures: 19 saved again at quality 88, compared with the old ones at full size in the most detailed spots, no difference to be seen. The others would have become bigger and stay as they are.
 Old files: 163 pictures without any use moved to `docs/reference/art_sources/not_used_yet/` (out of the download, nothing lost); six old night pictures of the town deleted (the town has its own, these were dark and had words painted in); ten finished `assets/incoming` folders and unused lines of code are out. The app icon stays in `assets/incoming/final_set/` for C3.
 Decided: a sign in a room is one stretched picture now (drawn new in every frame before: that was the slowest thing in the park). If a picture is ever asked for after it was let go, every browser test fails (`watchPictures`).
-Tested: `test_memory` (new: every place twice, by day, in the evening, a long stay), every other test, a walk through every screen without a missing picture, 360x820 and 412x880. Not yet on the real phone.
+Found while testing and fixed: on a slow phone a minigame's pictures could be let go before it had opened; what is asked for now stays until it is on screen (`open` in `ensure`).
+Tested: `test_memory` (new: every place twice, by day, in the evening, a long stay, and on a slow phone), every other test (`test_reopen` now knows that Gojo's scene may begin again by itself), a walk through every screen without a missing picture, 360x820 and 412x880. Not yet on the real phone.
 Open: nothing. **For the owner:** `not_used_yet/README.md` lists twelve groups of pictures; say which ones may go for good.
 Art needed: none.
 
