@@ -61,7 +61,7 @@ const { ECONOMY } = await load('src/data/economy.js');
 const { ACTS } = await load('src/data/acts.js');
 const { PLAY_GAMES } = await load('src/data/playGames.js');
 const { BLOOPERS } = await load('src/data/bloopers.js');
-const { NEXT } = await load('src/data/nextSteps.js'), { WHEN } = await load('src/systems/when.js');
+const { NEXT } = await load('src/data/nextSteps.js'), { WHEN } = await load('src/systems/when.js'), { GO } = await load('src/systems/wayTo.js');
 const { TREATS } = await load('src/data/ring.js');
 const { CRAFTS, CRAFTER, SHOP_TEXT } = await load('src/data/shops.js');
 
@@ -238,6 +238,12 @@ for (const [id, s] of Object.entries(QUEST_SCENES)) point(`quest scene ${id}`, '
 const { OPENINGS } = await load('src/data/openings.js');
 for (const s of [...NEXT.steps, ...Object.entries(OPENINGS).map(([id, o]) => ({ id: `opening ${id}`, done: o.when, ...o }))]) {
   const from = `next step "${s.id}"`;
+  if (s.id === 'quests') continue;   // stands for the running quests
+  if (!s.id.startsWith('opening ')) {
+    if (!s.short || s.short.length > 32) err(`${from} needs a short line (32 letters at most)`);
+    if (s.go && !GO.includes(Object.keys(s.go)[0])) err(`${from}: unknown way "${Object.keys(s.go)[0]}"`);
+    if (!s.go && !s.waits) err(`${from} leads nowhere`);
+  }
   if (NEXT.steps.filter((x) => x.id === s.id).length > 1) err(`${from} is there twice`);
   if (!s.text || !s.icon || !Object.keys(s.done || {}).length) err(`${from} needs an icon, a text and a "done"`);
   for (const rules of [s.when || {}, s.done || {}]) for (const [k, v] of Object.entries(rules)) {

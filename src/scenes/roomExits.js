@@ -8,6 +8,7 @@ import { bus } from '../core/bus.js';
 import { ROOMS } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
 import { places } from '../systems/places.js';
+import { keyOf } from '../systems/wayTo.js';
 import { EXITS, SAFE } from '../data/roomFit.js';
 import { exitAt } from '../core/exitArea.js';
 import { FONT } from '../minigames/feedback.js';
@@ -217,7 +218,7 @@ export class RoomExits {
     if (!ex) return;
     if (this.isOpen(ex)) { scenes.go(ex.to, side); return; }
     this.quietUntil = this.room.time.now + 2500;
-    toast(places.lockText(ex.to), 2800);
+    toast(places.lockText(ex.to), 2800, { go: keyOf(ex.to) });
     this.room.brain.setPlan([{ pose: 'tilt', ms: 1200 }, { walk: { x: this.room.lara.x - side * 70, y: this.room.lara.y } }, { pose: 'idle', ms: 2500 }]);
   }
 

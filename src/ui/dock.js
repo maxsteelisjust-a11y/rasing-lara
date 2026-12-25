@@ -74,7 +74,7 @@ function render() {
   const dock = document.getElementById('dock');
   const list = slots();
   dock.innerHTML = list.map((s, i) =>
-    `<button data-i="${i}" class="${s.soon ? 'soon' : ''}${i === 0 && state.place === HOME_ROOM ? ' here' : ''}"><span>${iconHtml(s)}</span><small>${s.label}</small></button>`).join('');
+    `<button data-i="${i}" data-act="${s.act || ''}" class="${s.soon ? 'soon' : ''}${i === 0 && state.place === HOME_ROOM ? ' here' : ''}"><span>${iconHtml(s)}</span><small>${s.label}</small></button>`).join('');
   dock.list = list;
 }
 

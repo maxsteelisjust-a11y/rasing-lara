@@ -43,7 +43,7 @@ export class TownShops {
   visit(key, at) {
     const shop = SHOPS[key], b = this.room.brain;
     this.sync();
-    if (!shop.open()) { toast(SHOP_TEXT[key].shut, 3000); return; }
+    if (!shop.open()) { toast(SHOP_TEXT[key].shut, 3000, { go: { shop: key } }); return; }
     if (b.sleeping) { shop.enter(); return; }
     const [x, y] = at.spot;
     b.setPlan([{ walk: { x, y } }, { pose: 'sniff', ms: 500, call: shop.enter }, { pose: 'look', ms: 2500 }]);

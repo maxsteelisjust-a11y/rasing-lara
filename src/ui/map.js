@@ -8,6 +8,7 @@ import { scenes } from '../core/scenes.js';
 import { ROOMS, HOUSE, OUTSIDE } from '../data/rooms.js';
 import { meetings } from '../systems/meetings.js';
 import { places } from '../systems/places.js';
+import { keyOf } from '../systems/wayTo.js';
 import { friends } from '../systems/friends.js';
 import { scents } from '../systems/scents.js';
 import { whereabouts } from '../systems/whereabouts.js';
@@ -70,13 +71,13 @@ export function openMap() {
         const b = e.target.closest('button.item'); if (!b) return;
         if (b.dataset.home) {
           const h = homes.find((x) => x.id === b.dataset.home);
-          if (shut(h)) { toast(`${h.name}: ${h.zone ? places.lockText(h.zone) : h.note || 'later'} ✨`, 2600); return; }
+          if (shut(h)) { toast(`${h.name}: ${h.zone ? places.lockText(h.zone) : h.note || 'later'} ✨`, 2600, { go: h.zone && keyOf(h.zone) }); return; }
           close();
           scenes.goThen(h.zone, () => scenes.room()?.brain.command({ x: h.spot[0], y: h.spot[1] }));   // teleport to the friend's place
           return;
         }
         const id = b.dataset.go;
-        if (id !== state.place && !places.open(id)) { toast(places.lockText(id), 2800); return; }
+        if (id !== state.place && !places.open(id)) { toast(places.lockText(id), 2800, { go: keyOf(id) }); return; }
         close();
         scenes.go(id);   // also the way back to this room while the next one still loads
       });

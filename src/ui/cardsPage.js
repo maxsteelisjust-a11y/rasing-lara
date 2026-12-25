@@ -5,6 +5,8 @@ import { battlePage } from './battlePage.js';
 
 const TABS = { binder: ['📖 Binder', binderPage], decks: ['🃏 Decks', deckPage], battle: ['⚔️ Battle', battlePage] };
 let tab = 'binder';
+/** The tab the page opens on next time. */
+export const showTab = (id) => { tab = id; };
 
 export function cardsPage(el) {
   let cleanup = null;

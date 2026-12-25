@@ -11,6 +11,7 @@ import { skillRows } from './training.js';
 import { TRICKS } from '../data/tricks.js';
 import { tricks } from '../systems/tricks.js';
 import { habits } from '../systems/habits.js';
+import { goButton } from './goButton.js';
 import { cardsPage } from './cardsPage.js';
 import { collectionPage } from './collectionPage.js';
 import { friendsPage } from './friendsPage.js';
@@ -50,7 +51,7 @@ function profilePage(el) {
       <p class="chips">${needs.conditions().map((c) => `<em>${c.icon} ${c.label}</em>`).join('')}</p>${habitLine()}</div></div>
     ${pickNotice()}
     <h3>🧭 ${NEXT.title}</h3>
-    <ul class="notes next">${nextSteps().map((s) => `<li><span>${s.icon}</span><p>${s.text}</p></li>`).join('') || `<li><span>🌸</span><p>${NEXT.calm}</p></li>`}</ul>
+    <ul class="notes next">${nextSteps().map((s) => `<li><span>${s.icon}</span><p>${s.text}${s.when ? `<small>🕐 ${s.when}</small>` : ''}</p>${goButton(s.go)}</li>`).join('') || `<li><span>🌸</span><p>${NEXT.calm}</p></li>`}</ul>
     ${careHtml()}
     <h3>How she feels</h3>
     <div class="bars">${Object.entries(NEEDS).map(([k, d]) => {

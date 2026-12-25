@@ -17,6 +17,7 @@ import { VISIT_TEXT } from '../data/visits.js';
 import { places } from '../systems/places.js';
 import { bigScenes } from '../systems/bigScenes.js';
 import { battles } from '../systems/battles.js';
+import { goButton } from './goButton.js';
 import { partyCard } from './partyNews.js';
 import { battleButton, battleTaps } from './battlePage.js';
 import { ticket } from '../systems/ticket.js';
@@ -31,7 +32,7 @@ const waits = (v, f) => { const after = v.quests?.[f.quest]?.after; return !!aft
 /** An 8 or 10 heart scene that is waiting: where, or that today already had one. */
 function bigScene(id) {
   const s = bigScenes.owed(id);
-  return s ? `<p class="quest">💗 ${bigScenes.spent() ? 'Has something to tell Lara, tomorrow' : `Has something to tell Lara: ${ROOMS[bigScenes.place(s)].name}`}</p>` : '';
+  return s ? `<p class="quest">${bigScenes.spent() ? '' : goButton({ friend: id, in: bigScenes.place(s) })}💗 ${bigScenes.spent() ? 'Has something to tell Lara, tomorrow' : `Has something to tell Lara: ${ROOMS[bigScenes.place(s)].name}`}</p>` : '';
 }
 
 /** Her ticket, and the two who run the circus: no hearts to count there. */
@@ -54,7 +55,7 @@ export function friendsPage(el) {
         <i class="bar"><u style="width:${Math.round(friends.toNext(id) * 100)}%"></u></i>
         ${atHome(id) ? `<p>${VISIT_TEXT.page(ROOMS[visitNow().room].name)}</p>` : starts ? '' : `<p>${whereabouts.words(id)}</p>`}${v.den && v.den.zone !== v.zone && places.open(v.den.zone) ? `<p>At home: ${ROOMS[v.den.zone].name} (Map)</p>` : ''}${starts}
         ${loves.length ? `<p>Loves: ${loves.join(', ')}</p>` : '<p class="hint">Try gifts to find what they love.</p>'}
-        ${q ? `<p class="quest">📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? `· done, ${friends.fits(id) ? 'talk to hand in!' : `hand it in here: ${ROOMS[friends.sceneAt(id)].name}`}` : `· ${q.hint} ${jobHours.waits(id) ? `<b>${jobHours.comes(id)}</b> ` : ''}<small>${friends.questProgress(id)}</small>`}</p>`
+        ${q ? `<p class="quest">${goButton({ quest: id })}📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? `· done, ${friends.fits(id) ? 'talk to hand in!' : `hand it in here: ${ROOMS[friends.sceneAt(id)].name}`}` : `· ${q.hint} ${jobHours.waits(id) ? `<b>${jobHours.comes(id)}</b> ` : ''}<small>${friends.questProgress(id)}</small>`}</p>`
           : `<p class="quest">📜 ${waits(v, f) ? meetings.hintFor(id) : friends.held(id) || 'All quests done for now ✨'}</p>`}
         ${presentJob.can(id) ? `<p class="quest">${JOB_TEXT.page}</p>` : ''}
         ${bigScene(id)}

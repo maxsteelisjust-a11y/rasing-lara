@@ -5,6 +5,7 @@ import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { noodleBar } from '../systems/noodleBar.js';
 import { places } from '../systems/places.js';
+import { keyOf } from '../systems/wayTo.js';
 import { jobHours } from '../systems/jobHours.js';
 import { openNoodleHelp } from '../ui/noodleSheet.js';
 import { toast } from '../ui/toast.js';
@@ -53,7 +54,7 @@ export class NoodleLantern {
   enter() {
     const b = this.room.brain;
     this.sync();
-    if (!places.open(TO)) { toast(places.lockText(TO), 3000); return; }
+    if (!places.open(TO)) { toast(places.lockText(TO), 3000, { go: keyOf(TO) }); return; }
     if (b.sleeping) { scenes.go(TO); return; }
     const [x, y] = this.at.spot;
     b.setPlan([{ walk: { x, y } }, { pose: 'happy', ms: 350, call: () => { if (!this.room.leaving) scenes.go(TO); } }, { pose: 'look', ms: 2500 }]);

@@ -1,10 +1,12 @@
 // The little message, one at a time. toast() = the answer to a tap: it shows at once. news() = something that happened: it waits until no other message, screen or scene is there, so nothing is said over
 // anything else and nothing gets lost. Also by bus: 'toast'. It stands low over the dock, and at the top while a sheet, a talk or a card has the bottom of the screen.
 import { bus } from '../core/bus.js';
+import { goButton } from './goButton.js';
 
 const GAP_MS = 260, LOOK_MS = 300, SEEN_MS = 1200;      // between two messages, how often news looks whether it may, and how long a message must have stood to count as read
+const GO_MS = 5000;                                     // a message with a Go button stays long enough to tap it
 const KEEP = 6, FRESH_MS = 120000;                      // news waiting at most, and how long it stays news
-const BUSY = '.sheet.open, .dialogue:not(.out), .cutscene, .duel, .reveal:not(.out), .card-view, .shift, .cupshow, .digtap, .ask-card, .bk-note, .bk-end, #knock, #nightfall, #ring';
+const BUSY = '.sheet.open, .dialogue:not(.out), .cutscene, .duel, .reveal:not(.out), .card-view, .shift, .cupshow, .digtap, .ask-card, .bk-note, .bk-end, #knock, #nightfall, #ring, .ticketshow';
 const LOW = '.sheet.open, .dialogue:not(.out):not(.high), #knock, #tillMorning, .shift, .digtap, .duel, .cupshow, .ask-card, .bk-note, .bk-end';
 let last = 0, until = 0, shown = null, queue = [], look = 0;
 
@@ -18,21 +20,25 @@ function show(m) {
   shown = { ...m, stood: 0 };
   last = now();
   t.textContent = m.msg;
+  if (m.go) { const words = document.createElement('span'); words.textContent = m.msg; t.replaceChildren(words); t.insertAdjacentHTML('beforeend', goButton(m.go)); }
+  t.classList.toggle('way', !!m.go);
   t.classList.toggle('top', !!document.querySelector(LOW));
   t.classList.add('show');
   look ||= setInterval(tick, LOOK_MS);
 }
 
 function hide() { el().classList.remove('show'); shown = null; until = now() + GAP_MS; }
-const busy = () => document.body.classList.contains('minigame') || !!document.querySelector(BUSY);
+/** Something has the screen: a page, a talk, a scene, a game. */
+export const screenBusy = () => document.body.classList.contains('minigame') || !!document.querySelector(BUSY);
 
 /** News that went away before anybody could read it comes back later. */
 const unread = () => shown?.news && stood() < SEEN_MS;
 
-export function toast(msg, ms = 2000) {
+/** go = a way (systems/wayTo.js): the message gets a Go button. */
+export function toast(msg, ms = 2000, { go = null } = {}) {
   if (!el() || !msg) return;
   if (unread()) queue.unshift(shown);
-  show({ msg, ms });
+  show({ msg, ms: go ? Math.max(ms, GO_MS) : ms, go });
 }
 
 /** fresh = ms after which it is no news any more (the name of a place one has just walked into). */
@@ -49,9 +55,9 @@ function tick() {
   if (shown) {
     shown.stood = stood(); last = now();
     if (shown.stood >= shown.ms) hide();
-    else if (shown.news && busy()) { if (unread()) queue.unshift(shown); hide(); }   // a screen opened: news steps aside
+    else if (shown.news && screenBusy()) { if (unread()) queue.unshift(shown); hide(); }   // a screen opened: news steps aside
     else el().classList.toggle('top', !!document.querySelector(LOW));
-  } else if (!queue.length) { clearInterval(look); look = 0; } else if (now() >= until && !busy()) show(queue.shift());
+  } else if (!queue.length) { clearInterval(look); look = 0; } else if (now() >= until && !screenBusy()) show(queue.shift());
 }
 
 bus.on('toast', (m) => toast(m));

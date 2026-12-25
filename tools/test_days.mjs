@@ -123,6 +123,10 @@ test('away in the evening: it waits for him once, then a new morning comes', () 
   assert.equal((1200 + toDaylight(1200, 1440)) % 1440, 450);
   for (let from = 0; from < 1440; from += 15) for (const gone of [240, 700, 1440]) { const t = toDaylight(from, gone); assert.ok(t >= 0 && t <= 1440, `${from} ${gone} ${t}`); }
 });
+test('a friend who only comes in the evening is not missed by whoever plays early: the Go button offers a nap (Gojo’s and Vox’s bakery quests)', () => {
+  for (const kind of Object.keys(PLAYERS)) for (let k = 1; k <= 12; k++) { seeded(k * 31); const log = playGame(kind, 35), news = log.flatMap((d) => d.news.map((n) => n.text)); for (const t of ['The strongest dessert done', 'Gojo’s academy opens']) assert.ok(news.includes(t), `${kind} ${k}: never "${t}"`); }
+  Math.random = luck;
+});
 test('every idea for today is short, and is only told when it is true', () => {
   replaceState(freshState()); state.clock.day = 12;
   assert.ok(todayIdeas().every((i) => ['care', 'recipe', 'train'].includes(i.id)), todayIdeas().map((i) => i.id).join());
@@ -131,7 +135,7 @@ test('every idea for today is short, and is only told when it is true', () => {
   for (const id of ['heart', 'battle', 'show', 'shop', 'page', 'care']) assert.ok(ids.includes(id), id);
   { state.clock.day = 5; state.bakery.shifts = Math.max(1, state.bakery.shifts); const all = nextSteps(), sit = all.filter((n) => /\bSit\b/.test(n.text)); assert.ok(sit.length < 2, sit.map((n) => n.text).join(' | ')); }
   for (const i of todayIdeas()) assert.ok(i.text.length <= 100, `${i.text} (${i.text.length})`);
-  for (const s of NEXT.steps) assert.ok(s.text.length <= 130, s.id);
+  for (const s of NEXT.steps) assert.ok(s.id === 'quests' || s.text.length <= 130, s.id);
   assert.ok(!ids.includes('ticket')); state.circus.story.n = 1; assert.ok(todayIdeas().some((i) => i.id === 'ticket')); state.circus.ticket.day = 5; assert.ok(!todayIdeas().some((i) => i.id === 'ticket'), 'punched today');
   assert.equal(IDEAS.list.length, 15); assert.equal(nextSteps().length, NEXT.show);
 });

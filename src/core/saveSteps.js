@@ -437,4 +437,11 @@ export const MIGRATIONS = {
     d.version = 62;
     return d;
   },
+  // v62 -> v63: the little guide (systems/nextSteps.js): the first ten minutes are long over, but for a game that has only just begun
+  62: (d) => {
+    const day = d.clock?.day || 1;
+    d.guide = { first: day <= 1 && !(d.stats?.digs > 0), fed: day > 1 || Object.keys(d.cooked || {}).length > 0, lead: {} };
+    d.version = 63;
+    return d;
+  },
 };

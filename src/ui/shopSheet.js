@@ -25,7 +25,7 @@ export function sureTap(button, ask) {
 }
 
 export function openBowShop() {
-  if (!bowShop.open()) { toast(B.shut, 3000); return; }
+  if (!bowShop.open()) { toast(B.shut, 3000, { go: { shop: 'bow' } }); return; }
   openSheet({
     id: 'bowshop', title: `${B.icon} ${B.name}`,
     build(body) {

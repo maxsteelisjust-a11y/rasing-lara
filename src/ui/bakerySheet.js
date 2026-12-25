@@ -31,7 +31,7 @@ export async function openHelpWanted() {
 /** Jobs on the town dock, Stars on the dock of the shop she works in. */
 export function openJobs() {
   if (state.place === noodleBar.def.id) { openNoodleJobs(); return; }
-  if (!bakery.hiring()) { toast(TEXT.notHiring, 2800); return; }
+  if (!bakery.hiring()) { toast(TEXT.notHiring, 2800, { go: { shift: 'bakery' } }); return; }
   if (!bakery.hired() && state.place !== SHOP) { openHelpWanted(); return; }
   openSheet({ id: 'jobs', title: '🥐 The bakery', compact: true, build: jobSheet });
 }

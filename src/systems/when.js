@@ -25,6 +25,8 @@ const is = {
   due: (id) => { const t = MEETINGS[id].trigger; return state.clock.day >= (t.day || 0) && (state.stats.digs || 0) >= (t.digs || 0) && (!t.trained || skills.trained()) && (!t.season || seasons.active(t.season)) && !(t.offSeason && seasons.active(t.offSeason)); },
   met: (id) => !!state.friends[id]?.met,
   lesson: (had) => state.duels.lesson === had,
+  pets: (n) => (state.stats.pets || 0) + (state.stats.taps || 0) >= n,
+  fed: (yes) => state.guide.fed === yes,
   digs: (n) => (state.stats.digs || 0) >= n,
   shifts: (n) => state.bakery.shifts >= n,
   noodle: (n) => state.noodle.shifts >= n,

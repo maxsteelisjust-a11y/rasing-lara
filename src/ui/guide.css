@@ -1,0 +1,27 @@
+/* The little guide (ui/guide.js), the glowing paw (ui/guidePaw.js) and every Go button (ui/goButton.js). */
+#guide{position:absolute;right:8px;top:calc(66px + env(safe-area-inset-top));z-index:4;display:flex;justify-content:flex-end;max-width:calc(100% - 16px);height:44px;border:2px solid var(--pink);border-radius:24px;background:#fff7fbf2;box-shadow:var(--shadow);transition:opacity .2s}
+#guide.away{opacity:0;visibility:hidden;pointer-events:none}
+#guide.low{top:calc(106px + env(safe-area-inset-top))}
+#guide .fab{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;font-size:23px;line-height:40px}
+#guide .fab:active{transform:scale(.9)}
+#guide .line{display:none;align-items:center;gap:7px;min-width:0;padding-left:11px}
+#guide.open .line{display:flex;animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+#guide .line span{font-size:19px}
+#guide p{margin:0;font-weight:700;font-size:13.5px;line-height:1.15}#guide p small{display:block;font-weight:600;opacity:.7}
+button.go.way{flex:none;min-width:48px;min-height:36px;padding:4px 12px}
+#toast.way{display:flex;align-items:center;gap:10px;padding-right:9px;text-align:left}#toast.show .way{pointer-events:auto}
+#guidePaw{position:absolute;inset:0;overflow:hidden;z-index:3;pointer-events:none;opacity:0;transition:opacity .25s}
+#guidePaw.on{opacity:1}
+#guidePaw i{position:absolute;left:0;top:0;border-radius:50%}
+#guidePaw i::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#fff3b000 38%,#ffe89acc 66%,#ffd35fb3 78%,#ffd96b00);animation:guideglow 1.5s ease-in-out infinite alternate}
+#guidePaw b{position:absolute;left:0;top:0;width:34px;height:34px}
+#guidePaw b::before{content:'';position:absolute;inset:0;border:2px solid var(--rose);border-radius:50%;background:#fff7fb;box-shadow:var(--shadow);animation:guidebob .6s ease-in-out infinite alternate}
+#guidePaw b{font-size:0}#guidePaw b::after{content:'🐾';position:absolute;inset:0;font-size:18px;line-height:34px;text-align:center;animation:guidebob .6s ease-in-out infinite alternate}
+.guide-on{box-shadow:0 0 0 3px #ffd96b,0 0 14px 5px #ffe38acc!important;animation:guidering 1s ease-in-out infinite alternate}
+@keyframes guideglow{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.04)}}
+@keyframes guidebob{from{transform:translateY(3px)}to{transform:translateY(-6px)}}
+@keyframes guidering{from{box-shadow:0 0 0 2px #ffd96b,0 0 6px 2px #ffe38a99}to{box-shadow:0 0 0 4px #ffd96b,0 0 18px 7px #ffe38acc}}
+.lesseffects #guidePaw i::after,.lesseffects .guide-on{animation:none}
+/* ways inside pages: What next? in the Journal, a friend's quest */
+.notes.next li{align-items:center}.notes.next li p{flex:1}.notes.next small{opacity:.75;font-weight:700}
+.friend .quest .way{float:right;margin:-2px 0 2px 8px}

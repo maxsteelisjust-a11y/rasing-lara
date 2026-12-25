@@ -46,6 +46,9 @@ export const curio = {
     });
   },
 
+  /** Are there enough finds for one of them she hasn't got yet? */
+  has: () => Object.entries(CRAFTS).some(([id, needs]) => !state.bag.accessories.includes(id) && Object.entries(needs).every(([f, n]) => have(f) >= n)),
+
   /** 'owned' | 'away' | 'finds' | 'coins' | null. */
   why(id) {
     if (state.bag.accessories.includes(id)) return 'owned';

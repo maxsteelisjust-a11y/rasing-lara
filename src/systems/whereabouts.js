@@ -70,6 +70,8 @@ export const whereabouts = {
   stays(id, zone) { return stretches(id).filter((s) => s.zone === zone && !s.noodle && s.to > state.clock.minutes); },
   /** The next one that Lara can walk to: now, or later. */
   reach(id) { return stretches(id).find((s) => s.zone && s.to > state.clock.minutes); },
+  /** The next stretch in which Lara can walk up to them and talk (not at the counter of the Noodle Bar): { zone, from, to }, or null. */
+  talk(id) { return stretches(id).find((s) => s.zone && !s.noodle && s.to > state.clock.minutes) || null; },
   /** Everywhere this friend may turn up in the next hours (their pictures are fetched ahead). */
   soon(id, place, minutes = 60) { return this.about(id) && (this.in(id, place) || stretches(id).some((s) => s.zone === place && s.from < state.clock.minutes + minutes && s.to > state.clock.minutes)); },
   /** A little scene with these friends begins in a place (ids = null: it is over, everybody goes on with their day). */

@@ -65,7 +65,7 @@ function cupRow(id, c) {
 /** Take Lara to the stage (the park's, or the circus Stage), then open the show. */
 function enter(cup, close) {
   const lock = cups.lock(skill, cup);
-  if (lock) { toast(lock, 2400); return; }
+  if (lock) { toast(lock, 2400, { go: cups.key(skill, cup) }); return; }
   if (cups.tired()) { toast('Lara is too tired for a show… 💤 Let her rest first', 2600); return; }
   close();
   const stage = stageOf(skill);

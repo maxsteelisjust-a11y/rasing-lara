@@ -9,6 +9,7 @@ import { VISITORS } from '../data/visitors.js';
 import { acts } from '../systems/acts.js';
 import { friends } from '../systems/friends.js';
 import { playAct } from '../systems/actShow.js';
+import { goButton } from './goButton.js';
 import { openSheet } from './sheet.js';
 import { puppetRow, enterPuppets } from './puppetTheatre.js';
 import { heartScenes } from './visitorTalk.js';
@@ -36,7 +37,7 @@ function row(id) {
   const act = ACTS[id], v = VISITORS[act.who], lock = acts.lock(id), met = !!state.friends[act.who]?.met;
   const face = met ? `<img class="face" src="${url(`${v.head}_${lock ? 'neutral' : 'happy'}`)}" alt="">` : `<span class="face">❔</span>`;
   const head = `${face}<div class="mid"><b>${act.icon} ${met ? act.name : '???'}</b>`;
-  if (lock) return `<section class="act locked"><header>${head}${lock.map((l) => `<small>${l.met ? '✅' : '🔒'} ${l.text}</small>`).join('')}</div></header></section>`;
+  if (lock) return `<section class="act locked"><header>${head}${lock.map((l) => `<small>${l.met ? '✅' : '🔒'} ${l.text}</small>`).join('')}</div>${goButton(lock.find((l) => !l.met)?.go)}</header></section>`;
   const best = acts.of(id).best, paid = acts.paid(id), away = acts.away(id);
   const status = away ? T.town(v.name, away) : paid ? T.left(acts.left(id), E.perDay, E.energy) : acts.left(id) ? T.tired : T.sold;
   return `<section class="act${away ? ' away' : ''}"><header>${head}<small>${act.hint}</small><small class="st">${status}</small></div></header>

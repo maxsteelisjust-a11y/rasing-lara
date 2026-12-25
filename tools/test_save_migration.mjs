@@ -418,6 +418,16 @@ tests.push(async (boot) => {
   assert.deepEqual([now.duels.foes.gojo.lost, now.duels.foes.vox.lost], [{ 1: 2 }, {}]);
 });
 
+tests.push(async (boot) => {
+  // v63: the little guide. Whoever has played for a day or more is past the first ten minutes; a game that has only just begun gets them; a broken one is mended.
+  const old = await boot({ ...v11, version: 62, settings: { bigText: true } });
+  assert.deepEqual([old.guide.first, old.guide.fed, old.settings.guide, old.settings.bigText], [false, true, true, true]);
+  const fresh = await boot({ ...v11, version: 62, clock: { minutes: 500, day: 1 }, cooked: {}, daddy: { ...v11.daddy, giftDay: 1 } });
+  assert.deepEqual([fresh.guide.first, fresh.guide.fed], [true, false]);
+  const broken = await boot({ ...v11, version: NOW, guide: { first: 'x', lead: { walk: [2, 3], sit: 'x', dig: [1, 99], pet: [0] } } });
+  assert.deepEqual([broken.guide.first, broken.guide.fed, broken.guide.lead.walk, broken.guide.lead.sit, broken.guide.lead.dig, broken.guide.lead.pet], [false, false, [2, 3], undefined, undefined, undefined]);
+});
+
 const { port, browser } = await startGames(), URL = `http://127.0.0.1:${port}`;
 const errors = [];
 async function worker() {

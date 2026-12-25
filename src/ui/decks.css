@@ -24,7 +24,7 @@
 .foerow b{font-size:15px}.foerow small{display:block;font-size:12px;opacity:.8}
 .foerow .stars{font-style:normal;color:#d9952a;letter-spacing:1px;margin-left:4px}
 .foerow.off{border-style:dashed;background:#fffdf880}.foerow.off>img{filter:grayscale(.5);opacity:.75}
-.foerow [data-battle].go{font-size:14px;padding:0 10px}
+.foerow .go{font-size:14px;padding:0 10px}
 .foerow .prize{flex:none;width:62px;text-align:center}.foerow .prize img{width:60px;aspect-ratio:3/2;border-radius:8px;filter:saturate(.45) opacity(.75)}
 .foerow .prize.won img{filter:none}.foerow .prize small{font-size:12px}
 [data-battle].go{flex:none;min-width:48px;min-height:44px;border:0;border-radius:14px;background:#c25584;color:#fff;font-weight:800;font-size:15px;padding:0 12px;box-shadow:0 3px 0 #94395f}

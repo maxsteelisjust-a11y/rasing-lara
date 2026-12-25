@@ -9,24 +9,32 @@ import { visitNow } from '../systems/atHome.js';
 import { help } from '../systems/help.js';
 import { doneForToday } from '../systems/nextSteps.js';
 import { LOW } from '../data/needs.js';
-import { HOUSE } from '../data/rooms.js';
+import { HOUSE, HOME_ROOM } from '../data/rooms.js';
 import { VISITORS } from '../data/visitors.js';
 import { SLEEP_TIP as TIP } from '../data/help.js';
 import { card } from './ask.js';
 import { nightFalls } from './morningOffer.js';
 import { toast, news } from './toast.js';
 
-const CHECK_MS = 5000;
+const CHECK_MS = 5000, WAKE_MS = 500;
 const ASIDE = '.sheet, .dialogue, .cutscene, .duel, .reveal, .shift, .cupshow, .ask-card, #nightfall, #knock';   // a screen that is up: no tip now
 
 /** Why she can't sleep for long right now (a few words), or null. */
-function notNow() {
+export function notNow() {
   const room = scenes.room(), v = visitNow();
   if (!room?.brain || room.leaving || scenes.moving || room.meetings.running || document.body.classList.contains('minigame')) return 'Not in the middle of this 🌙';
   if (potty.trip) return 'The potty first 🚽';
   if (v) return `${VISITORS[v.who].name} is still here. Say goodbye first 🚪`;
   return null;
 }
+
+/** She sleeps while the time goes by (pass = systems/morning.js), in her bed at home; resolves when she is awake again. */
+export const sleepAway = (words, pass) => new Promise((done) => scenes.goThen(HOME_ROOM, () => nightFalls(words, () => {
+  const { brain } = scenes.room();
+  if (!brain.sleeping) brain.sleepNow(true);
+  pass();
+  const up = setInterval(() => { if (state.lara.activity !== 'awake' || document.getElementById('nightfall')) return; clearInterval(up); done(); }, WAKE_MS);
+})));
 
 async function ask() {
   const no = notNow();
@@ -40,11 +48,7 @@ async function ask() {
   if (id !== 'nap' && id !== 'night') return;
   if (notNow()) { toast(notNow(), 2400); return; }
   help.enough('longSleep');   // he knows how: no more tips
-  nightFalls(id === 'nap' ? 'Sweet dreams, Lara' : 'Good night, Lara', () => {
-    const { brain } = scenes.room();
-    if (!brain.sleeping) brain.sleepNow(true);
-    if (id === 'nap') morning.nap(); else morning.pass();
-  });
+  sleepAway(id === 'nap' ? 'Sweet dreams, Lara' : 'Good night, Lara', () => (id === 'nap' ? morning.nap() : morning.pass()));
 }
 
 /** The tip: in the first days once a day at most, an old save hears it once. */

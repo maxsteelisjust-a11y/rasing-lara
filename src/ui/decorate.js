@@ -7,6 +7,7 @@ import { url } from '../core/assets.js';
 import { ROOMS } from '../data/rooms.js';
 import { FURNITURE, SLOT_TYPES, unlockText } from '../data/furniture.js';
 import { decor } from '../systems/decor.js';
+import { earn } from '../systems/wayTo.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 import { seasons } from '../systems/seasons.js';
@@ -37,7 +38,7 @@ export function openDecorate(slot = null) {
       body.querySelector('.grid').addEventListener('click', (e) => {
         const c = e.target.closest('.item'); if (!c) return;
         const id = c.dataset.id || null;
-        if (id && !decor.owns(id)) { toast(`${FURNITURE[id].name} · ${unlockText(FURNITURE[id].unlock)} 🔒`, 2400); return; }
+        if (id && !decor.owns(id)) { toast(`${FURNITURE[id].name} · ${unlockText(FURNITURE[id].unlock)} 🔒`, 2400, { go: earn(FURNITURE[id].unlock) }); return; }
         if (decor.chosen(roomId, tab) !== id) decor.choose(roomId, tab, id);
         render(body, roomId);
       });

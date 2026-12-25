@@ -63,7 +63,7 @@ export class Creek {
     const [start, ...rest] = points;
     sc.tapMark(start);
     if (!this.open()) {
-      toast(`${skills.needText(gate)} · ${text.blocked}`, 2800);
+      toast(`${skills.needText(gate)} · ${text.blocked}`, 2800, { go: { train: gate.skill } });
       b.setPlan([{ walk: start }, { pose: 'tilt', ms: 1400 }, { pose: 'idle', ms: 1500 }]);
       return;
     }

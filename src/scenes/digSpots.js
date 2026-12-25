@@ -78,7 +78,7 @@ export class DigSpots {
     const at = sc.clampToFloor({ x: this.crack.x + side * REACH, y: this.crack.y + 4 });
     const ok = skills.meets(DIG_SPOTS.gate);
     b.setPlan([{ walk: at }, { pose: 'sniff', ms: 900, call: () => { sc.lara.face(this.crack.x - sc.lara.x); } },
-      { pose: ok ? 'happy' : 'tilt', ms: 400, call: () => (ok ? this.start() : toast(`${skills.needText(DIG_SPOTS.gate)} · train Dig in the training ring`, 2600)) }]);
+      { pose: ok ? 'happy' : 'tilt', ms: 400, call: () => (ok ? this.start() : toast(`${skills.needText(DIG_SPOTS.gate)} · train Dig in the training ring`, 2600, { go: { train: DIG_SPOTS.gate.skill } })) }]);
   }
 
   start() {

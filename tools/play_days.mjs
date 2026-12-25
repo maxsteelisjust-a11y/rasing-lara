@@ -13,11 +13,12 @@ for (const f of ['friends', 'meetings', 'places', 'skills', 'cups', 'bakery', 'n
   'careDays', 'circusStory', 'ticket', 'cardCup', 'seasons', 'fridge', 'whereabouts', 'cards', 'cardPages', 'scents', 'guests']) S[f] = (await load(`systems/${f}.js`))[f];
 const { settle, initBakery } = await load('systems/shiftPay.js');
 const { catchUp } = await load('core/save.js'), { morning } = await load('systems/morning.js');
-const { nextSteps } = await load('systems/nextSteps.js');
+const { nextSteps, guide } = await load('systems/nextSteps.js');
 const D = {};
 for (const [f, k] of [['economy', 'ECONOMY'], ['visitors', 'VISITORS'], ['meetings', 'MEETINGS'], ['skills', 'TRAIN'], ['skills', 'XP'], ['skills', 'SKILLS'], ['food', 'FOODS'], ['recipes', 'RECIPES'], ['cups', 'CUPS'], ['circusCups', 'CIRCUS_CUPS'],
   ['circusCups', 'CIRCUS_ID'], ['rooms', 'ROOMS'], ['cards', 'CARDS'], ['duelFoes', 'stepName'], ['bigScenes', 'BIG_SCENES'], ['crossScenes', 'CROSS_SCENES'], ['needs', 'ACTIVITIES'], ['visits', 'VISITS'], ['acts', 'ACTS'], ['groupEvents', 'GROUP_EVENTS'],
   ['care', 'CARE'], ['petting', 'PETTING']]) D[k] = (await load(`data/${f}.js`))[k];
+const { wayTo } = await load('systems/wayTo.js'), { GUIDE } = await load('data/guide.js'), { BEDTIME } = await load('data/sky.js');
 S.seasons.today = () => new Date(2027, 2, 1);
 
 /** sitting = real minutes he plays in one go, away = real minutes until the next one; stars = chances of 3 and 2 stars; wins = share of battles won by step; shifts, lessons, digs = most a day; shop = share of the coins above `keep` spent on nice things. */
@@ -34,6 +35,7 @@ const earn0 = S.wallet.earn, spend0 = S.wallet.spend;
 S.wallet.earn = (n, ...more) => { book('in', n); earn0.call(S.wallet, n, ...more); };
 S.wallet.spend = (n) => { const ok = spend0.call(S.wallet, n); if (ok) book('out', n); return ok; };
 S.careDays.init();
+guide.init();
 initBakery();
 bus.on('careDay:done', (n) => onGoodDay(n));
 
@@ -54,7 +56,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
 
   const care = () => {   // what she needs before anything else
     const n = state.lara.needs;
-    if (n.hunger < 55 && time('cook')) {
+    if ((n.hunger < 55 || guide.first()?.id === 'eat') && time('cook')) {
       const known = Object.keys(D.RECIPES).filter((r) => !D.RECIPES[r].learn || state.bag.recipes.includes(r)), r = known[state.clock.day % known.length];
       if (buyFood(D.RECIPES[r].needs)) { go('kitchen'); S.fridge.take(D.RECIPES[r].needs); const stars = roll(); S.needs.add('hunger', 100); state.cooked[r] = Math.max(state.cooked[r] || 0, stars); S.wallet.earn(D.ECONOMY.starBonus[stars].coins); for (const [k, v] of Object.entries({ ...D.ECONOMY.starBonus[stars].gain })) S.needs.add(k, v); bus.emit('lara:eat', { meal: r }); news(`cook_${r}`, `first ${D.RECIPES[r].name}`); }
       else { S.needs.add('hunger', 50 - n.hunger); bus.emit('bowl:done', 'food_bowl'); }
@@ -62,7 +64,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
     if (n.thirst < 60 && time('drink')) { if (buyFood({ water: 1 })) { S.fridge.take({ water: 1 }); S.needs.add('thirst', D.FOODS.water.gain?.thirst || 50); } bus.emit('lara:eat', { drink: 'water' }); }
     if (n.bladder < 45 && time('potty')) { S.needs.add('bladder', 100); S.needs.add('affection', D.ECONOMY.potty.gain.affection); S.wallet.earn(D.ECONOMY.potty.coins); bus.emit('potty:done'); }
     if (n.hygiene < 60 && time('bath')) { const s = roll(); S.needs.add('hygiene', 100); for (const [k, v] of Object.entries(D.ECONOMY.starBonus[s].gain)) S.needs.add(k, v); S.wallet.earn(D.ECONOMY.starBonus[s].coins); bus.emit('care:done', { id: 'bath' }); }
-    if (n.affection < 60 && time('pet')) { S.needs.add('affection', 25); bus.emit('lara:petted'); }
+    if ((n.affection < 60 || guide.first()?.id === 'pet') && time('pet')) { S.needs.add('affection', 25); state.stats.pets++; bus.emit('lara:petted'); }
     if (n.energy < 30 && kind === 'keen' && state.clock.minutes < 1080) { S.needs.tick(150, { activity: 'sleeping', quiet: true }); clock.add(150, { quiet: true }); }   // a nap
   };
   const meet = () => {
@@ -108,8 +110,9 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
     }
   };
   const lesson = () => {
-    if (today.lessons >= P.lessons || !S.skills.canTrain()) return;
-    const g = ['manners', 'jump', 'come', 'dig', 'track'].filter((s) => !S.skills.atCap(s)).sort((a, b) => S.skills.level(a) - S.skills.level(b))[0];
+    const asked = guide.first()?.go.train;   // the first ten minutes: he does what glows
+    if ((today.lessons >= P.lessons && !asked) || !S.skills.canTrain()) return;
+    const g = asked || ['manners', 'jump', 'come', 'dig', 'track'].filter((s) => !S.skills.atCap(s)).sort((a, b) => S.skills.level(a) - S.skills.level(b))[0];
     if (!g || !time('lesson')) return;
     go('park'); today.lessons++;
     const ups = S.skills.addXp(g, D.XP.base + D.XP.stars[roll()]);
@@ -119,7 +122,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
   };
   const digging = () => {
     const spots = D.ROOMS.park.digs;
-    if (today.digs >= P.digs || S.skills.level('dig') < 1 && state.stats.digs > 0 || S.dig.spot('park', spots) < 0 || !time('dig')) return;
+    if (today.digs >= P.digs || S.skills.level('dig') < 1 || S.dig.spot('park', spots) < 0 || !time('dig')) return;
     go('park'); today.digs++;
     const had = state.cards.starter;
     for (const f of S.dig.dig('park', spots, roll())) if (f.kind === 'starter') news('starter', 'first dig: the starter cards', true); else if (f.kind === 'card' && f.isNew) news(`card_${f.id}`, 'a new card');
@@ -191,6 +194,15 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
       for (const id of S.bowShop.shelf()) { const it = S.bowShop.item(id); if (it.price <= state.daddy.coins * 0.6 && today.bought < (kind === 'keen' ? 2 : 1) && time('shop') && S.bowShop.buy(id)) { today.bought++; today.bow = (today.bow || 0) + it.price; news(`buy_${id}`, `buys ${it.name}`); } }
     }
   };
+  /** A friend's running quest that has to wait for an hour: its Go button offers a nap until then (ui/goThere.js). Once a day, for a quest that waited since yesterday or longer, with time left to do something there. */
+  const nap = () => {
+    if (today.nap || left < COST.shift + COST.chat * 2) return;
+    const ways = Object.keys(state.friends).filter((id) => ['active', 'ready'].includes(S.friends.questState(id)) && S.friends.of(id).questDay < state.clock.day).map((id) => wayTo({ quest: id }));
+    const from = ways.find((w) => w && w.from < BEDTIME.from && w.from - state.clock.minutes >= GUIDE.napFrom)?.from;
+    if (!from || !time('chat')) return;
+    today.nap = true; state.lara.activity = 'sleeping'; morning.pass(from); state.lara.activity = 'awake';
+    if (work()) quests();   // that is what she got up for
+  };
   const opened = () => { for (const [id, text] of [['town', 'the town opens'], ['circus_gate', 'the circus tent appears'], ['noodle_bar', 'the Noodle Bar hires'], ['mahito_burrow', 'Mahito’s burrow opens'], ['gojo_academy', 'Gojo’s academy opens'], ['lara_live', 'Vox’s studio opens'], ['glitch_studio', 'SMG4’s Edit Bay opens'], ['grinch_ledge', 'the Grinch’s mountain opens']]) if (id === 'noodle_bar' ? S.noodleBar.hiring() : S.places.open(id)) news(`open_${id}`, text, true); };
 
   onGoodDay = (n) => news(`care${n}`, n === 7 ? 'the 7 good care days card' : `good care day ${n}`, n === 7);
@@ -212,9 +224,9 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
     }
     today.hours.push(clock.time());
     for (let round = 0; round < 40 && left > 30; round++) {
-      opened(); meet(); care(); quests(); chats();
+      opened(); meet(); care(); quests(); nap(); chats();
       if (round % 2 === 0) { work(); lesson(); follow(); digging(); }
-      if (!today.toy) { today.toy = true; if (time('toy')) { S.needs.add('fun', 10); bus.emit('toy:played'); bus.emit('lara:petted'); } }
+      if (!today.toy) { today.toy = true; if (time('toy')) { S.needs.add('fun', 10); bus.emit('toy:played'); state.stats.pets++; bus.emit('lara:petted'); } }
       if (round % 3 === 2) showCups();
       if (round) { fights(); extras(); }
       today.low = Math.min(today.low, state.lara.needs.affection);

@@ -41,8 +41,9 @@ export const bigScenes = {
   },
   /** Is anybody waiting to play one today? (the What next? guide) */
   any() { return Object.keys(state.friends).some((who) => this.due(who)); },
-  /** Is anybody's 6-heart quest there to be asked or done? */
-  asking() { return Object.keys(CLOSE_QUESTS).some((who) => state.friends[who]?.met && friends.quest(who)?.id === CLOSE_QUESTS[who].id && !state.friends[who].questOn); },
+  /** The friend whose 6-heart quest is there to be asked for, and: is there one? */
+  asker() { return Object.keys(CLOSE_QUESTS).find((who) => state.friends[who]?.met && friends.quest(who)?.id === CLOSE_QUESTS[who].id && !state.friends[who].questOn); },
+  asking() { return !!this.asker(); },
 
   /** The scene has played: written down, today is spent. Returns the coins. */
   finish(id) {

@@ -8,6 +8,7 @@ import { guests } from '../systems/guests.js';
 import { CRAFTER } from '../data/shops.js';
 import { CAP } from '../data/bakery.js';
 import { VISITORS } from '../data/visitors.js';
+import { earn } from '../systems/wayTo.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 
@@ -58,7 +59,7 @@ function render(body) {
 
 function choose(id, body) {
   if (id && !state.bag.accessories.includes(id)) {
-    toast(`${ACCESSORIES[id].name}: ${locked(ACCESSORIES[id])[1]}`, 2400);
+    toast(`${ACCESSORIES[id].name}: ${locked(ACCESSORIES[id])[1]}`, 2400, { go: ACCESSORIES[id].earned ? { shift: 'bakery' } : earn(ACCESSORIES[id].stock ? { shop: true } : ACCESSORIES[id].unlock) });
     return;
   }
   const same = state.lara.wear[tab] === id;

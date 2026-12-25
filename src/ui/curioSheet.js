@@ -12,7 +12,7 @@ import { toast } from './toast.js';
 const C = SHOP_TEXT.curio;
 
 export function openCurio() {
-  if (!curio.open()) { toast(C.shut, 3000); return; }
+  if (!curio.open()) { toast(C.shut, 3000, { go: { shop: 'curio' } }); return; }
   let off = null;
   openSheet({
     id: 'curio', title: `${C.icon} ${C.name}`,

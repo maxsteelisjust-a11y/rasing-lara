@@ -17,12 +17,12 @@ export const acts = {
   of(id) { return state.acts[id] || FRESH(); },
 
   /** Open once its friend qualifies by the guest rule. Returns null, or what is still missing: [{ met, text }]. */
-  lock(id) {
+  lock(id) {   // go = the way to what opens it (systems/wayTo.js)
     const { who } = ACTS[id], rule = GUESTS[who], f = state.friends[who];
     if (guests.earned(who)) return null;
-    if (!f?.met) return [{ met: false, text: T.unmet }];
+    if (!f?.met) return [{ met: false, text: T.unmet, go: { friend: who } }];
     const hearts = heartsOf(f.points), stars = guests.stars();
-    return [{ met: hearts >= rule.hearts, text: T.hearts(rule.hearts, VISITORS[who].name, hearts) }, { met: stars >= rule.stars, text: T.stars(rule.stars, stars) }];
+    return [{ met: hearts >= rule.hearts, text: T.hearts(rule.hearts, VISITORS[who].name, hearts), go: { friend: who } }, { met: stars >= rule.stars, text: T.stars(rule.stars, stars), go: { shift: 'bakery' } }];
   },
   /** Nobody is in two places: only while the friend is at the circus can they be on the stage. Returns the hour they are back, or null. */
   away(id) { const { who } = ACTS[id], back = whereabouts.next(who, ...CIRCUS); return !back || back.from > state.clock.minutes ? whereabouts.time(back?.from ?? 0) : null; },

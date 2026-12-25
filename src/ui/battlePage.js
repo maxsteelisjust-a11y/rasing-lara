@@ -10,6 +10,7 @@ import { NEEDS } from '../data/needs.js';
 import { MATS, MENU } from '../data/duels.js';
 import { FOE_HEARTS, LESSON, foeName } from '../data/duelFoes.js';
 import { headOf } from './duelTalk.js';
+import { goButton } from './goButton.js';
 import { closeSheet } from './sheet.js';
 import { signs } from './duel.js';
 import { openPicks, pickNotice } from './cardPick.js';
@@ -27,14 +28,14 @@ export function battlePage(el) {
   const done = battles.lessonDone(), { low, bonus } = battles.care(), teacher = LESSON.who;
   const row = (id) => {
     const v = VISITORS[id], why = battles.blocked(id), f = battles.of(id), prize = battles.prize(id), mat = MATS[prize];
-    if (why === 'meet') return `<div class="foerow off"><img src="${url(headOf(v.head))}" alt=""><div><b>???</b><small>${blockedText(id, why)}</small></div></div>`;
+    if (why === 'meet') return `<div class="foerow off"><img src="${url(headOf(v.head))}" alt=""><div><b>???</b><small>${blockedText(id, why)}</small></div>${goButton({ friend: id })}</div>`;
     return `<div class="foerow${why ? ' off' : ''}"><img src="${url(headOf(v.head, why ? 'neutral' : 'happy'))}" alt=""><div><b>${foeName(id)}</b>
         <i class="stars">${battles.steps(id).map((s) => (s.beaten ? '★' : '☆')).join('')}</i>
         <small>${why ? blockedText(id, why) : f.wins + f.losses ? `Won ${f.wins} · lost ${f.losses}` : 'Not battled yet'}</small></div>
       ${mat ? `<span class="prize${battles.matWon(prize) ? ' won' : ''}"><img src="${url(mat.thumb)}" alt=""><small>${battles.matWon(prize) ? '✓ yours' : 'Win this mat'}</small></span>` : ''}
-      ${why ? '' : battleButton(id, 'Battle')}</div>`;
+      ${why ? (why === 'hearts' ? goButton({ friend: id }) : '') : battleButton(id, 'Battle')}</div>`;
   };
-  el.innerHTML = `${pickNotice()}${done ? '' : `<div class="scrap lesson"><h3>★ ${LESSON.title}</h3>${!battles.met(teacher) ? `<p>${MENU.noGojo}</p>` : `<p>${LESSON.note}</p>${battles.lessonOpen() ? battleButton(teacher, MENU.lesson) : `<p>${MENU.blocked.lessonSoon}</p>`}`}</div>`}
+  el.innerHTML = `${pickNotice()}${done ? '' : `<div class="scrap lesson"><h3>★ ${LESSON.title}</h3>${!battles.met(teacher) ? `<p>${MENU.noGojo}</p>${goButton({ friend: teacher })}` : `<p>${LESSON.note}</p>${battles.lessonOpen() ? battleButton(teacher, MENU.lesson) : `<p>${MENU.blocked.lessonSoon}</p>`}`}</div>`}
     <p class="hint">${signs(bonus ? MENU.care(bonus) : MENU.careLow(`${NEEDS[low].icon} ${NEEDS[low].label}`, battles.CARE))}</p>
     ${cardCup.waiting() ? cupBlock() : ''}${battles.ids().map(row).join('')}${cardCup.waiting() ? '' : cupBlock()}
     ${done ? `<p class="hint">Losing never costs anything. <button class="link" data-battle="lesson">Gojo’s lesson again</button></p>` : ''}`;

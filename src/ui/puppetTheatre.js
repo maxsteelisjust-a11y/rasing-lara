@@ -7,6 +7,7 @@ import { url } from '../core/assets.js';
 import { PUPPET_SHOWS as P } from '../data/puppetShows.js';
 import { VISITORS } from '../data/visitors.js';
 import { puppetShows } from '../systems/puppetShows.js';
+import { goButton } from './goButton.js';
 import { toast } from './toast.js';
 
 const T = P.text;
@@ -16,7 +17,7 @@ export function puppetRow() {
   const met = !!state.friends[P.who]?.met, open = puppetShows.open(), show = puppetShows.today(), away = open && puppetShows.away();
   const face = met ? `<img class="face" src="${url(`${VISITORS[P.who].head}_${show && !away ? 'happy' : 'neutral'}`)}" alt="">` : '<span class="face">❔</span>';
   const head = `<header>${face}<div class="mid"><b>🎭 ${met ? T.title : '???'}</b>`;
-  if (!open) return `<section class="act locked">${head}<small>🔒 ${met ? T.locked(puppetShows.quest().title) : T.unmet}</small></div></header></section>`;
+  if (!open) return `<section class="act locked">${head}<small>🔒 ${met ? T.locked(puppetShows.quest().title) : T.unmet}</small></div>${goButton({ quest: P.who })}</header></section>`;
   const status = away ? T.town(away) : show ? T.now(`${show.icon} ${show.title}`) : T.seen;
   return `<section class="act${away || !show ? ' away' : ''}">${head}<small>${T.hint}</small><small class="st">${status}</small></div></header>
     <div class="lv"><button data-puppets class="${show && !away ? '' : 'shut'}"><b>${T.go}</b></button></div></section>`;

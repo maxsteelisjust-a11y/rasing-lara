@@ -6,6 +6,7 @@ import { scenes } from '../core/scenes.js';
 import { ECONOMY } from '../data/economy.js';
 import { noodleBar } from '../systems/noodleBar.js';
 import { places } from '../systems/places.js';
+import { keyOf } from '../systems/wayTo.js';
 import { jobHours } from '../systems/jobHours.js';
 import { openSheet } from './sheet.js';
 import { startShift } from './shift.js';
@@ -35,7 +36,7 @@ function jobSheet(body, close) {
     <div class="bk-day"><div><b>Today’s special</b><small>double tips</small></div>${pieceTag(pieces[noodleBar.special().id])}</div>
     <button class="bk-go"${why && (here || why === 'shut') ? ' disabled' : ''}>${here ? '🔔 Start a shift' : '🚪 To the Noodle Bar'}</button>
     ${why ? `<p class="hint bk-left">${notes[why]}</p>` : ''}`;
-  body.querySelector('.bk-go').addEventListener('click', () => { close(); if (here) startShift(); else if (places.open(BAR)) scenes.go(BAR); else toast(places.lockText(BAR), 3000); });
+  body.querySelector('.bk-go').addEventListener('click', () => { close(); if (here) startShift(); else if (places.open(BAR)) scenes.go(BAR); else toast(places.lockText(BAR), 3000, { go: keyOf(BAR) }); });
 }
 
 /** Tell Daddy once that the Noodle Bar is hiring (a fresh fourth star, or an old save that already has it). */

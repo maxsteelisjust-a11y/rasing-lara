@@ -20,7 +20,7 @@ import { news } from './toast.js';
 const CHECK_MS = 3000;
 const SETTLE_MS = 6000;       // a room has to be up this long: never while moving between rooms
 const LATER_MS = 2200;        // "Not now": how long their answer stays
-const FURNITURE = ['toast', 'hud', 'stage', 'dock', 'visitSign', 'knock', 'waiting', 'tillMorning'];   // what always lies in #app; anything else there is a sheet, a talk, a scene…
+const FURNITURE = ['toast', 'hud', 'stage', 'dock', 'visitSign', 'knock', 'waiting', 'tillMorning', 'guide', 'guidePaw'];   // what always lies in #app; anything else there is a sheet, a talk, a scene…
 let card = null, sign = null, upAt = 0, clockAt = null;
 
 const gameNow = () => state.clock.day * DAY + state.clock.minutes;

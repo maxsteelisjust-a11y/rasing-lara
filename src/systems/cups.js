@@ -52,6 +52,12 @@ export const cups = {
     if (before && skills.cap(skill) < c.need) return `Win the ${before.name} first 🏆`;
     return skills.needText({ skill, level: c.need });
   },
+  /** What opens a locked cup, as a way (systems/wayTo.js): the cup before it, or a lesson. */
+  key(skill, cup) {
+    const c = this.def(skill, cup), list = Object.keys(ladderOf(skill)), before = list[list.indexOf(cup) - 1], short = before && !this.won(skill, before);
+    if (isCircus(skill)) return short ? { cup: skill } : { train: c.acts.find((a) => skills.level(a.skill) < c.need)?.skill };
+    return short && skills.cap(skill) < c.need ? { cup: skill } : { train: skill };
+  },
   tired: () => state.lara.needs.energy < E.energyMin,
 
   /** The rosette a round earned: 'gold', 'silver' or null. */

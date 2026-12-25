@@ -114,6 +114,7 @@ export function sanitize() {
   c.shiny = (Array.isArray(c.shiny) ? c.shiny : []).filter((id, i, all) => CARDS[id] && all.indexOf(id) === i);
   c.pages = (Array.isArray(c.pages) ? c.pages : []).filter((id, i, all) => CARD_PAGES[id] && all.indexOf(id) === i);
   cleanCup();
+  cleanGuide();
   cleanCircus();
   if (!Object.hasOwn(POWERS, c.hero)) c.hero = 'cuddle';
   state.duels.lesson = state.duels.lesson === true;
@@ -243,6 +244,12 @@ function cleanScents() {
   s.rug = s.rug === true;
   if (!isObj(s.now) || !SCENTS.zones.includes(s.now.zone) || !(s.now.thing === null || KEEPSAKES[s.now.thing]) || !Number.isFinite(s.now.day) || s.now.day > state.clock.day) s.now = null;
   if (!SCENTS.zones.includes(s.zone)) s.zone = null;
+}
+
+/** The little guide: how long each hint was the first one, [game days, the last of them]. */
+function cleanGuide() {
+  const g = isObj(state.guide) ? state.guide : {}, day = (n) => Number.isInteger(n) && n > 0;
+  state.guide = { first: g.first === true, fed: g.fed === true, lead: Object.fromEntries(Object.entries(isObj(g.lead) ? g.lead : {}).filter(([, v]) => Array.isArray(v) && v.length === 2 && v.every(day) && v[1] <= state.clock.day)) };
 }
 
 /** The Card Cup: a running try needs a real rank, three real friends and a sensible count, or it is dropped. */
