@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · Lara's softer voice
+Did: ten softer sounds for Lara, chosen by the owner, wait in `assets/incoming/sounds_soft/`; step B4 on the board. The owner wants no sniffing and eating sounds any more. No game code changed.
+For Claude: small, do it after what you are building now.
+
 ## 2026-12-25 · Astra · Odin sound effects
 Did: uploaded all ten owner-approved Odin effects (two takes each of boof, sneeze, snore, begging and caught) to `assets/incoming/odin/sounds/`, with a README.
 Tested: all ten game-ready OGG files are mono, 44.1 kHz, with the requested durations and peaks around 40%; the owner approved the listening test. No game code changed, so no in-game playback test yet.
