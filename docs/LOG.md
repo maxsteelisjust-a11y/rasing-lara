@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Astra + Claude (director chat) · Vox and SMG4 are ready
+Did: docs/voices/ready/vox.md and smg4.md, alone and in their scenes together. Four of eleven done. Next: Jax + Gojo. No game code changed.
+
 ## 2026-12-25 · Astra + Claude (director chat) · Pomni's new voice is ready
 Did: docs/voices/ready/pomni.md, checked against her old lines and in every scene. From now on friends are written in pairs, with their scenes together (docs/voices/README.md). No game code changed.
 

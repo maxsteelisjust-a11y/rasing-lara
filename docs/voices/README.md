@@ -44,16 +44,19 @@ At the end of your file write `SOFTER: ` and the codes of lines that did get mil
 - It fits the line before it, the line after it and what is happening in the scene. Nobody knows something that has not happened yet.
 - Leave good lines alone. The ones under "Protect" in `docs/LINE_REVIEW_ASTRA.md` stay word for word.
 
-**Learned so far (`ready/mahito.md` and `ready/pomni.md` are the examples to follow; Pomni needed almost nothing):**
+**Learned so far (`ready/` holds the examples to follow; Pomni, Vox and SMG4 needed almost nothing):**
 - Keep the edge. When an old line is sharper, stranger or creepier than the new one, the old one stays. Whimsical alone is too soft.
 - A Chat line comes out of nowhere: it must make sense without the line before it in the list.
 - Quests: keep the reason ("then they wandered off") and say it like a person: "before noon", not "between 10:00 and 12:00".
 - Watch your own favourite phrases ("I want to see…", "Would you mind…"): once or twice per friend.
 - Nothing that could be read as flirting or worse. She is a puppy.
+- Swearing: where the joke is just as good without the word, leave it out. Then it hits when it comes.
+- Say "the training ring in the park", not "park mat". No real countries or real people.
+- On a WALK nothing can happen, there are only bubbles.
 - If something happens in a TALK, give it a line of its own: *two little knocks come back*.
 
 ## Scenes with more than one of them
-Two friends are written as a pair, because they talk to each other. The pairs, in order: **Vox + SMG4**, **Jax + Gojo**, **Pierrot + the Grinch** (with Max), **the Jester + the Ticket Master**. Mahito and Pomni are ready: read their files in `ready/`, their new voices are what the others answer to. Last comes one pass over all of `12_together.md`.
+Two friends are written as a pair, because they talk to each other. Vox and SMG4 are ready. The pairs that are left, in order: **Jax + Gojo**, **Pierrot + the Grinch** (with Max), **the Jester + the Ticket Master**. Mahito, Pomni, Vox and SMG4 are final: read their files in `ready/`, their new voices are what the others answer to. Last comes one pass over all of `12_together.md`.
 - **First each alone, then together.** Write both friends' own files, then read every scene they are in: `12_together.md`, `13_circus.md`, `14_present_job.md`, and their lines in somebody else's script (Jax speaks in Pomni's first meeting).
 - **They answer each other.** A group scene is not everybody saying one funny line in turn. Somebody wants something, somebody is in the way, somebody makes it worse, one of them wins, and Lara changes something.
 - **You may change the other one's line in a scene too, when the answer needs it.** Then it must be right for both. For friends who are ready, only when the scene is really better for it, with the reason behind it in the file.
