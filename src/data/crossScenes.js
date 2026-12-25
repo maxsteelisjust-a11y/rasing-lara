@@ -20,7 +20,7 @@ export const CROSS_SCENES = {
     title: 'Eyes on you', place: 'park', here: [G, M], over: [], after: { quests: [G, M] },
     note: ['👀', 'Lara watched Mahito for Gojo. With both eyes. Gojo got a present out of it, and kept it. As evidence.'],
     steps: [
-      { walk: [300, 1250] }, { actor: G, sprite: 'idle', at: [180, 1160], quick: true }, { actor: M, sprite: 'idle', at: [590, 1140] },
+      { walk: [300, 1250] }, { actor: G, sprite: 'idle', at: [180, 1160], quick: true }, { actor: M, sprite: 'idle', at: [572, 1140] },
       says(G, 'Secret mission, kiddo. Watch stitches for me. Both eyes.', 'I’d do it myself, but, you know.'), { mime: G, show: '👉 🕶️', ms: 1300 },
       { trail: [[400, 1262], [480, 1245]], tip: 'Watch Mahito! Tap the paw prints 🐾' }, { lara: 'look', ms: 1500, line: '👀' },
       look(M, 'surprised'), says(M, '[surprised] He’s watching me? Nobody ever looks that long.'), says(G, 'You weren’t supposed to hear that.'), look(M, 'idle'), says(M, 'I’m standing next to you.'),
@@ -37,7 +37,7 @@ export const CROSS_SCENES = {
       { walk: [590, 1275] }, { actor: G, sprite: 'idle', at: [240, 1165], quick: true }, { actor: M, sprite: 'idle', at: [585, 1150] },
       { move: M, to: [440, 1160], ms: 1000 }, look(M, 'gift'), { fx: 'gojo_infinity', at: [335, 1080] }, { bonk: M, word: 'tik' }, look(M, 'surprised'),
       says(M, 'So close. What’s in there?'), says(G, 'Me. Sold out.'), look(M, 'idle'),
-      { trail: [[470, 1275], [345, 1245]], tip: 'Lara wants through! Tap the paw prints 🐾' }, { lara: 'lap', ms: 1100, line: 'Slurp!' }, look(G, 'shy'), { fx: 'affection_heart', at: 'lara' },
+      { trail: [[470, 1275], [345, 1245]], tip: 'She wants in! Tap the paw prints 🐾' }, { lara: 'lap', ms: 1100, line: 'Slurp!' }, look(G, 'shy'), { fx: 'affection_heart', at: 'lara' },
       look(M, 'surprised'), says(M, '[surprised] She gets in.'), says(G, '[happy] She knocks.'), { lara: 'settle', ms: 900, line: '♥' },
       look(G, 'idle'), says(G, 'One hair on her, stitches.'), look(M, 'sulk'), says(M, 'I looked. There’s nothing to fix. I checked twice. It was awful.'),
       look(G, 'surprised'), says(G, '[surprised] …First sensible thing you’ve ever said.'), look(M, 'disliked'), says(M, '[annoyed] How disgusting. We agree.'),
@@ -49,7 +49,7 @@ export const CROSS_SCENES = {
     title: 'Two directors', place: 'park', hours: [12, 16], here: [V], over: [S],
     note: ['🎬', 'Vox and SMG4 both directed Lara at once. She left with a duck. Best scene of the day.'],
     steps: [
-      { walk: [375, 1240] }, { actor: S, sprite: 'film', at: [175, 1160] }, { actor: V, sprite: 'talk', at: [600, 1145], fx: 'vox_glitch' },
+      { walk: [375, 1240] }, { actor: S, sprite: 'film', at: [175, 1160] }, { actor: V, sprite: 'talk', at: [572, 1145], fx: 'vox_glitch' },
       says(S, 'Okay, Lara. Walk in, look left, be brave.'), says(V, 'Look right, darling. At me.'), says(S, 'Left.'), says(V, 'Right.'),
       { lara: 'tilt', ms: 900, line: '?' }, { lara: 'settle', ms: 1300, line: 'Hmpf.' },
       look(S, 'celebrate'), says(S, '[happy] She’s improvising. I love it.'), look(V, 'annoyed'), says(V, '[annoyed] She’s on strike. I’ve seen this before. It was ugly.'),
