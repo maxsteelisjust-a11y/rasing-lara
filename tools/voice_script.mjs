@@ -148,7 +148,7 @@ async function make() {
       const names = { hello: 'Hello', idle: 'Chat', after: 'Chat after the story “One little star”', before: 'Before a show', bye: 'Goodbye', kind: 'Kind, filed as something else', people: 'About the others', staff: 'The puppet staff speaks' };
       for (const [k, ls] of Object.entries(RL.RESIDENT_LINES[f])) { head(names[k] || k); rest(ls, 'residentLines', `RESIDENT_LINES.${f}.${k}`, f); }
       if (f === 'ticket_master') { head('What he wrote down (only said when it is true; {…} is filled in and must stay)'); for (const [k, x] of Object.entries(RL.NOTES)) { p(`- _${k}:_`); list(x.lines, 'residentLines', `NOTES.${k}.lines`, f); } head('He punches her ticket, once a day'); rest(RL.PUNCH, 'residentLines', 'PUNCH', f); rest(RL.PUNCH_AGAIN, 'residentLines', 'PUNCH_AGAIN', f); }
-      if (f === 'jester') { head('Host of the circus acts and the Card Cup'); for (const [id, a] of Object.entries(AC.ACTS)) rest(a.lines, 'acts', `ACTS.${id}.lines`, f, { busy: BUSY }); rest(CC.CARD_CUP.says, 'cardCup', 'CARD_CUP.says', f); }
+      if (f === 'jester') { head('In his tent: the circus acts and the Card Cup'); for (const [id, a] of Object.entries(AC.ACTS)) { const who = { juggle: 'pomni', hats: 'jax' }[id] || f; p(`- _the act of ${WHO[who]}, who speaks here:_`); rest(a.lines, 'acts', `ACTS.${id}.lines`, who, { busy: BUSY, name: true }); } p('- _the Card Cup, Pierrot hosts it in mime:_'); rest(CC.CARD_CUP.says, 'cardCup', 'CARD_CUP.says', 'pierrot', { name: true }); }
     }
     files[name] = out;
   }
@@ -201,7 +201,7 @@ function read() {
     const add = /^\s*[-*]?\s*`?NEW\s+(hello|chat|goodbye)\s+(0-3|4-7|8-10)`?\s*:\s*(.+)$/i.exec(raw), who = BOOK.find(([, , w]) => path.basename(f).includes(w))?.[2];
     if (/^\s*[-*]?\s*`?NEW\b/.test(raw)) { fresh++; if (!add) wrong.push(`NEW line not understood: ${raw.slice(0, 60)}`); else { if (count(tidy(add[3])) > 35) wrong.push(`NEW, over 35 words: ${raw.slice(0, 60)}`); if (NO_SWEAR.includes(who) && SWEAR.test(add[3])) wrong.push(`NEW, ${WHO[who]} never swears: ${raw.slice(0, 60)}`); } continue; }
     if (/^\s*[-*]?\s*`?STAGE\b/.test(raw)) { (raw.match(/[A-Z]{3}\d{3}/g) || []).filter((c) => !index[c]).forEach((c) => wrong.push(`STAGE: there is no ${c}`)); continue; }
-    const m = /^\s*(?:[-*]\s+)?[`*]*([A-Z]{3}\d{3}w?)[`*]*\s*:\s*[`*]*\s*(.+)$/.exec(raw); if (!m) continue;
+    const m = /^\s*(?:[-*]\s+)?[`*]*([A-Z]{3}\d{3}w?)[`*]*\s*:\s*(?:\*\*\s+)?`?\s*(.+)$/.exec(raw); if (!m) continue;
     const c = m[1], x = index[c]; let s = tidy(m[2]);
     if (!x) { wrong.push(`${c}: there is no line with this code`); continue; }
     if (todo.has(c)) { wrong.push(`${c}: twice in the files`); continue; }

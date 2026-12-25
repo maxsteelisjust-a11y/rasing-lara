@@ -136,7 +136,7 @@ WALK vox + smg4
 - Vox: Highest retention we’ve ever had.
 - SMG4: She’s been in the air since Tuesday. Let the dog land.
 
-WALK smg4 + pomni
+ASIDE smg4 + pomni (get-together)
 - SMG4: Found something you missed on your list.
 - Pomni: If it’s the floor disappearing, turn it over.
 - SMG4: The list?

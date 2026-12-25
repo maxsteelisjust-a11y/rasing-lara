@@ -150,7 +150,7 @@ WALK jax + mahito
 - Jax: …How’d you know which pocket?
 - Mahito: You think that’s a pocket?
 
-WALK jax + smg4
+ASIDE jax + smg4 (get-together)
 - SMG4: Did you replace my script with a pizza menu?
 - Jax: You read all the way to “extra cheese” before you noticed.
 - SMG4: It said “Cut into eight”. I thought it was a direction.

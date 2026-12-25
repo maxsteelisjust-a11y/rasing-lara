@@ -9,7 +9,7 @@ Only one Claude Code chat works at a time.
 
 **Part C: finish**
 - [ ] [Claude] **P1. Playtest 1:** what the owner found on the phone: ways out, the training ring in the way, long sleep, less waiting, quicker training, Settings button, doll stand — docs/PLAYTEST_1.md sections 1 to 4 and 6, no new lines. After B3, B4 and the light version
-- [ ] [ ] **V. The voices** (Astra writes, the Claude chat checks; runs beside everything else and touches no code): docs/voices/README.md. Claude Code: not yours
+- [x] [Astra + Claude chat] **V. The voices:** all eleven friends written, checked and ready in `docs/voices/ready/` (25 Dec 2026). A second reader for the last five when Astra is back; nothing waits for that
 - [ ] [ ] **P2. The new lines go in:** after P1 and when `docs/voices/ready/` is complete — docs/PLAYTEST_1.md section 5, docs/voices/README.md (last part)
 - [ ] [ ] **C0b. Everything together** (owner, 25 Dec 2026): after P2, once: two game weeks by taps with a new game and an old save, every test, the new screens at both sizes
 - [ ] [ ] **C1. The owner plays it on the real phones;** what they find is fixed first

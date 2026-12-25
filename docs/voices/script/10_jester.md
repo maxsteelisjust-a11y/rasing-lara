@@ -149,92 +149,95 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `JES113` [annoyed] I had the sign repainted. Twice. He cried on it.
 - `JES114` Two on one poster. Half the paper. I’m a genius.
 
-### Host of the circus acts and the Card Cup
+### In his tent: the circus acts and the Card Cup
+- _the act of Pomni, who speaks here:_
 - _start:_
-- `JES115` Okay. Balls. Round ones. We’ve got this. Do we?
-- `JES116` I throw, you boop. Simple. Why is it never simple?
-- `JES117` You’re here. Good. Then I can do this. Probably.
+- `JES115` **Pomni:** Okay. Balls. Round ones. We’ve got this. Do we?
+- `JES116` **Pomni:** I throw, you boop. Simple. Why is it never simple?
+- `JES117` **Pomni:** You’re here. Good. Then I can do this. Probably.
 - _good:_
-- `JES118` You booped it! With your FACE!
-- `JES119` Good nose! Best nose! Keep the nose there!
-- `JES120` How are you so calm? Teach me. Later. BALL!
-- `JES121` That’s one! I’m not crying! You’re crying!
+- `JES118` **Pomni:** You booped it! With your FACE!
+- `JES119` **Pomni:** Good nose! Best nose! Keep the nose there!
+- `JES120` **Pomni:** How are you so calm? Teach me. Later. BALL!
+- `JES121` **Pomni:** That’s one! I’m not crying! You’re crying!
 - _miss:_
-- `JES122` It’s fine! The floor’s part of the act now!
-- `JES123` My fault! I blinked. I’m never blinking again.
-- `JES124` Nobody saw. Keep smiling. Why am I still smiling?
-- `JES125` You’re okay! I’m okay! Is anyone okay?!
+- `JES122` **Pomni:** It’s fine! The floor’s part of the act now!
+- `JES123` **Pomni:** My fault! I blinked. I’m never blinking again.
+- `JES124` **Pomni:** Nobody saw. Keep smiling. Why am I still smiling?
+- `JES125` **Pomni:** You’re okay! I’m okay! Is anyone okay?!
 - _fast:_
-- `JES126` Why are they faster?! I’m not doing that!
-- `JES127` Shit, shit, sh… sorry, Lara! BALL!
-- `JES128` Is the music speeding up? THERE’S NO MUSIC!
+- `JES126` **Pomni:** Why are they faster?! I’m not doing that!
+- `JES127` **Pomni:** Shit, shit, sh… sorry, Lara! BALL!
+- `JES128` **Pomni:** Is the music speeding up? THERE’S NO MUSIC!
 - _odd:_
-- `JES129` That’s not a ball. WHO GAVE ME THAT?!
-- `JES130` It looked at me! Boop it! BOOP IT!
+- `JES129` **Pomni:** That’s not a ball. WHO GAVE ME THAT?!
+- `JES130` **Pomni:** It looked at me! Boop it! BOOP IT!
 - _end1:_
-- `JES131` Gravity hates me personally. You were perfect, though.
-- `JES132` The floor caught most of them. Such a supportive floor.
+- `JES131` **Pomni:** Gravity hates me personally. You were perfect, though.
+- `JES132` **Pomni:** The floor caught most of them. Such a supportive floor.
 - _end2:_
-- `JES133` We dropped some and survived. That’s a standing ovation.
-- `JES134` That was good! I only left my body twice.
+- `JES133` **Pomni:** We dropped some and survived. That’s a standing ovation.
+- `JES134` **Pomni:** That was good! I only left my body twice.
 - _end3:_
-- `JES135` We did it! They clapped! Are they real? Who cares!
-- `JES136` Every ball! I’m only shaking because I’m happy. I think.
+- `JES135` **Pomni:** We did it! They clapped! Are they real? Who cares!
+- `JES136` **Pomni:** Every ball! I’m only shaking because I’m happy. I think.
+- _the act of Jax, who speaks here:_
 - _start:_
-- `JES137` Three hats, one biscuit. Eyes open, fluffball.
-- `JES138` No tricks tonight. Scout’s honour. I was never a scout.
-- `JES139` You again? Good. Pomni just screams at the hats.
+- `JES137` **Jax:** Three hats, one biscuit. Eyes open, fluffball.
+- `JES138` **Jax:** No tricks tonight. Scout’s honour. I was never a scout.
+- `JES139` **Jax:** You again? Good. Pomni just screams at the hats.
 - _go:_
-- `JES140` Round and round. Dizzy yet? Good.
-- `JES141` Follow the hat. Or my gorgeous face. Your call.
-- `JES142` Watch closely. Or don’t. I win either way.
+- `JES140` **Jax:** Round and round. Dizzy yet? Good.
+- `JES141` **Jax:** Follow the hat. Or my gorgeous face. Your call.
+- `JES142` **Jax:** Watch closely. Or don’t. I win either way.
 - _fake:_
-- `JES143` Psych.
-- `JES144` Ooh, almost swapped. Almost.
+- `JES143` **Jax:** Psych.
+- `JES144` **Jax:** Ooh, almost swapped. Almost.
 - _sneak:_
-- `JES145` What? Biscuits jump. It’s science.
-- `JES146` You saw nothing. Blink twice if you saw nothing.
+- `JES145` **Jax:** What? Biscuits jump. It’s science.
+- `JES146` **Jax:** You saw nothing. Blink twice if you saw nothing.
 - _duck:_
-- `JES147` Look, a duck! Look at the damn duck!
-- `JES148` Wow. A flying duck. Ignore the hats.
+- `JES147` **Jax:** Look, a duck! Look at the damn duck!
+- `JES148` **Jax:** Wow. A flying duck. Ignore the hats.
 - _point:_
-- `JES149` It’s that one. Trust me. Everybody trusts me.
-- `JES150` That hat. Would this face lie to you?
+- `JES149` **Jax:** It’s that one. Trust me. Everybody trusts me.
+- `JES150` **Jax:** That hat. Would this face lie to you?
 - _pick:_
-- `JES151` Go on. Use the nose.
-- `JES152` Tick tock, fluffball. No pressure. Some pressure.
+- `JES151` **Jax:** Go on. Use the nose.
+- `JES152` **Jax:** Tick tock, fluffball. No pressure. Some pressure.
 - _right:_
-- `JES153` Lucky sniff. Do it again, I dare you.
-- `JES154` Your nose is cheating. I respect that.
-- `JES155` Huh. Clever fluffball. Don’t let it go to your ears.
+- `JES153` **Jax:** Lucky sniff. Do it again, I dare you.
+- `JES154` **Jax:** Your nose is cheating. I respect that.
+- `JES155` **Jax:** Huh. Clever fluffball. Don’t let it go to your ears.
 - _wrong:_
-- `JES156` Wrong hat. …Fine, eat it anyway. Shut up.
-- `JES157` Nope! God, I love this job. Here. Biscuit.
-- `JES158` So wrong. So fluffy. Take the damn biscuit.
+- `JES156` **Jax:** Wrong hat. …Fine, eat it anyway. Shut up.
+- `JES157` **Jax:** Nope! God, I love this job. Here. Biscuit.
+- `JES158` **Jax:** So wrong. So fluffy. Take the damn biscuit.
 - _end1:_
-- `JES159` Robbed by a rabbit. Don’t worry, it’s a big club.
-- `JES160` You lost, but cutely. I hate that it works.
+- `JES159` **Jax:** Robbed by a rabbit. Don’t worry, it’s a big club.
+- `JES160` **Jax:** You lost, but cutely. I hate that it works.
 - _end2:_
-- `JES161` Not bad, fluffball. I went easy. I didn’t. Shut up.
-- `JES162` You keep coming back for this. …Good. I mean, whatever.
+- `JES161` **Jax:** Not bad, fluffball. I went easy. I didn’t. Shut up.
+- `JES162` **Jax:** You keep coming back for this. …Good. I mean, whatever.
 - _end3:_
-- `JES163` Every hat? Disgusting. Same time tomorrow?
-- `JES164` You beat me. Tell anyone and I’ll deny everything.
+- `JES163` **Jax:** Every hat? Disgusting. Same time tomorrow?
+- `JES164` **Jax:** You beat me. Tell anyone and I’ll deny everything.
+- _the Card Cup, Pierrot hosts it in mime:_
 - _open:_
-- `JES165` *shuffles cards nobody can see, fans them, bows deeply* 🃏
-- `JES166` *dusts off the smallest stage, offers you the best chair* 🎪
-- `JES167` *rolls a drum on his own hat* 🥁 ✨
+- `JES165` **Pierrot:** *shuffles cards nobody can see, fans them, bows deeply* 🃏
+- `JES166` **Pierrot:** *dusts off the smallest stage, offers you the best chair* 🎪
+- `JES167` **Pierrot:** *rolls a drum on his own hat* 🥁 ✨
 - _next:_
-- `JES168` *holds up a paper number, upside down, then turns it* ✨
-- `JES169` *bows to you, bows to the other corner, steps back* 🎩
+- `JES168` **Pierrot:** *holds up a paper number, upside down, then turns it* ✨
+- `JES169` **Pierrot:** *bows to you, bows to the other corner, steps back* 🎩
 - _win:_
-- `JES170` *throws confetti he cut out himself* 🎉
-- `JES171` *claps without a sound, very fast* 👏
-- `JES172` *draws a big star in the air, right over you* ⭐
+- `JES170` **Pierrot:** *throws confetti he cut out himself* 🎉
+- `JES171` **Pierrot:** *claps without a sound, very fast* 👏
+- `JES172` **Pierrot:** *draws a big star in the air, right over you* ⭐
 - _lose:_
-- `JES173` *gives you his handkerchief, then a coin from your ear* 🪙
-- `JES174` *bows lower to you than to the winner* ♥
-- `JES175` *mimes tomorrow: a sun, coming up again* ☀️
+- `JES173` **Pierrot:** *gives you his handkerchief, then a coin from your ear* 🪙
+- `JES174` **Pierrot:** *bows lower to you than to the winner* ♥
+- `JES175` **Pierrot:** *mimes tomorrow: a sun, coming up again* ☀️
 - _champion:_
-- `JES176` *kneels, holds the trophy up to you with both hands* 🏆 ♥
-- `JES177` *writes LARA in the air, underlines it twice* 🏆 ✨
+- `JES176` **Pierrot:** *kneels, holds the trophy up to you with both hands* 🏆 ♥
+- `JES177` **Pierrot:** *writes LARA in the air, underlines it twice* 🏆 ✨

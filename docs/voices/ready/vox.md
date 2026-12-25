@@ -129,13 +129,13 @@ WALK vox + smg4
 - SMG4: She yawned halfway through it.
 - Vox: I’ll take the yawn too.
 
-WALK vox + pomni
+ASIDE vox + pomni (get-together)
 - Vox: My dear, that off-switch remark tested beautifully.
 - Pomni: Did you try pressing it?
 - Vox: We’re putting it on a mug.
 - Pomni: I’d rather have the switch.
 
-WALK vox + pierrot
+ASIDE vox + pierrot (get-together)
 - Vox: You get thirty seconds. No encores.
 - Pierrot: *bows, points to Vox for the applause* 🙇 👏
 - Vox: …They’re still clapping. You manipulative little genius.

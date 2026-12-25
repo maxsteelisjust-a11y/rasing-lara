@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · All eleven voices are ready
+Did: Pierrot, the Grinch, Max, the Jester and the Ticket Master written here (Astra is out of credits), Pomni's juggling and Jax's hats (they stood under the Jester in the script by mistake), a last pass over the group scenes. Every line beside its old one; everything tried in the data together and taken out again. Seven new walk chats were between friends who never meet: six became ASIDEs, one went. Next for Code: P1, then P2 puts all of `docs/voices/ready/` in. No game code changed.
+
 ## 2026-12-25 · Claude · C0: light for the Blackview Wave 10
 Did: pictures nobody needs any more are let go (`core/pictures.js`): the place she is in, the one before and what is used everywhere stay. Never let go: anything on screen, on its way, or in a scene, a minigame, a dream or a battle. Night pictures come about an hour before dusk instead of always, neighbours are loaded ahead only while there is room, Lara's poses are prepared when she first takes them.
 Numbers, before (this evening's version) and after, all 18 places by taps, one after the other, twice:
