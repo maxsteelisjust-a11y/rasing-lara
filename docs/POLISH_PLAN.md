@@ -8,10 +8,11 @@ Five parts, **in this order, each tested and pushed before the next.** What the 
 - Old saves: every seed in the bag becomes 6 coins, told once.
 - More cards come in now: look at `test_cards`, `test_days` and the coins from spares, and say in the LOG how many days the collection takes before and after. Nothing else about cards changes.
 
-## 1b. The bakery is open much longer (owner, 25 Dec 2026, 18:00)
-- **Open from 6:00 to 24:00** (was 8:00 to 21:00, `hours` in data/bakery.js). The plaque, lights, job page, Map and every text follow.
-- **Friends who want to be served there come for longer:** at least five hours each for the bakery quests (today Mahito 10 to 12, SMG4 9 to 11, Gojo 19 to 21). Widen their time in town if the timetables allow it (one place at a time, at most three together); else the door lets them in for the quest anyway, the way it now does for Gojo. The hours in the hints follow.
+## 1b. The bakery is open from noon to midnight (owner, 25 Dec 2026, 18:02)
+- **Open from 12:00 to 24:00** (was 8:00 to 21:00, `hours` in data/bakery.js). The plaque, lights, job page, Map and every text follow.
+- **Friends who want to be served there come for longer:** at least five hours each for the bakery quests (today Pierrot 8 to 12, SMG4 9 to 11, Mahito 10 to 12, Jax 12 to 16, Gojo 19 to 21). **The morning ones move to after noon,** spread over the day, in their timetables too. Friends in town in the morning for other reasons may stay. Widen their time in town if the timetables allow it (one place at a time, at most three together); else the door lets them in for the quest anyway, the way it now does for Gojo. The hours in the hints follow.
 - **Vox** wants to be served after nine without anybody watching, and that hangs on the closing time (`afterHours`). It becomes "from 21:00 on" by the clock, also while the bakery is open, and until it shuts nobody else comes in during that one order. His words stay as they are.
+- **In the morning** the shut door says "Open from 12:00", and What next? doesn’t send anybody there before noon. Customers, twists and lines that speak of the morning are checked.
 - The Noodle Bar stays 18:00 to 21:00. Three shifts a day in all stay, so the money doesn't change. A shift begun before closing may be finished.
 - `test_bakery`, `test_noodle`, `test_quests`, `test_guests`, `test_whereabouts`, an old save with each of these quests running.
 
