@@ -11,13 +11,13 @@ export const dogSteps = {
     const sc = ms.room, a = ms.actors[chase], size = a?.getData('size');
     if (!a) return;
     a.setTexture(ms.spriteKey(chase, 'trot'));
-    const last = path.at(-1), side = last[0] > 360 ? -1 : 1;
-    setTimeout(() => { if (sc.sys.isActive()) ms.plan([...path.slice(0, -1).map(([x, y]) => ({ walk: sc.clampToFloor({ x, y }), run: true })), { walk: sc.clampToFloor({ x: last[0] + side * 150, y: last[1] + 20 }), run: true }, { pose: 'bow', ms: 1e9 }]); }, HEAD_START);
+    const last = path.at(-1), side = last[0] > 360 ? -1 : 1, here = sc.still();
+    setTimeout(() => { if (here()) ms.plan([...path.slice(0, -1).map(([x, y]) => ({ walk: sc.clampToFloor({ x, y }), run: true })), { walk: sc.clampToFloor({ x: last[0] + side * 150, y: last[1] + 20 }), run: true }, { pose: 'bow', ms: 1e9 }]); }, HEAD_START);
     for (const [x, y] of path) {
       a.setFlipX(x > a.x);
       sc.tweens.add({ targets: a, x, y, duration: LEG_MS, onUpdate: () => { a.setDepth(FLOOR_DEPTH + a.y); a.setScale(ms.scaleOf(chase, size, a.y)); } });
       await wait(LEG_MS + 20);
-      if (!sc.sys.isActive()) return;
+      if (!here()) return;
     }
     await ms.walk({ x: last[0] + side * 150, y: last[1] + 20 }, true);
     ms.lookAt(chase);

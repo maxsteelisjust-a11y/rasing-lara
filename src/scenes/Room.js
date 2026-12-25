@@ -77,6 +77,7 @@ export class RoomScene extends Phaser.Scene {
     this.slide = slide;     // { side, ms, from }: slide in next to the room she came from
     this.fade = fade;       // else fade in, this long
     this.leaving = false;
+    this.stayNo = (this.stayNo || 0) + 1;
     this.homing = null;
   }
 
@@ -247,12 +248,15 @@ export class RoomScene extends Phaser.Scene {
     this.cam.setFocus(home);
   }
 
+  /** For whatever waits (a picture on its way, a pause): a question to ask afterwards, whether this is still the same stay here. The two room scenes take turns, so an active scene may show another place by then. */
+  still() { const n = this.stayNo; return () => this.stayNo === n && this.sys.isActive(); }
+
   /** Play an fx sheet at a point, or above Lara's head when given the rig. oy = the sheet's anchor (1 = rises from the point). */
   fx(name, at, scale = 1, oy = 0.5) {
-    const key = `fx/${name}`;
+    const key = `fx/${name}`, here = this.still();
     bus.emit('fx', { name, laps: this.lara?.pose === 'lap' });
     ensure([key]).then(() => {
-      if (!this.sys.isActive()) return;
+      if (!here()) return;
       if (!this.anims.exists(name)) this.anims.create({ key: name, frames: this.anims.generateFrameNumbers(key), frameRate: FX_FRAMES, hideOnComplete: true });
       const p = at === this.lara ? this.lara.headPoint() : at;
       const s = this.add.sprite(p.x, p.y, key).setOrigin(0.5, oy).setScale(scale * (at === this.lara ? this.lara.scaleX * 1.3 : 1)).setDepth(3000);

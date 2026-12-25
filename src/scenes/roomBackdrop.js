@@ -67,9 +67,10 @@ export class RoomBackdrop {
   fetchNight() {
     if (this.coming) return;
     this.coming = true;
+    const here = this.scene.still();
     ensure([this.def.night]).then((missing) => {
       this.coming = false;
-      if (missing.length || !this.scene.sys.isActive()) return;
+      if (missing.length || !here()) return;
       this.hangNight();
       this.nightIn = this.night > 0 ? 0 : 1;
       this.scene.tweens.add({ targets: this, nightIn: 1, duration: NIGHT_IN_MS });

@@ -9,11 +9,12 @@ import { QUEST_ITEMS } from '../data/questItems.js';
 import { POSES, SIZE } from '../data/lara.js';
 import { ODIN, SPOTS } from '../data/odin.js';
 import { WORLD, ZOOM, FOLLOW } from '../data/camera.js';
+import { exitAt } from './exitArea.js';
 import { EXITS, VISITORS as FIT, SAFE, NOTE } from '../data/roomFit.js';
 
 const DIG = { size: 0.62, flat: 0.72, originY: 0.7 };   // scenes/digSpots.js
 const DOOR_PAD = EXITS.area.door;
-const FIND = { tap: 76, tall: 1 };                         // scenes/questItems.js (tall = used when the picture's size is unknown)
+const FIND = { tap: 76, tall: 1, nose: 56 };               // scenes/questItems.js (tall = used when the picture's size is unknown; nose = how high the 👃 stands over a print, scenes/scentTrail.js)
 const GAME_W = 720;                                     // the canvas is always 720 wide; its height follows the phone's shape
 
 /** Lara's standing height at depth y in this room. */
@@ -218,10 +219,10 @@ export function clearFloor(manifest, placeId, pick = {}) {
   };
 }
 
-/** Where a paw print of a scent may lie in a place (systems/trailPlan.js): lying(...)([x, y]) (scenes/scentTrail.js). */
+/** Where a paw print of a scent may lie in a place (systems/trailPlan.js): lying(...)([x, y]) (scenes/scentTrail.js). Never in a way out: a tap there means the way out. */
 export function lying(manifest, placeId, pick = {}) {
-  const clear = clearFloor(manifest, placeId, pick), r = FIND.tap / 2;
-  return ([x, y]) => clear({ x0: x - r, x1: x + r, y0: y - r, y1: y + r }, r / 2);
+  const clear = clearFloor(manifest, placeId, pick), r = FIND.tap / 2, way = (x, y) => exitAt(ROOMS[placeId], { x, y }, undefined, 0.75);
+  return ([x, y]) => !way(x, y) && !way(x, y - FIND.nose) && clear({ x0: x - r, x1: x + r, y0: y - r, y1: y + r }, r / 2);
 }
 
 /** The two who run the circus, wherever they stand (data/residents.js): on the screen, and not over a sign, a door, a thing to tap or a friend's own place (a tenth of them may touch it, as they are

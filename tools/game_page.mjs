@@ -48,7 +48,7 @@ export async function openGame({ save = null, width = 360, height = 820, slow = 
   const g = { page, context, errors: [], slow };
   if (process.env.SLOW_CPU) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW_CPU });
   page.setDefaultNavigationTimeout(120000);   // several games at once on a busy computer start slowly
-  page.on('pageerror', (e) => g.errors.push(`page: ${e.message}`));
+  page.on('pageerror', (e) => g.errors.push(`page: ${e.message}${String(e.stack || '').split('\n').slice(1).filter((l) => !l.includes('phaser.min')).slice(0, 4).map((l) => ` < ${l.trim().replace(/^at |http\S*?(?=src\/)/g, '')}`).join('') || ` (in Phaser: ${String(e.stack || '').split('\n').slice(1, 6).map((l) => l.trim().split(' ')[1]).join(' < ')})`}`));
   page.on('console', (m) => { if (m.type() === 'error' || /Missing asset/.test(m.text())) g.errors.push(`console: ${m.text()}`); });
   await page.route('**/assets/**/*.webp', async (route) => { if (g.slow) await new Promise((r) => setTimeout(r, g.slow)); route.continue().catch(() => {}); });
   await page.addInitScript(watchPictures);

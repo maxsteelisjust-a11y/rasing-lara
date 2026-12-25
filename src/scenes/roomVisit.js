@@ -50,7 +50,7 @@ export class RoomVisit {
     this.tick();
   }
 
-  get active() { return !this.dead && this.room.sys.isActive() && !this.room.leaving; }
+  get active() { return this.room.visit === this && !this.dead && this.room.sys.isActive() && !this.room.leaving; }
   /** The friend's place in scenes/visitors.js, once they stand there. */
   who(id) { return this.room.visitors.list[id]; }
   get host() { return this.who(this.on?.version.cast[0].who); }

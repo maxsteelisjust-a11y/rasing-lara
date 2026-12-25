@@ -236,8 +236,8 @@ async function taps() {
   await life(async () => { const { potty } = await import('/src/systems/potty.js'); potty.go(); }); await until(g, 'out', () => !window.__lara.scenes.room().odin.fig, null, 12000);
   // switched off: gone, his bowl too; on again: there
   await bot.settle(); await life(async () => { const { settings } = await import('/src/core/settings.js'); settings.set('odin', false); }); await bot.go('kitchen'); await g.sleep(700);
-  assert.deepEqual(await life(() => { const o = window.__lara.scenes.room().odin; return [!!o.fig, o.dish.o.visible]; }), [false, false]);
-  await life(async () => { const { settings } = await import('/src/core/settings.js'); settings.set('odin', true); }); await until(g, 'back', () => window.__lara.scenes.room().odin.fig && window.__lara.scenes.room().odin.dish.o.visible);
+  assert.deepEqual(await life(() => { const o = window.__lara.scenes.room().odin; return [!!o.fig, !!o.dish?.o.visible]; }), [false, false]);
+  await life(async () => { const { settings } = await import('/src/core/settings.js'); settings.set('odin', true); }); await until(g, 'back', () => window.__lara.scenes.room().odin.fig && window.__lara.scenes.room().odin.dish?.o.visible);
   assert.deepEqual(g.errors, []);
 }
 

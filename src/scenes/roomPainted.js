@@ -42,7 +42,7 @@ export class RoomPainted {
     if (this.defs.keepsakes) this.keep(this.defs.keepsakes);
     if (this.defs.photos) {
       this.hang();
-      room.events.once('shutdown', bus.on('friend:heart', () => ensure(paintedImages(room.room)).then(() => room.sys.isActive() && this.hang())));
+      room.events.once('shutdown', bus.on('friend:heart', () => { const here = room.still(); ensure(paintedImages(room.room)).then(() => here() && this.hang()); }));
     }
   }
 

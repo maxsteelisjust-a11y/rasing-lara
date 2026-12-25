@@ -36,9 +36,10 @@ export class DreamBubble {
   show(dream) {
     const { room } = this;
     this.pending = true;
+    const here = room.still();
     ensure(dream.img ? [dream.img] : [], { slot: 'dream' }).then(() => {
       this.pending = false;
-      if (!room.sys.isActive() || !room.brain.sleeping) return;
+      if (!here() || !room.brain.sleeping) return;
       this.build(dream);
     });
   }

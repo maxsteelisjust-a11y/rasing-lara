@@ -142,8 +142,9 @@ export class Odin {
   /** One paw print behind him; it is gone again after a while, nobody has to clean. */
   print() {
     const { room } = this, x = this.x - this.facing * 26, { y } = this;
+    const here = room.still();
     ensure([PRINT.img]).then(() => {
-      if (!room.sys.isActive()) return;
+      if (!here()) return;
       const o = room.add.image(x, y - 4, PRINT.img).setTintFill(PRINT.color).setAlpha(PRINT.alpha).setDepth(FLOOR_DEPTH - 1).setAngle(this.facing * 80);
       o.setScale((PRINT.w * room.scaleAt(y)) / o.width);
       room.tweens.add({ targets: o, alpha: 0, delay: PRINT.ms, duration: 2500, onComplete: () => o.destroy() });

@@ -62,7 +62,7 @@ export class RoomOdin {
     if (odin.on) this.arrive();
   }
 
-  get active() { return this.room.sys.isActive() && !this.room.leaving; }
+  get active() { return this.room.odin === this && this.room.sys.isActive() && !this.room.leaving; }
   get dark() { const m = state.clock.minutes; return m >= NIGHT.from || m < NIGHT.to; }
   /** The room is somebody else's now: a scene, a screen, a minigame. */
   get still() { return this.hushed || this.room.meetings.running || panelOpen() || document.body.classList.contains('minigame'); }

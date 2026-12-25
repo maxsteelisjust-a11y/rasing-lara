@@ -224,8 +224,9 @@ export class RoomExits {
   /** Load the rooms next door one by one, so walking through is instant (as many as there is room for: core/pictures.js). */
   async prefetch(imagesOf) {
     const doors = Object.values(this.room.room.exits || {}).map((e) => e.to).filter((to) => ROOMS[to] && places.open(to));
+    const here = this.room.still();
     for (const ids of doors.map(imagesOf).filter((list) => pictures.roomFor(list))) {
-      if (this.room.leaving || !this.room.sys.isActive()) return;
+      if (this.room.leaving || !here()) return;
       await ensure(ids, { next: true });
     }
   }

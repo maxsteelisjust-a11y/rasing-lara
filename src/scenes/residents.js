@@ -116,7 +116,7 @@ export class Residents extends Figures {
 
   // ---- their day ----
   /** May they do or say something of their own just now? */
-  free() { const sc = this.room; return sc.sys.isActive() && !this.hushed && !sc.leaving && !sc.meetings?.running && !panelOpen() && !document.body.classList.contains('minigame') && !document.querySelector('.sheet, .reveal, .duel, .cupshow'); }
+  free() { const sc = this.room; return sc.residents === this && sc.sys.isActive() && !this.hushed && !sc.leaving && !sc.meetings?.running && !panelOpen() && !document.body.classList.contains('minigame') && !document.querySelector('.sheet, .reveal, .duel, .cupshow'); }
 
   tick() {
     const sc = this.room, now = sc.time.now;
@@ -179,7 +179,7 @@ export class Residents extends Figures {
     if (s.off) {                                       // off they go, a bit too quickly, and back again later
       const [x, y] = this.keeper(s.by).feet(s.by), to = [x + (x > 360 ? 60 : -60), y + 40];
       await this.keeper(s.by).glide(s.by, to, false, 5);
-      setTimeout(() => { if (sc.sys.isActive() && this.figure(s.by) === it && !it.busy) this.keeper(s.by).glide(s.by, [x, y], false, 9); }, 4000);
+      const here = sc.still(); setTimeout(() => { if (here() && this.figure(s.by) === it && !it.busy) this.keeper(s.by).glide(s.by, [x, y], false, 9); }, 4000);
       return;
     }
     const [mood, text] = splitMood(s.say || ''), ms = s.say ? lineMs(text) : s.ms;
@@ -256,7 +256,8 @@ export class Residents extends Figures {
     clearTimeout(this.sulking?.timer);
     this.sulking?.sign?.destroy();
     this.sulking = null;
-    if (this.room.sys.isActive()) setTimeout(() => this.room.sys.isActive() && this.sendBack(), 3500);
+    const here = this.room.still();
+    if (here()) setTimeout(() => here() && this.sendBack(), 3500);
   }
   /** A tap on him while he sulks: all is forgiven. True when that was it (no talk then). */
   soothe(id) {

@@ -32,6 +32,7 @@ export class RoomInput {
     inp.on('pointermove', (p) => this.move(p));
     inp.on('pointerup', (p) => this.up(p));
     inp.on('pointerupoutside', (p) => this.up(p));
+    room.events.once('shutdown', () => { if (this.mode === 'follow') bus.emit('steer', false); });     // he led her out of the room: the dock comes back
   }
 
   /** World point under the finger right now (the camera may have moved since it went down). */

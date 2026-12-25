@@ -74,6 +74,15 @@ const parts = {
     await there(g, 'grinch_den', 'another tap while it loads');
     await go(g, 'gojo_academy'); await g.sleep(300); await go(g, 'grinch_den'); await g.sleep(1500);
     await there(g, 'grinch_den', 'changed his mind and stayed');
+    // A picture that comes when he is two places further on: the two room scenes take turns, so the room it was meant for is a different one by now.
+    g.slow = 0;
+    const clock = (m) => g.ev((n) => { window.__lara.state.clock.minutes = n; }, m), late = (what) => g.ev((k) => { window.late = (window.late || 0) + (window.__lara.game.textures.exists(k) ? 0 : 1); }, what);
+    await clock(720); await go(g, 'bathroom'); await there(g, 'bathroom', 'by day'); await late('rooms/bathroom_night');
+    await g.page.route('**/rooms/bathroom_night*', async (r) => { await g.sleep(4200); await r.continue(); });
+    await clock(1230); await g.sleep(250); await clock(720);                              // it gets dark, the night picture is asked for
+    await go(g, 'kitchen'); await there(g, 'kitchen', 'one further'); await go(g, 'lounge'); await there(g, 'lounge', 'two further');
+    await g.page.waitForFunction(() => window.__lara.game.textures.exists('rooms/bathroom_night'), null, { timeout: 15000 }); await g.sleep(400);
+    assert.ok(await g.ev(() => window.late === 1 && window.__lara.scenes.room().backdrop.def.day.includes('lounge')), 'the picture was late');
     return g;
   },
 

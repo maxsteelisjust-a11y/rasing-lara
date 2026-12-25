@@ -242,7 +242,7 @@ export class MeetingScenes {
 
   /** Play a scene's steps with the room held still, then `after`. scene.stay = who of the circus stays to watch, scene.over = who is here for it, whatever their day says. Leaving the room in the middle drops it (it stays due). */
   async stage(key, scene, after) {
-    const sc = this.room;
+    const sc = this.room, here = sc.still();
     this.running = key;
     Object.values(this.marks).forEach((t) => t.setVisible(false));
     this.layer = document.createElement('div');
@@ -251,13 +251,13 @@ export class MeetingScenes {
     sc.brain.setPlan([{ pose: 'idle', ms: 1e9 }], HOLD);
     try {
       await ensure(this.imagesOf(scene));
-      if (!sc.sys.isActive()) return;
+      if (!here()) return;
       const first = scene.steps.find((s) => !s.lay);   // she sets off with them when the scene begins with her walk
       await Promise.all([sc.visitors?.toPlaces(scene.steps), sc.residents?.toPlaces(scene.steps), first.walk && this.walk({ x: first.walk[0], y: first.walk[1] }, first.run)]);
       sc.visitors?.hush(true);
       sc.residents?.hush(true, scene.stay);
       if (scene.over) whereabouts.comeOver(scene.over, sc.place);
-      for (const step of scene.steps) { if (!sc.sys.isActive()) return; await this.step(step, scene); }
+      for (const step of scene.steps) { if (!here()) return; await this.step(step, scene); }
       await after();
     } finally {
       this.clearLayer();
@@ -274,7 +274,7 @@ export class MeetingScenes {
       sc.residents?.hush(false);
       sc.visitors?.sync();
       for (const [name, a] of cast) {
-        if (sc.sys.isActive() && (sc.visitors?.takeOver(name, a) || sc.residents?.takeOver(name, a))) a.destroy();
+        if (here() && (sc.visitors?.takeOver(name, a) || sc.residents?.takeOver(name, a))) a.destroy();
         else sc.tweens.add({ targets: a, alpha: 0, delay: 900, duration: 600, onComplete: () => a.destroy() });
       }
       this.sync();

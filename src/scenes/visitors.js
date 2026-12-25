@@ -69,7 +69,7 @@ export class Visitors extends Figures {
 
   arrive(id) {
     const v = VISITORS[id], sc = this.room, stand = whereabouts.stand(id, sc.place);
-    if (!picturesOf(v).every((k) => !k || sc.textures.exists(k))) { ensure(picturesOf(v)).then((missing) => sc.sys.isActive() && !missing.length && this.sync()); return; }
+    if (!picturesOf(v).every((k) => !k || sc.textures.exists(k))) { const here = sc.still(); ensure(picturesOf(v)).then((missing) => here() && !missing.length && this.sync()); return; }
     const spot = stand.spot || this.strolls.spotFor(id);
     if (!spot) return;   // no room just now: tried again at the next look
     this.show(id, spot, () => this.tap(id));
@@ -183,10 +183,10 @@ export class Visitors extends Figures {
 
   /** Gojo's orb fetch: he throws, she runs to it, brings it back; resolves when she is back beside him. A clear layer keeps taps off meanwhile, as in every little scene: a tap on the grass would call her away for good. */
   async playOrb(id) {
-    const sc = this.room, L = sc.lara;
+    const sc = this.room, L = sc.lara, here = sc.still();
     await ensure([ORB]);
     const it = this.list[id];
-    if (!it || !sc.sys.isActive()) return;
+    if (!it || !here()) return;
     const layer = document.createElement('div');
     layer.className = 'cutscene';
     document.getElementById('app').append(layer);
