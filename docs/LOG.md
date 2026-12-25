@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Astra · Odin sound effects
+Did: uploaded all ten owner-approved Odin effects (two takes each of boof, sneeze, snore, begging and caught) to `assets/incoming/odin/sounds/`, with a README.
+Tested: all ten game-ready OGG files are mono, 44.1 kHz, with the requested durations and peaks around 40%; the owner approved the listening test. No game code changed, so no in-game playback test yet.
+For Claude: when implementing B3, move the approved sound files into `assets/sounds/`, regenerate the manifest, and wire both takes into Odin's events. See the sound README. B3 is still open.
+Art needed: none for these sounds.
+
 ## 2026-12-25 · Claude · Part A played through
 Did: a new game by taps, 21 days, from the first meeting with Gojo and the goose to the last circus scene (tent and "Ticket, please" on day 4, "The headline" 18, "The missing staff" 19, "One little star" 21), closed and opened every day. A real save from before Part A (made with that version, v51): every value compared, nothing lost but the seven free training pieces (the ring took their place), 125 coins for pages that were full already; then played on for five days to the last circus scene, closed and opened between the parts of the third one.
 Found: nothing broken in the game. Pierrot's 8 and 10 heart scenes and the circus story share one big moment a day, so the story can wait a day or two for them, as planned. A tap that misses Lara as she hops out of the tub starts another bath.
