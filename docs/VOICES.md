@@ -10,16 +10,9 @@ One rule: **each visitor must sound like themselves, in as many words as the mom
   - *One to three sentences* is the normal size: chat, quests, visits, what they notice. Room for a reason, a detail or a turn.
   - *Several bubbles* when the player would miss the context otherwise, or a story is worth telling. See "Talks" below.
   - Mix them: never three lines of the same length and rhythm in a row in one pool. Don't stretch a good short line, don't squeeze a good long one. The only fixed limit is the screen: a bubble holds about 35 words; more than that is two bubbles.
-- **In character first.** Owner decision (20 Dec 2026): they stay rude, smug and sharp like their originals. Jax insults, Gojo calls
-  Lara weak, Vox looks down on everyone, Mahito pokes and pranks, SMG4 snarks, Pierrot clings. The warmth sits underneath and grows with
-  hearts. **Owner confirmed (22 Dec 2026): swearing, crude humour and jealousy are approved.** The game is light, crude and funny with a mature but cute theme: swearing follows the original character (CHARACTERS.md, "Their part in the story").
-  **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, swearing never cruelly
-  at Lara; no slurs. **Tone stays nice overall:** at least a third of any pool shows they enjoy her company, in their own way (rude is fine, sweet is not needed before about 6 hearts). Full rule in CHARACTERS.md golden rule 2.
-- **Don't soften them (owner 22 Dec 2026).** Villains and rivals keep their bite; kindness is earned over hearts. In battle banter
-  there is no minimum share of kind lines. The hard lines above still hold.
+- **In character first:** core, possessive side, hearts and swearing are in CHARACTERS.md ("How much she is theirs", "Their part in the story", the sheets). They tease, mock and are rude, and the player can always tell that they enjoy having her there. Friendship never means romance. Hard lines: golden rule 5 there.
 - **Lara is the audience.** Lines talk to her, name her, use a pet name, and mention what is around (the room, her
   toy, the weather, whether she looks hungry or sleepy).
-- **Same shape as the samples:** a tiny hesitation or joke, a real feeling underneath. Use "..." and "!" sparingly.
 - **Pools per visitor (data):** greeting, idle (5+), gift liked, gift disliked, asks for help (quest), thanks (quest
   done), hearts 2/4/6/8/10 scenes, farewell, night or rain remark, "Lara looks hungry/sleepy" remark.
 - **Look of the dialogue:** pixel head icon on the left (3 expressions: neutral, happy, annoyed; 128 px, transparent),
@@ -27,12 +20,7 @@ One rule: **each visitor must sound like themselves, in as many words as the mom
   `docs/reference/visitor_speech_bubbles.jpg`. Bubble tints: Pomni cream-pink, Jax lilac, Gojo ice blue, Mahito
   soft sage, Vox peach-gold, Pierrot rose, SMG4 soft aqua.
 
-## Line check (22 Dec 2026, Claude chat; corrected after a second look)
-Voices, nicknames and swearing levels in `src/data/visitors.js` fit. **Rule: a gift line may only name a food if it is true for every food in that list** (the game picks a random line, it does not know which food was given).
-**Lines to fix: DONE 22 Dec 2026 (board task "Visitor line fixes"); `tools/check_content.mjs` now fails on these three kinds of slip. What was fixed:**
-- Gojo disliked (carrot, chicken): two lines say "Vegetables?". Vox disliked (flour, egg): two say "Flour?". SMG4 disliked (carrot, flour): one says "A carrot?". Make them food-neutral, keep the joke and the swear.
-- Jax liked (bone, treats): "A bone biscuit. Not bad" must be food-neutral. **Jax's quest asks for "a bone biscuit" but only accepts the Chew bone** (`bone`; Bone biscuit is a different item): line and hint must say "chew bone".
-**Still to write later:** only Gojo has a 6-heart scene, nobody has 8 or 10. Mahito, Vox and Pierrot have no quests; Pomni and Jax have one each. The visitor gift lines now name the character cards (CARDS.md section 5).
+- **Gift lines** may only name a food if it is true for every food in that list (the game picks a random line).
 
 ## Talks: lines with something in them (owner, 25 Dec 2026)
 A talk is a small, real conversation. Afterwards Daddy knows something about this friend that he did not know before.
@@ -126,19 +114,19 @@ A talk is a small, real conversation. Afterwards Daddy knows something about thi
 - "Then you came, with a flyer that had been inside a goose, and licked my ink. There was a rule about dogs. I had the pen in my hand."
 - "But rule one was there first, miss. One has to respect the paint."
 
-## Pomni: anxious, sweet, apologises a lot, brightens when someone is gentle
+## Pomni: anxious, dry, awake, wants out
 Calls Lara "Lara". [owner]
 - "Um... hi, Lara. You're not going to judge me, right?"
 - "Could we just sit here for a minute?"
 - "Oh! You brought me a toy? That's... actually really sweet."
 
-## Jax: smug prankster, lazy teasing, secretly fond of Lara
+## Jax: smug prankster, lazy, never explains himself
 Calls her "fluffball". [owner]
 - "Heh. Nice room. I'm not touching anything. Probably."
 - "What's up, fluffball? Fetch something weird."
 - "Relax, I'm great with puppies. Puppies love me. Usually."
 
-## Gojo: cocky, playful, protective, thinks he is hilarious (draft)
+## Gojo: cocky, lazy, always right
 Calls her "Lara" or "kiddo".
 - "Yo, Lara! Did you miss the strongest friend in the park?"
 - "Watch this. Orb! ...Okay, now you can catch it."
@@ -152,7 +140,7 @@ Calls her "little one".
 - "Your friend folded so easily. Can I keep the pieces?"
 - "Hee hee. You're trying so hard. It's bending you."
 
-## Vox: vain TV showman, flattering, glitches when annoyed (draft)
+## Vox: boss of the airwaves, smooth until he isn't
 Calls her "darling".
 - "Lara Live starts in five! Smile for the camera, darling."
 - "Ugh, the signal's fuzzy. Ahem. As I was saying..."
@@ -173,22 +161,11 @@ fails on words anywhere else. Lines stay soft and formal, Lara is "little star",
 **Puppet stories** (`data/puppetShows.js`): the show itself is pictures only, always. When the curtain is down and nobody else is about, he says one short line, as at the end of his quest "The smallest show"; with company he mimes it.
 Tone: funny first, a bit jealous (of the moon, the goose, her other friends), devoted underneath, never a threat, and the goose is never hurt.
 
-## SMG4: frazzled director, dry and sarcastic, film-set words, secretly proud of Lara (draft)
-Calls her "Lara" or "legend". Sighs a lot ("Okay, okay."), jokes about himself, never mean. Full pools below are ready for `visitors.js`.
-- greet: "Oh, hey Lara! Don't mind the camera. Or do. Smile!" / "Lara! Perfect timing. I need a hero shot." / "Okay, rolling. Act natural, legend."
-- chat: "Mario's busy. Spaghetti. Don't ask." / "Every good video needs a good puppy. Probably a law." / "You hit your mark every time. Do you know how rare that is?" / "Okay, that one's going in the blooper reel." / "I once spent six hours on one joke. Worth it. Mostly."
-- hungry: "Your tummy just did a sound effect. Snack break, legend." / sleepy: "You look tired, Lara. Take five. That's a wrap."
-- again: "We got the shot today. Come back tomorrow for the sequel."
-- gift liked: "Craft services! You're hired, Lara." / ok: "Thanks, legend. I'll eat it between takes." / disliked: "Uh... I'm cutting that from the scene. Thanks, though." / giftAgain: "One snack per scene, legend. Union rules."
-- play: start "Okay, big smile. Three, two, one... take two!" / done "Perfect take! Don't tell the others I'm impressed." / again "That's enough footage for today. Tomorrow!"
-- bye: "That's a wrap! See you tomorrow, Lara." / "Gotta edit. See ya, legend!" / away: "SMG4 films in the park in the afternoon."
-- meeting (the park buffers): "Whoa, whoa, nobody touch the park! It's buffering." / "...Oh. Hi. A dog. A very fluffy dog." / "I'm SMG4. I make videos. Mostly of friends being idiots." / "You fixed it? With a bark?! Okay, you're in the video." / "Mario's off eating spaghetti. Be right back. Actually, don't wait."
-- hearts: 2 "Can I film you? Don't look at the lens. ...Perfect, that sneeze is gold." / 4 "Every good video needs a star. Here's your card. Take two!" / 6 "Look, my friends never hit their marks. You did it first try."
-- swears (use sparingly): "Damn it, the footage glitched again." / "Mario ate the camera. Of course he did, the idiot." / "What the hell is that noise? Oh, that's you. Cute."
-- quests: ask "Can you sit on cue? Your mark is right there." / done "Look at that! Cleanest take I've ever filmed."
+## SMG4: the director, quick and tired, swears at the disaster
+Calls her "Lara" or "legend". His lines are in `data/visitors.js`; the standard is his talk above.
 
-## The Grinch: grand grumbler, secretly soft (in the game since 23 Dec 2026; see CHARACTERS.md section 8)
-Calls Lara "pup". Bubble tint: soft mint. Swearing allowed in his grumbles, sparingly. At least a third of the pool shows he likes having her there, his way.
+## The Grinch: grand grumbler, enjoys it (in the game since 23 Dec 2026; see CHARACTERS.md section 8)
+Calls Lara "pup". Bubble tint: soft mint. 
 - "Oh. It's you. The sniffing one."
 - "I'm not smiling. My face is just tired."
 - "Too bright. Too jingly. Why is everything so cheerful?"
@@ -213,11 +190,11 @@ Calls Lara "little act", Daddy "handler", people in general "strays". Pierrot is
 - **Idle:** "My circus. My rules. My dog, if you're careless." · "Applause is free. So is the exit." · "I don't get nervous. I give nervous." · "I gave everyone here their job. Nobody has complained twice." · "I speak nine languages. 'No' is my favourite in all of them." · "I tell the stories here. The boring parts were your idea."
 - **Being petted:** "Do not pet the ringmaster." · "Hands off. ...Paws are under review." · "She may. You may not. It's a dog matter." · "That was a pat. I'm choosing to forget it."
 - **Money:** "Who bought eleven balloons? I know who. I want him to say it." · "The moon is not in the budget. The lantern is. Barely." · "Popcorn is an expense. Joy is an expense. Next."
-- **The staff:** `[staff]` "He practises that smile. Every morning. For an hour." · `[staff]` "You smell." *"I said nothing."* · `[staff]` "He likes the dog! He likes the dog!" *"Quiet. You're wood."* · `[staff]` "Your hair, handler. Was it a dare?" · `[staff]` "He bought a cookbook. He burned water." *"It was a difficult water."*
+- **The staff:** `[staff]` "He practises that smile. Every morning. For an hour." · `[staff]` "You smell." *"I said nothing."* · `[staff]` "He likes the dog! He likes the dog!" *"Quiet. You're wood."* · `[staff]` "Your hair, handler. Was it a dare?"
 - **Before a show or cup:** "Break a leg. Not mine." · "Impress me. Others have tried." · "Tail up. Chin up. Standards up." · "If you fall, fall magnificently."
 - **She won:** "Adequate. *claps for a full minute*" · "I knew. I always know. Well done." · "Again. I wasn't moved. Again." · "Fine. She's better than the last three. They were human."
 - **She lost:** "You lost. Beautifully. Never do it again." · "The judge blinked. I'll have a word with his eyelids." · "Bad night. Good dog. Next." · "I've seen worse. I've hired worse."
-- **Lara does something sweet:** "She sat on my foot. Nobody move." · "Stop licking the ringmaster. ...I didn't say now." · "She isn't afraid of me. How damn irritating." · "I don't have favourites. *looks at Lara* Shut up."
+- **Lara does something sweet:** "She sat on my foot. Nobody move." · "Stop licking the ringmaster. ...I didn't say now." · "She isn't afraid of me. How damn irritating."
 - **She is dirty / sleepy / hungry:** "Mud. On my stage. Bold choice." · "Asleep in the front row. Best review all year." · "Feed the act, handler. She's eyeing the clown."
 - **About his people:** "They're all idiots. Mine, though." · "My clown doesn't talk at work. My rule. He's worth hearing. That's why." · "The Ticket Master runs this place. I run him. He lets me."
 - **Goodbye:** "Dismissed. Come back. That's also an order." · "The tent gets quiet. I prefer it. *doesn't*"
@@ -226,10 +203,10 @@ Calls Lara "little act", Daddy "handler", people in general "strays". Pierrot is
 (The original calls him the Ticket Taker; ours is the Ticket Master, the owner's name for him.) Calls Lara "miss", Daddy "sir", the Jester "the management". The oldest, the only sensible one, and the Jester's right hand. Rules, lists and spreadsheets are his love language. He hand-colours every ticket, hates mess, lives on double espresso with a muffin, and turns the lights off last. Shows almost no feeling; it leaks out as paperwork. Friendlier than he looks. Never swears, never raises his voice, which is the frightening part. Bubble tint: old gold.
 **Why he knows things:** he writes everything down. The lines under "In his notes" show **only when they are true;** `{…}` is filled in by the game.
 - **Hello:** "Ticket, please. No? I kept yours. Alphabetically." · "Good evening, miss. Paws, please. Thank you. The other two." · "Welcome. The rules are on the wall. There are ninety." · "You're four minutes early, sir. I've made a note. A nice one."
-- **Idle:** "I colour every ticket by hand. This one took a feeling." · "There is a spreadsheet, sir. You're in it. Column G." · "I don't sleep. I have espresso and a purpose." · "No running. No shouting. No Jax. That's rule nine." · "I've read the ethics book twice. We're fine. Mostly." · "Rule one: enjoy yourself. Rule two is much longer."
+- **Idle:** "I colour every ticket by hand. This one took a feeling." · "There is a spreadsheet, sir. You're in it. Column G." · "I don't sleep. I have espresso and a purpose." · "No running. No shouting. No Jax. That's rule nine." · "I've read the ethics book twice. We're fine. Mostly."
 - **Mess:** "Popcorn. On my floor. I'll need a moment." · "Is that mud, miss? How... seasonal." · "Someone moved my pen. I'm not upset. I'm listing suspects." · "Please don't lick the rope. It's been sorted."
-- **In his notes (true lines):** last place: "{place}, 14:10. You brought some of it with you." · last meal: "{food}. There's a little on your chin, miss." · won a battle: "You beat {friend}. I've filed it under 'finally'." · lost one: "{friend} won. I checked his sleeves. Twice." · a new trick: "She can {skill} now. I added a column." · a cup: "First place. I'd left room for it on the list." · bath today: "Freshly washed. Thank you. Truly. Thank you." · potty oops: "We won't mention the rug, miss. It's in the file." · new furniture: "New {furniture}. Good. The room was untidy without it." · away long: "{days} days, sir. She waited. I have the hours." · late at night: "It's past her bedtime. I made a chart. It's laminated." · a visitor at home: "{friend} was at your house. Do count the spoons."
-- **Kind, filed as something else:** "Row one, seat one. It has a cushion. That's a safety measure." · "I punched your ticket twice. A clerical error. Keep it." · "You may sit with me, miss. It's allowed. I changed the rule." · "The muffin is for inspection. She has inspected it. Good."
+- **In his notes (true lines):** last place: "{place}, 14:10. You brought some of it with you." · last meal: "{food}. There's a little on your chin, miss." · won a battle: "You beat {friend}. I've filed it under 'finally'." · lost one: "{friend} won. I checked his sleeves. Twice." · a new trick: "She can {skill} now. I added a column." · a cup: "First place. I'd left room for it on the list." · bath today: "Freshly washed. Thank you. Truly. Thank you." · potty oops: "We won't mention the rug, miss. It's in the file." · new furniture: "New {furniture}. Good. The room was untidy without it." · late at night: "It's past her bedtime. I made a chart. It's laminated." · a visitor at home: "{friend} was at your house. Do count the spoons."
+- **Kind, filed as something else:** "Row one, seat one. It has a cushion. That's a safety measure." · "You may sit with me, miss. It's allowed. I changed the rule." · "The muffin is for inspection. She has inspected it. Good."
 - **Goodbye:** "Goodnight, miss. I'll do the lights. I always do the lights." · "Safe home, sir. Text when... no. She can't. Pity."
 
 ## The two of them, and Pierrot
