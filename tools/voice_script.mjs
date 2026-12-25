@@ -201,8 +201,6 @@ function read() {
     const add = /^\s*[-*]?\s*`?NEW\s+(hello|chat|goodbye)\s+(0-3|4-7|8-10)`?\s*:\s*(.+)$/i.exec(raw), who = BOOK.find(([, , w]) => path.basename(f).includes(w))?.[2];
     if (/^\s*[-*]?\s*`?NEW\b/.test(raw)) { fresh++; if (!add) wrong.push(`NEW line not understood: ${raw.slice(0, 60)}`); else { if (count(tidy(add[3])) > 35) wrong.push(`NEW, over 35 words: ${raw.slice(0, 60)}`); if (NO_SWEAR.includes(who) && SWEAR.test(add[3])) wrong.push(`NEW, ${WHO[who]} never swears: ${raw.slice(0, 60)}`); } continue; }
     if (/^\s*[-*]?\s*`?STAGE\b/.test(raw)) { (raw.match(/[A-Z]{3}\d{3}/g) || []).filter((c) => !index[c]).forEach((c) => wrong.push(`STAGE: there is no ${c}`)); continue; }
-    const swap = /^SWAP (\w+): (.+?) => (.+)$/.exec(raw);                       // a line without a code: file, the old text, the new one
-    if (swap) { todo.set(`SWAP ${swap[1]} “${swap[2]}”`, { file: swap[1], who: 'lara', text: swap[2], to: tidy(swap[3]) }); if (count(swap[3]) > 35) wrong.push(`SWAP, over 35 words: ${swap[3]}`); continue; }
     const m = /^\s*(?:[-*]\s+)?[`*]*([A-Z]{3}\d{3}w?)[`*]*\s*:\s*(?:\*\*\s+)?`?\s*(.+)$/.exec(raw); if (!m) continue;
     const c = m[1], x = index[c]; let s = tidy(m[2]);
     if (!x) { wrong.push(`${c}: there is no line with this code`); continue; }

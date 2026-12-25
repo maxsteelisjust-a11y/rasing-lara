@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · Lara keeps her own lines
+Did: the owner wants Lara's lines as they were: `lara.md` and the `SWAP` lines in `voice_script.mjs` are gone again. All other changed and new lines of the friends stay in `docs/voices/ready/` and go in with step P2.
+Tested: `check` and a trial `apply` with the rest; Lara's data files untouched.
+Art needed: none
+
 ## 2026-12-25 · Claude (director chat) · The last reading of all lines
 Did: every line of all eleven friends read in a row, old and new together, then the group scenes, the town customers, the two jobs, the cards, the TV, the bloopers, Odin and Lara herself. 495 changed lines and 207 new ones now wait in `docs/voices/ready/`. Changed in this reading: endings that came back too often ("Twice.", "I checked.", "Hee hee."), texts that stood in two places, Mahito sharper again, Jax without explaining himself, and ten of Lara's own petting, ball and potty lines, which could be read the wrong way (`lara.md`, `SWAP` lines, new in `voice_script.mjs`).
 Tested: all of `ready/` in the data together: nothing but words changed; every plain Node test passes except the ones that still hold the old rules (12 words, one swear), which step P2 takes out. The game itself is unchanged (`src` put back). The longest lines for the small bubbles (117 letters) looked at over a friend in the lounge and the park, 360x820, also with bigger text: they fit and stay 6 to 7.5 seconds.
