@@ -158,7 +158,7 @@ is the first actor who actually **hits her mark** (she sits when told, unlike hi
 **glitch sparkle**: a blue **buffering ring** that freezes the park for a second, a duck that "replays" its waddle, a camera flash.
 Nothing he does hurts or deletes anyone. Mario is a **running gag, never a visitor** ("Mario's busy. Spaghetti. Don't ask.").
 **Voice:** dry, quick, a little frazzled, jokes at his own expense; film-set words ("rolling", "take two", "that's a wrap",
-"cut"). Calls her "Lara" or "legend". About 12 words a bubble like everyone. Sighs in text ("Okay, okay.") but is never mean.
+"cut"). Calls her "Lara" or "legend". Quick lines about 12 words, talks longer (VOICES.md). Sighs in text ("Okay, okay.") but is never mean.
 **Likes:** bone biscuits, berries, treat jars (snacks between takes), a perfect shot, being told his video was good (a gift of
 any snack counts as "craft services"). **Dislikes:** carrots, flour mess near the camera (my guesses; nothing canon), shaky footage,
 people walking into his shot. *(Food likes are mine; the sources do not say.)*
@@ -273,7 +273,7 @@ Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" 
 | **SMG4 + Pomni / Jax** | Pomni and he swap worry stories; Jax is "my friends, but worse". They star in circus "bloopers". |
 
 ## Writing checklist (run it on every line)
-- Does it fit in 12 words? Could only that visitor say it? (Swap names: if it still works, rewrite.)
+- A quick line: does it fit in 12 words? A talk: does it say something real (VOICES.md, "Talks")? Could only that visitor say it? (Swap names: if it still works, rewrite.)
 - Is there a hint of the flaw and a hint of warmth?
 - Is it kind to Lara, even if it teases?
 - No spoilers, no harm, no scary or adult content, no dark backstory.
