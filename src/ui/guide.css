@@ -8,7 +8,7 @@
 #guide.open .line{display:flex;animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
 #guide .line span{font-size:19px}
 #guide p{margin:0;font-weight:700;font-size:13.5px;line-height:1.15}#guide p small{display:block;font-weight:600;opacity:.7}
-button.go.way{flex:none;min-width:48px;min-height:36px;padding:4px 12px}
+button.go.way{flex:none;min-width:48px;min-height:40px;padding:4px 12px}
 #toast.way{display:flex;align-items:center;gap:10px;padding-right:9px;text-align:left}#toast.show .way{pointer-events:auto}
 #guidePaw{position:absolute;inset:0;overflow:hidden;z-index:3;pointer-events:none;opacity:0;transition:opacity .25s}
 #guidePaw.on{opacity:1}

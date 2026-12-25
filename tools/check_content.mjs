@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { missingNames } from './check_names.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 globalThis.Phaser = { Scene: class {}, Math: {} };   // some rules import the minigame engine; nothing of it is started here
 const load = async (p) => import(pathToFileURL(path.join(root, p)).href);
@@ -77,6 +78,8 @@ function point(from, kind, table, id, on = true) {
 }
 const quests = [];   // [{ vid, q, on }]
 for (const [vid, v] of Object.entries(VISITORS)) for (const q of v.quests || []) quests.push({ vid, q, on: isOn(v) && isOn(q) });
+
+for (const m of missingNames(path.join(root, 'src'))) err(m);   // tools/check_names.mjs
 
 // ---- 1 + 2. ids exist, live never points at off -----------------------------------------------------------------
 for (const [vid, v] of Object.entries(VISITORS)) {

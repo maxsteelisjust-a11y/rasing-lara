@@ -4,7 +4,7 @@ import { LESSONS, atLevel } from '../../data/lessons.js';
 import { World } from '../lessons/world.js';
 import { Pup } from '../lessons/pup.js';
 import { Pads } from '../lessons/pads.js';
-import { Bubble, SAYS } from '../lessons/bubble.js';
+import { Bubble } from '../lessons/bubble.js';
 import { Extra } from '../lessons/extras.js';
 import { saysPlan, oneOf } from '../lessons/plans.js';
 

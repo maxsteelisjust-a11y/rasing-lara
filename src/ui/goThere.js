@@ -51,5 +51,5 @@ async function wait({ to, from, who }, go) {
 export function initGoThere() {
   initPaw();
   bus.on('guide:go', goThere);
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (b) goThere(JSON.parse(decodeURIComponent(b.dataset.way))); });
+  document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-way]'); if (b) goThere(JSON.parse(decodeURIComponent(b.dataset.way))); });
 }

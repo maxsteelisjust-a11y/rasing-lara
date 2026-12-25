@@ -89,6 +89,7 @@ tools/test_lessons.mjs  the five lessons on paper (what comes when, always playa
 tools/test_lesson.mjs  a lesson by taps: starts quickly, no stop between steps, the small card, Again (a minute), run after touching training, lessonEnd or minigames/engine.js
 tools/test_guide.mjs   What next? on paper, looked at all through whole games (every hint leads somewhere, what waits comes first, none stays first for long), plain Node · tools/test_guide_play.mjs  the first ten minutes only by what glows, every way there is, the 🧭, the nap, by taps (parts of one to four minutes: `… 360 first|ways|button|wait`), run after touching nextSteps, wayTo, the guide, exits or a dock
 tools/check_content.mjs  content checker (ids, off content, item uses, art, one-owner rewards, quests, town guests + name leaks, room safe zone): `node tools/check_content.mjs`, run after any data change
+tools/check_names.mjs   part of the content check: a name used in src/ but never imported (there is no build step to notice)
 tools/test_guests.mjs    guest rule test (nobody in town before earned), plain Node: `node tools/test_guests.mjs`
 tools/test_bakery.mjs   bakery rules + money table test, plain Node: `node tools/test_bakery.mjs`
 tools/test_noodle.mjs   Noodle Bar (opening, hours, shared shifts, same pay), plain Node: `node tools/test_noodle.mjs`

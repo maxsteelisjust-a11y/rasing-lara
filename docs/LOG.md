@@ -22,6 +22,7 @@ Mended on the way: a new game was told to tap the crack before Lara knew Dig, no
 New: `src/systems/wayTo.js` (where everything leads), `src/ui/goButton, goThere, guide, guidePaw`, `src/ui/guide.css`, `src/scenes/guideThings.js`, `src/data/guide.js`, `tools/test_guide.mjs`, `tools/test_guide_play.mjs`. Save **v63** (`guide`).
 Decided: old saves beyond day 1 don't get the first ten minutes · a nap is offered for waits of 30 game minutes and more, until 22:00 · with the guide switched off the first ten minutes don't glow either, the Go buttons stay.
 Tested: `test_guide` (every hint of whole games leads somewhere), `test_guide_play` at 360 and 412 (a new game played only by what glows: stroked, fed, Sit, Dig and dug in two and a half minutes; 32 ways; the 🧭; the nap), save migration, settings, `test_days`, content check, a contact sheet at both sizes.
+**My mistake, mended:** since part 1b (this afternoon) no bakery shift could start: one missing import in `ui/shift.js`. Two tests had said so at the end of a long run and I had not read that far. The content check now finds a name that is used but never imported (`tools/check_names.mjs`).
 Next: P3 part 5, brush-ups.
 Art needed: none.
 

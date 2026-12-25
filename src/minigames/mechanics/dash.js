@@ -1,7 +1,6 @@
 // Come, "Run to Daddy": she runs towards us down three lanes over the lawn and gets bigger and bigger. Tap left or right (or swipe) to change the lane: treats and hearts, not puddles, balls and geese. A squeaky toy
 // beside the way draws her off: quick taps call her back. At the end she jumps into his arms. What lies where: lessons/plans.js; numbers: LESSONS.dash in data/lessons.js.
 import { LESSONS } from '../../data/lessons.js';
-import { LOOK } from '../look.js';
 import { popText } from '../feedback.js';
 import { World } from '../lessons/world.js';
 import { Pup } from '../lessons/pup.js';
@@ -129,7 +128,7 @@ export class Dash {
 
   /** One thing comes nearer: from the window's lower edge up to her, and away behind her. */
   meet(t, dt) {
-    const w = this.world, { pup, o = t.o } = this, y = pup.y + t.at - this.d, k = this.size(y);
+    const w = this.world, { pup } = this, y = pup.y + t.at - this.d, k = this.size(y);
     if (y > w.H + 130) return;
     if (y < this.line - 20) { t.gone = true; t.o.destroy(); t.say?.destroy(); return; }
     if (t.way) t.lane += (t.way * (t.kind === 'ball' ? D.balls.rolls : D.goose.walks) * dt) / 1000 / 170;
