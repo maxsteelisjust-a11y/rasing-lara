@@ -70,6 +70,7 @@ export const IDEAS = {
     { id: 'party', icon: '🍿', text: (w) => `${w.name} can be held again. Her friends would love that.` },
     { id: 'shop', icon: '🎀', text: (w) => `In the Bow Shop today: ${w.name}, ${w.price} 🪙.${w.more}` },
     { id: 'scent', icon: '👃', text: (w) => `Paw prints to follow today: ${w.where}. Something is at the end of them.` },
+    { id: 'trick', icon: '🎓', text: (w) => `${w.name} wants to teach her a trick. Talk to them: ${w.where}.` },
     { id: 'puppet', icon: '🎭', text: (w) => `Pierrot has a puppet story for today on the circus stage${w.when ? `, from ${w.when}` : ''}.` },
     { id: 'train', icon: '🐾', text: (w) => `${w.skill} is at level ${w.now}. With ${w.need} she may enter the ${w.cup}.` },
     { id: 'reel', icon: '🎞️', text: () => 'SMG4 has a new blooper to print in the Edit Bay.' },

@@ -386,4 +386,11 @@ export const MIGRATIONS = {
     d.version = 56;
     return d;
   },
+  // v56 -> v57: tricks and habits. Her lessons count at once (a skill's trick goes by its level); the friends' tricks and her habit start empty.
+  56: (d) => {
+    d.tricks = {};
+    d.habits = {};
+    d.version = 57;
+    return d;
+  },
 };

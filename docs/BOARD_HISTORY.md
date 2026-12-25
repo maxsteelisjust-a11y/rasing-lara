@@ -2,6 +2,7 @@
 Everything finished, moved out of `docs/BOARD.md` on 24 Dec 2026. For looking things up only: **nothing here is a task.**
 
 ## Finished, newest first
+- [x] [Claude] DONE 25 Dec 2026. **B2. Tricks and habits** — docs/REFINE_PLAN.md §5
 - [x] [Claude] DONE 25 Dec 2026. **B1. Tracking and the 8 keepsakes;** the meadow sign is gone, Gojo has a new entrance — docs/REFINE_PLAN.md §6
 - [x] [Claude] DONE 24 Dec 2026. **A4. Crossover:** 47 of the 52 chats (two pairs never meet, see LOG), 13 lines about each other, five little scenes — docs/CROSSOVER.md
 - [x] [Claude] DONE 24 Dec 2026. **A3. The new park, Mahito's burrow inside, one more Jax quest, Card Cup trophies** — docs/REFINE_PLAN.md §10

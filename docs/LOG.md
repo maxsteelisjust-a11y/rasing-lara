@@ -12,6 +12,14 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · B2: tricks and habits
+Did: tap Lara, Talk, and ask for a trick (or type it: "high five", "take a bow"). Something she never learned goes sweetly wrong, level 1 is wobbly, 3 neat, 6 showing off. Every friend but Max teaches her one at 4 hearts ("Learn a trick" in their talk, wherever they stand): a word, her first try, all wrong, and then she has it. "Untouchable" really jumps away from Daddy's tap. A friend who is there has a word to a trick, their own or somebody else's. She practises by herself now and then, in a good mood more often.
+Habits: cuddles, training, digging, playing, cooking. What Daddy did most in the last seven game days gives her a few more ideas of that kind and a line on her Journal page ("Lately: a proper little digger"). Skills page: all her tricks and how well they go.
+Decided: a friend's trick gets better by doing it (neat after 3, showing off after 8 times) and never worse. One long evening of one thing is not a habit yet. At most one trick by herself every minute or two, never beside a talk, a scene or a customer. Old saves: her lessons count at once, friends with 4 hearts offer theirs straight away. "Come here" and "sit" are tricks now, so a new Lara comes only half the way at first (tapping the floor calls her as always).
+Tested: `test_tricks`, `test_tricks_play` by taps, every other test, 360x820 and 412x880. Not yet on the real phone.
+Open: nothing.
+Art needed: none.
+
 ## 2026-12-25 · Claude · B1: tracking and the eight keepsakes
 Did: Track is a real lesson on the mat (sniff a print, follow the trail with a finger, found it). From then on a trail of paw prints lies somewhere outside once a game day: the first in the park, then in every open place, also the friends' own. Tap print after print, Lara sniffs along; a wiggling nose shows the next one, at once for a beginner, after a while for a good nose. No clock, nothing to lose. The Map shows a nose on the place, What next? names it.
 Two of three trails lead to a keepsake (while some are left), each third to something small: a treat, a few coins, now and then a card. The eight keepsakes stand on the lounge's little right shelf; a tap tells in the friend's words where each came from. The meadow sign is gone. Gojo now strolls over after her very first lesson. One crack a day also at the Tent Gate and at Gojo's academy.

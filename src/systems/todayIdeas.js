@@ -25,6 +25,7 @@ import { puppetShows } from './puppetShows.js';
 import { scents } from './scents.js';
 import { skills } from './skills.js';
 import { ticket } from './ticket.js';
+import { tricks } from './tricks.js';
 import { whereabouts } from './whereabouts.js';
 
 const least = (list, by) => list.reduce((best, x) => (best === null || by(x) < by(best) ? x : best), null);
@@ -63,6 +64,10 @@ const about = {
   },
   party() { const id = liveIds(GROUP_EVENTS).find((x) => groupEvents.of(x).count && groupEvents.ready(x)); return id ? { name: GROUP_EVENTS[id].name, icon: GROUP_EVENTS[id].icon } : null; },
   puppet() { return puppetShows.today() ? { when: puppetShows.away() || '' } : null; },
+  trick() {
+    const id = tricks.offers().find((x) => whereabouts.about(x));
+    return id ? { name: VISITORS[id].name, where: whereabouts.brief(id) } : null;
+  },
   scent() { return scents.today() ? { where: scents.where() } : null; },
   ticket() { const { n, of } = ticket.card(); return ticket.ready() ? { n: n % of, of } : null; },
   reel() { return places.open('glitch_studio') && !bloopers.spent() && bloopers.tape().length ? {} : null; },

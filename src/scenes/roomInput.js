@@ -70,7 +70,7 @@ export class RoomInput {
     else if (mode === 'aim') this.room.play.aimRelease();
     else if (mode === 'follow') { brain.endFollow(); bus.emit('steer', false); }
     else if (mode === 'cuddle') this.room.petting.holdEnd();
-    else if (mode === 'lara' && quick && !this.stroked) { this.room.exits.letGo(); if (this.zone === 'tail') this.room.petting.tail(); else { bus.emit('tap'); bus.emit('lara:tapped'); } }
+    else if (mode === 'lara' && quick && !this.stroked) { this.room.exits.letGo(); if (this.room.tricks.dodged()) return; if (this.zone === 'tail') this.room.petting.tail(); else { bus.emit('tap'); bus.emit('lara:tapped'); } }
     else if (mode === 'prop' && quick) this.room.tapProp(this.prop, this.world(p));
     else if (mode === 'floor' && quick) {
       this.room.exits.aim(this.world(p));

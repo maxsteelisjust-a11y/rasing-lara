@@ -192,6 +192,8 @@ tier's top level Lara must **win that skill's Cup** (§5.2). So cups gate skill 
 | **Dig** | rub/tap in rhythm without hitting the rock | dig spots, buried treasure, cards, planting, ways under fences |
 | **Swim** | hold-and-release strokes against a current | rivers, the lake, water routes |
 | **Performance** | repeat a growing pose/trick sequence | cups, Vox's "Lara Live", town shows |
+**Tricks** ✔ built (25 Dec 2026, `data/tricks.js`): Daddy asks for one with Talk. What a lesson taught her goes by its level (0 = a sweet wrong try, 1 wobbly, 3 neat, 6 showing off);
+each friend but Max teaches one more at 4 hearts, better with every time she does it. **Habits** (`data/habits.js`): what Daddy did most in the last 7 days tints her own ideas a little.
 Later skills can be added the same way (Moon Energy from Gojo at 6 hearts: a hero power in card duels, §8).
 
 ### 5.2 Cups (dog-show tournaments in the park)

@@ -1,5 +1,5 @@
 // Talking with a visitor (bus 'visitor:talk' from scenes/visitors.js): the dialogue panel with Chat, Gift, their
-// activity, their quest and Bye; heart scenes play when a new heart is reached (their card gift is revealed by
+// activity, a trick they teach her (data/tricks.js), their quest and Bye; heart scenes play when a new heart is reached (their card gift is revealed by
 // ui/cardReveal.js). Lara waits beside them while they talk. Logic in systems/friends.js, words in data/visitors.js.
 // Card battles start here too: "Card battle" in the talk, or bus 'battle:open' { id, back } from the Journal (then a heart scene may follow, or it opens the Journal again).
 import { bus } from '../core/bus.js';
@@ -15,6 +15,8 @@ import { notices } from '../systems/notices.js';
 import { atHome } from '../systems/atHome.js';
 import { whereabouts } from '../systems/whereabouts.js';
 import { presents } from '../systems/presents.js';
+import { tricks } from '../systems/tricks.js';
+import { TRICKS, TEACH, LESSONS } from '../data/tricks.js';
 import { PRESENT_TEXT } from '../data/presents.js';
 import { VISITORS, FRIENDSHIP, MOODS } from '../data/visitors.js';
 import { ROOMS } from '../data/rooms.js';
@@ -135,6 +137,23 @@ async function fromJournal({ id, back }) {
 }
 
 /** first = 'play' when the talk only starts their game (no hello). */
+/** They show her their trick: a word, her first go (all wrong), a word, and then she has it. The panel steps aside while she tries. */
+async function teach(id, trick) {
+  const room = scenes.room(), words = LESSONS[id], line = (list) => friends.voice(id, list);
+  const go = async (how) => { closePanel(); await room?.tricks.perform(trick, how); hold(true); panelFor(id); };
+  room?.visitors.pose(id, 'chat', 3000);
+  await say(line(words.show), MOODS.chat);
+  await go({ wrong: true });
+  await say(line(words.oops), MOODS.chat);
+  await go({ talk: true });
+  if (tricks.learn(trick)) {
+    addNote('🎓', TEACH.note(VISITORS[id].name, TRICKS[trick].name));
+    news(TEACH.learned(TRICKS[trick].name), 3200);
+  }
+  room?.visitors.pose(id, 'liked', 2600);
+  await say(line(words.done), MOODS.heart);
+}
+
 async function talk(id, play = false) {
   const v = VISITORS[id];
   hold(true);
@@ -153,6 +172,7 @@ async function talk(id, play = false) {
         { id: 'chat', label: '💬 Chat', off: friends.of(id).talkDay === state.clock.day },
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
         v.play && (v.play.kind === 'orb' || (!home && (at || [v.zone, v.den?.zone].includes(state.place)))) && { id: 'play', label: `${v.play.icon} ${v.play.label}`, off: !friends.canPlay(id) },
+        tricks.offer(id) && { id: 'trick', label: TEACH.label, hot: true },
         id === 'smg4' && state.place === v.den.zone && { id: 'reel', label: '🎞️ Blooper reel' },
         id === 'grinch' && presentJob.ask().length && { id: 'job', label: JOB_TEXT.label },
         battles.ids().includes(id) && battleOption(id),
@@ -164,6 +184,7 @@ async function talk(id, play = false) {
       if (pick === 'reel') { closePanel(); openReel(); return; }
       if (pick === 'bye') { room?.visitors.pose(id, 'bye', 2600); await say([friends.line(id, 'bye')], MOODS.bye); break; }
       if (pick === 'job') await say(presentJob.ask());
+      if (pick === 'trick') await teach(id, tricks.offer(id));
       if (pick === 'chat') {
         const r = friends.chat(id);
         room?.visitors.pose(id, r.again ? 'again' : 'chat', 3000);

@@ -22,6 +22,12 @@ export const SPEECH = {
   daddyWhisper: ['Good girl… sleep tight.', 'Shh… my sweet girl.', 'Daddy\'s right here.'],
   praised:   ['Me?! Hehe!', 'I\'m your good girl!', '*wiggles all over*', 'Say it again, Daddy!', 'I love you so much!'],
   tap:       ['Boop!', 'Hi Daddy!', 'Yay!', 'Again, again!'],
+  // what she says about her habit of the week (data/habits.js)
+  habitCuddle: ['Is it cuddle time? It’s cuddle time.', 'I saved you a warm spot.', 'One more pat. Then one more.'],
+  habitTrain:  ['Sit. Wait. …I’m doing homework.', 'Ask me something! Ask me anything!', 'I’m getting so clever, Daddy.'],
+  habitDig:    ['There’s something under here. I can feel it.', 'This floor needs a hole.', 'Dirt is my favourite colour.'],
+  habitPlay:   ['Is that a ball? Everything is a ball.', 'Throw something! Anything!', 'Zoomies in three… two…'],
+  habitCook:   ['*sniff* Is something in the oven?', 'I could taste that for you.', 'You missed a crumb. I didn’t.'],
   happy:     ['La la la~', 'What a lovely day!', 'Best room ever!', '♪ ♫'],
   wake:      ['*yaaawn* Morning!', 'I had the best dream!'],
   wokenUp:   ['Mmh… is it morning?', 'Five more minutes…'],

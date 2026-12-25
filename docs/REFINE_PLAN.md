@@ -77,13 +77,13 @@ Her spots are in both (24 Dec 2026), and her day has a gentle rhythm. Still open
 
 - **They notice things** (also in the park): their own present placed or worn, a new trick, a cup won, a dirty Lara. Two lines each per thing. This also freshens talk that is getting familiar.
 
-## 5. Step 4: Lara you can watch growing (tricks and habits)
+## 5. Step 4: Lara you can watch growing (tricks and habits) · DONE 25 Dec 2026: `data/tricks.js`, `data/habits.js`
 No ages and no new size: growing up stays parked.
 - **Tricks are learned.** Asked for something she has not trained, she has a go and gets it wrong, sweetly. Level 1 is wobbly, 3 is neat, 6 is showing off. She practises by herself now and then, more when happy.
 - **Each friend teaches one trick** at 4 hearts, where they stand, with poses she already has: Gojo "Untouchable" (she dodges one tap, then boops), Mahito "Puppet" (one stiff paw), Vox "Star pose", Pierrot "The bow", Pomni "Big breath", Jax "Wasn't me" (innocent head tilt), SMG4 "Take two" (the same sneeze again), Grinch "Grumble". Do them from the talk menu; friends react to each other's.
 - **Habits.** What Daddy did most in the last seven game days tints her idle behaviour: cuddles, training, digging, playing or cooking. Small weights on `data/behaviours.js` (the lounge spots already count which ones Daddy uses: `systems/cosy.js`, build on that), one line on her Journal page ("Lately: a proper little digger"). It drifts back; nothing is ever lost or locked.
 
-## 6. Tracking and keepsakes
+## 6. Tracking and keepsakes · DONE 25 Dec 2026: `data/scents.js`
 **No meadow (owner, 24 Dec 2026).** She learns Track on the park mat like the other lessons, and follows scents in the places we already have.
 - **A scent:** now and then (once a game day at most) little paw prints and a wiggling nose show in the park, town, circus or a friend's place. Daddy follows them with her, a few taps, no clock and no losing. More levels: longer trails, less obvious prints.
 - **Eight keepsakes,** one from each friend (the Grinch and Max share), found where that friend lives or stands. Art: `assets/incoming/final_set/keepsake_*`. They stand on the lounge's small right shelf, kept empty for them; a tap tells in one short funny line, in the friend's voice, where it came from. No coins, no strength.

@@ -44,6 +44,7 @@ import { Lara } from '../actors/Lara.js';
 import { Brain } from '../actors/brain.js';
 import { ToyPlay } from '../actors/toyPlay.js';
 import { Petting } from '../actors/petting.js';
+import { LaraTricks } from '../actors/tricks.js';
 import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
 import { RoomBackdrop, wallsOn } from './roomBackdrop.js';
@@ -113,6 +114,7 @@ export class RoomScene extends Phaser.Scene {
     this.lara.setLaraSize(state.settings.laraSize);
     this.brain = new Brain(this, this.lara, this);
     this.petting = new Petting(this);
+    this.tricks = new LaraTricks(this);
     this.bedtime = new RoomBedtime(this);
     this.dreams = new DreamBubble(this);
     this.touch = new RoomInput(this);
@@ -189,8 +191,8 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /** Things she does on her own that need the room (behaviours with `act`). */
-  canAct(kind) { return kind === 'toy' ? this.play.canSolo() : kind === 'cosy' ? this.cosy.canGo() : kind === 'door' ? this.cosy.canAsk() : this.bowls.canGo(kind); }
-  act(kind) { if (kind === 'toy') this.play.solo(); else if (kind === 'cosy') this.cosy.goOwn(); else if (kind === 'door') this.cosy.askDoor(); else this.bowls.goTo(kind); }
+  canAct(kind) { return kind === 'toy' ? this.play.canSolo() : kind === 'cosy' ? this.cosy.canGo() : kind === 'door' ? this.cosy.canAsk() : kind === 'trick' ? this.tricks.canSolo() : this.bowls.canGo(kind); }
+  act(kind) { if (kind === 'toy') this.play.solo(); else if (kind === 'cosy') this.cosy.goOwn(); else if (kind === 'door') this.cosy.askDoor(); else if (kind === 'trick') this.tricks.solo(); else this.bowls.goTo(kind); }
 
   homePoint() { return { ...this.room.home }; }
   /** Where she sleeps: the bed, or in a room without one its cosy den (by the lounge fire). */

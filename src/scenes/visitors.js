@@ -82,7 +82,13 @@ export class Visitors extends Figures {
     if (!id || this.hushed || panelOpen()) return;
     const all = [lines].flat(), left = all.filter((l) => l !== this.lastRemark);
     this.lastRemark = left[Math.floor(Math.random() * left.length)] || all[0];
-    (this.bubble ||= new FriendBubble(this.room)).say(() => (this.list[id]?.img.active ? headOf(this.list[id].img) : null), friends.voice(id, [this.lastRemark])[0]);
+    this.speak(id, friends.voice(id, [this.lastRemark])[0]);
+  }
+
+  /** A few words over a friend's head, in the bubble their place uses already (a walk, a visit), so two never lie on each other. */
+  speak(id, text) {
+    const bubble = this.strolls?.bubble || (this.room.visit?.on ? this.room.visit.bubble : null) || (this.bubble ||= new FriendBubble(this.room));
+    bubble.say(() => (this.list[id]?.img.active ? headOf(this.list[id].img) : null), text);
   }
 
   // ---- moving about -------------------------------------------------------------------------------

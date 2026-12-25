@@ -1,12 +1,13 @@
 // Lara's brain: picks what she does on her own (data/behaviours.js), walks and runs, follows Daddy's
 // taps and finger, naps, sleeps in her den at bedtime (or when Daddy puts the lights out), wakes in the morning, speaks up when a
-// need is low and answers a tap or cuddle. Stroking is actors/petting.js. After a Daddy command her own ideas come back after a few seconds.
+// need is low and answers a tap or cuddle. What Daddy does most with her lately tints her own ideas (systems/habits.js). Stroking is actors/petting.js, tricks actors/tricks.js. After a Daddy command her own ideas come back after a few seconds.
 import { state } from '../core/state.js';
 import { clock, DAY } from '../core/clock.js';
 import { needs } from '../systems/needs.js';
 import { BEHAVIOURS, REACTIONS, SLEEP, STEER } from '../data/behaviours.js';
 import { SPEECH } from '../data/speech.js';
 import { CUDDLE } from '../data/ring.js';
+import { habits } from '../systems/habits.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const between = ([a, b]) => a + Math.random() * (b - a);
@@ -78,9 +79,10 @@ export class Brain {
       if (b.fav && !this.room.room.favourites?.length) return false;
       return Object.entries(b.when || {}).every(([k, [lo, hi]]) => { const v = k === 'mood' ? mood : n[k]; return v >= lo && v <= hi; });
     });
-    const w = (b) => (b === this.last ? b.weight * 0.3 : b.weight);
-    let r = Math.random() * ok.reduce((t, b) => t + w(b), 0);
-    const b = ok.find((x) => (r -= w(x)) <= 0) || ok[0];
+    const w = (b) => (b.weight + Object.entries(b.habit || {}).reduce((t, [kind, n]) => t + n * habits.pull(kind), 0)) * (b === this.last ? 0.3 : 1);
+    const likely = ok.filter((b) => w(b) > 0);
+    let r = Math.random() * likely.reduce((t, b) => t + w(b), 0);
+    const b = likely.find((x) => (r -= w(x)) <= 0) || likely[0];
     this.last = b;
     if (b.act) { this.room.act(b.act); return; }
     if (b.fav) {   // a favourite spot of this room (rug, window, sunbeam, flowers): walk there and rest, doing its poses in turn

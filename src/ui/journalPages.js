@@ -18,6 +18,9 @@ import { ACCESSORIES } from '../data/accessories.js';
 import { diaryPage } from './notes.js';
 import { settingsPage } from './settings.js';
 import { skillRows } from './training.js';
+import { TRICKS } from '../data/tricks.js';
+import { tricks } from '../systems/tricks.js';
+import { habits } from '../systems/habits.js';
 import { cardsPage } from './cardsPage.js';
 import { friendsPage } from './friendsPage.js';
 import { FINDS } from '../data/loot.js';
@@ -38,6 +41,16 @@ function careHtml() {
     <div class="scrap caredays"><p>${jobs.map((j) => `<em class="${did.includes(j.id) ? 'on' : ''}">${did.includes(j.id) ? '✓' : j.icon} ${j.label}</em>`).join('')}</p><p class="hint">${did.length === jobs.length ? today : note}</p></div>`;
 }
 
+/** What she is into lately (systems/habits.js), once there is something to tell. */
+function habitLine() { const h = habits.line(); return h ? `<p class="habit">${h.icon} ${h.text}</p>` : ''; }
+
+/** Every trick she can do and how well; nothing before the first. */
+function trickList() {
+  const known = tricks.known();
+  return known.length ? `<h3>🎓 Tricks <span class="hint">ask for them: tap Lara, Talk</span></h3>
+    <div class="scrap"><p class="chips">${known.map((id) => `<em>${TRICKS[id].icon} ${TRICKS[id].name} · ${tricks.stage(id).label}</em>`).join('')}</p></div>` : '';
+}
+
 function profilePage(el) {
   const L = state.lara, info = needs.moodInfo(), asleep = L.activity === 'sleeping';
   const cooked = Object.keys(state.cooked || {}).length;
@@ -45,7 +58,7 @@ function profilePage(el) {
     <div class="scrap profile"><img src="${url(POSES[asleep ? 'doze' : info.face].img)}" alt="">
       <div><h3>${L.name}</h3><p>${cap(L.age)} · day ${state.clock.day} together</p>
       <p>${asleep ? 'Sleeping 💤' : info.label} · mood ${Math.round(needs.mood())}%</p>
-      <p class="chips">${needs.conditions().map((c) => `<em>${c.icon} ${c.label}</em>`).join('')}</p></div></div>
+      <p class="chips">${needs.conditions().map((c) => `<em>${c.icon} ${c.label}</em>`).join('')}</p>${habitLine()}</div></div>
     ${pickNotice()}
     <h3>🧭 ${NEXT.title}</h3>
     <ul class="notes next">${nextSteps().map((s) => `<li><span>${s.icon}</span><p>${s.text}</p></li>`).join('') || `<li><span>🌸</span><p>${NEXT.calm}</p></li>`}</ul>
@@ -64,7 +77,7 @@ function profilePage(el) {
 }
 
 function skillsPage(el) {
-  el.innerHTML = `<h3>🏅 Skills <span class="hint">trained on the park mat</span></h3>${skillRows()}
+  el.innerHTML = `<h3>🏅 Skills <span class="hint">trained on the park mat</span></h3>${skillRows()}${trickList()}
     <div class="scrap"><p class="hint">Training raises each skill to the top of its tier (3, 6, then 10). Winning that skill's Cup at the park stage lifts the
     cap; Track grows with the scents she has followed. Skills open new things: the bakery asks for Sit, the stepping stones for Jump.</p></div>`;
 }

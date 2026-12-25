@@ -60,6 +60,7 @@ export const WHEN = [
   { on: 'cup:won', play: 'stars' },
   { on: 'cardcup:won', play: 'stars' },
   { on: 'skill:up', play: 'stars' },
+  { on: 'trick:learned', play: 'stars' },
   { on: 'bakery:star', play: 'stars' },
   { on: 'duel:over', if: (e) => e.won, play: 'stars' },
   // ---- cards

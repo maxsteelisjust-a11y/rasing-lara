@@ -112,7 +112,7 @@ test('every idea for today is short, and is only told when it is true', () => {
   for (const i of todayIdeas()) assert.ok(i.text.length <= 100, `${i.text} (${i.text.length})`);
   for (const s of NEXT.steps) assert.ok(s.text.length <= 130, s.id);
   assert.ok(!ids.includes('ticket')); state.circus.story.n = 1; assert.ok(todayIdeas().some((i) => i.id === 'ticket')); state.circus.ticket.day = 5; assert.ok(!todayIdeas().some((i) => i.id === 'ticket'), 'punched today');
-  assert.equal(IDEAS.list.length, 14); assert.equal(nextSteps().length, NEXT.show);
+  assert.equal(IDEAS.list.length, 15); assert.equal(nextSteps().length, NEXT.show);
 });
 console.log(bad ? `${bad} failed` : 'all passed');
 process.exit(bad ? 1 : 0);

@@ -9,6 +9,8 @@ import { TOYS } from '../data/toys.js';
 import { settings } from './settings.js';
 import { SKILLS, trailCap } from '../data/skills.js';
 import { SCENTS, KEEPSAKES } from '../data/scents.js';
+import { TRICKS, TIMES } from '../data/tricks.js';
+import { HABITS } from '../data/habits.js';
 import { CUPS, skillCap } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
@@ -89,6 +91,7 @@ export function sanitize() {
     }
   }
   cleanScents();
+  cleanTricks();
   for (const [id, s] of Object.entries(state.skills)) {
     if (!SKILLS[id] || !isObj(s)) { delete state.skills[id]; continue; }
     s.level = Number.isFinite(s.level) ? Math.min(SKILLS[id].trails ? trailCap(id, state.scents.n) : skillCap(state.cups[id]), Math.max(0, Math.floor(s.level))) : 0;
@@ -200,6 +203,14 @@ function cleanCircus() {
   c.log = Object.fromEntries(Object.entries(old(c.log)).filter(([k, v]) => (NOTES[k] || k === 'last') && isObj(v) && Number.isFinite(v.day)));
   c.told = Object.fromEntries(Object.entries(old(c.told)).filter(([k, v]) => NOTES[k] && Number.isInteger(v)));
   c.heard = Object.fromEntries(Object.entries(old(c.heard)).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.filter(Number.isInteger)]));
+}
+
+/** Tricks a friend taught her (known ones, sensible counts) and her habits (days that have been, known kinds). */
+function cleanTricks() {
+  const n = (v) => (Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0);
+  state.tricks = Object.fromEntries(Object.entries(isObj(state.tricks) ? state.tricks : {}).filter(([id, v]) => TRICKS[id]?.who && n(v) > 0).map(([id, v]) => [id, Math.min(TIMES.at(-1), n(v))]));
+  state.habits = Object.fromEntries(Object.entries(isObj(state.habits) ? state.habits : {}).filter(([d, v]) => +d >= 0 && +d <= state.clock.day && isObj(v))
+    .map(([d, v]) => [d, Object.fromEntries(Object.keys(HABITS.kinds).filter((k) => n(v[k]) > 0).map((k) => [k, Math.min(HABITS.most, n(v[k]))]))]));
 }
 
 /** The scents: known keepsakes once each, today's trail only if it leads somewhere (else a new one is laid). */

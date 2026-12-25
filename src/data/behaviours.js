@@ -4,7 +4,9 @@
 // (e.g. energy: [0, 40]); mood works the same way; night: true/false limits to dark/light hours.
 // say = need whose "low" lines she may say. fx = effect played above her.
 // fav = walk to one of the room's favourite spots and do that spot's poses, one after another.
-// act = a room activity instead of a pose ('toy' = fetch her favourite toy from the basket and play,
+// habit = { kind: extra weight }: how much more often while this is her habit (data/habits.js); weight 0 = only then. talk = lines of data/speech.js she may say with it.
+// act = a room activity instead of a pose ('trick' = practises one of her tricks,
+// 'toy' = fetch her favourite toy from the basket and play,
 // 'cosy' = one of the room's cosy spots, 'door' = ask Daddy for another room, 'food_bowl' / 'water_bowl' = trot to that bowl and eat or drink, if it is full and still does her good).
 export const BEHAVIOURS = [
   { id: 'sit',      pose: 'idle',    secs: [5, 9],  weight: 5 },
@@ -14,8 +16,8 @@ export const BEHAVIOURS = [
   { id: 'askdoor',  act: 'door',     weight: 6 },   // at mealtimes, in the evening and when sleepy she asks at the door of the room she would like (RHYTHM in data/homeSpots.js)
   { id: 'look',     pose: 'look',    secs: [2, 4],  weight: 2 },
   { id: 'tilt',     pose: 'tilt',    secs: [2, 3],  weight: 2 },
-  { id: 'sniff',    pose: 'sniff',   secs: [2, 4],  weight: 2, walk: true, fx: 'sniff_puff' },
-  { id: 'happy',    pose: 'happy',   secs: [2, 4],  weight: 3, when: { mood: [65, 100] }, talk: 'happy' },
+  { id: 'sniff',    pose: 'sniff',   secs: [2, 4],  weight: 2, walk: true, fx: 'sniff_puff', habit: { dig: 3, cook: 2 } },
+  { id: 'happy',    pose: 'happy',   secs: [2, 4],  weight: 3, when: { mood: [65, 100] }, talk: 'happy', habit: { cuddle: 1 } },
   { id: 'paw',      pose: 'paw',     secs: [2, 3],  weight: 1, when: { mood: [50, 100] } },
   { id: 'stretch',  pose: 'stretch', secs: [2, 3],  weight: 1 },
   { id: 'yawn',     pose: 'yawn',    secs: [2, 3],  weight: 4, when: { energy: [0, 40] }, say: 'energy' },
@@ -29,7 +31,13 @@ export const BEHAVIOURS = [
   { id: 'potty',    pose: 'shake',   secs: [2, 3],  weight: 5, when: { bladder: [0, 25] }, say: 'bladder' },
   { id: 'muddy',    pose: 'shake',   secs: [2, 3],  weight: 3, when: { hygiene: [0, 25] }, say: 'hygiene' },
   { id: 'howl',     pose: 'howl',    secs: [2, 3],  weight: 1, night: true },
-  { id: 'favtoy',   act: 'toy',      weight: 2, when: { energy: [25, 100] } },
+  { id: 'favtoy',   act: 'toy',      weight: 2, when: { energy: [25, 100] }, habit: { play: 3 } },
+  { id: 'practise', act: 'trick',    weight: 2, when: { energy: [25, 100] }, habit: { train: 3 } },
+  { id: 'nuzzle',   pose: 'pet',     secs: [2, 4],  weight: 0, habit: { cuddle: 4 }, talk: 'habitCuddle' },
+  { id: 'student',  pose: 'idle',    secs: [3, 5],  weight: 0, habit: { train: 2 }, talk: 'habitTrain' },
+  { id: 'digger',   pose: 'pounce',  secs: [1, 2],  weight: 0, habit: { dig: 4 }, walk: true, fx: 'landing_poof', talk: 'habitDig' },
+  { id: 'pouncer',  pose: 'bow',     secs: [2, 3],  weight: 0, habit: { play: 3 }, talk: 'habitPlay' },
+  { id: 'taster',   pose: 'tilt',    secs: [2, 4],  weight: 0, habit: { cook: 4 }, talk: 'habitCook' },
 ];
 
 // Reactions to a tap and to waking (stroking: data/petting.js).
