@@ -281,7 +281,7 @@ Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears
 - He keeps out of minigames, potty trips, big scenes, movie night seats and visits that need the room.
 - One thing at a time, with quiet stretches in between: mostly he wanders, sits or sleeps, and a joke is a surprise. Use props the game already has; if a picture for a joke is missing, leave that joke out.
 - Light on the Wave 10: one small figure, his pictures loaded once.
-- Sound: use what is there, very little, quieter than Lara. No new files.
+- Sound: his own five, two takes each, approved by the owner (`assets/incoming/odin/sounds/`, see its README): never the same take twice in a row, now and then, quieter than Lara. `begging` is measured louder than the others: turn it down by about a third in the table.
 - Settings: "Odin at home", on by default.
 
 **Check when it's built:** an hour of play at home at 360x820 with him in every room: he is seen often enough to be loved, never blocks a tap, never hides Lara, never stands in furniture. Lara's own spots, wishes, visits and bedtime work as before. An old save opens with him in it. Play two game weeks: his care comes at the rhythm above, never piles up, and a player who ignores all of it loses nothing.
