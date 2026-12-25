@@ -447,22 +447,32 @@ for (const [id, e] of liveEntries(GROUP_EVENTS)) {
 }
 // The scenes of the close-friend update (data/closeScenes.js, data/bigScenes.js): everyone in them exists and has the picture, spoken lines fit and leak nobody,
 // Pierrot only mimes in `text`, and nobody has more than one scene per heart step.
-for (const [id, s] of [...Object.entries(CLOSE_SCENES), ...Object.entries(BIG_SCENES)]) {
+const { SCENES: TWISTS, BEATS } = await load('src/data/questTwists.js'), { allSteps, spoken } = await load('src/core/sceneSteps.js');
+const MOMENTS_AT_CRACKS = Object.entries(BEATS).flatMap(([q, b]) => [1, 2].map((n) => [`${q} ${n}`, { who: b.who, steps: b[n]([450, 1240]) }]));
+for (const q of Object.keys(BEATS)) { const own = Object.values(VISITORS).flatMap((v) => v.quests || []).find((x) => x.id === q); if (!own?.beats || own.need.dig !== 2) err(`BEATS ${q}: no such digging quest with "beats"`); }
+for (const v of Object.values(VISITORS)) for (const q of v.quests || []) if (q.beats && !BEATS[q.id]) err(`quest ${q.id} has "beats", but data/questTwists.js has none`);
+for (const [id, s] of Object.entries(TWISTS)) for (const p of s.places) point(`scene ${id}`, 'place', ROOMS, p, true);
+for (const [id, s] of [...Object.entries(CLOSE_SCENES), ...Object.entries(TWISTS), ...MOMENTS_AT_CRACKS, ...Object.entries(BIG_SCENES)]) {
   const from = `scene ${id}`, there = new Set(), cast = [];
   point(from, 'visitor', VISITORS, s.who);
-  for (const step of s.steps) {
+  for (const step of allSteps(s.steps)) {
+    if (step.rock) there.add(step.rock);
+    if (step.bait) { there.add('bait'); if (step.string) there.add('line'); }
+    if (step.with) there.add('lure');
     if (step.actor) { cast.push(step.actor); there.add(step.as || step.actor); const sp = (VISITORS[step.actor] || ACTORS[step.actor])?.sprites; if (!sp) err(`${from}: nobody is called "${step.actor}"`); else if (step.sprite && !sp[step.sprite]) err(`${from}: ${step.actor} has no picture "${step.sprite}"`); }
     if (step.sprite?.actor) { if (!there.has(step.sprite.actor)) err(`${from}: ${step.sprite.actor} changes picture before appearing`); if (!VISITORS[step.sprite.actor]?.sprites[step.sprite.name]) err(`${from}: ${step.sprite.actor} has no picture "${step.sprite.name}"`); }
     for (const who of [step.move, step.leave, step.mime, step.tumble, step.twirl, ...(step.over || [])].filter(Boolean)) if (!there.has(who)) err(`${from}: ${who} is not there yet`);
+    for (const who of [step.eyes, step.squeeze, step.bring, step.stride, step.lie, step.on, step.dizzy, step.cover, step.by, step.thing, step.blink, step.lead, ...(step.shove || [])].filter((w) => w && w !== 'lara')) if (!there.has(who)) err(`${from}: ${who} is not there yet`);
+    if (['hold', 'breaths', 'quiet', 'taps', 'either', 'dash', 'shove', 'mounds', 'bait', 'tiptoe', 'blink', 'trail', 'tug', 'offer'].some((k) => k in step) && !step.tip) err(`${from}: a game without its tip line`);
     if (step.toss) art(from, step.toss);
     if (step.fx) art(from, `fx/${step.fx}`);
-    if (!step.say) continue;
-    for (const l of step.lines) {
-      size(from, l); polite(from, step.say, l);
-      if (VISITORS[step.say]?.silent && /\p{L}/u.test((l.text ?? l).replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`${from}: silent visitor speaks: "${l.text ?? l}"`);
+    for (const pic of [step.img, ...(step.with || []).map((w) => w.img)].filter(Boolean)) art(from, pic);
+    for (const { who, lines } of spoken(step)) for (const l of lines) {
+      size(from, l); polite(from, who, l);
+      if (VISITORS[who]?.silent && /\p{L}/u.test((l.text ?? l).replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`${from}: silent visitor speaks: "${l.text ?? l}"`);
     }
   }
-  for (const who of new Set([s.who, ...cast.filter((c) => VISITORS[c])])) leaks(from, who, s.steps.filter((x) => x.say === who).flatMap((x) => x.lines));
+  for (const who of new Set([s.who, ...cast.filter((c) => VISITORS[c])])) leaks(from, who, allSteps(s.steps).flatMap(spoken).filter((x) => x.who === who).flatMap((x) => x.lines));
 }
 for (const [id, s] of Object.entries(BIG_SCENES)) {
   if (![8, 10].includes(s.hearts) || !(ECONOMY.stories[s.hearts] > 0)) err(`big scene ${id}: hearts must be 8 or 10, with coins in ECONOMY.stories`);

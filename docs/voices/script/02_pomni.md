@@ -167,41 +167,60 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _asks:_
 - `POM094` Everyone keeps telling me to calm down. Okay. How? Do I get a demonstration or do we just keep yelling it at me?
 - `POM095` Get Sit / Wait / Paw to level 2 at the training ring in the park, then come talk to me. I’m taking instructions from a dog. That’s where we are.
+- _then this scene plays:_
+- _(Pomni appears: sit)_
+- _(Lara: settle)_
+- `POM096` **Pomni:** Okay. Show me. You just… sit there? And breathe? In what ORDER?
+- _(🔒 what Daddy must do: Hold your finger: breathe in…)_
+- _(on the way)_
+- `POM097` **Pomni:** What if I do the in and then I forget how the out works? Has anybody CHECKED?
+- _(Pomni: liked)_
 - _at the end:_
-- `POM096` I did it. I sat still. Then I started wondering who the hell we were waiting for.
-- `POM097` Here’s your pay. If Jax asks, yes, I cried. He can find a new hobby.
+- `POM098` I did it. I sat still. Then I started wondering who the hell we were waiting for.
+- `POM099` Here’s your pay. If Jax asks, yes, I cried. He can find a new hobby.
 
 ### Quest: Just a normal shift _(gate: {hired:true} · need: {clean:1})_
 - 🔒 hint for Daddy: Finish a bakery shift with every order right.
 - 🔒 she gets: {points:10,coins:25}
 - _asks:_
-- `POM098` Can you do one shift where nothing goes wrong?
-- `POM099` One bakery shift, every order right. I need proof it’s physically possible.
+- `POM100` Can you do one shift where nothing goes wrong?
+- `POM101` One bakery shift, every order right. I need proof it’s physically possible.
 - _at the end:_
-- `POM100` Nothing went wrong. NOTHING. Is that allowed?
-- `POM101` Here. You earned these coins. I’m still waiting for the part where the oven starts clapping.
+- `POM102` Nothing went wrong. NOTHING. Is that allowed?
+- `POM103` Here. You earned these coins. I’m still waiting for the part where the oven starts clapping.
 
 ### Quest: Looking for the exit _(gate: {day:6} · need: {dig:2})_
 - 🔒 hint for Daddy: Dig up 2 sparkly cracks in the park, then talk to Pomni.
 - 🔒 she gets: {points:10,coins:30}
 - _asks:_
-- `POM102` I had a thought. What if the exit’s… underground?
-- `POM103` Dig up two sparkly cracks in the park, then come tell me what you find. You’ve got a nose. I’ve been knocking on dirt.
+- `POM104` I had a thought. What if the exit’s… underground?
+- `POM105` Dig up two sparkly cracks in the park, then come tell me what you find. You’ve got a nose. I’ve been knocking on dirt.
+- _find 1, when it is up:_
+- 🔒 **Pomni:** That’s a door. That’s a picture of a DOOR. With a lock on it. Okay. Okay! You don’t lock nothing. Something’s in there. Or we are. _(data/questTwists.js)_
+- _find 2, when it is up:_
+- 🔒 **Pomni:** [surprised] It’s open. Lara. The door’s OPEN. _(data/questTwists.js)_
+- _then this scene plays:_
+- _(Pomni appears: sleepy)_
+- _(open_sign appears)_
+- _(🔒 what Daddy must do: Tap: one step together)_
+- _(open_sign leaves)_
+- _(Pomni: surprised)_
+- `POM106` **Pomni:** [surprised] Did it work? Are we out? …That’s the same tree. That’s the same damn TREE.
 - _at the end:_
-- `POM104` No door? No tunnel? Then why the hell does the ground sparkle there? Who thought that was funny?
-- `POM105` Here, take the coins. I’m done looking for that damn door. …We try again Thursday.
+- `POM107` It’s a door to where I already am. Somebody sat down and MADE that. Somebody put little roses on it.
+- `POM108` Here, take the coins. I’m keeping the locked one. At least that one was honest. …We try again Thursday.
 
 ### Quest: Was that me? _(gate: {hearts:6,earned:true} · need: {act:1,game:juggle,stars:2})_
 - 🔒 hint for Daddy: Get 2 stars or more in Pomni’s juggling (Acts, at the circus).
 - 🔒 she gets: {points:10,coins:40}
 - _asks:_
-- `POM106` Jax says I juggle like a falling cupboard.
-- `POM107` Will you do my juggling act with me? Pick Acts at the circus. Two stars or better and he can shove that cupboard right up his *HONK*. Oh god, that was loud.
+- `POM109` Jax says I juggle like a falling cupboard.
+- `POM110` Will you do my juggling act with me? Pick Acts at the circus. Two stars or better and he can shove that cupboard right up his *HONK*. Oh god, that was loud.
 - _then this scene plays:_
 - _(Jax appears: idle)_
 - _(duck appears)_
 - _(Pomni appears: play)_
-- `POM108` **Pomni:** We did it! Okay. One more ball. Just one. Easy!
+- `POM111` **Pomni:** We did it! Okay. One more ball. Just one. Easy!
 - _(Jax: sulk)_
 - _(Pomni: laugh)_
 - _(“HAHAHA!” [a very long silence])_
@@ -209,263 +228,266 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Jax: idle)_
 - _(Pomni: surprised)_
 - _at the end:_
-- `POM109` [surprised] Was that ME? Oh my god, that came out right in his face.
-- `POM110` [laugh] I was going to wait till he turned round, but look at him. He actually thought we’d drop everything.
-- `POM111` [happy] Lara, can we do it again? I want him to know the second one’s on purpose.
+- `POM112` [surprised] Was that ME? Oh my god, that came out right in his face.
+- `POM113` [laugh] I was going to wait till he turned round, but look at him. He actually thought we’d drop everything.
+- `POM114` [happy] Lara, can we do it again? I want him to know the second one’s on purpose.
 
 ## Hearts: the friendship
 
 ### 2 hearts
 - 🔒 she gets: nothing
-- `POM112` Can I tell you something? I’m less scared of the tent now.
-- `POM113` That’s your fault. It’s hard to be scared of something you’ve seen a puppy pee on.
+- `POM115` Can I tell you something? I’m less scared of the tent now.
+- `POM116` That’s your fault. It’s hard to be scared of something you’ve seen a puppy pee on.
 
 ### 4 hearts
 - 🔒 she gets: {card:pomni}
-- `POM114` I made you something. Um… it’s me. On a card.
-- `POM115` Jax says it looks nothing like me. Damn it, Jax!
-- `POM116` It looks exactly like me. I checked twice. See that tiny little smile? That’s me asking when I can leave. Here, it’s yours.
+- `POM117` I made you something. Um… it’s me. On a card.
+- `POM118` Jax says it looks nothing like me. Damn it, Jax!
+- `POM119` It looks exactly like me. I checked twice. See that tiny little smile? That’s me asking when I can leave. Here, it’s yours.
 
 ### 8 hearts, scene “Very close”
 - _(Pomni appears: sit)_
 - _(Lara: settle)_
-- `POM117` **Pomni:** I had a normal life, I think. A desk. Boring.
-- `POM118` **Pomni:** I’d give anything for boring.
-- `POM119` **Pomni:** [happy] This is close. You, me, no screaming. Best evening I’ve had here. If anybody calls it an activity, I’m leaving.
-- `POM120` **Diary:** Pomni and Lara just sat. No screaming. It was almost boring. It was lovely.
+- _(🔒 what Daddy must do: Hold your finger: breathe in…)_
+- `POM120` **Pomni:** I had a normal life, I think. A desk. Boring.
+- `POM121` **Pomni:** I’d give anything for boring.
+- `POM122` **Pomni:** [happy] This is close. You, me, no screaming. Best evening I’ve had here. If anybody calls it an activity, I’m leaving.
+- `POM123` **Diary:** Pomni and Lara just sat. No screaming. It was almost boring. It was lovely.
 
 ### 10 hearts, scene “Zero panics”
 - _(Pomni appears: celebrate)_
-- `POM121` **Pomni:** I counted. Zero panics today. Zero!
+- `POM124` **Pomni:** I counted. Zero panics today. Zero!
 - _(Pomni: panic)_
 - _(Pomni shows 💫)_
+- _(🔒 what Daddy must do: Tap: a paw on her shoe)_
+- _(Lara: paw)_
 - _(Pomni: shy)_
-- `POM122` **Pomni:** I still want out. Right now, if possible. …I’d come back to visit you, though.
+- `POM125` **Pomni:** I still want out. Right now, if possible. …I’d come back to visit you, though.
 - _(Lara: pet, “♥”)_
 - _(Pomni: liked)_
-- `POM123` **Pomni:** Wait. Did I just volunteer to come back here? Oh my god. If they put me on the schedule, I’m suing.
-- `POM124` **Diary:** Zero panics today. Pomni still wants out. She caught herself planning a visit back to see Lara.
+- `POM126` **Pomni:** Wait. Did I just volunteer to come back here? Oh my god. If they put me on the schedule, I’m suing.
+- `POM127` **Diary:** Zero panics today. Pomni still wants out. She caught herself planning a visit back to see Lara.
 
 ### 4 hearts: gives a present (a piece for the house)
-- `POM125` I made a bowl. For the juggling balls I, um, drop.
-- `POM126` If they’re in there, they can’t roll at me. Genius, right?
+- `POM128` I made a bowl. For the juggling balls I, um, drop.
+- `POM129` If they’re in there, they can’t roll at me. Genius, right?
 
 ### 6 hearts: gives a present (something to wear)
-- `POM127` Um, it’s a hat. Like mine. Yours comes off, though. Lucky.
-- `POM128` [annoyed] Oh, come on. How do you make it look like something you’d wear on purpose?
+- `POM130` Um, it’s a hat. Like mine. Yours comes off, though. Lucky.
+- `POM131` [annoyed] Oh, come on. How do you make it look like something you’d wear on purpose?
 
 ## Out and about
 
 ### On a walk (a small bubble, passing by)
-- `POM129` Um. It’s nice out. That’s allowed, right?
-- `POM130` Ha! Saw you first. Great. I’m competing with a dog now.
-- `POM131` No walls. I keep checking. No walls.
-- `POM132` You sniffed that lamppost already? Damn it. That was my best lead.
-- `POM133` I’m just walking. Normally. Like people walk.
-- `POM134` Was that a bell? Please be a bird.
+- `POM132` Um. It’s nice out. That’s allowed, right?
+- `POM133` Ha! Saw you first. Great. I’m competing with a dog now.
+- `POM134` No walls. I keep checking. No walls.
+- `POM135` You sniffed that lamppost already? Damn it. That was my best lead.
+- `POM136` I’m just walking. Normally. Like people walk.
+- `POM137` Was that a bell? Please be a bird.
 
 ### About the training ring (small bubble)
-- `POM135` Um. The tunnel has an end, right? Somebody checked?
-- `POM136` I walked round the cones. All the cones. Nobody clapped. That’s fine.
-- `POM137` It’s a circle with a way out. I like it.
+- `POM138` Um. The tunnel has an end, right? Somebody checked?
+- `POM139` I walked round the cones. All the cones. Nobody clapped. That’s fine.
+- `POM140` It’s a circle with a way out. I like it.
 
 ### What they notice about her
 - _placed:_
-- `POM138` You kept my bowl! And nothing’s rolled out. Yet. I said yet.
-- `POM139` My bowl looks so safe there. I’d like to be a bowl.
+- `POM141` You kept my bowl! And nothing’s rolled out. Yet. I said yet.
+- `POM142` My bowl looks so safe there. I’d like to be a bowl.
 - _worn:_
-- `POM140` You’re wearing it! We’re twins. Calm twin, other twin.
-- `POM141` Does yours jingle at night? No? Good. Just me, then.
+- `POM143` You’re wearing it! We’re twins. Calm twin, other twin.
+- `POM144` Does yours jingle at night? No? Good. Just me, then.
 - _trick:_
-- `POM142` You did that on command? Careful. That’s how you get booked for evenings.
-- `POM143` That trick was perfect. I clapped. Quietly. In case.
+- `POM145` You did that on command? Careful. That’s how you get booked for evenings.
+- `POM146` That trick was perfect. I clapped. Quietly. In case.
 - _cup:_
-- `POM144` People watched you and you didn’t faint? Teach me.
-- `POM145` You won! I knew it! I worried the entire time!
+- `POM147` People watched you and you didn’t faint? Teach me.
+- `POM148` You won! I knew it! I worried the entire time!
 - _dirty:_
-- `POM146` Is that mud? Is it good mud? Is it… moving?
-- `POM147` You’re a bit muddy. It’s okay. I’m a bit everything.
+- `POM149` Is that mud? Is it good mud? Is it… moving?
+- `POM150` You’re a bit muddy. It’s okay. I’m a bit everything.
 
 ### Teaches her a trick (show, she gets it wrong, she can do it)
 - _show:_
-- `POM148` I can teach you how to breathe. Apparently there’s a wrong way. Guess who found it.
-- `POM149` In… and out. It works even when nothing else does.
+- `POM151` I can teach you how to breathe. Apparently there’s a wrong way. Guess who found it.
+- `POM152` In… and out. It works even when nothing else does.
 - _oops:_
-- `POM150` That’s okay! I hiccup too. Mostly at doors.
+- `POM153` That’s okay! I hiccup too. Mostly at doors.
 - _done:_
-- `POM151` [happy] You got it. …Hang on, I’ve been holding my breath the entire time.
+- `POM154` [happy] You got it. …Hang on, I’ve been holding my breath the entire time.
 
 ### Sees her do a trick (mine = the one they taught; others = by trick)
 - _mine:_
-- `POM152` Oh! We’re breathing! Okay. In… and… yes.
+- `POM155` Oh! We’re breathing! Okay. In… and… yes.
 - _others:_
 - _innocent:_
-- `POM153` I believe you. Should I not believe you?
+- `POM156` I believe you. Should I not believe you?
 - _puppet:_
-- `POM154` Um. Please don’t creak. Please.
+- `POM157` Um. Please don’t creak. Please.
 - _untouchable:_
-- `POM155` I wish I could do that. Every day.
+- `POM158` I wish I could do that. Every day.
 - _any:_
-- `POM156` Yay! …Sorry. That was loud. Yay.
+- `POM159` Yay! …Sorry. That was loud. Yay.
 
 ### She finds a keepsake of theirs: Drawing of a door
 - 🔒 name: Drawing of a door
 - 🔒 smell: Crayons! And worry.
 - _line:_
-- `POM157` I drew an exit. It doesn’t open. I check it, um, daily.
+- `POM160` I drew an exit. It doesn’t open. I check it, um, daily.
 
 ## A visit at Lara’s house
 
 ### At the door _(room: lounge)_
-- `POM158` It’s Pomni. Is this a bad time? You can say yes. I’m trying to get that to catch on.
-- `POM159` Okay! That’s fine! Really! I like doors. Bye!
+- `POM161` It’s Pomni. Is this a bad time? You can say yes. I’m trying to get that to catch on.
+- `POM162` Okay! That’s fine! Really! I like doors. Bye!
 
 ### Visit 1 (pomni_sit)
 - _hello:_
-- `POM160` **Pomni:** Your house has a door that works. Amazing.
-- `POM161` **Pomni:** Um… can we just sit? Next to each other? Quietly?
+- `POM163` **Pomni:** Your house has a door that works. Amazing.
+- `POM164` **Pomni:** Um… can we just sit? Next to each other? Quietly?
 - _(Lara: happy, “Sit with me!”)_
 - _join:_
 - _(Lara: settle)_
 - _idle:_
-- `POM162` Nothing’s spinning. Is that normal? Is this what normal is?
-- `POM163` Your ceiling stays where it is. I keep checking.
-- `POM164` I counted your exits. Two. Both real. I might cry.
+- `POM165` Nothing’s spinning. Is that normal? Is this what normal is?
+- `POM166` Your ceiling stays where it is. I keep checking.
+- `POM167` I counted your exits. Two. Both real. I might cry.
 - _thing:_
 - _taps:_
-- `POM165` **Pomni:** Can I hold the pillow? It’s smiling. It knows something.
+- `POM168` **Pomni:** Can I hold the pillow? It’s smiling. It knows something.
 - _(Lara: tilt)_
-- `POM166` **Pomni:** Breathe in, breathe out. The pillow’s better at it.
+- `POM169` **Pomni:** Breathe in, breathe out. The pillow’s better at it.
 - _(Lara: yawn)_
-- `POM167` **Pomni:** You yawned. Now I… oh no. Aaah. That’s nice.
+- `POM170` **Pomni:** You yawned. Now I… oh no. Aaah. That’s nice.
 - _(Lara: settle)_
-- `POM168` **Pomni:** She’s lying on my foot. I live here now.
+- `POM171` **Pomni:** She’s lying on my foot. I live here now.
 - _(Lara: pet)_
 - _bye:_
-- `POM169` **Pomni:** A whole hour without screaming. If anyone asks what we did, say nothing. I want to watch them try to process that.
+- `POM172` **Pomni:** A whole hour without screaming. If anyone asks what we did, say nothing. I want to watch them try to process that.
 - _(Lara: wave)_
-- `POM170` **Diary:** Pomni came to sit down. That was the whole plan. It worked.
+- `POM173` **Diary:** Pomni came to sit down. That was the whole plan. It worked.
 
 ### Visit 2 (pomni_ball)
 - _hello:_
-- `POM171` **Pomni:** It followed me here. The ball. Don’t make eye contact.
+- `POM174` **Pomni:** It followed me here. The ball. Don’t make eye contact.
 - _(Lara: tilt, “It’s just a ball!”)_
-- `POM172` **Pomni:** That’s what it wants you to think!
+- `POM175` **Pomni:** That’s what it wants you to think!
 - _join:_
 - _(Lara: bow)_
 - _(Lara: look)_
 - _idle:_
-- `POM173` It rolled. Did it roll? The floor’s flat. Oh no.
-- `POM174` Okay. It’s round. Round things are fine. Usually.
-- `POM175` I drop nine a day. One was bound to come back.
+- `POM176` It rolled. Did it roll? The floor’s flat. Oh no.
+- `POM177` Okay. It’s round. Round things are fine. Usually.
+- `POM178` I drop nine a day. One was bound to come back.
 - _thing:_
 - _taps:_
-- `POM176` **Pomni:** It moved! I knew it! I hate being right!
+- `POM179` **Pomni:** It moved! I knew it! I hate being right!
 - _(Lara: bow)_
 - _(Lara: pounce, “Grrr!”)_
-- `POM177` **Pomni:** You bit it? You’re so brave. I’m so sweaty.
+- `POM180` **Pomni:** You bit it? You’re so brave. I’m so sweaty.
 - _(Lara: surprised)_
-- `POM178` **Pomni:** Okay, ball. I’m sorry I screamed. You’re sorry you followed me home. That second part’s important.
+- `POM181` **Pomni:** Okay, ball. I’m sorry I screamed. You’re sorry you followed me home. That second part’s important.
 - _(Lara: laugh)_
 - _(Lara: happy)_
 - _bye:_
-- `POM179` **Pomni:** I’m taking it home. We talked. Well, I talked.
+- `POM182` **Pomni:** I’m taking it home. We talked. Well, I talked.
 - _(Lara: wave)_
-- `POM180` **Diary:** A juggling ball followed Pomni into the lounge. They made up.
+- `POM183` **Diary:** A juggling ball followed Pomni into the lounge. They made up.
 
 ### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
-- `POM181` He’s so calm. If I sit next to him, I’m calm.
-- `POM182` He doesn’t blink much. Weirdly, that helps.
-- `POM183` Is he okay? He looks how I feel. But peaceful.
+- `POM184` He’s so calm. If I sit next to him, I’m calm.
+- `POM185` He doesn’t blink much. Weirdly, that helps.
+- `POM186` Is he okay? He looks how I feel. But peaceful.
 
 ### Odin begs from them
 - 🔒 he gets something
-- `POM184` Oh no. He’s sad. Is it me? Here! Take it!
+- `POM187` Oh no. He’s sad. Is it me? Here! Take it!
 
 ## At Lara’s work
 
 ### Customer in the bakery (order, right, wrong, a joke; small bubble)
 - _order:_
-- `POM185` Um, that one. No! Wait. The simple one. Sorry!
-- `POM186` Okay. It’s bread. Bread is safe. This one, please.
+- `POM188` Um, that one. No! Wait. The simple one. Sorry!
+- `POM189` Okay. It’s bread. Bread is safe. This one, please.
 - _happy:_
-- `POM187` It’s just normal bread! I could cry! I might!
-- `POM188` It’s exactly what I ordered. I had a whole argument ready.
+- `POM190` It’s just normal bread! I could cry! I might!
+- `POM191` It’s exactly what I ordered. I had a whole argument ready.
 - _wrong:_
-- `POM189` Is this a trick? Lara, is this part of it?!
-- `POM190` That’s not mine. I know because I rehearsed the order in line.
+- `POM192` Is this a trick? Lara, is this part of it?!
+- `POM193` That’s not mine. I know because I rehearsed the order in line.
 - _joke:_
-- `POM191` *checks the door still opens* Okay. Good. Good.
+- `POM194` *checks the door still opens* Okay. Good. Good.
 
 ### Customer in the Noodle Bar (order, right, wrong, a joke; small bubble)
 - _order:_
-- `POM192` Um. Dinner. Dinner is normal. This one, please?
-- `POM193` This one! I worked a till once. I’m so sorry.
+- `POM195` Um. Dinner. Dinner is normal. This one, please?
+- `POM196` This one! I worked a till once. I’m so sorry.
 - _happy:_
-- `POM194` It’s warm and nothing jumped out! Thank you, Lara!
-- `POM195` Okay. Okay! That’s the nicest dinner I’ve ever held.
+- `POM197` It’s warm and nothing jumped out! Thank you, Lara!
+- `POM198` Okay. Okay! That’s the nicest dinner I’ve ever held.
 - _wrong:_
-- `POM196` Oh *HONK*, is it moving?! …That was my mouth. That noise came out of my mouth.
-- `POM197` Wrong order. I’ve worked a till. I’m blaming the till.
+- `POM199` Oh *HONK*, is it moving?! …That was my mouth. That noise came out of my mouth.
+- `POM200` Wrong order. I’ve worked a till. I’m blaming the till.
 - _joke:_
-- `POM198` *counts the exits, then the noodles* Fine. We’re fine.
+- `POM201` *counts the exits, then the noodles* Fine. We’re fine.
 
 ### As a customer they change their mind or make trouble (small bubble)
-- `POM199` No, wait! Too much. The smaller one. Sorry!
-- `POM200` Oh *boing*, that’s a lot! Simpler! …Please tell me you didn’t hear that.
+- `POM202` No, wait! Too much. The smaller one. Sorry!
+- `POM203` Oh *boing*, that’s a lot! Simpler! …Please tell me you didn’t hear that.
 
 ## Card battles (short: the game goes on)
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `POM201` We’re fighting? On purpose? Okay. Okay okay okay.
-- `POM202` Can we get this over with before I start caring who wins?
-- `POM203` I practised being scary. Grr. Was that too much?
+- `POM204` We’re fighting? On purpose? Okay. Okay okay okay.
+- `POM205` Can we get this over with before I start caring who wins?
+- `POM206` I practised being scary. Grr. Was that too much?
 - _hit:_
-- `POM204` I’m so sorry! …Wait, that was amazing.
-- `POM205` Did I do that? I did that!
-- `POM206` Take that! Um. If you want it.
-- `POM207` Oh no, I’m good at this. Oh no.
+- `POM207` I’m so sorry! …Wait, that was amazing.
+- `POM208` Did I do that? I did that!
+- `POM209` Take that! Um. If you want it.
+- `POM210` Oh no, I’m good at this. Oh no.
 - _ko:_
-- `POM208` Are they okay?! They’re okay. I win that bit!
-- `POM209` Sorry! Reflex. I meant to hit them.
-- `POM210` They fell over. I think I’m the villain.
-- `POM211` One down! Why does that feel great?
+- `POM211` Are they okay?! They’re okay. I win that bit!
+- `POM212` Sorry! Reflex. I meant to hit them.
+- `POM213` They fell over. I think I’m the villain.
+- `POM214` One down! Why does that feel great?
 - _ouch:_
-- `POM212` Aah! Why is everything always at my face?
-- `POM213` Oh my god, the fluffy one has teeth!
-- `POM214` This is fine. This is fine, right? Right?
-- `POM215` Ow! I knew it. I knew sitting was safer.
+- `POM215` Aah! Why is everything always at my face?
+- `POM216` Oh my god, the fluffy one has teeth!
+- `POM217` This is fine. This is fine, right? Right?
+- `POM218` Ow! I knew it. I knew sitting was safer.
 - _lost:_
-- `POM216` No! Not that one! That one had feelings!
-- `POM217` Wait, you get to leave?! I’ve been doing this all wrong.
-- `POM218` That’s it, I’m panicking. In a fighting way.
-- `POM219` Damn it, damn it, that was my calm one!
+- `POM219` No! Not that one! That one had feelings!
+- `POM220` Wait, you get to leave?! I’ve been doing this all wrong.
+- `POM221` That’s it, I’m panicking. In a fighting way.
+- `POM222` Damn it, damn it, that was my calm one!
 - _low:_
-- `POM220` Where’s the exit? There’s never a damn exit!
-- `POM221` I can hear my own bells shaking.
+- `POM223` Where’s the exit? There’s never a damn exit!
+- `POM224` I can hear my own bells shaking.
 - _ahead:_
-- `POM222` Wait. I’m winning? What do people do when winning?
-- `POM223` You look worried. That’s usually my job!
+- `POM225` Wait. I’m winning? What do people do when winning?
+- `POM226` You look worried. That’s usually my job!
 - _self:_
-- `POM224` I’m going in! Why am I going in?!
-- `POM225` That’s me. Why the hell am I in front?
+- `POM227` I’m going in! Why am I going in?!
+- `POM228` That’s me. Why the hell am I in front?
 - _mirror:_
-- `POM226` Why is there another me? Which one’s me?!
-- `POM227` You brought me to fight me? I do that for free!
+- `POM229` Why is there another me? Which one’s me?!
+- `POM230` You brought me to fight me? I do that for free!
 - _win:_
-- `POM228` I won? I never win. Is this a trick?
-- `POM229` I beat you! I’m awful! I’m… great, actually!
-- `POM230` Yes! Ha! Sorry. Was that gloating? One more: ha!
+- `POM231` I won? I never win. Is this a trick?
+- `POM232` I beat you! I’m awful! I’m… great, actually!
+- `POM233` Yes! Ha! Sorry. Was that gloating? One more: ha!
 - _lose:_
-- `POM231` I lost. Good. Familiar. I know how this goes.
-- `POM232` You were terrifying. Really. Your ears did nothing to help.
-- `POM233` Okay, but I only screamed twice. Personal best!
+- `POM234` I lost. Good. Familiar. I know how this goes.
+- `POM235` You were terrifying. Really. Your ears did nothing to help.
+- `POM236` Okay, but I only screamed twice. Personal best!
 
 ### Their own rule
 - 🔒 the rule: Everybody draws 2 cards a turn, but can hold only 4.
-- `POM234` Draw two every turn, hold four. Where the hell do the rest go?
+- `POM237` Draw two every turn, hold four. Where the hell do the rest go?
 
 ### Their card is played (32 letters at most)
-- `POM235` Um… is it safe here?
-- `POM236` Okay. Okay. I can do this.
+- `POM238` Um… is it safe here?
+- `POM239` Okay. Okay. I can do this.

@@ -6,8 +6,8 @@ const LEG_MS = 780, HEAD_START = 420;   // one side of the chase; how long he ru
 const wait = (t) => new Promise((r) => setTimeout(r, t));
 
 export const dogSteps = {
-  /** He runs from point to point, Lara right behind him; the last point is where she catches him. */
-  async chase(ms, { chase, path }) {
+  /** He runs from point to point, Lara right behind him; the last point is where she catches him (away: where he is gone, and she stops). */
+  async chase(ms, { chase, path, away }) {
     const sc = ms.room, a = ms.actors[chase], size = a?.getData('size');
     if (!a) return;
     a.setTexture(ms.spriteKey(chase, 'trot'));
@@ -19,7 +19,9 @@ export const dogSteps = {
       await wait(LEG_MS + 20);
       if (!here()) return;
     }
+    if (away) { delete ms.actors[chase]; sc.tweens.add({ targets: a, alpha: 0, duration: 260, onComplete: () => a.destroy() }); }
     await ms.walk({ x: last[0] + side * 150, y: last[1] + 20 }, true);
+    if (away) { ms.plan([{ pose: 'look', ms: 1e9 }]); return; }
     ms.lookAt(chase);
     a.setFlipX(sc.lara.x > a.x);
   },

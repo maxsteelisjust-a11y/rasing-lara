@@ -10,7 +10,7 @@ globalThis.Phaser = { Scene: class {}, Math: {} };   // the cups' rules import t
 const [{ state, freshState, replaceState }, { bus }, { clock, DAY }] = await Promise.all(['core/state.js', 'core/bus.js', 'core/clock.js'].map(load));
 const S = {};
 for (const f of ['friends', 'meetings', 'places', 'skills', 'cups', 'bakery', 'noodleBar', 'dig', 'packs', 'prizes', 'battles', 'bowShop', 'curio', 'needs', 'wallet', 'groupEvents', 'visits', 'bigScenes', 'crossover', 'puppetShows', 'bloopers', 'acts',
-  'careDays', 'circusStory', 'ticket', 'cardCup', 'seasons', 'fridge', 'whereabouts', 'cards', 'cardPages', 'scents', 'guests']) S[f] = (await load(`systems/${f}.js`))[f];
+  'careDays', 'circusStory', 'ticket', 'cardCup', 'seasons', 'fridge', 'whereabouts', 'cards', 'cardPages', 'scents', 'guests', 'questBeats']) S[f] = (await load(`systems/${f}.js`))[f];
 const { settle, initBakery } = await load('systems/shiftPay.js');
 const { catchUp } = await load('core/save.js'), { morning } = await load('systems/morning.js');
 const { nextSteps, guide } = await load('systems/nextSteps.js');
@@ -127,6 +127,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
     const had = state.cards.starter;
     for (const f of S.dig.dig('park', spots, roll())) if (f.kind === 'starter') news('starter', 'first dig: the starter cards', true); else if (f.kind === 'card' && f.isNew) news(`card_${f.id}`, 'a new card');
     if (had) news('curio', '', false);
+    for (let b; (b = S.questBeats.owed('park'));) S.questBeats.seen(b.who);   // the little moments of the digging quests
   };
   const follow = () => {
     const now = S.scents.today();

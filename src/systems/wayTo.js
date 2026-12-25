@@ -55,7 +55,7 @@ const WAYS = {
   quest(who) {
     const q = friends.quest(who), st = friends.questState(who), n = q?.need;
     if (!q || st === 'new' || friends.done(who)) return this.friend(who, {});
-    if (st === 'ready') return q.found ? { to: friends.sceneAt(who) } : this.friend(who, {});
+    if (st === 'ready') return !q.found ? this.friend(who, {}) : this.ending(who) || { to: friends.sceneAt(who) };
     if (n.skill) return this.train(n.skill);
     if (n.give) return this.buy(n.give);
     if (n.dig) return this.crack();
@@ -66,11 +66,13 @@ const WAYS = {
     if (n.craft) return curio.has() ? { to: 'town', at: 'shop:curio', ...at } : this.crack();
     return n.serve ? { to: 'bakery', at: 'dock:shift', ...at } : this.shift('bakery');
   },
+  /** The friend whose quest ends in a scene that can play in several places: wherever they are first. */
+  ending(who) { const places = friends.scenePlaces(who); return places.length > 1 || !friends.quest(who).need.visit ? places.map((place) => this.friend(who, { in: place })).filter(Boolean).sort((a, b) => (a.from || 0) - (b.from || 0))[0] : null; },
   /** A shift: at her job's dock button, when it is open and one is left. */
   shift(place) {
     const job = JOBS[place];
     if (!job.hiring()) return place === 'bakery' ? this.meet('pierrot') : this.shift('bakery');
-    if (!job.hired()) return { to: 'town', at: place === 'bakery' ? 'dock:jobs' : 'lantern', from: place === 'bakery' ? 0 : inHours(job.def.hours) };
+    if (!job.hired() && state.place !== place) return { to: 'town', at: place === 'bakery' ? 'dock:jobs' : 'lantern', from: inHours(job.def.hours) };   // the note in town first; whoever is in the shop already starts there
     const why = job.blocked(), [from] = job.def.hours;
     return { to: place, at: 'dock:shift', from: !why || why === 'tired' || why === 'asleep' ? 0 : why === 'shut' ? inHours(job.def.hours) : from + DAY };
   },

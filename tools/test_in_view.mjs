@@ -8,6 +8,8 @@ import { openGame, finishedSave, closeGames } from './game_page.mjs';
 import { ROOMS } from '../src/data/rooms.js';
 import { VISITORS } from '../src/data/visitors.js';
 import { MEETINGS, QUEST_SCENES, ACTORS } from '../src/data/meetings.js';
+import { BEATS, SPOT } from '../src/data/questTwists.js';
+import { allSteps } from '../src/core/sceneSteps.js';
 import { BIG_SCENES } from '../src/data/bigScenes.js';
 import { CROSS_SCENES } from '../src/data/crossScenes.js';
 import { PUPPET_SHOWS } from '../src/data/puppetShows.js';
@@ -29,7 +31,8 @@ const bad = new Set();
 
 // ---- 1. scenes ----
 /** Play the steps on paper; start = where she is when it begins. */
-function scene(name, place, steps, start) {
+function scene(name, place, list, start) {
+  const steps = allSteps(list);
   const room = ROOMS[place], act = {};
   let L = start || [room.home.x, room.home.y];
   const look = (i) => {
@@ -50,6 +53,12 @@ function scene(name, place, steps, start) {
     else if (s.leave || s.bag) delete act[s.leave || s.bag];
     else if (s.walk) L = s.walk;
     else if (s.hop) L = s.hop.at(-1);
+    else if (s.clear) for (const id of Object.keys(act)) delete act[id];
+    else if (s.stride) { act[s.stride].at = [act[s.stride].at[0] + s.dx, act[s.stride].at[1]]; L = [L[0] + s.dx, L[1]]; }
+    else if (s.bait) L = [s.bait.at(-1)[0] - 40, s.bait.at(-1)[1] + 8];
+    else if (s.tiptoe) { for (const [n, p] of s.tiptoe.entries()) { L = p; if (n >= s.grab) delete act[s.thing]; look(`${i}, stop ${n + 1}`); } }
+    else if (s.dash) { L = s.path.at(-1); if (s.stops.length) act[s.lead].at = s.stops.at(-1); }
+    else if (s.mounds) for (const [n, [x, y]] of s.mounds.entries()) for (const side of [-46, 46]) { L = [x + side, y + 10]; look(`${i}, mound ${n + 1}`); }
     else if (s.pull) { L = s.to; act[s.pull].at = [L[0] - 100, L[1] - 6]; }
     else if (s.trail) L = [s.trail.at(-1)[0], s.trail.at(-1)[1] + 6];
     else if (s.chase && act[s.chase]) { const p = s.path.at(-1); act[s.chase].at = p; L = [p[0] + (p[0] > 360 ? -150 : 150), p[1] + 20]; }
@@ -58,7 +67,8 @@ function scene(name, place, steps, start) {
 }
 const under = ([x, y], place) => [x, Math.min(ROOMS[place].floor.bottom, Math.max(ROOMS[place].floor.top, y + 70))];   // she trots to a mark (meetingScene.js walkTo)
 for (const [id, m] of Object.entries(MEETINGS)) { const place = m.trigger.zone || (m.trigger.prop ? 'lounge' : 'park'); scene(`meeting ${id}`, place, m.steps, m.trigger.zone && m.at && !m.auto ? under(m.at, place) : null); }
-for (const [id, m] of Object.entries(QUEST_SCENES)) { const need = VISITORS[m.who].quests.find((q) => q.found === id)?.need || {}; scene(`quest ${id}`, m.place || need.visit || Object.keys(ROOMS).find((z) => ROOMS[z].finds?.[need.find]) || VISITORS[m.who].zone, m.steps); }   // as friends.sceneAt
+for (const [id, m] of Object.entries(QUEST_SCENES)) { const need = VISITORS[m.who].quests.find((q) => q.found === id)?.need || {}; for (const place of m.places || [m.place || need.visit || Object.keys(ROOMS).find((z) => ROOMS[z].finds?.[need.find]) || VISITORS[m.who].zone]) scene(`quest ${id}`, place, m.steps); }   // as friends.scenePlaces
+for (const [id, b] of Object.entries(BEATS)) for (const n of [1, 2]) for (const p of [...ROOMS.park.digs, SPOT]) scene(`moment ${id} ${n} at ${p}`, 'park', b[n](p), [p[0] - 34, p[1] + 4]);
 for (const [id, m] of Object.entries(BIG_SCENES)) { const place = m.place || VISITORS[m.who].zone; scene(`big scene ${id}`, place, m.steps, m.mark && under(m.mark, place)); }
 for (const [id, s] of Object.entries(CROSS_SCENES)) scene(`${id}`, s.place, s.steps);
 for (const s of PUPPET_SHOWS.shows) scene(`puppets ${s.title}`, PUPPET_SHOWS.place, s.steps, under(PUPPET_SHOWS.mark.at, PUPPET_SHOWS.place));

@@ -23,11 +23,17 @@ import { battleButton, battleTaps } from './battlePage.js';
 import { ticket } from '../systems/ticket.js';
 import { RESIDENTS } from '../data/residents.js';
 import { ticketHtml, TICKET_TEXT } from './ticketCard.js';
+import { questBeats } from '../systems/questBeats.js';
+import { scenes } from '../core/scenes.js';
+import { closeSheet } from './sheet.js';
 
 const face = (v, mood) => (v.head && info(`${v.head}_${mood}`) ? `${v.head}_${mood}` : v.portrait);   // dialogue head, else the portrait
 
 /** Their next quest is held back by a scene still to be seen (quest `after`). */
 const waits = (v, f) => { const after = v.quests?.[f.quest]?.after; return !!after && (meetings.isAgain(after) || !meetings.isDone(after)); };
+
+/** ▶ Again: the little scenes of quests that are done, while that friend is where they can play. */
+const again = (id) => { const list = questBeats.again(id); return list.length ? `<p class="again">${list.map((q) => `<button data-again="${q.id}">▶ Again: ${q.title}</button>`).join('')}</p>` : ''; };
 
 /** An 8 or 10 heart scene that is waiting: where, or that today already had one. */
 function bigScene(id) {
@@ -59,10 +65,11 @@ export function friendsPage(el) {
         ${q ? `<p class="quest">${goButton({ quest: id })}📜 <b>${q.title}</b> ${qs === 'new' ? '· talk to get it' : qs === 'ready' ? `· done, ${friends.fits(id) ? 'talk to hand in!' : `hand it in here: ${ROOMS[friends.sceneAt(id)].name}`}` : `· ${q.hint} ${jobHours.waits(id) ? `<b>${jobHours.comes(id)}</b> ` : ''}<small>${friends.questProgress(id)}</small>`}</p>`
           : `<p class="quest">📜 ${waits(v, f) ? meetings.hintFor(id) : friends.held(id) || 'All quests done for now ✨'}</p>`}
         ${presentJob.can(id) ? `<p class="quest">${JOB_TEXT.page}</p>` : ''}
-        ${bigScene(id)}
+        ${bigScene(id)}${again(id)}
         ${battles.blocked(id) ? '' : battleButton(id, '⚔️ Card battle')}
       </div></div>`;
   }).join('')}${circusCard()}${partyCard()}
   <p class="hint">Chats, games, gifts and quests make hearts grow.</p>`;
   battleTaps(el, 'friends');
+  el.querySelectorAll('[data-again]').forEach((b) => b.addEventListener('click', () => { closeSheet(); scenes.room()?.meetings.playAgain(b.dataset.again); }));
 }

@@ -6,6 +6,7 @@ const { state, freshState, replaceState } = await import('../src/core/state.js')
 const { sanitize } = await import('../src/core/saveClean.js');
 const { friends } = await import('../src/systems/friends.js');
 const { bigScenes } = await import('../src/systems/bigScenes.js');
+const { questBeats } = await import('../src/systems/questBeats.js');
 const { bakery } = await import('../src/systems/bakery.js');
 const { settle, initBakery } = await import('../src/systems/shiftPay.js');
 const { curio } = await import('../src/systems/curio.js');
@@ -58,7 +59,7 @@ function shift(hour, { right = true, goose = true } = {}) {
 const DO = {
   skill: (n) => { assert.ok(skills.cap(n.skill) >= n.level, `${n.skill} ${n.level} is within reach without a cup`); while (!skills.meets(n)) { skills.addXp(n.skill, 5); reopen(); } },
   give: (n) => { assert.ok(FOODS[n.give] && FOODS[n.give].kind !== 'treat' && fridge.price(n.give) > 0, `${n.give} is for sale`); fridge.add({ [n.give]: 1 }); },
-  dig: (n) => { for (let i = 0; i < n.dig; i++) { state.stats.digs++; reopen(); } },
+  dig: (n) => { for (let i = 0; i < n.dig; i++) { state.stats.digs++; reopen(); for (let b; (b = questBeats.owed('park'));) { questBeats.seen(b.who); reopen(); } } },   // the friend's little moment at each find
   find: (n) => { for (let i = 0; i < n.count; i++) { friends.pickUp(now, i); friends.pickUp(now, i); reopen(); } },
   visit: (n) => { state.place = n.visit; },
   craft: (n) => { for (const id of Object.keys(CRAFTS).slice(0, n.craft)) { state.clock.minutes = 11 * 60; for (const [f, k] of Object.entries(CRAFTS[id])) state.bag.finds[f] = (state.bag.finds[f] || 0) + k; assert.ok(curio.reshape(id), `${id}: ${curio.why(id)}`); reopen(); } },

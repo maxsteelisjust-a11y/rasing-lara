@@ -81,11 +81,15 @@ export class DigSpots {
       { pose: ok ? 'happy' : 'tilt', ms: 400, call: () => (ok ? this.start() : toast(`${skills.needText(DIG_SPOTS.gate)} · train Dig in the training ring`, 2600, { go: { train: DIG_SPOTS.gate.skill } })) }]);
   }
 
-  start() {
+  async start() {
     if (this.busy || !this.crack) return;
     this.busy = true;
-    digHere(this.room, this.crack, (stars, mound) => {
-      const finds = dig.dig(this.room.place, this.spots, stars);
+    const { room, crack } = this, here = room.still(), ready = await room.meetings.beforeDig(crack);   // somebody may have a word first (data/questTwists.js)
+    if (!here()) return;
+    if (!ready) { this.busy = false; return; }
+    digHere(room, crack, (stars, mound) => {
+      const finds = dig.dig(room.place, this.spots, stars);
+      room.meetings.dugAt = [crack.x, crack.y];
       this.dug(mound);
       bus.emit('finds:show', finds);
     }, () => { this.busy = false; });

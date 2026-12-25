@@ -428,6 +428,15 @@ tests.push(async (boot) => {
   assert.deepEqual([broken.guide.first, broken.guide.fed, broken.guide.lead.walk, broken.guide.lead.sit, broken.guide.lead.dig, broken.guide.lead.pet], [false, false, [2, 3], undefined, undefined, undefined]);
 });
 
+tests.push(async (boot) => {
+  // v64: a moment at each find. Whoever has dug once already has only the second one to come, whoever has dug twice too, and then hands in; Gojo's two finds stay ready.
+  const at = (digs) => ({ met: true, points: 80, quest: 2, questOn: true, questDigs: 10 - digs });
+  const old = await boot({ ...v11, version: 63, stats: { ...v11.stats, digs: 10 }, friends: { smg4: at(0), pomni: at(1), grinch: at(2), jax: { ...at(1), questOn: false }, vox: null } });
+  assert.deepEqual(['smg4', 'pomni', 'grinch', 'jax'].map((w) => old.friends[w].questBeat), [0, 1, 1, 0]);
+  const broken = await boot({ ...v11, version: NOW, friends: { smg4: { ...at(1), questBeat: 'x' }, pomni: { ...at(1), questBeat: -3 } } });
+  for (const w of ['smg4', 'pomni']) assert.ok(broken.friends[w].questBeat === 0, `${w}: ${broken.friends[w].questBeat}`);
+});
+
 const { port, browser } = await startGames(), URL = `http://127.0.0.1:${port}`;
 const errors = [];
 async function worker() {

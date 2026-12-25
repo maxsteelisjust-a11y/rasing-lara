@@ -50,7 +50,7 @@ for (const id of ids) {
 
 // ---- everybody who may want to be served: long enough in town while the bakery is open, and at the hour their own words name ----
 const [opens, shuts] = BAKERY.hours.map((m) => m / 60);
-const SAID = { gojo_secret: [19, 21], mahito_shapes: [10, 12], mahito_cake: [10, 12], vox_friend: [21, 24], smg4_pasta: [9, 11], jax_shift: [12, 16] };   // "between seven and nine tonight", "before noon", "after nine tonight"…
+const SAID = { vox_friend: [21, 24] };   // "after nine tonight"
 for (const id of ids) for (const q of VISITORS[id].quests || []) if (q.need.serve !== undefined || q.need.craft !== undefined) for (const plan of PLANS) {
   const t = TIMETABLES[id][plan], stays = t.map(([h, where], i) => [where, Math.max(h, opens), Math.min(t[i + 1]?.[0] ?? 24, shuts)]).filter(([where]) => where === 'town');
   assert.ok(stays.some(([, a, b]) => b - a >= TOWN_HOURS), `${id}, plan ${plan}: less than ${TOWN_HOURS} hours in town while the bakery is open`);

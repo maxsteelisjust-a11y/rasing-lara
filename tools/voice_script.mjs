@@ -5,6 +5,7 @@
 //   node tools/voice_script.mjs apply <file.md …>    the same, then puts them into src/data, compares all data before and after, and undoes everything if anything but those words changed
 // How the lines are written and handed in: docs/voices/README.md.
 import fs from 'node:fs';
+import { allSteps, spoken } from '../src/core/sceneSteps.js';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -31,8 +32,8 @@ const brief = (v) => JSON.stringify(v, (k, x) => (typeof x === 'function' ? unde
 
 // ---- write the script ------------------------------------------------------------------------------------------------
 async function make() {
-  const [V, M, CF, CS, BS, VI, ST, NO, PR, TR, BA, FR, CM, TF, NL, RG, SC, BU, HS, PG, PU, XS, GE, CI, MO, RL, PJ, AC, CC, DF, OD, FL, TK] = await Promise.all(
-    ['visitors', 'meetings', 'closeFriends', 'closeScenes', 'bigScenes', 'visits', 'strolls', 'notices', 'presents', 'tricks', 'banter', 'friendRules', 'cardMoments', 'townsfolk', 'noodleLines', 'regulars', 'scents', 'burrow', 'homeSpots', 'playGames', 'puppetShows', 'crossScenes', 'groupEvents', 'circusStory', 'circusMoments', 'residentLines', 'presentJob', 'acts', 'cardCup', 'duelFoes', 'odinLines', 'friendLines', 'talks'].map(mod));
+  const [V, M, CF, CS, BS, VI, ST, NO, PR, TR, BA, FR, CM, TF, NL, RG, SC, BU, HS, PG, PU, XS, GE, CI, MO, RL, PJ, AC, CC, DF, OD, FL, TK, QT] = await Promise.all(
+    ['visitors', 'meetings', 'closeFriends', 'closeScenes', 'bigScenes', 'visits', 'strolls', 'notices', 'presents', 'tricks', 'banter', 'friendRules', 'cardMoments', 'townsfolk', 'noodleLines', 'regulars', 'scents', 'burrow', 'homeSpots', 'playGames', 'puppetShows', 'crossScenes', 'groupEvents', 'circusStory', 'circusMoments', 'residentLines', 'presentJob', 'acts', 'cardCup', 'duelFoes', 'odinLines', 'friendLines', 'talks', 'questTwists'].map(mod));
   const index = {}, seen = new Map();
   let out, n, prefix;
   const p = (s = '') => out.push(s);
@@ -82,6 +83,10 @@ async function make() {
     if (s.ask && typeof s.ask === 'object') for (const [w, ls] of Object.entries(s.ask)) list(ls, file, `${here}.ask.${w}`, w, { ...o, name: true });
     for (const k of ['done', 'steps']) if (Array.isArray(s[k])) scene(s[k], file, `${here}.${k}`, o);
     if (Array.isArray(s.pick)) s.pick.forEach((c, j) => { act(`Daddy chooses: “${c.label}”`); scene(c.steps, file, `${here}.pick.${j}.steps`, o); });
+    for (const k of ['early', 'between', 'right', 'wrong', 'caught']) if (s[k]?.lines) { act({ early: 'let go too soon', between: 'on the way', right: 'the right one', wrong: 'the wrong one', caught: 'caught' }[k]); list(s[k].lines, file, `${here}.${k}.lines`, s.by, { ...o, name: true }); }
+    if (Array.isArray(s.either)) s.either.forEach((c, j) => { act(`Daddy taps: ${c.label}`); scene(c.steps, file, `${here}.either.${j}.steps`, o); });
+    if (Array.isArray(s.taps)) s.taps.forEach((x, j) => scene(x, file, `${here}.taps.${j}`, o));
+    if (s.after && typeof s.after === 'object') for (const [k, x] of Object.entries(s.after)) if (Array.isArray(x)) scene(x, file, `${here}.after.${k}`, o);
   });
   const head = (t, o) => { p(); p(`### ${t}${o ? extra(o) : ''}`); };
   const note = (t, file, at) => { const s = Array.isArray(t) ? t[1] : t, a = Array.isArray(t) ? `${at}.1` : at; if (typeof s === 'string') p(literal(file, s) ? `- \`${code(s, file, a, 'diary')}\` **Diary:** ${s}` : `- 🔒 **Diary:** ${s}`); };
@@ -99,7 +104,7 @@ async function make() {
       if (x && (typeof x === 'object' || typeof x === 'string')) { const m = out.length; p(`- _${k}:_`); const len = out.length; rest(x, file, `${at}.${k}`, who, o); if (out.length === len) out.length = m; }
     }
   };
-  const quests = (qs, file, at, f) => qs.forEach((q, i) => { if (!q) return; head(`Quest: ${q.title}`, { gate: q.gate, need: q.need, after: q.after }); p(`- 🔒 hint for Daddy: ${q.hint}`); p(`- 🔒 she gets: ${brief(q.reward)}`); p('- _asks:_'); list(q.ask, file, `${at}.${i}.ask`, f); if (q.nudge) p(`- 🔒 reminder: ${q.nudge}`); if (q.found && CS.CLOSE_SCENES[q.found]) { p(`- _then this scene plays:_`); scene(CS.CLOSE_SCENES[q.found].steps, 'closeScenes', `CLOSE_SCENES.${q.found}.steps`); } p('- _at the end:_'); list(q.done, file, `${at}.${i}.done`, f); });
+  const quests = (qs, file, at, f) => qs.forEach((q, i) => { if (!q) return; head(`Quest: ${q.title}`, { gate: q.gate, need: q.need, after: q.after }); p(`- 🔒 hint for Daddy: ${q.hint}`); p(`- 🔒 she gets: ${brief(q.reward)}`); p('- _asks:_'); list(q.ask, file, `${at}.${i}.ask`, f); if (q.nudge) p(`- 🔒 reminder: ${q.nudge}`); if (QT.BEATS[q.id]) for (const k of [1, 2]) { p(`- _find ${k}, ${QT.BEATS[q.id].before ? 'before she digs' : 'when it is up'}:_`); for (const s of allSteps(QT.BEATS[q.id][k](QT.SPOT))) for (const { who, lines } of spoken(s)) for (const l of lines) p(`- 🔒 **${WHO[who] || who}:** ${l.text ?? l} _(data/questTwists.js)_`); } if (QT.SCENES[q.found]) { p(`- _then this scene plays:_`); scene(QT.SCENES[q.found].steps, 'questTwists', `SCENES.${q.found}.steps`); } if (q.found && CS.CLOSE_SCENES[q.found]) { p(`- _then this scene plays:_`); scene(CS.CLOSE_SCENES[q.found].steps, 'closeScenes', `CLOSE_SCENES.${q.found}.steps`); } p('- _at the end:_'); list(q.done, file, `${at}.${i}.done`, f); });
   /** Their small conversations: the first Chat of a day is one she has not heard. */
   const talksOf = (f) => {
     const mine = Object.entries(TK.TALKS).filter(([, t]) => t.who === f); if (!mine.length) return;

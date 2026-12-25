@@ -8,6 +8,9 @@ import { FLOOR_DEPTH } from './roomProps.js';
 import { dogSteps } from './sceneDogs.js';
 import { circusSteps } from './sceneCircus.js';
 import { gameSteps } from './sceneGames.js';
+import { touchSteps } from './sceneTouch.js';
+import { stoneSteps } from './sceneStones.js';
+import { moodSteps } from './sceneWith.js';
 
 const wait = (t) => new Promise((r) => setTimeout(r, t));
 const FONT = 'Trebuchet MS, sans-serif';
@@ -36,6 +39,9 @@ export const sceneProps = {
   ...dogSteps,
   ...circusSteps,
   ...gameSteps,
+  ...touchSteps,
+  ...stoneSteps,
+  ...moodSteps,
   async post(ms, { post: [x, y] }) {
     const sc = ms.room;
     const img = sc.add.image(x, y, LAMP_POST).setOrigin(0.5, 0.98).setDepth(FLOOR_DEPTH + y).setAlpha(0).setTint(sc.props.tintColor ?? 0xffffff);
@@ -56,7 +62,7 @@ export const sceneProps = {
       .fillTriangle(a.x - x - 9, h / 2 - 2, a.x - x + 9, h / 2 - 2, a.x - x, h / 2 + 12);
     const bubble = sc.add.container(x, y, [bg, text]).setDepth(TOP).setScale(0.4);
     sc.tweens.add({ targets: bubble, scale: 1, duration: 220, ease: 'Back.easeOut' });
-    await wait(t);
+    await ms.rest(t);
     bubble.destroy();
     await wait(150);
   },
@@ -239,7 +245,7 @@ export const sceneProps = {
   },
 
   /** One tap: Daddy gives them the thing (a button on their hand). */
-  offer(ms, { offer, img, tip }) {
+  offer(ms, { offer, img, icon, tip }) {
     const sc = ms.room, a = ms.actors[offer];
     if (!a) return Promise.resolve();
     const hint = document.createElement('p');
@@ -247,7 +253,7 @@ export const sceneProps = {
     hint.textContent = tip;
     const btn = document.createElement('button');
     btn.className = 'pawmark';
-    btn.innerHTML = `<img src="${url(img)}" alt="">`;
+    if (icon) btn.textContent = icon; else btn.innerHTML = `<img src="${url(img)}" alt="">`;
     ms.layer.append(hint, btn);
     let raf;
     const place = () => { const p = sc.screenPoint(handOf(a)); btn.style.left = `${p.x}px`; btn.style.top = `${p.y}px`; raf = requestAnimationFrame(place); };

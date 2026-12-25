@@ -178,24 +178,32 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `GOJ099` Bring me a Treat jar? The fridge Market has them.
 - _at the end:_
 - `GOJ100` A whole jar! You’re officially top of the class.
-- `GOJ101` *munch* Okay, I owe you one. Here!
+- `GOJ101` *munch* Top of a class of one. Still counts. Here, lunch money. I ate the lunch.
 
 ### Quest: Treasure hunters _(need: {dig:2})_
 - 🔒 hint for Daddy: Dig up 2 sparkly cracks in the park, then talk to Gojo.
 - 🔒 she gets: {points:10,toy:plush_gojo}
 - _asks:_
-- `GOJ102` Quick lesson. The ground sparkles, you dig. Easy. Now try noticing what your nose does just before you see the sparkle.
-- `GOJ103` Dig up two sparkly cracks in the park, then come tell me. I’ll be right here. I’m busy being tall.
+- `GOJ102` New lesson, kiddo. The ground sparkles, you dig, everybody claps. Boring. Today the ground lies to you, and so do I.
+- `GOJ103` Two cracks in the park. Follow your nose, not my finger. My finger is very convincing.
+- _find 1, before she digs:_
+- 🔒 **Gojo:** That one. Trust me. I’m the strongest. _(data/questTwists.js)_
+- 🔒 **Gojo:** [surprised] You ignored me. Me! …Good. Do that again. _(data/questTwists.js)_
+- 🔒 **Gojo:** And there we have a beautiful hole with nothing in it. Who told you to listen to me? _(data/questTwists.js)_
+- _find 2, before she digs:_
+- 🔒 **Gojo:** That one. And this time I mean it. Or do I? _(data/questTwists.js)_
+- 🔒 **Gojo:** [happy] I told you the truth and you still checked. THAT was the lesson. _(data/questTwists.js)_
+- 🔒 **Gojo:** I told you the truth and you didn’t believe me. Fair. I wouldn’t either. _(data/questTwists.js)_
 - _at the end:_
-- `GOJ104` Your nose got there first both times. You were waiting for the ground to tell you what you already knew. Stop asking the ground. It’s dirt.
+- `GOJ104` Your nose knew before you did. Both times. You just kept looking at my finger.
 - `GOJ105` Here, a Gojo plush. Squeeze him if you need a second opinion. He agrees with me.
 
 ### Quest: The strongest dessert _(gate: {earned:true} · need: {serve:1,right:true})_
-- 🔒 hint for Daddy: Serve Gojo at the bakery (19:00–21:00), with every one of his extras.
+- 🔒 hint for Daddy: Serve Gojo at the bakery, with every one of his extras.
 - 🔒 she gets: {points:10,recipe:ramen}
 - _asks:_
 - `GOJ106` I’m ordering the strongest dessert known to man.
-- `GOJ107` Serve me at the bakery between seven and nine tonight. Every single extra, kiddo. I want the person behind me to have to sit down.
+- `GOJ107` Serve me at the bakery tonight. Every single extra, kiddo. I want the person behind me to have to sit down.
 - _at the end:_
 - `GOJ108` Every extra. Flawless. Did you see the guy behind me? He had to sit down.
 - `GOJ109` You get my ramen recipe. The first step is to finish dessert. I’ll demonstrate.
@@ -242,6 +250,8 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Gojo appears: sit)_
 - `GOJ125` **Gojo:** Being the strongest is great. Ten out of ten.
 - `GOJ126` **Gojo:** [shy] Sometimes I sit down and start telling somebody about my day before I remember how far back I left everybody.
+- _(Lara: settle)_
+- _(🔒 what Daddy must do: Keep your finger on her: she stays)_
 - _(Lara: settle, “♥”)_
 - `GOJ127` **Gojo:** …Five minutes, kiddo. Anyone asks, I’m giving the rest of the world a head start.
 - `GOJ128` **Diary:** Gojo gave the rest of the world a five-minute head start. He and Lara spent it sitting on a bench.
@@ -250,10 +260,10 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Gojo appears: idle)_
 - `GOJ129` **Gojo:** Race you to the arch, kiddo. Fair and square.
 - _(“GO!” )_
-- _(Gojo leaves)_
-- _(Gojo appears: wave)_
+- _(🔒 what Daddy must do: Tap, tap, tap: run!)_
 - `GOJ130` **Gojo:** Teleporting is cardio. Look it up.
 - _(Gojo: idle)_
+- _(🔒 what Daddy must do: Tap, tap, tap: faster!)_
 - _(Gojo: celebrate)_
 - _(Lara: happy, “Woof!”)_
 - `GOJ131` **Gojo:** [surprised] You nearly had me on the inside while I was waving. Who taught you to do that?

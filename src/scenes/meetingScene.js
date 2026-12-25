@@ -5,6 +5,7 @@
 // Afterwards the visitor is unlocked (systems/meetings.js). A quest's `found` scene plays the same way and ends in the hand-in; so do the 8 and 10 heart scenes, movie night, the picnic and the circus's own story.
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
+import { allSteps } from '../core/sceneSteps.js';
 import { meetings } from '../systems/meetings.js';
 import { friends } from '../systems/friends.js';
 import { MEETINGS, ACTORS, QUEST_SCENES } from '../data/meetings.js';
@@ -18,7 +19,6 @@ import { standScale, besideGap } from './figures.js';
 import { openPanel, closePanel, panelOpen, say } from '../ui/dialogue.js';
 import { handIn, heartScenes, partyScenes } from '../ui/visitorTalk.js';
 import { addNote } from '../ui/notes.js';
-import { cosy } from '../systems/cosy.js';
 import { puppetShows } from '../systems/puppetShows.js';
 import { PUPPET_SHOWS } from '../data/puppetShows.js';
 import { bigScenes } from '../systems/bigScenes.js';
@@ -28,8 +28,11 @@ import { CROSS } from '../data/crossScenes.js';
 import { whereabouts } from '../systems/whereabouts.js';
 import { groupEvents } from '../systems/groupEvents.js';
 import { GROUP_EVENTS, EVENT_TEXT } from '../data/groupEvents.js';
-import { sceneProps, resting, tinted, LAMP_POST } from './sceneProps.js';
+import { LAMP_POST } from './sceneProps.js';
+import { playStep } from './sceneStep.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
+import { questBeats } from '../systems/questBeats.js';
+import { SPOT } from '../data/questTwists.js';
 import { jobMarks } from './presentJobScenes.js';
 import { toast, news } from '../ui/toast.js';
 
@@ -37,6 +40,7 @@ const CHECK_MS = 3000;
 const AUTO_MS = 1300;       // an `auto` meeting starts once she has walked in
 const SHOW = 'puppets', STORY = 'circus_story';       // the marks and the running names of a puppet story and of the circus's own story
 const HOLD = { meeting: true };
+const PAUSE = 40000;        // a friend's moment that is owed comes no sooner than this after the last scene
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class MeetingScenes {
@@ -45,10 +49,13 @@ export class MeetingScenes {
     this.marks = {};          // meeting id → "!" text
     this.actors = {};
     this.running = null;
+    this.dugAt = null;          // the crack she has just dug up, until its find card is gone
+    this.calmFrom = 0;
     this.autoSet = new Set();   // `auto` meetings already timed to start in this room
     this.timer = room.time.addEvent({ delay: CHECK_MS, loop: true, callback: () => { this.sync(); this.arrived(); } });
     const offs = [
       bus.on('prop:tv', () => { const id = meetings.forProp('tv', room.place); if (id) this.run(id); else room.cosy.daddy('tv'); }),
+      bus.on('finds:done', () => { const p = this.dugAt; this.dugAt = null; if (p) this.playBeat(p); }),
     ];
     room.events.once('shutdown', () => { offs.forEach((off) => off()); this.layer?.remove(); closePanel(); if (this.running) whereabouts.comeOver(null); });
     room.time.delayedCall(AUTO_MS, () => this.arrived());
@@ -62,7 +69,7 @@ export class MeetingScenes {
   arrived() {
     if (this.room.leaving || this.taken()) return;
     const who = friends.visiting(this.room.place);
-    if (who) this.playQuest(who); else this.playCross();
+    if (who) this.playQuest(who); else if (!this.dugAt && !this.running && !this.room.digs?.busy && questBeats.owed(this.room.place)) this.playBeat(SPOT); else this.playCross();
   }
 
   /** "!" over each meeting due in this zone, a mask over the Stage while Pierrot has a new puppet story, a get-together's own picture, the Present Job. */
@@ -113,7 +120,7 @@ export class MeetingScenes {
   }
 
   imagesOf(m) {
-    const keys = [], steps = m.steps.flatMap((s) => [s, ...(s.pick || []).flatMap((p) => p.steps)]);   // also of the ways Daddy may choose
+    const keys = [], steps = allSteps(m.steps);   // also of the ways Daddy may choose, and of what comes of a tap
     for (const s of steps) {   // a person's standing picture (it gives the scale) and the ones this scene shows
       const who = s.actor || s.sprite?.actor, v = personOf(who);
       if (v) keys.push(v.sprites.idle, this.spriteKey(who, s.actor ? s.sprite : s.sprite.name), v.portrait);
@@ -121,6 +128,7 @@ export class MeetingScenes {
     }
     for (const s of steps) if (s.actor && ACTORS[s.actor]) keys.push(...Object.values(ACTORS[s.actor].sprites));
     for (const s of steps) { const pic = s.toss || s.lay || s.don || s.img || s.held || s.give || s.poster; if (pic) keys.push(pic); }
+    for (const s of steps) { for (const w of s.with || []) if (w.img) keys.push(w.img); if (s.mounds) keys.push(ACTORS.heap.sprites.idle); }
     for (const s of steps) { if (s.fx) keys.push(`fx/${s.fx}`); if (s.item || s.carry) keys.push(QUEST_ITEMS[s.item || s.carry].img); if (s.papers) keys.push(QUEST_ITEMS.flyer.img); if (s.post) keys.push(LAMP_POST); if (s.puppets) keys.push(...s.puppets); }
     return keys;
   }
@@ -149,6 +157,32 @@ export class MeetingScenes {
       this.openFor(who);
       await handIn(who, () => this.clearLayer());   // a card reveal needs the screen to itself
     });
+  }
+
+  /** Whoever has a word with her before she digs (Gojo's three mounds). True = now she may dig. */
+  async beforeDig(crack) {
+    const b = questBeats.before(this.room.place);
+    if (!b) return true;
+    if (this.running) return false;
+    let ready = false;
+    crack.setVisible(false);
+    await this.stage(b.key, { who: b.who, steps: b.steps([crack.x, crack.y]), over: b.cast }, () => { ready = true; });
+    if (crack.active) crack.setVisible(true);
+    return ready;
+  }
+
+  /** The moment a friend has at a find, at the crack p; never right after another scene: then it waits its turn. */
+  async playBeat(p) {
+    const b = questBeats.owed(this.room.place), { brain, time } = this.room;
+    if (!b || this.running || brain.sleeping || time.now < this.calmFrom || this.taken()) return;
+    await this.stage(b.key, { who: b.who, steps: b.steps(p), over: b.cast }, () => questBeats.seen(b.who));
+  }
+
+  /** ▶ Again (the friend's page): a finished quest's scene once more, for fun. */
+  async playAgain(quest) {
+    const s = questBeats.whole(quest);
+    if (this.running || this.room.brain.sleeping) return;
+    await this.stage(`again ${quest}`, { who: s.who, steps: s.steps, over: s.cast }, () => {});
   }
 
   /** A friend's 8 or 10 heart scene (data/bigScenes.js): a tap on them, or on the 💗 where they wait. */
@@ -231,6 +265,13 @@ export class MeetingScenes {
 
   clearLayer() { this.layer?.remove(); this.layer = null; }
 
+  /** A moment to look; a tap skips it. */
+  rest(t) {
+    const { layer } = this;
+    if (!layer) return wait(t);
+    return new Promise((r) => { const done = () => { clearTimeout(end); layer.removeEventListener('pointerdown', done); r(); }, end = setTimeout(done, t); layer.addEventListener('pointerdown', done); });
+  }
+
   /** The dialogue panel for a visitor, placed so it does not hide them. */
   openFor(who) {
     const v = personOf(who), a = this.actors[who], hearts = VISITORS[who] ? { hearts: friends.hearts(who), max: FRIENDSHIP.max } : { max: 0 };   // the two of the circus have none to count
@@ -268,6 +309,7 @@ export class MeetingScenes {
       this.actors = {};
       if (sc.brain.busyWith(HOLD)) sc.brain.setPlan([{ pose: 'happy', ms: 700 }, { pose: 'idle', ms: 2000 }]);
       this.running = null;
+      this.calmFrom = sc.time.now + PAUSE;
       whereabouts.comeOver(null);
       Object.values(this.marks).forEach((t) => t.setVisible(true));
       sc.visitors?.hush(false);
@@ -293,75 +335,7 @@ export class MeetingScenes {
   }
   sizeOf(actor, s) { return s.size ?? (personOf(actor) || ACTORS[actor])?.size ?? 1; }
 
-  async step(s, scene) {
-    const sc = this.room, L = sc.lara;
-    const act = Object.keys(sceneProps).find((k) => k in s);
-    if (act) {
-      await sceneProps[act](this, s, scene);
-    } else if (s.actor) {
-      const [x, y] = s.at === 'beside' ? this.besideLara(s.actor, this.sizeOf(s.actor, s)) : s.at, img = sc.add.image(x, y - (s.air || 0), this.spriteKey(s.actor, s.sprite)).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + y).setAlpha(0);
-      img.setScale(this.scaleOf(s.actor, this.sizeOf(s.actor, s), y)).setTint(tinted(sc, s.tint));
-      img.setData({ size: this.sizeOf(s.actor, s), kind: s.actor }).setFlipX(!!s.flip);
-      this.actors[s.as || s.actor] = img;
-      if (s.fx) sc.fx(s.fx, { x, y: y - img.displayHeight * 0.5 }, 1.4);
-      sc.tweens.add({ targets: img, alpha: 1, duration: 500 });
-      resting(sc, img, s);
-      await wait(s.quick ? 170 : 550);
-    } else if (s.sprite) {
-      const a = this.actors[s.sprite.actor];
-      if (a) { a.setTexture(this.spriteKey(s.sprite.actor, s.sprite.name)); a.setScale(this.scaleOf(s.sprite.actor, a.getData('size'), a.y)); }
-      await wait(s.quick ? 60 : 300);
-    } else if (s.move) {
-      const a = this.actors[s.move];
-      if (!a) return;
-      const [x, y] = s.to, size = a.getData('size'), ms = s.ms ?? 900;
-      a.setFlipX(s.backwards ? x < a.x : x > a.x);
-      sc.tweens.add({ targets: a, x, y, duration: ms, ease: 'Quad.easeIn', onUpdate: () => { a.setDepth(FLOOR_DEPTH + a.y); a.setScale(this.scaleOf(a.getData('kind'), size, a.y)); } });
-      if (!s.go) await wait(ms + 80);
-    } else if (s.leave) {
-      const a = this.actors[s.leave];
-      if (!a) return;
-      delete this.actors[s.leave];
-      if (s.fx) sc.fx(s.fx, { x: a.x, y: a.y - a.displayHeight * 0.5 }, 1.4);
-      if (s.to) a.setFlipX(s.backwards ? s.to[0] < a.x : s.to[0] > a.x);
-      if (s.carry) {   // takes one along, out of spite
-        const item = sc.add.image(a.x, a.y - a.displayHeight * 0.55, QUEST_ITEMS[s.carry].img).setDepth(a.depth + 1).setAngle(20);
-        item.setScale((a.displayHeight * 0.34) / item.width);
-        sc.tweens.add({ targets: item, x: item.x + (s.to[0] - a.x), y: item.y + (s.to[1] - a.y), alpha: 0, duration: 1300, onComplete: () => item.destroy() });
-      }
-      sc.tweens.add({ targets: a, x: s.to?.[0] ?? a.x, y: s.to?.[1] ?? a.y, alpha: 0, duration: s.to ? 1300 : 500, onComplete: () => a.destroy() });
-      await wait(s.to ? 900 : 500);
-    } else if (s.prop) {
-      this.propState(s.prop, s.state);
-      await wait(200);
-    } else if (s.say) {
-      this.openFor(s.say);
-      this.lookAt(s.say);
-      await this.speak(s.say, s.lines, s.mood);
-      closePanel();
-      await wait(220);
-    } else if (s.lara) {
-      sc.brain.setPlan([{ pose: s.lara, ms: 1e9 }], HOLD);
-      if (s.line) L.say(s.line);
-      await wait(s.ms ?? 600);
-    } else if (s.up) {              // up on a painted piece (the sofa) next to whoever sits there
-      const at = cosy.place(sc.place, s.up);
-      await this.walk({ x: at.stand[0], y: at.stand[1] });
-      this.plan([{ pose: 'idle', ms: 1e9 }]);
-      await new Promise((done) => { sc.cosy.hopOn(at, done); setTimeout(done, 1500); });
-    } else if (s.walk) {
-      await this.walk({ x: s.walk[0], y: s.walk[1] }, s.run);
-      this.lookAt(scene.who);
-    } else if ('look' in s) {       // the camera looks up at something high (null = back to Lara)
-      sc.cam.setFocus(s.look && { x: s.look[0], y: s.look[1] });
-      await wait(s.ms ?? 500);
-    } else if (s.fx) {
-      sc.fx(s.fx, s.at === 'lara' ? L : { x: s.at[0], y: s.at[1] }, 1.2);
-      await wait(400);
-    } else if (s.wait) {
-      await wait(s.wait);
-    }
-  }
+  step(s, scene) { return playStep(this, s, scene); }
 
   /** What Lara does until the next step. */
   plan(list) { this.room.brain.setPlan(list, HOLD); }

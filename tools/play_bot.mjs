@@ -3,11 +3,13 @@
 // until Lara is free again · bot.friend(id, [answers]) = talks to a friend · bot.tapThing(name) · bot.go(place) by the Map · bot.follow() = the paw prints here to their end · bot.mini() = one move of a minigame. answers = choice ids to pick when a talk offers them. robot(g, { on: true }) goes on to the next battle where one is offered.
 const SKIP = ['bye', 'later', 'back', 'skip', 'no'];
 
+import { sceneHands } from './scene_hands.mjs';
 export function robot(g, { patience = 90000, on = false } = {}) {
   const { page } = g, mouse = page.mouse, sleep = g.sleep;
   const said = [];                                   // everything a friend said, for a look afterwards
 
   /** What is on top of the room just now ('free' = nothing). */
+  const fingers = {};   // what the scene's little games have it do (scene_hands.mjs)
   const busy = () => g.ev(() => {
     const L = window.__lara, app = document.getElementById('app'), has = (s) => !!app.querySelector(s), room = L.scenes.room();
     if (L.game.scene.isActive('Minigame')) return 'mini';
@@ -216,7 +218,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     note: async () => { if (!await tap('.bk-note .hot')) await tap('.bk-note button'); await sleep(200); },
     dig: async () => { await mouse.click(180, 420); await sleep(60); },
     cup: async () => { await tap('.cupshow:not(.away) .cs-go'); await sleep(300); },
-    async scene() { if (!await tap('.cutscene .pawmark:not([disabled])') && await center('.cutscene .cuetip')) await mouse.click(180, 330); await sleep(130); },
+    async scene() { await sceneHands(g, { mind: fingers }); await sleep(120); },
     moving: () => sleep(120),
   };
 
@@ -227,6 +229,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     for (;;) {
       if (until && await until()) return left;
       const now = await busy().catch(() => 'moving');
+      if (now !== 'scene' && fingers.down) { fingers.down = false; await mouse.up(); }   // the scene's little game is over
       if (now === 'free') { free ||= Date.now(); if (Date.now() - free >= quiet) return left; await sleep(100); continue; }
       free = 0;
       await STEP[now](left);

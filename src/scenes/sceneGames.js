@@ -49,12 +49,13 @@ export const gameSteps = {
       let n = 0;
       const tap = () => {
         n++;
-        ms.plan([{ pose: 'howl', ms: 1e9 }]);
+        ms.plan([{ pose: s.pose || 'howl', ms: 1e9 }]);
         L.say(s.word || 'Woof!');
         L.hop(10);
         navigator.vibrate?.(10);
         if (target) {
           const away = Math.sign(target.x - L.x) || 1;
+          if (s.grow) target.scaleY *= 1 + s.grow;
           if (s.turn !== false) target.setFlipX(away > 0);
           if (s.still) sc.tweens.add({ targets: target, angle: { from: n % 2 ? -5 : 5, to: 0 }, duration: 380, ease: 'Sine.easeOut' });   // keeps time
           else sc.tweens.add({ targets: target, x: target.x + away * 26, y: target.y - 2, duration: 220, ease: 'Quad.easeOut' });

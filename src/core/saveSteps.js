@@ -444,4 +444,10 @@ export const MIGRATIONS = {
     d.version = 63;
     return d;
   },
+  // v63 -> v64: digging quests have a little moment at each find (systems/questBeats.js): whoever has dug already sees the second one only
+  63: (d) => {
+    for (const f of Object.values(d.friends || {})) if (f) f.questBeat = f.questOn && (d.stats?.digs || 0) - (f.questDigs || 0) > 0 ? 1 : 0;
+    d.version = 64;
+    return d;
+  },
 };

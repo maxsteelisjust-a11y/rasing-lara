@@ -21,7 +21,7 @@
 //     { look: [x, y] }            the camera looks up at something high (a roof); { look: null } = back to Lara
 //     { trail: [[x, y], ...], tip, icon }   tiny minigame: tap each mark (icon, default a paw print) in turn, Lara sniffs along the trail
 //     { move: actor, to: [x, y], ms, go }   an actor hops / walks to a spot (go: true = the next step starts at once)
-//     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her; still: true = it stays put; word = what she says, default Woof!)
+//     { bark: n, at: actor, tip, turn }  tiny minigame: tap n times, Lara barks and the actor hops back (turn: false = it keeps facing her; still: true = it stays put; word = what she says, default Woof!; pose = hers, default howl; grow = they sit up taller with each one)
 //     { wait: ms }
 //     { hop: [[x, y], ...], ms }  Lara jumps from point to point (ms each)     { dim: 0..1 }     the lights go down over the room (0 = back up)
 //     { title, sub, img, ms }     a film title card over everything (img = a picture on it)   { lay: picture, at: [x, y], w }  a blanket on the floor (x, y = the middle of its front edge)
@@ -34,16 +34,27 @@
 //     { bag: actor }              a present hops to Lara and is gone     { paper: [lines], button }  a paper note to read and tap away
 //     { post: [x, y] }            a lamp post to walk into
 //     { offer: actor, img, tip } Daddy taps once to give them something
+//   for the fingers (scenes/sceneTouch.js; a tip line each, nobody can lose):
+//     { hold: ms, tip, pose, loose, by, early, min, with, air }   keep a finger down (early = what `by` says when it comes off, then again, shorter; min = may let go after so long; with = scenes/sceneWith.js)
+//     { breaths: n, by, wild, between, tip, out, known, first }   in and out together     { quiet: ms, by, tip }   don't touch
+//     { taps: [[steps], ...], tip, at, icon }   a tap for each little list     { either: [{ icon, label, steps }], tip, at }   one of two     { dash: n, path, lead, stops, tip }   tap to run
+//   with things that lie there (scenes/sceneStones.js):
+//     { rock: name, kind, at }  { eyes: name, up, apart }  { lot: [x, y], w }  { shove: [left, right], at, pushes, tip }   stones, eyes on them, a parking space, into it
+//     { squeeze: name, fx }  { bring: name, by, dx, dy, w }  { stride: actor, dx }  { lie: actor, up }  { stick: '🌸', on }  { spin: n }  { clear: true }   squeezed, carried along, a step together, lies down, on top of it, Lara after her tail, everybody gone
+//     { lamps: n, by }  { dizzy: actor, still }  { cover: who, img }   studio lights still on (0 = only `by`'s screen), sways till it is over, a blanket over somebody (scenes/sceneWith.js)
+//     { mounds: [[x, y] × 3], good, shown, by, tip, dig, right, wrong }   where is it?     { bait: [[x, y], ...], img | icon, string, after, tip }   it jumps away
+//     { tiptoe: [[x, y], ...], by, thing, img, grab, tip, hush, ding, caught }   only while they snore     { blink: name, by, tip, early }   a staring game
 //     { leave, ..., carry: item } takes one along                                      backwards: true           faces away from the way they go
 //   result = { unlock (visitor), acc (an accessory id given with it), from: 'today' | 'tomorrow' (when they start visiting), points (a first heart), coins,
 //     home (a HOMES id: their place, pinned on the Map), quest (true = their first quest starts at once), note (diary line) }.
 // QUEST_SCENES: the little scene a quest plays where it comes true (quest `found`: the last lost thing, or the place to visit), then it is handed in right there.
-//   who = the visitor; an actor's at: 'beside' = next to Lara.
+//   who = the visitor; an actor's at: 'beside' = next to Lara; places = where it can play, when that is more than their usual place.
 // HOMES: each visitor's home zone. zone = the place it is in (null = not built yet: the Map shows it as "soon"),
 //   spot = where Lara arrives when Daddy jumps there from the Map, also = the rooms behind it (whoever is in there counts as there on the Map).
 // ACTORS: scene extras that are not visitors (not in data/visitors.js). size = height next to Lara; sprites face left. A step may add tint (a colour), float (it hangs in the air) or breathe.
 import { JOB_TEXT } from './presentJob.js';
 import { CLOSE_SCENES } from './closeScenes.js';
+import { SCENES } from './questTwists.js';
 
 export const HOMES = {
   gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: 'gojo_academy', spot: [390, 1130] },
@@ -63,6 +74,13 @@ export const ACTORS = {
   duck:  { size: 0.26, sprites: { idle: 'items/toy_duck' } },
   bowl:  { size: 0.4, sprites: { idle: 'items/bowl_water_3' } },   // Jax's prank (data/crossScenes.js)
   bell:  { size: 0.17, sprites: { idle: 'items/hat_bell' } },   // Pomni's lost hat bell
+  hatbowl: { size: 0.4, sprites: { idle: 'items/handmade_hat' } },   // the Grinch's present, before anybody knows what it is (data/bigScenes.js)
+  handbell: { size: 0.3, sprites: { idle: 'items/hat_bell' } },   // the one that must not ring (data/questTwists.js, like the next six)
+  pumpkin: { size: 0.52, sprites: { idle: 'items/food_pumpkin' } },
+  shut_sign: { size: 0.46, sprites: { idle: 'items/plaque_closed' } },
+  open_sign: { size: 0.46, sprites: { idle: 'items/plaque_open' } },
+  shiny: { size: 0.24, sprites: { idle: 'items/forage_moonstone' } },
+  heap:  { size: 0.32, sprites: { idle: 'items/soil_mound' } },
   popcorn: { size: 0.34, sprites: { idle: 'items/popcorn_bowl' } },
   hurdle: { size: 0.72, sprites: { idle: 'furniture/train_hurdle' } },
   cones: { size: 0.42, sprites: { idle: 'furniture/train_cones' } },
@@ -71,6 +89,7 @@ export const ACTORS = {
 
 export const QUEST_SCENES = {
   ...CLOSE_SCENES,
+  ...SCENES,
   pierrot_count: {
     who: 'pierrot',
     steps: [

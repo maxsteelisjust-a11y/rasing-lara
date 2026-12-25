@@ -193,7 +193,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `PIE075` *counts your paws too. Four. Such relief.* 🐾 ♥
 
 ### Quest: A table for one _(gate: {hired:true} · need: {serve:1,order:[tart,berry],right:true})_
-- 🔒 hint for Daddy: Serve Pierrot a Berry Tart at the bakery (he comes 8:00–12:00).
+- 🔒 hint for Daddy: Serve Pierrot a Berry Tart at the bakery.
 - 🔒 she gets: {points:10,coins:25,food:treat_pierrot}
 - _asks:_
 - `PIE076` *sets a tiny table with one chair, looks at you* 🍽️ ♥
@@ -282,6 +282,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `PIE097w` **Pierrot:** (alone with Lara, he says instead) …Is it too much?
 - _(Lara: sniff)_
 - _(Lara: paw, “🍃”)_
+- _(🔒 what Daddy must do: Tap: put the leaf into the box)_
 - _(Pierrot: surprised)_
 - _(Pierrot shows 📦 💦 ❗)_
 - _(Pierrot: liked)_
@@ -297,6 +298,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `PIE099` **Pierrot:** *one hand on his heart* ♥
 - `PIE099w` **Pierrot:** (alone with Lara, he says instead) I am glad it is you.
 - _(Lara: tilt)_
+- _(🔒 what Daddy must do: Don’t tap. He isn’t finished.)_
 - `PIE100` **Pierrot:** *shows nine fingers, then the way outside. Does not let go of the curtain* 9️⃣ 🎭
 - `PIE100w` **Pierrot:** (alone with Lara, he says instead) …I practised that. For nine days. Go and play now, little star. I will count.
 - _(Pierrot: wave)_

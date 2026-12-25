@@ -158,7 +158,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Gojo leaves)_
 - `TOG059` **Diary:** Jax and Mahito pranked Gojo. The water changed its mind and picked Pomni. Lara still got a paw on Gojo’s shoe.
 
-### One bow _(hours: [12,18] · place: circus_stage)_
+### One bow _(hours: [8,13] · place: circus_stage)_
 - _(Vox appears: glitch)_
 - _(Vox: talk)_
 - `TOG060` **Vox:** [happy] An empty stage! How sad for it. I’ve arrived.

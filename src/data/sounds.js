@@ -72,6 +72,9 @@ export const WHEN = [
   { on: 'find:shown', is: ['starter', 'packEnd'], play: 'card' },
   { on: 'duel:step', is: ['play', 'draw', 'swap', 'steal', 'back', 'shuffle'], play: 'card' },
   // ---- minigames, cooking and bathing
+  { on: 'scene:touch', is: 'tap', play: 'tap' },                      // something for the fingers in a scene (scenes/sceneTouch.js)
+  { on: 'scene:touch', is: 'good', play: 'perfect', vol: 0.7 },
+  { on: 'scene:touch', is: 'oops', play: 'miss' },
   { on: 'minigame:hit', is: 'perfect', play: 'perfect' },
   { on: 'minigame:hit', is: ['great', 'good'], play: 'tap' },
   { on: 'minigame:hit', is: 'almost', play: 'miss' },

@@ -42,7 +42,7 @@ import { TALKS } from '../data/talks.js';
 import { MOMENTS } from '../data/circusMoments.js';
 import { NOTES } from '../data/residentLines.js';
 
-const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDay: 0, questN: 0, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0 };
+const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDay: 0, questN: 0, questDigs: 0, questBeat: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0 };
 
 export const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
@@ -66,6 +66,7 @@ export function sanitize() {
     for (const [k, v] of Object.entries(FRIEND_DEFAULTS)) if (typeof f[k] !== typeof v) f[k] = v;
     if (!Number.isFinite(f.points) || f.points < 0) f.points = 0;
     if (!Number.isFinite(f.quest) || f.quest < 0) f.quest = 0;
+    if (!Number.isFinite(f.questBeat) || f.questBeat < 0) f.questBeat = 0;
     if (!Array.isArray(f.scenes)) f.scenes = [];
     f.questFound = Array.isArray(f.questFound) ? [...new Set(f.questFound.filter(Number.isInteger))] : [];
     if (!isObj(f.given)) f.given = {};

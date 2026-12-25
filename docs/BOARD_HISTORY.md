@@ -2,6 +2,7 @@
 Everything finished, moved out of `docs/BOARD.md` on 24 Dec 2026. For looking things up only: **nothing here is a task.**
 
 ## Finished, newest first
+- [x] [Claude] DONE 25 Dec 2026. **P4. Quests and big scenes with something to do:** ten quests with their own little scene, fifteen heart scenes with one thing for the fingers, ▶ Again — docs/QUEST_TWISTS.md
 - [x] [Claude] DONE 25 Dec 2026. **P3. The owner’s wishes of 25 Dec 2026, afternoon** — docs/POLISH_PLAN.md: digging without seeds, bakery 8:00 to 24:00, fair battles, five real training games, guidance with Go and 🧭, brush-ups
 - [x] [Claude] DONE 25 Dec 2026. **P2. The new lines are in:** every line of eleven friends, hello, chat and goodbye by hearts, 34 small talks, longer bubbles that stay long enough — docs/PLAYTEST_1.md section 5, docs/voices/README.md
 - [x] [Claude] DONE 25 Dec 2026. **C0. Light for the Blackview Wave 10:** at most 97 MB of pictures (was 386 after all places), the download a third smaller, starts in two thirds of the time — docs/LOG.md

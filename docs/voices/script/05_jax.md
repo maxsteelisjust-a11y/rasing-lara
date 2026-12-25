@@ -141,335 +141,351 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _asks:_
 - `JAX081` Fluffball. I need a chew bone. For a thing. Legal.
 - `JAX082` Get it at the fridge Market. If they ask what happened to the last one, bark. You’re a dog. Use it.
+- _then this scene plays:_
+- _(Jax appears: prank)_
+- `JAX083` **Jax:** Oh look, a bone. Just lying there. Nobody’s holding the other end. Go on, fluffball.
+- _(🔒 what Daddy must do: Tap the bone!)_
+- `JAX084` **Jax:** Ooh. So close.
+- `JAX085` **Jax:** You’re quick. For a pillow.
+- _(bait leaves)_
+- _(line leaves)_
+- _(Jax: surprised)_
+- _(🔒 what Daddy must do: Tap, tap, tap: pull!)_
+- _(“HONK.” )_
+- _(Jax: disliked)_
+- `JAX086` **Jax:** [annoyed] …The string was tied to me. You don’t get to know why.
 - _at the end:_
-- `JAX083` Perfect. I’m tying it to the back of Daddy’s slipper. Let’s see him teach you “stay” now.
-- `JAX084` Here. Plush of me and Pomni. Squeeze her side. Mine’s off duty.
+- `JAX087` Keep it. I’ll get another one and tie it to the back of Daddy’s slipper. Let’s see him teach you “stay” now.
+- `JAX088` Here. Plush of me and Pomni. Squeeze her side. Mine’s off duty.
 
 ### Quest: Employee of the month _(gate: {earned:true} · need: {serve:1,right:true,flawless:true})_
-- 🔒 hint for Daddy: Serve Jax at the bakery (12:00–16:00): right tray, no wrong taps.
+- 🔒 hint for Daddy: Serve Jax at the bakery: right tray, no wrong taps.
 - 🔒 she gets: {points:10,recipe:pizza}
 - _asks:_
-- `JAX085` I’m gonna swap your labels. For science.
-- `JAX086` Serve me at the bakery between noon and four. Right tray, first try, no wrong taps. Go on. I wanna see you read.
+- `JAX089` I’m gonna swap your labels. For science.
+- `JAX090` Serve me at the bakery. Right tray, first try, no wrong taps. Go on. I wanna see you read.
 - _at the end:_
-- `JAX087` First try? Ugh, disgusting. Employee of the month.
-- `JAX088` Pizza recipe. Stole it. Don’t ask from who.
+- `JAX091` First try? Ugh, disgusting. Employee of the month.
+- `JAX092` Pizza recipe. Stole it. Don’t ask from who.
 
 ### Quest: Not a rescue _(gate: {hearts:6,met:pomni} · need: {visit:circus_lantern_lane})_
 - 🔒 hint for Daddy: Look for Pomni in Lantern Lane, on the way to the circus.
 - 🔒 she gets: {points:10,coins:40}
 - _asks:_
-- `JAX089` I took a bell off Pomni’s hat. Tied it to a string. Every time she yelled “Hello?” I rang it a little farther down the road.
-- `JAX090` She’s hiding somewhere in Lantern Lane, on the way to the circus. Go find her, fluffball. She’s stopped answering me.
+- `JAX093` I took a bell off Pomni’s hat. Tied it to a string. Every time she yelled “Hello?” I rang it a little farther down the road.
+- `JAX094` She’s hiding somewhere in Lantern Lane, on the way to the circus. Go find her, fluffball. She’s stopped answering me.
 - _then this scene plays:_
 - _(Pomni appears: shy)_
 - _(Pomni shows 💧 🔔 ❓)_
 - _(Lara: settle, “♥”)_
 - _(Jax appears: idle)_
 - _(bell appears)_
-- `JAX091` **Jax:** Here. I took the string off. Now it only makes noise when you do.
+- `JAX095` **Jax:** Here. I took the string off. Now it only makes noise when you do.
 - _(Pomni: surprised)_
-- `JAX092` **Pomni:** Is that… an apology?
+- `JAX096` **Pomni:** Is that… an apology?
 - _(Jax: sulk)_
-- `JAX093` **Jax:** Hell no. It’s a bell. Idiot.
+- `JAX097` **Jax:** Hell no. It’s a bell. Idiot.
 - _(Pomni: celebrate)_
 - _(Lara: happy, “Woof!”)_
 - _(Jax: shy)_
 - _at the end:_
-- `JAX094` [annoyed] You tell anyone, fluffball, and I glue your bowl shut.
-- `JAX095` [annoyed] …Did she call me an idiot yet? She usually does it twice.
+- `JAX098` [annoyed] You tell anyone, fluffball, and I glue your bowl shut.
+- `JAX099` [annoyed] …Did she call me an idiot yet? She usually does it twice.
 
 ### Quest: Somebody’s crooked hurdle _(gate: {hearts:6,met:pomni} · need: {visit:park})_
 - 🔒 hint for Daddy: Look at the training ring in the park.
 - 🔒 she gets: {points:10,coins:40}
 - _asks:_
-- `JAX096` That hurdle in the park? Crooked. Embarrassing. Not my problem.
-- `JAX097` Go check the training ring in the park. Alone. I’m not doing a damn tour.
+- `JAX100` That hurdle in the park? Crooked. Embarrassing. Not my problem.
+- `JAX101` Go check the training ring in the park. Alone. I’m not doing a damn tour.
 - _then this scene plays:_
 - _(Jax appears: prank)_
 - _(cones appears)_
 - _(Lara: tilt, “?”)_
 - _(Jax: surprised)_
-- `JAX098` **Jax:** Oh, *HONK*. Heh. You’re early. I’m stealing it. Obviously.
+- `JAX102` **Jax:** Oh, *HONK*. Heh. You’re early. I’m stealing it. Obviously.
 - _(Jax: idle)_
-- `JAX099` **Jax:** Yeah, I straightened it. You ever try selling a crooked hurdle?
-- `JAX100` **Jax:** And the grass is softer. Moles. Must’ve been moles.
+- `JAX103` **Jax:** Yeah, I straightened it. You ever try selling a crooked hurdle?
+- `JAX104` **Jax:** And the grass is softer. Moles. Must’ve been moles.
 - _(Lara: happy)_
 - _(Lara: celebrate, “Boing! So soft!”)_
 - _(Jax: shy)_
 - _(Lara: pet, “♥”)_
 - _(Jax: sulk)_
-- `JAX101` **Jax:** Four pillows. Not that I counted. Get off my foot.
+- `JAX105` **Jax:** Four pillows. Not that I counted. Get off my foot.
 - _at the end:_
-- `JAX102` Tell Pomni and I’ll saw it in half. Slowly.
-- `JAX103` [shy] …Land on the soft side, idiot.
+- `JAX106` Tell Pomni and I’ll saw it in half. Slowly.
+- `JAX107` [shy] …Land on the soft side, idiot.
 
 ## Hearts: the friendship
 
 ### 2 hearts
 - 🔒 she gets: nothing
-- `JAX104` Stop sniffing my shoes, fluffball. They’re new.
-- `JAX105` …Fine. Left one. I stepped in something on the way over and I’m not getting down there to check.
+- `JAX108` Stop sniffing my shoes, fluffball. They’re new.
+- `JAX109` …Fine. Left one. I stepped in something on the way over and I’m not getting down there to check.
 
 ### 4 hearts
 - 🔒 she gets: {card:jax}
-- `JAX106` Here. Stole you a card.
-- `JAX107` Yeah, it’s me. Stole it from me, too. You should’ve seen my face.
-- `JAX108` Keep it in your paw and look innocent. I’m about to report a theft.
+- `JAX110` Here. Stole you a card.
+- `JAX111` Yeah, it’s me. Stole it from me, too. You should’ve seen my face.
+- `JAX112` Keep it in your paw and look innocent. I’m about to report a theft.
 
 ### 8 hearts, scene “One minute”
 - _(Jax appears: idle)_
 - _(Lara: pet, “♥”)_
 - _(Jax: surprised)_
-- `JAX109` **Jax:** What are you doing. Stop that. That’s leaning.
+- `JAX113` **Jax:** What are you doing. Stop that. That’s leaning.
 - _(Jax: shy)_
-- `JAX110` **Jax:** …Nobody’s looking. You’ve got one minute.
+- `JAX114` **Jax:** …Nobody’s looking. You’ve got one minute.
+- _(Lara: pet)_
+- _(🔒 what Daddy must do: Keep your finger on her: she leans)_
+- `JAX115` **Jax:** [annoyed] That was four minutes. You owe me three.
 - _(Lara: settle)_
-- `JAX111` **Diary:** Lara leaned on Jax. He froze and gave her one minute. His shadow was twice as long when he finally moved.
+- `JAX116` **Diary:** Lara leaned on Jax. He froze and gave her one minute. His shadow was twice as long when he finally moved.
 
 ### 10 hearts, scene “There. Gross.”
 - _(Jax appears: shy)_
-- `JAX112` **Jax:** Okay. You’re my favourite fluffball. There. Gross.
-- _(Lara: celebrate, “Woof!”)_
+- `JAX117` **Jax:** Okay. You’re my favourite fluffball. There. Gross.
+- _(🔒 what Daddy must do: Tap: she tells the whole circus!)_
 - _(Jax: talk)_
-- `JAX113` **Jax:** Tell anyone and I’ll deny it. And cry. And sue.
+- `JAX118` **Jax:** Tell anyone and I’ll deny it. And cry. And sue.
 - _(Jax: pet)_
 - _(Lara: pet, “♥”)_
 - _(Jax: idle)_
 - _(Jax: wave)_
 - _(Jax leaves)_
-- `JAX114` **Diary:** Jax said it out loud: Lara is his favourite fluffball. He will deny it.
+- `JAX119` **Diary:** Jax said it out loud: Lara is his favourite fluffball. He will deny it.
 
 ### 4 hearts: gives a present (a piece for the house)
-- `JAX115` Got you a crate. Don’t open it. …You opened it. Heh.
-- `JAX116` A carrot on a spring. Peak comedy. You’re welcome, fluffball.
+- `JAX120` Got you a crate. Don’t open it. …You opened it. Heh.
+- `JAX121` A carrot on a spring. Peak comedy. You’re welcome, fluffball.
 
 ### 6 hearts: gives a present (something to wear)
-- `JAX117` Here. Ears. Yours are a disaster, so I brought spares.
-- `JAX118` [annoyed] No, we don’t match. I’m the one people are trying to catch. …Put those on and run left.
+- `JAX122` Here. Ears. Yours are a disaster, so I brought spares.
+- `JAX123` [annoyed] No, we don’t match. I’m the one people are trying to catch. …Put those on and run left.
 
 ## Out and about
 
 ### On a walk (a small bubble, passing by)
-- `JAX119` Walking. The sport of quitters. Heh.
-- `JAX120` Hey, fluffball. Haven’t tripped today? Shame.
-- `JAX121` I buried something here. Dig till you hit somebody else’s problem.
-- `JAX122` Hey, fluffball. Walk on my left. They’re looking for a rabbit.
-- `JAX123` Who brushed you? I got a hedge that could use the work.
-- `JAX124` If anyone asks, that was already broken.
+- `JAX124` Walking. The sport of quitters. Heh.
+- `JAX125` Hey, fluffball. Haven’t tripped today? Shame.
+- `JAX126` I buried something here. Dig till you hit somebody else’s problem.
+- `JAX127` Hey, fluffball. Walk on my left. They’re looking for a rabbit.
+- `JAX128` Who brushed you? I got a hedge that could use the work.
+- `JAX129` If anyone asks, that was already broken.
 
 ### About the training ring (small bubble)
-- `JAX125` I moved one cone. Guess which. Sleep well.
-- `JAX126` Poles. For weaving. Or for blaming on Pomni.
-- `JAX127` Do the tunnel again, fluffball. You looked like a sock.
+- `JAX130` I moved one cone. Guess which. Sleep well.
+- `JAX131` Poles. For weaving. Or for blaming on Pomni.
+- `JAX132` Do the tunnel again, fluffball. You looked like a sock.
 
 ### What they notice about her
 - _placed:_
-- `JAX128` You kept my crate? You’ve got taste. Terrible, but taste.
-- `JAX129` Anyone open my crate yet? Don’t tell me. …Tell me.
+- `JAX133` You kept my crate? You’ve got taste. Terrible, but taste.
+- `JAX134` Anyone open my crate yet? Don’t tell me. …Tell me.
 - _worn:_
-- `JAX130` Nice ears. Who gave you those? Genius, whoever he is.
-- `JAX131` Ugh, you look like me. Lucky you, fluffball.
+- `JAX135` Nice ears. Who gave you those? Genius, whoever he is.
+- `JAX136` Ugh, you look like me. Lucky you, fluffball.
 - _trick:_
-- `JAX132` New trick? Cute. Teach me one that annoys Pomni.
-- `JAX133` Do that again when Daddy’s holding something expensive.
+- `JAX137` New trick? Cute. Teach me one that annoys Pomni.
+- `JAX138` Do that again when Daddy’s holding something expensive.
 - _cup:_
-- `JAX134` You won a cup. Any money in it? No? Damn.
-- `JAX135` I bet on you. With Daddy’s money. He bet against me. With Daddy’s money.
+- `JAX139` You won a cup. Any money in it? No? Damn.
+- `JAX140` I bet on you. With Daddy’s money. He bet against me. With Daddy’s money.
 - _dirty:_
-- `JAX136` Wow. You look like I did something. I didn’t. Respect.
-- `JAX137` You stink. Go roll on the clean half of the sofa.
+- `JAX141` Wow. You look like I did something. I didn’t. Respect.
+- `JAX142` You stink. Go roll on the clean half of the sofa.
 
 ### Teaches her a trick (show, she gets it wrong, she can do it)
 - _show:_
-- `JAX138` Okay, fluffball. Most useful trick there is. Watch my face.
-- `JAX139` See that? Nothing. Pure nothing. A vase could be falling.
+- `JAX143` Okay, fluffball. Most useful trick there is. Watch my face.
+- `JAX144` See that? Nothing. Pure nothing. A vase could be falling.
 - _oops:_
-- `JAX140` No. Never confess. What the hell are they teaching you?
+- `JAX145` No. Never confess. What the hell are they teaching you?
 - _done:_
-- `JAX141` [happy] Perfect. I’d believe you. I’d blame me.
+- `JAX146` [happy] Perfect. I’d believe you. I’d blame me.
 
 ### Sees her do a trick (mine = the one they taught; others = by trick)
 - _mine:_
-- `JAX142` Ha. Nobody taught her that. Nobody. Look at my face.
+- `JAX147` Ha. Nobody taught her that. Nobody. Look at my face.
 - _others:_
 - _breath:_
-- `JAX143` Aw, Pomni’s panic trick. Cute. Heh.
+- `JAX148` Aw, Pomni’s panic trick. Cute. Heh.
 - _star:_
-- `JAX144` Great pose. Shame about the TV who invented it.
+- `JAX149` Great pose. Shame about the TV who invented it.
 - _bow:_
-- `JAX145` Careful, fluffball. Bow that low, somebody pushes.
+- `JAX150` Careful, fluffball. Bow that low, somebody pushes.
 - _any:_
-- `JAX146` Seen better. From the other end of the dog.
+- `JAX151` Seen better. From the other end of the dog.
 
 ### She finds a keepsake of theirs: Daddy’s missing spoon
 - 🔒 name: Daddy’s missing spoon
 - 🔒 smell: Hey! That’s OUR kitchen!
 - _line:_
-- `JAX147` Daddy’s spoon? Never seen it. Those aren’t my teeth marks. Probably.
+- `JAX152` Daddy’s spoon? Never seen it. Those aren’t my teeth marks. Probably.
 
 ## A visit at Lara’s house
 
 ### At the door _(room: bathroom)_
-- `JAX148` Open up, fluffball. It’s the plumber. Obviously it’s me.
-- `JAX149` Ha! Left on the doormat. Respect. Later, fluffball.
+- `JAX153` Open up, fluffball. It’s the plumber. Obviously it’s me.
+- `JAX154` Ha! Left on the doormat. Respect. Later, fluffball.
 
 ### Visit 1 (jax_lid)
 - _hello:_
-- `JAX150` **Jax:** Occupied. Obviously. Go in the garden, fluffball.
+- `JAX155` **Jax:** Occupied. Obviously. Go in the garden, fluffball.
 - _(Lara: howl, “That’s MY seat!”)_
-- `JAX151` **Jax:** Don’t see your name on it. See mine? I just wrote it.
+- `JAX156` **Jax:** Don’t see your name on it. See mine? I just wrote it.
 - _join:_
 - _(Lara: look)_
 - _idle:_
-- `JAX152` Best chair in the house. Don’t tell the sofa.
-- `JAX153` I’m thinking. This is where people do it. Apparently.
-- `JAX154` You’re staring. Take a number, like everybody else.
+- `JAX157` Best chair in the house. Don’t tell the sofa.
+- `JAX158` I’m thinking. This is where people do it. Apparently.
+- `JAX159` You’re staring. Take a number, like everybody else.
 - _thing:_
 - _taps:_
 - _(Lara: sniff)_
-- `JAX155` **Jax:** That’s Gerald. He’s next in line.
+- `JAX160` **Jax:** That’s Gerald. He’s next in line.
 - _(Lara: startled, “It honked!”)_
-- `JAX156` **Jax:** You squeezed him? He was about to tell me something.
+- `JAX161` **Jax:** You squeezed him? He was about to tell me something.
 - _(Lara: surprised)_
-- `JAX157` **Jax:** He says you can cut in front of him. He’s lying. I taught him that.
+- `JAX162` **Jax:** He says you can cut in front of him. He’s lying. I taught him that.
 - _(Lara: happy)_
 - _way:_
 - _line:_
-- `JAX158` Fine! Damn. I’m up, I’m up. It was just getting warm.
+- `JAX163` Fine! Damn. I’m up, I’m up. It was just getting warm.
 - _idle:_
-- `JAX159` You took my seat. Fine. It was yours. Technically.
-- `JAX160` I’m not looking. Nobody’s looking. Gerald, turn around.
+- `JAX164` You took my seat. Fine. It was yours. Technically.
+- `JAX165` I’m not looking. Nobody’s looking. Gerald, turn around.
 - _bye:_
-- `JAX161` **Jax:** Lid’s warm. I’m charging by the hour. You owe me for the last one.
+- `JAX166` **Jax:** Lid’s warm. I’m charging by the hour. You owe me for the last one.
 - _(Lara: bye)_
-- `JAX162` **Diary:** Jax sat on the toilet lid for an hour. He called it thinking.
+- `JAX167` **Diary:** Jax sat on the toilet lid for an hour. He called it thinking.
 
 ### Visit 2 (jax_shampoo)
 - _hello:_
-- `JAX163` **Jax:** I touched nothing. Especially not the shampoo. Don’t check it.
+- `JAX168` **Jax:** I touched nothing. Especially not the shampoo. Don’t check it.
 - _(Lara: tilt, “What did you do?!”)_
-- `JAX164` **Jax:** Me? I’m hurt. Go on. Check it.
+- `JAX169` **Jax:** Me? I’m hurt. Go on. Check it.
 - _join:_
 - _(Lara: look)_
 - _idle:_
-- `JAX165` Why’s everything purple in here? Feels like a family reunion.
-- `JAX166` Go on. Wash. What’s the worst that could happen?
-- `JAX167` I’ve never been this innocent. It’s boring as hell.
+- `JAX170` Why’s everything purple in here? Feels like a family reunion.
+- `JAX171` Go on. Wash. What’s the worst that could happen?
+- `JAX172` I’ve never been this innocent. It’s boring as hell.
 - _thing:_
 - _taps:_
 - _(Lara: sniff)_
-- `JAX168` **Jax:** Ha! It foams! …It’s supposed to do that. Never mind.
+- `JAX173` **Jax:** Ha! It foams! …It’s supposed to do that. Never mind.
 - _(Lara: laugh)_
-- `JAX169` **Jax:** I swapped it. With the same shampoo. Think about it.
+- `JAX174` **Jax:** I swapped it. With the same shampoo. Think about it.
 - _(Lara: tilt, “Huh?”)_
 - _(Lara: shake)_
-- `JAX170` **Jax:** Look at you. Still checking. Heh.
+- `JAX175` **Jax:** Look at you. Still checking. Heh.
 - _(Lara: shy)_
 - _way:_
 - _line:_
-- `JAX171` Nope. Nope. Turning round. I was never here.
+- `JAX176` Nope. Nope. Turning round. I was never here.
 - _idle:_
-- `JAX172` All done? Good. I was humming. Loudly.
-- `JAX173` I heard nothing. You’re welcome, fluffball.
+- `JAX177` All done? Good. I was humming. Loudly.
+- `JAX178` I heard nothing. You’re welcome, fluffball.
 - _bye:_
-- `JAX174` **Jax:** You know what’s in the other bottle? …Later, fluffball.
+- `JAX179` **Jax:** You know what’s in the other bottle? …Later, fluffball.
 - _(Lara: bye)_
-- `JAX175` **Diary:** Jax swapped the shampoo with the same shampoo. He is very proud.
+- `JAX180` **Diary:** Jax swapped the shampoo with the same shampoo. He is very proud.
 
 ### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
-- `JAX176` I had a prank ready. He’s staring. …Fine. No prank.
-- `JAX177` Stop looking at me like that. I didn’t do anything. Yet.
-- `JAX178` He knows. How the hell does he know?
+- `JAX181` I had a prank ready. He’s staring. …Fine. No prank.
+- `JAX182` Stop looking at me like that. I didn’t do anything. Yet.
+- `JAX183` He knows. How the hell does he know?
 
 ### Odin begs from them
 - 🔒 he gets nothing
-- `JAX179` Gimme that face all you want. I ate yours first.
+- `JAX184` Gimme that face all you want. I ate yours first.
 
 ## At Lara’s work
 
 ### Customer in the bakery (order, right, wrong, a joke; small bubble)
 - _order:_
-- `JAX180` This one, fluffball. Don’t screw it up. Or do.
-- `JAX181` I’d like to speak to the dog in charge.
+- `JAX185` This one, fluffball. Don’t screw it up. Or do.
+- `JAX186` I’d like to speak to the dog in charge.
 - _happy:_
-- `JAX182` Huh. Edible. I’m honestly kinda disappointed.
-- `JAX183` Terrible service. Same time tomorrow.
+- `JAX187` Huh. Edible. I’m honestly kinda disappointed.
+- `JAX188` Terrible service. Same time tomorrow.
 - _wrong:_
-- `JAX184` HA! You idiot. I’m getting in the other line to complain about you.
-- `JAX185` Wow. Wrong. You’re my favourite employee.
+- `JAX189` HA! You idiot. I’m getting in the other line to complain about you.
+- `JAX190` Wow. Wrong. You’re my favourite employee.
 - _joke:_
-- `JAX186` *swaps the salt and sugar labels* I saw nothing.
+- `JAX191` *swaps the salt and sugar labels* I saw nothing.
 
 ### Customer in the Noodle Bar (order, right, wrong, a joke; small bubble)
 - _order:_
-- `JAX187` This one, fluffball. Is dog hair extra, or free?
-- `JAX188` I’m a paying customer. Allegedly. That one.
+- `JAX192` This one, fluffball. Is dog hair extra, or free?
+- `JAX193` I’m a paying customer. Allegedly. That one.
 - _happy:_
-- `JAX189` Damn, it’s good. Now I can’t complain. Thanks a lot.
-- `JAX190` Not bad, fluffball. I’ll only prank one table.
+- `JAX194` Damn, it’s good. Now I can’t complain. Thanks a lot.
+- `JAX195` Not bad, fluffball. I’ll only prank one table.
 - _wrong:_
-- `JAX191` HA! Whose dinner is this? Don’t tell them. I’m eating.
-- `JAX192` Wrong one. Chaos with sauce. I love it here.
+- `JAX196` HA! Whose dinner is this? Don’t tell them. I’m eating.
+- `JAX197` Wrong one. Chaos with sauce. I love it here.
 - _joke:_
-- `JAX193` *blows bubbles in the broth, holding eye contact*
+- `JAX198` *blows bubbles in the broth, holding eye contact*
 
 ### As a customer they change their mind or make trouble (small bubble)
-- `JAX194` I fixed your labels, fluffball. You’re welcome.
-- `JAX195` New name tags. Totally accurate. Mostly. No.
+- `JAX199` I fixed your labels, fluffball. You’re welcome.
+- `JAX200` New name tags. Totally accurate. Mostly. No.
 
 ## Card battles (short: the game goes on)
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `JAX196` Oh good, something fluffy to throw cards at.
-- `JAX197` Loser gets my chores. I don’t do chores. Still.
-- `JAX198` I saw your hand. Hold it a little higher. I missed the one on the end.
+- `JAX201` Oh good, something fluffy to throw cards at.
+- `JAX202` Loser gets my chores. I don’t do chores. Still.
+- `JAX203` I saw your hand. Hold it a little higher. I missed the one on the end.
 - _hit:_
-- `JAX199` Heh. Did your fur just say “oof”?
-- `JAX200` Oops. No, wait. The other thing. Ha.
-- `JAX201` Go cry to Daddy. He picked the cards.
-- `JAX202` That’s gonna leave a dent in your pride, fluffball.
+- `JAX204` Heh. Did your fur just say “oof”?
+- `JAX205` Oops. No, wait. The other thing. Ha.
+- `JAX206` Go cry to Daddy. He picked the cards.
+- `JAX207` That’s gonna leave a dent in your pride, fluffball.
 - _ko:_
-- `JAX203` Aaand that’s furniture now.
-- `JAX204` Timber! Somebody sweep that up.
-- `JAX205` Was that one important? Looked cheap.
-- `JAX206` Bye, dummy. Mind the exit. There isn’t one.
+- `JAX208` Aaand that’s furniture now.
+- `JAX209` Timber! Somebody sweep that up.
+- `JAX210` Was that one important? Looked cheap.
+- `JAX211` Bye, dummy. Mind the exit. There isn’t one.
 - _ouch:_
-- `JAX207` Hey! Not the overalls, you idiot.
-- `JAX208` Okay, ow. Who gave the marshmallow a fist?
-- `JAX209` Lucky shot. Don’t wag about it.
-- `JAX210` Son of a *boing*. Heh. I can do that in three keys.
+- `JAX212` Hey! Not the overalls, you idiot.
+- `JAX213` Okay, ow. Who gave the marshmallow a fist?
+- `JAX214` Lucky shot. Don’t wag about it.
+- `JAX215` Son of a *boing*. Heh. I can do that in three keys.
 - _lost:_
-- `JAX211` Whatever. I was bored of that one.
-- `JAX212` Owed me money anyway.
-- `JAX213` Great. Now I have to do things myself.
-- `JAX214` You broke it, you bought it, fluffball.
+- `JAX216` Whatever. I was bored of that one.
+- `JAX217` Owed me money anyway.
+- `JAX218` Great. Now I have to do things myself.
+- `JAX219` You broke it, you bought it, fluffball.
 - _low:_
-- `JAX215` I’m not losing. I’m being ironic.
-- `JAX216` Pomni, if you’re watching this, no you’re not.
+- `JAX220` I’m not losing. I’m being ironic.
+- `JAX221` Pomni, if you’re watching this, no you’re not.
 - _ahead:_
-- `JAX217` You’re one sneeze from the floor, fluffball.
-- `JAX218` Want a tissue? Pull the corner. Keep pulling. We got time.
+- `JAX222` You’re one sneeze from the floor, fluffball.
+- `JAX223` Want a tissue? Pull the corner. Keep pulling. We got time.
 - _self:_
-- `JAX219` Fine, I’ll do it myself. Watch and weep.
-- `JAX220` Make way for the only good card here.
+- `JAX224` Fine, I’ll do it myself. Watch and weep.
+- `JAX225` Make way for the only good card here.
 - _mirror:_
-- `JAX221` Hey, that guy’s gorgeous. Wait. Traitor.
-- `JAX222` You got me? Heh. Count your other cards.
+- `JAX226` Hey, that guy’s gorgeous. Wait. Traitor.
+- `JAX227` You got me? Heh. Count your other cards.
 - _win:_
-- `JAX223` Get wrecked, fluffball. Want it in writing? I got a stamp.
-- `JAX224` I’d say good game, but I was there.
-- `JAX225` Aww, sad ears. That’s going on my wall.
+- `JAX228` Get wrecked, fluffball. Want it in writing? I got a stamp.
+- `JAX229` I’d say good game, but I was there.
+- `JAX230` Aww, sad ears. That’s going on my wall.
 - _lose:_
-- `JAX226` You cheated. I know, because I cheated harder.
-- `JAX227` I let you win. Ask anyone. Don’t ask Pomni.
-- `JAX228` Well, *HONK*. Beaten by a slipper with legs. *HONK*. That one was for fun.
+- `JAX231` You cheated. I know, because I cheated harder.
+- `JAX232` I let you win. Ask anyone. Don’t ask Pomni.
+- `JAX233` Well, *HONK*. Beaten by a slipper with legs. *HONK*. That one was for fun.
 
 ### Their own rule
 - 🔒 the rule: Jax steals a card from Lara’s hand, once. After that Lara may steal one too, once.
-- `JAX229` I steal one card. You steal one back. Good luck finding the right pocket.
+- `JAX234` I steal one card. You steal one back. Good luck finding the right pocket.
 
 ### Their card is played (32 letters at most)
-- `JAX230` Miss me? Don’t answer.
-- `JAX231` Heh. Somebody’s tripping today.
+- `JAX235` Miss me? Don’t answer.
+- `JAX236` Heh. Somebody’s tripping today.

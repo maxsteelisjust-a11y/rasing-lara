@@ -170,242 +170,273 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _asks:_
 - `GRI090` Pup. I’m napping. Nobody breathes loudly. Especially you.
 - `GRI091` Learn Sit / Wait / Paw to level 2. Stay still.
+- _then this scene plays:_
+- _(The Grinch appears: annoyed)_
+- _(Max appears: idle)_
+- _(handbell appears)_
+- `GRI092` **The Grinch:** Somebody left a BELL here. On MY afternoon. Take it away, pup. If it rings, I’ll hear it. I hear everything. It’s a curse.
+- _(Max: sleepy)_
+- _(🔒 what Daddy must do: Tap while he snores: one step 💤)_
+- _(caught)_
+- `GRI093` **The Grinch:** I HEARD that.
+- _(Lara: happy)_
+- _(The Grinch: talk)_
 - _at the end:_
-- `GRI092` Not a peep. Suspicious. …Well done, pup.
-- `GRI093` Take this. Don’t spend it on bells.
+- `GRI094` I slept. Eleven whole minutes. I woke up and hated nothing for a second. It was awful. …Well done, pup.
+- `GRI095` Take this. Don’t spend it on bells.
 
 ### Quest: Something shiny _(need: {dig:2})_
 - 🔒 hint for Daddy: Dig up 2 sparkly cracks in the park, then talk to the Grinch.
 - 🔒 she gets: {points:10,coins:30}
 - _asks:_
-- `GRI094` Max’s collar is dull. A tragedy. Fix it.
-- `GRI095` Dig up two sparkly spots, pup. Chop chop.
+- `GRI096` Max’s collar is dull. A tragedy. Fix it.
+- `GRI097` Dig up two sparkly spots, pup. Chop chop.
+- _find 1, when it is up:_
+- 🔒 **The Grinch:** There. One shiny thing. Hand it over, pup. Slowly. That is worth more than this entire cheerful, revolting… MAX. _(data/questTwists.js)_
+- 🔒 **Max:** [wag] _(data/questTwists.js)_
+- 🔒 **The Grinch:** He buried it. Under a flower. I wanted a hound and I raised a florist. _(data/questTwists.js)_
+- _find 2, when it is up:_
+- 🔒 **The Grinch:** Max. Get up. Get UP. You’re sitting on my generosity. _(data/questTwists.js)_
+- 🔒 **Max:** [happy sigh] _(data/questTwists.js)_
 - _at the end:_
-- `GRI096` Look at him. He’s walked past that puddle nine times to see himself. Disgusting. …Very shiny, though.
-- `GRI097` Here. Don’t tell anyone I’m generous.
+- `GRI098` Look at him. He’s walked past that puddle nine times to see himself. Disgusting. …Very shiny, though.
+- `GRI099` Here. Don’t tell anyone I’m generous.
 
 ### Quest: Max’s treat _(need: {give:biscuit})_
 - 🔒 hint for Daddy: Bring the Grinch a bone biscuit (buy one at the fridge Market).
 - 🔒 she gets: {points:10,toy:chewed_sock}
 - _asks:_
-- `GRI098` Max deserves a treat. Not me. Max. Obviously.
-- `GRI099` Bring a bone biscuit. The fridge Market sells them.
+- `GRI100` Max deserves a treat. Not me. Max. Obviously.
+- `GRI101` Bring a bone biscuit. The fridge Market sells them.
 - _at the end:_
-- `GRI100` Max! Biscuit! That’s my good… dog. That’s a dog. I own a dog.
-- `GRI101` He’s giving you his sock. It was my sock. I’m furious.
+- `GRI102` Max! Biscuit! That’s my good… dog. That’s a dog. I own a dog.
+- `GRI103` He’s giving you his sock. It was my sock. I’m furious.
 
 ### Quest: One guest _(gate: {hearts:6} · need: {visit:grinch_ledge})_
 - 🔒 hint for Daddy: Visit the Grinch on his mountain (Map).
 - 🔒 she gets: {points:10,coins:40}
 - _asks:_
-- `GRI102` I allow one guest a year. Congratulations. It’s exhausting.
-- `GRI103` My mountain. Wipe your paws. And no singing.
+- `GRI104` I allow one guest a year. Congratulations. It’s exhausting.
+- `GRI105` My mountain. Wipe your paws. And no singing.
 - _then this scene plays:_
 - _(The Grinch appears: sneak)_
 - _(The Grinch: annoyed)_
 - _(Max appears: celebrate)_
-- `GRI104` **The Grinch:** You came. Up the whole mountain. On purpose?
+- `GRI106` **The Grinch:** You came. Up the whole mountain. On purpose?
 - _(Lara: happy, “WOOF!”)_
-- `GRI105` **Max:** WOOF! [wag]
-- `GRI106` **The Grinch:** I was not waiting by the door. Get in.
+- `GRI107` **Max:** WOOF! [wag]
+- `GRI108` **The Grinch:** I was not waiting by the door. Get in.
 - _(The Grinch: sulk)_
 - _(Lara: settle, “♥”)_
 - _at the end:_
-- `GRI107` You came. You sat. You left hair. Fine.
-- `GRI108` [shy] Same guest next year. I hate paperwork.
+- `GRI109` You came. You sat. You left hair. Fine.
+- `GRI110` [shy] Same guest next year. I hate paperwork.
 
 ## Hearts: the friendship
 
 ### 2 hearts
 - 🔒 she gets: nothing
-- `GRI109` Fine. I’m interested. A little. Don’t touch the sack.
-- `GRI110` …What sack? There is no sack.
+- `GRI111` Fine. I’m interested. A little. Don’t touch the sack.
+- `GRI112` …What sack? There is no sack.
 
 ### 4 hearts
 - 🔒 she gets: {card:grinch}
-- `GRI111` Max gave you his side of the blanket. I’ve been asking for that side for nine years. Disgusting. Understandable.
-- `GRI112` Here. A card. Me, looking grumpy. Museum quality.
+- `GRI113` Max gave you his side of the blanket. I’ve been asking for that side for nine years. Disgusting. Understandable.
+- `GRI114` Here. A card. Me, looking grumpy. Museum quality.
 
 ### 8 hearts, scene “It’s a hat. Or a bowl.” _(place: grinch_den)_
 - _(The Grinch appears: gift)_
 - _(Max appears: talk)_
-- `GRI113` **The Grinch:** I made a thing. With my hands. Don’t make a face.
+- `GRI115` **The Grinch:** I made a thing. With my hands. Don’t make a face.
 - _(The Grinch: annoyed)_
-- `GRI114` **The Grinch:** It’s a hat. Or a bowl. It has a hole. Shut up.
+- `GRI116` **The Grinch:** It’s a hat. Or a bowl. It has a hole. Shut up.
+- _(hatbowl appears)_
+- _(🔒 what Daddy must do: A hat or a bowl?)_
+- _(Daddy taps: Hat)_
+- _(hatbowl leaves)_
+- _(Daddy taps: Bowl)_
+- _(Lara: lap)_
+- _(The Grinch: disliked)_
+- `GRI117` **The Grinch:** [annoyed] It has a HOLE. I said it had a hole. That was my dry foot.
+- _(hatbowl leaves)_
+- _(The Grinch: annoyed)_
 - _(Lara: happy, “WOOF! ♥”)_
 - _(Max: celebrate)_
-- `GRI115` **The Grinch:** …You like it.
-- `GRI116` **The Grinch:** [shy] What’s wrong with you?
-- `GRI117` **Diary:** The Grinch made Lara a present. By hand. It is a hat, or a bowl, and it is terrible. She loves it.
+- `GRI118` **The Grinch:** …You like it.
+- `GRI119` **The Grinch:** [shy] What’s wrong with you?
+- `GRI120` **Diary:** The Grinch made Lara a present. By hand. It is a hat, or a bowl, and it is terrible. She loves it.
 
 ### 10 hearts, scene “Two hours of cosiness” _(place: lounge)_
 - _(The Grinch appears: talk)_
 - _(Max appears: celebrate)_
-- `GRI118` **The Grinch:** I was passing. Your house is on the way to nothing.
+- `GRI121` **The Grinch:** I was passing. Your house is on the way to nothing.
 - _(Max: sleepy)_
 - _(The Grinch: sulk)_
 - _(Lara: settle, “♥”)_
+- _(🔒 what Daddy must do: Tap: pull the quilt up)_
+- _(🔒 what Daddy must do: And over Max)_
+- _(🔒 what Daddy must do: And over his knees)_
 - _(on the screen: “Two hours later”, Nobody has moved.)_
-- `GRI119` **The Grinch:** Two hours of cosiness. I counted. I survived.
-- `GRI120` **The Grinch:** [shy] Same time tomorrow. For research.
-- `GRI121` **Max:** [happy sigh]
-- `GRI122` **Diary:** The Grinch spent a whole evening on the sofa with Lara. On purpose. For research, he says.
+- `GRI122` **The Grinch:** Two hours of cosiness. I counted. I survived.
+- `GRI123` **The Grinch:** [shy] Same time tomorrow. For research.
+- `GRI124` **Max:** [happy sigh]
+- `GRI125` **Diary:** The Grinch spent a whole evening on the sofa with Lara. On purpose. For research, he says.
 
 ## Out and about
 
 ### On a walk (a small bubble, passing by)
-- `GRI123` A walk. In the open. What the hell.
-- `GRI124` Smell that, pup? Fresh air. Disgusting.
-- `GRI125` Max wanted out. I merely came along.
-- `GRI126` Nobody singing. Acceptable. Barely.
-- `GRI127` Watch your paws, pup. The ground’s cold.
-- `GRI128` You’re tolerable company, pup. Don’t spread it.
+- `GRI126` A walk. In the open. What the hell.
+- `GRI127` Smell that, pup? Fresh air. Disgusting.
+- `GRI128` Max wanted out. I merely came along.
+- `GRI129` Nobody singing. Acceptable. Barely.
+- `GRI130` Watch your paws, pup. The ground’s cold.
+- `GRI131` You’re tolerable company, pup. Don’t spread it.
 
 ### About the training ring (small bubble)
-- `GRI129` Ribbons on a fence. Somebody had time. Horrible.
-- `GRI130` I built a better one once. It was a trap.
-- `GRI131` Jump it again, pup. I wasn’t looking. Damn it.
+- `GRI132` Ribbons on a fence. Somebody had time. Horrible.
+- `GRI133` I built a better one once. It was a trap.
+- `GRI134` Jump it again, pup. I wasn’t looking. Damn it.
 
 ### What they notice about her
 - _trick:_
-- `GRI132` A new trick. Splendid. I clapped. Once. By accident.
-- `GRI133` Do that again, pup. For Max. Max wants to see.
+- `GRI135` A new trick. Splendid. I clapped. Once. By accident.
+- `GRI136` Do that again, pup. For Max. Max wants to see.
 - _cup:_
-- `GRI134` A cup. Shiny. I could’ve stolen it. I didn’t. Note that.
-- `GRI135` You won? I felt something. Probably wind. …Well done.
+- `GRI137` A cup. Shiny. I could’ve stolen it. I didn’t. Note that.
+- `GRI138` You won? I felt something. Probably wind. …Well done.
 - _dirty:_
-- `GRI136` Finally, somebody as grubby as my mood. Sit here.
-- `GRI137` Mud. Burrs. Whiff of swamp. You’ve never looked better, pup.
+- `GRI139` Finally, somebody as grubby as my mood. Sit here.
+- `GRI140` Mud. Burrs. Whiff of swamp. You’ve never looked better, pup.
 
 ### Teaches her a trick (show, she gets it wrong, she can do it)
 - _show:_
-- `GRI138` You’re too cheerful, pup. It’s exhausting. Copy me.
-- `GRI139` Shoulders down. Lip out. Now hate a nice thing.
+- `GRI141` You’re too cheerful, pup. It’s exhausting. Copy me.
+- `GRI142` Shoulders down. Lip out. Now hate a nice thing.
 - _oops:_
-- `GRI140` You’re wagging. You can’t grumble with a wag, damn it.
+- `GRI143` You’re wagging. You can’t grumble with a wag, damn it.
 - _done:_
-- `GRI141` [happy] Hmph. That was dreadful. …Do it again.
+- `GRI144` [happy] Hmph. That was dreadful. …Do it again.
 
 ### Sees her do a trick (mine = the one they taught; others = by trick)
 - _mine:_
-- `GRI142` Now that’s a proper face. Makes me almost… no.
+- `GRI145` Now that’s a proper face. Makes me almost… no.
 - _others:_
 - _star:_
-- `GRI143` Too much sparkle. Turn it down, pup.
+- `GRI146` Too much sparkle. Turn it down, pup.
 - _bow:_
-- `GRI144` Bowing. To them? Hmph. Bow to snacks.
+- `GRI147` Bowing. To them? Hmph. Bow to snacks.
 - _breath:_
-- `GRI145` Breathing. Big deal. I do it all winter.
+- `GRI148` Breathing. Big deal. I do it all winter.
 - _any:_
-- `GRI146` Hmph. I’ve seen worse. I’ve been worse.
+- `GRI149` Hmph. I’ve seen worse. I’ve been worse.
 
 ### She finds a keepsake of theirs: Card he didn’t keep
 - 🔒 name: Card he didn’t keep
 - 🔒 smell: Cinnamon. Grumpy cinnamon.
 - _line:_
-- `GRI147` I didn’t keep it, pup. It just stayed. For eleven damn years.
+- `GRI150` I didn’t keep it, pup. It just stayed. For eleven damn years.
 - _also:_
 - _line:_
-- `GRI148` Woof! [points at the paw print, very proud]
+- `GRI151` Woof! [points at the paw print, very proud]
 
 ### Their own game: Absolute silence
 - _lines:_
 - _good:_
-- `GRI149` Zzz… good… nobody… zzz.
-- `GRI150` Mmh. Lovely nothing.
-- `GRI151` Zzz. Finally. Silence with fur on.
+- `GRI152` Zzz… good… nobody… zzz.
+- `GRI153` Mmh. Lovely nothing.
+- `GRI154` Zzz. Finally. Silence with fur on.
 - _miss:_
-- `GRI152` Not. One. Jingle.
-- `GRI153` I heard that. I hear EVERYTHING.
-- `GRI154` Max! …Oh. The cushion. Shh.
+- `GRI155` Not. One. Jingle.
+- `GRI156` I heard that. I hear EVERYTHING.
+- `GRI157` Max! …Oh. The cushion. Shh.
 - _last:_
 - _1:_
-- `GRI155` [annoyed] I slept four seconds. One was nice.
+- `GRI158` [annoyed] I slept four seconds. One was nice.
 - _2:_
-- `GRI156` Adequate. I only dreamed of one goose.
+- `GRI159` Adequate. I only dreamed of one goose.
 - _3:_
-- `GRI157` [shy] Best nap all year. Don’t clap. DON’T clap.
+- `GRI160` [shy] Best nap all year. Don’t clap. DON’T clap.
 
 ## A visit at Lara’s house
 
 ### At the door _(room: kitchen)_
-- `GRI158` Max wanted to come. I’m only here to reach the handle.
-- `GRI159` No? Splendid. My favourite word. Come on, Max.
+- `GRI161` Max wanted to come. I’m only here to reach the handle.
+- `GRI162` No? Splendid. My favourite word. Come on, Max.
 
 ### Visit 1 (grinch_tea)
 - _hello:_
-- `GRI160` **The Grinch:** It’s warm. It’s tidy. I hate it here. Tea?
-- `GRI161` **Max:** Woof! [wag]
+- `GRI163` **The Grinch:** It’s warm. It’s tidy. I hate it here. Tea?
+- `GRI164` **Max:** Woof! [wag]
 - _(Lara: laugh)_
 - _(Lara: happy, “You brought tea!”)_
 - _join:_
 - _(Lara: happy)_
 - _idle:_
-- `GRI162` Smells like happiness. You should get that looked at.
-- `GRI163` Nobody’s shouting. How does anyone relax in here?
+- `GRI165` Smells like happiness. You should get that looked at.
+- `GRI166` Nobody’s shouting. How does anyone relax in here?
 - _line:_
-- `GRI164` *sniff sniff* …Woof!
-- `GRI165` Max, stop wagging. We’re suffering. Look like it.
+- `GRI167` *sniff sniff* …Woof!
+- `GRI168` Max, stop wagging. We’re suffering. Look like it.
 - _thing:_
 - _taps:_
 - _(Lara: sniff)_
-- `GRI166` **The Grinch:** It’s nettle. Bitter. It reminds me of me.
+- `GRI169` **The Grinch:** It’s nettle. Bitter. It reminds me of me.
 - _(Lara: lap)_
-- `GRI167` **The Grinch:** You finished it? Nobody finishes it. …There’s more. Sit.
+- `GRI170` **The Grinch:** You finished it? Nobody finishes it. …There’s more. Sit.
 - _(Lara: liked)_
-- `GRI168` **Max:** Woof woof! [wag]
+- `GRI171` **Max:** Woof woof! [wag]
 - _(Lara: laugh)_
-- `GRI169` **The Grinch:** I’m not smiling, pup. It’s the steam.
+- `GRI172` **The Grinch:** I’m not smiling, pup. It’s the steam.
 - _(Lara: laugh)_
 - _(Lara: celebrate)_
 - _bye:_
-- `GRI170` **The Grinch:** Well. That was unbearable. We’ll come again.
-- `GRI171` **Max:** Woof!
+- `GRI173` **The Grinch:** Well. That was unbearable. We’ll come again.
+- `GRI174` **Max:** Woof!
 - _(Lara: laugh)_
-- `GRI172` **Diary:** The Grinch complained about the cosy kitchen for an hour. He had brought tea.
+- `GRI175` **Diary:** The Grinch complained about the cosy kitchen for an hour. He had brought tea.
 
 ### Visit 2 (grinch_bell)
 - _hello:_
-- `GRI173` **The Grinch:** I found this bell. It’s under arrest. Nobody rings it.
+- `GRI176` **The Grinch:** I found this bell. It’s under arrest. Nobody rings it.
 - _(Lara: tilt, “Can I ring it?”)_
-- `GRI174` **The Grinch:** No.
+- `GRI177` **The Grinch:** No.
 - _(Lara: annoyed)_
-- `GRI175` **Max:** [head tilt]
+- `GRI178` **Max:** [head tilt]
 - _(Lara: surprised)_
 - _join:_
 - _(Lara: look)_
 - _idle:_
-- `GRI176` It’s looking at me. Smugly. Bells do that.
-- `GRI177` Your window’s cheerful. I’ve written it a letter.
+- `GRI179` It’s looking at me. Smugly. Bells do that.
+- `GRI180` Your window’s cheerful. I’ve written it a letter.
 - _line:_
-- `GRI178` *sniff sniff* Woof.
-- `GRI179` Max, guard the bell. Max. Don’t lick the bell.
+- `GRI181` *sniff sniff* Woof.
+- `GRI182` Max, guard the bell. Max. Don’t lick the bell.
 - _thing:_
 - _taps:_
 - _(Lara: paw, “Ding!”)_
-- `GRI180` **The Grinch:** Who the hell rang that? You? …With the little paw?
+- `GRI183` **The Grinch:** Who the hell rang that? You? …With the little paw?
 - _(Lara: annoyed)_
-- `GRI181` **Max:** Woof! [wag] [wag]
+- `GRI184` **Max:** Woof! [wag] [wag]
 - _(Lara: laugh)_
-- `GRI182` **The Grinch:** Max! You too? Betrayal. In a warm kitchen. Wonderful.
-- `GRI183` **The Grinch:** Give it here. One ring. To check it’s broken.
-- `GRI184` **The Grinch:** …Again.
+- `GRI185` **The Grinch:** Max! You too? Betrayal. In a warm kitchen. Wonderful.
+- `GRI186` **The Grinch:** Give it here. One ring. To check it’s broken.
+- `GRI187` **The Grinch:** …Again.
 - _(Lara: laugh)_
 - _(Lara: celebrate)_
 - _bye:_
-- `GRI185` **The Grinch:** The bell stays with me. For everyone’s safety. Come, Max.
-- `GRI171` **Max:** Woof!
+- `GRI188` **The Grinch:** The bell stays with me. For everyone’s safety. Come, Max.
+- `GRI174` **Max:** Woof!
 - _(Lara: laugh)_
-- `GRI186` **Diary:** The Grinch arrested a bell. He was seen ringing it.
+- `GRI189` **Diary:** The Grinch arrested a bell. He was seen ringing it.
 
 ### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
-- `GRI187` That one doesn’t smile. Finally. Somebody with standards.
-- `GRI188` We looked at each other for ten minutes. I blinked first. Hmph.
-- `GRI189` No tail wagging. No singing. I like him. Damn it.
+- `GRI190` That one doesn’t smile. Finally. Somebody with standards.
+- `GRI191` We looked at each other for ten minutes. I blinked first. Hmph.
+- `GRI192` No tail wagging. No singing. I like him. Damn it.
 
 ### Odin begs from them
 - 🔒 he gets nothing
-- `GRI190` My onion. Mine. Look somewhere else, you furry little judge.
+- `GRI193` My onion. Mine. Look somewhere else, you furry little judge.
 
 ## At Lara’s work
 
@@ -413,54 +444,54 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `GRI191` I borrowed a deck. From everybody. They haven’t noticed.
-- `GRI192` Quiet battle, please. No cheering. Especially from the Daddy.
-- `GRI193` Max and me versus you, pup. He’s on my side. Allegedly.
+- `GRI194` I borrowed a deck. From everybody. They haven’t noticed.
+- `GRI195` Quiet battle, please. No cheering. Especially from the Daddy.
+- `GRI196` Max and me versus you, pup. He’s on my side. Allegedly.
 - _hit:_
-- `GRI194` There. Cold as my soup.
-- `GRI195` Did that hurt? Good. Wait. How much?
-- `GRI196` Take that. And stop wagging while I’m winning.
-- `GRI197` I practised on a snowman. He cried too.
+- `GRI197` There. Cold as my soup.
+- `GRI198` Did that hurt? Good. Wait. How much?
+- `GRI199` Take that. And stop wagging while I’m winning.
+- `GRI200` I practised on a snowman. He cried too.
 - _ko:_
-- `GRI198` One less cheerful face. Progress.
-- `GRI199` Shh. It’s asleep. Finally, some quiet.
-- `GRI200` Into the sack with that one.
-- `GRI201` Down it goes. Nobody sing about it.
+- `GRI201` One less cheerful face. Progress.
+- `GRI202` Shh. It’s asleep. Finally, some quiet.
+- `GRI203` Into the sack with that one.
+- `GRI204` Down it goes. Nobody sing about it.
 - _ouch:_
-- `GRI202` Ow. My good side. I only had one.
-- `GRI203` What the hell was that? Fluff with knuckles?
-- `GRI204` That was personal. I respect it. I hate it.
-- `GRI205` Max! You’re supposed to bark BEFORE that happens!
+- `GRI205` Ow. My good side. I only had one.
+- `GRI206` What the hell was that? Fluff with knuckles?
+- `GRI207` That was personal. I respect it. I hate it.
+- `GRI208` Max! You’re supposed to bark BEFORE that happens!
 - _lost:_
-- `GRI206` Fine. It smiled too much anyway.
-- `GRI207` Hey! I stole that one fair and square!
-- `GRI208` There goes my favourite. I have no favourites.
-- `GRI209` Rude. I was nearly not hating that one.
+- `GRI209` Fine. It smiled too much anyway.
+- `GRI210` Hey! I stole that one fair and square!
+- `GRI211` There goes my favourite. I have no favourites.
+- `GRI212` Rude. I was nearly not hating that one.
 - _low:_
-- `GRI210` I’m not losing. I’m hibernating.
-- `GRI211` Max, get the sled. Quietly. We were never here.
+- `GRI213` I’m not losing. I’m hibernating.
+- `GRI214` Max, get the sled. Quietly. We were never here.
 - _ahead:_
-- `GRI212` Give up, pup. Go home. Get warm. Not because I care.
-- `GRI213` Nearly done. Don’t cry. It echoes.
+- `GRI215` Give up, pup. Go home. Get warm. Not because I care.
+- `GRI216` Nearly done. Don’t cry. It echoes.
 - _self:_
-- `GRI214` Me. In person. Try to contain your joy.
-- `GRI215` Fine. I’ll do it myself. Like every year.
+- `GRI217` Me. In person. Try to contain your joy.
+- `GRI218` Fine. I’ll do it myself. Like every year.
 - _mirror:_
-- `GRI216` Whose side am I on? Traitor. Handsome traitor.
-- `GRI217` You stole ME? …I’m weirdly proud.
+- `GRI219` Whose side am I on? Traitor. Handsome traitor.
+- `GRI220` You stole ME? …I’m weirdly proud.
 - _win:_
-- `GRI218` I win. No songs, please.
-- `GRI219` Victory. It feels warm. I should see somebody about that.
-- `GRI220` I won, pup. You may sulk beside me.
+- `GRI221` I win. No songs, please.
+- `GRI222` Victory. It feels warm. I should see somebody about that.
+- `GRI223` I won, pup. You may sulk beside me.
 - _lose:_
-- `GRI221` You won. Take your joy and go.
-- `GRI222` Beaten by a cushion. Nobody writes this down.
-- `GRI223` Good game. I said nothing. Max, did I say something?
+- `GRI224` You won. Take your joy and go.
+- `GRI225` Beaten by a cushion. Nobody writes this down.
+- `GRI226` Good game. I said nothing. Max, did I say something?
 
 ### Their own rule
 - 🔒 the rule: Nobody can heal. Cards that only heal do nothing.
-- `GRI224` No healing. No hugs. No get-well cards. My cave, my rules.
+- `GRI227` No healing. No hugs. No get-well cards. My cave, my rules.
 
 ### Their card is played (32 letters at most)
-- `GRI225` Fine. I’m here. Happy?
-- `GRI226` Keep the damn jingling down.
+- `GRI228` Fine. I’m here. Happy?
+- `GRI229` Keep the damn jingling down.

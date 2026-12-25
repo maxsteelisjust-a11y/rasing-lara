@@ -154,326 +154,339 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _asks:_
 - `VOX087` Darling, I need a dog who sits on cue. Prime time.
 - `VOX088` Get Sit / Wait / Paw to level 2 at the training ring in the park, then come see me. Your understudy’s already there.
+- _then this scene plays:_
+- _(Vox appears: talk)_
+- `VOX089` **Vox:** Thirty seconds, darling. You sit. You gaze at me. You don’t blink, and you do not look at the biscuit.
+- `VOX090` **Vox:** [happy] There is no biscuit.
+- _(🔒 what Daddy must do: Keep your finger down: stay…)_
+- _(let go too soon)_
+- `VOX091` **Vox:** CUT! She looked at the snack. EVERYBODY looked at the snack. Who approved a snack with more charisma than me?
+- _(Vox: shy)_
+- `VOX092` **Vox:** With a biscuit RIGHT there, and you looked at me. Do you know what I pay people for that, darling? Neither do they.
+- _(Lara: eat)_
+- _(lure leaves)_
+- _(Lara: happy)_
 - _at the end:_
-- `VOX089` Perfect hold. Thirty seconds of pure me. And you.
-- `VOX090` Your fee. Don’t spend it all on dignity.
+- `VOX093` Perfect hold. Thirty seconds of pure me. And you.
+- `VOX094` Your fee. Don’t spend it all on dignity.
 
 ### Quest: Numbers don’t lie _(gate: {hired:true} · need: {great:5})_
 - 🔒 hint for Daddy: Give 5 customers a 3-star service at the bakery.
 - 🔒 she gets: {points:10,coins:40}
 - _asks:_
-- `VOX091` Your bakery has ratings. Low ones. I checked, darling.
-- `VOX092` Give five customers three-star service at the bakery. I’ll be there for the miraculous turnaround. Look surprised when I take the credit.
+- `VOX095` Your bakery has ratings, darling. They’re so low they were hiding under mine.
+- `VOX096` Give five customers three-star service at the bakery. I’ll be there for the miraculous turnaround. Look surprised when I take the credit.
 - _at the end:_
-- `VOX093` Numbers up! I take full credit, naturally. …Darling. Look surprised.
-- `VOX094` A cut of the profits. A tiny, tiny cut.
+- `VOX097` Numbers up! I take full credit, naturally. …Darling. Look surprised.
+- `VOX098` A cut of the profits. A tiny, tiny cut.
 
-### Quest: One viewer _(gate: {earned:true,hearts:4} · need: {serve:1,afterHours:true})_
-- 🔒 hint for Daddy: After 21:00, start a shift at the bakery and serve Vox.
+### Quest: One viewer _(gate: {earned:true,hearts:4} · need: {serve:1,from:21})_
+- 🔒 hint for Daddy: Start a shift at the bakery after 21:00 and serve Vox. Nobody else comes in.
 - 🔒 she gets: {points:10,toy:plush_vox}
 - _asks:_
-- `VOX095` Start a shift at the bakery after nine tonight, darling. I’m coming in without a camera crew.
-- `VOX096` Serve me yourself. I’m testing a new format. One viewer, close enough to see if the smile slips.
+- `VOX099` Start a shift at the bakery after nine tonight, darling. I’m coming in without a camera crew.
+- `VOX100` Serve me yourself. I’m testing a new format. One viewer, close enough to see if the smile slips.
 - _at the end:_
-- `VOX097` Well? At what point did you want to change the channel? …You were watching my tie? Get my tailor on the phone.
-- `VOX098` A plush of me. Limited edition. There are nine thousand of them.
+- `VOX101` Well? At what point did you want to change the channel? …You were watching my tie? Get my tailor on the phone.
+- `VOX102` A plush of me. Limited edition. There are nine thousand of them.
 
 ### Quest: Dead air _(gate: {hearts:6} · need: {visit:lounge})_
 - 🔒 hint for Daddy: Go to the lounge at home and watch Vox’s big broadcast.
 - 🔒 she gets: {points:10,coins:40}
 - _asks:_
-- `VOX099` Go home to your lounge, darling. I’ve bought every second on every station for the biggest broadcast in history.
-- `VOX100` Watch it. When they ask where you were, I want a better answer than “licking the sofa”.
+- `VOX103` Go home to your lounge, darling. I’ve bought every second on every station for the biggest broadcast in history.
+- `VOX104` Watch it. When they ask where you were, I want a better answer than “licking the sofa”.
 - _then this scene plays:_
-- `VOX101` **Vox:** Ladies and gentlemen, wherever you are, whatever you were watching, you’re watching Vox now.
+- `VOX105` **Vox:** Ladies and gentlemen, wherever you are, whatever you were watching, you’re watching Vox now.
 - _(“NO SIGNAL” [an awkward silence])_
 - _(Lara: tilt, “?”)_
-- `VOX102` **Vox:** We’re off? Get me the figures. I said get me the FUCKING FIGURES.
-- `VOX103` **Vox:** [surprised] One? That’s the lounge. Take out the lounge.
+- `VOX106` **Vox:** We’re off? Get me the figures. I said get me the FUCKING FIGURES.
+- `VOX107` **Vox:** [surprised] One? That’s the lounge. Take out the lounge.
 - _(Lara: settle, “♥”)_
 - _at the end:_
-- `VOX104` [annoyed] Zero. I bought every fucking screen in town and the only one that worked was in your house.
-- `VOX105` [happy] You had the remote right there, darling. You could’ve turned me off. …How was the tie?
-- `VOX106` Come to my studio. Your name’s on the door. Under mine.
+- `VOX108` [annoyed] Zero. I bought every fucking screen in town and the only one that worked was in your house.
+- `VOX109` [happy] You had the remote right there, darling. You could’ve turned me off. …How was the tie?
+- `VOX110` Come to my studio. Your name’s on the door. Under mine.
 
 ## Hearts: the friendship
 
 ### 2 hearts
 - 🔒 she gets: {card:husk}
-- `VOX107` Darling, you’re invited to a taping! Wear something famous.
-- `VOX108` Every star needs a grumpy sidekick. Take the bartender.
+- `VOX111` Darling, you’re invited to a taping! Wear something famous.
+- `VOX112` Every star needs a grumpy sidekick. Take the bartender.
 
 ### 4 hearts
 - 🔒 she gets: {card:vox}
-- `VOX109` Every time you bark, somebody makes money. Sign here and I’ll see to it that it’s somebody you know.
-- `VOX110` Paw print at the bottom. You keep the paw. I get the print, the bark and every squeak you make in your sleep.
-- `VOX111` Here’s your first piece of official merchandise. A card of me. Your percentage is on the back. Yes, darling, it’s blank.
+- `VOX113` Every time you bark, somebody makes money. Sign here and I’ll see to it that it’s somebody you know.
+- `VOX114` Paw print at the bottom. You keep the paw. I get the print, the bark and every squeak you make in your sleep.
+- `VOX115` Here’s your first piece of official merchandise. A card of me. Your percentage is on the back. Yes, darling, it’s blank.
 
 ### 8 hearts, scene “When the lights go off”
 - _(Vox appears: celebrate)_
-- `VOX112` **Vox:** And that’s our show! Goodnight, everybody!
+- `VOX116` **Vox:** And that’s our show! Goodnight, everybody!
+- _(🔒 what Daddy must do: Tap: one light goes out)_
 - _(Vox: shy)_
-- `VOX113` **Vox:** When the lights go out, I’m a black rectangle in a dark room. People check their teeth in me on the way out.
-- `VOX114` **Vox:** [surprised] You’re still here. What the hell are you watching?
+- `VOX117` **Vox:** When the lights go out, I’m a black rectangle in a dark room. People check their teeth in me on the way out.
+- `VOX118` **Vox:** [surprised] You’re still here. What the hell are you watching?
 - _(Lara: settle, “♥”)_
-- `VOX115` **Vox:** All right. Stay. Free of charge. If you see a single grey pixel, darling, you’re looking at dust.
-- `VOX116` **Diary:** The lights went off, the audience left, and Lara stayed with Vox. Free of charge.
+- `VOX119` **Vox:** All right. Stay. Free of charge. If you see a single grey pixel, darling, you’re looking at dust.
+- `VOX120` **Diary:** The lights went off, the audience left, and Lara stayed with Vox. Free of charge.
 
 ### 10 hearts, scene “Second billing” _(place: lara_live)_
 - _(Vox appears: talk)_
-- `VOX117` **Vox:** Ladies and gentlemen… Lara. And, fine, featuring Vox.
+- `VOX121` **Vox:** Ladies and gentlemen… Lara. And, fine, featuring Vox.
 - _(🔒 what Daddy must do: Tap to sing! He keeps time 🎵)_
 - _(Vox: surprised)_
 - _(Lara: happy)_
-- `VOX118` **Vox:** Second billing. I’ve never taken second billing in my life. …I wanted to hear them say your name first.
+- `VOX122` **Vox:** Second billing. I’ve never taken second billing in my life. …I wanted to hear them say your name first.
 - _(Vox: glitch)_
-- `VOX119` **Vox:** [annoyed] Bzzzt. Mic off. Who the FUCK shrank my name? I said second. I didn’t say smaller.
-- `VOX120` **Diary:** Vox gave Lara the light and kept time while she howled. He was “featuring”.
+- `VOX123` **Vox:** [annoyed] Bzzzt. Mic off. Who the FUCK shrank my name? I said second. I didn’t say smaller.
+- `VOX124` **Diary:** Vox gave Lara the light and kept time while she howled. He was “featuring”.
 
 ### 4 hearts: gives a present (a piece for the house)
-- `VOX121` Your own studio, darling. Smaller than mine. Obviously smaller.
-- `VOX122` It only gets one channel. Guess which. Go on, guess.
+- `VOX125` Your own studio, darling. Smaller than mine. Obviously smaller.
+- `VOX126` It only gets one channel. Guess which. Go on, guess.
 
 ### 6 hearts: gives a present (something to wear)
-- `VOX123` An official Lara Live headset. It glows. So should you.
-- `VOX124` [annoyed] It only picks up me. That’s a feature, darling.
+- `VOX127` An official Lara Live headset. It glows. So should you.
+- `VOX128` [annoyed] It only picks up me. That’s a feature, darling.
 
 ## Out and about
 
 ### On a walk (a small bubble, passing by)
-- `VOX125` A stroll! Live! Completely uncut!
-- `VOX126` Lovely reception out here. Who owns that hill?
-- `VOX127` Somebody ought to film this. Me, mostly.
-- `VOX128` Which is my good side? Trick question, darling.
-- `VOX129` Applaud the puppy, folks. We’ll dub it over my entrance.
-- `VOX130` Fresh air. I ordered the premium kind.
+- `VOX129` A stroll! Live! Completely uncut!
+- `VOX130` Lovely reception out here. Who owns that hill?
+- `VOX131` Somebody ought to film this. Me, mostly.
+- `VOX132` Which is my good side? Trick question, darling.
+- `VOX133` Applaud the puppy, folks. We’ll dub it over my entrance.
+- `VOX134` Fresh air. I ordered the premium kind.
 
 ### About the training ring (small bubble)
-- `VOX131` Cute track. Cameras here, here, and on me.
-- `VOX132` I’d jump that. My insurance said no, darling.
-- `VOX133` Bows on a fence! Finally, production value.
+- `VOX135` Cute track. Cameras here, here, and on me.
+- `VOX136` I’d jump that. My insurance said no, darling.
+- `VOX137` Bows on a fence! Finally, production value.
 
 ### What they notice about her
 - _placed:_
-- `VOX134` My little studio, still up! Excellent, darling. It watches you too.
-- `VOX135` You gave me a corner! I’d have picked the whole house.
+- `VOX138` My little studio, still up! Excellent, darling. It watches you too.
+- `VOX139` You gave me a corner! I’d have picked the whole house.
 - _worn:_
-- `VOX136` The headset, darling! Now you look sponsored. By me.
-- `VOX137` I can hear you through that. You snore beautifully.
+- `VOX140` The headset, darling! Now you look sponsored. By me.
+- `VOX141` I can hear you through that. You snore beautifully.
 - _trick:_
-- `VOX138` New trick? Save it for prime time. Now do it again.
-- `VOX139` That was almost professional. I’m almost jealous. Almost, darling.
+- `VOX142` New trick? Save it for prime time. Now do it again.
+- `VOX143` That was almost professional. I’m almost jealous. Almost, darling.
 - _cup:_
-- `VOX140` A cup! We’ll say I coached you. I coached you.
-- `VOX141` Award-winning puppy. That goes on the poster, under my face.
+- `VOX144` A cup! We’ll say I coached you. I coached you.
+- `VOX145` Award-winning puppy. That goes on the poster, under my face.
 - _dirty:_
-- `VOX142` Oh, darling. Is that mud or a costume?
-- `VOX143` Nobody film her left side. Or the right. Bath, darling.
+- `VOX146` Oh, darling. Is that mud or a costume?
+- `VOX147` Nobody film her left side. Or the right. Bath, darling.
 
 ### Teaches her a trick (show, she gets it wrong, she can do it)
 - _show:_
-- `VOX144` Darling. Every star needs one pose. Just one. Mine’s taken.
-- `VOX145` Up! Sparkle! And hold it until they beg.
+- `VOX148` Darling. Every star needs one pose. Just one. Mine’s taken.
+- `VOX149` Up! Sparkle! And hold it until they beg.
 - _oops:_
-- `VOX146` That’s… a rug, darling. A gorgeous rug. Again.
+- `VOX150` That’s… a rug, darling. A gorgeous rug. Again.
 - _done:_
-- `VOX147` [happy] THERE she is! Somebody bring me a poster!
+- `VOX151` [happy] THERE she is! Somebody bring me a poster!
 
 ### Sees her do a trick (mine = the one they taught; others = by trick)
 - _mine:_
-- `VOX148` That pose is a registered trademark. Do it again. I get paid twice.
+- `VOX152` That pose is a registered trademark. Do it again. I get paid twice.
 - _others:_
 - _taketwo:_
-- `VOX149` Two takes? I’d have it in one, darling.
+- `VOX153` Two takes? I’d have it in one, darling.
 - _innocent:_
-- `VOX150` She’s lying. Superbly. Put her on the news.
+- `VOX154` She’s lying. Superbly. Put her on the news.
 - _puppet:_
-- `VOX151` No strings visible. Good production value, darling.
+- `VOX155` No strings visible. Good production value, darling.
 - _any:_
-- `VOX152` Applause! Louder! That was adequate, darling!
+- `VOX156` Applause! Louder! That was adequate, darling!
 
 ### She finds a keepsake of theirs: Vox, framed by Vox
 - 🔒 name: Vox, framed by Vox
 - 🔒 smell: It smells… shiny?
 - _line:_
-- `VOX153` My spare portrait, darling. There are forty. Do dust this one.
+- `VOX157` My spare portrait, darling. There are forty. Do dust this one.
 
 ### Their own game: Lara Live
 - _lines:_
 - _good:_
-- `VOX154` Yes! The numbers! Look at my numbers!
-- `VOX155` Flawless, darling. I taught you that.
-- `VOX156` Hold it… beautiful. Sell it!
-- `VOX157` They’re weeping at home. I can feel it.
+- `VOX158` Yes! The numbers! Look at my numbers!
+- `VOX159` Flawless, darling. I taught you that.
+- `VOX160` Hold it… beautiful. Sell it!
+- `VOX161` They’re weeping at home. I can feel it.
 - _miss:_
-- `VOX158` Bzzt! Technical. Technical! Keep smiling!
-- `VOX159` Cut to me. CUT TO ME! …Mic’s off? Then cut the fucking feed!
-- `VOX160` …And we’ll fix that in the edit.
+- `VOX162` Bzzt! Technical. Technical! Keep smiling!
+- `VOX163` Cut to me. CUT TO ME! …Mic’s off? Then cut the fucking feed!
+- `VOX164` …And we’ll fix that in the edit.
 - _last:_
 - _1:_
-- `VOX161` [annoyed] We’ll blame the weather, darling.
+- `VOX165` [annoyed] We’ll blame the weather, darling.
 - _2:_
-- `VOX162` Decent. For daytime.
+- `VOX166` Decent. For daytime.
 - _3:_
-- `VOX163` [happy] Record ratings! I’m a genius.
+- `VOX167` [happy] Record ratings! I’m a genius.
 
 ## A visit at Lara’s house
 
 ### At the door _(room: lounge)_
-- `VOX164` Open up, darling! Your doorbell needs a theme song. Mine.
-- `VOX165` Booked solid? Give me the name of your agent. I’m buying the agency.
+- `VOX168` Open up, darling! Your doorbell needs a theme song. Mine.
+- `VOX169` Booked solid? Give me the name of your agent. I’m buying the agency.
 
 ### Visit 1 (vox_twice)
 - _hello:_
-- `VOX166` **Vox:** Your sofa is on in five. I’m on now.
+- `VOX170` **Vox:** Your sofa is on in five. I’m on now.
 - _(Lara: startled, “There are two of you!”)_
-- `VOX167` **Vox:** Two, darling. The world can barely cope with one.
+- `VOX171` **Vox:** Two, darling. The world can barely cope with one.
 - _(Lara: liked)_
 - _join:_
 - _(Lara: look)_
 - _idle:_
-- `VOX168` He’s taller on screen. We don’t discuss it.
-- `VOX169` Ahem. He’s stealing my light. He IS my light.
-- `VOX170` Don’t clap for him first. I’ll hear about it.
+- `VOX172` He’s taller on screen. We don’t discuss it.
+- `VOX173` Ahem. He’s stealing my light. He IS my light.
+- `VOX174` Don’t clap for him first. I’ll hear about it.
 - _thing:_
 - _painted:_
-- `VOX171` tv
+- `VOX175` tv
 - _taps:_
-- `VOX172` **Vox on the television:** Welcome back to me! Tonight: me, live, next to me.
+- `VOX176` **Vox on the television:** Welcome back to me! Tonight: me, live, next to me.
 - _(Lara: tilt)_
-- `VOX173` **Vox:** Did he just wink? That’s my wink. Bark at him, darling.
+- `VOX177` **Vox:** Did he just wink? That’s my wink. Bark at him, darling.
 - _(Lara: annoyed)_
 - _(Lara: howl, “Woof!”)_
 - _(Lara: celebrate, “Woof for both!”)_
-- `VOX174` **Vox:** Both? Darling, you can’t vote twice. …Hold that thought. Get me the head of polling.
+- `VOX178` **Vox:** Both? Darling, you can’t vote twice. …Hold that thought. Get me the head of polling.
 - _(Lara: liked)_
 - _bye:_
-- `VOX175` **Vox:** And we’re off air. Unplug the smug bastard before he gets his own show.
+- `VOX179` **Vox:** And we’re off air. Unplug the smug bastard before he gets his own show.
 - _(Lara: wave)_
-- `VOX176` **Diary:** Vox was on the TV, and also next to it. They argued.
+- `VOX180` **Diary:** Vox was on the TV, and also next to it. They argued.
 
 ### Visit 2 (vox_sofa_talk)
 - _hello:_
-- `VOX177` **Vox:** Welcome to Sofa Talk. I brought my own chair. It’s taller.
+- `VOX181` **Vox:** Welcome to Sofa Talk. I brought my own chair. It’s taller.
 - _(Lara: tilt, “Can I have a chair?”)_
-- `VOX178` **Vox:** You’re the guest of honour. Stars get the good rug.
+- `VOX182` **Vox:** You’re the guest of honour. Stars get the good rug.
 - _join:_
 - _(Lara: idle)_
 - _(Lara: happy)_
 - _idle:_
-- `VOX179` Tonight’s big question: why am I so good at this?
-- `VOX180` My guest is adorable. The host is better. Moving on.
-- `VOX181` Cut to me. We’re on me? Good. Stay there.
+- `VOX183` Tonight’s big question: why am I so good at this?
+- `VOX184` My guest is adorable. The host is better. Moving on.
+- `VOX185` Cut to me. We’re on me? Good. Stay there.
 - _thing:_
 - _taps:_
-- `VOX182` **Vox:** That star means applause, darling. Again. With feeling.
+- `VOX186` **Vox:** That star means applause, darling. Again. With feeling.
 - _(Lara: paw)_
 - _(Lara: celebrate, “Yay, Vox!”)_
-- `VOX183` **Vox:** Thank you! Too kind! Don’t stop, I have all hour.
+- `VOX187` **Vox:** Thank you! Too kind! Don’t stop, I have all hour.
 - _(Lara: celebrate)_
-- `VOX184` **Vox:** [annoyed] She’s getting more applause than I am. On my show. …Keep rolling. I own the show.
+- `VOX188` **Vox:** [annoyed] She’s getting more applause than I am. On my show. …Keep rolling. I own the show.
 - _(Lara: shy)_
 - _(Lara: happy)_
 - _bye:_
-- `VOX185` **Vox:** That’s our show! Same rug, another day. Bring snacks.
+- `VOX189` **Vox:** That’s our show! Same rug, another day. Bring snacks.
 - _(Lara: celebrate)_
-- `VOX186` **Diary:** Vox held a talk show in the lounge. Lara was the guest of honour.
+- `VOX190` **Diary:** Vox held a talk show in the lounge. Lara was the guest of honour.
 
 ### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
-- `VOX187` I gave him my best smile. Nothing. Is he broken, darling?
-- `VOX188` Three cameras on him. Not one blink. What’s his secret?
-- `VOX189` He won’t react. To ME. Turn him off and on again.
+- `VOX191` I gave him my best smile. Nothing. Is he broken, darling?
+- `VOX192` Three cameras on him. Not one blink. What’s his secret?
+- `VOX193` He won’t react. To ME. Turn him off and on again.
 
 ### Odin begs from them
 - 🔒 he gets nothing
-- `VOX190` Those eyes would sell anything, darling. No.
+- `VOX194` Those eyes would sell anything, darling. No.
 
 ## At Lara’s work
 
 ### Customer in the bakery (order, right, wrong, a joke; small bubble)
 - _order:_
-- `VOX191` Cheapest bun, darling. Flawless. We’re live.
-- `VOX192` Darling, nobody buys bread. They buy the ad.
+- `VOX195` Cheapest bun, darling. Flawless. We’re live.
+- `VOX196` Darling, nobody buys bread. They buy the ad.
 - _happy:_
-- `VOX193` Five screens out of five! You’re welcome, bakery.
-- `VOX194` Now THAT sells. Mention my name.
+- `VOX197` Five screens out of five! You’re welcome, bakery.
+- `VOX198` Now THAT sells. Mention my name.
 - _wrong:_
-- `VOX195` Viewers, one bite could close this place. Shall we find out after the break?
-- `VOX196` We’ll fix it in the edit. We always do.
+- `VOX199` Viewers, one bite could close this place. Shall we find out after the break?
+- `VOX200` We’ll fix it in the edit. We always do.
 - _joke:_
-- `VOX197` This bite is sponsored by me. Buy me.
+- `VOX201` This bite is sponsored by me. Buy me.
 
 ### Customer in the Noodle Bar (order, right, wrong, a joke; small bubble)
 - _order:_
-- `VOX198` Cheapest one, darling. Make it look expensive. We’re live.
-- `VOX199` Dinner for me and two million viewers. This, darling.
+- `VOX202` Cheapest one, darling. Make it look expensive. We’re live.
+- `VOX203` Dinner for me and two million viewers. This, darling.
 - _happy:_
-- `VOX200` THAT is primetime dinner. Applause! Somebody! Anybody!
-- `VOX201` Exquisite, darling. I’ll tell them I cooked it.
+- `VOX204` THAT is primetime dinner. Applause! Somebody! Anybody!
+- `VOX205` Exquisite, darling. I’ll tell them I cooked it.
 - _wrong:_
-- `VOX202` Mic off. What the fuck is this, a cry for help?
-- `VOX203` Wrong dinner on live television. Roll the adverts.
+- `VOX206` Mic off. What the fuck is this, a cry for help?
+- `VOX207` Wrong dinner on live television. Roll the adverts.
 - _joke:_
-- `VOX204` *steam on his screen* I’m not crying. It’s moisture damage.
+- `VOX208` *steam on his screen* I’m not crying. It’s moisture damage.
 
 ### As a customer they change their mind or make trouble (small bubble)
-- `VOX205` Viewers, FLAWLESS. Buy the mug, darlings.
-- `VOX206` Live and perfect. Much like me.
-- `VOX207` Live on air and THAT? Tragic, darling.
-- `VOX208` Cut to adverts. Quickly. My God.
+- `VOX209` Viewers, FLAWLESS. Buy the mug, darlings.
+- `VOX210` Live and perfect. Much like me.
+- `VOX211` Live on air and THAT? Tragic, darling.
+- `VOX212` Cut to adverts. Quickly. My God.
 
 ## Card battles (short: the game goes on)
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `VOX209` Tonight, live: a puppy gets cancelled. Smile, darling.
-- `VOX210` Lara versus me. I’ve already sold the replay.
-- `VOX211` Welcome to the show, darling. I wrote the ending.
+- `VOX213` Tonight, live: a puppy gets cancelled. Smile, darling.
+- `VOX214` Lara versus me. I’ve already sold the replay.
+- `VOX215` Welcome to the show, darling. I wrote the ending.
 - _hit:_
-- `VOX212` And the crowd goes wild! For me!
-- `VOX213` Oh, that’s going in the trailer.
-- `VOX214` Bad reviews hurt, don’t they, darling?
-- `VOX215` Run it twice. Bill the opposition for both.
+- `VOX216` And the crowd goes wild! For me!
+- `VOX217` Oh, that’s going in the trailer.
+- `VOX218` Bad reviews hurt, don’t they, darling?
+- `VOX219` Run it twice. Bill the opposition for both.
 - _ko:_
-- `VOX216` Your co-star’s been written out.
-- `VOX217` Cancelled after one episode. Brutal.
-- `VOX218` Security, remove that amateur from my stage.
-- `VOX219` And we cut to… nobody. How sad.
+- `VOX220` Your co-star’s been written out.
+- `VOX221` Cancelled after one episode. Brutal.
+- `VOX222` Security, remove that amateur from my stage.
+- `VOX223` And we cut to… nobody. How sad.
 - _ouch:_
-- `VOX220` Bzzt! My screen! That’s premium glass!
-- `VOX221` Commercials. Now. …Who the fuck approved that stunt?
-- `VOX222` Ahem. Technical difficulties. Stay tuned.
-- `VOX223` Not the face! It’s the entire head!
+- `VOX224` Bzzt! My screen! That’s premium glass!
+- `VOX225` Commercials. Now. …Who the fuck approved that stunt?
+- `VOX226` Ahem. Technical difficulties. Stay tuned.
+- `VOX227` Not the face! It’s the entire head!
 - _lost:_
-- `VOX224` Fine. Only ever an extra.
-- `VOX225` That contract had no nap clause.
-- `VOX226` Somebody get me a new sidekick. Cheaper.
-- `VOX227` We’ll recast. Nobody will notice.
+- `VOX228` Fine. Only ever an extra.
+- `VOX229` That contract had no nap clause.
+- `VOX230` Somebody get me a new sidekick. Cheaper.
+- `VOX231` We’ll recast. Nobody will notice.
 - _low:_
-- `VOX228` Cut the feed. …Why can I still see the fucking score?
-- `VOX229` Bzzt, my ratings! Nobody look at the score!
+- `VOX232` Cut the feed. …Why can I still see the fucking score?
+- `VOX233` Bzzt, my ratings! Nobody look at the score!
 - _ahead:_
-- `VOX230` Final episode, darling. Any last sponsors?
-- `VOX231` You’re trending, darling. Under “disasters”.
+- `VOX234` Final episode, darling. Any last sponsors?
+- `VOX235` You’re trending, darling. Under “disasters”.
 - _self:_
-- `VOX232` Enter: the star. Hold your applause. Actually, don’t.
-- `VOX233` You’re welcome. It’s me, in high definition.
+- `VOX236` Enter: the star. Hold your applause. Actually, don’t.
+- `VOX237` You’re welcome. It’s me, in high definition.
 - _mirror:_
-- `VOX234` You can’t afford me! Who sold you that?!
-- `VOX235` My own card, on a rival channel? Lawsuit.
+- `VOX238` You can’t afford me! Who sold you that?!
+- `VOX239` My own card, on a rival channel? Lawsuit.
 - _win:_
-- `VOX236` Aaand that’s the finale. The puppy loses. Goodnight, everybody!
-- `VOX237` Another prime-time victory. Try finding a channel I don’t own for comment.
-- `VOX238` Don’t cry on camera, darling. Actually, do.
+- `VOX240` Aaand that’s the finale. The puppy loses. Goodnight, everybody!
+- `VOX241` Another prime-time victory. Try finding a channel I don’t own for comment.
+- `VOX242` Don’t cry on camera, darling. Actually, do.
 - _lose:_
-- `VOX239` This never aired. Delete it. DELETE it.
-- `VOX240` [annoyed] We’re clear? Who the fuck gave the dog my close-up?
-- `VOX241` Ahem. As I was not losing… oh, shut up.
+- `VOX243` This never aired. Delete it. DELETE it.
+- `VOX244` [annoyed] We’re clear? Who the fuck gave the dog my close-up?
+- `VOX245` Ahem. As I was not losing… oh, shut up.
 
 ### Their own rule
 - 🔒 the rule: Every round the audience picks a lane. Friends there hit 2 harder.
-- `VOX242` The audience picks the hot lane. I own the audience. Allegedly.
+- `VOX246` The audience picks the hot lane. I own the audience. Allegedly.
 
 ### Their card is played (32 letters at most)
-- `VOX243` And we’re live, darlings!
-- `VOX244` Don’t touch that dial.
+- `VOX247` And we’re live, darlings!
+- `VOX248` Don’t touch that dial.

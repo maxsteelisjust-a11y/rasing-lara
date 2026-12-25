@@ -8,6 +8,8 @@ import { skills } from './skills.js';
 import { cards } from './cards.js';
 import { VISITORS, FRIENDSHIP as F, heartsOf } from '../data/visitors.js';
 import { ROOMS } from '../data/rooms.js';
+import { QUEST_SCENES } from '../data/meetings.js';
+import { BEATS } from '../data/questTwists.js';
 import { whereabouts } from './whereabouts.js';
 import { guests, voiced, fitsNow } from './guests.js';
 import { talks } from './talks.js';
@@ -32,7 +34,7 @@ export const friends = {
   },
 
   of(id) {
-    return (state.friends[id] ||= { points: 0, met: false, from: 0, quest: 0, questOn: false, questDay: 0, questN: 0, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {}, questFound: [] });
+    return (state.friends[id] ||= { points: 0, met: false, from: 0, quest: 0, questOn: false, questDay: 0, questN: 0, questDigs: 0, questBeat: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {}, questFound: [] });
   },
   hearts(id) { return heartsOf(this.of(id).points); },
   /** Share of the way to the next heart (0..1). */
@@ -123,9 +125,12 @@ export const friends = {
     return null;
   },
   /** May their quest be talked about here? One that is ready and ends in a little scene (`found`) waits for the place it plays in. */
-  fits(id, place = state.place) { const q = this.quest(id); return !q?.found || this.questState(id) !== 'ready' || place === this.sceneAt(id); },
-  /** Where their quest is finished with its little scene: the place it asked her to visit, where the lost things lay, or where they always meet. */
-  sceneAt(id) { const n = this.quest(id)?.need || {}; return n.visit || Object.keys(ROOMS).find((zone) => ROOMS[zone].finds?.[n.find]) || VISITORS[id].zone; },
+  fits(id, place = state.place) { const q = this.quest(id); return !q?.found || this.questState(id) !== 'ready' || this.scenePlaces(id).includes(place); },
+  /** Where their quest can be finished with its little scene: the places the scene names, the place it asked her to visit, where the lost things lay, or where they always meet. */
+  scenePlaces(id) { const q = this.quest(id), n = q?.need || {}; return QUEST_SCENES[q?.found]?.places || [n.visit || Object.keys(ROOMS).find((zone) => ROOMS[zone].finds?.[n.find]) || VISITORS[id].zone]; },
+  sceneAt(id) { const all = this.scenePlaces(id); return [state.place, VISITORS[id].zone, all[0]].find((place) => all.includes(place)); },
+  /** Is this quest (its id) behind them? */
+  finished(quest) { return Object.keys(state.friends).some((id) => VISITORS[id]?.quests?.findIndex((q) => q.id === quest) >= 0 && state.friends[id].quest > VISITORS[id].quests.findIndex((q) => q.id === quest)); },
   /** 'new' (not asked yet) | 'active' | 'ready' (can be handed in) | null (chain finished or waiting). */
   questState(id) {
     const q = this.quest(id), f = this.of(id);
@@ -140,7 +145,7 @@ export const friends = {
     if (n.visit) return state.place === n.visit;
     if (n.skill) return skills.meets({ skill: n.skill, level: n.level });
     if (n.give) return fridge.count(n.give) > 0;
-    if (n.dig) return (state.stats.digs || 0) - f.questDigs >= n.dig;
+    if (n.dig) return this.dug(id) >= n.dig && (!q.beats || BEATS[q.id]?.before || f.questBeat >= n.dig);   // its last little moment comes first (systems/questBeats.js)
     if (n.find) return (f.questFound?.length || 0) >= n.count;
     return true;
   },
@@ -151,13 +156,17 @@ export const friends = {
     const n = q.need, k = counted(n), of = (have, need, word) => `${Math.min(need, have)} of ${need} ${word}`;
     if (q.alone && this.done(id) && !this.alone(id)) return 'served, now find a quiet moment with nobody else around';
     if (k) return of(f.count, n[k], { serve: 'served', great: 'three-star', clean: 'clean shifts', goose: 'geese chased', craft: 'reshaped', act: 'good shows' }[k]);
-    if (n.dig) return of((state.stats.digs || 0) - f.questDigs, n.dig, 'dug');
+    if (n.dig) return of(this.dug(id), n.dig, 'dug');
     if (n.find) return of(f.questFound?.length || 0, n.count, 'found');
     if (n.give) return fridge.count(n.give) ? `${FOODS[n.give].name} ready to give` : `needs a ${FOODS[n.give].name}`;
     if (n.skill) return `${skills.needText(n).replace(' 🐾', '')} (now ${skills.level(n.skill)})`;
     return '';
   },
-  accept(id) { const f = this.of(id); f.questOn = true; f.questDigs = state.stats.digs || 0; f.questFound = []; f.count = 0; bus.emit('quest:accepted', { id }); bus.emit('save:now'); },
+  accept(id) { const f = this.of(id); f.questOn = true; f.questDigs = state.stats.digs || 0; f.questBeat = 0; f.questFound = []; f.count = 0; bus.emit('quest:accepted', { id }); bus.emit('save:now'); },
+
+  /** Cracks dug for their quest so far. Those in the park count; one dug anywhere else moves the line they are counted from. */
+  dug(id) { return (state.stats.digs || 0) - this.of(id).questDigs; },
+  dugElsewhere() { for (const f of Object.values(state.friends)) if (f.questOn) f.questDigs++; },
 
   /** The counted needs of every running quest: { visitor id: need } (the bakery asks who it should expect). */
   wants() {

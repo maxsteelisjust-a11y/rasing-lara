@@ -6,6 +6,7 @@ import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { wallet } from './wallet.js';
 import { cards } from './cards.js';
+import { friends } from './friends.js';
 import { DIG_SPOTS, DIG_LOOT, FINDS } from '../data/loot.js';
 import { isOn } from '../core/content.js';
 import { STARTER } from '../data/cards.js';
@@ -30,6 +31,7 @@ export const dig = {
     if (spots.length > 1) while (next === d.spot) next = Math.floor(Math.random() * spots.length);
     state.digs[zone] = { spot: next, at: now() + (DIG_SPOTS.rest[zone] ?? DIG_SPOTS.respawnMin) };
     state.stats.digs = (state.stats.digs || 0) + 1;
+    if (zone !== 'park') friends.dugElsewhere();   // friends who ask for digging mean the park
     const out = [];
     if (!state.cards.starter) {
       state.cards.starter = true;
