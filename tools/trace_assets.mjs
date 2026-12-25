@@ -250,7 +250,7 @@ await S('card_reveal_all', async () => {
     const { bus } = await import('/src/core/bus.js');
     const ids = ['tari', 'toge', 'moon_sprite', 'meggy'];
     bus.emit('finds:show', [{ kind: 'starter', cards: ids.map((id) => ({ id })) }, { kind: 'card', id: 'moon_sprite', isNew: true }, { kind: 'card', id: 'toge', isNew: false, spare: 12 },
-      { kind: 'coins', amount: 30 }, { kind: 'find', id: 'seed_blossom' }, { kind: 'find', id: 'forage_rose' }]);
+      { kind: 'coins', amount: 30 }, { kind: 'find', id: 'forage_berry' }, { kind: 'find', id: 'forage_rose' }]);
   });
   await sleep(1200); await shot('card_reveal_chest');
   for (let i = 0; i < 9; i++) { await page.click('.reveal', { timeout: 800 }).catch(() => {}); await sleep(1700); await shot(`card_reveal_${i}`); }

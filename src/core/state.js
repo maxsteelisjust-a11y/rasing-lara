@@ -33,7 +33,7 @@ export function freshState() {
     daddy: { coins: ECONOMY.startCoins, level: 1, xp: 0, giftDay: 1, busyDay: 0 }, // giftDay = last game day the morning coins came, busyDay = last one on which he did something with her (systems/wallet.js)
     // furniture and toys of a new game: the first set of everything. The rest is bought in town, won at cups or given by friends.
     bag: { accessories: [...STARTER_ACCESSORIES], furniture: liveIds(FURNITURE).filter((id) => FURNITURE[id].unlock.start),
-      toys: liveIds(TOYS).filter((id) => !TOYS[id].stock && !TOYS[id].earn), finds: asMap(), recipes: [] }, // finds = seeds + forage (data/loot.js); recipes = learned from quests
+      toys: liveIds(TOYS).filter((id) => !TOYS[id].stock && !TOYS[id].earn), finds: asMap(), recipes: [] }, // finds = what she dug up (data/loot.js); recipes = learned from quests
     shop: { day: 0, shelf: [], hold: null, seen: [], curio: false }, // the Bow Shop's shelf of game day `day`, the held thing, what has been shown; curio = that shop is open
     fridge: asMap({ ...ECONOMY.starterFridge }),  // food in stock: { egg: 2, biscuit: 1 } (data/food.js ids)
     bowls: { food_bowl: 0, water_bowl: 0 }, // game time each bowl is full again (0 = full now)

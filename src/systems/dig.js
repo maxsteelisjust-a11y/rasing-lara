@@ -52,7 +52,7 @@ export const dig = {
     }
     state.cards.pity++;
     if (kind === 'coins') { const amount = between(L.coins); wallet.earn(amount); return { kind: 'coins', amount }; }
-    const id = pick((kind === 'seed' ? L.seeds : L.forage).filter((f) => isOn(FINDS[f])));
+    const id = pick(L.forage.filter((f) => isOn(FINDS[f])));
     state.bag.finds[id] = (state.bag.finds[id] || 0) + 1;
     state.shop.curio = true;   // her first find opens the Curio Shop, for good
     return { kind: 'find', id, name: FINDS[id].name };

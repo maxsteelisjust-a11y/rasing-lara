@@ -1,4 +1,4 @@
-// The Curio Shop (docs/TOWN_PLAN.md §6): it opens with her first dig find and stays open, buys spare finds (never seeds) and holds Mahito's reshaping bench,
+// The Curio Shop (docs/TOWN_PLAN.md §6): it opens with her first dig find and stays open, buys spare finds and holds Mahito's reshaping bench,
 // which shows once Mahito qualifies and works while they are in town. Friend Packs are sold there too, by systems/packs.js. No screen here (ui/curioSheet.js).
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
@@ -25,9 +25,6 @@ export const curio = {
     return Object.entries(FINDS).filter(([id, f]) => canUse(f, 'sell') && have(id) > 0)
       .map(([id, f]) => ({ id, name: f.name, img: f.img, n: have(id), price: ECONOMY.shops.sell[id] }));
   },
-
-  /** Seeds in the bag (the shop won't take them). */
-  seeds() { return Object.keys(FINDS).filter((id) => FINDS[id].kind === 'seed').reduce((n, id) => n + have(id), 0); },
 
   sell(id) {
     const offer = this.forSale().find((f) => f.id === id);

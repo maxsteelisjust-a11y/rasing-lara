@@ -138,7 +138,7 @@ const DRAW = {
   find(el, s) {
     const f = FINDS[s.id];
     el.innerHTML = `<div class="stage"><img class="find" src="${url(f.img)}" alt=""></div><h3>${f.name}</h3>
-      <p>${f.kind === 'seed' ? 'For the garden, when it opens 🌱' : 'A little treasure for the collection ✨'}</p>${tap}`;
+      <p>A little treasure for the collection ✨</p>${tap}`;
   },
 };
 

@@ -30,10 +30,11 @@ class Bakery extends ShiftJob {
     return Math.max(0, Math.min(all, E.perDay - NOODLE_BAR.keeps - here));
   }
   soldWhy() { return super.left() > 0 ? 'kept' : 'sold'; }
-  /** Somebody a quest wants served after closing time: the door opens just for them (not one of the day's shifts). Returns their id. */
+  /** Somebody a quest wants served, after closing time or in their own hour when the day's shifts are used up: the door opens just for them (not one of the day's shifts). Returns their id. */
   lateGuest() {
-    if (state.clock.minutes < this.def.hours[1]) return null;
-    return Object.entries(this.wants()).find(([id, need]) => need.afterHours && guests.earned(id))?.[0] || null;
+    const shut = state.clock.minutes >= this.def.hours[1];
+    if (!shut && (this.left() > 0 || !this.inHours())) return null;
+    return Object.entries(this.wants()).find(([id, need]) => need.serve && (shut ? need.afterHours && guests.earned(id) : !need.afterHours && guests.may(id, this.def.id)))?.[0] || null;
   }
 
   // ---- stars ---------------------------------------------------------------------------------

@@ -101,7 +101,7 @@ for (const [id, m] of Object.entries(MEETINGS)) {
 for (const [id, r] of liveEntries(RECIPES)) for (const f of Object.keys(r.needs)) point(`recipe ${id}`, 'food', FOODS, f);
 for (const f of TREATS) point('ring TREATS', 'food', FOODS, f);
 for (const id of STARTER) point('Starter Deck', 'card', CARDS, id);
-for (const [zone, L] of Object.entries(DIG_LOOT)) for (const f of [...(L.seeds || []), ...(L.forage || [])]) point(`dig loot (${zone})`, 'find', FINDS, f);
+for (const [zone, L] of Object.entries(DIG_LOOT)) for (const f of L.forage) point(`dig loot (${zone})`, 'find', FINDS, f);
 const cupTables = { CUPS, CIRCUS_CUPS };
 for (const [tname, T] of Object.entries(cupTables)) for (const [id, c] of liveEntries(T)) {
   if (c.card) point(`${tname}.${id}`, 'card', CARDS, c.card);
@@ -542,7 +542,7 @@ for (const [id, it] of [...liveEntries(ACCESSORIES), ...liveEntries(TOYS), ...li
 for (const [id, f] of liveEntries(FINDS)) {
   const price = ECONOMY.shops.sell[id];
   if (f.uses.includes('sell') !== price > 0) err(`find ${id}: 'sell' use and a price in ECONOMY.shops.sell must go together`);
-  if (f.kind === 'seed' && f.uses.includes('sell')) err(`seed ${id} can be sold: seeds are kept for the garden`);
+  if (f.kind === 'seed' && Object.values(DIG_LOOT).some((l) => l.forage.includes(id))) err(`seed ${id} can be dug up: there is no garden to plant it in`);
 }
 
 // ---- 7. no shared ids -------------------------------------------------------------------------------------------

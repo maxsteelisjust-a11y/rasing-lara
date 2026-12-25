@@ -157,4 +157,15 @@ for (const who of WHO) for (const q of VISITORS[who].quests) for (const [, a, b]
   hours++;
   for (const plan of PLANS) { const t = TIMETABLES[who][plan]; for (let h = +a; h < +b; h += 0.5) assert.equal(t.filter(([from]) => from <= h).at(-1)[1], 'town', `${q.id}: "${q.hint}", but not at ${h}:00 on plan ${plan}`); }
 }
+// All three shifts worked by day, and only then does Gojo come: the door opens for him alone, in his hour and only while he has asked.
+world(20);
+Object.assign(friends.of('gojo'), { points: 8 * FRIENDSHIP.perHeart, quest: VISITORS.gojo.quests.findIndex((q) => q.id === 'gojo_secret'), questOn: true });
+state.clock.minutes = 15 * 60; Object.assign(state.bakery, { day: state.clock.day, today: 3 });
+assert.equal(bakery.blocked(), bakery.soldWhy(), 'nobody before his hour');
+state.clock.minutes = HOUR.gojo * 60;
+assert.equal(bakery.blocked(), null, 'the door is open for him');
+const alone = bakery.plan();
+assert.deepEqual([alone.late, alone.customers.map((c) => c.who)], [true, ['gojo']]);
+settle(bakery, [{ who: 'gojo', guest: true, right: true, flawless: true, stars: 3, coins: 5, tip: 0 }], 1, { late: true });
+assert.equal(friends.questState('gojo'), 'ready'); assert.equal(state.bakery.today, 3, 'not one of the three'); assert.ok(bakery.blocked(), 'and shut again');
 console.log(`Quests OK: ${played} quests of ${WHO.length} friends, one by one and all together, ${hours} hours in hints checked.`);

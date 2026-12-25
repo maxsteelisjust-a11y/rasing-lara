@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { state, freshState, replaceState } from '../src/core/state.js';
 import { bowShop } from '../src/systems/bowShop.js';
 import { curio } from '../src/systems/curio.js';
+import { dig } from '../src/systems/dig.js';
 import { guests } from '../src/systems/guests.js';
 import { FRIENDSHIP } from '../src/data/visitors.js';
 import { FURNITURE } from '../src/data/furniture.js';
@@ -60,17 +61,20 @@ for (let i = 0; i < 200; i++) for (const id of nextDay()) bowShop.buy(id);
 assert.deepEqual(nextDay(), [], 'bought the lot');
 assert.ok(everything.every((id) => bowShop.owns(id)));
 
-// 4. The Curio Shop: stays open once open, buys finds but never seeds.
+// 4. The Curio Shop: stays open once open, buys finds, the seeds of old saves too.
 reset();
 state.shop.curio = true;
 state.bag.finds = { forage_berry: 1, seed_sprout: 2 };
 const coins = state.daddy.coins;
-assert.deepEqual(curio.forSale().map((f) => f.id), ['forage_berry']);
-assert.equal(curio.sell('seed_sprout'), false);
+assert.deepEqual(curio.forSale().map((f) => f.id).sort(), ['forage_berry', 'seed_sprout']);
 assert.equal(curio.sell('forage_berry'), true);
 assert.equal(state.daddy.coins, coins + 3);
 assert.equal(curio.sell('forage_berry'), false);
-assert.equal(curio.seeds(), 2);
+assert.equal(curio.sell('seed_sprout') && curio.sell('seed_sprout'), true);
+assert.equal(curio.forSale().length, 0);
+// and nobody digs up a seed any more: a card comes in 40 of 100 digs, a little more with the guard against bad luck
+const rolls = Array.from({ length: 20000 }, () => dig.roll('park')), share = (kind) => rolls.filter((r) => r.kind === kind).length / rolls.length;
+assert.ok(!rolls.some((r) => String(r.id).startsWith('seed_')) && share('card') > 0.4 && share('card') < 0.47, `cards ${share('card')}`);
 assert.equal(curio.open(), true, 'still open with nothing left');
 
 // 5. Visitors: the bench and the rack appear once they qualify, work only while they are in town.

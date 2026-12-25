@@ -27,7 +27,6 @@ export const SHOP_TEXT = {
     name: 'Curio Shop', icon: '🔮',
     shut: 'The shutter is down. It opens once Lara has dug something up. ✨',
     sell: 'Spare finds', sellNone: 'Nothing spare to sell. Go digging!',
-    seeds: 'Keep those. You’ll want a garden.',
     bench: 'Mahito’s reshaping bench', benchLine: '“Bring me bits, little one. I’ll make them pretty.”',
     done: '“Hee hee. It didn’t want to be a charm.”',
     packs: 'Friend Packs', packsNote: 'The same pack as in your binder: one a day, here or there.',

@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · P3 a: digging without seeds
+Did (owner): no more seeds in the ground. **A card comes in 40 of 100 digs** (was 34), coins in 36, a small find in 24; after four digs without a card the fifth always has one. Nothing is lost: whoever still has seeds sells them in the Curio Shop, 4 coins each.
+Found on the way: **Gojo's dessert.** He wants to be served between 19:00 and 21:00, but whoever had worked the day's three shifts by then could not, and his academy opens only after it. Now the bakery's door opens for a friend who has asked to be served, in their hour, even when the day is sold out (it says so on the job page, and it is not one of the three shifts).
+Tested: `test_shops` (20,000 digs), `test_quests` (all shifts worked, then Gojo), `test_days`, content check.
+Next: P3 b, the card battles.
+Art needed: none.
+
 ## 2026-12-25 · Claude (director chat) · Plan for step P3
 Did: the owner's wishes of this afternoon as a plan with numbers, docs/POLISH_PLAN.md. Measured for it: an ordinary player who makes mistakes wins 92 / 52 / 30 / 36% of the four battle steps (decent player: 97 / 69 / 44 / 49). P1 is ticked, its two weeks by taps belong to C0b. No game code changed.
 Tested: battles on paper, the five lessons looked at at 360x820.

@@ -10,7 +10,7 @@ globalThis.Phaser = { Scene: class {}, Math: {} };   // the cups' rules import t
 const [{ state, freshState, replaceState }, { bus }, { clock, DAY }] = await Promise.all(['core/state.js', 'core/bus.js', 'core/clock.js'].map(load));
 const S = {};
 for (const f of ['friends', 'meetings', 'places', 'skills', 'cups', 'bakery', 'noodleBar', 'dig', 'packs', 'prizes', 'battles', 'bowShop', 'curio', 'needs', 'wallet', 'groupEvents', 'visits', 'bigScenes', 'crossover', 'puppetShows', 'bloopers', 'acts',
-  'careDays', 'circusStory', 'ticket', 'cardCup', 'seasons', 'fridge', 'whereabouts', 'cards', 'cardPages', 'scents']) S[f] = (await load(`systems/${f}.js`))[f];
+  'careDays', 'circusStory', 'ticket', 'cardCup', 'seasons', 'fridge', 'whereabouts', 'cards', 'cardPages', 'scents', 'guests']) S[f] = (await load(`systems/${f}.js`))[f];
 const { settle, initBakery } = await load('systems/shiftPay.js');
 const { catchUp } = await load('core/save.js'), { morning } = await load('systems/morning.js');
 const { nextSteps } = await load('systems/nextSteps.js');
@@ -135,7 +135,8 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
   };
   const work = () => {
     const late = !!S.bakery.lateGuest(), job = !late && S.noodleBar.hiring() && !S.noodleBar.blocked() ? S.noodleBar : S.bakery;   // late = a quest: somebody wants to be served after closing time
-    if ((today.shifts >= P.shifts && !late) || !job.hiring() || !S.places.open(job === S.bakery ? 'bakery' : 'noodle_bar') || job.blocked() || !time('shift')) return false;
+    const asked = Object.entries(S.bakery.wants()).some(([id, need]) => need.serve && S.guests.may(id, 'bakery'));   // a quest wants somebody served, and here they are: he works for them
+    if ((today.shifts >= P.shifts && !late && !asked) || !job.hiring() || !S.places.open(job === S.bakery ? 'bakery' : 'noodle_bar') || job.blocked() || !time('shift')) return false;
     go(job === S.bakery ? 'bakery' : 'noodle_bar'); today.shifts++;
     const plan = job.plan(), served = plan.customers.map((c) => { const right = Math.random() < (kind === 'keen' ? 0.95 : 0.85), touch = Math.random() < P.stars[0] + 0.15 ? 0.9 : 0.5, j = job.judge(c, right ? c.want : [], touch); return { who: c.who, guest: c.guest, flawless: right && Math.random() < 0.8, ...j }; });
     const r = settle(job, served, plan.customers.length, { goosed: plan.surprise?.id === 'goose' && Math.random() < 0.9, late: plan.late });

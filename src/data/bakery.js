@@ -71,7 +71,7 @@ const B = {
 export const TEXT = {
   hired: 'Lara has a job! The bakery door is open 🥐',
   star: (n) => (n === 5 ? '🌟 Five stars! It says “Lara’s Bakery” on the sign now!' : `🌟 The bakery has ${n} star${n > 1 ? 's' : ''}!`),
-  late: (name) => `Closed. The door is open just for ${name} 🤫`,
+  late: (name, shut) => `${shut ? 'Closed' : 'Sold out for today'}. The door is open just for ${name} 🤫`,
   notHiring: 'The bakery window is empty. Maybe after the goose is dealt with 🪿',
   sniff: 'Lara keeps sniffing at the paper in the bakery window 🥐',
   morning: 'Lara earns her own coins now, so the morning coins are smaller',

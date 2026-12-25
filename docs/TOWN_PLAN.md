@@ -131,7 +131,7 @@ First batch, all new (prizes from cups and friends are never sold):
 **What she already owns:** existing saves keep every piece of furniture and every toy. In a **brand-new** game, the 15 furniture pieces already marked `shop` in `data/furniture.js` are sold here at their written prices instead of being free.
 
 ### The Curio Shop
-- **Sell spare finds** (tune): Wild berries 3, Soft feather 4, Wild rose 5, Moonstone 8. Add `sell` to their `uses`. Seeds are never sold: "Keep those. You'll want a garden."
+- **Sell spare finds** (tune): Wild berries 3, Soft feather 4, Wild rose 5, Moonstone 8. Add `sell` to their `uses`. Seeds (old saves only, they are no longer dug up): 4.
 - **Mahito's reshaping** (when he qualifies): 3 feathers = Feather charm, 3 roses = Rose charm, 3 moonstones = Moon charm, one of each = Locket. 15 coins each. Reshaping is what his power does, so here it is a craft bench with bad manners. Pictures for these exist (`ui/craft56_*`).
 - **Friend Packs:** the same packs as in the binder, same price, the same one a day in total. A second counter, not extra packs.
 

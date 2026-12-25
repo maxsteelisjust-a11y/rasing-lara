@@ -38,7 +38,6 @@ function draw(body) {
   body.innerHTML = `<p class="hint">You have ${wallet.coins()} 🪙.</p><h3>🧺 ${C.sell}</h3>
     ${sale.length ? sale.map((f) => `<div class="curio-row">${pic(f.img)}<div><b>${f.name}</b><small>×${f.n}</small></div><button data-sell="${f.id}">Sell 1 · ${f.price} 🪙</button></div>`).join('')
       : `<p class="ask">${C.sellNone}</p>`}
-    ${curio.seeds() ? `<p class="hint">🌱 ${C.seeds}</p>` : ''}
     ${benchHtml()}
     <h3>🃏 ${C.packs}</h3><p class="hint">${C.packsNote}</p>${packCounter()}`;
 }

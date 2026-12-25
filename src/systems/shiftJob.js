@@ -25,7 +25,7 @@ export class ShiftJob {
 
   /** What running quests ask of this job: { visitor id: need } (only the bakery has any, systems/shiftPay.js). */
   wants() { return {}; }
-  /** Somebody who may be served after closing time: their id, or null. */
+  /** Somebody the door opens for although there is no shift left or the shop is shut: their id, or null. */
   lateGuest() { return null; }
   /** What the numbers go by: the bakery's stars; a first shift is worked like 1 star. */
   rank() { return Math.max(1, state.bakery.stars); }
@@ -91,7 +91,7 @@ export class ShiftJob {
   /** The whole shift: { customers: [{ who, guest, want, … }], surprise: null | { id, at (customer number) }, late }. */
   plan(random = Math.random) {
     const late = this.lateGuest();
-    if (late) return { customers: [this.guestCustomer(late, null, random)], surprise: null, late: true };
+    if (late) return { customers: [this.guestCustomer(late, this.wants()[late], random)], surprise: null, late: true };
     const n = E.customers[this.rank() - 1], specials = this.specials(random), wants = this.wants();
     const asked = Object.keys(wants).filter((id) => wants[id].serve && !wants[id].afterHours);   // a quest wants them served: they come if they may
     const who = guests.forShift(this.def.id, random, asked).filter((id) => asked.includes(id) || random() < GUEST_CHANCE).map((id) => ({ who: id, guest: true }));

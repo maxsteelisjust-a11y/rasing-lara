@@ -57,7 +57,7 @@ function jobSheet(body, close) {
       : '<p class="hint bk-next">Five stars. Her name is on the sign. B. is very proud, asleep.</p>'}
     <div class="bk-day"><div><b>Today’s special</b><small>double tips</small></div>${item(special.id)}${berry}</div>
     <button class="bk-go"${why && state.place === SHOP ? ' disabled' : ''}>${state.place === SHOP ? `🔔 Start a shift` : '🚪 To the bakery'}</button>
-    <p class="hint bk-left">${why ? B[why] : late ? TEXT.late(VISITORS[late].name) : `${noodleBar.hiring() ? `${left} of ${ECONOMY.bakery.perDay - noodleBar.def.keeps} bakery shifts left today (${noodleBar.def.keeps} more is only for the Noodle Bar)` : `${left} of ${ECONOMY.bakery.perDay} shifts left today`} · ⚡ ${ECONOMY.bakery.energy} each`}</p>
+    <p class="hint bk-left">${why ? B[why] : late ? TEXT.late(VISITORS[late].name, !bakery.inHours()) : `${noodleBar.hiring() ? `${left} of ${ECONOMY.bakery.perDay - noodleBar.def.keeps} bakery shifts left today (${noodleBar.def.keeps} more is only for the Noodle Bar)` : `${left} of ${ECONOMY.bakery.perDay} shifts left today`} · ⚡ ${ECONOMY.bakery.energy} each`}</p>
     ${noodleBar.hiring() && state.place !== SHOP ? '<button class="bk-other">🍜 The Noodle Bar <small>evenings, 18:00 to 21:00</small></button>' : ''}
     ${counterHtml()}`;
   body.querySelector('.bk-other')?.addEventListener('click', () => { close(); openNoodleJobs(); });
