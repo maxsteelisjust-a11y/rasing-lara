@@ -29,7 +29,7 @@ The biggest mistake so far: lines became cleverer and **nicer**, and the charact
 | **Jax** | mean for fun, selfish, would swap you for a snack and tell you so, never sorry | the insult is followed by something nice, or he explains his feelings |
 | **Gojo** | unbearably sure of himself, childish, late, annoying on purpose, for one second frighteningly serious | he is a kind teacher who praises her |
 | **Pierrot** | obsessive, silent, too close, jealous behind a smile that never moves | he is only a sad, gentle clown |
-| **The Grinch** | real loathing of cheer and noise, spite, grand schemes | he is a lonely old man who needs a hug |
+| **The Grinch** | real loathing of cheer and noise, spite, grand schemes | he is a lonely old man who needs a hug. (His bad, grand denials stay: owner) |
 | **Max** | sees through everybody | he is only cute |
 | **The Jester** | cold, in charge, looks down on people, dangerous when quiet | he is flustered, or explains that he cares |
 | **The Ticket Master** | polite and quietly alarming, he knows too much | he is only a nice man with rules |
@@ -53,7 +53,7 @@ At the end of your file write `SOFTER: ` and the codes of lines that did get mil
 - Swearing: where the joke is just as good without the word, leave it out. Then it hits when it comes.
 - Say "the training ring in the park", not "park mat". No real countries or real people.
 - **Pierrot:** the mime is a thing one can see, exact and a little too much (*counts your paws. Counts them again, slower*), never a feeling in stars (*is sad*). What he says instead when alone is not the same thing in words: few words that make the mime stranger, or closer. In "The missing staff" (13_circus.md) he must not speak in front of the Jester: "It was me" and "It gets cold" become mime, the plan is in PLAYTEST_1 5c.
-- **The Grinch:** his complaints have details nobody asked for. **Max:** what he does, not what he feels; he is funnier the calmer he is.
+- **The Grinch:** his complaints have details nobody asked for. He was strong from the start: his old lines stay, new ones are written like them. **Max:** what he does, not what he feels; he is funnier the calmer he is.
 - On a WALK nothing can happen, there are only bubbles.
 - If something happens in a TALK, give it a line of its own: *two little knocks come back*.
 

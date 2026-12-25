@@ -136,8 +136,8 @@ Raising Lara is a story you play. "Infuse their original character into the game
 **Enjoys Lara because** she is quiet and doesn't sing.
 **Shows it by:** letting her sit there while he complains. That is the honour. Complains when she is late, too.
 **Teases with:** magnificent insults for everything around her; for her only small dry ones.
-**Voice:** long, grand, rolling complaints with precise details; then a grunt. He doesn't blush or deny: he does something decent and **complains about that too**. Calls her "pup".
-**Hearts:** 2 interested, against his will; denies the sack. 4 Max likes her more; the card is evidence that he is here under protest. 6 *One guest*: the mountain opens. One. 8 a hat he made himself. Or a bowl. 10 a whole cosy evening on the sofa. He timed it.
+**Voice:** long, grand, rolling complaints with precise details; then a grunt. He does something decent and complains about that too, or denies it, at length and badly. **That is his fun (owner): he was strong from the start, keep him as he is.** Calls her "pup".
+**Hearts:** 2 interested, against his will; denies the sack. 4 Max likes her more, disgusting, understandable; a card of himself, museum quality. 6 *One guest*: the mountain opens. One. 8 a hat he made himself. Or a bowl. 10 a whole cosy evening on the sofa. He timed it.
 **With others:** Max is the only one he is soft with. Jax: who is meaner. Approves of Pierrot, who shuts up. Vox: "turn it down."
 **Likes** (food ids): `egg`, `chicken`, `biscuit` ("for Max"). **Dislikes:** `honey`, `treats`. **When and where:** `data/timetables.js`; no town, no get-togethers (`loner`). The Present Job: REFINE_PLAN section 2; the taking is a game and it all goes back. **Never:** really stealing, unkind to Max or Lara, retelling a film.
 

@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · The Grinch stays as he was
+Did: the owner likes him the way he is. 29 of his old lines are back, six small changes stay (one joke told three times, two lines Astra had flagged, a repeat, an apostrophe); his new chats, two talks and a walk are written like the old ones. Rules in CHARACTERS, VOICES and the voices README follow. No game code changed.
+
 ## 2026-12-25 · Claude (director chat) · All eleven voices are ready
 Did: Pierrot, the Grinch, Max, the Jester and the Ticket Master written here (Astra is out of credits), Pomni's juggling and Jax's hats (they stood under the Jester in the script by mistake), a last pass over the group scenes. Every line beside its old one; everything tried in the data together and taken out again. Seven new walk chats were between friends who never meet: six became ASIDEs, one went. Next for Code: P1, then P2 puts all of `docs/voices/ready/` in. No game code changed.
 
