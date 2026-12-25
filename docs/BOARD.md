@@ -3,11 +3,7 @@
 Only one Claude Code chat works at a time.
 
 ## Now: the road to the finished game (owner, 24 Dec 2026)
-**Part A: people and stories** (all art and all lines are ready)
-- [x] [Claude] DONE 24 Dec 2026. **A1. Cards, set 2:** 8 new cards, new art for Gojo and the Goose — docs/CARDS.md §5
-- [x] [Claude] DONE 24 Dec 2026. **A2. The Jester and the Ticket Master** at the circus, the story "One little star", Pierrot jealous — docs/REFINE_PLAN.md §9
-- [x] [Claude] DONE 24 Dec 2026. **A3. The new park, Mahito's burrow inside, one more Jax quest, Card Cup trophies** — docs/REFINE_PLAN.md §10
-- [x] [Claude] DONE 24 Dec 2026. **A4. Crossover:** 47 of the 52 chats (two pairs never meet, see LOG), 13 lines about each other, five little scenes — docs/CROSSOVER.md
+**Part A: people and stories** is finished (24 Dec 2026): docs/BOARD_HISTORY.md.
 
 **Part B: Lara and the world**
 - [ ] [ ] **B1. Tracking and the 8 keepsakes** in the places we have; the meadow sign goes, Gojo gets a new entrance — docs/REFINE_PLAN.md §6

@@ -2,6 +2,10 @@
 Everything finished, moved out of `docs/BOARD.md` on 24 Dec 2026. For looking things up only: **nothing here is a task.**
 
 ## Finished, newest first
+- [x] [Claude] DONE 24 Dec 2026. **A4. Crossover:** 47 of the 52 chats (two pairs never meet, see LOG), 13 lines about each other, five little scenes — docs/CROSSOVER.md
+- [x] [Claude] DONE 24 Dec 2026. **A3. The new park, Mahito's burrow inside, one more Jax quest, Card Cup trophies** — docs/REFINE_PLAN.md §10
+- [x] [Claude] DONE 24 Dec 2026. **A2. The Jester and the Ticket Master** at the circus, the story "One little star", Pierrot jealous — docs/REFINE_PLAN.md §9
+- [x] [Claude] DONE 24 Dec 2026. **A1. Cards, set 2:** 8 new cards, new art for Gojo and the Goose — docs/CARDS.md §5
 - [x] [Claude] DONE 24 Dec 2026. Lara always visible (friends step aside or are see-through), no slow motion after opening the game, tests that pass on a slow computer (owner 24 Dec 2026) — docs/LOG.md.
 - [x] [Claude] DONE 24 Dec 2026. **S. Sound:** all sounds, day and night music, two volume sliders in Settings — docs/REFINE_PLAN.md §7.
 - [x] [Claude] DONE 24 Dec 2026. Night plan, Run 2, parts 8 to 13 — docs/NIGHT_PLAN.md.

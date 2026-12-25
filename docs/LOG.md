@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · Part A played through
+Did: a new game by taps, 21 days, from the first meeting with Gojo and the goose to the last circus scene (tent and "Ticket, please" on day 4, "The headline" 18, "The missing staff" 19, "One little star" 21), closed and opened every day. A real save from before Part A (made with that version, v51): every value compared, nothing lost but the seven free training pieces (the ring took their place), 125 coins for pages that were full already; then played on for five days to the last circus scene, closed and opened between the parts of the third one.
+Found: nothing broken in the game. Pierrot's 8 and 10 heart scenes and the circus story share one big moment a day, so the story can wait a day or two for them, as planned. A tap that misses Lara as she hops out of the tub starts another bath.
+Tools: `play_weeks.mjs` now always finds its way to the circus stage (by way of the gate).
+Not played in the new game: the friends' little scenes (the robot only kept Pierrot company; they have their own test by taps). Open: the real phones.
+Art needed: none.
+
 ## 2026-12-24 · Claude · A4: the friends and each other
 Did: 47 new chats while they walk (62 now); a chat doesn't come again before the friends have had all the others, also after closing the game. 13 lines about each other in their talks from 6 hearts on. The five little scenes, one of them in two parts: "Eyes on you", "Two directors", "The perfect prank", "One bow", "The meanest". Each has a tap or two for Lara, plays once and leaves a page in the diary.
 How they come: by themselves, five calm seconds after nothing else waits (no "!", 💗, 🎁, picnic or puppet show in that place, nobody in it with something for Lara), from day 10, 4 hearts with everybody in it, one a game day. Closed in the middle: it plays again another time. Whoever comes over is there on the Map and out by the note on his door.
