@@ -231,7 +231,7 @@ const DO = {
   },
   /** Everyone who is out: a talk with chat, quest, present, game, all in one. */
   async friends() {
-    const out = await ev(() => Object.keys(window.S.V).filter((id) => window.S.friends.of(id).met).map((id) => [id, window.S.whereabouts.at(id)?.zone]).filter(([, z]) => z));
+    const out = await ev(() => Object.keys(window.S.V).filter((id) => window.S.friends.of(id).met).map((id) => [id, window.S.whereabouts.at(id)?.zone]).filter(([, z]) => z && window.S.places.open(z)));   // at home behind a door that is still shut: another day
     for (const [id, zone] of out) {
       if (zone !== (await g.place()).room) await go(zone).catch(async (e) => { wrong(`to ${id}: ${e.message} · at ${JSON.stringify(await g.place())}, ${await bot.busy()}`); if (dir) await page.screenshot({ path: `${dir}/wrong_to_${id}.png` }); });
       const todo = await ev((i) => { const f = window.S.friends, s = window.__lara.state; return { talk: f.of(i).talkDay !== s.clock.day, quest: ['new', 'ready'].includes(f.questState(i)) && f.fits(i) }; }, id);
@@ -305,6 +305,7 @@ const DO = {
     for (const p of ['profile', 'diary', 'skills', 'friends', 'collection']) { await settle(); await ev(async (id) => (await import('/src/ui/journal.js')).openJournal(id), p); await sleep(350); await screen(`journal ${p}`); await closeSheets(); } await click('#settingsBtn'); await screen('settings'); await closeSheets(); count('journal');
   },
   async shop() {
+    if (!await ev(() => window.S.places.open('town'))) return false;
     await go('town'); if (!await dock('Shops')) return false;
     for (const key of await page.locator('.sheet .shopdoor:not(.shut)').evaluateAll((l) => l.map((b) => b.dataset.shop))) {
       if (!await has('.sheet .shopdoor')) await dock('Shops');

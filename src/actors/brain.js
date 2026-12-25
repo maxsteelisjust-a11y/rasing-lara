@@ -12,6 +12,7 @@ import { habits } from '../systems/habits.js';
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const between = ([a, b]) => a + Math.random() * (b - a);
 const gameNow = () => state.clock.day * DAY + state.clock.minutes;
+const NAG_MS = 90000, told = {};   // need → { at, n }: she says the same wish again after this long at the earliest, in other words (the little picture by her head stays)
 const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
 
 export class Brain {
@@ -93,13 +94,21 @@ export class Brain {
       return;
     }
     const low = needs.lowest();
-    const say = b.say && this.talkCd <= 0 ? SPEECH.low[b.say]
-      : low && this.talkCd <= 0 ? SPEECH.low[low]
-      : b.talk && Math.random() < 0.35 ? SPEECH[b.talk] : null;
+    const wish = this.talkCd <= 0 ? this.wish(b.say || low) : null;
+    const say = wish || (b.talk && Math.random() < 0.35 ? SPEECH[b.talk] : null);
     this.setPlan([
       b.walk && { walk: this.room.randomPoint() },
       { pose: b.pose, ms: between(b.secs) * 1000, fx: b.fx, say },
     ]);
+  }
+
+  /** What she says about a need that is low, or null while Daddy has only just heard it. */
+  wish(need) {
+    if (!need) return null;
+    const now = this.scene.time.now, last = told[need], all = SPEECH.low[need];
+    if (last && now - last.at < NAG_MS) return null;
+    told[need] = { at: now, n: last ? last.n + 1 : Math.floor(Math.random() * all.length) };
+    return [all[told[need].n % all.length]];
   }
 
   say(lines) {

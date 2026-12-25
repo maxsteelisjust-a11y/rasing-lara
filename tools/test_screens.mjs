@@ -46,7 +46,10 @@ export const SCREENS = {
   market: { at: 'kitchen', open: [ui('kitchen', 'openFridge', 'market')] },
   cook: { at: 'kitchen', open: [ui('kitchen', 'openFoodMenu')] },
   trophies: { at: 'lounge', open: [bus('prop:trophies', {})] },
+  keepsakes: { at: 'lounge', open: [(g) => g.ev(async () => { const { KEEPSAKES } = await import('/src/data/scents.js'); window.__lara.state.scents.found = Object.keys(KEEPSAKES).slice(0, 5); }), bus('prop:keepsakes', {})] },
+  'long sleep': { open: [bus('bed:hold')] },
   training: { at: 'park', open: [ui('training', 'openTraining')] },
+  'lesson end': { at: 'park', open: [(g) => g.ev(async () => { const { lessonEnd } = await import('/src/ui/lessonEnd.js'), was = { level: 1, xp: 5 }; lessonEnd('jump', 3, was); })], wait: 900 },
   cups: { at: 'park', open: [ui('cups', 'openCups')] },
   dialogue: { at: 'park', open: [async (g) => { await g.ev(async () => { const p = await import('/src/ui/dialogue.js'); const { VISITORS: V } = await import('/src/data/visitors.js'); const v = V.gojo; p.openPanel({ name: v.name, portrait: v.portrait, head: v.head, hearts: 6 });
     p.choose([{ id: 'chat', label: '💬 Chat' }, { id: 'gift', label: '🎁 Gift' }, { id: 'play', label: `${v.play.icon} ${v.play.label}` }, { id: 'battle', label: '⚔️ Card battle', note: '2 ♥' }, { id: 'quest', label: '📜 A very long quest name', note: 'In progress' }, { id: 'bye', label: '👋 Bye' }], { prompt: `What shall we do with ${v.name}?` }).then(p.closePanel); }); }] },

@@ -12,6 +12,13 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · What the long games found, and the owner's next wishes
+Did: **Dog show:** the button of the round before stayed alive for a blink; whoever tapped quickly played a round twice, and then neither the prize nor the coins came. Each round counts once now. **Her wishes:** "So sleepy…" came up to seven times on one evening. She tells a wish once, then again after a minute and a half at the earliest, in other words; the little picture by her head stays.
+The robot no longer tries to shop in a town that is shut or to visit a friend behind a closed door. Three newer screens (keepsake shelf, long sleep, end of a lesson) are in the screen test.
+Tested: a new check in `test_busy_taps` (the button tapped without a pause: wrong before, right now), screens at 360 and 412.
+Next: the owner's wishes of today, step P3 on the board. The weeks by taps go on beside it; C0b comes after P3, so that everything is tested together once.
+Art needed: none.
+
 ## 2026-12-25 · Claude · P2: the new lines are in
 Did (docs/PLAYTEST_1.md section 5, words by Astra and the director chat, none of my own):
 **Every line of eleven friends** is the new one: quests, first meetings, scenes, visits, walks, minigames, bakery and Noodle Bar, battles, circus acts.

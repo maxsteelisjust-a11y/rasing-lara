@@ -84,16 +84,16 @@ export function openCupShow(skill, cupId) {
 
   function round(i) {
     busy = true;
-    cups.playRound(skill, cupId, i, (s) => {
-      busy = false;
-      if (s === null) return;                                   // closed without finishing: same round again
-      stars.push(s);
+    const started = cups.playRound(skill, cupId, i, (s) => {
+      if (s === null) { busy = false; return; }                 // closed without finishing: same round again
+      stars[i] = s;
       const r = cups.rosette(s);
       pose = r ? 'happy' : 'tilt';
       say = pick(SHOW.after[r || 'none']);
       phase = 'between';
-      setTimeout(draw, 300);
+      setTimeout(() => { busy = false; draw(); }, 300);         // until then the button is still the one of this round
     });
+    if (!started) busy = false;
   }
 
   function finish() {

@@ -1,5 +1,5 @@
 // Daddy taps all over the room while Lara is in the middle of something (walking to the potty, drinking, fetching Gojo's orb, being brushed, on her way to a friend, going to bed), in headless Chrome:
-// it must still come to its end, give what it gives, and leave her free. About a minute: `node tools/test_busy_taps.mjs` (or with names: potty orb).
+// it must still come to its end, give what it gives, and leave her free. About a minute: `node tools/test_busy_taps.mjs` (or with names: potty orb cup).
 import { openGame, finishedSave, closeGames } from './game_page.mjs';
 import { robot } from './play_bot.mjs';
 
@@ -52,6 +52,21 @@ for (const [name, job] of Object.entries(JOBS)) {
   } catch (e) { out.push(e.message.split('\n')[0]); }
   failed += out.length;
   console.log(`${out.length ? 'FAIL' : 'ok  '} tapping about during: ${name}${out.length ? `: ${out.join(' · ')}` : ''}`);
+}
+// A dog show whose button is tapped without a pause: three rounds, each once, and the prize that belongs to them.
+if (!only.length || only.includes('cup')) {
+  const show = await ev(async () => {
+    const { cups } = await import('/src/systems/cups.js'), { openCupShow } = await import('/src/ui/cupShow.js'), s = window.__lara.state, real = cups.playRound, played = [];
+    s.cups.jump = {}; s.skills.jump = { level: 6, xp: 0 };
+    cups.playRound = (skill, cup, i, onEnd) => { played.push(i); setTimeout(() => onEnd(3), 80); return true; };
+    openCupShow('jump', 'puppy');
+    for (let k = 0; k < 400 && !document.querySelector('.cs-result'); k++) { document.querySelector('.cs-go')?.click(); await new Promise((r) => setTimeout(r, 15)); }
+    cups.playRound = real;
+    return { played: played.join(), ...s.cups.jump.puppy };
+  });
+  const fine = show.played === '0,1,2' && show.best === 3 && show.prize;
+  if (!fine) failed++;
+  console.log(`${fine ? 'ok  ' : 'FAIL'} tapping without a pause: the dog show${fine ? '' : `: ${JSON.stringify(show)}`}`);
 }
 await closeGames();
 console.log(failed ? `${failed} wrong` : 'Whatever Daddy taps, she finishes what she is doing');
