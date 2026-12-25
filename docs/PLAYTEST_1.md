@@ -1,0 +1,56 @@
+# Playtest 1: what the owner found on the phone (25 Dec 2026)
+The owner played the 25 Dec morning build. **The direction: a story and parody game with some pet care in it. Quicker, less waiting, nothing that feels like a detour.** Causes and numbers below were looked up by the Claude chat; where the game shows something else, trust the game.
+**Rule for all of it: no quest, scene, trigger or old save may break.** Every step ends with the tests, and the two paper players (`play_days.mjs`, `test_days.mjs`) get the new day table.
+
+## 1. Bugs and annoyances (first)
+**1a. A blurred line through Lara's head.** Not found in twelve still poses at 720x1640 (headless Chrome, no real graphics chip). A screenshot from the owner may follow in `docs/playtest/`. Look at: the blink (`actors/laraBlink.js`: the lid starts as a flat pale band across open eyes, 12% high, and grows), the rim light, a pose changing in the middle of a blink or a crossfade, a cut-out `front` lying over her, pictures drawn at a fraction of a pixel, picture edges on a real phone chip. The blink is worth redoing anyway: closed eyes appear at once and go at once, never a band. Look at her frame by frame in all rooms, awake, walking and being stroked, at both phone sizes and pixel ratio 2 and 3.
+**1b. The training ring stands in the way home.** Town is top left, Home bottom left, the ring lies exactly between them (`blocks`, x 0 to 468, y 805 to 1084), so she runs all the way round. Clear the straight way between Town and Home: the ring moves off it (right hand side or further back, whichever leaves the middle open and Mahito's door free), or it stops being a wall and she trots through it. No walk between two exits may be more than a little longer than the straight line. Everything that stands, sits or plays there moves along (scenes, seats, strolls, digs, the tunnel spot, Mahito's line about living next to a tunnel).
+**1c. Leaving a place is still hard.** Today: a side edge works only when Daddy points within 80 units of the edge AND she is that near; `down`, doors and arches never react to walking at all, only to a tap on the sign. Wanted: **every** way out works by walking to it, by tapping its sign and by tapping anywhere near its door or edge. The area is clearly bigger (about double at the sides, a good strip at the bottom, a wide half circle round doors and arches; signs and doors at least 64 px to tap). Not by accident: it only counts when Daddy points at the way out, not when she strolls, plays, follows a ball or walks past; a short hold or a second step for a finger that only passes by; coming in never sends her straight back. Try it with thumbs in mind: 50 real leavings per place on paper and by taps, all right at the first try, and 50 walks along the edges without leaving by accident.
+**1d. The ring in a minigame cuts into her head.** The closing ring is wiped away where it crosses her face (`keepClear` in `minigames/ringPlan.js`), which looks like clipping, and in games where she watches from the corner a big ring lies over her. Wanted: rings are always whole and never touch her head: smaller start, other place, or she sits further aside. The same for circus acts, cups, the bakery touch and friends' games, at both sizes.
+**1e. Settings.** A small ⚙️ button in the top bar right next to the Journal opens Settings at once. The Settings tab leaves the Journal (one place only). The bar must still fit at 360 px with three low needs, the time and five digit coins.
+**1f. The doll stand leaves the lounge.** The stand (`plush_shelf`) goes; that corner stays free. The dolls get their own page in the **Collection** (the button is already in the lounge's bar): a shelf with every doll, found or not, how to get it, tap one = Lara plays with it. She can still take them out by herself. Nothing anybody owns is lost; a bought stand is paid back. Texts that name the stand change.
+
+## 2. Sleeping and time
+**2a. Long sleep.** Hold a finger on Lara's bed (about half a second, a small ring fills): a card with **"Nap until evening"** (only before 16:00, wakes at 17:00) and **"Long sleep until tomorrow"** (any time, even when she is not tired; wakes about 7:00). A short tap on the bed stays as it is. "Sleep until morning" stays at night. The night screen plays, about 2 seconds, then the new day.
+- It uses the way `systems/morning.js` goes: needs never fall under the floor, energy full, nobody wakes up hungry or in a hurry.
+- Not during a scene, visit, potty trip, shift, battle or minigame; Lara has to be at home.
+- No farming: the morning coins only come if something was done the day before (a meal, lesson, talk, shift, scene…). Good care days are paused by a skipped day, never lost; habits don't fade because of it.
+- A skipped day may skip a Card Cup or an hour, but never something for good: whatever was waiting still waits.
+**2b. Ordinary sleep and naps** make the time fly while she sleeps (about 20 times), until she is rested or Daddy wakes her.
+**2c. Tips.** In the first three days, when What next? has nothing left for today or she is tired: "Done for today? Hold her bed for a long sleep 🌙". Three times at most, never on top of something else, then never again (`data/help.js`). An old save gets it once. One line stays in What next? on empty days.
+
+## 3. Less waiting
+Meet somebody or open something nearly every day of the first week:
+| | Now | New |
+|---|---|---|
+| Town and Pierrot (with Sit 1) | day 3 | **day 2** |
+| Circus tent, Pomni and Jax (Pierrot 2 hearts or the flyers) | 4 | **3** |
+| Vox | 5 | **4** |
+| Mahito | 7 | **5** |
+| SMG4 | 9 | **6** |
+| The Grinch and Max outside the season | 11 | **7** |
+| Visits at home | 4 | **3** |
+| Friends among themselves (little scenes) | 10 | **7** |
+| Card Cup | last 2 of every 7 days | **last 2 of every 5** |
+| Movie night and picnic | every 7 days, 3 apart | **every 4, 2 apart** |
+| New quests | 1 a day from each friend | **2 a day from each friend** |
+Big heart scenes and the circus story stay at one big moment a day: they deserve their own day, and a long sleep brings the next. Friends' hours stay; the nap helps with those. Hearts, prices and prizes stay. If the paper players show days with too much at once, spread them by a day and say so in the log.
+Every text that names a day or an hour is checked against the new table ("Come back on day 3", "The town opens on day 3", What next?, quest hints, the Map, door notes).
+
+## 4. Training and minigames: quicker and smoother
+**4a. Rings 20% faster everywhere:** closing time and pause x 0.8, first wait 600 → 350 ms. The windows for Perfect, Great and Good keep their milliseconds, so it feels quicker, not harder; a closing ring never takes less than 850 ms. Hold gauges and pauses between steps about 15% quicker. One number for each in the data.
+**4b. More XP:** a lesson gives 15, plus 0 / 7 / 15 for one / two / three stars (was 6 plus 0 / 3 / 6): two and a half times as much. A followed scent gives 20 for Track (was 8). Sit 3 takes two or three lessons. XP already earned stays.
+**4c. The flow, no new rules:** tap the ring or Train, tap a lesson, it starts: under a second and a half, no tip card once she has done that lesson twice. Steps run into each other without a stop. At the end one small result over the lawn (stars, the XP bar filling, a level up gets its moment) with **Again** and **Done**; Again starts at once, without walking or the picker. Lara goes to the mat by herself and stays there between lessons. Every tap answers at once: sound, a small bounce, her face. No dropped frames at `SLOW_CPU=6`.
+**4d.** What depends on it is looked at again: energy per lesson, cups, bakery stars and quests that ask for a level. Nothing may be skipped or blocked because she learns faster.
+
+## 5. Lines
+All 4,455 texts went through an automatic check (length, doubles, typing) and the newest 900 were read: they are good. Fix only these, in the voice of whoever says them (docs/VOICES.md):
+- Mahito's first meeting: "Come play again. I'm in the burrow…", but the burrow stays shut until 4 hearts and he is rude through the curtain. Something like "Come play again. Not at my door. That stays shut. Hee hee."
+- "training mat" / "park mat" in hints and quests → "training ring".
+- Everything that names a day, an hour, the doll stand or the Settings tab and changes with this plan.
+- A double space in the circus story ("HONK.  [moved to tears]"); 36 texts with ' instead of ’.
+- After the new day table: read each friend's first meeting, quests and scenes in the order they now come. Nobody may mention somebody she has not met yet or something that has not happened.
+A changed line must fit the scene, the quest and the line before and after it. Don't rewrite what works.
+
+## 6. Check at the end
+A new game and an old save, two game weeks each by taps: once played normally, once with a long sleep every time What next? is empty. A third on paper that long-sleeps three days in a row at every point of the story. Nothing gets stuck, is told twice, overlaps or is lost. New day table into docs/PLAYTHROUGH.md. Every test, the content check, both phone sizes, play build.

@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · Playtest 1
+Did: the owner played on the phone. Everything found, with causes and numbers, is in `docs/PLAYTEST_1.md`, step P1 on the board. No game code changed.
+For Claude: after Odin, the softer voice and the light version. The big two week test at the end of tonight's work is better done after P1, once.
+
 ## 2026-12-25 · Claude · B2: tricks and habits
 Did: tap Lara, Talk, and ask for a trick (or type it: "high five", "take a bow"). Something she never learned goes sweetly wrong, level 1 is wobbly, 3 neat, 6 showing off. Every friend but Max teaches her one at 4 hearts ("Learn a trick" in their talk, wherever they stand): a word, her first try, all wrong, and then she has it. "Untouchable" really jumps away from Daddy's tap. A friend who is there has a word to a trick, their own or somebody else's. She practises by herself now and then, in a good mood more often.
 Habits: cuddles, training, digging, playing, cooking. What Daddy did most in the last seven game days gives her a few more ideas of that kind and a line on her Journal page ("Lately: a proper little digger"). Skills page: all her tricks and how well they go.

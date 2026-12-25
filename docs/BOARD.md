@@ -10,6 +10,7 @@ Only one Claude Code chat works at a time.
 - [ ] [ ] **B4. Lara's softer voice** (small): ten sounds swapped, sniffing and eating go — `assets/incoming/sounds_soft/README.md`
 
 **Part C: finish**
+- [ ] [ ] **P1. Playtest 1:** what the owner found on the phone: ways out, the training ring in the way, long sleep, less waiting, quicker training, Settings button, doll stand — docs/PLAYTEST_1.md. After B3, B4 and the light version
 - [ ] [ ] **C1. The owner plays it on the real phones;** what they find is fixed first
 - [ ] [ ] **C2. Last check:** everything played once more, speed on the Blackview Wave 10, old saves, leftovers and unused files out — docs/NIGHT_PLAN.md part 13 is the recipe
 - [ ] [ ] **C3. The Android app (APK)** with the new icon (`assets/incoming/final_set/app_icon_*`) — DESIGN §15
