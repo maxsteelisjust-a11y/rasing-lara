@@ -6,7 +6,7 @@ import { goButton } from './goButton.js';
 const GAP_MS = 260, LOOK_MS = 300, SEEN_MS = 1200;      // between two messages, how often news looks whether it may, and how long a message must have stood to count as read
 const GO_MS = 5000;                                     // a message with a Go button stays long enough to tap it
 const KEEP = 6, FRESH_MS = 120000;                      // news waiting at most, and how long it stays news
-const BUSY = '.sheet.open, .dialogue:not(.out), .cutscene, .duel, .reveal:not(.out), .card-view, .shift, .cupshow, .digtap, .ask-card, .bk-note, .bk-end, #knock, #nightfall, #ring, .ticketshow';
+const BUSY = '.bigmoment, .sheet.open, .dialogue:not(.out), .cutscene, .duel, .reveal:not(.out), .card-view, .shift, .cupshow, .digtap, .ask-card, .bk-note, .bk-end, #knock, #nightfall, #ring, .ticketshow';
 const LOW = '.sheet.open, .dialogue:not(.out):not(.high), #knock, #tillMorning, .shift, .digtap, .duel, .cupshow, .ask-card, .bk-note, .bk-end';
 let last = 0, until = 0, shown = null, queue = [], look = 0;
 

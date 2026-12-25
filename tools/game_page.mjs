@@ -91,6 +91,7 @@ export async function finishedSave(g, { day = 10, minutes = 12 * 60 } = {}) {
     for (const id of Object.keys(CARDS)) cards.add(id);
     for (const k of Object.keys(state.skills)) state.skills[k] = { level: 6, xp: 0 };
     for (const id of Object.keys(ROOMS)) if (!state.unlocked.rooms.includes(id)) state.unlocked.rooms.push(id);
+    state.told = Object.keys((await import('/src/data/openings.js')).OPENINGS);     // no news about what has long been open
     state.bakery.stars = 5;
     state.clock.day = d; state.clock.minutes = m;
     state.cards.starter = true;

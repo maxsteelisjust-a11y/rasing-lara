@@ -37,8 +37,6 @@ export const SCENT_TEXT = {
   tip: 'Paw prints! Tap them one by one 👃',
   found: (name) => `Lara followed a scent and found: ${name}.`,
   foundSub: (friend) => `It smells of ${friend}. It goes on the little shelf in the lounge.`,
-  coins: 'Somebody lost these here. Finders keepers!',
-  treat: 'Still good! It’s in the fridge.',
   rug: 'It was rolled up right beside it. Put it out with Decorate.',
   rugOwned: (coins) => `Another moon rug! She has one already · +${coins} 🪙`,
   full: 'The little shelf in the lounge is full: one thing from every friend.',

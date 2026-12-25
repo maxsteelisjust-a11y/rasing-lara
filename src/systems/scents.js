@@ -77,7 +77,7 @@ export const scents = {
   small() {
     const kind = weighted(E.small);
     if (kind === 'card') return { kind: 'card', ...cards.add(pick(cards.pool(weighted(DIG_LOOT.park.cardOdds)))) };
-    if (kind === 'coins') { const amount = between(E.coins); wallet.earn(amount); return { kind: 'coins', amount, sniffed: true }; }
+    if (kind === 'coins') { const amount = between(E.coins); wallet.earn(amount); return { kind: 'coins', amount }; }
     const id = pick(E.treats);
     fridge.add({ [id]: 1 });
     return { kind: 'treat', id };

@@ -48,6 +48,8 @@ export const WHEN = [
   // ---- nice things
   { on: 'coins:changed', if: (e) => e.change > 0, play: 'coin' },
   { on: 'friend:heart', play: 'heart' },
+  { on: 'moment:big', is: 'heart', play: 'heart' },
+  { on: 'moment:big', is: 'place', play: 'stars' },                   // a cup and a bakery star have rung already
   { on: 'quest:done', play: 'heart' },
   { on: 'careDay:done', play: 'heart' },
   { on: 'ticket:punched', is: 'hole', play: 'perfect' },              // a hole in her circus ticket

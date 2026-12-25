@@ -17,7 +17,7 @@ import { nightFalls } from './morningOffer.js';
 import { toast, news } from './toast.js';
 
 const CHECK_MS = 5000, WAKE_MS = 500;
-const ASIDE = '.sheet, .dialogue, .cutscene, .duel, .reveal, .shift, .cupshow, .ask-card, #nightfall, #knock';   // a screen that is up: no tip now
+const ASIDE = '.sheet, .dialogue, .cutscene, .duel, .reveal, .bigmoment, .shift, .cupshow, .ask-card, #nightfall, #knock';   // a screen that is up: no tip now
 
 /** Why she can't sleep for long right now (a few words), or null. */
 export function notNow() {

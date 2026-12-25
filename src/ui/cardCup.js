@@ -22,6 +22,7 @@ import { ringLine } from './ringmaster.js';
 import { closeSheet } from './sheet.js';
 import { addNote } from './notes.js';
 import { toast, news } from './toast.js';
+import { bigMoment } from './bigMoment.js';
 
 const T = C.text, title = `<h2>${C.icon} ${C.name}</h2>`;
 const judge = (kind, mood = 'happy') => says(headOf(VISITORS[C.judge].head, mood), VISITORS[C.judge].name, pick(C.says[kind]));
@@ -106,6 +107,7 @@ function battlePage(t) {
 async function trophyPage(t, pay) {
   const rank = C.ranks[pay.rank], opens = pay.first && C.ranks[pay.rank + 1], line = judge('champion') + boss('won');
   addNote(C.icon, T.wonNote(rank.name));
+  await bigMoment('cup', { img: rank.trophy, title: T.won(rank.name) }, { now: true });
   if (pay.find) bus.emit('finds:show', [pay.find]);
   const choose = () => prizes.ready().includes(pay.pick), waits = () => pay.pick?.why === 'shiny' && !prizes.idsOf(pay.pick).length;
   await page(t, () => `<div class="cupwon"><span class="glow"></span>${img(rank.trophy)}</div><h2>${T.won(rank.name)}</h2>${line}

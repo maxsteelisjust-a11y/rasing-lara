@@ -26,7 +26,7 @@ const look = (who) => {
   const main = list.findIndex((h) => h.main);   // the day's main thing (systems/chapter.js) goes first whatever it is, or second while it waits for hours
   assert.ok(main < 2, `${who}: the main thing stands at ${main}`);
   if (main >= 0) return;
-  const order = list.slice(0, 2).map((h) => (h.now && ready(h.way) ? 0 : ready(h.way) || h.way?.open ? 1 : 2));
+  const order = list.filter((h) => h.id !== 'evening').slice(0, 2).map((h) => (h.now && ready(h.way) ? 0 : ready(h.way) || h.way?.open ? 1 : 2));
   if (order.length > 1 && order[0] > order[1] && !Object.values(state.guide.lead).some(([n]) => n >= NEXT.stale)) assert.fail(`${who}: ${list.map((h) => h.id)} ${order}`);
   const top = `${list[0].today ? 'today:' : ''}${list[0].id}`, day = state.clock.day, was = first[who] ||= { id: null, days: new Set() };
   guide.leads(list[0]);

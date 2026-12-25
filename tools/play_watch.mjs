@@ -6,13 +6,13 @@ import { ZONES } from '../src/data/zones.js';
 
 const SIGNS = [...Object.values(ROOMS), ...Object.values(ZONES)].map((r) => r.name).filter(Boolean), sign = (text) => SIGNS.some((n) => text.endsWith(n) && text.length <= n.length + 4);   // where she is now: that may come as often as she walks in
 const OFTEN = { bubble: 5, toast: 4 };      // the same words more often than this on one game day are too much
-const TOGETHER = [['cutscene', 'dialogue'], ['shift', 'reveal'], ['cupshow', 'dialogue'], ['duel', 'dialogue'], ['shift', 'dialogue'], ['sheet', 'ask'], ['reveal', 'sheet'], ['reveal', 'duel'], ['card-view', 'sheet'], ['card-view', 'duel'], ['toast', 'sheet'], ['toast', 'shift'], ['toast', 'duel'], ['toast', 'cupshow'], ['toast', 'cutscene']];   // meant to be (a talk under a message is not)
+const TOGETHER = [['cutscene', 'dialogue'], ['shift', 'reveal'], ['cupshow', 'dialogue'], ['duel', 'dialogue'], ['shift', 'dialogue'], ['sheet', 'ask'], ['reveal', 'sheet'], ['reveal', 'duel'], ['moment', 'cupshow'], ['moment', 'duel'], ['moment', 'shift'], ['card-view', 'sheet'], ['card-view', 'duel'], ['toast', 'sheet'], ['toast', 'shift'], ['toast', 'duel'], ['toast', 'cupshow'], ['toast', 'cutscene']];   // meant to be (a talk under a message is not)
 
 export function watcher(g, wrong) {
   const places = {};
   const open = () => g.ev((fine) => {
     const W = window.eyes = { said: { bubble: {}, toast: {} }, over: {}, jokes: [], last: {} }, app = document.getElementById('app');
-    const things = { sheet: '.sheet.open', dialogue: '.dialogue:not(.out) .panel, .dialogue:not(.out)', reveal: '.reveal:not(.out)', duel: '.duel', shift: '.shift', cupshow: '.cupshow', ask: '.ask-card section', knock: '#knock', note: '.bk-note .paper', night: '#tillMorning', ring: '#ring', dig: '.digtap', cutscene: '.cutscene', 'card-view': '.card-view', toast: '#toast.show' };
+    const things = { sheet: '.sheet.open', dialogue: '.dialogue:not(.out) .panel, .dialogue:not(.out)', reveal: '.reveal:not(.out)', moment: '.bigmoment:not(.out)', duel: '.duel', shift: '.shift', cupshow: '.cupshow', ask: '.ask-card section', knock: '#knock', note: '.bk-note .paper', night: '#tillMorning', ring: '#ring', dig: '.digtap', cutscene: '.cutscene', 'card-view': '.card-view', toast: '#toast.show' };
     const say = (kind, text) => { if (!text || W.last[kind] === text) return; W.last[kind] = text; W.said[kind][text] = (W.said[kind][text] || 0) + 1; };
     const box = (sel) => { for (const e of app.querySelectorAll(sel)) { const r = e.getBoundingClientRect(); if (r.width > 4 && r.height > 4 && +getComputedStyle(e).opacity > 0.4) return r; } return null; };
     let two = {};

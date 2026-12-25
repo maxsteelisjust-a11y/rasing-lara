@@ -15,7 +15,7 @@ export function closeTop() {
   const roots = [...app.children].filter((e) => !e.matches('.out, .away, #stage')).map((e, i) => ({ e, i, z: +getComputedStyle(e).zIndex || 0 })).sort((a, b) => b.z - a.z || b.i - a.i);
   const mini = document.body.classList.contains('minigame');
   for (const { e } of roots) {
-    if (mini && !e.matches('.dialogue, .reveal, .ask-card, .card-view')) continue;   // the minigame lies over everything else
+    if (mini && !e.matches('.dialogue, .reveal, .bigmoment, .ask-card, .card-view')) continue;   // the minigame lies over everything else
     const button = e.matches('[data-back]') ? e : [...e.querySelectorAll('[data-back]')].filter(seen).at(-1);
     if (button) { button.click(); return true; }
     if (e.matches('.dialogue')) { e.click(); return true; }   // somebody is talking: on to the next line

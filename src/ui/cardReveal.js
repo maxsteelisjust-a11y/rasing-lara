@@ -2,7 +2,7 @@
 // tap to go on:
 // a card waits face down in the light of its rarity, then turns over and sparkles: the rarer, the bigger the show (data/reveals.js). Coins and finds pop up, the very
 // first dig opens the buried chest with the Starter Deck, and a pack is torn open first and ends with its cards side by side. Styles in ui/reveal.css.
-// Emits 'finds:done' when the last screen is gone.
+// Small finds (data/bigMoments.js) get no screen: they fly to the top bar. One lot at a time, never over a big moment. Emits 'finds:done' when the last screen is gone.
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
 import { cards } from '../systems/cards.js';
@@ -18,12 +18,33 @@ import { VISITORS } from '../data/visitors.js';
 import { REVEAL, PACK, SPARE } from '../data/reveals.js';
 import { cardHtml } from './cardView.js';
 import { bitsHtml } from './cardMoment.js';
+import { flyIn } from './flyIn.js';
+import { SMALL } from '../data/bigMoments.js';
 
 const BURST_GAP = 420;   // ms between two bursts of the same card
 
+const waiting = [];
+
 export function initCardReveal() {
-  bus.on('finds:show', (finds) => setTimeout(() => show(finds), 300));
+  bus.on('finds:show', (finds) => { waiting.push(finds); setTimeout(next, 300); });
 }
+
+/** The next lot, once the last one and any big moment are gone. */
+function next() {
+  if (!waiting.length) return;
+  if (document.querySelector('.reveal:not(.pick), .bigmoment')) { setTimeout(next, 200); return; }
+  const finds = waiting.shift(), small = finds.filter(isSmall), done = async () => { bus.emit('save:now'); if (small.length) await tell(small); bus.emit('finds:done'); };
+  if (small.length < finds.length) show(finds.filter((f) => !isSmall(f)), done); else done();
+}
+
+const isSmall = (f) => SMALL.kinds.includes(f.kind) || (f.kind === 'card' && !f.isNew && !f.shiny && SMALL.copies.includes(CARDS[f.id].rarity));
+const FLIES = {
+  coins: (f) => ({ sign: '🪙', text: `+${f.amount}`, to: 'coins' }),
+  find: (f) => ({ img: FINDS[f.id].img, text: FINDS[f.id].name, to: 'book' }),
+  treat: (f) => ({ img: FOODS[f.id].img, text: FOODS[f.id].name, to: 'book' }),
+  card: (f) => ({ img: CARDS[f.id].art, text: `${CARDS[f.id].name}, one more`, to: 'book' }),
+};
+function tell(small) { bus.emit('find:shown', small[0].kind); return flyIn(small.map((f) => FLIES[f.kind](f))); }
 
 /** Turn the finds into screens to show in order. */
 function screens(finds) {
@@ -34,17 +55,16 @@ function screens(finds) {
   });
 }
 
-function show(finds) {
+function show(finds, done) {
   const list = screens(finds);
   let i = -1;
-  if (!list.length) return;
   const el = document.createElement('div');
   el.className = 'reveal';
   el.dataset.back = '';
   document.getElementById('app').appendChild(el);
   const next = () => {
     i++;
-    if (i >= list.length) { el.classList.add('out'); setTimeout(() => el.remove(), 220); bus.emit('save:now'); bus.emit('finds:done'); return; }
+    if (i >= list.length) { el.classList.add('out'); setTimeout(() => el.remove(), 220); done(); return; }
     draw(el, list[i]);
   };
   el.addEventListener('click', (e) => {
@@ -117,15 +137,9 @@ const DRAW = {
     });
     at(R.wait + R.flip, () => { delete el.dataset.busy; });
   },
-  coins(el, s) {
-    el.innerHTML = `<div class="stage"><span class="coin">🪙</span></div><h3>+${s.amount} coins</h3><p>${s.sniffed ? SCENT_TEXT.coins : 'Lara dug up some shiny coins!'}</p>${tap}`;
-  },
   keepsake(el, s) {
     const k = KEEPSAKES[s.id];
     el.innerHTML = `<div class="stage">${glow()}<img class="find present" src="${url(k.img)}" alt=""></div><h3>${k.name}</h3><p>${SCENT_TEXT.foundSub(VISITORS[k.who].name)}</p>${tap}`;
-  },
-  treat(el, s) {
-    el.innerHTML = `<div class="stage"><img class="find" src="${url(FOODS[s.id].img)}" alt=""></div><h3>${FOODS[s.id].name}</h3><p>${SCENT_TEXT.treat}</p>${tap}`;
   },
   prize(el, s) {
     const f = FURNITURE[s.id];
@@ -134,11 +148,6 @@ const DRAW = {
   present(el, s) {
     const p = presents.item(s.id);
     el.innerHTML = `<div class="stage">${glow()}<img class="find present" src="${url(p.img)}" alt=""></div><h3>${p.name}</h3><p>${PRESENT_TEXT.where[p.bag]}</p>${tap}`;
-  },
-  find(el, s) {
-    const f = FINDS[s.id];
-    el.innerHTML = `<div class="stage"><img class="find" src="${url(f.img)}" alt=""></div><h3>${f.name}</h3>
-      <p>A little treasure for the collection ✨</p>${tap}`;
   },
 };
 

@@ -44,7 +44,7 @@ export const scenes = {
   },
 
   /** The room Daddy is in (not one that is going away). */
-  room() { return game && roomScenes().find((s) => s.sys.isActive() && !s.leaving) || null; },
+  room() { return game && roomScenes().find((s) => s?.sys.isActive() && !s.leaving) || null; },
 
   /** True while one place changes into another. */
   get moving() { return !!move || !!next; },

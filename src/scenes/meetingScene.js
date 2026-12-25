@@ -63,7 +63,7 @@ export class MeetingScenes {
   }
 
   /** Something has the screen already: a talk, a sheet, a card, a lesson. */
-  taken() { return panelOpen() || !!document.querySelector('.sheet, .reveal, .duel, .digtap, .cupshow, body.minigame'); }
+  taken() { return panelOpen() || !!document.querySelector('.sheet, .reveal, .bigmoment, .duel, .digtap, .cupshow, body.minigame'); }
 
   /** A quest asked her to come here: its scene plays once she has walked in, or as soon as she is awake and nothing else is on the screen. */
   arrived() {

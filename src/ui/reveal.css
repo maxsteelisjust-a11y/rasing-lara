@@ -58,3 +58,30 @@
 .reveal.pick.many{justify-content:flex-start}.pick.many .big{width:min(38vw,19vh,170px);flex:none}
 .pick.many .choices.n4{flex:1;min-height:0;overflow-y:auto;align-content:start;gap:5px}
 .pick.many .cardcell small{font-size:12px}
+/* a big moment (ui/bigMoment.js): light, the picture large, the words, and her in front */
+.bigmoment{position:absolute;inset:0;z-index:62;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 18px 30px;overflow:hidden;text-align:center;
+  background:radial-gradient(circle at 50% 42%,#fffdfd 0 18%,#fff2f8ee 45%,#f7dcecf2);animation:rvfade .22s ease-out}
+.bigmoment.out{opacity:0;transition:opacity .2s}
+.bigmoment .rays{position:absolute;left:50%;top:40%;width:900px;height:900px;margin:-450px;border-radius:50%;opacity:.8;animation:rvspin 26s linear infinite;
+  background:repeating-conic-gradient(var(--tint) 0 9deg,#fff0 13deg 26deg,var(--tint) 30deg);-webkit-mask-image:radial-gradient(closest-side,#000 22%,transparent);mask-image:radial-gradient(closest-side,#000 22%,transparent)}
+.bigmoment .stage{position:relative;display:grid;place-items:center;animation:rvbig .5s cubic-bezier(.3,1.7,.5,1)}
+.bigmoment .halo{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,var(--tint) 40%,#fff0);opacity:.8;animation:rvhalo 1.8s ease-in-out infinite}
+.bigmoment .what{position:relative;width:min(54vw,230px);height:min(54vw,230px);object-fit:contain;filter:drop-shadow(0 6px 10px #9a3e6a33)}
+.bigmoment.place .what{object-fit:cover;object-position:50% 20%;border-radius:50%;border:6px solid #fff;background:#fff;box-shadow:0 6px 18px #9a3e6a44}
+.bigmoment.place .what{width:min(66vw,270px);height:min(66vw,270px);object-position:50% 38%}
+.bigmoment .n{position:absolute;bottom:-12px;padding:3px 16px;border-radius:20px;background:#fff;border:3px solid var(--pink);font:900 24px/1.2 "Trebuchet MS",sans-serif;color:#c2407a}
+.bigmoment .bk-stars{position:relative;display:flex;gap:4px}.bigmoment .bk-stars img{width:min(15vw,60px)}
+.bigmoment .bits{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.bigmoment .bits>*{grid-area:1/1}
+.bigmoment .bit>img{width:38px;height:38px}.bigmoment .bit{animation-duration:1.25s}
+.bigmoment h3{position:relative;margin:26px 0 0;font:900 27px/1.12 "Trebuchet MS",sans-serif;color:#7a3b66}
+.bigmoment p{position:relative;margin:2px 0 0;max-width:330px;font-size:15px;line-height:1.35;color:#7a3b66}
+.bigmoment .her{position:relative;height:min(24vh,190px);margin-top:10px;animation:rvhop .62s .25s ease-in-out 3 alternate}
+@keyframes rvfade{from{opacity:0}}
+@keyframes rvbig{0%{transform:scale(.4);opacity:0}100%{transform:scale(1)}}
+@keyframes rvhop{to{transform:translateY(-12px)}}
+/* a small thing on its way to the top bar (ui/flyIn.js) */
+.flyin{position:absolute;z-index:23;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px;pointer-events:none}
+.flyin>img{height:54px;max-width:74px;object-fit:contain;filter:drop-shadow(0 3px 5px #9a3e6a44);animation:rvbig .3s cubic-bezier(.3,1.7,.5,1)}
+.flyin>span{font-size:44px;line-height:1.1;animation:rvbig .3s cubic-bezier(.3,1.7,.5,1)}
+.flyin small{padding:2px 10px;border-radius:12px;background:#fffffff0;font-weight:800;font-size:13px;color:#7a3b66;white-space:nowrap}
+#journalBtn.pop{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}

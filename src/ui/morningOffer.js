@@ -7,7 +7,7 @@ const CHECK_MS = 500, AFTER_MS = 2600;   // she has slept this long before the b
 const DARK_MS = 500, NIGHT_MS = 1100;    // fading to dark, and how long the night shows
 let button = null, night = null, since = 0;
 
-const calm = () => { const r = scenes.room(); return !!r?.brain?.sleeping && !scenes.moving && !document.querySelector('.sheet, .dialogue, .cutscene, .duel, .reveal, .shift, .journal, .ask-card, .minigame'); };
+const calm = () => { const r = scenes.room(); return !!r?.brain?.sleeping && !scenes.moving && !document.querySelector('.sheet, .dialogue, .cutscene, .duel, .reveal, .bigmoment, .shift, .journal, .ask-card, .minigame'); };
 
 export function initMorningOffer() {
   setInterval(() => {

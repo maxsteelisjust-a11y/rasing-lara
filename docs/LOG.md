@@ -12,6 +12,14 @@ Art needed: (or "none")
 
 ---
 
+## 25 Dec 2026 · Claude · P5 part 5: big moments and small ones
+Did: every reward of the game is on a list now (`docs/REWARDS.md`: what it did before, what it does now) and goes one of two ways.
+**Big** (`ui/bigMoment.js`, numbers and words in `data/bigMoments.js`): the hearts 4, 6, 8 and 10, a cup (dog show, circus, Card Cup), a bakery star, a new place (town, bakery, circus, Noodle Bar and the secret ones). Light, the picture large, her pose, its sound, 2.8 seconds, a tap ends it. They queue: never over a talk, a page, a scene, a card or each other. Cards from new to Legendary, keepsakes, presents and packs keep their own screens, which now queue too (two lots at once used to lie on top of each other).
+**Small** (`ui/flyIn.js`): coins and finds she digs up, biscuits from a scent and one more copy of a Common card have no window any more: held up over Lara with a name for a moment, then off to the purse or the Diary's book. Digging goes on without a tap.
+Decided: a Rare copy still turns over (it counts for a deck); the other hearts only show in the talk; shops and new things to do stay a message, only places are big.
+Tested: test_rewards (new, 360 and 412), looked at once at 360, test_friend_rewards, test_guide_play, test_tracking_play, test_days, test_guide, test_chapters, test_reopen, content check.
+Open: the checks at the end of P5 (both sizes, old saves on day 12 and 25, the first three days by taps), then C0b.
+
 ## 25 Dec 2026 · Claude · P5 part 4: cooking, bath and brushing, not the same twice
 Did: every time a little different (`minigames/vary.js`): one ring, try, circle or slice more or less, the ring a bit to the side, the pink zone a bit higher or lower, tangles and strokes in another order, and steps that may change places do (egg or milk first, tangles or strokes first, shake or towel first). Speed, windows, stars and rewards are the same, on average as long as before.
 Now and then something comes along (`minigames/passer.js`, a bit more than every second game, never the same twice running): Odin sits in the corner and begs, whoever is visiting puts in a word they already had, an egg rolls away (tap it, or Lara stops it with her nose), the rubber duck floats by (a tap squeaks), one tangle is stubborn and takes two taps. Always at the edge, behind rings and gauges.

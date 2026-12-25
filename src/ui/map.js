@@ -17,6 +17,7 @@ import { help } from '../systems/help.js';
 import { VISITORS } from '../data/visitors.js';
 import { openSheet } from './sheet.js';
 import { toast, news } from './toast.js';
+import { bigMoment } from './bigMoment.js';
 import { addNote } from './notes.js';
 
 export function initMap() {
@@ -27,7 +28,7 @@ export function initMap() {
       if (!text || state.unlocked.rooms.includes(id) || !places.open(id)) continue;
       state.unlocked.rooms.push(id);
       addNote(r.icon, text);
-      news(text, 3600);
+      bigMoment('place', { img: r.day, title: r.name, sub: text });
       bus.emit('save:now');
     }
   };

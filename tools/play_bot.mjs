@@ -13,6 +13,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
   const busy = () => g.ev(() => {
     const L = window.__lara, app = document.getElementById('app'), has = (s) => !!app.querySelector(s), room = L.scenes.room();
     if (L.game.scene.isActive('Minigame')) return 'mini';
+    if (has('.bigmoment:not(.out)')) return 'moment';
     if (has('.reveal:not(.out)')) return 'reveal';
     if (has('.dialogue:not(.out)')) return 'talk';
     if (has('.duel')) return 'duel';
@@ -212,6 +213,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
   }
   const STEP = {
     mini: async () => { const l = await look().catch(() => null); if (l) await PLAY[l.do](l); },
+    moment: async () => { await sleep(400); await tap('.bigmoment:not(.out)'); return sleep(300); },
     reveal: async () => { if (await tap('.reveal.pick:not(.out) [data-id]')) { await sleep(150); await tap('.reveal.pick:not(.out) [data-take]'); return sleep(400); } if (!await tap('.reveal:not(.out) [data-act="done"]')) await mouse.click(180, 640); await sleep(320); },
     talk, duel, shift,
     shiftEnd: async () => { await tap('.bk-end .hot'); await sleep(200); },

@@ -5,6 +5,7 @@ import { STARS, TEXT } from '../data/bakery.js';
 import { DADDY } from '../data/townsfolk.js';
 import { bakery } from '../systems/bakery.js';
 import { starRow } from './jobPaper.js';
+import { bigMoment } from './bigMoment.js';
 import { heartScenes, handInHere } from './visitorTalk.js';
 import { TWIST_TEXT } from '../data/regulars.js';
 
@@ -12,6 +13,7 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 export async function shiftEnd(job, { coins, tips, points, star, first, flower, scenes, ready }) {
   const { notes, text } = job.def, why = job.blocked(), next = bakery.next(), again = !why && !scenes.length && !ready.length;
+  if (star) await bigMoment('star', { html: starRow(star), title: TEXT.star(star), sub: `Opens: ${STARS[star - 1].opens}` }, { now: true });
   const el = document.createElement('div');
   el.className = 'bk-end';
   el.innerHTML = `<section><h2>${first ? 'First shift done!' : 'Shift done!'}</h2>

@@ -5,7 +5,7 @@ import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { url } from '../core/assets.js';
 import { ECONOMY } from '../data/economy.js';
-import { PIECES, TEXT, BERRY, BERRY_PIECE } from '../data/bakery.js';
+import { PIECES, STARS, TEXT, BERRY, BERRY_PIECE } from '../data/bakery.js';
 import { bakery } from '../systems/bakery.js';
 import { noodleBar } from '../systems/noodleBar.js';
 import { jobHours } from '../systems/jobHours.js';
@@ -20,7 +20,8 @@ import { startShift } from './shift.js';
 import { pic, paperNote, pieceTag, starRow, leaveFirstNote } from './jobPaper.js';
 import { openNoodleJobs } from './noodleSheet.js';
 import { addNote } from './notes.js';
-import { toast, news } from './toast.js';
+import { toast } from './toast.js';
+import { bigMoment } from './bigMoment.js';
 
 const SHOP = 'bakery', B = bakery.def.notes;
 
@@ -76,7 +77,7 @@ function jobSheet(body, close) {
 export function initBakerySheet() {
   bus.on('bakery:star', (n) => {
     addNote('🌟', TEXT.star(n));
-    if (!document.body.classList.contains('shift-on')) news(TEXT.star(n), 3200);
+    if (!document.body.classList.contains('shift-on')) bigMoment('star', { html: starRow(n), title: TEXT.star(n), sub: `Opens: ${STARS[n - 1].opens}` });
   });
   bus.on('shift:paid', ({ job, first, coins, tips }) => { if (job === bakery) addNote(TEXT.icon, `${TEXT.diary(coins + tips)}${first ? ` ${TEXT.morning}.` : ''}`); });
   leaveFirstNote(bakery);

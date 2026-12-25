@@ -60,7 +60,7 @@ export const friends = {
     f.points = Math.min(F.max * F.perHeart, f.points + n);
     bus.emit('friend:points', id);
     const after = this.hearts(id);
-    if (after > before) bus.emit('friend:heart', { id, hearts: after });
+    if (after > before) bus.emit('friend:heart', { id, hearts: after, from: before });
     const out = [];
     for (const [h, scene] of Object.entries(VISITORS[id].hearts || {})) {
       if (+h <= after && !f.scenes.includes(+h)) { f.scenes.push(+h); out.push({ hearts: +h, lines: this.voice(id, scene.lines), finds: this.rewardScene(scene) }); }

@@ -12,7 +12,9 @@ import { openSheet } from './sheet.js';
 import { startShift } from './shift.js';
 import { paperNote, pieceTag, starRow, leaveFirstNote } from './jobPaper.js';
 import { addNote } from './notes.js';
-import { toast, news } from './toast.js';
+import { toast } from './toast.js';
+import { bigMoment } from './bigMoment.js';
+import { ROOMS } from '../data/rooms.js';
 
 const { id: BAR, notes, text, pieces } = noodleBar.def;
 
@@ -44,7 +46,7 @@ function tellNews(aloud) {
   if (!noodleBar.hiring() || noodleBar.save.sign.told) return;
   noodleBar.save.sign.told = true;
   addNote(text.icon, text.news);
-  if (aloud) news(text.news, 3600);
+  if (aloud) bigMoment('place', { img: ROOMS[BAR].day, title: ROOMS[BAR].name, sub: text.news });
 }
 
 export function initNoodleSheet() {

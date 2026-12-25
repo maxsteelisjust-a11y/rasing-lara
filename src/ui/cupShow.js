@@ -11,6 +11,7 @@ import { CIRCUS_ID } from '../data/circusCups.js';
 import { cups } from '../systems/cups.js';
 import { state } from '../core/state.js';
 import { ringmaster } from './ringmaster.js';
+import { bigMoment } from './bigMoment.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const img = (key, cls = '') => `<img class="${cls}" src="${url(key)}" alt="">`;
@@ -102,7 +103,8 @@ export function openCupShow(skill, cupId) {
     pose = result.won ? 'celebrate' : 'idle';
     say = pick(SHOW.verdict[result.won ? 'win' : result.rosettes ? 'close' : 'none']);
     draw();
-    if (circus) ringmaster(result.won ? 'won' : 'lost', el);
+    const after = () => circus && el.isConnected && ringmaster(result.won ? 'won' : 'lost', el);
+    if (result.won) bigMoment('cup', { img: trophy, sub: cup.name }, { now: true }).then(after); else after();
   }
 
   draw();
