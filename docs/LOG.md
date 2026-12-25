@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · The blurred line and talks
+Did: the cause of the blurred line is found (the fur patch under her collars and the collars' straight cut), PLAYTEST_1 1a is rewritten, with the owner's screenshot in `docs/playtest/`. New standard for lines: quick ones stay short, **talks** have substance; ten finished talks in VOICES.md, PLAYTEST_1 section 5. The 12 word limit of the content checker counts for quick lines only from now on. No game code changed.
+
 ## 2026-12-25 · Claude (director chat) · Playtest 1
 Did: the owner played on the phone. Everything found, with causes and numbers, is in `docs/PLAYTEST_1.md`, step P1 on the board. No game code changed.
 For Claude: after Odin, the softer voice and the light version. The big two week test at the end of tonight's work is better done after P1, once.

@@ -5,7 +5,7 @@ One rule: **each visitor must sound like themselves in 1-2 short sentences.** Us
 (the reference image); the other four are my drafts for the owner to tweak. Lines marked [owner] are final.
 
 ## House rules
-- **Short.** One bubble = at most about 12 words, one or two sentences. A heart scene = up to 4 bubbles.
+- **Two kinds of lines (owner, 25 Dec 2026).** *Quick lines* (hello, on a walk, battles, minigames, customers): at most about 12 words. *Talks* and the heart of a scene: up to 35 words a bubble, three to six bubbles. Short and snappy is fine, but not everything may be a one-liner. See "Talks" below.
 - **In character first.** Owner decision (20 Dec 2026): they stay rude, smug and sharp like their originals. Jax insults, Gojo calls
   Lara weak, Vox looks down on everyone, Mahito pokes and pranks, SMG4 snarks, Pierrot clings. The warmth sits underneath and grows with
   hearts. **Owner confirmed (22 Dec 2026): swearing, crude humour and jealousy are approved.** The game is light, crude and funny with a mature but cute theme: a swear is a punchline, used where it lands, not every line.
@@ -31,6 +31,84 @@ Voices, nicknames and swearing levels in `src/data/visitors.js` fit. **Rule: a g
 - Jax liked (bone, treats): "A bone biscuit. Not bad" must be food-neutral. **Jax's quest asks for "a bone biscuit" but only accepts the Chew bone** (`bone`; Bone biscuit is a different item): line and hint must say "chew bone".
 - Over 12 words: Pomni 8 lines, Jax 3, Pierrot 2, SMG4 1. Trim them.
 **Still to write later:** only Gojo has a 6-heart scene, nobody has 8 or 10. Mahito, Vox and Pierrot have no quests; Pomni and Jax have one each. The visitor gift lines now name the character cards (CARDS.md section 5).
+
+## Talks: lines with something in them (owner, 25 Dec 2026)
+A talk is a small, real conversation. Afterwards Daddy knows something about this friend that he did not know before.
+**What makes one good**
+- **One thing, told exactly.** Not "I used to be lonely" but the shoes he slept in, the chair nobody takes, the spoon in the drawer.
+- **It turns.** It starts as a joke and lands somewhere honest, or the other way round. Never both feelings in every sentence.
+- **Different lengths.** A long bubble, then three words. A list, then silence. No punchline at the end of every bubble.
+- **Only this friend could say it.** If it also fits somebody else, it is not finished.
+- **Lara does something:** a short, simple question, a paw, or she just sits down. She never explains the moment.
+- They don't get soft for good. The last bubble is often them putting the mask back on.
+- The hard lines above count here too. Sad is allowed, hopeless is not. No names of friends she may not have met.
+
+**Written and ready to use** (H = from how many hearts; [mood] as always; Pierrot: *mime* and his few words)
+
+**Gojo, H1: What the blindfold is for**
+- "Everyone thinks the blindfold's for style. It is. But I also see everything, kiddo. Every leaf, every ant, the crumb on your nose. All day long."
+- "Imagine a room where everybody talks at once and nobody ever goes home. With this on it's only a lot. Not too much."
+- Lara: "Is it quiet now?"
+- "With you? Yeah. You're one small, warm, very simple dot. Best thing I've looked at all week."
+- "That was a compliment. The simple part too."
+
+**Vox, H4: The old set**
+- "You should have seen me when I started, darling. A wooden box, two knobs, a picture like soup. People hit me on the side to make me work."
+- "So I upgraded. New screen, new suit, new smile, every single year. Because the day you're last year's model, they put you out with the bins."
+- Lara: "I'd keep you."
+- "[shy] You'd keep a stick. You have kept a stick. I've seen your collection."
+- "…Put me next to the stick, then. Somewhere with decent light."
+
+**Mahito, H4: What he is made of**
+- "Do you know what I'm made of, little one? Every nasty thing people think about each other and never say out loud. It piled up. One day it had hands."
+- "So I'm curious by nature. I look at people and I look for the seam, where the outside stops and the real one starts. Everybody has one."
+- "You don't. I've checked. You're the same all the way through."
+- Lara: "Is that bad?"
+- "It's maddening. Come back tomorrow. I want to look again."
+
+**SMG4, H4: The perfect one**
+- "Can I tell you something dumb? I once spent a month on one video. One. Every frame perfect. I stopped sleeping. I stopped answering the door."
+- "It was fine. Nobody remembers it. You know what they remember? The one where Mario fell in a bin. I didn't even mean to film that."
+- "So now, when it all goes wrong, I leave the camera on. That's the whole secret. Don't tell the film schools."
+- Lara: "I like the bin one."
+- "Everybody likes the damn bin one."
+
+**Pomni, H1: One shoe**
+- "When I first got to the circus I didn't unpack. I thought, if I unpack, it means I live here. So I slept with my shoes on. For, um. A while."
+- "Then one night my feet were so hot that I took off a shoe. Just one. It was a really big night."
+- Lara: "And now?"
+- "Both! Both shoes. And I have a drawer now. There's a spoon in it. I don't know why that makes me so happy."
+
+**Jax, H7: The empty chair**
+- "There used to be one more of us at the table. Don't do the face. Nobody talks about it, so I'm not talking about it either."
+- "I put a whoopee cushion on that chair every week. Somebody's got to use it for something."
+- *Lara sits down on his foot*
+- "What are you doing? That's not comforting, that's just heavy. You weigh about nine pillows."
+- "…Fine. Five minutes. If you tell anyone I was nice about it, I'm putting bees in your bed. Soft ones."
+
+**The Grinch, H4: Never the singing**
+- "Everybody thinks it was the singing, pup. It was never the singing. It was hearing it from up there, with the window shut, and nobody having asked me down."
+- "So I told them I hated it. I told them so often that I got good at it. Fifty years. I'm excellent at it now."
+- Lara: "You can come to ours."
+- "I know I can. That's what's so damn annoying. What am I supposed to do with a perfectly good grudge now?"
+- "Max wants it for a blanket. …He can have it."
+
+**Pierrot, H4: The ticket without a hole**
+- *shows you a small box of old tickets, each with a hole in it* 🎫 — "Every one is somebody who came once. I remember their shoes."
+- *counts them, stops, hides the box behind his back* — "Nobody comes twice to see a sad clown. That is alright. Being sad is my job. I am very good at it."
+- *takes out one that has no hole* 🎫 ⭐ — "This is yours, from the first day. I never punched it. As long as I don't, you have not finished coming."
+- *bows until his hat touches the ground* — "…Please don't finish."
+
+**The Jester, after his first scene: Just before the laugh**
+- "When a full house laughs, that's nice. That's wages. But there's a second just before it, when they all breathe in together. Five hundred people, one breath."
+- "I'd do the whole damn job for that second."
+- "[annoyed] And then somebody coughs. Every night. I know where he sits."
+- "You breathe in before I've even said anything. That's why you get the front row."
+
+**The Ticket Master, after the first scene: Rule one**
+- "There are forty-one rules. I wrote forty of them. The first was already painted on the booth when I came: LET THEM IN. No signature."
+- "I have been adding to it for years. Who may not. When not. With what under their coat. One gets carried away."
+- "You arrived without a ticket, without shoes, eating a leaf. I looked for the rule against you. I kept landing on the first one."
 
 ## Pomni: anxious, sweet, apologises a lot, brightens when someone is gentle
 Calls Lara "Lara". [owner]
