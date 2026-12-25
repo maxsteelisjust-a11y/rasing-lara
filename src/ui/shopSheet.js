@@ -1,6 +1,5 @@
 // The Bow Shop's screen: today's shelf (tap a price twice to buy, 📌 to hold one), a visitor's rack, and the dock's "Shops" chooser. Rules: systems/bowShop.js.
 // Styles in ui/shops.css.
-import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
 import { bowShop } from '../systems/bowShop.js';
 import { curio } from '../systems/curio.js';
@@ -9,7 +8,6 @@ import { whereabouts } from '../systems/whereabouts.js';
 import { SHOP_TEXT } from '../data/shops.js';
 import { openSheet } from './sheet.js';
 import { openCurio } from './curioSheet.js';
-import { addNote } from './notes.js';
 import { toast } from './toast.js';
 
 const B = SHOP_TEXT.bow;

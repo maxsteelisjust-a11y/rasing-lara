@@ -69,7 +69,7 @@ export class Visitors extends Figures {
 
   arrive(id) {
     const v = VISITORS[id], sc = this.room, stand = whereabouts.stand(id, sc.place);
-    if (!sc.textures.exists(v.sprites.idle)) { ensure(picturesOf(v)).then(() => sc.sys.isActive() && this.sync()); return; }
+    if (!picturesOf(v).every((k) => !k || sc.textures.exists(k))) { ensure(picturesOf(v)).then((missing) => sc.sys.isActive() && !missing.length && this.sync()); return; }
     const spot = stand.spot || this.strolls.spotFor(id);
     if (!spot) return;   // no room just now: tried again at the next look
     this.show(id, spot, () => this.tap(id));

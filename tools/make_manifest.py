@@ -11,8 +11,19 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ASSETS = os.path.join(ROOT, 'assets')
 OUT = os.path.join(ASSETS, 'manifest.js')
-HEADER = '// Generated list of every image: group -> name -> {file,w,h,frames?,ink?}, and every sound: sounds -> name -> {file}. Do not edit by hand.\n'
+HEADER = '// Generated list of every image: group -> name -> {file,w,h,frames?,ink?,light?}, and every sound: sounds -> name -> {file}. Do not edit by hand.\n'
 INK_GROUPS = ('furniture', 'visitors', 'items', 'scenery', 'odin')
+GRID = 14   # samples per side when measuring a place's light
+
+
+def light(im):
+    """Average colours of a place's picture: all of it, its top edge, its bottom edge (scenes/roomBackdrop.js)."""
+    rgb, (w, h), out = im.convert('RGB'), im.size, []
+    for y0, y1 in ((0, 1), (0, 0.01), (0.99, 1)):
+        px = [rgb.getpixel((int((i + 0.5) / GRID * w), int((y0 + (j + 0.5) / GRID * (y1 - y0)) * h))) for i in range(GRID) for j in range(GRID)]
+        out += [round(sum(p[c] for p in px) / len(px), 1) for c in range(3)]
+    return out
+
 
 old = {}
 if os.path.exists(OUT):
@@ -43,7 +54,9 @@ for group in sorted(os.listdir(ASSETS)):
             if group in INK_GROUPS and im.mode in ('RGBA', 'LA', 'P'):
                 bb = im.convert('RGBA').getchannel('A').point(lambda a: 255 if a > 40 else 0).getbbox()
                 if bb: ink = list(bb)
+            lit = light(im) if group == 'rooms' else None
         e = {'file': f'assets/{group}/{fn}', 'w': w, 'h': h}
+        if lit: e['light'] = lit
         if ink: e['ink'] = ink
         prev = old.get(group, {}).get(name, {})
         if 'frames' in prev and 'frameW' in prev and prev.get('w') == w:

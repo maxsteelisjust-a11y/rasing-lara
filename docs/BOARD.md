@@ -8,8 +8,7 @@ Only one Claude Code chat works at a time.
 **Part B: Lara and the world** is finished (25 Dec 2026): docs/BOARD_HISTORY.md.
 
 **Part C: finish**
-- [ ] [Claude] **C0. Light for the Blackview Wave 10** (owner, 25 Dec 2026): pictures of places she has left are let go (under 120 MB however long somebody plays), the big room pictures saved lighter, unused files and finished `assets/incoming` folders out, the slowest moments faster (`SLOW_CPU=6`). Nothing may look or play differently.
-- [ ] [ ] **P1. Playtest 1:** what the owner found on the phone: ways out, the training ring in the way, long sleep, less waiting, quicker training, Settings button, doll stand — docs/PLAYTEST_1.md sections 1 to 4 and 6, no new lines. After B3, B4 and the light version
+- [ ] [Claude] **P1. Playtest 1:** what the owner found on the phone: ways out, the training ring in the way, long sleep, less waiting, quicker training, Settings button, doll stand — docs/PLAYTEST_1.md sections 1 to 4 and 6, no new lines. After B3, B4 and the light version
 - [ ] [ ] **V. The voices** (Astra writes, the Claude chat checks; runs beside everything else and touches no code): docs/voices/README.md. Claude Code: not yours
 - [ ] [ ] **P2. The new lines go in:** after P1 and when `docs/voices/ready/` is complete — docs/PLAYTEST_1.md section 5, docs/voices/README.md (last part)
 - [ ] [ ] **C0b. Everything together** (owner, 25 Dec 2026): after P2, once: two game weeks by taps with a new game and an old save, every test, the new screens at both sizes

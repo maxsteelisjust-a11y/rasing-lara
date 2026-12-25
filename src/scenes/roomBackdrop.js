@@ -2,11 +2,18 @@
 // overshoot), the day/night light over it, lantern glows, seasonal wall decorations and ambient petals / fireflies / snow.
 // Light rule: furniture and carpets are day pictures, so they get the clock's tint as it is. The shell shows
 // its night picture at night, which is already darker, so its light is the tint divided by how much darker
-// the night art is (measured once per room). That way walls, floor, rugs and props always match.
+// the night art is (measured once: `light` in the manifest). That way walls, floor, rugs and props always match.
 import { WORLD } from '../data/camera.js';
 import { state } from '../core/state.js';
+import { clock } from '../core/clock.js';
+import { ensure, info } from '../core/assets.js';
 import { seasons } from '../systems/seasons.js';
-const GRID = 14;                       // samples per side when measuring the art
+const NIGHT_IN_MS = 500;
+/** The average colours of a place's picture, measured by tools/make_manifest.py: { all, top, bottom } (r, g, b 0..255). */
+const lightOf = (id) => { const l = info(id)?.light || [200, 180, 200, 200, 180, 200, 200, 180, 200]; return { all: l.slice(0, 3), top: l.slice(3, 6), bottom: l.slice(6) }; };
+
+/** Does a place need its night picture now, or soon? */
+export const nightDue = (def) => def.night !== def.day && (def.sky ? def.sky.night > 0 : clock.darkSoon());
 
 /** The wall decorations of a room that are up today (also what has to be loaded). */
 export const wallsOn = (def) => (def.walls || []).filter((w) => !w.season || seasons.active(w.season));
@@ -18,7 +25,10 @@ export class RoomBackdrop {
     this.nightRatio = this.measureNight();
     this.edges = [def.day, def.night].map((key, i) => this.makeEdges(key, i));
     this.dayBg = scene.add.image(WORLD.w / 2, WORLD.h / 2, def.day).setDisplaySize(WORLD.w, WORLD.h).setDepth(0);
-    this.nightBg = scene.add.image(WORLD.w / 2, WORLD.h / 2, def.night).setDisplaySize(WORLD.w, WORLD.h).setDepth(0.5).setVisible(def.night !== def.day);
+    this.nightBg = scene.add.image(WORLD.w / 2, WORLD.h / 2, def.day).setDepth(0.5).setVisible(false);
+    this.nightIn = 1;        // 0..1: the night picture has come
+    this.shown = 0;          // how much of it shows
+    if (scene.textures.exists(def.night)) this.hangNight();
     // Light over the shell and its edges (furniture and Lara get theirs as a tint, so they can sort by depth).
     this.tint = scene.add.rectangle(WORLD.w / 2, WORLD.h / 2, WORLD.w, WORLD.h + 2400, 0xffffff)
       .setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(2);
@@ -38,36 +48,35 @@ export class RoomBackdrop {
     this.makeAmbient();
   }
 
-  /** Average colour of a picture over a grid of points (r, g, b 0..255). */
-  average(key, y0 = 0, y1 = 1) {
-    const sc = this.scene, src = sc.textures.get(key).getSourceImage();
-    const sum = [0, 0, 0];
-    let n = 0;
-    for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++) {
-      const x = ((i + 0.5) / GRID) * src.width, y = (y0 + ((j + 0.5) / GRID) * (y1 - y0)) * src.height;
-      const c = sc.textures.getPixel(Math.floor(x), Math.floor(y), key);
-      if (!c) continue;
-      sum[0] += c.red; sum[1] += c.green; sum[2] += c.blue; n++;
-    }
-    return n ? sum.map((v) => v / n) : [200, 180, 200];
-  }
-
   /** How much darker the night art is than the day art, per colour channel. */
   measureNight() {
-    const d = this.average(this.def.day), nt = this.average(this.def.night);
+    const d = lightOf(this.def.day).all, nt = lightOf(this.def.night).all;
     return d.map((v, i) => Phaser.Math.Clamp(nt[i] / Math.max(1, v), 0.25, 1.2));
   }
 
   /** The camera may look a little past the picture's bottom (a sheet lifting the room): carry the art's bottom and top edge colour on. */
   makeEdges(key, isNight) {
-    const sc = this.scene, z = isNight ? 0.5 : 0;
-    const rgb = ([r, g, b]) => Phaser.Display.Color.GetColor(r, g, b);
-    const top = rgb(this.average(key, 0, 0.01)), bottom = rgb(this.average(key, 0.99, 1));
+    const sc = this.scene, z = isNight ? 0.5 : 0, { top, bottom } = lightOf(key), rgb = (c) => Phaser.Display.Color.GetColor(...c.map(Math.floor));
     return [
-      sc.add.rectangle(WORLD.w / 2, -600, WORLD.w, 1200, top).setDepth(-1 + z),
-      sc.add.rectangle(WORLD.w / 2, WORLD.h + 600, WORLD.w, 1200, bottom).setDepth(-1 + z),
+      sc.add.rectangle(WORLD.w / 2, -600, WORLD.w, 1200, rgb(top)).setDepth(-1 + z),
+      sc.add.rectangle(WORLD.w / 2, WORLD.h + 600, WORLD.w, 1200, rgb(bottom)).setDepth(-1 + z),
     ];
   }
+
+  /** The night picture is only fetched when it gets dark (10 MB less by day). Should it still be on its way, it fades in when it comes. */
+  fetchNight() {
+    if (this.coming) return;
+    this.coming = true;
+    ensure([this.def.night]).then((missing) => {
+      this.coming = false;
+      if (missing.length || !this.scene.sys.isActive()) return;
+      this.hangNight();
+      this.nightIn = this.night > 0 ? 0 : 1;
+      this.scene.tweens.add({ targets: this, nightIn: 1, duration: NIGHT_IN_MS });
+      this.scene.shop.hangNight();
+    });
+  }
+  hangNight() { this.hung = true; this.nightBg.setTexture(this.def.night).setDisplaySize(WORLD.w, WORLD.h).setVisible(this.def.night !== this.def.day); }
 
   /** Ambient life from the room data: drifting petals by day, fireflies by night. */
   makeAmbient() {
@@ -104,11 +113,13 @@ export class RoomBackdrop {
 
   /** night 0..1 and the day/night tint colour from the clock; hush = how much of the lantern glow is put out (bedtime). */
   applySky(night, tint, hush = 0) {
-    if (night === this.night && tint === this.tintColor && hush === this.hush) return;
-    this.night = night; this.tintColor = tint; this.hush = hush;
-    this.nightBg.setAlpha(night);
-    for (const g of this.edges[1]) g.setAlpha(night);
-    this.light = this.shellLight(night, tint);
+    if (!this.hung && (night > 0 || nightDue(this.def))) this.fetchNight();
+    const shown = this.hung ? night * this.nightIn : 0;
+    if (night === this.night && shown === this.shown && tint === this.tintColor && hush === this.hush) return;
+    this.night = night; this.shown = shown; this.tintColor = tint; this.hush = hush;
+    this.nightBg.setAlpha(shown);
+    for (const g of this.edges[1]) g.setAlpha(shown);
+    this.light = this.shellLight(shown, tint);
     this.tint.setFillStyle(this.light, 1);
     // Lanterns sit on the walls, under furniture and Lara, so their glow never haloes a prop.
     for (const g of this.glows) g.setAlpha(Math.max(0, night - 0.15) * (g.getData('soft') ? 0.45 : 0.85) * (1 - hush));

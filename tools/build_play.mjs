@@ -30,13 +30,19 @@ function dataUrl(file) {
 
 // make_manifest.py writes a JSON object as the default export. Change only the
 // build's in-memory copy: original paths, dimensions and animation metadata stay in Git.
+// Every file waits as plain text in the page (<script type="text/plain" id="file-12">) and only becomes a data URL when the game asks for it: a phone would need
+// seconds at every start to read them all as one big script.
 const manifestText = read('assets/manifest.js');
 const manifestMatch = manifestText.match(/export default\s+(\{[\s\S]*\})\s*;\s*$/);
 if (!manifestMatch) throw new Error('Could not read the generated asset manifest.');
 const manifest = JSON.parse(manifestMatch[1]);
+const files = [];
 for (const group of Object.values(manifest)) {
-  for (const asset of Object.values(group)) asset.file = dataUrl(asset.file);
+  for (const asset of Object.values(group)) asset.file = files.push(dataUrl(asset.file)) - 1;
 }
+const waiting = files.map((data, i) => '<script type="text/plain" id="file-' + i + '">' + data + '</script>').join('\n');
+const openFiles = 'for (const group of Object.values(manifest)) for (const asset of Object.values(group)) { const id = "file-" + asset.file; ' +
+  'Object.defineProperty(asset, "file", { enumerable: true, get: () => document.getElementById(id).textContent }); }';
 
 const loaders = Object.fromEntries(Object.keys(types).map((ext) => [ext, 'dataurl']));
 const common = {
@@ -49,7 +55,7 @@ const js = await build({
     name: 'inline-manifest',
     setup(builder) {
       builder.onLoad({ filter: /[/\\]assets[/\\]manifest\.js$/ }, () => ({
-        contents: 'export default ' + JSON.stringify(manifest) + ';',
+        contents: 'const manifest = ' + JSON.stringify(manifest) + ';' + openFiles + 'export default manifest;',
         loader: 'js', resolveDir: resolve(root, 'assets'),
       }));
     },
@@ -76,7 +82,7 @@ html = replaceRequired(html, /<link\s+rel="stylesheet"\s+href="src\/ui\/style\.c
 html = replaceRequired(html, /<script\s+src="lib\/phaser\.min\.js"\s*><\/script>/,
   script(read('lib/phaser.min.js')));
 html = replaceRequired(html, /<script\s+type="module"\s+src="src\/main\.js"\s*><\/script>/,
-  script(js.outputFiles[0].text));
+  waiting + '\n' + script(js.outputFiles[0].text));
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, html, 'utf8');

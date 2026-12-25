@@ -4,6 +4,7 @@
 // are open; places that are not open yet keep the strict edge and say so instead (a secret place shows no sign at all).
 import { scenes } from '../core/scenes.js';
 import { ensure } from '../core/assets.js';
+import { pictures } from '../core/pictures.js';
 import { bus } from '../core/bus.js';
 import { ROOMS } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
@@ -21,15 +22,25 @@ const GLOW = [130, 250];  // a doorway's soft glow is never bigger than this, so
 const STEP_IN = 110;      // how far she walks into a room after coming in
 const HURRY_MS = 900;     // a tapped way out never takes longer than this: she is still trotting there when the next place comes
 
-/** The little rounded label of a sign, centred on 0,0 (also the stepping stones' sign, scenes/creek.js). `fit` redraws it for new words. */
+const PILL = { h: 34, r: 17, line: 2, fine: 3 };   // fine: drawn this much bigger, so it stays sharp when the camera is close
+/** One rounded label picture for all signs: only its middle stretches (a sign drawn anew every frame costs a slow phone a lot). */
+function pillPicture(sc) {
+  if (sc.textures.exists('sign-pill')) return;
+  const { h, r, line, fine } = PILL, w = (r + line) * 2 + 2, tex = sc.textures.createCanvas('sign-pill', w * fine, (h + line * 2) * fine), ctx = tex.getContext();
+  ctx.scale(fine, fine);
+  ctx.beginPath();
+  ctx.roundRect(line, line, w - line * 2, h, r);
+  ctx.fillStyle = 'rgba(255,247,251,0.88)'; ctx.fill();
+  ctx.lineWidth = line; ctx.strokeStyle = '#e8b8d2'; ctx.stroke();
+  tex.refresh();
+}
+
+/** The little rounded label of a sign, centred on 0,0 (also the stepping stones' sign, scenes/creek.js). `fit` resizes it for new words. */
 export function signPill(sc, label) {
-  const t = sc.add.text(0, 0, label, { fontFamily: FONT, fontSize: '19px', fontStyle: 'bold', color: '#7a3b66' }).setOrigin(0.5);
-  const bg = sc.add.graphics();
-  const fit = (words = label) => {
-    t.setText(words);
-    bg.clear().fillStyle(0xfff7fb, 0.88).fillRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17)
-      .lineStyle(2, 0xe8b8d2, 1).strokeRoundedRect(-t.width / 2 - 12, -17, t.width + 24, 34, 17);
-  };
+  pillPicture(sc);
+  const t = sc.add.text(0, 0, label, { fontFamily: FONT, fontSize: '19px', fontStyle: 'bold', color: '#7a3b66' }).setOrigin(0.5), { r, h, line, fine } = PILL, side = (r + line) * fine;
+  const bg = sc.add.nineslice(0, 0, 'sign-pill', undefined, side * 2 + 2, undefined, side, side).setScale(1 / fine);
+  const fit = (words = label) => { t.setText(words); bg.setSize((t.width + 24 + line * 2) * fine, (h + line * 2) * fine); };
   fit();
   return { t, bg, fit };
 }
@@ -190,11 +201,12 @@ export class RoomExits {
     this.room.brain.setPlan([{ pose: 'tilt', ms: 1200 }, { walk: { x: this.room.lara.x - side * 70, y: this.room.lara.y } }, { pose: 'idle', ms: 2500 }]);
   }
 
-  /** Load the rooms next door one by one, so walking through is instant. */
+  /** Load the rooms next door one by one, so walking through is instant (as many as there is room for: core/pictures.js). */
   async prefetch(imagesOf) {
-    for (const { to } of Object.values(this.room.room.exits || {})) {
+    const doors = Object.values(this.room.room.exits || {}).map((e) => e.to).filter((to) => ROOMS[to] && places.open(to));
+    for (const ids of doors.map(imagesOf).filter((list) => pictures.roomFor(list))) {
       if (this.room.leaving || !this.room.sys.isActive()) return;
-      if (ROOMS[to] && places.open(to)) await ensure(imagesOf(to));
+      await ensure(ids, { next: true });
     }
   }
 }

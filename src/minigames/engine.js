@@ -31,7 +31,7 @@ export function startMinigame(def, opts = {}) {
   if (typeof def === 'string') def = MINIGAMES[def];
   if (!def || !game || minigameOpen()) return false;
   coming = true;
-  ensure([...FEEDBACK_IMAGES, ...imagesOf(def, opts.guest)]).then(() => { coming = false; game.scene.start('Minigame', { def, opts }); });
+  ensure([...FEEDBACK_IMAGES, ...imagesOf(def, opts.guest)], { slot: 'game' }).then(() => { coming = false; game.scene.start('Minigame', { def, opts }); });
   return true;
 }
 

@@ -1,7 +1,6 @@
 // One shift on screen, at any job in town (docs/TOWN_PLAN.md §5; which one = systems/jobs.js by place): for each customer an order bubble, the shelf to fill the tray from, one short touch (a single minigame step), the
 // bell, and how it went. No timer, never a game over, always paid. The shop floor acts along (scenes/shopFloor.js), rules = systems/shiftJob.js, pay = shiftPay.js,
 // the regulars' twists = ui/shiftTwists.js.
-import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { url } from '../core/assets.js';

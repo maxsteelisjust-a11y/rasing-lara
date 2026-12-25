@@ -12,6 +12,29 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · C0: light for the Blackview Wave 10
+Did: pictures nobody needs any more are let go (`core/pictures.js`): the place she is in, the one before and what is used everywhere stay. Never let go: anything on screen, on its way, or in a scene, a minigame, a dream or a battle. Night pictures come about an hour before dusk instead of always, neighbours are loaded ahead only while there is room, Lara's poses are prepared when she first takes them.
+Numbers, before (this evening's version) and after, all 18 places by taps, one after the other, twice:
+| | before | after |
+|---|---|---|
+| Pictures in memory at the start | 58.6 MB | 37 MB by day, 47 in the evening |
+| After walking through every place | 385.7 MB and growing | at most 91.9 MB by day, 96.5 in the evening |
+| Long stay at home with 15 minigames and 27 pieces of furniture | never let go | at most 88.5 MB |
+| Download (play build) | 65.9 MiB (67.1 with Odin) | 43.6 MiB, with Odin |
+| Start of the game on a slow computer (`SLOW_CPU=6`) | 9 to 10.6 s | 6.3 to 6.9 s |
+| Start of the downloaded file, same computer | 13.0 s | about 6.5 s |
+| First visit to a place, same computer | park 6.1, town 7.9, lounge 3.1 s | 3.8, 5.6, 1.9 s |
+| Park with friends, work per picture | 28.6 ms | 14.6 ms |
+| Minigame opens | 2.4 / 1.5 s | 1.8 / 1.4 s |
+| Card battle opens | 0.41 s | 0.30 s |
+Going straight back to the place before is as quick as ever (0.9 s there); a place from longer ago is loaded again like the first time.
+Big room pictures: 19 saved again at quality 88, compared with the old ones at full size in the most detailed spots, no difference to be seen. The others would have become bigger and stay as they are.
+Old files: 163 pictures without any use moved to `docs/reference/art_sources/not_used_yet/` (out of the download, nothing lost); six old night pictures of the town deleted (the town has its own, these were dark and had words painted in); ten finished `assets/incoming` folders and unused lines of code are out. The app icon stays in `assets/incoming/final_set/` for C3.
+Decided: a sign in a room is one stretched picture now (drawn new in every frame before: that was the slowest thing in the park). If a picture is ever asked for after it was let go, every browser test fails (`watchPictures`).
+Tested: `test_memory` (new: every place twice, by day, in the evening, a long stay), every other test, a walk through every screen without a missing picture, 360x820 and 412x880. Not yet on the real phone.
+Open: nothing. **For the owner:** `not_used_yet/README.md` lists twelve groups of pictures; say which ones may go for good.
+Art needed: none.
+
 ## 2026-12-25 · Astra + Claude (director chat) · Jax and Gojo are ready
 Did: docs/voices/ready/jax.md and gojo.md, alone and in their scenes together; Gojo no longer swears anywhere. Six of eleven done. Next: Pierrot, the Grinch and Max. No game code changed.
 

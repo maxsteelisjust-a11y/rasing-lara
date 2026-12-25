@@ -48,7 +48,7 @@ import { Petting } from '../actors/petting.js';
 import { LaraTricks } from '../actors/tricks.js';
 import { RoomCamera } from './roomCamera.js';
 import { RoomInput } from './roomInput.js';
-import { RoomBackdrop, wallsOn } from './roomBackdrop.js';
+import { RoomBackdrop, wallsOn, nightDue } from './roomBackdrop.js';
 import { RoomProps, propImages, FLOOR_DEPTH } from './roomProps.js';
 import { RoomPainted, paintedImages } from './roomPainted.js';
 import { CosySpots } from './cosySpots.js';
@@ -64,7 +64,7 @@ const multiply = (a, b) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) =
 /** Every picture a place needs before it can show (core/scenes.js loads them while the last room is still up). */
 export function roomImages(place) {
   const room = ROOMS[place], toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null));
-  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...(SCENTS.zones.includes(place) ? TRAIL_IMAGES : []), ...visitorImages(place), ...residentImages(place), ...odinImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room), ...cupSignImages(room),
+  return [room.day, nightDue(room) ? room.night : null, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...(SCENTS.zones.includes(place) ? TRAIL_IMAGES : []), ...visitorImages(place), ...residentImages(place), ...odinImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room), ...cupSignImages(room),
     ...wallsOn(room).map((w) => w.img), ...paintedImages(room)];
 }
 
@@ -269,11 +269,11 @@ export class RoomScene extends Phaser.Scene {
     this.backdrop.applySky(night, tint, hush);
     this.props.tint(tint);
     this.painted.tint(tint);
-    this.painted.shell(night, this.backdrop.light);
+    this.painted.shell(this.backdrop.shown, this.backdrop.light);
     this.plush.tint(tint);
     this.lamp.update(sky.night);
     this.scent?.tint(tint);
-    this.shop.applySky(night, tint);
+    this.shop.applySky(this.backdrop.shown, tint);
     // Lara gets part of the room's light (LOOK.roomTint) times the room's own colour, plus a warm rim.
     const lit = mix(0xffffff, tint, LOOK.roomTint);
     const rim = LOOK.rim.day + (LOOK.rim.night - LOOK.rim.day) * night;

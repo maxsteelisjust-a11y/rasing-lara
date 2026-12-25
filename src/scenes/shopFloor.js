@@ -27,21 +27,27 @@ export class ShopFloor {
     this.def = room.room.counter;
     if (!this.def) return;
     this.pieces = jobAt(room.place).def.pieces;
-    const { top, bottom } = this.def, d = room.room.duck;
+    const { bottom } = this.def, d = room.room.duck;
     this.depth = FLOOR_DEPTH + bottom;                                     // in front of everybody on the shop floor
-    this.front = [...new Set([room.room.day, room.room.night])].map(   // one picture when the light never changes
-      (key, i) => {
-      const src = room.textures.get(key).getSourceImage(), k = src.height / WORLD.h;
-      return room.add.image(WORLD.w / 2, WORLD.h / 2, key).setDisplaySize(WORLD.w, WORLD.h).setCrop(0, top * k, src.width, (bottom - top) * k).setDepth(this.depth + i * 0.1);
-    });
+    this.front = [];
+    this.hangFront(room.room.day);
+    this.hangNight();
     this.duck = room.add.image(d.x, d.y, DUCK).setOrigin(0.5, 1).setDepth(FLOOR_DEPTH + d.y);
     this.duck.setScale(d.h / this.duck.height).setInteractive().setData('tap', () => GAGS.squeak(this));
   }
 
-  /** The counter and everybody in the shop follow the room's light. */
+  /** The counter once more, cut out of the room's picture, in front of everybody behind it. */
+  hangFront(key) {
+    const { room } = this, { top, bottom } = this.def, src = room.textures.get(key).getSourceImage(), k = src.height / WORLD.h;
+    this.front.push(room.add.image(WORLD.w / 2, WORLD.h / 2, key).setDisplaySize(WORLD.w, WORLD.h).setCrop(0, top * k, src.width, (bottom - top) * k).setDepth(this.depth + this.front.length * 0.1));
+  }
+  /** Its night picture, once it is here (roomBackdrop.js). */
+  hangNight() { const { day, night } = this.room.room; if (this.def && night !== day && this.front.length < 2 && this.room.textures.exists(night)) this.hangFront(night); }
+
+  /** The counter and everybody in the shop follow the room's light. night = how much of the night picture shows. */
   applySky(night, tint) {
     if (!this.def) return;
-    const shell = this.room.backdrop.shellLight(night, tint);
+    const shell = this.room.backdrop.light;
     this.front.forEach((f) => f.setTint(shell));
     this.front[1]?.setAlpha(night);
     this.duck.setTint(tint);

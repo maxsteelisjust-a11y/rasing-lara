@@ -56,6 +56,9 @@ export const clock = {
     return { night: a.night + (b.night - a.night) * t, tint: lerpColor(a.tint, b.tint, t) };
   },
 
+  /** It is getting dark, or will within `ahead` game minutes. */
+  darkSoon(ahead = 60, m = state.clock.minutes) { return [0, 0.5, 1].some((t) => this.sky((m + ahead * t) % DAY).night > 0); },
+
   isBedtime(m = state.clock.minutes) { return m >= BEDTIME.from || m < BEDTIME.to; },
 
   time(m = state.clock.minutes) {

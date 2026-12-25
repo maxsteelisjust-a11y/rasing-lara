@@ -7,7 +7,6 @@ import { url } from '../core/assets.js';
 import { PUPPET_SHOWS as P } from '../data/puppetShows.js';
 import { VISITORS } from '../data/visitors.js';
 import { puppetShows } from '../systems/puppetShows.js';
-import { addNote } from './notes.js';
 import { toast } from './toast.js';
 
 const T = P.text;

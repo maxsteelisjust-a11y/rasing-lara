@@ -17,7 +17,7 @@ export class Juggle {
 
   constructor(mg, step) {
     Object.assign(this, { mg, step, t: 0, judged: 0, streak: 0, w: mg.windows('timing'), holdsLara: 'nose' });   // she keeps her nose still; her hop would move it
-    const sc = mg.scene, L = mg.lara, a = mg.area;
+    const sc = mg.scene, L = mg.lara;
     this.nose = { x: L.x + (NOSE[0] - 0.5) * this.laraWidth(), y: mg.her.y + (NOSE[1] - 1) * mg.her.h };
     this.hand = mg.at(...HAND);
     this.ring = sc.add.graphics().setDepth(7);

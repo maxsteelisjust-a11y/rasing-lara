@@ -1,4 +1,4 @@
-// Lara's look in the room, made once at start-up from her pose pictures (tuning: LOOK in data/lara.js):
+// Lara's look in the room, made once per pose from her pictures (tuning: LOOK in data/lara.js), when she first takes it; the other poses follow in quiet moments, so the game starts sooner (warmLook):
 // softens her (and her worn accessories') dark sticker outline towards plum, makes a warm rim-light picture per pose (one per light
 // side for poses that mirror when she turns), makes a copy of each pose without the bow painted on her neck (assets/bare patches,
 // tools/make_bare.py) and cuts out the bits of a pose that go over a neck piece (data/lara.js `front`), and makes a soft
@@ -27,17 +27,29 @@ export function makeShadow(scene) {
   c.refresh();
 }
 
-/** Run once after her poses are loaded. Pictures that can't be read (browser security) stay as they are. */
-export function prepareLaraLook(scene) {
-  makeShadow(scene);
-  const done = new Set();
-  for (const [name, p] of Object.entries(POSES)) {
-    if (done.has(p.img) || !scene.textures.exists(p.img)) continue;
-    done.add(p.img);
-    if (scene.textures.exists(`bare/${name}`)) makeBare(scene, p.img, `bare/${name}`);
-    try { processPose(scene, p.img, p.faces === 'right'); } catch { /* keep the original picture */ }
-    if (p.front) makeFront(scene, p.img, p.front);
-  }
+const byImg = new Map(Object.entries(POSES).reverse().map(([name, p]) => [p.img, name]));   // poses can share a picture: the first one counts
+const done = new Set();
+
+/** Everything one pose needs, the first time she takes it (Lara.show). Pictures that can't be read (browser security) stay as they are. */
+export function poseLook(scene, img) {
+  if (done.has(img) || !scene.textures.exists(img)) return;
+  done.add(img);
+  const name = byImg.get(img), p = POSES[name];
+  if (scene.textures.exists(`bare/${name}`)) makeBare(scene, img, `bare/${name}`);
+  try { processPose(scene, img, p.faces === 'right'); } catch { /* keep the original picture */ }
+  if (p.front) makeFront(scene, img, p.front);
+}
+
+/** The poses she has not taken yet, one by one while nothing else is going on. busy() = not now. */
+export function warmLook(scene, busy) {
+  const { textures } = scene, idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 60));
+  const next = () => {
+    const img = [...byImg.keys()].find((k) => !done.has(k) && textures.exists(k));
+    if (!img) return;
+    if (!busy()) poseLook({ textures }, img);
+    setTimeout(() => idle(next, { timeout: 500 }), busy() ? 400 : 60);
+  };
+  next();
 }
 
 /** A copy of a pose with her own fur over the painted neck bow (worn under a collar or ruff). Made before the softening. */
@@ -47,12 +59,12 @@ function makeBare(scene, key, patch) {
   const src = scene.textures.get(key).getSourceImage();
   const cv = document.createElement('canvas');
   cv.width = src.width; cv.height = src.height;
-  const ctx = cv.getContext('2d');
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(src, 0, 0);
   ctx.drawImage(scene.textures.get(patch).getSourceImage(), 0, 0);
-  scene.textures.addCanvas(bk, cv);
+  try { softenCanvas(ctx, cv); } catch { /* keep the unsoftened copy */ }
+  scene.textures.addCanvas(bk, cv).customData.soft = true;
   scene.textures.remove(patch);
-  try { softenTexture(scene, bk); } catch { /* keep the unsoftened copy */ }
 }
 
 /** A copy of a pose with only what is inside the polygons (percent of the picture). */
@@ -80,21 +92,28 @@ export function softenAccessory(scene, key) {
   try { softenTexture(scene, key); } catch { /* keep the original picture */ }
 }
 
-/** Replace a picture with its softened copy. Returns its pixels and edge distances for the rim. */
-function softenTexture(scene, key) {
-  const src = scene.textures.get(key).getSourceImage();
-  const w = src.width, h = src.height;
-  const cv = document.createElement('canvas');
-  cv.width = w; cv.height = h;
-  const ctx = cv.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(src, 0, 0);
+/** Soften what is drawn on a canvas. Returns its pixels and edge distances for the rim. */
+function softenCanvas(ctx, { width: w, height: h }) {
   const data = ctx.getImageData(0, 0, w, h);
   const d = distanceMap(data.data, w, h);
   soften(data.data, d, w * h);
   ctx.putImageData(data, 0, 0);
-  scene.textures.remove(key);
-  scene.textures.addCanvas(key, cv).customData.soft = true;
   return { px: data.data, d, w, h };
+}
+
+/** Put the softened copy in a picture's place: the texture stays the same one, so whoever shows it simply goes on. */
+function softenTexture(scene, key) {
+  const tex = scene.textures.get(key), [source] = tex.source, src = tex.getSourceImage();
+  const cv = document.createElement('canvas');
+  cv.width = src.width; cv.height = src.height;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(src, 0, 0);
+  const out = softenCanvas(ctx, cv);
+  source.image = cv;
+  source.isCanvas = true;
+  source.update();
+  tex.customData.soft = true;
+  return out;
 }
 
 function processPose(scene, key, mirrored) {

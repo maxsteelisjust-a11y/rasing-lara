@@ -1,13 +1,13 @@
 // Lara's rig: draws any pose with breathing, blinking (laraBlink.js), facing, hops, size, soft contact shadow, warm rim
 // light, room light tint, a carried toy, speech bubbles and accessories pinned to each pose's anchors (data/lara.js +
-// data/accessories.js). The softened outline, rim, bow-less and front-piece pictures are made at start-up (laraLook.js).
+// data/accessories.js). The softened outline, rim, bow-less and front-piece pictures are made when she first takes a pose (laraLook.js).
 import { bus } from '../core/bus.js';
 import { drawBubble, BUBBLE } from './speechBubble.js';
 import { POSES, SHADOW, SIZE, LOOK } from '../data/lara.js';
 import { ACCESSORIES, SLOTS } from '../data/accessories.js';
 import { ensure } from '../core/assets.js';
 import { Blinker } from './laraBlink.js';
-import { rimKey, frontKey, bareKey, makeShadow, softenAccessory } from './laraLook.js';
+import { rimKey, frontKey, bareKey, makeShadow, softenAccessory, poseLook } from './laraLook.js';
 
 const SLOT_ORDER = Object.keys(SLOTS).sort((a, b) => SLOTS[a].layer - SLOTS[b].layer);
 const SHADOW_W = 128;
@@ -58,6 +58,7 @@ export class Lara extends Phaser.GameObjects.Container {
   show(name) {
     const p = POSES[name];
     this.shown = name;
+    poseLook(this.scene, p.img);
     this.img.setTexture(p.img).setOrigin(0.5, p.foot ?? 1);
     this.img.input.hitArea.setTo(0, 0, this.img.width, this.img.height);
     this.dh = p.h * this.sizeMul;

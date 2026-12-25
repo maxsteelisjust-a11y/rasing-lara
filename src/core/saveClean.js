@@ -1,7 +1,5 @@
 // Repairs a loaded save (core/save.js calls it once after loading): ids that no longer exist go, broken numbers and lists get a safe value.
 import { state, freshState } from './state.js';
-import { clock } from './clock.js';
-import { needs } from '../systems/needs.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { FURNITURE } from '../data/furniture.js';
 import { RECIPES } from '../data/recipes.js';

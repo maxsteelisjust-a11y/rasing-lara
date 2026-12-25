@@ -16,7 +16,6 @@ import { battles } from './battles.js';
 import { bloopers } from './bloopers.js';
 import { bowShop } from './bowShop.js';
 import { cardPages } from './cardPages.js';
-import { cards } from './cards.js';
 import { cups } from './cups.js';
 import { friends } from './friends.js';
 import { groupEvents } from './groupEvents.js';

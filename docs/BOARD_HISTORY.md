@@ -2,6 +2,7 @@
 Everything finished, moved out of `docs/BOARD.md` on 24 Dec 2026. For looking things up only: **nothing here is a task.**
 
 ## Finished, newest first
+- [x] [Claude] DONE 25 Dec 2026. **C0. Light for the Blackview Wave 10:** at most 97 MB of pictures (was 386 after all places), the download a third smaller, starts in two thirds of the time — docs/LOG.md
 - [x] [Claude] DONE 25 Dec 2026. **B4. Lara's softer voice:** ten sounds swapped, sniffing and eating are silent
 - [x] [Claude] DONE 25 Dec 2026. **B3. Odin,** the owner's own dog, lives in the house: wandering, mischief, begging, a little care, his own sounds — docs/REFINE_PLAN.md §11
 - [x] [Claude] DONE 25 Dec 2026. **B2. Tricks and habits** — docs/REFINE_PLAN.md §5

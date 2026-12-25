@@ -94,7 +94,7 @@ No ages and no new size: growing up stays parked.
 ## 7. Order, and sound
 **The order is the list on `docs/BOARD.md`; this file only says what each step means.** Section 3 (house), 4 (visits) and 8 (cards you win) are built. Next are sections 9 and 10, `docs/CROSSOVER.md`, then 6 and 5.
 
-**Sound: DONE 24 Dec 2026** (`data/sounds.js`, `systems/sounds.js`, `core/sound.js`). The files and what each is for: `assets/incoming/sounds/README.md`. As it was asked:
+**Sound: DONE 24 Dec 2026** (`data/sounds.js`, `systems/sounds.js`, `core/sound.js`). The files are in `assets/sounds/`, what each is for: `data/sounds.js`. As it was asked:
 - One small sound system and one table in data (`data/sounds.js`: which file, how loud, how often). Everything else only says what happened, through the event bus where there is one. A later sound = data only.
 - Steps, new places and people that come later in the list use the same sounds.
 - **Settings: two sliders, "Sound effects" and "Music"**, each with a speaker to switch it off (how they behave: the README). Easy to find and big enough for a thumb. Quiet while the phone is silent or the app is in the background, and nothing plays before the first tap. Never the same sound twice within a moment, music far below everything else.
@@ -133,7 +133,7 @@ If a rule is not fun or can't be made fair, simplify it and say so in the LOG.
 Old saves keep every card, copy, deck, mat and win. Art: up to four small trophies; until then reuse the ones on the shelf in other colours.
 
 ## 9. The Jester and the Ticket Master (owner, 24 Dec 2026)
-They give the circus a boss, someone at the door and a story, and they make Pierrot jealous. The circus should feel like a place that is run by somebody and goes on when Lara isn't there. Art: `assets/incoming/circus_residents/`. Who they are: CHARACTERS.md sections 10 and 11. **All their lines are written in docs/VOICES.md (last three sections): use every one, then add more in the same voice.** **Residents, not friends:** no hearts, gifts, battles, house visits, town jobs or get-togethers, and nothing that counts friends counts them.
+They give the circus a boss, someone at the door and a story, and they make Pierrot jealous. The circus should feel like a place that is run by somebody and goes on when Lara isn't there. Art: `assets/visitors/jester_*`, `ticket_master_*` (in the game). Who they are: CHARACTERS.md sections 10 and 11. **All their lines are written in docs/VOICES.md (last three sections): use every one, then add more in the same voice.** **Residents, not friends:** no hearts, gifts, battles, house visits, town jobs or get-togethers, and nothing that counts friends counts them.
 
 **What is there already and must stay exactly as it is (owner)**
 Pierrot is the way into the circus, and the goose is how Lara gets to know him. Don't rewrite, reorder or replace any of this:

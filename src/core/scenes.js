@@ -6,6 +6,7 @@
 import { state } from './state.js';
 import { bus } from './bus.js';
 import { ensure } from './assets.js';
+import { pictures } from './pictures.js';
 import { ROOMS, HOME_ROOM } from '../data/rooms.js';
 
 export const ROOM_KEYS = ['Room', 'RoomB'];
@@ -31,6 +32,8 @@ export const scenes = {
   init(g, images) {
     game = g;
     imagesOf = images;
+    pictures.init(g, images);
+    pictures.busy = () => this.moving;
     let last = 0;
     g.events.on('step', () => { const now = performance.now(), dt = Math.min(now - last, FRAME_MS); last = now; tick(dt); });
     // One error in a frame must never stop the game for good (Phaser would simply stop drawing).
@@ -67,10 +70,11 @@ export const scenes = {
 };
 
 /** Forget a move whose pictures are still loading. */
-function drop() { move = null; sign(false); }
+function drop() { move = null; sign(false); pictures.leaving(null); }
 
 async function load(m) {
-  const missing = await ensure(imagesOf(m.place)), { day, night } = ROOMS[m.place];
+  if (m.from) pictures.leaving(m.place);
+  const missing = await ensure(imagesOf(m.place), { there: true }), { day, night } = ROOMS[m.place];
   if (move !== m) return;
   if (m.from && m.calm && busyNow()) { drop(); return; }
   if (missing.includes(day) || missing.includes(night)) {
@@ -105,6 +109,7 @@ function enter(m, data) {
   m.ms = 0;
   m.wait = data.slide ? SLIDE_MS + 60 : FADE_IN_MS;
   state.place = m.place;
+  pictures.enter(m.place);
   try {
     if (!m.from) game.scene.stop('Boot');
     else if (!data.slide) game.scene.stop(m.from.scene.key);
@@ -131,6 +136,7 @@ function land(m) {
   for (const s of roomScenes()) if (s !== room && s.sys.isActive()) game.scene.stop(s.scene.key);
   room.cameras.main.x = 0;
   move = null;
+  pictures.arrived();
   if (next) { const n = next; next = null; scenes.go(n.place, n.side, n.then); return; }
   if (m.then) setTimeout(() => { if (!move && scenes.room() === room) m.then(); }, THEN_MS);
 }

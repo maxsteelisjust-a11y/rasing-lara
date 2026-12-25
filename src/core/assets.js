@@ -1,23 +1,11 @@
 // Loads images from the manifest by name, so the game only loads what it uses. After the start every picture comes in through one small scene of its own (LoaderScene) that always runs:
-// leaving a room can never drop a picture that is still on its way. A picture that fails is tried again twice.
+// leaving a room can never drop a picture that is still on its way. A picture that fails is tried again twice. What nobody needs any more goes again: core/pictures.js.
 import manifest from '../../assets/manifest.js';
+import { pictures, idsOf } from './pictures.js';
 
 const TRIES = 3, AGAIN_MS = 500;
 let loader = null;
 const coming = new Map();   // pictures on their way: id → { promise, done, tries }
-
-/** Ids for keys like 'rooms/bedroom_day' or 'lara/*' (empty keys are skipped, unknown ones reported). */
-function idsOf(keys) {
-  const out = new Set();
-  for (const key of keys) {
-    if (!key) continue;
-    const [group, name] = key.split('/');
-    for (const n of name === '*' ? Object.keys(manifest[group] || {}) : [name]) {
-      if (manifest[group]?.[n]) out.add(`${group}/${n}`); else console.warn('Missing asset', `${group}/${n}`);
-    }
-  }
-  return [...out];
-}
 
 function add(scene, id) {
   const a = info(id);
@@ -25,8 +13,8 @@ function add(scene, id) {
   else scene.load.image(id, a.file);
 }
 
-/** Queue images in a scene's preload (the start screen). */
-export function queue(scene, keys) { for (const id of idsOf(keys)) if (!scene.textures.exists(id)) add(scene, id); }
+/** Queue images in a scene's preload (the start screen). These stay for good. */
+export function queue(scene, keys) { const ids = idsOf(keys); pictures.keep(ids); for (const id of ids) if (!scene.textures.exists(id)) add(scene, id); }
 
 /** Always running, draws nothing: its loader brings every picture after the start. */
 export class LoaderScene extends Phaser.Scene {
@@ -50,9 +38,11 @@ function fetchNow(ids) {
   if (!loader.load.isLoading()) loader.load.start();
 }
 
-/** Load images that are not here yet. Resolves when all have arrived, with the ids that could not be loaded. */
-export async function ensure(keys) {
-  const want = idsOf(keys).filter((id) => !loader.textures.exists(id)), fresh = want.filter((id) => !coming.has(id));
+/** Load images that are not here yet. Resolves when all have arrived, with the ids that could not be loaded. how: core/pictures.js ask(). */
+export async function ensure(keys, how) {
+  const all = idsOf(keys);
+  pictures.ask(all, how);
+  const want = all.filter((id) => !loader.textures.exists(id)), fresh = want.filter((id) => !coming.has(id));
   for (const id of fresh) { const c = { tries: 0 }; c.promise = new Promise((done) => { c.done = done; }); coming.set(id, c); }
   if (fresh.length) fetchNow(fresh);
   const ok = await Promise.all(want.map((id) => coming.get(id)?.promise ?? true));
