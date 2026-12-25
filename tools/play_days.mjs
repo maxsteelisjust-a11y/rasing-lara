@@ -22,8 +22,8 @@ S.seasons.today = () => new Date(2027, 2, 1);
 
 /** sitting = real minutes he plays in one go, away = real minutes until the next one; stars = chances of 3 and 2 stars; wins = share of battles won by step; shifts, lessons, digs = most a day; shop = share of the coins above `keep` spent on nice things. */
 export const PLAYERS = {
-  keen: { sitting: 60, away: 600, stars: [0.7, 0.27], wins: [0.97, 0.75, 0.5, 0.5], shifts: 3, lessons: 3, digs: 3, battles: 2 },
-  calm: { sitting: 15, away: 1425, stars: [0.35, 0.5], wins: [0.9, 0.55, 0.3, 0.3], shifts: 1, lessons: 1, digs: 1, battles: 1 },
+  keen: { sitting: 60, away: 600, stars: [0.7, 0.27], wins: [0.98, 0.76, 0.7, 0.67], shifts: 3, lessons: 3, digs: 3, battles: 2 },
+  calm: { sitting: 15, away: 1425, stars: [0.35, 0.5], wins: [0.93, 0.63, 0.58, 0.57], shifts: 1, lessons: 1, digs: 1, battles: 1 },
 };
 /** What they say is drawn with dice of its own: the lines never change his luck. */
 const words = (fn) => { const luck = Math.random; Math.random = () => 0.5; try { return fn(); } finally { Math.random = luck; } };

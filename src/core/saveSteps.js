@@ -431,4 +431,10 @@ export const MIGRATIONS = {
     d.version = 61;
     return d;
   },
+  // v61 -> v62: whoever loses again and again to the same friend finds them a little easier: nobody has a row of losses yet (systems/battles.js)
+  61: (d) => {
+    for (const f of Object.values(d.duels?.foes || {})) if (f) f.lost = {};
+    d.version = 62;
+    return d;
+  },
 };

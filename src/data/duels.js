@@ -54,12 +54,15 @@ export const POWERS = {
 
 export const LARA_HEARTS = { egg: 15, puppy: 15, young: 16, grown: 18, awakened: 18 };
 
-/** How an opponent thinks (see systems/duelAI.js): deep, wide, slip. */
+/** How an opponent thinks (see systems/duelAI.js): deep, wide, slip. BEST = the Hint button's head. */
 export const LEVELS = {
   gentle: { label: 'Gentle', deep: 2, wide: 1, slip: 0.6 },
   clever: { label: 'Clever', deep: 4, wide: 1, slip: 0.2 },
-  tricky: { label: 'Tricky', deep: 5, wide: 3, slip: 0 },
+  tricky: { label: 'Tricky', deep: 5, wide: 3, slip: 0.1 },
 };
+export const BEST = { deep: 5, wide: 3, slip: 0 };
+/** Bad luck against the same friend on the same step: losses in a row → so many Hearts fewer for them, until Daddy wins. Shown on the page before the battle; prizes stay the same. */
+export const EASIER = { 2: 2, 3: 3 };
 
 /** The Settings test: fixed decks (not the player's own cards), no prizes. */
 export const TEST_DUEL = {
@@ -112,7 +115,7 @@ export const MENU = {
   deck: 'Lara’s deck', deckNote: (n, auto, lent) => (lent ? `${n} cards + ${lent} lent` : auto ? '✨ auto' : `${n} cards`),
   mat: 'Table mat', matHow: (names) => `beat ${names}`,
   care: (n) => `Lara is well looked after: +${n} 💗 to start`, careLow: (need, n) => `${need} is low. Look after her first for +${n} 💗`,
-  start: 'Battle!', again: 'Rematch', retry: 'Try again', change: 'Change deck or level', done: 'Done', lesson: 'Start the lesson', skip: 'I know this, skip it',
+  easier: (n) => `Easier today: ${n} 💗 less`, start: 'Battle!', again: 'Rematch', retry: 'Try again', change: 'Change deck or level', done: 'Done', lesson: 'Start the lesson', skip: 'I know this, skip it',
   coins: (n) => `+${n} 🪙`, friend: (name) => `💗 Closer to ${name}`, step: (label) => `${label} beaten!`, next: (label) => `Next step: ${label}!`,
   firstWin: 'First win here: choose one of these 🃏', pick: '🃏 Choose a card', card: '🃏 a card',
   rule: 'the same for both',
@@ -126,6 +129,14 @@ export const MENU = {
     lessonLine: '(Gojo teaches card battles first. Find him in the park, or in the Journal: Cards, Battle.)', heartsLine: (need) => `(Card battles open at ${need} hearts. Chat, play and bring gifts!)`,
   },
   noGojo: 'Gojo teaches card battles, but Lara hasn’t met him yet. Train her in the park: somebody has opinions about lessons…',
+};
+
+// One useful line after a lost battle, from what really happened (systems/duelTip.js).
+export const AFTER = {
+  lanes: (n) => `${n > 1 ? `${n === 2 ? 'Two' : 'Three'} lanes were` : 'One lane was'} empty at the end. Hits there land on Lara.`,
+  stars: (n) => `${n} ★ were left over, with cards in her hand they could have paid for.`,
+  heal: (n) => `“${POWERS.cuddle.name}” was ready ${n} times and not used. It heals 2 💗.`,
+  bedtime: 'Sudden Death decided it. An empty lane across is the quickest way to win before it.',
 };
 
 // Daddy cheers Lara on her big moments: a small bubble that never holds the duel up, at most one a turn.

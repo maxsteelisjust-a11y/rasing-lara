@@ -9,14 +9,14 @@ import { friends } from './friends.js';
 import { battleCards } from './battleCards.js';
 import { VISITORS } from '../data/visitors.js';
 import { FOES, FOE_HEARTS, LESSON, stepsOf } from '../data/duelFoes.js';
-import { LARA_HEARTS, MATS, POWERS } from '../data/duels.js';
+import { EASIER, LARA_HEARTS, MATS, POWERS } from '../data/duels.js';
 import { ECONOMY } from '../data/economy.js';
 
 const PAY = ECONOMY.duels;
 
 export const battles = {
   CARE: PAY.care,
-  of(id) { return (state.duels.foes[id] ||= { best: 0, wins: 0, losses: 0, winDay: 0, loseDay: 0, again: [] }); },
+  of(id) { return (state.duels.foes[id] ||= { best: 0, wins: 0, losses: 0, winDay: 0, loseDay: 0, again: [], lost: {} }); },
   ids() { return liveIds(VISITORS).filter((id) => FOES[id]); },
   met(id) { return !!state.friends[id]?.met; },
   lessonDone() { return state.duels.lesson; },
@@ -29,8 +29,10 @@ export const battles = {
   },
   /** Does the next win of this step let Daddy choose a card: the very first one, or a step whose prize has a new card in it since? */
   picks(id, step) { const f = this.of(id); return step >= f.best || f.again.includes(step); },
-  /** The four steps: open = may be picked, beaten = done already. */
-  steps(id) { const { best } = this.of(id); return stepsOf(id).map((s, i) => ({ ...s, i, open: i <= best, beaten: i < best })); },
+  /** How many Hearts fewer they start with after losing to them again and again on this step. */
+  less(id, step) { const n = this.of(id).lost[step] || 0; return Object.entries(EASIER).reduce((most, [from, less]) => (n >= from ? less : most), 0); },
+  /** The four steps: open = may be picked, beaten = done already, less = Hearts they go without because of bad luck. */
+  steps(id) { const { best } = this.of(id); return stepsOf(id).map((s, i) => ({ ...s, i, open: i <= best, beaten: i < best, less: this.less(id, i), hearts: s.hearts - this.less(id, i) })); },
 
   /** Lara's Hearts: her age, plus the care bonus when none of her needs is low (never a penalty). */
   care() { const low = needs.lowest(); return { low, bonus: low ? 0 : PAY.care }; },
@@ -60,6 +62,7 @@ export const battles = {
       out.coins = (today ? PAY.win[step] : PAY.winAgain) + (out.step ? PAY.firstTime : 0);
       out.points = today ? PAY.points : 0;
       Object.assign(f, { wins: f.wins + 1, winDay: day, best: Math.max(f.best, step + 1), again: f.again.filter((s) => s !== step) });
+      delete f.lost[step];
       if (prize && !had) out.mat = prize;
       if (choice) out.pick = battleCards.choice(id, step);
       else if (today) out.find = battleCards.rematch(id);
@@ -67,6 +70,7 @@ export const battles = {
     } else {
       out.coins = f.loseDay !== day ? PAY.lose : PAY.loseAgain;
       Object.assign(f, { losses: f.losses + 1, loseDay: day });
+      f.lost[step] = (f.lost[step] || 0) + 1;
     }
     this.pay(out.coins, won);
     bus.emit('battle:done', { id, won });

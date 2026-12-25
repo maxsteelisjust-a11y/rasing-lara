@@ -2,17 +2,17 @@
 // It has nothing to do with the dog-show cups (data/cups.js) and the circus cups (data/circusCups.js): always call it "the Card Cup", with 🃏.
 // every / days = it opens every so many game days, for so long (the last days of that stretch: 4 and 5, 9 and 10…) · friends = how many friends must be ready to battle · battles = in one try,
 //   each against another friend · judge = never an opponent · gate = this place must be open (then Lara may go to the stage).
-// ranks: step = which battle step they play (data/duelFoes.js STEPS), hearts = Hearts more or less than usual there, so that a fitting deck wins all three battles about 1 time in 3
+// ranks: step = which battle step they play (data/duelFoes.js STEPS), hearts = Hearts more or less than usual there, so that an ordinary player with a fitting deck wins all three battles about 45 times in 100 at Paper and 35 to 40 at the others
 //   (tools/test_duel.mjs), trophy = its picture (lounge shelf: board 0 up, 1 down), first = the prize of the very first win: { pack }, { choose: rarity } or { shiny } (a Legendary she owns);
 //   prize = that in words. What a later win and a lost try pay: ECONOMY.cardCup.
 export const CARD_CUP = {
   icon: '🃏', name: 'The Card Cup', place: 'circus_stage', gate: 'circus_gate', judge: 'pierrot',
   every: 5, days: 2, friends: 3, battles: 3,
   ranks: [
-    { id: 'paper', name: 'Paper', step: 0, hearts: 1, trophy: 'items/trophy_card_paper', board: 0, first: { pack: true }, prize: 'a Friend Pack' },
-    { id: 'ribbon', name: 'Ribbon', step: 1, hearts: 0, trophy: 'items/trophy_card_ribbon', board: 0, first: { choose: 'rare' }, prize: 'choose any Rare card' },
-    { id: 'lantern', name: 'Lantern', step: 2, hearts: -2, trophy: 'items/trophy_card_lantern', board: 1, first: { choose: 'epic' }, prize: 'choose any Epic card' },
-    { id: 'moonlit', name: 'Moonlit', step: 3, hearts: -3, trophy: 'items/trophy_card_moonlit', board: 1, first: { shiny: true }, prize: 'make a Legendary of hers shiny' },
+    { id: 'paper', name: 'Paper', step: 0, hearts: 0, trophy: 'items/trophy_card_paper', board: 0, first: { pack: true }, prize: 'a Friend Pack' },
+    { id: 'ribbon', name: 'Ribbon', step: 1, hearts: -2, trophy: 'items/trophy_card_ribbon', board: 0, first: { choose: 'rare' }, prize: 'choose any Rare card' },
+    { id: 'lantern', name: 'Lantern', step: 2, hearts: -1, trophy: 'items/trophy_card_lantern', board: 1, first: { choose: 'epic' }, prize: 'choose any Epic card' },
+    { id: 'moonlit', name: 'Moonlit', step: 3, hearts: -2, trophy: 'items/trophy_card_moonlit', board: 1, first: { shiny: true }, prize: 'make a Legendary of hers shiny' },
   ],
   text: {
     what: 'Three battles in a row, each against another friend. It is saved between battles.', oneTry: 'One try a day. Losing never costs a card or coins.',

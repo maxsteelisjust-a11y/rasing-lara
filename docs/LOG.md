@@ -12,6 +12,16 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · P3 part 2: fair battles
+Did (docs/POLISH_PLAN.md section 2): every friend was measured by themselves with an ordinary player who makes mistakes, 600 battles a number, and tuned until it is fair. **Won before and now: Clever 52 → 63%, Tricky 30 → 58%, Friend's rules 36 → 57%.** No friend is further than two points outside the goal; the whole table is in docs/CARDS.md section 7. Turned: the friends' Hearts, how often Tricky slips (once in ten moves), one card of Mahito's. Lara's cards, the rules and the prizes are as they were.
+**Nobody peeks:** checked, the opponents never see her hand or the next card.
+**Bad luck helper:** two losses in a row against the same friend on the same step: "Easier today: 2 💗 less", after three 3 less, until she wins (save v62). **After a loss** one useful line from what really happened ("Two lanes were empty at the end. Hits there land on Lara.").
+**The Card Cup** as a whole try: Paper 43%, Ribbon 40%, Lantern 40%, Moonlit 36%.
+Decided: Gentle may be easier than 92% for whoever has more cards (91 to 98%), because the Starter Deck sets it: with fewer Hearts taken away, Pomni, Jax and Mahito would beat a beginner every second time.
+Tested: `test_duel` (holds every friend to the goals now, a minute), `test_cards`, `test_days`, `test_save_migration`, four battles and a whole Card Cup by taps, the two pages at 360x820.
+Next: P3 part 1b, the bakery from 8:00 to 24:00.
+Art needed: none.
+
 ## 2026-12-25 · Claude · P3 part 1 finished: digging by the plan's numbers
 Did (docs/POLISH_PLAN.md section 1, written while my first version was on its way): card 40, coins 34, little treasure 26 of 100; after four finds without a card the next is one. **Seeds are gone altogether,** also from the bag, the Collection, the Curio Shop and the code; in an old save each becomes 6 coins and the diary says so once (save v61). The three pictures wait in `not_used_yet/items/`.
 **How long the collection takes** (48 cards, ten games on paper each): hardly changed, because the bad-luck guard already gave most of them. A keen player has 44 cards on day 21 (before 44), a calm one 34 (before 34), 40 on day 45 (before 39). Coins a day: 410 and 113 (before 417 and 113).

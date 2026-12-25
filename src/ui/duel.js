@@ -6,10 +6,11 @@
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
 import { CARDS } from '../data/cards.js';
-import { RULES, WORDS, POWERS, LEVELS, TALK, ICONS, MARKS } from '../data/duels.js';
+import { RULES, WORDS, POWERS, LEVELS, BEST, TALK, ICONS, MARKS } from '../data/duels.js';
 import { cards as ownCards } from '../systems/cards.js';
 import { Duel, HERO } from '../systems/duel.js';
 import { chooseMove } from '../systems/duelAI.js';
+import { noteTurn, lossTip } from '../systems/duelTip.js';
 import { help } from '../systems/help.js';
 import { cardHtml, holdToSee } from './cardView.js';
 import { makeTalk } from './duelTalk.js';
@@ -27,7 +28,7 @@ export const signs = (html) => html.replace(MARK, (m) => pic(MARKS[m]));
 const wordName = (w) => WORDS[w]?.name || w;
 
 /** Play one duel inside el (the .duel layer). me = { cards, power, hearts }, foe = { name, img, cards, power, hearts, level }, rule = a Friend's rule (data/friendRules.js), voice / head / pal / lesson: see
- *  ui/duelTalk.js. Resolves { won, hearts: [Lara, foe] }, or null when Daddy leaves. */
+ *  ui/duelTalk.js. Resolves { won, hearts: [Lara, foe], tip: a line after a lost one }, or null when Daddy leaves. */
 export function playDuel(el, { me, foe, rule = null, voice = null, head = null, pal = null, lesson = null }) {
   let finish;
   const result = new Promise((r) => { finish = r; });
@@ -40,6 +41,7 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
   let reading = false; // … or the Friend's rule
   let marked = null;   // choosing the first hand: the cards to swap (null = the battle is on)
   let nudge = null;    // the hand card the lesson points at on turn 1
+  const turns = [];    // what each of her turns left behind (systems/duelTip.js)
   const end = (r) => { closed = true; taps.abort(); finish(r); };
 
   const ruleText = rule && `<b>${rule.icon} ${rule.name}.</b> ${rule.text}`;
@@ -135,7 +137,7 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
     return sel.ask ? hint.picks[sel.ask.target] || [] : isFriend() ? [{ side: 0, lane: hint.lane }] : [];
   }
   function giveHint() {
-    const move = chooseMove(duel, LEVELS.tricky);
+    const move = chooseMove(duel, BEST);
     if (move.do === 'steal') return useTrick();                  // nothing to think about
     choose(move.do === 'play' ? { hand: move.hand } : move.do === 'power' ? { power: true } : move.do === 'scoot' ? { scoot: move.from } : null, move);
   }
@@ -203,10 +205,10 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
     while (!closed && !duel.over && duel.active === 1) { await wait(350); if (!closed) await show(duel.apply(chooseMove(duel, LEVELS[foe.level]))); }
     if (closed) return;
     busy = false;
-    if (duel.over) { draw(); bus.emit('duel:over', { won: duel.over.winner === 0 }); return end({ won: duel.over.winner === 0, hearts: duel.sides.map((s) => s.heart) }); }
+    if (duel.over) { draw(); bus.emit('duel:over', { won: duel.over.winner === 0 }); return end({ won: duel.over.winner === 0, hearts: duel.sides.map((s) => s.heart), tip: duel.over.winner ? lossTip(turns, duel.over.why) : null }); }
     then?.();
     if (view.sides[0].turn !== turn) talk.turnTip(view, RULES);
-    if (lesson && view.sides[0].turn === 1 && !view.sides[0].lanes.some(Boolean)) nudge = chooseMove(duel, LEVELS.tricky).hand ?? null;
+    if (lesson && view.sides[0].turn === 1 && !view.sides[0].lanes.some(Boolean)) nudge = chooseMove(duel, BEST).hand ?? null;
     draw();
   }
   function floatText(p, text, cls = '') {
@@ -272,7 +274,7 @@ export function playDuel(el, { me, foe, rule = null, voice = null, head = null, 
     if (hit('[data-hint]')) return giveHint();
     if (hit('[data-trick]')) return useTrick();
     if (hit('[data-rule]')) { const read = !reading; choose(null); reading = read; return draw(); }
-    if (hit('[data-end]')) { sel = info = hint = null; reading = false; talk.quiet(); return act(duel.endTurn()); }
+    if (hit('[data-end]')) { sel = info = hint = null; reading = false; talk.quiet(); turns.push(noteTurn(duel)); return act(duel.endTurn()); }
     if (hit('[data-power]')) {
       const why = duel.powerBlocked();
       if (!why) return choose(sel?.power ? null : { power: true });

@@ -124,6 +124,7 @@ export function sanitize() {
     if (!FOES[id] || !isObj(f)) { delete state.duels.foes[id]; continue; }
     for (const k of ['best', 'wins', 'losses', 'winDay', 'loseDay']) f[k] = Number.isFinite(f[k]) ? Math.max(0, Math.floor(f[k])) : 0;
     f.best = Math.min(f.best, STEPS.length);
+    f.lost = Object.fromEntries(Object.entries(isObj(f.lost) ? f.lost : {}).filter(([step, n]) => STEPS[step] && Number.isInteger(n) && n > 0));
     f.again = (Array.isArray(f.again) ? f.again : []).filter((step, i, all) => Number.isInteger(step) && step >= 0 && step < f.best && all.indexOf(step) === i);
   }
   if (!isObj(state.careDays)) state.careDays = {};

@@ -73,7 +73,7 @@ test('sold out for good once a deck can use no more, whatever gave the last card
 const OLD_SHOP = stock.filter((id) => !['gojo_day_off', 'stolen_sack'].includes(id)), NEW = ['gojo_day_off', 'stolen_sack', 'ticket_master', 'golden_ticket', 'cindy_lou', 'jester', 'nanami', 'smg3'];
 const two = (ids) => Object.fromEntries(ids.map((id) => [id, 2]));
 /** A save from before the second set of cards, brought up to date as the game does it. */
-const oldSave = (more) => { const d = MIGRATIONS[51]({ version: 51, ...more }); fresh(); Object.assign(state.cards, { ...freshState().cards, ...d.cards }); Object.assign(state.duels.foes, d.duels?.foes || {}); state.daddy.coins = d.daddy?.coins || 0; return d; };
+const oldSave = (more) => { const d = MIGRATIONS[61](MIGRATIONS[51]({ version: 51, ...more })); fresh(); Object.assign(state.cards, { ...freshState().cards, ...d.cards }); Object.assign(state.duels.foes, d.duels?.foes || {}); state.daddy.coins = d.daddy?.coins || 0; return d; };
 test('a shop that was sold out opens again for its new cards alone, smaller and cheaper, and closes for good again', () => {
   oldSave({ daddy: { coins: 500 }, cards: { owned: two(OLD_SHOP), packs: { day: 3, today: 1, opened: 30, done: true } } });
   assert.deepEqual([packs.again(), packs.blocked(), packs.size(), packs.price(), packs.stock().sort()], [true, null, 2, 40, ['gojo_day_off', 'stolen_sack']]);
@@ -200,7 +200,7 @@ function binder({ days = 150, digs = 3, packEvery = 1, fights = 3 }) {
     for (let i = often(digs); i > 0; i--) dig.roll('park');
     for (const id of Object.keys(OPENS).filter((f) => OPENS[f] <= day).sort(() => Math.random() - 0.5).slice(0, often(fights))) {
       const step = Math.min(battles.of(id).best, day >= 22 ? 2 : day >= 12 ? 1 : 0);
-      battles.finish(id, step, Math.random() < [0.95, 0.65, 0.4][step]);
+      battles.finish(id, step, Math.random() < [0.95, 0.63, 0.58][step]);
     }
     for (const p of [...prizes.waiting()]) { const use = p.ids.filter((id) => cards.wants(id)); prizes.take(p, use[Math.floor(Math.random() * use.length)] || p.ids[0]); }
     if (stock.every((id) => cards.owns(id))) out.kinds ||= day;

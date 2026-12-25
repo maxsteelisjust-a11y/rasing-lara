@@ -1,8 +1,8 @@
-// Card duel rules test: plain Node, no browser, about 10 seconds (each visitor is played in a process of its own, side by side). `node tools/test_duel.mjs`
+// Card duel rules test: plain Node, no browser, about a minute (each visitor is played in a process of its own, four side by side). `node tools/test_duel.mjs`
 // Part 1 checks every rule of docs/CARDS.md §4 + §7 with made-up cards (so the engine is proven to know no real card by name).
 // Part 2 plays the real test decks, and random decks from every live card, against the real opponents: nothing breaks, no
-// duel drags on, and the three opponents are easy, fair and hard. Part 3 does the same for Gojo's lesson and every visitor (data/duelFoes.js), with the
-// Starter Deck and with Auto-fill decks: with a small collection (12 finds) every visitor must be beatable about half the time on Clever and 1 in 4 on Tricky. Change a number in data/duels.js, a deck or a card? Read what this prints.
+// duel drags on, and the three opponents are easy, fair and hard. Part 3 plays Gojo's lesson, every visitor (data/duelFoes.js) and the
+// Card Cup as an ordinary player who makes mistakes (ORDINARY) and holds every friend to the owner's goals: Clever 60 to 65%, Tricky and Friend's rules 55 to 60%. Change a number in data/duels.js, a deck or a card? Read what this prints.
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -14,7 +14,9 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const load = async (p) => import(pathToFileURL(path.join(root, p)).href);
 const { Duel, HERO } = await load('src/systems/duel.js');
 const { chooseMove } = await load('src/systems/duelAI.js');
-const { RULES, WORDS, POWERS, LEVELS, TEST_DUEL } = await load('src/data/duels.js');
+const { RULES, WORDS, POWERS, LEVELS, AFTER, TEST_DUEL } = await load('src/data/duels.js');
+const { noteTurn, lossTip } = await load('src/systems/duelTip.js');
+const { battles } = await load('src/systems/battles.js'), { freshState, replaceState } = await load('src/core/state.js');
 const { CARDS, RARITY, STARTER } = await load('src/data/cards.js');
 const { FOES, STEPS, LESSON, stepsOf } = await load('src/data/duelFoes.js');
 const { CARD_CUP } = await load('src/data/cardCup.js');
@@ -441,6 +443,27 @@ test('a good opponent takes the win when it is there', () => {
   while (!d.over && d.active === 0) d.apply(chooseMove(d, LEVELS.tricky));
   assert.equal(d.over?.winner, 0);
 });
+test('bad luck against one friend on one step: 2 Hearts fewer after two losses in a row, 3 after three, until she wins; prizes stay', () => {
+  replaceState(freshState());
+  const hearts = (step) => battles.steps('gojo')[step].hearts, usual = stepsOf('gojo').map((s) => s.hearts), seen = [];
+  Object.assign(battles.of('gojo'), { best: 1 });
+  for (let i = 0; i < 4; i++) { battles.finish('gojo', 1, false); seen.push(usual[1] - hearts(1)); }
+  assert.deepEqual(seen, [0, 2, 3, 3]);
+  assert.deepEqual([hearts(0), hearts(2), battles.steps('vox')[1].hearts], [usual[0], usual[2], stepsOf('vox')[1].hearts], 'only there');
+  const pay = battles.finish('gojo', 1, true);
+  assert.deepEqual([pay.pick.ids, hearts(1)], [FOES.gojo.prizes[1], usual[1]]);
+});
+test('after a lost battle one line at the most, about what really happened', () => {
+  const d = table(); d.sides[0].stars = 3; d.sides[0].hand = ['a', 'wall'];
+  assert.deepEqual(noteTurn(d), { lanes: 3, stars: 3, heal: false });
+  const quiet = { lanes: 0, stars: 0, heal: false }, tip = (...turns) => lossTip(turns, 'hearts');
+  assert.equal(tip(quiet, { ...quiet, lanes: 2 }), AFTER.lanes(2));
+  assert.equal(tip({ ...quiet, lanes: 2 }, quiet), null, 'only how it was at the end');
+  assert.equal(tip({ ...quiet, stars: 2 }, { ...quiet, stars: 1 }), AFTER.stars(3));
+  assert.equal(tip({ ...quiet, heal: true }, { ...quiet, heal: true }), AFTER.heal(2));
+  assert.equal(lossTip([quiet], 'bedtime'), AFTER.bedtime);
+  assert.ok([AFTER.lanes(1), AFTER.lanes(3), AFTER.stars(3), AFTER.heal(3), AFTER.bedtime].every((t) => t.length < 100));
+});
 test('a deck can not hold a card that is off or unknown', () => { assert.throws(() => table({ mine: 'gone' }), /off/); assert.throws(() => table({ mine: 'nobody' }), /not exist/); });
 
 const tally = (list) => list.reduce((o, id) => ({ ...o, [id]: (o[id] || 0) + 1 }), {});
@@ -527,41 +550,42 @@ for (const i of [0, 1]) assert.ok(wins.bear[i] > wins.vox[i] && wins.vox[i] > wi
 }
 
 // ---- Part 3: Gojo's lesson and the visitors ----------------------------------------------------------------------
-const M = 200;
-const share = (mine, foe, hearts, salt = 0) => { let w = 0; for (let i = 0; i < M; i++) { const rng = seeded(i * 7919 + salt); w += playOut(mine(rng), foe, LEVELS.clever, rng, hearts).over.winner === 0; } return Math.round((w / M) * 100); };
+const M = 200, FAIR = 600;                                                    // battles for a number that is only looked at, and for one that is held to a goal
+/** The player the goals are for (owner, 25 Dec 2026): sees the obvious and makes mistakes. The decent player thinks as well as a Clever opponent. */
+const ORDINARY = { deep: 3, wide: 1, slip: 0.4 };
+const share = (mine, foe, hearts, salt = 0, player = LEVELS.clever, n = M) => { let w = 0; for (let i = 0; i < n; i++) { const rng = seeded(i * 7919 + salt); w += playOut(mine(rng), foe, player, rng, hearts).over.winner === 0; } return Math.round((w / n) * 100); };
 const digs = live.filter((id) => CARDS[id].wave === 1 && RARITY[CARDS[id].rarity].dig);
 const collector = (n) => (rng) => { const owned = tally(STARTER); for (let k = 0; k < n; k++) { const id = digs[Math.floor(rng() * digs.length)]; owned[id] = Math.min(RARITY[CARDS[id].rarity].limit, (owned[id] || 0) + 1); } return autoFill(owned); };
-/** Everything about one visitor: the Starter Deck on step 1, a small collection on every step, a big one on step 2. */
+const starter = () => STARTER;
+/** Everything about one visitor: the ordinary player with the Starter Deck on step 1, a small collection (12 finds) on steps 1 to 3 and a good one (45) on step 4, and in the Card Cup; the decent player beside it. */
 function visitorShares(id) {
-  const at = stepsOf(id).map((s) => ({ name: id, ...FOES[id], ...s }));
-  return { first: share(() => STARTER, at[0], 17), later: at.slice(0, 3).map((foe) => share(collector(12), foe, 17, 3)), rich: share(collector(45), at[1], 17, 3), rule: share(collector(45), at[3], 17, 5), plain: share(collector(45), { ...at[3], rule: null }, 17, 5),
-    cup: cupPlayers.includes(id) && CARD_CUP.ranks.map((_, rank) => share(rank ? collector(rank === 1 ? 12 : 45) : () => STARTER, cupFoe(id, rank), 17, 7)) };
+  const at = stepsOf(id).map((s) => ({ name: id, ...FOES[id], ...s })), fair = (mine, foe, salt = 1, n = FAIR) => share(mine, foe, 17, salt, ORDINARY, n);
+  return { first: fair(starter, at[0]), steps: at.map((foe, i) => fair(collector(i < 3 ? 12 : 45), foe)), decent: at.map((foe, i) => share(collector(i < 3 ? 12 : 45), foe, 17, 3)), rich: share(collector(45), at[1], 17, 3),
+    cup: cupPlayers.includes(id) && CARD_CUP.ranks.map((_, rank) => fair(rank ? collector(rank === 1 ? 12 : 45) : starter, cupFoe(id, rank), 7, FAIR / 2)) };
 }
 if (visitor) { console.log(JSON.stringify(visitorShares(visitor))); process.exit(0); }
-const run = promisify(execFile);
-const played = await Promise.all(Object.keys(FOES).map(async (id) => [id, JSON.parse((await run(process.execPath, [new URL(import.meta.url).pathname, 'visitor', id])).stdout)]));
-const lesson = share(() => LESSON.deck, { name: 'Gojo', ...LESSON }, 15);
-console.log(`Gojo's lesson: won ${lesson}%`);
-assert.ok(lesson >= 85, 'the lesson must be nearly impossible to lose');
+const run = promisify(execFile), ids = Object.keys(FOES), played = [];
+await Promise.all([0, 1, 2, 3].map(async () => { while (ids.length) { const id = ids.shift(); played.push([id, JSON.parse((await run(process.execPath, [new URL(import.meta.url).pathname, 'visitor', id])).stdout)]); } }));
+const lesson = share(() => LESSON.deck, { name: 'Gojo', ...LESSON }, 15, 0, ORDINARY);
+console.log(`Gojo's lesson: an ordinary player wins ${lesson}%`);
+assert.ok(lesson >= 80, 'the lesson must be hard to lose');
 const mean = (a) => Math.round(a.reduce((x, y) => x + y, 0) / a.length);
-const grown = [[], [], []];
+// The goals, for every friend by themselves: at most 5 points outside.
+const GOALS = [[80, 92], [60, 65], [55, 60], [55, 60]], NAMES = ['Gentle', 'Clever', 'Tricky', 'Friend’s rules'], wrong = [];
+for (const [id, { first, steps, decent }] of played) {
+  console.log(`${id.padEnd(8)} ordinary player: Starter Deck ${first}%, steps 1 to 4: ${steps.join('% ')}%   decent player: ${decent.join('% ')}%`);
+  if (first < 65) wrong.push(`${id}: only ${first}% with the Starter Deck on step 1`);
+  steps.forEach((w, i) => { const [from, to] = GOALS[i]; if (w < from - 5 || (i ? w > to + 5 : w > 99)) wrong.push(`${id}, ${NAMES[i]}: ${w}%, the goal is ${from} to ${to}`); });   // Gentle may be easier for whoever has a collection: the Starter Deck sets it
+}
+console.log(`Everybody together: ordinary ${NAMES.map((n, i) => `${n} ${mean(played.map(([, p]) => p.steps[i]))}%`).join(', ')} · decent ${NAMES.map((_, i) => `${mean(played.map(([, p]) => p.decent[i]))}%`).join(' ')}`);
 // The Card Cup: three battles in a row against three different friends, every trio as likely; the deck that fits the rank (Starter Deck, 12 finds, 45, 45).
 const cup = played.filter(([, p]) => p.cup).map(([, p]) => p.cup), trios = cup.flatMap((a, i) => cup.slice(i + 1).flatMap((b, j) => cup.slice(i + j + 2).map((c) => [a, b, c])));
 const whole = CARD_CUP.ranks.map((_, r) => mean(trios.map((t) => (t[0][r] * t[1][r] * t[2][r]) / 1e4)));
-console.log(`The Card Cup, a whole rank with a fitting deck: ${CARD_CUP.ranks.map((r, i) => `${r.name} ${whole[i]}%`).join(', ')}`);
-for (const w of whole) assert.ok(w >= 25 && w <= 45, 'a rank of the Card Cup must be won about 1 time in 3');
-for (const [id, { first, later, rule, plain }] of played) {
-  later.forEach((x, i) => grown[i].push(x));
-  console.log(`${id.padEnd(8)} Starter Deck, step 1: ${first}%   Auto-fill after 12 finds, steps 1 to 3: ${later.join('% ')}%   Friend's rules, a good deck: ${rule}% (the same without the rule: ${plain}%)`);
-  assert.ok(rule >= 40 && rule <= 62, `${id}: Friend's rules must be won about half the time with a good deck`);
-  assert.ok(first >= 55, `${id}: step 1 must be fair with the Starter Deck`);
-  assert.ok(later[0] >= later[1] && later[1] >= later[2] - 5, `${id}: the steps must get harder`);
-  assert.ok(later[1] >= 48, `${id}: Clever must be won about half the time with a small collection`);
-  assert.ok(later[2] >= 25, `${id}: Tricky must be won 1 in 4 with a small collection`);
-}
+console.log(`The Card Cup, a whole rank, ordinary player with a fitting deck: ${CARD_CUP.ranks.map((r, i) => `${r.name} ${whole[i]}%`).join(', ')}`);
+whole.forEach((w, i) => { const [from, to] = i ? [35, 40] : [45, 45]; if (w < from - 5 || w > to + 5) wrong.push(`Card Cup, ${CARD_CUP.ranks[i].name}: ${w}%, the goal is ${from} to ${to}`); });
 const rich = mean(played.map(([, p]) => p.rich));
-console.log(`Step 2 with Auto-fill: ${mean(grown[1])}% after 12 finds, ${rich}% after 45`);
-assert.ok(rich > mean(grown[1]), 'more cards must make Auto-fill better, never worse');
-console.log(`All visitors together, steps 1 to 3: ${grown.map(mean).join('% ')}%`);
-assert.ok(mean(grown[2]) >= 25 && mean(grown[2]) <= 75, 'step 3 must be a real challenge, but winnable');
+const small = mean(played.map(([, p]) => p.decent[1]));
+console.log(`Step 2 with Auto-fill, decent player: ${small}% after 12 finds, ${rich}% after 45`);
+assert.ok(rich > small, 'more cards must make Auto-fill better, never worse');
+assert.deepEqual(wrong, [], 'not fair');
 console.log('Duel test passed.');

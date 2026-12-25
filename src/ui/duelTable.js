@@ -108,6 +108,7 @@ export async function afterPage(t, { name, head, line = null, r, pay, next = nul
       <p><b class="dad">${CHEER.who}</b> ${praise}</p>
       ${line ? says(head, name, line) : ''}
       <p class="score">Lara ${r.hearts[0]} 💗 ${r.hearts[1]} ${name}</p>
+      ${r.tip ? `<p class="matnote">💡 ${r.tip}</p>` : ''}
       ${gifts.length ? `<p class="gifts">${gifts.map((g) => `<span>${g}</span>`).join('')}</p>` : ''}
       ${mat ? `<div class="matwon">${img(mat.thumb)}<p><b>${MENU.matWon(mat.name)}</b></p>${state.settings.duelMat === pay.mat ? `<small>${MENU.matUsed}</small>` : button('mat', MENU.useMat, { v: pay.mat })}</div>` : ''}
       ${note ? `<p class="note">${note}</p>` : ''}${extra}

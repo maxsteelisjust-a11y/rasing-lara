@@ -228,13 +228,26 @@ They think by trying moves out on a copy of the table (`systems/duelAI.js`). The
 |---|---|---|---|---|
 | Practice Bear (test duel) | 15 | Commons | **gentle**: often just plays something | almost always |
 | Vox (test duel) | 15 | friends from Hazbin Hotel + Vox | **clever**: good plays, now and then a slip | about 7 in 10 |
-| Mahito (test duel) | 14 | friends from Jujutsu Kaisen + Mahito's swap | **tricky**: plans the whole turn, never slips | about 4 in 10 |
+| Mahito (test duel) | 14 | friends from Jujutsu Kaisen + Mahito's swap | **tricky**: plans the whole turn, hardly ever slips | about 5 in 10 |
 | Gojo's lesson | 10 | 8 cheap cards; Lara gets a lent deck | gentle, with tips | nearly always (96%) |
-| Visitors, step 1 **Gentle** | 10 | their own world + their Legendary | gentle | 70 to 88% with only the Starter Deck |
-| Visitors, step 2 **Clever** | 15 (Gojo and Pierrot 14, Mahito 12) | the same | clever | 57 to 90% with Auto-fill after 12 finds, about 8 in 10 after 45 |
-| Visitors, step 3 **Tricky** | 17 (Gojo and Pierrot 15, Mahito 14) | the same | tricky | 28 to 61% after 12 finds |
+| Visitors | per friend and step, see below | their own world + their Legendary | gentle, clever, tricky, tricky | see below |
 
-**Goal (owner 22 Dec 2026):** with a small collection every visitor is beaten about half the time or better on Clever and 1 in 4 or better on Tricky. `tools/test_duel.mjs` fails otherwise; the lever is `hearts` per visitor in `data/duelFoes.js`.
+**Fair for an ordinary player (owner, 25 Dec 2026).** The numbers are for somebody who sees the obvious and makes mistakes, 600 battles each: step 1 with the Starter Deck and with Auto-fill after 12 finds, steps 2 and 3 after 12 finds, step 4 (Friend's rules) after 45.
+| Friend | Hearts, steps 1 to 4 | Starter Deck | Gentle | Clever | Tricky | Friend's rules |
+|---|---|---|---|---|---|---|
+| Gojo | 10, 12, 12, 14 | 77% | 91% | 63% | 58% | 56% |
+| Mahito | 9, 11, 10, 11 | 73% | 93% | 64% | 54% | 57% |
+| Vox | 10, 14, 13, 16 | 83% | 96% | 58% | 60% | 54% |
+| Pomni | 8, 16, 15, 14 | 75% | 98% | 64% | 58% | 57% |
+| Jax | 9, 13, 13, 13 | 72% | 98% | 63% | 57% | 57% |
+| Pierrot | 9, 11, 11, 11 | 72% | 92% | 66% | 62% | 54% |
+| SMG4 | 10, 16, 14, 13 | 68% | 94% | 61% | 59% | 60% |
+| The Grinch & Max | 9, 12, 11, 12 | 72% | 96% | 66% | 58% | 62% |
+| **Everybody** | | **74%** | **95%** (was 92) | **63%** (was 52) | **58%** (was 30) | **57%** (was 36) |
+
+A decent player (thinks like a Clever opponent) gets 98, 76, 70 and 67%. **Goals:** Starter Deck at least 65%, Clever 60 to 65%, Tricky and Friend's rules 55 to 60%, every friend by themselves and at most 5 points outside; `tools/test_duel.mjs` fails otherwise. The lever is `hearts` per friend in `data/duelFoes.js`. Tricky now slips once in ten moves; the Hint button never does. One card of Mahito's deck was swapped (a second Megumi became Gojo's Day Off).
+**Bad luck helper:** two losses in a row against the same friend on the same step and they start with 2 Hearts less, after three with 3 less, until Lara wins (`EASIER` in `data/duels.js`, shown on the page before the battle). Prizes stay the same. **After a loss** one line at the most says what really happened (empty lanes at the end, Stars left over, healing not used, Sudden Death).
+**The Card Cup,** a whole try of three wins in a row: Paper 43%, Ribbon 40%, Lantern 40%, Moonlit 36%.
 
 | Later | Hearts | Deck | Level | |
 |---|---|---|---|---|

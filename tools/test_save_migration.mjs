@@ -152,10 +152,10 @@ test(async (boot, page) => {
   assert.equal(v20.version, NOW, 'v20 upgraded');
   assert.deepEqual([v20.duels, v20.cards.decks, v20.cards.owned, v20.settings.duelMat], [{ lesson: false, foes: {}, cards: UNUSED }, AUTO, { tari: 2 }, 'hotel'], 'lesson waiting, auto decks, cards and mat kept');
   const v21 = await boot({ ...v11, version: 21, cards: { owned: { tari: 2, gojo: 1 }, seen: [], pity: 0, starter: true, decks: [AUTO[0], mine, AUTO[0]], deck: 1, hero: 'moon' }, duels: { lesson: true, foes: { gojo } } });
-  assert.deepEqual([v21.cards.decks[1], v21.cards.deck, v21.cards.hero, v21.duels], [mine, 1, 'moon', { lesson: true, foes: { gojo: { ...gojo, again: [] } }, cards: UNUSED }], 'decks and wins kept');
+  assert.deepEqual([v21.cards.decks[1], v21.cards.deck, v21.cards.hero, v21.duels], [mine, 1, 'moon', { lesson: true, foes: { gojo: { ...gojo, again: [], lost: {} } }, cards: UNUSED }], 'decks and wins kept');
   const torn = await boot({ ...v11, version: 21, cards: { owned: {}, seen: [], pity: 0, starter: true, decks: [{ auto: false, cards: ['nope', 'tari'] }, 'x'], deck: 7, hero: 'nope' }, duels: { lesson: 'yes', foes: { gojo: { best: 9, wins: 'x', losses: -1 }, nobody: { wins: 3 } } } });
   assert.deepEqual([torn.cards.decks, torn.cards.deck, torn.cards.hero], [[{ auto: false, cards: ['tari'] }, AUTO[0], AUTO[0]], 0, 'cuddle'], 'decks repaired');
-  assert.deepEqual(torn.duels, { lesson: false, foes: { gojo: { best: 4, wins: 0, losses: 0, winDay: 0, loseDay: 0, again: [] } }, cards: UNUSED }, 'battle record repaired');
+  assert.deepEqual(torn.duels, { lesson: false, foes: { gojo: { best: 4, wins: 0, losses: 0, winDay: 0, loseDay: 0, again: [], lost: {} } }, cards: UNUSED }, 'battle record repaired');
 });
 
 test(async (boot, page) => {
@@ -407,6 +407,15 @@ tests.push(async (boot) => {
   assert.ok(old.notes[0].text.includes('18 🪙'), 'told once');
   const none = await boot({ ...v11, version: 60, daddy: { ...v11.daddy, giftDay: 999, coins: 50 }, bag: { ...v11.bag, finds: { forage_rose: 1 } }, notes: [] });
   assert.deepEqual([none.bag.finds, none.daddy.coins, none.notes.length], [{ forage_rose: 1 }, 50, 0]);
+});
+
+tests.push(async (boot) => {
+  // v62: a row of losses against one friend on one step. None yet; a broken one is mended.
+  const beaten = { best: 2, wins: 3, losses: 5, winDay: 1, loseDay: 2, again: [] };
+  const old = await boot({ ...v11, version: 61, duels: { lesson: true, foes: { gojo: beaten } } });
+  assert.deepEqual(old.duels.foes.gojo, { ...beaten, lost: {} });
+  const now = await boot({ ...v11, version: NOW, duels: { lesson: true, foes: { gojo: { ...beaten, lost: { 1: 2, 2: 'x', 9: 3 } }, vox: { ...beaten, lost: 'x' } } } });
+  assert.deepEqual([now.duels.foes.gojo.lost, now.duels.foes.vox.lost], [{ 1: 2 }, {}]);
 });
 
 const { port, browser } = await startGames(), URL = `http://127.0.0.1:${port}`;
