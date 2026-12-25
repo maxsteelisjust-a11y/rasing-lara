@@ -1,8 +1,12 @@
 // A second pair of eyes for the long robot games (tools/play_weeks.mjs): notes what a player would notice over the days: the same words too often, two things on top of each other, Odin's jokes, places that take long.
 // `const eyes = watcher(g, wrong)` · eyes.open() after every start of the page · eyes.day() at the end of a game day → a line for the log · eyes.went(place, ms) · eyes.end() = the slowest places.
 
+import { ROOMS } from '../src/data/rooms.js';
+import { ZONES } from '../src/data/zones.js';
+
+const SIGNS = [...Object.values(ROOMS), ...Object.values(ZONES)].map((r) => r.name).filter(Boolean), sign = (text) => SIGNS.some((n) => text.endsWith(n) && text.length <= n.length + 4);   // where she is now: that may come as often as she walks in
 const OFTEN = { bubble: 5, toast: 4 };      // the same words more often than this on one game day are too much
-const TOGETHER = [['cutscene', 'dialogue'], ['shift', 'reveal'], ['cupshow', 'dialogue'], ['duel', 'dialogue'], ['shift', 'dialogue'], ['sheet', 'ask'], ['reveal', 'sheet'], ['card-view', 'sheet'], ['card-view', 'duel'], ['toast', 'sheet'], ['toast', 'shift'], ['toast', 'duel'], ['toast', 'cupshow'], ['toast', 'cutscene']];   // meant to be (a talk under a message is not)
+const TOGETHER = [['cutscene', 'dialogue'], ['shift', 'reveal'], ['cupshow', 'dialogue'], ['duel', 'dialogue'], ['shift', 'dialogue'], ['sheet', 'ask'], ['reveal', 'sheet'], ['reveal', 'duel'], ['card-view', 'sheet'], ['card-view', 'duel'], ['toast', 'sheet'], ['toast', 'shift'], ['toast', 'duel'], ['toast', 'cupshow'], ['toast', 'cutscene']];   // meant to be (a talk under a message is not)
 
 export function watcher(g, wrong) {
   const places = {};
@@ -40,7 +44,7 @@ export function watcher(g, wrong) {
     went(place, ms) { (places[place] ||= []).push(ms); },
     async day() {
       await collect();
-      for (const [kind, most] of Object.entries(OFTEN)) for (const [text, n] of Object.entries(keep.said[kind])) if (n > most) wrong(`said ${n} times on one day (${kind}): “${text.slice(0, 80)}”`);
+      for (const [kind, most] of Object.entries(OFTEN)) for (const [text, n] of Object.entries(keep.said[kind])) if (n > most && !sign(text)) wrong(`said ${n} times on one day (${kind}): “${text.slice(0, 80)}”`);
       const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t, n]) => `${n}× “${t.slice(0, 40)}”`).join(', ');
       const line = `words: ${Object.keys(keep.said.bubble).length} different in her bubble (${top(keep.said.bubble)}); messages ${Object.keys(keep.said.toast).length} (${top(keep.said.toast)}); Odin: ${keep.jokes.join(', ') || 'no joke'}`;
       keep = { said: { bubble: {}, toast: {} }, jokes: [] };

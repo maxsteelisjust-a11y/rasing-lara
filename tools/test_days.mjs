@@ -38,7 +38,8 @@ test('three weeks: something new nearly every day, and never more than four new 
   for (const d of weeks) { const big = d.news.filter((n) => n.opens); assert.ok(big.length <= (d.day === 2 ? 5 : 4), `${who}: day ${d.day} opens ${big.map((n) => n.text).join(', ')}`); }
 }));
 test('three long sleeps in a row on any day: nothing gets lost or stuck, everything still comes', () => {
-  for (const kind of Object.keys(PLAYERS)) for (let on = 1; on <= 24; on++) {
+  const opens = (l) => Object.fromEntries(l.flatMap((d) => d.news.filter((n) => n.opens).map((n) => [n.text, d.day])));
+  for (const kind of Object.keys(PLAYERS)) { const later = {}; for (let on = 1; on <= 24; on++) {
     seeded(on * 31); const plain = playGame(kind, 35), who = `${kind}, asleep from day ${on}`; seeded(on * 31); const log = playGame(kind, 35, { sleepOn: on }), nights = log.filter((d) => d.asleep);
     assert.equal(nights.length, 3, who);
     for (const { day, asleep: { before: a, after: b } } of nights) {
@@ -47,9 +48,12 @@ test('three long sleeps in a row on any day: nothing gets lost or stuck, everyth
       for (const [n, v] of Object.entries(b.needs)) assert.ok(v >= Math.min(35, a.needs[n]), `${who}: ${n} ${a.needs[n]} → ${v}`);
       assert.ok(b.next.length >= 2, `${who}: What next? on day ${day}: ${b.next}`);
     }
-    const when = (l) => Object.fromEntries(l.flatMap((d) => d.news.filter((n) => n.opens).map((n) => [n.text, d.day]))), a = when(plain), b = when(log);
-    for (const [what, day] of Object.entries(a)) if (day <= 20 && !/circus act/.test(what)) assert.ok(b[what] <= day + 3 + (kind === 'keen' ? 7 : 11), `${who}: ${what} on day ${b[what]}, else on day ${day}`);
+    const a = opens(plain), b = opens(log);
+    for (const [what, day] of Object.entries(a)) if (!/circus act/.test(what)) { if (day <= 20) assert.ok(b[what], `${who}: ${what} on day ${day} without it, and never with it`); if (b[what]) (later[what] ||= []).push(b[what] - day); }
     const twice = log.flatMap((d) => d.news.map((n) => n.text)).filter((t, i, l) => /opens|appears|meets/.test(t) && l.indexOf(t) !== i); assert.deepEqual(twice, [], who);
+  }
+  // luck alone moves some of it by a week, so all the games together: three days asleep may cost three days and a bit
+  for (const [what, days] of Object.entries(later)) if (days.length > 5) { const mean = days.reduce((x, y) => x + y, 0) / days.length; assert.ok(mean <= 4.5, `${kind}: ${what} comes ${mean.toFixed(1)} days later`); }
   }
   Math.random = luck;
 });

@@ -10,6 +10,7 @@ import { jobAt } from '../systems/jobs.js';
 import { settle } from '../systems/shiftPay.js';
 import { speakable } from '../systems/guests.js';
 import { help } from '../systems/help.js';
+import { readMs } from '../systems/talks.js';
 import { startMinigame } from '../minigames/engine.js';
 import { COOK_STAGE } from '../data/minigames.js';
 import { toast } from './toast.js';
@@ -18,7 +19,7 @@ import { twistFor, guestSurprise } from './shiftTwists.js';
 import { TWIST_TEXT } from '../data/regulars.js';
 
 const CLOSED = Symbol('closed early');
-const HELLO_MS = 1300, REACT_MS = 1900, JOKE_MS = 1500, CHEER_CHANCE = 0.35;
+const HELLO_MS = 1300, REACT_MS = 1900, JOKE_MS = 1500, CHEER_CHANCE = 0.35;   // how long a customer's bubble stays at least
 const pic = (id, cls = '') => `<img class="${cls}" src="${url(id)}" alt="" draggable="false">`;
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -53,6 +54,8 @@ class Shift {
 
   /** Wait for something, unless Daddy closes early. */
   until(p) { return Promise.race([p, this.quit]); }
+  /** Time to read a customer's bubble; a tap goes on sooner (but not the tap that was meant for the bell). */
+  read(line, least) { return this.until(Promise.race([wait(readMs(line, least)), wait(400).then(() => new Promise((go) => { this.el.addEventListener('pointerdown', go, { once: true }); }))])); }
   $(q) { return this.el.querySelector(q); }
 
   open() {
@@ -127,7 +130,7 @@ class Shift {
     this.slip = false;            // a wrong piece was touched
     this.twist = twistFor(this, c);
     const hello = joke === 'in' ? lines.joke : lines.hello && pick(speakable(lines.hello));
-    if (hello) { this.say(hello); await this.until(wait(HELLO_MS)); this.say(null); }
+    if (hello) { this.say(hello); await this.read(hello, HELLO_MS); this.say(null); }
     this.show(pick(speakable(lines.order)));
     this.twist.start();
     let { want, r } = await this.order(c, surprise);
@@ -135,7 +138,7 @@ class Shift {
     if (again) {                  // "take two": the better take counts
       this.world.mood('grumpy');
       this.say(again);
-      await this.until(wait(REACT_MS));
+      await this.read(again, REACT_MS);
       this.say(null);
       this.world.mood('waiting');
       this.tray = [];
@@ -149,9 +152,10 @@ class Shift {
     this.served.push({ who: c.who, guest: c.guest, flawless: r.right && !this.slip, ...r });
     dot.className = `s${r.stars}`;
     this.till();
-    this.say(this.twist.review(r.stars) || pick(speakable(r.right ? lines.happy : lines.wrong)), r);
-    await this.until(Promise.all([this.world.react(r.stars), wait(REACT_MS)]));
-    if (joke === 'out' && r.right) { this.say(lines.joke); await this.until(wait(JOKE_MS)); }
+    const word = this.twist.review(r.stars) || pick(speakable(r.right ? lines.happy : lines.wrong));
+    this.say(word, r);
+    await this.until(Promise.all([this.world.react(r.stars), this.read(word, REACT_MS)]));
+    if (joke === 'out' && r.right) { this.say(lines.joke); await this.read(lines.joke, JOKE_MS); }
     this.say(null);
     if (!r.right || Math.random() < CHEER_CHANCE) this.daddy(r.right ? DADDY.good : DADDY.wrong);   // once the customer's bubble is gone
     await this.until(this.world.leave());

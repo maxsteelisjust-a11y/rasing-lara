@@ -6,7 +6,7 @@ import { hides, seenBox } from '../core/cover.js';
 import { ODIN } from '../data/odin.js';
 
 const pic = (pose) => manifest.odin[pose];
-const RISES = ['sit', 'stand'];     // wherever he lies down, he gets up again
+const RISES = ['sit', 'tilt', 'happy', 'stand'];     // wherever he lies down, he gets up again and looks about
 const GRID = 22, EDGE = 14;
 const far = ([ax, ay], [bx, by]) => Math.hypot(ax - bx, ay - by);
 
@@ -27,6 +27,8 @@ export class OdinSpots {
 
   /** May he be here, as far as the room goes? */
   fits(pose, at, flip = false) { return this.clear(odinBox(pose, at, this.tall(at[1]), flip)); }
+  /** Can he stay where he is: sitting and standing, whichever way he looks? */
+  stays(at) { return RISES.every((pose) => [false, true].every((flip) => this.fits(pose, at, flip))); }
   /** … and today: avoid = boxes of friends and lost things, her = Lara's box: he never hides her, and she never stands on him. */
   free(pose, at, { avoid = [], her = null, flip = false } = {}) {
     const box = odinBox(pose, at, this.tall(at[1]), flip);

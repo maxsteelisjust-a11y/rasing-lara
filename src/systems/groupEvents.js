@@ -4,11 +4,12 @@
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { isOn, liveIds } from '../core/content.js';
-import { GROUP_EVENTS } from '../data/groupEvents.js';
+import { GROUP_EVENTS, ASIDES } from '../data/groupEvents.js';
 import { VISITORS, heartsOf } from '../data/visitors.js';
 import { ECONOMY } from '../data/economy.js';
 import { friends } from './friends.js';
 import { wallet } from './wallet.js';
+import { talks } from './talks.js';
 
 const E = ECONOMY.groupEvents;
 const list = (v) => (v === undefined ? [] : [v].flat());
@@ -45,6 +46,7 @@ export const groupEvents = {
       if (!needs(s).every((who) => cast.includes(who)) || list(s.unless).some((who) => cast.includes(who))) continue;
       if (s.seats) out.push(...sitting.map((who, i) => ({ actor: who, sprite: s.seats, at: e.seats[i].slice(0, 2), flip: !!e.seats[i][2], quick: true })));
       else if (s.everyone) out.push(...sitting.map((who) => ({ sprite: { actor: who, name: s.everyone }, quick: true })));
+      else if (s.aside) { const fit = ASIDES.map((_, i) => i).filter((i) => ASIDES[i].every((l) => sitting.includes(l.say))); if (fit.length) out.push(...ASIDES[talks.fresh('asides', fit)]); }
       else if (s.toss) { const over = s.over.filter((who) => sitting.includes(who)); if (over.length > 1) out.push({ ...s, over }); }
       else out.push(s);
     }

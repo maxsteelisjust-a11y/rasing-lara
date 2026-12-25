@@ -1,5 +1,6 @@
 // Odin's mischief (data/odin.js JOKES): a surprise now and then, always with a straight face, always harmless, and put right by itself or with one tap on him. Each joke gets a Turn (odinTurn.js); whatever it lays in
 // the room goes again when it is over. Which one comes when: scenes/roomOdin.js and systems/odin.js. New joke = a line in JOKES and a function here.
+import { FLOOR_DEPTH } from './roomProps.js';
 import { pick } from '../core/random.js';
 import { state } from '../core/state.js';
 import { ensure } from '../core/assets.js';
@@ -77,7 +78,7 @@ export const PLAY = {
   async sofa(t) {
     const { at, stand } = SPOTS.lounge.seat;
     await t.walk(stand, 'run');
-    t.life.sit({ x: at[0], y: at[1], depth: t.room.lara.depth - 2 });
+    t.life.sit({ x: at[0], y: at[1], depth: FLOOR_DEPTH + at[1] + 0.5 });   // behind whoever stands on the floor
     t.seat = 'sofa';
     catchable(t);
     t.fig.show('sit');
@@ -149,12 +150,16 @@ export const PLAY = {
   async shadow(t) {
     const her = L(t);
     t.with = true;
+    /** At her side, on the one he is on if there is room; something in the way there = null, never in front of her. */
+    const byHer = () => { const dx = her.x < t.fig.x ? 105 : -105; return [dx, -dx].map((d) => beside(t, { x: her.x, y: her.y - 6 }, d)).find((p) => Math.abs(p.y - her.y) < 30 && Math.abs(p.x - her.x) > 90); };
     for (let i = 0; i < 2; i++) {
       const to = t.room.randomPoint(), ends = t.lara([{ walk: to }]);
       for (let k = 0; k < 30 && t.room.brain.goal; k++) {
-        const side = her.x < t.fig.x ? 105 : -105, p = beside(t, { x: her.x, y: her.y - 6 }, side);
-        if (far(p, t.fig) > 40) await Promise.race([t.walk([p.x, p.y], 'walk', 1.15), t.wait(500)]); else await t.wait(200);
+        const p = byHer();
+        if (p && far(p, t.fig) > 40) await Promise.race([t.walk([p.x, p.y], 'walk', 1.15), t.wait(500)]); else await t.wait(200);
       }
+      const p = byHer();
+      await t.walk(p ? [p.x, p.y] : t.spot('sit', { near: [her.x, her.y], from: 110 }), 'walk', 1.15);
       t.fig.halt(); t.fig.show('sit');
       if (!await ends) return;
       if (!await t.lara([{ pose: 'look', ms: 1200, say: i ? null : LARA.shadow, call: () => her.face(t.fig.x - her.x) }])) return;

@@ -100,10 +100,10 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Pomni appears: shy (if: pomni))_
 - _(Jax appears: idle (if: jax))_
 - _(🔒 what Daddy must do: Ask everybody! Tap whoever has a ❓)_
-- `CIR036` **Pomni:** [surprised] I didn’t do it! …Did I do it?
-- `CIR037` **Pomni:** [shy] It was tucked under something. With a flower. I ran.
-- `CIR038` **Jax:** Wish I had. Damn.
-- `CIR039` **Jax:** Whoever it was hummed to it. Weirdo. Good taste.
+- `CIR036` **Pomni:** [surprised] I saw the staff. Somebody tucked it under something. There was a flower right next to it.
+- `CIR037` **Pomni:** [annoyed] No, I didn’t stick around to ask who. It’s a stick that talks. I ran.
+- `CIR038` **Jax:** Somebody stole the Jester’s staff? Damn. I had dibs.
+- `CIR039` **Jax:** Heard somebody humming it a lullaby. You know, to get the stick to shut up. Lemme know if it works.
 - `CIR040` **The Ticket Master:** *looks at Pierrot’s trunk. Then at the ceiling*
 - `CIR041` **The Ticket Master:** I saw nothing, miss. I wrote it down.
 - _(goose appears: steal)_
@@ -125,7 +125,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: paw)_
 - _(Pierrot: shy)_
 - `CIR045` **Pierrot:** *looks at the pillow*
-- `CIR046` **Pierrot:** [shy] I was going to give him back.
+- `CIR046` **Pierrot:** [shy] I was going to give him back. …He had not finished his nap.
 - _(Daddy chooses: “I’ll say we found it.”)_
 - _(Lara: happy, “Woof.”)_
 - _(The Jester appears: noStaff)_
@@ -140,13 +140,13 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: happy, “Woof.”)_
 - _(The Jester appears: noStaff)_
 - _(Pierrot: shy)_
-- `CIR050` **Pierrot:** It was me.
+- `CIR050` **Pierrot:** *points at himself. Very slowly. With one finger* 🎭
 - _(The Jester: surprised)_
 - `CIR051` **The Jester:** [surprised] …
 - `CIR052` **The Jester:** You gave it a pillow.
-- `CIR053` **Pierrot:** It gets cold.
+- `CIR053` **Pierrot:** *hugs himself, shivers, straightens the pillow* 🥶
 - _(The Jester: idle)_
-- `CIR054` **The Jester:** …It does.
+- `CIR054` **The Jester:** …It does get cold up there.
 - `CIR055` **The Jester:** [staff] I had a lovely time.
 - _(The Jester: annoyed)_
 - _(Lara: celebrate)_
@@ -173,18 +173,18 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Pierrot: sulk)_
 - `CIR060` **Pierrot:** *holds out the tiny folded poster* 📄
 - _(The Jester: idle)_
-- `CIR061` **The Jester:** Put that away. I had a new one made last week.
+- `CIR061` **The Jester:** Put that away. I had a new one made this morning.
 - _(Lara: celebrate)_
 - _(Pierrot: surprised)_
 - _(The Ticket Master: hush)_
-- `CIR062` **The Ticket Master:** Two weeks ago, sir. I have the receipt.
+- `CIR062` **The Ticket Master:** The night before last, sir. I have the receipt.
 - `CIR063` **The Jester:** My rule says you don’t speak at work.
 - `CIR064` **The Jester:** *turns his back* I’m not at work. For one minute.
 - _(Pierrot: liked)_
 - `CIR065` **Pierrot:** This is Lara.
 - `CIR066` **Pierrot:** She came back for me.
 - _(Lara: happy)_
-- _(a voice out of nowhere: “HONK.  [moved to tears]”)_
+- _(a voice out of nowhere: “HONK. [moved to tears]”)_
 - _(The Jester: surprised)_
 - `CIR067` **The Jester:** [surprised] Who let the goose in?
 - _(The Ticket Master: offer)_
@@ -225,7 +225,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 
 ### birthday _(place: circus_stage)_
 - `CIR088` **The Jester:** [staff] He asked what dogs like for their birthday.
-- `CIR089` **The Jester:** [annoyed] It was a trade question.
+- `CIR089` **The Jester:** [annoyed] I ask about everyone’s birthday. It’s when they’re careless.
 - _(Lara: tilt)_
 
 ### scheduled _(place: circus_gate)_
@@ -253,38 +253,50 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `CIR103` **The Ticket Master:** [annoyed] He coloured outside the lines.
 - `CIR104` **The Ticket Master:** [happy] …I’ll allow it.
 
+### box with a lid _(place: circus_stage)_
+- `CIR105` **Pomni:** You’re in the box again? How’s the box?
+- `CIR106` **Pierrot:** *shows her the lid. It has a lid now* 📦
+- `CIR107` **Pomni:** Oh my god. Does it open from the inside?
+- `CIR108` **Pierrot:** *had not thought about that*
+
+### two socks _(place: circus_stage)_
+- `CIR109` **Jax:** Hey, clown. Found your sock.
+- `CIR110` **Pierrot:** *holds out his hand* 🧦
+- `CIR111` **Jax:** Didn’t say I was giving it back.
+- `CIR112` **Pierrot:** *holds up Jax’s sock. The one he is wearing. Smiles*
+
 ### bows _(place: circus_stage)_
-- `CIR105` **The Jester:** [laugh] I won. Get up. …Again?
+- `CIR113` **The Jester:** [laugh] I won. Get up. …Again?
 
 ### two seats _(place: circus_gate)_
-- `CIR106` **The Jester:** Who are the two empty seats for?
-- `CIR107` **The Ticket Master:** One small nobody, sir. And one tall one.
-- `CIR108` **The Jester:** [happy] …Move them closer.
+- `CIR114` **The Jester:** Who are the two empty seats for?
+- `CIR115` **The Ticket Master:** One small nobody, sir. And one tall one.
+- `CIR116` **The Jester:** [happy] …Move them closer.
 
 ### notes _(place: circus_stage)_
-- `CIR109` **The Jester:** Louder tomorrow, clown.
-- `CIR110` **Pierrot:** *mimes shouting. Very quietly* 🗣️ 🤫
-- `CIR111` **The Jester:** [laugh] Too loud.
+- `CIR117` **The Jester:** Louder tomorrow, clown.
+- `CIR118` **Pierrot:** *mimes shouting. Very quietly* 🗣️ 🤫
+- `CIR119` **The Jester:** [laugh] Too loud.
 
 ### Pierrot is jealous
-- `CIR112` **Pierrot:** *claps louder. Then even louder. His gloves come off* 👏 🧤
-- `CIR113` **Pierrot:** *sits down between you. There was no room. There is now* ♥
-- `CIR114` **Pierrot:** *one step to the left. Now nobody sees the Jester* 🎭
-- `CIR115` **Pierrot:** *counts how long you talked to him. On his fingers. Twice* ⏳
-- `CIR116` **Pierrot:** *claps for you, louder than the Jester claps* 👏 👏
+- `CIR120` **Pierrot:** *claps louder. Then even louder. His gloves come off* 👏 🧤
+- `CIR121` **Pierrot:** *sits down between you. There was no room. There is now* ♥
+- `CIR122` **Pierrot:** *one step to the left. Now nobody sees the Jester* 🎭
+- `CIR123` **Pierrot:** *counts how long you talked to him. On his fingers. Twice* ⏳
+- `CIR124` **Pierrot:** *claps for you, louder than the Jester claps* 👏 👏
 - `CIR102` **Pierrot:** *holds up a home-made ticket: a star and a clown* 🎫 ♥
-- `CIR117` **Pierrot:** *bows lower than the Jester. Stays there. Peeks* 👀
-- `CIR118` **Pierrot:** *stands behind him with a much bigger ticket* 🎫
-- `CIR119` *both hands on his heart. All is forgiven. All of it* ♥
-- `CIR120` *was never jealous. Offers a flower as proof* 🌸
-- `CIR121` *one happy spin. The bells ring* 🔔 ♥
+- `CIR125` **Pierrot:** *bows lower than the Jester. Stays there. Peeks* 👀
+- `CIR126` **Pierrot:** *stands behind him with a much bigger ticket* 🎫
+- `CIR127` *both hands on his heart. All is forgiven. All of it* ♥
+- `CIR128` *was never jealous. Offers a flower as proof* 🌸
+- `CIR129` *one happy spin. The bells ring* 🔔 ♥
 
 ### The two of them tease him
-- `CIR122` **Pierrot:** *bows to the Jester. A little too low* 🎩
-- `CIR123` **The Jester:** [happy] Show-off.
-- `CIR124` **Pierrot:** *copies the Jester’s smile. Perfectly* 🎭
-- `CIR125` **The Jester:** [laugh] I don’t look like that.
-- `CIR126` **Pierrot:** *hands over a ticket: “admit one clown, always”* 🎫
-- `CIR127` **The Ticket Master:** [happy] Filed, sir. Under ‘always’.
-- `CIR128` **Pierrot:** *turns one pen the wrong way round. Waits* 🖊️
-- `CIR129` **The Ticket Master:** [annoyed] I saw that. I’m noting it.
+- `CIR130` **Pierrot:** *bows to the Jester. A little too low* 🎩
+- `CIR131` **The Jester:** [happy] Show-off.
+- `CIR132` **Pierrot:** *copies the Jester’s smile. Perfectly* 🎭
+- `CIR133` **The Jester:** [laugh] I don’t look like that.
+- `CIR134` **Pierrot:** *hands over a ticket: “admit one clown, always”* 🎫
+- `CIR135` **The Ticket Master:** [happy] Filed, sir. Under ‘always’.
+- `CIR136` **Pierrot:** *turns one pen the wrong way round. Waits* 🖊️
+- `CIR137` **The Ticket Master:** [annoyed] I saw that. I’m noting it.

@@ -141,13 +141,21 @@ for (const { q } of quests) if (q.need?.give) {
 
 // A gift line may name a food only if that is true for every food in its pool (the game picks a random line). Spoken lines stay short (docs/VOICES.md).
 const wordCount = (l) => l.trim().split(/\s+/).filter((w) => w !== '/').length;
+// How long a line may be (docs/PLAYTEST_1.md §5): 35 words in a bubble one can read in peace; where a bubble passes by while something goes on, it must fit its bubble and its time.
+// Letters, not words: that is what fills a bubble. Measured with the longest lines on a 360 wide phone.
+const LONGEST = 35, BUSY = { battle: 95, stage: 85, shift: 95, walk: 110 };
+const clean = (l) => (l.text ?? l).replace(/^\[\w+\]\s*/, ''), spokenParts = (l) => [clean(l), ...[l.words || []].flat()];
+const size = (from, l, where) => { for (const t of spokenParts(l)) if (wordCount(t) > LONGEST) err(`${from}: over ${LONGEST} words: "${t}"`); else if (where && t.length > BUSY[where]) err(`${from}: too long to read in passing (${t.length} letters, ${BUSY[where]} fit): "${t}"`); };
+// Who never swears (docs/VOICES.md).
+const POLITE = ['gojo', 'pierrot', 'max', 'ticket_master'], SWEARS = /\b(damn|damned|goddamn|hell|shit\w*|ass|arse|bastard|bloody|dick\w*|\w*fuck\w*|piss\w*|crap)\b/i;
+const polite = (from, who, l) => { if (POLITE.includes(who)) for (const t of spokenParts(l)) if (SWEARS.test(t)) err(`${from}: ${who} never swears: "${t}"`); };
 for (const [vid, v] of Object.entries(VISITORS)) {
   const pools = { liked: v.likes, disliked: v.dislikes, ok: Object.keys(FOODS).filter((f) => !v.likes.includes(f) && !v.dislikes.includes(f)) };
   for (const [pool, foods] of Object.entries(pools)) for (const line of (v.lines[pool] || []).map((l) => l.text ?? l)) for (const [fid, f] of Object.entries(FOODS)) {
     if (new RegExp(`\\b${f.name.toLowerCase()}s?\\b`).test(line.toLowerCase()) && !(foods.length === 1 && foods[0] === fid)) { err(`visitor ${vid} "${pool}" gift line names "${f.name}", but not every food in that pool is one: "${line}"`); break; }
   }
-  const spoken = [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done])].map((l) => l.text ?? l);
-  for (const l of spoken) if (wordCount(l) > 12) err(`visitor ${vid}: line is over 12 words (${wordCount(l)}): "${l}"`);
+  const spoken = [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.nudge].filter(Boolean))];
+  for (const l of spoken) { size(`visitor ${vid}`, l); polite(`visitor ${vid}`, vid, l); }
 }
 
 // ---- 4. live art exists -----------------------------------------------------------------------------------------
@@ -269,7 +277,6 @@ for (const [vid, v] of liveEntries(VISITORS)) {
   const said = [...Object.values(pools).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...(q.id === v.speaks ? [] : q.done), q.nudge].filter(Boolean)),
     ...Object.values(BANTER[vid] || {}).flat(), ...(MOMENTS[vid]?.lines || []), ...(CIRCUS_SHOW.judge.name === v.name ? [CIRCUS_SHOW.open, CIRCUS_SHOW.round, ...Object.values(CIRCUS_SHOW.after), ...Object.values(CIRCUS_SHOW.verdict)].flat() : [])];
   for (const l of said.map((x) => x.text ?? x)) if (/\p{L}/u.test(l.replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`silent visitor ${vid} speaks: "${l}"`);
-  for (const x of said) if (x.words && wordCount(x.words) > 12) err(`visitor ${vid}: words are over 12 words: "${x.words}"`);
 }
 
 const NAMES = { gojo: /\bGojo\b/, mahito: /\bMahito\b/, vox: /\bVox\b/, pierrot: /\bPierrot\b/, smg4: /\bSMG4\b/, pomni: /\bPomni\b/, jax: /\bJax\b/, grinch: /\bGrinch\b/, max: /\bMax\b/ };
@@ -285,12 +292,38 @@ function surely(who, out = new Set([who])) {
 function leaks(from, who, lines) {
   for (const line of lines) {
     const text = line.text ?? line, known = surely(who);
-    if (line.needs && !VISITORS[line.needs]) err(`${from}: a line needs "${line.needs}", who is not a visitor`);
+    for (const k of [line.needs, line.unless].filter(Boolean)) if (!VISITORS[k]) err(`${from}: a line waits for "${k}", who is not a visitor`);
     for (const [other, re] of Object.entries(NAMES)) if (re.test(text) && !known.has(other) && line.needs !== other) err(`${from} names ${other} before Lara may have met them (write { text, needs: '${other}' }): "${text}"`);
   }
 }
 for (const [vid, v] of Object.entries(VISITORS)) leaks(`visitor ${vid}`, vid, [...Object.values(v.lines).flat(), ...Object.values(v.hearts || {}).flatMap((h) => h.lines || []), ...(v.quests || []).flatMap((q) => [...q.ask, ...q.done, q.hint, q.nudge].filter(Boolean))]);
-const SWEARS = /\b(damn|hell|shit|ass|god)\b/i;
+// Hello, chat and goodbye by hearts (data/friendLines.js) and the small talks (data/talks.js): enough of them at every stage, real people, moods with a face, three to eight steps, Lara says little, nobody named too early.
+{
+  const { FRIEND_LINES } = await load('src/data/friendLines.js'), { TALKS } = await load('src/data/talks.js'), { ASIDES } = await load('src/data/groupEvents.js'), { RESIDENTS } = await load('src/data/residents.js');
+  for (const [vid] of liveEntries(VISITORS)) for (const [pool, least] of Object.entries(vid === 'max' ? { greet: 2, chat: 4, bye: 1 } : { greet: 3, chat: 8, bye: 2 })) {
+    const stages = FRIEND_LINES[vid]?.[pool] || [];
+    if (stages.length !== 3 || stages.some((l) => l.length < least)) err(`visitor ${vid} "${pool}": needs ${least} lines for each of the three stages of hearts`);
+  }
+  const talkers = Object.fromEntries(Object.values(TALKS).map((t) => [t.who, (Object.values(TALKS).filter((x) => x.who === t.who)).length]));
+  for (const [vid, v] of liveEntries(VISITORS)) if (!v.loner && vid !== 'max' && !(talkers[vid] >= 3)) err(`visitor ${vid} has fewer than three talks`);
+  for (const [id, t] of Object.entries(TALKS)) {
+    const from = `talk ${id}`, who = VISITORS[t.who] || RESIDENTS[t.who];
+    if (!who) { err(`${from}: nobody is called "${t.who}"`); continue; }
+    if (VISITORS[t.who] ? !(t.from >= 0 && t.from <= 10) : !(t.story >= 1)) err(`${from}: from how many hearts (or scenes of the circus story)?`);
+    if (t.steps.length < 3 || t.steps.length > 9) err(`${from}: ${t.steps.length} steps, three to nine make a talk`);
+    for (const s of t.steps) {
+      const text = typeof s === 'string' ? s : s.lara ?? s.does, mood = /^\[(\w+)\]/.exec(text || '')?.[1];
+      if (!text) { err(`${from}: a step without words`); continue; }
+      if (s.lara && wordCount(s.lara) > 12) err(`${from}: Lara says too much: "${s.lara}"`);
+      if (typeof s === 'string') { size(from, s); polite(from, t.who, s); if (mood && !(mood === 'staff' && t.who === 'jester') && !hasImg(`${who.head}_${mood}`)) err(`${from}: ${t.who} has no face "${mood}"`); }
+      if (VISITORS[t.who]) leaks(from, t.who, [text]); else for (const [other, re] of Object.entries(NAMES)) if (other !== 'pierrot' && re.test(text)) err(`${from} names ${other}, whom Lara may not know: "${text}"`);
+    }
+  }
+  for (const a of ASIDES) {
+    if (new Set(a.map((s) => s.say)).size !== 2) err(`an aside at a get-together is between two of them: "${a[0].lines[0]}"`);
+    for (const s of a) for (const l of s.lines) { size('aside', l); polite('aside', s.say, l); if (VISITORS[s.say].silent && /\p{L}/u.test(l.replace(/\*[^*]*\*/g, ''))) err(`aside: silent visitor speaks: "${l}"`); }
+  }
+}
 // The friends' presents: every friend gives one house piece at 4 hearts and one costume at 6, once, with their own words (short, leaking nobody, Pierrot miming).
 for (const [vid, v] of liveEntries(VISITORS).filter(([, x]) => !x.loner)) {
   const mine = presents.list.filter((p) => p.who === vid), at = mine.map((p) => `${p.bag} ${p.hearts}`).join(', ');
@@ -298,14 +331,13 @@ for (const [vid, v] of liveEntries(VISITORS).filter(([, x]) => !x.loner)) {
   for (const p of mine) {
     const said = PRESENTS[vid]?.[p.hearts] || [], from = `present ${p.id}`;
     if (!said.length) err(`${from} has no words in data/presents.js`);
-    if (said.filter((l) => SWEARS.test(l.words ?? l.text ?? l)).length > 1) err(`${from}: more than one swear`);
-    for (const l of said) for (const t of [l.text ?? l, l.words].filter(Boolean)) if (wordCount(t.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${t}"`);
+    for (const l of said) { size(from, l); polite(from, vid, l); }
     if (v.silent) for (const l of said) if (!l.text || /\p{L}/u.test(l.text.replace(/\*[^*]*\*/g, ''))) err(`${from}: silent visitor speaks: "${l.text ?? l}"`);
     leaks(from, vid, said);
   }
 }
 for (const [id, it] of [...Object.entries(FURNITURE), ...Object.entries(ACCESSORIES)]) if (it.unlock?.visitor) point(`present ${id}`, 'visitor', VISITORS, it.unlock.visitor);
-// The get-togethers (data/groupEvents.js): known places, pictures and people, a seat for everybody, short lines, one swear at most, Pierrot mimes, a line names only friends its step has
+// The get-togethers (data/groupEvents.js): known places, pictures and people, a seat for everybody, lines that fit, Pierrot mimes, a line names only friends its step has
 // there (`if`), and with ANY three friends at least three bubbles are left in every version.
 const EVENT_KEYS = ['say', 'actor', 'move', 'leave', 'mime', 'at'];
 for (const [id, e] of liveEntries(GROUP_EVENTS)) {
@@ -325,39 +357,38 @@ for (const [id, e] of liveEntries(GROUP_EVENTS)) {
       if (!s.say) continue;
       for (const l of s.lines) {
         if (typeof l !== 'string') { err(`${from}: lines are plain text here`); continue; }
-        if (wordCount(l.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${l}"`);
+        size(from, l); polite(from, s.say, l);
         if (VISITORS[s.say]?.silent && /\p{L}/u.test(l.replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`${from}: silent visitor speaks: "${l}"`);
         for (const [other, re] of Object.entries(NAMES)) if (other !== s.say && re.test(l) && ![s.if ?? []].flat().includes(other)) err(`${from}: names ${other} without \`if: '${other}'\`: "${l}"`);
       }
     }
-    if (said.filter((l) => SWEARS.test(l)).length > 1) err(`${from}: more than one swear`);
     for (const a of live) for (const b of live) for (const c of live) if (a < b && b < c) {
       const cast = [a, b, c], left = steps.filter((s) => s.say && [s.say, s.if ?? []].flat().every((w) => cast.includes(w)) && ![s.unless ?? []].flat().some((w) => cast.includes(w)));
       if (left.length < 3) err(`${from}: only ${left.length} bubbles with ${cast.join(', ')}`);
     }
   });
 }
-// Visits to the house (data/visits.js) and what friends notice (data/notices.js): real rooms, pictures, poses and people, two versions each, 12 words at most, one swear a visit, nobody named too early,
+// Visits to the house (data/visits.js) and what friends notice (data/notices.js): real rooms, pictures, poses and people, two versions each, lines that fit, nobody named too early,
 // Pierrot mimes, Max barks; two lines for every thing a friend can notice.
 {
-  const LARA = (await load('src/data/lara.js')).POSES, text = (l) => [l.text ?? l, l.words].filter(Boolean);
-  const check = (from, who, l) => {
+  const LARA = (await load('src/data/lara.js')).POSES;
+  const check = (from, who, l, where) => {
     const v = VISITORS[who];
-    for (const t of text(l)) if (wordCount(t.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${t}"`);
+    size(from, l, where); polite(from, who, l);
     if (v.silent && /\p{L}/u.test((l.text ?? l).replace(/\*[^*]*\*/g, ''))) err(`${from}: silent visitor speaks: "${l.text ?? l}"`);
     if (who === 'max' && !DOG.test(l)) err(`${from}: Max only barks: "${l}"`);
     leaks(from, who, [l]);
   };
-  for (const [id, lines] of Object.entries((await load('src/data/strolls.js')).WORDS)) for (const l of lines) check(`words on a walk`, id, l);   // walks in the park and in town
-  for (const [i, chat] of (await load('src/data/strolls.js')).CHATS.entries()) for (const [who, l] of chat) check(`chat ${i + 1}`, who, chat.reduce((t, [other]) => (other === who ? t : t.replaceAll(VISITORS[other].name, 'friend')), l));   // they may name each other: both are there
+  for (const [id, lines] of Object.entries((await load('src/data/strolls.js')).WORDS)) for (const l of lines) check(`words on a walk`, id, l, 'walk');   // walks in the park and in town
+  for (const [i, chat] of (await load('src/data/strolls.js')).CHATS.entries()) for (const [who, l] of chat) check(`chat ${i + 1}`, who, chat.reduce((t, [other]) => (other === who ? t : t.replaceAll(VISITORS[other].name, 'friend')), l), 'walk');   // they may name each other: both are there
   for (const [id, d] of liveEntries(VISITS)) {
     point(`visit ${id}`, 'visitor', VISITORS, id);
     if (!ROOMS[d.room]?.floor || !WAYS_IN[d.room]) err(`visit ${id}: no way into the room "${d.room}"`);
     if (d.versions.length < 2) err(`visit ${id}: fewer than two versions`);
     for (const l of [d.knock, d.later]) check(`visit ${id}, at the door`, id, l);
     for (const v of d.versions) {
-      const from = `visit ${v.id}`, room = ROOMS[d.room], cast = v.cast.map((c) => c.who), first = cast[0], said = [];
-      const say = (who, l) => { said.push(...text(l)); if (who === 'tv') { if (wordCount(l) > 12) err(`${from}: over 12 words: "${l}"`); } else if (!cast.includes(who)) err(`${from}: ${who} speaks but is not there`); else check(from, who, l); };
+      const from = `visit ${v.id}`, room = ROOMS[d.room], cast = v.cast.map((c) => c.who), first = cast[0];
+      const say = (who, l) => { if (who === 'tv') size(from, l); else if (!cast.includes(who)) err(`${from}: ${who} speaks but is not there`); else check(from, who, l); };
       for (const c of v.cast) if (!VISITORS[c.who]?.sprites[c.sprite]) err(`${from}: ${c.who} has no picture "${c.sprite}"`);
       for (const [p, look] of Object.entries(v.state || {})) if (!room.painted?.[p]?.looks?.[look] && p !== 'tv') err(`${from}: ${p} has no look "${look}"`);
       if (!v.note || !v.join?.length || !(v.idle?.length >= 3 || v.tour?.length >= 3) || v.thing.taps.length < 3) err(`${from}: something is missing (diary line, join, three idle lines, three taps)`);
@@ -372,7 +403,6 @@ for (const [id, e] of liveEntries(GROUP_EVENTS)) {
       for (const s of v.join) if (!LARA[s.pose]) err(`${from}: Lara has no pose "${s.pose}"`);
       for (const l of v.idle || []) say(l.who || first, l.who ? l.line : l);
       for (const t of [...(v.tour || []), ...(v.way ? [v.way] : [])]) { if (!VISITORS[first].sprites[t.sprite]) err(`${from}: ${first} has no picture "${t.sprite}"`); say(first, t.line); for (const l of t.idle || []) say(first, l); }
-      if (said.filter((l) => SWEARS.test(l)).length > 1) err(`${from}: more than one swear`);
     }
   }
   for (const [id, v] of liveEntries(VISITORS)) for (const k of [...(v.loner ? [] : ['placed', 'worn']), 'trick', 'cup', 'dirty']) {
@@ -381,7 +411,7 @@ for (const [id, e] of liveEntries(GROUP_EVENTS)) {
     for (const l of lines) check(`${id} notices ${k}`, id, l);
   }
 }
-// The Present Job (data/presentJob.js): a job for every friend who can have one, scenes that work for any three of them, short lines that leak nobody, one swear a scene, Pierrot mimes, pictures exist.
+// The Present Job (data/presentJob.js): a job for every friend who can have one, scenes that work for any three of them, lines that fit and leak nobody, Pierrot mimes, pictures exist.
 {
   const who = liveEntries(VISITORS).filter(([, v]) => !v.loner).map(([v]) => v), J = JOB;
   for (const id of who) if (!J.JOBS[id]) err(`the Present Job has nothing for ${id}`);
@@ -389,26 +419,24 @@ for (const [id, e] of liveEntries(GROUP_EVENTS)) {
   if (J.PROUD.length < who.length) err('the Present Job: the Grinch runs out of proud lines');
   const scenes = [...Object.entries(J.JOBS).map(([id, j]) => [`job ${id}`, id, j.gag]), ['job turn', 'grinch', [...J.TURN.start, ...J.TURN.count, ...J.TURN.end]], ['job home', 'grinch', [...J.HOME.start, ...J.HOME.drop, ...J.HOME.baker, ...J.HOME.gifts]], ['job hired', 'grinch', MEETINGS.grinch_job.steps]];
   for (const [from, main, steps] of scenes) {
-    const said = steps.flatMap((s) => (s.say ? s.lines : []));
-    if (said.filter((l) => SWEARS.test(l)).length > 1) err(`${from}: more than one swear`);
     for (const s of steps) {
       for (const n of [s.actor, s.say, s.sprite?.actor, s.leave, s.move, s.mime, s.bag, s.hand].filter(Boolean)) if (!VISITORS[n] && !ACTORS[n]) err(`${from}: nobody is called "${n}"`);
       for (const [n, pic] of [[s.actor, s.actor && s.sprite], [s.sprite?.actor, s.sprite?.name]]) if (n && pic && !(VISITORS[n] || ACTORS[n]).sprites[pic]) err(`${from}: ${n} has no picture "${pic}"`);
       if (s.fx) art(from, `fx/${s.fx}`);
       if (s.lay || (s.img && s.img !== 'toy')) art(from, s.lay || s.img);
       for (const l of s.say ? s.lines : []) {
-        if (wordCount(l.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${l}"`);
-        if (VISITORS[s.say].silent && /\p{L}/u.test(l.replace(/\*[^*]*\*/g, ''))) err(`${from}: silent visitor speaks: "${l}"`);
-        if (s.say === 'max' && !DOG.test(l)) err(`${from}: Max only barks: "${l}"`);
+        size(from, l); polite(from, s.say, l);
+        if (VISITORS[s.say].silent && /\p{L}/u.test(clean(l).replace(/\*[^*]*\*/g, ''))) err(`${from}: silent visitor speaks: "${clean(l)}"`);
+        if (s.say === 'max' && !DOG.test(l.text ?? l)) err(`${from}: Max only barks: "${l}"`);
       }
     }
     for (const n of [main, 'grinch', 'max']) leaks(from, n, steps.filter((s) => s.say === n).flatMap((s) => s.lines));
   }
-  for (const [id, j] of Object.entries(J.JOBS)) { leaks(`job ${id} back`, id, [j.back]); if (wordCount(j.back) > 12) err(`job ${id}: its last line is over 12 words: "${j.back}"`); }
+  for (const [id, j] of Object.entries(J.JOBS)) { leaks(`job ${id} back`, id, [j.back]); size(`job ${id}, its last line`, j.back); }
   leaks('job proud lines', 'grinch', J.PROUD);
-  for (const l of J.PROUD) if (wordCount(l.replace(/^\[\w+\]\s*/, '')) > 12) err(`job: proud line over 12 words: "${l}"`);
+  for (const l of J.PROUD) size('job, proud line', l);
 }
-// The scenes of the close-friend update (data/closeScenes.js, data/bigScenes.js): everyone in them exists and has the picture, spoken lines are short and leak nobody, one swear at most,
+// The scenes of the close-friend update (data/closeScenes.js, data/bigScenes.js): everyone in them exists and has the picture, spoken lines fit and leak nobody,
 // Pierrot only mimes in `text`, and nobody has more than one scene per heart step.
 for (const [id, s] of [...Object.entries(CLOSE_SCENES), ...Object.entries(BIG_SCENES)]) {
   const from = `scene ${id}`, there = new Set(), cast = [];
@@ -421,12 +449,10 @@ for (const [id, s] of [...Object.entries(CLOSE_SCENES), ...Object.entries(BIG_SC
     if (step.fx) art(from, `fx/${step.fx}`);
     if (!step.say) continue;
     for (const l of step.lines) {
-      for (const t of [l.text ?? l, l.words].filter(Boolean)) if (wordCount(t.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${t}"`);
+      size(from, l); polite(from, step.say, l);
       if (VISITORS[step.say]?.silent && /\p{L}/u.test((l.text ?? l).replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`${from}: silent visitor speaks: "${l.text ?? l}"`);
     }
   }
-  const said = s.steps.flatMap((x) => (x.say ? x.lines : [])), done = Object.values(CLOSE_QUESTS).find((q) => q.found === id)?.done || [];
-  if ([...said, ...done].filter((l) => SWEARS.test(l.words ?? l.text ?? l)).length > 1) err(`${from}: more than one swear in one scene`);
   for (const who of new Set([s.who, ...cast.filter((c) => VISITORS[c])])) leaks(from, who, s.steps.filter((x) => x.say === who).flatMap((x) => x.lines));
 }
 for (const [id, s] of Object.entries(BIG_SCENES)) {
@@ -438,17 +464,16 @@ for (const [id, s] of Object.entries(BIG_SCENES)) {
   if (bubbles > (s.hearts === 8 ? 4 : 6)) err(`big scene ${id}: ${bubbles} bubbles are too many`);
 }
 
-// The friends and each other (data/crossScenes.js): short lines, two swears at most (the owner's), Pierrot mimes and Max barks; they may name whoever is in the scene. People and pictures: tools/test_crossover.mjs.
+// The friends and each other (data/crossScenes.js): lines that fit, Pierrot mimes and Max barks; they may name whoever is in the scene. People and pictures: tools/test_crossover.mjs.
 for (const [id, s] of Object.entries((await load('src/data/crossScenes.js')).CROSS_SCENES)) {
   const from = `scene ${id}`, cast = [...s.here, ...s.over], said = s.steps.filter((x) => x.say);
   point(from, 'place', ROOMS, s.place, true);
   for (const { say: who, lines } of said) for (const l of lines) {
-    if (wordCount(l.replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${l}"`);
+    size(from, l); polite(from, who, l);
     if (VISITORS[who]?.silent && /\p{L}/u.test(l.replace(/\*[^*]*\*|\[[a-z]+\]/g, ''))) err(`${from}: silent visitor speaks: "${l}"`);
     if (who === 'max' && !DOG.test(l)) err(`${from}: Max only barks: "${l}"`);
     if (VISITORS[who]) leaks(from, who, [cast.reduce((t, other) => (other === who ? t : t.replaceAll(VISITORS[other].name, 'friend')), l)]);
   }
-  if (said.flatMap((x) => x.lines).filter((l) => SWEARS.test(l)).length > 2) err(`${from}: more than two swears`);
   if (wordCount(s.note[1]) > 30) err(`${from}: its diary page is too long`);
 }
 
@@ -456,11 +481,11 @@ for (const [id, s] of Object.entries((await load('src/data/crossScenes.js')).CRO
 const KEPT = [...readFileSync(new URL('../src/systems/memories.js', import.meta.url), 'utf8').matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
 for (const [id, b] of Object.entries(BLOOPERS)) {
   art(`blooper ${id}`, b.img);
-  if (wordCount(b.text) > 12) err(`blooper ${id}: over 12 words: "${b.text}"`);
+  size(`blooper ${id}`, b.text, 'stage');
   for (const d of b.did || []) if (!KEPT.includes(d)) err(`blooper ${id}: "${d}" is not a memory the game keeps`);
   leaks(`blooper ${id}`, 'smg4', [b.text]);
 }
-for (const [id, p] of Object.entries(PLAY_GAMES)) if (p.place) { point(`play game ${id}`, 'place', ZONES, p.place.zone, true); art(`play game ${id}`, p.place.back || p.place.picture); if (wordCount(p.place.words) > 12) err(`play game ${id}: over 12 words: "${p.place.words}"`); }
+for (const [id, p] of Object.entries(PLAY_GAMES)) if (p.place) { point(`play game ${id}`, 'place', ZONES, p.place.zone, true); art(`play game ${id}`, p.place.back || p.place.picture); size(`play game ${id}`, p.place.words); }
 for (const [vid, v] of Object.entries(VISITORS)) if (v.den) { point(`visitor ${vid}`, 'den', ZONES, v.den.zone, true); const o = ZONES[v.den.zone]?.opens, way = o?.place ? ZONES[o.place]?.opens : o; if (way && !way.quest && !way.asked && !way.friend) err(`visitor ${vid}: their own place must open with a quest or a friendship`); if (!v.den.spot && !ZONES[v.den.zone]?.stroll) err(`visitor ${vid}: no spot in their own place, and nobody walks about there`); }
 for (const [zid, z] of Object.entries(ZONES)) for (const want of [z.opens?.quest, z.opens?.asked].filter(Boolean)) if (!Object.values(VISITORS).some((v) => v.quests?.some((q) => q.id === want))) err(`zone ${zid} opens with "${want}", which is no quest`);
 for (const [zid, z] of Object.entries(ROOMS)) { if (z.ambient?.snow && !ZONES[zid]) err(`${zid}: it never snows indoors`); for (const w of z.walls || []) art(`room ${zid} wall`, w.img); }
@@ -474,7 +499,8 @@ for (const [id, p] of Object.entries(PLAY_GAMES)) {
   for (const k of ['back', 'picture']) if (stage?.[k]) art(from, stage[k]);
   if (stage) for (const k of ['rest', 'hit', 'miss']) if (!VISITORS[p.who].sprites[stage.guest[k]]) err(`${from}: ${p.who} has no picture "${stage.guest[k]}"`);
   if (!p.ends && ![1, 2, 3].every((n) => p.last[n])) err(`${from}: needs a last word for 1, 2 and 3 stars`);
-  for (const l of said) if (wordCount((l.text ?? l).replace(/^\[\w+\]\s*/, '')) > 12) err(`${from}: over 12 words: "${l.text ?? l}"`);
+  for (const l of said) size(from, l);
+  for (const l of Object.values(p.lines || {}).flat()) size(from, l, 'stage');
   for (const pool of ['playStart', 'playAgain']) if (!VISITORS[p.who].lines[pool]?.length) err(`visitor ${p.who} has a game but no "${pool}" line`);
   leaks(from, p.who, said);
 }
@@ -491,7 +517,7 @@ for (const [id, act] of Object.entries(ACTS)) {
   }
   for (const pool of ['start', 'end1', 'end2', 'end3']) if (!(act.lines[pool]?.length > 1)) err(`${from}: needs at least two "${pool}" lines`);
   const said = Object.values(act.lines).flat();
-  for (const l of said) if (wordCount(l.text ?? l) > 12) err(`${from}: over 12 words: "${l.text ?? l}"`);
+  for (const l of said) size(from, l, 'stage');
   leaks(from, act.who, said);
 }
 for (const [vid, pools] of Object.entries(BANTER)) leaks(`banter ${vid}`, vid, Object.values(pools).flat());
@@ -562,7 +588,7 @@ for (const [id, f] of Object.entries(FOES)) if (f.pal) { point(`${id}'s battle`,
 for (const l of [...Object.values(BANTER.max), ...Object.entries(VISITORS.max.lines).filter(([k]) => k !== 'away').map(([, l]) => l)].flat().concat(Object.values(VISITORS.max.hearts).flatMap((h) => h.lines))) if (!DOG.test(l.text ?? l)) err(`Max only barks: "${l.text ?? l}"`);
 if (CARD_CUP.ranks.length !== STEPS.length) err('the Card Cup needs one rank per battle step');
 for (const r of CARD_CUP.ranks) { art(`Card Cup ${r.id}`, r.trophy); if (!STEPS[r.step]) err(`Card Cup ${r.id}: no battle step ${r.step}`); }
-for (const [kind, lines] of Object.entries(CARD_CUP.says)) for (const l of lines) if (!l.startsWith('*') || l.split('*')[1].split(/\s+/).length > 12) err(`Card Cup, ${kind}: Pierrot mimes (*…*), at most 12 words: "${l}"`);
+for (const [kind, lines] of Object.entries(CARD_CUP.says)) for (const l of lines) { size(`Card Cup, ${kind}`, l, 'battle'); if (!l.startsWith('*')) err(`Card Cup, ${kind}: Pierrot mimes (*…*): "${l}"`); }
 // The binder: every live card on exactly one page, and everybody can get every card (a new game, before anything is known).
 const { liveIds } = await load('src/core/content.js'), { CARD_PAGES } = await load('src/data/cardPages.js'), { lostCards, waysTo } = await load('src/systems/cardWays.js');
 for (const id of liveIds(CARDS)) { const n = Object.values(CARD_PAGES).filter((p) => p.cards.includes(id)).length; if (n !== 1) err(`card "${id}" is on ${n} pages of the binder (data/cardPages.js)`); }
@@ -574,17 +600,16 @@ for (const id of Object.keys(FOES)) {
   const r = FRIEND_RULES[id];
   if (!r?.name || !r.icon || !r.text || !r.say) { err(`${id} has no Friend's rule for the last battle step (data/friendRules.js)`); continue; }
   for (const k of Object.keys(r.rules)) if (!KNOWN_RULES.includes(k)) err(`${id}'s rule uses "${k}", which the battle engine does not know`);
-  if (!r.say.startsWith('*') && r.say.split(/\s+/).length > 12) err(`${id}'s rule line has more than 12 words`);
+  size(`${id}'s rule line`, r.say, 'battle'); polite(`${id}'s rule line`, id, r.say);
   if (FOES[id].ruleCards) legal(`${id}'s deck for Friend's rules`, FOES[id].ruleCards, RULES.deck);
 }
 for (const s of [...STEPS, LESSON]) if (!LEVELS[s.level]) err(`battle step has unknown level "${s.level}"`);
 legal('the lesson deck lent to Lara', LESSON.deck, RULES.deck); legal('Gojo’s lesson deck', LESSON.cards, LESSON.cards.length);
 for (const t of ['start', 'picked', 'placed', 'hurt', 'late', ...LESSON.order]) if (!LESSON.tips[t]) err(`Gojo's lesson has no tip "${t}"`);
-const wordsIn = (line) => line.split(/[\s*]+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
 for (const [id, pools] of Object.entries(BANTER)) for (const moment of Object.keys(BANTER_RULES.mood)) {
   const min = BANTER_RULES.once.includes(moment) ? 2 : 3;
   if (!(pools[moment]?.length >= min)) err(`banter ${id}.${moment} needs at least ${min} lines`);
-  for (const line of (pools[moment] || []).flatMap((x) => [x.text ?? x, x.words || []].flat())) if (wordsIn(line) > 12) err(`banter ${id}.${moment} is ${wordsIn(line)} words, 12 is the most: "${line}"`);
+  for (const line of pools[moment] || []) { size(`banter ${id}.${moment}`, line, 'battle'); polite(`banter ${id}.${moment}`, id, line); }
 }
 const checkEffects = (from, effects = []) => { for (const e of effects) {
   const k = KINDS[e.kind];
@@ -648,7 +673,7 @@ for (const job of [BAKERY, NOODLE_BAR]) {
   for (const [who, f] of Object.entries(job.lines)) {
     const lines = ['order', 'happy', 'wrong', ...(FOLK[who] ? ['hello'] : [])].flatMap((k) => { if (!f[k]?.length) err(`${at} customer ${who} has no "${k}" line`); return f[k] || []; });
     if (f.joke) { lines.push(f.joke); if (!['in', 'out'].includes(f.jokeAt)) err(`${at} customer ${who}: the joke needs jokeAt 'in' or 'out'`); }
-    for (const l of lines.map((x) => x.text ?? x)) if (wordCount(l) > 12) err(`${at} customer ${who}: line is over 12 words: "${l}"`);
+    for (const l of lines) { size(`${at} customer ${who}`, l, 'shift'); polite(`${at} customer ${who}`, who, l); }
     if (FOLK[who]?.extra && P[FOLK[who].extra]?.kind !== 'extra') err(`townsfolk ${who}: ${at} has no extra ${FOLK[who].extra}`);
     if (!FOLK[who] && (!GUESTS[who] || !VISITORS[who])) err(`${at} lines for ${who}, who has no guest rule`);
     if (VISITORS[who]?.silent) for (const l of lines) if (/\p{L}/u.test(l.replace(/\*[^*]*\*/g, ''))) err(`silent visitor ${who} speaks in ${at}: "${l}"`);
@@ -656,7 +681,7 @@ for (const job of [BAKERY, NOODLE_BAR]) {
   }
 }
 
-// ---- the two who run the circus (data/residents.js, residentLines.js, circusMoments.js, circusStory.js): 12 words at most, faces and pictures that exist, Pierrot has words only where nobody else is, the Ticket
+// ---- the two who run the circus (data/residents.js, residentLines.js, circusMoments.js, circusStory.js): lines that fit, faces and pictures that exist, Pierrot has words only where nobody else is, the Ticket
 // Master never swears, nobody is named too early, and they stand on the screen, on no sign, thing or friend.
 {
   const { RESIDENTS, GUESTS: OVER, personOf } = await load('src/data/residents.js'), { RESIDENT_LINES, CHAT, NOTES, PUNCH, PUNCH_AGAIN } = await load('src/data/residentLines.js');
@@ -665,17 +690,15 @@ for (const job of [BAKERY, NOODLE_BAR]) {
   /** One thing somebody says: alone = nobody of the circus hears it. */
   const line = (from, who, l, { alone = false, met = [] } = {}) => {
     const mood = tag.exec(l)?.[1], text = l.replace(tag, '');
-    if (wordCount(text) > 12) err(`${from}: over 12 words: "${l}"`);
+    size(from, l); polite(from, who, l);
     if (mood === 'staff' ? who !== 'jester' : mood && !hasImg(`${personOf(who).head}_${mood === 'sad' ? 'shy' : mood}`)) err(`${from}: ${who} has no face "${mood}"`);
     if (who === 'pierrot' && !alone && /\p{L}/u.test(text.replace(/\*[^*]*\*|\[[^\]]*\]/g, ''))) err(`${from}: Pierrot speaks in company: "${l}"`);
-    if (who === 'ticket_master' && SWEARS.test(text)) err(`${from}: the Ticket Master never swears: "${l}"`);
     for (const [other, re] of Object.entries(NAMES)) if (re.test(text) && other !== who && !known.has(other) && !met.includes(other)) err(`${from} names ${other} before Lara may have met them: "${l}"`);
   };
   for (const [id, v] of Object.entries(RESIDENTS)) { art(`${id} portrait`, v.portrait); for (const k of Object.values(v.sprites)) art(`${id}`, k); for (const m of ['neutral', 'happy', 'annoyed', 'laugh', 'surprised']) art(`${id} head`, `${v.head}_${m}`); }
   for (const [id, pools] of Object.entries(RESIDENT_LINES)) {
     for (const [p, list] of Object.entries(pools)) for (const l of list) { if (l.if && !IFS[l.if]) err(`${id} ${p}: no condition "${l.if}"`); if (l.met) point(`${id} ${p}`, 'visitor', VISITORS, l.met); for (const t of partsOf(l)) line(`${id} ${p}`, id, t, { met: [l.met] }); }
     for (const p of [CHAT[id].pools, CHAT[id].urgent, CHAT[id].after, CHAT[id].morning || []].flat()) if (!pools[p]?.length) err(`${id}: a chat asks for "${p}", which has no lines`);
-    if (Object.values(pools).flat().filter((l) => partsOf(l).some((t) => SWEARS.test(t))).length > 3) err(`${id}: more than three swears in all`);
   }
   for (const [k, n] of Object.entries(NOTES)) for (const l of n.lines) line(`ticket note ${k}`, 'ticket_master', l);
   for (const l of [...PUNCH.flatMap(partsOf), ...PUNCH_AGAIN]) line('ticket punch', 'ticket_master', l);
@@ -702,7 +725,7 @@ for (const job of [BAKERY, NOODLE_BAR]) {
         for (const k of [s.held, s.give, s.poster, s.lay].filter(Boolean)) art(from, k);
         if (s.if && s.if !== 'flyers' && s.if !== 'noFlyers') point(from, 'visitor', VISITORS, s.if);
         if (s.say) for (const l of s.lines) line(from, s.say, l, { alone: p.quiet || sc.id === 'star', met });   // on the last evening he says it in front of everybody
-        if (s.call && wordCount(s.call) > 12) err(`${from}: over 12 words: "${s.call}"`);
+        if (s.call) size(from, s.call, 'stage');
         for (const [x, lines] of Object.entries(s.ask || {})) for (const l of lines) line(from, x, l, { met });
       }
     });

@@ -13,7 +13,7 @@ const HEAD = { walk1: 0.68, walk2: 0.68, stand: 0.66, muddy: 0.66, play: 0.62, b
 const LYING = ['sleep', 'belly', 'blanket', 'faint'];
 const DIRTY = ['sit', 'tilt', 'happy', 'stand', 'beg', 'play', 'walk1', 'walk2'];          // drawn muddy while he is
 const STEP = { walk: 21, run: 34 };                                                        // room units a step
-const EDGE = 1.7, SIGN_R = 21;
+const EDGE = 1.7, SIGN_R = 21, SIDE_BY_SIDE = 40;
 const PRINT = { img: 'particles/px_paws_1', every: 62, w: 20, color: 0x6b4a35, alpha: 0.38, ms: 15000 };   // what a muddy dog leaves on the floor
 const FONT = 'system-ui, sans-serif';
 
@@ -73,7 +73,8 @@ export class Odin {
   place(x, y) {
     Object.assign(this, { x, y });
     const k = this.k, info0 = info(`odin/${this.drawn}`), wide = info0.w * k * (this.lying ? 0.9 : 0.72);
-    this.body.setPosition(x, y).setScale(k).setDepth(this.seat?.depth ?? FLOOR_DEPTH + y + 0.4);
+    const depth = this.seat?.depth ?? FLOOR_DEPTH + y + 0.4, { friend } = this;      // friend = Lara while they play: side by side he is drawn behind her, never over her
+    this.body.setPosition(x, y).setScale(k).setDepth(friend && y > friend.y && y - friend.y < SIDE_BY_SIDE ? Math.min(depth, friend.depth - 0.5) : depth);
     this.shadow.setPosition(x, y - 2).setDisplaySize(wide, wide * 0.2).setDepth(this.body.depth - 0.2).setAlpha(this.seat ? 0 : LOOK.shadow.alpha * this.body.alpha);
     return this;
   }

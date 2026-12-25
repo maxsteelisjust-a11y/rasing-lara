@@ -9,7 +9,8 @@ import { cards } from './cards.js';
 import { VISITORS, FRIENDSHIP as F, heartsOf } from '../data/visitors.js';
 import { ROOMS } from '../data/rooms.js';
 import { whereabouts } from './whereabouts.js';
-import { guests, voiced } from './guests.js';
+import { guests, voiced, fitsNow } from './guests.js';
+import { talks } from './talks.js';
 import { presents } from './presents.js';
 import { residents } from './residents.js';
 import { PRESENTS } from '../data/presents.js';
@@ -19,7 +20,6 @@ import { FOODS } from '../data/food.js';
 import { RECIPES } from '../data/recipes.js';
 import { canUse, isOn } from '../core/content.js';
 
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const COUNTED = ['serve', 'great', 'clean', 'goose', 'craft', 'act'];   // quest needs counted while the quest runs (tally)
 const counted = (need) => COUNTED.find((k) => need[k] !== undefined);
 
@@ -46,7 +46,10 @@ export const friends = {
   alone(id) { return !this.party && !Object.keys(VISITORS).some((other) => other !== id && this.here(other)) && !residents.with(state.place).length; },
   /** These lines as `id` says them right now. */
   voice(id, lines) { return voiced(id, lines, this.alone(id)); },
-  line(id, pool) { return pick(this.voice(id, VISITORS[id].lines[pool] || ['…'])); },
+  /** The numbers of the lines in one of their pools that fit now. */
+  fitting(id, pool) { const h = this.hearts(id); return (VISITORS[id].lines[pool] || []).map((l, i) => i).filter((i) => fitsNow(id, VISITORS[id].lines[pool][i], h)); },
+  /** One of them: the one Lara heard longest ago. */
+  line(id, pool) { const fit = this.fitting(id, pool); return fit.length ? this.voice(id, [VISITORS[id].lines[pool][talks.fresh(`${id}:${pool}`, fit)]])[0] : '…'; },
 
   /** Add points. Returns the heart scenes and presents newly reached ([{ hearts, lines, finds }]) for the talk to play; their gift is Lara's at once,
    *  finds only shows it (ui/cardReveal.js), so nothing is lost when the game closes in between. */
@@ -67,13 +70,20 @@ export const friends = {
 
   rewardScene(scene) { return scene.reward?.card ? [{ kind: 'card', ...cards.add(scene.reward.card) }] : []; },
 
-  /** Today's chat (the first meeting is a scene of its own, systems/meetings.js). Returns { lines, scenes }. */
+  /** Daddy taps Chat (the first meeting is a scene of its own, systems/meetings.js). The first one of the day counts for their friendship and is a talk, if there is one she has not heard; after that short ones, none twice a day, until
+   *  they have nothing new (`again`). Returns { lines, scenes }. */
   chat(id) {
-    const f = this.of(id), day = state.clock.day;
-    if (f.talkDay === day) return { lines: [this.line(id, 'again')], scenes: [], again: true };
-    f.talkDay = day;
-    const scenes = this.addPoints(id, F.talk), old = presents.tell(id);   // one that came with an old save: they still say their words about it, one a chat
-    if (old) scenes.push({ hearts: old.hearts, lines: this.voice(id, PRESENTS[id][old.hearts]), finds: [], present: old.id });
+    const f = this.of(id), first = f.talkDay !== state.clock.day, scenes = [];
+    if (first) {
+      f.talkDay = state.clock.day;
+      scenes.push(...this.addPoints(id, F.talk));
+      const old = presents.tell(id);   // one that came with an old save: they still say their words about it, one a chat
+      if (old) scenes.push({ hearts: old.hearts, lines: this.voice(id, PRESENTS[id][old.hearts]), finds: [], present: old.id });
+    }
+    const talk = !talks.today(id) && talks.next(id, this.alone(id)), today = talks.today(id) || talks.begin(id);
+    if (talk) { const lines = talks.tell(talk); bus.emit('save:now'); return { lines, scenes }; }
+    if (today.n >= this.fitting(id, 'chat').length) return { lines: [this.line(id, 'again')], scenes, again: true };
+    today.n++;
     return { lines: [this.line(id, 'chat')], scenes };
   },
 

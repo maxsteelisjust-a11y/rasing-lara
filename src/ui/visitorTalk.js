@@ -169,7 +169,7 @@ async function talk(id, play = false) {
     for (;;) {
       const home = atHome(id), qs = friends.questState(id), q = friends.quest(id), fits = friends.fits(id), at = stageOf(id);   // fits: a quest that ends in a scene waits for its own place
       const options = [
-        { id: 'chat', label: '💬 Chat', off: friends.of(id).talkDay === state.clock.day },
+        { id: 'chat', label: '💬 Chat' },
         { id: 'gift', label: '🎁 Gift', off: !friends.canGift(id) },
         v.play && (v.play.kind === 'orb' || (!home && (at || [v.zone, v.den?.zone].includes(state.place)))) && { id: 'play', label: `${v.play.icon} ${v.play.label}`, off: !friends.canPlay(id) },
         tricks.offer(id) && { id: 'trick', label: TEACH.label, hot: true },

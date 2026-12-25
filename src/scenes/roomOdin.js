@@ -29,7 +29,7 @@ import { OdinDish } from './odinDish.js';
 import { thingsAbout } from './strolls.js';
 import { taken } from './roomVisit.js';
 
-const TICK_MS = 250, ASIDE_MS = 1200;      // how often he looks about; he makes way at most this often
+const TICK_MS = 250, ASIDE_MS = 700, PLAYED_MS = 900;      // how often he looks about; he makes way at most this often; how long she is off again before a game is over
 const AFTER_TOUCH = 5000;                  // Daddy is busy with Lara: so long nothing that takes her away from it
 const time = odin.time = { now: 0, joke: 90000, play: 60000, calm: 0, move: 0 };   // his own clock, ms: it runs only while Daddy is in the house, and goes on from room to room
 
@@ -77,6 +77,11 @@ export class RoomOdin {
   // ---- where he can be --------------------------------------------------------------------------------
   /** Lara's place now, and the one she is walking to. */
   hers() { const { lara: L, brain, props } = this.room; return [L, brain.goal || brain.following].filter(Boolean).map((p) => herBox(p, props.laraHeightAt(p.y))); }
+  /** Where she will pass on her way there. */
+  path() {
+    const { lara: L, brain, props } = this.room, to = brain.goal || brain.following;
+    return to ? [0.25, 0.5, 0.75].map((k) => ({ x: L.x + (to.x - L.x) * k, y: L.y + (to.y - L.y) * k })).map((p) => herBox(p, props.laraHeightAt(p.y))) : [];
+  }
   /** Who and what is about today: friends, their things, lost things. */
   around() {
     const { room } = this, boxes = Object.values(room.visitors.list).map((it) => { const b = it.img.getBounds(); return { x0: b.left, x1: b.right, y0: b.top, y1: b.bottom }; });
@@ -84,7 +89,7 @@ export class RoomOdin {
     return boxes.concat(thingsAbout(room));
   }
   find(pose, opts = {}) {
-    const [her, goal] = this.hers(), avoid = [...this.around(), ...(goal ? [goal] : [])];
+    const [her, goal] = this.hers(), avoid = [...this.around(), ...(goal ? [goal] : []), ...(opts.path || [])];
     return this.spots.find(pose, { avoid, her, ...opts });
   }
   /** Up on a seat (hers). */
@@ -233,19 +238,29 @@ export class RoomOdin {
     return this.run(l.act, ACTS[l.act], l.ms);
   }
 
+  /** On his way past, in front of her: he runs until he is there, however slowly he had set out. */
+  hurry() {
+    const { fig, room } = this, { way } = fig;
+    if (fig.body.depth > room.lara.depth && hides(fig.box(), this.hers()[0]) > ODIN.hides) Object.assign(way, { gait: 'run', pace: Math.max(1, way.pace) });
+  }
+
   /** He is in the way: a few steps aside, at a run while she walks herself. The bed and the sofa are hers as soon as she wants them. */
   makeWay(now = false) {
     const { fig, turn } = this, { brain } = this.room;
+    if (fig) fig.friend = turn?.with ? this.room.lara : null;
+    if (turn?.with && turn.joined && !turn.care && !brain.planOwner?.odin && (turn.alone = (turn.alone || 0) + TICK_MS) > PLAYED_MS) turn.with = false;      // she has had enough of the game: from here on he looks out for her again
+    if (fig?.walking) this.hurry();
     if (!fig || fig.walking || (!now && time.now - this.asideAt < ASIDE_MS)) return;
     const seat = turn?.seat, box = fig.box();
-    const up = (seat === 'bed' && (brain.busyWith('bed') || brain.sleeping)) || (seat === 'sofa' && brain.busyWith('cosy:sofa'));
+    const onHer = seat && !turn.with && fig.body.depth >= this.room.lara.depth && hides(box, this.hers()[0]) > ODIN.hides;      // she is up there with him, for the TV perhaps
+    const up = onHer || (seat === 'bed' && (brain.busyWith('bed') || brain.sleeping)) || (seat === 'sofa' && brain.busyWith('cosy:sofa'));
     const inWay = !turn?.with && !seat && (this.hers().some((h) => hides(box, h) > ODIN.hides) || (turn?.first !== false && this.around().some((b) => overlap(box, b, -12))));
     if (!up && !inWay) return;
     this.asideAt = time.now;
     this.run('aside', async (t) => {
       const lie = fig.lying && !up;
       if (!lie) fig.show('stand');
-      const at = t.spot(lie ? fig.pose : 'sit', { near: [fig.x, fig.y], from: 40 });
+      const pose = lie ? fig.pose : 'sit', where = { near: [fig.x, fig.y], from: 40 }, at = t.spot(pose, { ...where, path: this.path() }) || t.spot(pose, where);
       if (at) await t.walk(at, 'run', brain.goal ? 1 : 0.65); else await this.leave(t);
       if (this.fig) await ACTS.sit(t, [5000, 9000]);
     });

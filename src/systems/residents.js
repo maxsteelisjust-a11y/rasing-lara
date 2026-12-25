@@ -9,6 +9,7 @@ import { STORY } from '../data/circusStory.js';
 import { PLANS } from '../data/timetables.js';
 import { VISITORS } from '../data/visitors.js';
 import { NOTICE } from '../data/notices.js';
+import { talks } from './talks.js';
 
 const C = () => state.circus;
 const over = () => C().story.n >= STORY.length;
@@ -55,8 +56,11 @@ export const residents = {
     C().heard[`${id}:${it.p}`] = [...heard(it.p).filter((i) => i !== it.i), it.i];
     return partsOf(it.l);
   },
-  /** The next thing he says when Daddy chats with him. */
+  /** The next thing he says when Daddy chats with him: the first time each day a talk, if there is one she has not heard and nothing about her is urgent (an empty tummy). */
   chat(id, random = Math.random) {
+    const urgent = CHAT[id].urgent.some((p) => RESIDENT_LINES[id][p].some((l, i) => l.if && fits(l) && !C().heard[`${id}:${p}`]?.includes(i)));
+    const talk = !urgent && !talks.today(id) && talks.next(id);
+    if (talk) { talks.begin(id); return talks.tell(talk); }
     const c = CHAT[id], counting = id === 'jester' && this.stand(id)?.key === 'trunk' && hour() < 12;
     return this.line(id, counting && Math.floor(random() * 2) ? c.morning : c.pools, { urgent: c.urgent, fresh: over() ? c.after : [], random });
   },

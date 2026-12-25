@@ -73,21 +73,21 @@ export const NOODLE_LINES = {
     joke: '*tips sugar in it* What? Now it’s perfect.', jokeAt: 'in',
   },
   mahito: {
-    order: ['Long, soft and no bones. Just how I like it.', 'Tie mine in a knot, little one. Surprise me.'],
-    happy: ['Hee hee. It wriggled all the way down.', 'So that’s comfort food. I feel… nothing! Delicious!'],
+    order: ['Long, soft and no bones. I’ve met people like that.', 'Tie mine in a knot, little one. Surprise me.'],
+    happy: ['It wriggled all the way down. It’s still deciding.', 'Ooh, I’m all warm inside. Is that why everybody keeps eating?'],
     wrong: ['Not mine! Ooh, let’s see what it turns into.', 'You mixed it up. And humans cry over that? Fascinating.'],
     joke: '*builds a tiny noodle man* He has your eyes.', jokeAt: 'out',
   },
   vox: {
     order: ['Cheapest one, darling. Make it look expensive. We’re live.', 'Dinner for me and two million viewers. This, darling.'],
     happy: ['THAT is primetime dinner. Applause! Somebody! Anybody!', 'Exquisite, darling. I’ll tell them I cooked it.'],
-    wrong: ['What the hell is this, darling? A cry for help?', 'Wrong dinner on live television. Roll the adverts.'],
+    wrong: ['Mic off. What the fuck is this, a cry for help?', 'Wrong dinner on live television. Roll the adverts.'],
     joke: '*steam on his screen* I’m not crying. It’s moisture damage.', jokeAt: 'out',
   },
   pomni: {
     order: ['Um. Dinner. Dinner is normal. This one, please?', 'This one! I worked a till once. I’m so sorry.'],
     happy: ['It’s warm and nothing jumped out! Thank you, Lara!', 'Okay. Okay! That’s the nicest dinner I’ve ever held.'],
-    wrong: ['Oh shit, is it moving?! …No. It’s dinner. Okay.', 'Not mine, but don’t worry! I’ve served so much worse.'],
+    wrong: ['Oh *HONK*, is it moving?! …That was my mouth. That noise came out of my mouth.', 'Wrong order. I’ve worked a till. I’m blaming the till.'],
     joke: '*counts the exits, then the noodles* Fine. We’re fine.', jokeAt: 'in',
   },
   jax: {
@@ -98,7 +98,7 @@ export const NOODLE_LINES = {
   },
   smg4: {
     order: ['One of these. Steam, you’re doing great. Hold it.', 'This one. Quick, before the idiot smells it.'],
-    happy: ['Cut! Print it! Best dinner shot I’ve ever had!', 'Lara, that was cinema. With sauce. Thank you, legend.'],
+    happy: ['Cut! Print it! Best dinner shot I’ve ever had!', 'Perfect noodles. I got the shot. Why the hell’s the steam in focus instead?'],
     wrong: ['Wrong prop! Who’s running this set? …Me. Shit.', 'Not in the script. Eh. I’ll eat the rewrite.'],
     joke: '*films one noodle for ten minutes* Slow cinema, legend.', jokeAt: 'out',
   },

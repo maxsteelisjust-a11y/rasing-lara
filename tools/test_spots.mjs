@@ -40,7 +40,7 @@ for (const [id, s] of Object.entries(HOME_SPOTS)) {
   if (!s.show) assert.ok(s.own && (s.daddy || p.tap), `${id}: something for each`);
   const said = lists.flat().flatMap((st) => [...(st.line || []), ...(st.host || []), ...(st.ask || []).flatMap((w) => WISHES[w].line)]);
   if (!s.show) assert.ok(new Set(said).size >= 2, `${id}: lines`);
-  for (const l of said) assert.ok(words(l) <= 12, l);
+  for (const l of said) assert.ok(l.length <= 110, `does not fit a small bubble: ${l}`);
   for (const st of lists.flat()) {
     assert.ok(st.cuddle || st.ask || (st.go && p.along) || (st.act && !st.pose) || (POSES[st.pose] && st.ms), `${id}: ${JSON.stringify(st)}`);
     if (st.act) assert.ok(ACTS[st.act], `${id}: ${st.act}`);

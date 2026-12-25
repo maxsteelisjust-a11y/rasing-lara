@@ -10,7 +10,7 @@ export const RESIDENT_LINES = {
     ],
     idle: [
       'My circus. My rules. My dog, if you’re careless.', 'Applause is free. So is the exit.', 'I don’t get nervous. I give nervous.', 'I gave everyone here their job. Nobody has complained twice.',
-      'I speak nine languages. ‘No’ is my favourite in all of them.', 'I tell the stories here. The boring parts were your idea.',
+      'I speak nine languages. ‘No’ is my favourite in all of them.', 'I tell the stories here. A man once told me how mine should end. He sells programmes now. Outside.',
       'I don’t make mistakes. I make rehearsals.', ['Boat trips. I like boat trips.', '[annoyed] Tell anyone and you’ll swim.'], 'I know ‘sit’ in nine languages. She ignored all nine.', 'The moon works for me. Nobody has told it yet.',
     ],
     petted: [
@@ -24,8 +24,8 @@ export const RESIDENT_LINES = {
     morning: ['[annoyed] Forty-one, forty-two… Speak and I start again.', 'Lara may stay. She can’t count. I checked.', 'We are rich in applause. That’s the bad news.', 'Shh. The coins are nervous before noon.'],
     staff: [
       '[staff] He practises that smile. Every morning. For an hour.', ['[staff] You smell.', 'I said nothing.'], ['[staff] He likes the dog! He likes the dog!', '[annoyed] Quiet. You’re wood.'], '[staff] Your hair, handler. Was it a dare?',
-      ['[staff] He bought a cookbook. He burned water.', '[annoyed] It was a difficult water.'],
-      ['[staff] He talks to me when you’re gone!', '[annoyed] I talk near you.'], ['[staff] He named a star after the dog!', 'I named it Star Four. Coincidence.'],
+      ['[staff] He wrote about the dog! Four pages!', '[annoyed] It’s a contract.'],
+      ['[staff] He talks to me when you’re gone!', '[annoyed] I talk near you.'], ['[staff] He named a star after the dog!', 'It was late for work. Now it answers to her.'],
     ],
     before: [
       'Break a leg. Not mine.', 'Impress me. Others have tried.', 'Tail up. Chin up. Standards up.', '[happy] If you fall, fall magnificently.',
@@ -33,7 +33,7 @@ export const RESIDENT_LINES = {
     ],
     won: [
       '[happy] Adequate. *claps for a full minute*', '[happy] I knew. I always know. Well done.', 'Again. I wasn’t moved. Again.', ['[happy] Fine. She’s better than the last three.', 'They were human.'],
-      '[laugh] That’s my… that’s the act. Obviously.', '[happy] Somebody write that down. No. Carve it.',
+      '[laugh] Did you hear that? Nobody coughed. Nobody dared.', '[happy] Somebody write that down. No. Carve it.',
     ],
     lost: [
       'You lost. Beautifully. Never do it again.', 'The judge blinked. I’ll have a word with his eyelids.', 'Bad night. Good dog. Next.', 'I’ve seen worse. I’ve hired worse.',
@@ -42,22 +42,22 @@ export const RESIDENT_LINES = {
     puppetBefore: ['I tell it better. Go on, though.', 'If I’m in it, make me taller.', 'One seat, I hear. I brought my own.'],
     puppetAfter: ['[annoyed] I’m taller than that.', 'The goose was miscast. The rest was… fine.', 'I didn’t laugh. That was the tent.'],
     sweet: [
-      '[surprised] She sat on my foot. Nobody move.', '[annoyed] Stop licking the ringmaster. …I didn’t say now.', 'She isn’t afraid of me. How damn irritating.', ['I don’t have favourites. *looks at Lara*', '[annoyed] Shut up.'],
-      '[surprised] One paw. On the good coat. …Leave it.', '[happy] Warm little thing. That’s a complaint.',
+      '[surprised] She sat on my foot. Nobody move.', '[annoyed] Stop licking the ringmaster. …I didn’t say now.', 'She isn’t afraid of me. How damn irritating.', ['Favourites are for people who can’t decide.', '[happy] *looks at Lara* I decided.'],
+      '[surprised] One paw. On the good coat. …Leave it.', '[happy] Warm little thing. I’ll put her down as heating.',
     ],
     needs: [
       { say: 'Mud. On my stage. Bold choice.', if: 'dirty' }, { say: '[happy] Asleep in the front row. Best review all year.', if: 'sleepy' }, { say: 'Feed the act, handler. She’s eyeing the clown.', if: 'hungry' },
       { say: 'That coat had a colour yesterday. Find it.', if: 'dirty' }, { say: 'She yawned at me. Nobody yawns at me. Bed.', if: 'sleepy' }, { say: 'Her stomach growled. Nicely timed. Now feed it.', if: 'hungry' },
     ],
     people: [
-      'They’re all idiots. Mine, though.', ['My clown doesn’t talk at work. My rule.', '[happy] He’s worth hearing. That’s why.'], ['The Ticket Master runs this place. I run him.', 'He lets me.'],
-      'My clown practised one bow for a week. It shows.', { say: ['The nervous one counts the exits.', 'I had one more built. Don’t tell her.'], met: 'pomni' }, { say: 'The rabbit steals. Badly. I let him think he’s good.', met: 'jax' },
+      'They’re all idiots. Mine, though.', ['My clown doesn’t talk at work. My rule.', '[happy] When he’s silent, four hundred people lean forward. Try that with words.'], ['The Ticket Master runs this place. I run him.', 'He thinks it’s the other way round. I encourage that.'],
+      'My clown practised one bow for a week. It shows.', { say: ['The nervous one counts the exits.', 'I had one more built. It leads back in.'], met: 'pomni' }, { say: 'The rabbit steals. Badly. I let him think he’s good.', met: 'jax' },
     ],
-    bye: ['Dismissed. Come back. That’s also an order.', 'The tent gets quiet. I prefer it. *doesn’t*', 'Go home. Eat. Sleep. Rehearse being small.', 'Mind the last step. She’s expensive. …I checked.'],
+    bye: ['Dismissed. Come back. That’s also an order.', 'Go. I’ll tell the tent to be quiet. It listens. Take notes, handler.', 'Go home. Eat. Sleep. Rehearse being small.', 'Mind the last step. She’s expensive. …I checked.'],
     after: [
-      '[happy] My clowns, plural.', '[laugh] He bowed first. I won.', 'She has a poster. I have a bill for a poster.', '[happy] Come in. Sit. I kept… the floor. For her.',
-      'Eight words he said. He’s been insufferable since. So have I.', ['[staff] He tucks me in now!', '[annoyed] It gets cold.'], 'Rehearsal at nine. Both of them. Wear the good hat.', '[happy] I turned my back for a minute. Best minute all year.', { say: ['[staff] He told you himself! Brave clown!', 'He did. I pretended to be angry. For nothing.'], if: 'told' }, { say: 'Found in a blanket. Sure. I never asked again.', if: 'found' },
-      ['The headline and her clown.', '[annoyed] I had the sign repainted. Twice. He cried on it.'], 'Two on one poster. Half the paper. I’m a genius.',
+      '[happy] My clowns, plural.', '[laugh] He bowed first. I won.', 'She has a poster. I have a bill for a poster.', '[happy] Come in. That’s her place. Somebody was sitting in it. Was.',
+      'Eight words he said. He’s been insufferable since. So have I.', ['[staff] He tucks me in now!', '[annoyed] Wood warps. It’s maintenance.'], 'Rehearsal at nine. Both of them. Wear the good hat.', '[happy] I turned my back for a minute. Best minute all year.', { say: ['[staff] He told you himself! Brave clown!', 'He did. I looked at him for one whole minute. He’s still recovering.'], if: 'told' }, { say: 'Found in a blanket, you said. I let you have that one. I’m counting.', if: 'found' },
+      ['The headline and her clown.', '[annoyed] I had the sign repainted. He cried on it. It’s water-based.'], 'Two on one poster. Half the paper. I’m a genius.',
     ],
   },
 
@@ -67,17 +67,17 @@ export const RESIDENT_LINES = {
       { say: 'Good morning, miss. The espresso and I have been up for hours.', if: 'morning' }, '[happy] Miss. Sir. You’re both on the list. Twice, for safety.', 'Welcome back, miss. I’ve dusted your spot.',
     ],
     idle: [
-      'I colour every ticket by hand. This one took a feeling.', 'There is a spreadsheet, sir. You’re in it. Column G.', 'I don’t sleep. I have espresso and a purpose.', { say: '[annoyed] No running. No shouting. No Jax. That’s rule nine.', met: 'jax' },
-      'I’ve read the ethics book twice. We’re fine. Mostly.', 'Rule one: enjoy yourself. Rule two is much longer.',
-      'Rule forty: no juggling in the queue. There was an incident.', 'The management thinks he hired me. I let him.', 'I count the stars at closing. One was late. We spoke.', 'Stripes must line up. I measured the tent. Twice.',
+      'I colour every ticket by hand. This one took a feeling.', 'There is a spreadsheet, sir. You’re in it. Column G. You’ve gone up twice, and down once, for the whistling.', 'I don’t sleep. I have espresso and a purpose.', { say: '[annoyed] No running. No shouting. No Jax. That’s rule nine.', met: 'jax' },
+      'I’ve read the ethics book twice. We’re fine. Mostly.', 'Rule one is very short, miss. “Let them in.” I’ve spent eighty-nine rules recovering from it.',
+      'Rule forty: no juggling in the queue. There was an incident.', 'The management thinks he hired me. I let him.', 'I count the stars at closing. One was late. We spoke.', 'Stripes must line up. I measured the tent. It has apologised.',
       'Nine languages, he says. I check the spelling.', ['Tea for Pierrot. Four sugars.', '[happy] He believes I haven’t noticed.'], { say: ['Gojo told me a story once.', 'I corrected the dates. All of them.'], met: 'gojo' },
     ],
     mess: [
       '[annoyed] Popcorn. On my floor. I’ll need a moment.', { say: '[annoyed] Is that mud, miss? How… seasonal.', if: 'dirty' }, '[annoyed] Someone moved my pen. I’m not upset. I’m listing suspects.', '[surprised] Please don’t lick the rope. It’s been sorted.',
-      '[happy] Paw prints. A perfect row. I haven’t the heart to mop.', '[annoyed] Glitter is forever, miss. I’ve accepted that. On paper.',
+      '[happy] Paw prints. A perfect row. Rule nineteen: evidence is not to be mopped.', '[annoyed] Glitter is forever, miss. I’ve accepted that. On paper.',
     ],
     kind: [
-      'Row one, seat one. It has a cushion. That’s a safety measure.', '[happy] I punched your ticket twice. A clerical error. Keep it.', '[happy] You may sit with me, miss. It’s allowed. I changed the rule.', 'The muffin is for inspection. She has inspected it. Good.',
+      'Row one, seat one. It has a cushion. That’s a safety measure.', '[happy] I’ve put you down as staff, miss. It’s the only way to give a dog a chair.', '[happy] You may sit with me, miss. It’s allowed. I changed the rule.', 'The muffin is for inspection. She has inspected it. Good.',
       '[happy] I’ve filed you under ‘essential’. It’s a very short list.', 'This cushion was spare. I sewed it last night. Spare.', '[happy] I saved the last muffin. It was going to be lonely.',
     ],
     work: [
@@ -85,7 +85,7 @@ export const RESIDENT_LINES = {
       'Rope wiped. Pens straight. The evening may begin.', '[happy] One star per ticket. Two on yours. The stencil slipped.', 'Forty-one tickets. Forty-one stars. I do sleep, sir. Thursdays.',
     ],
     bye: [
-      { say: 'Goodnight, miss. I’ll do the lights. I always do the lights.', if: 'evening' }, 'Safe home, sir. Text when… no. She can’t. Pity.', 'Until tomorrow, miss. I’ve pencilled you in. In ink.', 'The gate will be here, miss. So will I. That’s certain.',
+      { say: 'Goodnight, miss. I’ll do the lights. I always do the lights.', if: 'evening' }, 'Safe home, sir. The third lamp on your street flickers. I’ve written to it.', 'Until tomorrow, miss. I’ve pencilled you in. In ink.', 'The gate will be here, miss. So will I. That’s certain.',
     ],
     after: [
       '[happy] Two seats, front row. Permanently. I used the good ink.', 'The poster is straight. I check it hourly.', ['He spoke, miss. I wrote down every word.', '[happy] It didn’t take long. I read it often.'],
@@ -105,7 +105,7 @@ export const CHAT = {
 // NOTES: he writes everything down, so what he says at the daily punch is true (systems/ticket.js finds out; tools/test_circus_story.mjs). {…} is filled in. In this order of importance; `news` ones go
 // before the everyday ones.
 export const NOTES = {
-  away: { news: true, lines: ['{days} days, sir. She waited. I have the hours.', '{days} days without you, sir. I kept the seat warm.'] },
+  away: { news: true, lines: ['{days} days, sir. Somebody asked for your seat. He’s been spoken to.', '{days} days without you, sir. I kept the seat warm.'] },
   cup: { news: true, lines: ['[happy] First place. I’d left room for it on the list.', '[happy] A cup, miss. I had already dusted the shelf.'] },
   won: { news: true, lines: ['[happy] You beat {friend}. I’ve filed it under ‘finally’.', '[laugh] {friend} lost to a puppy. I framed the page.'] },
   trick: { news: true, lines: ['[happy] She can do ‘{skill}’ now. I added a column.', '[happy] ‘{skill}’, says my list. Underlined. By me.'] },

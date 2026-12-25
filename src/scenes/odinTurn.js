@@ -9,7 +9,7 @@ const quiet = (p) => { p.catch(() => {}); return p; };   // broken off while nob
 
 export class Turn {
   constructor(life, name) {
-    Object.assign(this, { life, name, room: life.room, fig: life.fig, over: false, with: false, onTap: null, first: true, care: null });
+    Object.assign(this, { life, name, room: life.room, fig: life.fig, over: false, with: false, joined: false, onTap: null, first: true, care: null });
     this.waiting = new Set();
     this.undo = [];
   }
@@ -62,6 +62,7 @@ export class Turn {
   async join(steps) {
     const { brain } = this.room, owner = { odin: true };
     let done = false;
+    this.joined = true;
     brain.setPlan([...steps, { pose: 'idle', ms: 200, call: () => { done = true; } }], owner);
     this.undo.push(() => { if (brain.busyWith(owner)) brain.setPlan([{ pose: 'idle', ms: 600 }]); });
     while (!done && brain.busyWith(owner)) await this.wait(LOOK_MS);

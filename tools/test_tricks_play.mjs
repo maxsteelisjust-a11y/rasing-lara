@@ -16,12 +16,12 @@ const idle = (g) => g.page.waitForFunction(() => !window.__lara.scenes.room().tr
 
 /** Ask with the talk box, as Daddy does. */
 async function ask(g, words) {
-  const talk = g.page.locator('#ring button').filter({ hasText: 'Talk' });
-  for (let k = 0; k < 10; k++) {   // she may be on her way somewhere
-    if (!(await talk.count())) await g.tapRoom(...(await g.ev(() => { const { lara } = window.__lara.scenes.room(), h = lara.headPoint(); return [h.x, h.y + (lara.y - h.y) * 0.4]; })));
-    await g.sleep(700);
-    if (await talk.count()) await talk.first().click({ timeout: 1500 }).catch(() => {});   // the ring closed again meanwhile: once more
-    if (await g.page.waitForSelector('.sheet.open .talk', { timeout: 1500 }).catch(() => null)) break;
+  const bot = robot(g), button = '#ring [data-act="talk"]';
+  for (let k = 0; k < 14; k++) {   // she may be on her way somewhere
+    if (!(await g.page.locator(button).count())) await g.tapRoom(...(await g.ev(() => { const { lara } = window.__lara.scenes.room(), h = lara.headPoint(); return [h.x, h.y + (lara.y - h.y) * 0.4]; })));
+    if (!(await g.page.waitForSelector(button, { timeout: 1500 }).catch(() => null))) continue;
+    await g.sleep(250); await bot.tap(button);   // like a finger: the buttons follow her head, so they never stand quite still
+    if (await g.page.waitForSelector('.sheet.open .talk', { timeout: 2500 }).catch(() => null)) break;
   }
   await g.page.waitForSelector('.sheet.open .talk'); await g.sleep(350);
   if (words) { await g.page.fill('.talk input', words); await g.page.locator('.talk .go').click(); }

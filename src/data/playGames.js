@@ -50,7 +50,7 @@ export const PLAY_GAMES = {
       { id: 'goose', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { actor: 'goose', sprite: 'honk', at: [335, 1180] }, { shout: 'HONK.', sub: '[it was holding the other end]', ms: 1600 }, he('surprised'), { sprite: { actor: 'goose', name: 'waddle' } }, { leave: 'goose', to: [-110, 1200] }],
         last: '[happy] Hee hee. The goose. I would NOT pull that again.' },
       { id: 'himself', steps: [{ actor: 'mahito', sprite: 'idle', at: MAHITO }, { walk: BY_MAHITO }, { lara: 'sniff', ms: 800, line: 'Sniff?' }, { walk: [500, 1090] }, { mime: 'mahito', show: '🧵 ➡️ ❓', ms: 1500 }, he('surprised'), { lara: 'happy', ms: 700, line: 'Found you!' }],
-        last: '[surprised] It’s tied to ME? Who did that? …Don’t look at it.' },
+        last: '[surprised] It’s tied to ME? …Pull it again. Which bit of me moved?' },
     ],
   },
 
@@ -69,7 +69,7 @@ export const PLAY_GAMES = {
     },
     lines: {
       good: ['Yes! The numbers! Look at my numbers!', 'Flawless, darling. I taught you that.', 'Hold it… beautiful. Sell it!', 'They’re weeping at home. I can feel it.'],
-      miss: ['Bzzt! Technical. Technical! Keep smiling!', 'Cut to me. CUT TO ME! Damn it.', '…And we’ll fix that in the edit.'],
+      miss: ['Bzzt! Technical. Technical! Keep smiling!', 'Cut to me. CUT TO ME! …Mic’s off? Then cut the fucking feed!', '…And we’ll fix that in the edit.'],
     },
     last: { 1: '[annoyed] We’ll blame the weather, darling.', 2: 'Decent. For daytime.', 3: '[happy] Record ratings! I’m a genius.' },
   },

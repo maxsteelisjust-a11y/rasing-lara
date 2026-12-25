@@ -4,14 +4,14 @@
 // 8 = quiet, 3 or 4 bubbles. 10 = the finale, up to 6 bubbles. Coins: ECONOMY.stories.
 export const BIG_SCENES = {
   gojo_quiet: {
-    who: 'gojo', hearts: 8, place: 'gojo_academy', title: 'Five minutes', note: 'Gojo sat down for five whole minutes. Lara kept him company. It is a secret.',
+    who: 'gojo', hearts: 8, place: 'gojo_academy', title: 'Five minutes', note: 'Gojo gave the rest of the world a five-minute head start. He and Lara spent it sitting on a bench.',
     steps: [
       { walk: [450, 930] },
       { actor: 'gojo', sprite: 'sit', at: [300, 808] },   // on his own steps
-      { say: 'gojo', lines: ['Being the strongest is great. Ten out of ten.', '[shy] Bit quiet up here, though.'] },
+      { say: 'gojo', lines: ['Being the strongest is great. Ten out of ten.', '[shy] Sometimes I sit down and start telling somebody about my day before I remember how far back I left everybody.'] },
       { walk: [415, 858] },
       { lara: 'settle', ms: 2600, line: '♥' },
-      { say: 'gojo', mood: 'shy', lines: ['…Five minutes. Then I’m cool again.'] },
+      { say: 'gojo', mood: 'shy', lines: ['…Five minutes, kiddo. Anyone asks, I’m giving the rest of the world a head start.'] },
     ],
   },
   gojo_race: {
@@ -31,24 +31,24 @@ export const BIG_SCENES = {
       { sprite: { actor: 'gojo', name: 'celebrate' } },
       { fx: 'confetti', at: 'lara' },
       { lara: 'happy', ms: 700, line: 'Woof!' },
-      { say: 'gojo', mood: 'happy', lines: ['[surprised] Hell, kiddo. You nearly had me.', 'My best student is a puppy. The others will sulk.', '[shy] Same time tomorrow. As equals. Mostly.'] },
+      { say: 'gojo', mood: 'happy', lines: ['[surprised] You nearly had me on the inside while I was waving. Who taught you to do that?', 'Before you answer, I’ve already told everyone it was me.', '[happy] Same time tomorrow. As equals. You can cheat too, if you ever figure out how.'] },
     ],
   },
 
   mahito_perfect: {
-    who: 'mahito', hearts: 8, title: 'Nothing to fix', note: 'Mahito looked for the bit of Lara to fix. There isn’t one. He is very annoyed.',
+    who: 'mahito', hearts: 8, title: 'A lovely lamp', note: 'Mahito was deciding what to turn Lara into. She tilted her head and he lost interest in lamps.',
     steps: [
       { actor: 'mahito', sprite: 'sit', at: [610, 1075] },
       { walk: [485, 1100] },
-      { say: 'mahito', lines: ['I could change you, you know. One little squeeze.', 'I looked for the bit to fix.'] },
+      { say: 'mahito', lines: ['I could change you, you know. One little squeeze.', 'I was going to make you a lamp. Then I thought, no, a little storm cloud. Then a hat that sneezes. I can’t decide.'] },
       { lara: 'tilt', ms: 900, line: '?' },
-      { sprite: { actor: 'mahito', name: 'sulk' } },
-      { say: 'mahito', lines: ['[annoyed] There isn’t one. It’s very irritating.'] },
+      { sprite: { actor: 'mahito', name: 'celebrate' } },
+      { say: 'mahito', lines: ['[happy] Ooh, that tilt! Last time you did that you barked. The time before, you fell over. Hang on, I want to see what you do this time.'] },
       { lara: 'happy', ms: 700 },
     ],
   },
   mahito_hands: {
-    who: 'mahito', hearts: 10, title: 'Just Lara', note: 'Mahito decided not to reshape Lara. Everyone else is clay. She is just Lara.',
+    who: 'mahito', hearts: 10, title: 'Just Lara', note: 'Mahito left Lara just as she was. He likes finding out what happens next.',
     steps: [
       { actor: 'mahito', sprite: 'idle', at: [610, 1075] },
       { walk: [482, 1100] },
@@ -58,11 +58,11 @@ export const BIG_SCENES = {
       { sprite: { actor: 'mahito', name: 'surprised' } },
       { mime: 'mahito', show: '…', ms: 1100 },
       { sprite: { actor: 'mahito', name: 'idle' } },
-      { say: 'mahito', lines: ['I decided not to reshape you.', 'Do you know how rare that is?', '[shy] Everyone else is clay. You’re just… Lara.'] },
+      { say: 'mahito', lines: ['I’ve decided, little one. You can keep that shape.', 'If I made you a lamp, I’d pull the string and you’d light up.', '[happy] I’d know the ending before I even pulled. Where’s the fun in that?'] },
       { walk: [505, 1095] },
       { lara: 'pet', ms: 1000, line: '♥' },
-      { sprite: { actor: 'mahito', name: 'sulk' } },
-      { say: 'mahito', mood: 'annoyed', lines: ['Ugh. Horrible feeling. Come back tomorrow.'] },
+      { sprite: { actor: 'mahito', name: 'surprised' } },
+      { say: 'mahito', mood: 'annoyed', lines: ['[surprised] …Oh. Is that what you’ve been doing? Pulling mine?'] },
     ],
   },
 
@@ -74,9 +74,9 @@ export const BIG_SCENES = {
       { say: 'vox', mood: 'happy', lines: ['And that’s our show! Goodnight, everybody!'] },
       { dim: 0.55 },
       { sprite: { actor: 'vox', name: 'shy' } },
-      { say: 'vox', mood: 'shy', lines: ['They always leave when the lights go off.', '[surprised] You didn’t. Is something wrong with you?'] },
+      { say: 'vox', mood: 'shy', lines: ['When the lights go out, I’m a black rectangle in a dark room. People check their teeth in me on the way out.', '[surprised] You’re still here. What the hell are you watching?'] },
       { lara: 'settle', ms: 1900, line: '♥' },
-      { say: 'vox', mood: 'shy', lines: ['Don’t answer. Stay. Free of charge. I never say that.'] },
+      { say: 'vox', mood: 'shy', lines: ['All right. Stay. Free of charge. If you see a single grey pixel, darling, you’re looking at dust.'] },
       { dim: 0 },
     ],
   },
@@ -90,10 +90,12 @@ export const BIG_SCENES = {
       { fx: 'confetti', at: 'lara' },
       { sprite: { actor: 'vox', name: 'surprised' } },
       { lara: 'happy', ms: 700 },
-      { say: 'vox', mood: 'shy', lines: ['That’s second billing. I’ve never said that out loud.'] },
+      { say: 'vox', mood: 'shy', lines: ['Second billing. I’ve never taken second billing in my life. …I wanted to hear them say your name first.'] },
       { sprite: { actor: 'vox', name: 'glitch' } },
       { fx: 'vox_glitch', at: [475, 890] },
-      { say: 'vox', mood: 'shy', lines: ['Ahem. Bzzt. There’s dust in my circuits.'] },
+      { dim: 0.5 },   // off air
+      { say: 'vox', mood: 'shy', lines: ['[annoyed] Bzzzt. Mic off. Who the FUCK shrank my name? I said second. I didn’t say smaller.'] },
+      { dim: 0 },
     ],
   },
 
@@ -105,7 +107,7 @@ export const BIG_SCENES = {
       { actor: 'pierrot', sprite: 'gift', at: [440, 1040], fx: 'magic_twinkle' },
       { mime: 'pierrot', show: '📦 ✨', ms: 1300 },
       { mime: 'pierrot', show: '🪵 🍪 ☁️', ms: 1900 },
-      { say: 'pierrot', mood: 'happy', lines: [{ text: '*a chewed stick, one crumb, a tuft of fluff* 📦 ♥', words: 'Yours. All of it. I dusted them.' }] },
+      { say: 'pierrot', mood: 'happy', lines: [{ text: '*a chewed stick, one crumb, a tuft of fluff* 📦 ♥', words: 'Yours. All of it. Each one has its date. …The crumb was a Tuesday.' }] },
       { sprite: { actor: 'pierrot', name: 'shy' } },
       { say: 'pierrot', mood: 'shy', lines: [{ text: '*half closes the lid again* 📦 ❓', words: '…Is it too much?' }] },
       { lara: 'sniff', ms: 700 },
@@ -117,7 +119,7 @@ export const BIG_SCENES = {
     ],
   },
   pierrot_words: {
-    who: 'pierrot', hearts: 10, place: 'circus_stage', mark: [360, 620], title: 'Nine days of practice', note: 'Pierrot put his juggling balls down and said a whole sentence. He had practised it for nine days.',
+    who: 'pierrot', hearts: 10, place: 'circus_stage', mark: [360, 620], title: 'Nine days of practice', note: 'Pierrot put his juggling balls down and said a whole sentence. He had practised it for nine days. Then he let her go and play. He counted.',
     steps: [
       { walk: [295, 1090] },
       { actor: 'pierrot', sprite: 'celebrate', at: [440, 1040], fx: 'magic_twinkle' },
@@ -128,7 +130,7 @@ export const BIG_SCENES = {
       { say: 'pierrot', mood: 'shy', lines: [{ text: '*one hand on his heart* ♥', words: 'I am glad it is you.' }] },
       { lara: 'tilt', ms: 700 },
       { wait: 2200 },
-      { say: 'pierrot', mood: 'shy', lines: [{ text: '*shows nine fingers* 9️⃣', words: '…I practised that. For nine days.' }] },
+      { say: 'pierrot', mood: 'shy', lines: [{ text: '*shows nine fingers, then the way outside. Does not let go of the curtain* 9️⃣ 🎭', words: '…I practised that. For nine days. Go and play now, little star. I will count.' }] },
       { sprite: { actor: 'pierrot', name: 'wave' } },
       { lara: 'happy', ms: 800, line: '♥' },
     ],
@@ -139,14 +141,14 @@ export const BIG_SCENES = {
     steps: [
       { walk: [400, 1412] },
       { actor: 'smg4', sprite: 'edit', at: [262, 1400] },
-      { say: 'smg4', mood: 'shy', lines: ['Can I ask you something? Are my videos any good?'] },
+      { say: 'smg4', mood: 'shy', lines: ['Some guy commented this morning, “I keep watching because I remember when he was funny.” …Lara, are my videos any good?'] },
       { lara: 'happy', ms: 1300, line: 'Woof! Woof!' },
       { sprite: { actor: 'smg4', name: 'sit' } },
-      { say: 'smg4', lines: ['You’re a dog. You’d wag at a sock.', '[happy] …Thanks, legend. Best review I ever got.'] },
+      { say: 'smg4', lines: ['You’re a dog. You’d wag at a sock.', '[happy] …I’ll take it. Best review I’ve had all year. I’ve already typed three replies to that prick and they’re getting longer.'] },
     ],
   },
   smg4_movie: {
-    who: 'smg4', hearts: 10, title: 'Lara: The Movie', note: 'SMG4 made a film. Starring Lara, directed by him, ruined by Mario. It is his favourite.',
+    who: 'smg4', hearts: 10, title: 'Lara: The Movie', note: 'SMG4 showed Lara his favourite film. Lara missed the sofa, Mario hit rewind and the sofa made a run for it.',
     steps: [
       { walk: [425, 1360] },
       { actor: 'smg4', sprite: 'wave', at: [262, 1350] },
@@ -156,7 +158,7 @@ export const BIG_SCENES = {
       { dim: 0 },
       { sprite: { actor: 'smg4', name: 'celebrate' } },
       { lara: 'celebrate', ms: 900, line: 'Woof!' },
-      { say: 'smg4', mood: 'happy', lines: ['Starring you. Directed by me. Ruined by Mario.', '[shy] Eleven years of videos. This one’s my favourite.', '[shy] Don’t make me say it twice. It’s not in the script.'] },
+      { say: 'smg4', mood: 'happy', lines: ['There’s your big entrance. You miss the sofa. Mario hits rewind to watch it again and the sofa backs out of the house. That’s why we’re chasing it down the motorway.', '[shy] Eleven years of videos. This one’s my favourite.', '[annoyed] Pause it. How the FUCK is the sofa driving a smaller sofa? I cut that scene.'] },
     ],
   },
 
@@ -166,11 +168,11 @@ export const BIG_SCENES = {
       { actor: 'pomni', sprite: 'sit', at: [190, 1090] },
       { walk: [310, 1100] },
       { lara: 'settle', ms: 900 },
-      { say: 'pomni', mood: 'shy', lines: ['I had a normal life, I think. A desk. Boring.', 'I’d give anything for boring.', '[happy] This is close. You, me, no screaming. Very close.'] },
+      { say: 'pomni', mood: 'shy', lines: ['I had a normal life, I think. A desk. Boring.', 'I’d give anything for boring.', '[happy] This is close. You, me, no screaming. Best evening I’ve had here. If anybody calls it an activity, I’m leaving.'] },
     ],
   },
   pomni_safe: {
-    who: 'pomni', hearts: 10, title: 'Zero panics', note: 'Pomni counted: zero panics today. She feels safe with Lara. Nobody tell the balloon.',
+    who: 'pomni', hearts: 10, title: 'Zero panics', note: 'Zero panics today. Pomni still wants out. She caught herself planning a visit back to see Lara.',
     steps: [
       { walk: [330, 1130] },
       { actor: 'pomni', sprite: 'celebrate', at: [195, 1090] },
@@ -179,16 +181,16 @@ export const BIG_SCENES = {
       { sprite: { actor: 'pomni', name: 'panic' } },
       { mime: 'pomni', show: '💫', ms: 1100 },
       { sprite: { actor: 'pomni', name: 'shy' } },
-      { say: 'pomni', mood: 'shy', lines: ['I still want the exit. Just… not today.'] },
+      { say: 'pomni', mood: 'shy', lines: ['I still want out. Right now, if possible. …I’d come back to visit you, though.'] },
       { walk: [302, 1108] },
       { lara: 'pet', ms: 900, line: '♥' },
       { sprite: { actor: 'pomni', name: 'liked' } },
-      { say: 'pomni', mood: 'happy', lines: ['I feel safe. Don’t tell the balloon.'] },
+      { say: 'pomni', mood: 'happy', lines: ['Wait. Did I just volunteer to come back here? Oh my god. If they put me on the schedule, I’m suing.'] },
     ],
   },
 
   jax_leaning: {
-    who: 'jax', hearts: 8, title: 'One minute', note: 'Lara leaned on Jax. He froze. Nobody was looking, so she got one minute.',
+    who: 'jax', hearts: 8, title: 'One minute', note: 'Lara leaned on Jax. He froze and gave her one minute. His shadow was twice as long when he finally moved.',
     steps: [
       { actor: 'jax', sprite: 'idle', at: [535, 1070] },
       { walk: [430, 1090] },

@@ -3,8 +3,8 @@
 export const PRAISE = {
   perfect: ['Good girl!', 'Best girl!', 'Clever girl!', 'Perfect!', 'Amazing, Lara!', 'So good!'],
   great:   ['Great job!', 'Such a smart pup!', 'Well done!', 'Look at you!'],
-  good:    ['Nice one!', "That's my girl!", 'Good try!', 'Getting there!'],
-  almost:  ['So close!', 'Almost!', "Try again, you've got this!", 'You can do it!'],
+  good:    ['Nice one!', 'That’s my girl!', 'Good try!', 'Getting there!'],
+  almost:  ['So close!', 'Almost!', 'Try again, you’ve got this!', 'You can do it!'],
 };
 
 // Words for a whole game's result (results banner), by the overall rating.

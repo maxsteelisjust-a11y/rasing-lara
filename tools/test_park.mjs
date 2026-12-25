@@ -93,9 +93,8 @@ for (const [id, p] of Object.entries(den.painted)) { const s = HOME_SPOTS[id]; a
 state.place = 'mahito_burrow'; const inside = endToday('string'); state.place = 'park'; const outside = endToday('string');
 assert.ok(inside.steps.every((s, i) => !s.at || !Array.isArray(s.at) || s.at[1] - outside.steps[i].at[1] === PLAY_GAMES.string.here.mahito_burrow.shift[1])); assert.equal(stageOf('mahito'), null, 'he plays wherever he is');
 for (const s of inside.steps) for (const p of [s.at, s.walk].filter(Array.isArray)) assert.ok(p[1] >= den.floor.top && p[1] <= den.floor.bottom && p[0] < den.floor.right, `the string game inside: ${p}`);
-const words = (l) => l.replace(/\[[a-z]+\]\s*/, '').split(/\s+/).filter(Boolean).length;
-for (const l of [...Object.values(CURTAIN).flat(), ...HELLO]) assert.ok(words(l) <= 12, l);
-assert.equal(HELLO[0], 'Like it? It’s yours. I copied it while you slept.');
+for (const l of [...Object.values(CURTAIN).flat(), ...HELLO]) assert.ok(l.length <= 110, `does not fit a small bubble: ${l}`);
+assert.match(HELLO[0], /copied it while you slept/);
 // 8. The loose pieces of the old training spot are gone for good.
 assert.ok(!Object.keys(FURNITURE).some((id) => /^train_|^burrow_/.test(id))); assert.deepEqual(park.slots, {});
 console.log(`Park OK: ${Math.round(walks * 0.4)} walks round the ring and the burrow, ${scenes.length} scenes, the burrow opens at 4 hearts.`);

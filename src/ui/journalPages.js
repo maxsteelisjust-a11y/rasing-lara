@@ -66,7 +66,7 @@ function profilePage(el) {
 }
 
 function skillsPage(el) {
-  el.innerHTML = `<h3>🏅 Skills <span class="hint">trained on the park mat</span></h3>${skillRows()}${trickList()}
+  el.innerHTML = `<h3>🏅 Skills <span class="hint">trained in the ring in the park</span></h3>${skillRows()}${trickList()}
     <div class="scrap"><p class="hint">Training raises each skill to the top of its tier (3, 6, then 10). Winning that skill's Cup at the park stage lifts the
     cap; Track grows with the scents she has followed. Skills open new things: the bakery asks for Sit, the stepping stones for Jump.</p></div>`;
 }

@@ -2,10 +2,11 @@
 // picture behind such a stage. spec = the game's stage.guest: { at: [x, y] of the feet, h (share of the area, standing), rest: usual pose, bubble: [x, y],
 // hit / miss: the picture they answer a hit or a miss with (optional: the circus acts' own mechanics do that themselves) }.
 import { VISITORS } from '../data/visitors.js';
+import { readMs } from '../systems/talks.js';
 import { text } from './feedback.js';
 
 const BUBBLE_W = 0.46;      // speech bubble width, share of the area
-const TALK_MS = 2300;       // how long a line stays
+const TALK_MS = 2300;       // how long a line stays at least
 const POSE_MS = 1300;
 
 /** The square cut out of a room picture that fills the play area; crop = its top edge as a share of the picture's height. */
@@ -60,7 +61,7 @@ export class StageGuest {
       .fillTriangle(tail - 11, h / 2 - 3, tail + 11, h / 2 - 3, tail + Math.sign(this.img.x - x) * 8, h / 2 + 16);
     this.bubble = sc.add.container(x, y, [bg, t]).setDepth(3).setScale(0.5);
     sc.tweens.add({ targets: this.bubble, scale: 1, duration: 180, ease: 'Back.easeOut' });
-    this.quiet = sc.time.delayedCall(TALK_MS, () => this.hush());
+    this.quiet = sc.time.delayedCall(readMs(line, TALK_MS), () => this.hush());
   }
 
   hush() { this.quiet?.remove(); if (this.bubble) this.scene.tweens.killTweensOf(this.bubble); this.bubble?.destroy(); this.bubble = null; }

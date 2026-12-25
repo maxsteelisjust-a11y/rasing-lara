@@ -30,7 +30,7 @@ Playable from start to a long way in:
 - **Friends:** Gojo, Mahito, Vox, Pierrot, Pomni, Jax, SMG4, the Grinch and Max, with hearts, quests, presents and get-togethers.
 - **Cards:** collecting, packs, decks, battles and the Card Cup.
 - **Lara:** tricks, habits, following scents to keepsakes; Odin, the small dog, lives in the house. Sound and music are in.
-- **Waiting to go in (step P2):** new lines for eleven friends, `docs/voices/ready/`.
+- **Lines:** every friend has hellos, chats and goodbyes by hearts and small talks of their own; how new ones go in: `docs/voices/README.md`.
 
 Now: the list on `docs/BOARD.md` is the road to the finished game. All art for it is ready (24 Dec 2026).
 Not built yet: the APK. Parked: egg and growing up, garden. Dropped: meadow and trails.

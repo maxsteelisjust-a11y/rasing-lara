@@ -76,7 +76,7 @@ export const FOLK = {
 export const GUEST_LINES = {
   pierrot: {
     order: ['*mimes the food, a heart, then points only at you*', '*was here before you opened. waves.*'],
-    happy: ['*presses it to his chest, refuses to eat it* ♥', '*bows so low his hat falls off*'],
+    happy: ['*presses it to his chest, refuses to eat it* ♥', '*bows so low he finds a crumb. Keeps it*'],
     wrong: ['*eats it anyway, without blinking, watching you* ♥', '*one single tear. a big bow.*'],
     joke: '*glares at the next customer, smiling very wide* 💢', jokeAt: 'out',
   },
@@ -88,26 +88,26 @@ export const GUEST_LINES = {
   },
   mahito: {
     order: ['Make it this shape, little one. I want it to wobble.', 'Bread is just dough that gave up. Give me one!'],
-    happy: ['Hee hee. You didn’t flinch once. Do it again.', 'It had a nicer shape inside. I looked.'],
+    happy: ['You didn’t flinch once. Neither did the bun. It should have.', 'It had a nicer shape inside. I looked.'],
     wrong: ['Wrong! Ooh, look at your face. What a shape.', 'I asked for one thing and got another. How human.'],
-    joke: '*squishes a bun* It had a better one inside.', jokeAt: 'out',
+    joke: '*squishes a bun* Listen. It’s trying to say “again”.', jokeAt: 'out',
   },
   vox: {
     order: ['Cheapest bun, darling. Flawless. We’re live.', 'Darling, nobody buys bread. They buy the ad.'],
     happy: ['Five screens out of five! You’re welcome, bakery.', 'Now THAT sells. Mention my name.'],
-    wrong: ['Viewers, look at this shit. Tragic. Great ratings.', 'We’ll fix it in the edit. We always do.'],
+    wrong: ['Viewers, one bite could close this place. Shall we find out after the break?', 'We’ll fix it in the edit. We always do.'],
     joke: 'This bite is sponsored by me. Buy me.', jokeAt: 'out',
   },
   pomni: {
     order: ['Um, that one. No! Wait. The simple one. Sorry!', 'Okay. It’s bread. Bread is safe. This one, please.'],
-    happy: ['It’s just normal bread! I could cry! I might!', 'Thank you, Lara. I needed a normal bun.'],
-    wrong: ['Is this a trick? Lara, is this part of it?!', 'Um. That’s okay. I’ve had stranger lunches.'],
+    happy: ['It’s just normal bread! I could cry! I might!', 'It’s exactly what I ordered. I had a whole argument ready.'],
+    wrong: ['Is this a trick? Lara, is this part of it?!', 'That’s not mine. I know because I rehearsed the order in line.'],
     joke: '*checks the door still opens* Okay. Good. Good.', jokeAt: 'in',
   },
   jax: {
     order: ['This one, fluffball. Don’t screw it up. Or do.', 'I’d like to speak to the dog in charge.'],
     happy: ['Huh. Edible. I’m honestly kinda disappointed.', 'Terrible service. Same time tomorrow.'],
-    wrong: ['HA! You idiot. Do that again, that was beautiful.', 'Wow. Wrong. You’re my favourite employee.'],
+    wrong: ['HA! You idiot. I’m getting in the other line to complain about you.', 'Wow. Wrong. You’re my favourite employee.'],
     joke: '*swaps the salt and sugar labels* I saw nothing.', jokeAt: 'out',
   },
   smg4: {

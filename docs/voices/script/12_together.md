@@ -8,22 +8,22 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(🔒 what Daddy must do: Shh… creep closer. Tap each moon softly 🌙)_
 - _(Pomni: surprised)_
 - `TOG001` **Pomni:** Eep! Oh god, you made zero sound. Zero!
-- `TOG002` **Pomni:** [shy] Um… sorry. I’m Pomni. Bad with tents, crowds, people, hellos.
+- `TOG002` **Pomni:** [annoyed] I’m Pomni. I’m hiding behind a bush because I wanted five minutes without somebody jumping out at me.
 - `TOG003` **Pomni:** Pierrot mimed you’d come. For an hour. Are you… Lara?
 - _(Lara: happy, “Woof!”)_
 - _(Pomni: wave)_
-- `TOG004` **Pomni:** [happy] You are! Oh, that's… that's actually really nice.
+- `TOG004` **Pomni:** [happy] Oh my god. He mimed “puppy” and it’s actually a puppy. I was expecting a man in a dog suit who’d make me solve a riddle.
 - _(Jax appears: prank)_
 - `TOG005` **Jax:** Aww. A bush, a dog and a nervous wreck. Adorable.
-- `TOG006` **Jax:** Relax, Pomni. Puppies love me. Most of them. One did.
+- `TOG006` **Jax:** Guy in the dog suit’s on the roof, by the way. He wants his turn.
 - _(Pomni: panic)_
 - `TOG007` **Pomni:** JAX! What’s on the roof? What the hell did you do?!
 - _(Jax: jarswap)_
-- `TOG008` **Jax:** Nothing. Probably. I’m Jax, fluffball. Don’t get used to me.
-- `TOG009` **Jax:** [happy] Fine. You’re okay. For a dog.
+- `TOG008` **Jax:** Just the suit. Guy’s still looking for it. I’m Jax.
+- `TOG009` **Jax:** [happy] Hey, fluffball. Wanna make a quick buck? Help me rent it back to him.
 - _(Pomni: bow)_
-- `TOG010` **Pomni:** Come to the stage sometime? I’ll be here. Probably. Definitely.
-- `TOG011` **Pomni:** Thank you for staying, Lara.
+- `TOG010` **Pomni:** Come by the stage this evening, Lara. I could use that nose. I’m looking for a way out and I’m down to sniffing walls.
+- `TOG011` **Pomni:** And if he tells you he knows a shortcut, bite the map.
 
 ## The friends and each other (five little scenes, from day 7, 4 hearts each)
 
@@ -36,8 +36,8 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(🔒 what Daddy must do: Watch Mahito! Tap the paw prints 🐾)_
 - _(Lara: look, “👀”)_
 - _(Mahito: surprised)_
-- `TOG014` **Mahito:** [surprised] He’s watching me? Nobody ever looks that long.
-- `TOG015` **Gojo:** You weren’t supposed to hear that.
+- `TOG014` **Mahito:** [surprised] Both eyes? Would you like a couple more?
+- `TOG015` **Gojo:** Two’s plenty. How’d you hear us? I was whispering very loudly.
 - _(Mahito: idle)_
 - `TOG016` **Mahito:** I’m standing next to you.
 - _(Mahito: gift)_
@@ -69,39 +69,39 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `TOG025` **Gojo:** [happy] She knocks.
 - _(Lara: settle, “♥”)_
 - _(Gojo: idle)_
-- `TOG026` **Gojo:** One hair on her, stitches.
+- `TOG026` **Gojo:** Stitches. Not her. Ever.
 - _(Mahito: sulk)_
-- `TOG027` **Mahito:** I looked. There’s nothing to fix. I checked twice. It was awful.
+- `TOG027` **Mahito:** I’m leaving her alone. She’s about to do something and I haven’t the faintest idea what.
 - _(Gojo: surprised)_
 - `TOG028` **Gojo:** [surprised] …First sensible thing you’ve ever said.
 - _(Mahito: disliked)_
 - `TOG029` **Mahito:** [annoyed] How disgusting. We agree.
 - _(Gojo: idle)_
-- `TOG030` **Gojo:** Tell anyone and I’ll deny you exist.
+- `TOG030` **Gojo:** Don’t get used to it. I still deny you exist.
 - _(Mahito: wave)_
 - `TOG031` **Mahito:** [happy] Hee hee. Which one of me?
 - _(Lara: happy, “Woof!”)_
-- `TOG032` **Diary:** Gojo and Mahito agreed about something. It was Lara. They will both deny it.
+- `TOG032` **Diary:** Gojo and Mahito agreed about something. It was Lara. It won’t happen again.
 
 ### Two directors _(hours: [12,16] · place: park)_
 - _(SMG4 appears: film)_
 - _(Vox appears: talk)_
-- `TOG033` **SMG4:** Okay, Lara. Walk in, look left, be brave.
-- `TOG034` **Vox:** Look right, darling. At me.
+- `TOG033` **SMG4:** Lara, walk in, look left. One clean take before somebody tries to sell us something.
+- `TOG034` **Vox:** Look right, darling. That’s where the money is.
 - `TOG035` **SMG4:** Left.
 - `TOG036` **Vox:** Right.
 - _(Lara: tilt, “?”)_
 - _(Lara: settle, “Hmpf.”)_
 - _(SMG4: celebrate)_
-- `TOG037` **SMG4:** [happy] She’s improvising. I love it.
+- `TOG037` **SMG4:** [happy] Perfect. She’s sat down on the sponsor’s logo. Keep rolling.
 - _(Vox: annoyed)_
-- `TOG038` **Vox:** [annoyed] She’s on strike. I’ve seen this before. It was ugly.
+- `TOG038` **Vox:** [annoyed] She’s on strike. Stop filming before the extras learn how.
 - _(Vox: talk)_
 - _(SMG4: film)_
 - `TOG039` **Vox:** Who’s the star here?
 - `TOG040` **SMG4:** The dog!
 - _(Vox: idle)_
-- `TOG041` **Vox:** Wrong. But go on.
+- `TOG041` **Vox:** Wrong. But I’ll buy the footage.
 - _(duck appears)_
 - _(Lara: startled, “!”)_
 - _(🔒 what Daddy must do: A duck! Tap to bark 🐾)_
@@ -110,28 +110,28 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(SMG4: filmLow)_
 - `TOG042` **SMG4:** …Did we get that?
 - _(Vox: talk)_
-- `TOG043` **Vox:** [happy] My show got it. Live.
+- `TOG043` **Vox:** [happy] Every second, live and exclusive. Shall we discuss your budget?
 - _(SMG4: idle)_
-- `TOG044` **SMG4:** Your camera’s pointing at you.
+- `TOG044` **SMG4:** Mate. You’ve just broadcast a close-up of yourself watching a duck.
 - _(Vox: annoyed)_
-- `TOG045` **Vox:** [annoyed] Shit.
+- `TOG045` **Vox:** [annoyed] …Kill the mic. Fuck.
 - _(SMG4: wave)_
 - `TOG046` **SMG4:** Noodles?
 - _(Vox: liked)_
 - `TOG047` **Vox:** [happy] God, yes. You’re paying.
 - _(Lara: happy, “Woof!”)_
 - _(SMG4 leaves)_
-- `TOG048` **Diary:** Vox and SMG4 both directed Lara at once. She left with a duck. Best scene of the day.
+- `TOG048` **Diary:** Vox and SMG4 fought over who got Lara’s best take. Lara barked at a duck. Vox filmed himself watching.
 
 ### The perfect prank _(hours: [8,12] · place: park)_
 - _(bowl appears)_
 - _(Mahito appears: idle)_
 - _(Jax appears: prank)_
 - _(Lara: look, “?”)_
-- `TOG049` **Jax:** [happy] Bowl’s up. He walks under, splash. Genius.
+- `TOG049` **Jax:** [happy] Bowl’s up. He walks under, splash. Fluffball, if he asks, you wanted a drink.
 - `TOG050` **Mahito:** [happy] I improved the water.
 - _(Jax: idle)_
-- `TOG051` **Jax:** How?
+- `TOG051` **Jax:** Improved how? I’m standing under it.
 - `TOG052` **Mahito:** It’s shy now.
 - _(Gojo appears: idle)_
 - `TOG053` **Gojo:** Morning. Is it raining? Couldn’t tell.
@@ -151,7 +151,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(🔒 what Daddy must do: Gojo’s shoes are very clean… Tap the paw prints 🐾)_
 - _(Lara: paw, “Pat.”)_
 - _(Gojo: surprised)_
-- `TOG058` **Gojo:** [surprised] …Damn it, kiddo.
+- `TOG058` **Gojo:** [surprised] …On the white part. You waited till I looked at the hat. Ten for timing. Zero for being on my shoe.
 - _(Lara: happy, “Woof!”)_
 - _(Pomni leaves)_
 - _(Mahito leaves)_
@@ -176,10 +176,10 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(“CLAP! CLAP! CLAP!” [huge applause, behind the curtain])_
 - _(Pierrot: surprised)_
 - _(Vox: annoyed)_
-- `TOG062` **Vox:** [annoyed] He didn’t do anything!
+- `TOG062` **Vox:** [annoyed] I gave you an hour. He bent over. He didn’t do a fucking thing!
 - `TOG063` **Jax:** *behind the curtain* Yeah. Best bit.
 - _(Vox: shy)_
-- `TOG064` **Vox:** [shy] Teach me.
+- `TOG064` **Vox:** [shy] Teach me that bow. I’ll double whatever they’re paying you.
 - _(Pierrot: wave)_
 - `TOG065` **Pierrot:** *one bow. Small. From the heart* 🙇
 - _(Vox: surprised)_
@@ -188,7 +188,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Pierrot: idle)_
 - `TOG067` **Pierrot:** *wobbles his hand: so-so* 🫱
 - _(Vox: annoyed)_
-- `TOG068` **Vox:** You’re a cruel man. Same time tomorrow?
+- `TOG068` **Vox:** You’re a cruel man. How much for an exclusive tomorrow?
 - _(Pierrot: celebrate)_
 - `TOG069` **Pierrot:** *closes the curtain on him* 🎭
 - _(Vox leaves)_
@@ -213,7 +213,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(The Grinch: talk)_
 - `TOG076` **The Grinch:** I told a choir they were flat. During the solo.
 - _(Jax: prank)_
-- `TOG077` **Jax:** I put Pomni’s name on a list. There’s no list.
+- `TOG077` **Jax:** I told Pomni she was third on the list. She’s spent all week trying to get ahead of two people I made up.
 - `TOG078` **The Grinch:** I returned a gift. Unopened. With notes.
 - _(Jax: surprised)_
 - `TOG079` **Jax:** …Damn. That’s cold.
@@ -223,7 +223,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Max: talk)_
 - _(“CRUNCH.” [slowly, looking right at him])_
 - _(The Grinch: annoyed)_
-- `TOG081` **Jax:** [surprised] Holy shit. He didn’t even blink.
+- `TOG081` **Jax:** [surprised] Holy *HONK*. Look at him. Didn’t even blink.
 - _(The Grinch: sulk)_
 - `TOG082` **The Grinch:** That was my supper.
 - _(🔒 what Daddy must do: Who wins? Tap to bark for Max 🐾)_
@@ -236,7 +236,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Max holds up: biscuit)_
 - _(Lara: happy, “Crunch! ♥”)_
 - _(Jax: sulk)_
-- `TOG086` **Jax:** [annoyed] Oh, come on. He ruined it.
+- `TOG086` **Jax:** [annoyed] Aw, come on. You had it won and you went and shared.
 - _(Lara: happy)_
 - _(Jax leaves)_
 - `TOG087` **Diary:** Jax and the Grinch found out who is the meanest of all. It was Max. Then he gave Lara half his biscuit.
@@ -247,24 +247,24 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: look)_
 - _(popcorn appears)_
 - `TOG088` **SMG4:** Okay, quiet on set. World premiere. No pressure.
-- `TOG089` **SMG4:** Mario ate the tickets. All of them. Just sit.
-- `TOG090` **Jax:** Popcorn’s mine, fluffball. …Fine. You get the ones I drop.
-- `TOG091` **Vox:** Good evening! Before the film: me. Forty minutes of me, darling.
+- `TOG089` **SMG4:** Ignore the seat numbers. I printed one ticket per seat and somehow you’re all in B fucking twelve.
+- `TOG090` **Jax:** Anybody in B twelve? I sold that seat eleven times. Scoot.
+- `TOG091` **Vox:** Good evening. I’ve purchased the first forty minutes of this picture. You’re looking at them.
 - _(only (if: vox))_
-- `TOG092` **SMG4:** Vox. Get out of my opening credits.
+- `TOG092` **SMG4:** Vox, I’ve cut you down to the bit where you take a breath. Enjoy your two frames.
 - _(on the screen: “Lara: The Movie”, A film by SMG4)_
 - _(on the screen: “Lara: The Movie”, Found on a tape with no name)_
 - _(on the screen: “Act one”, Lara has breakfast)_
-- `TOG093` **Gojo:** When do I come in? I’m the twist, right? Tell me.
-- `TOG094` **Pomni:** Um, is it scary? The music sounds like somebody trips soon.
+- `TOG093` **Gojo:** That breakfast scene took six takes. I know because I ate the first five.
+- `TOG094` **Pomni:** Why’s the music gone nervous? It’s BREAKFAST. What happens at breakfast?
 - _(on the screen: “Act two”, Lara takes a nap. Uncut.)_
 - `TOG095` **Jax:** Boo. Where’s the explosion? I was promised a damn explosion.
 - `TOG096` **Mahito:** Look how loud her soul snores. Best bit so far.
 - _(on the screen: “The end”, Starring: Lara. Also Lara.)_
 - _(Lara: happy, “Woof!”)_
 - `TOG097` **Pierrot:** *cries into a very long handkerchief, asks for it again* 😭 🔁
-- `TOG098` **Vox:** I laughed, I wept, I checked my reflection. Splendid, darling.
-- `TOG099` **SMG4:** [shy] Nobody left early. That’s a first. Thanks, legend.
+- `TOG098` **Vox:** That bark at the end, darling. I’ll buy it. I want people to hear it every time they turn on a set.
+- `TOG099` **SMG4:** [surprised] That bark. That’s the ending. Damn it, I’ve already shown you the ending. Everybody sit down again.
 
 ### Movie night, later (1)
 - _(Lara: look)_
@@ -272,29 +272,29 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `TOG100` **SMG4:** The sequel. Same dog. Bigger budget. Eleven coins.
 - `TOG101` **Mahito:** I know how it ends. Everybody changes. I brought clay.
 - _(on the screen: “Lara: The Movie 2”, Now with a second ball)_
-- `TOG102` **Vox:** I have the lead this time. The dog plays my hat.
+- `TOG102` **Vox:** See that second ball? I own the first one. They’ve had to recast.
 - _(only (if: smg4))_
 - `TOG103` **Gojo:** I did my own stunts. SMG4 cut them. All four hours.
 - _(only (unless: smg4))_
 - `TOG104` **Gojo:** Good film. Needs me. Everything needs me, kiddo.
-- `TOG105` **Pomni:** Is it okay if I watch through my fingers? And behind you?
+- `TOG105` **Pomni:** Why’s there a second ball? What happened to the first one? Is the first one okay?
 - _(on the screen: “The end”, The ball did its own stunts)_
 - _(Lara: happy, “Woof!”)_
-- `TOG106` **Jax:** I swapped the last reel with my own. You’re welcome. Two stars.
+- `TOG106` **Jax:** I put a scratch on the last reel. That ball’s gonna do its own stunts till Thursday.
 - `TOG107` **Pierrot:** *holds up a ten, thinks, draws an eleven* ⭐
 
 ### Movie night, later (2)
 - _(Lara: look)_
 - _(popcorn appears)_
-- `TOG108` **SMG4:** Director’s cut. I put every nap back in. It’s art.
+- `TOG108` **SMG4:** Director’s cut. I put every nap back in. Somebody said the first one needed more action so I slowed them down.
 - `TOG109` **Jax:** Who ate my popcorn? Fluffball. Your whole damn face is popcorn.
 - _(on the screen: “Lara: The Director’s Cut”, Four hours. Mostly naps.)_
 - `TOG110` **Vox:** A word from our sponsor: me. Every four minutes, darling.
-- `TOG111` **Gojo:** Wake me at my scene. …What do you mean, no scene?
+- `TOG111` **Gojo:** Wake me up when I come on. If I don’t, wake me up anyway. I want to complain.
 - `TOG112` **Mahito:** I stitched our blankets together. Nobody leaves early. Hee hee.
 - _(on the screen: “The end”, No, really. Go to bed.)_
 - _(Lara: happy, “Woof!”)_
-- `TOG113` **Pomni:** Nobody screamed. Not even me. That was, um, really nice.
+- `TOG113` **Pomni:** Four hours. I sat through four hours of a dog sleeping, and somebody’s sewn my blanket to the one next to it. Who’s got scissors?
 - `TOG114` **Pierrot:** *asleep sitting up, still clapping* 👏 💤
 
 ### Picnic, the first time
@@ -302,12 +302,12 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `TOG115` **Gojo:** I brought lunch. I mean I arrived. You’re all welcome.
 - `TOG116` **Pomni:** I made sandwiches! They’re, um, mostly bread. The rest fell off.
 - _(only (if: pomni))_
-- `TOG117` **Jax:** Try mine, Pomni. It’s air. I made it myself.
+- `TOG117` **Jax:** Hey, Pomni. Found the middle of your sandwich. I’m keeping it.
 - _(only (unless: pomni))_
 - `TOG118` **Jax:** I brought sugar. It’s salt. Don’t tell anyone, fluffball.
 - `TOG119` **Vox:** A picnic. On the ground. Where the ground lives. Charming.
 - `TOG120` **Mahito:** The ants are holding hands now. I helped. One long ant.
-- `TOG121` **SMG4:** Mario did the catering. So. There is no catering.
+- `TOG121` **SMG4:** I set up a camera inside a sandwich for a shot of Lara taking a bite. Nobody touch the one with the red light.
 - _(only (if: gojo))_
 - `TOG122` **Pierrot:** *slides in between Lara and Gojo, one inch at a time* 🌹
 - _(only (if: pierrot))_
@@ -319,15 +319,15 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(🔒 what Daddy must do: The goose wants lunch! Tap to bark)_
 - _(goose leaves)_
 - _(Lara: happy, “Woof!”)_
-- `TOG125` **Jax:** Hell yeah, fluffball. Bodyguard of the ham.
-- `TOG126` **SMG4:** Tell me somebody filmed that. …Nobody filmed that.
+- `TOG125` **Jax:** Nice work, fluffball. While you were chasing the goose I had your lunch.
+- `TOG126` **SMG4:** A dog sees off a goose and I’ve got twelve minutes of the inside of a fucking tomato.
 - `TOG127` **Mahito:** Its soul went honk. All the way home. Good girl, little one.
 
 ### Picnic, later (1)
 - _(Lara: happy)_
-- `TOG128` **Gojo:** Nobody touches my pudding. It’s behind infinity.
+- `TOG128` **Gojo:** See this pudding? I’ve had Infinity up since I sat down. Nobody’s getting a spoon in there.
 - _(only (if: gojo))_
-- `TOG129` **Jax:** Pudding’s gone. Infinity tastes like vanilla, by the way.
+- `TOG129` **Jax:** Cute trick. You’ve been protecting an empty bowl for twenty minutes. Vanilla, right?
 - _(only (unless: gojo))_
 - `TOG130` **Jax:** Somebody’s lunch said “do not eat”. Great lunch.
 - `TOG131` **Pomni:** No goose today. I checked every bush. Okay, five times.
@@ -342,221 +342,293 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(goose appears: waddle)_
 - _(“honk?” Politely)_
 - `TOG136` **Pomni:** The goose is back. It’s being polite. Why is it polite?!
-- `TOG137` **Jax:** I invited it. Best guest here. Bites less than most.
-- `TOG138` **Gojo:** Truce, goose. …It bit me. Through infinity. I respect that.
-- `TOG139` **Vox:** It’s standing on my good side. Damn poultry.
-- `TOG140` **SMG4:** That goose has better ratings than my last three videos.
+- `TOG137` **Jax:** I invited the goose. Told it the only way to get a sandwich was to ask nicely. Let’s see how long that lasts.
+- `TOG138` **Gojo:** That goose just bit its own reflection in my shoe. Finally, somebody here willing to fight an equal.
+- `TOG139` **Vox:** That goose keeps stepping in front of me. Find out who represents it. I want them both on my payroll.
+- `TOG140` **SMG4:** That goose just turned down an interview. It’s got a better agent than I have.
 - `TOG141` **Mahito:** We should keep it. I’ll sew it a little hat.
 - `TOG142` **Pierrot:** *shares his sandwich with the goose, regrets it at once* 🥪
 - _(goose: pay)_
 - _(Lara: happy, “Woof!”)_
 - _(goose leaves)_
 
+### A few words while everybody sits down (one each time, only when both are there)
+
+- `TOG143` **Vox:** My dear, that off-switch remark tested beautifully.
+- `TOG144` **Pomni:** Did you try pressing it?
+- `TOG145` **Vox:** We’re putting it on a mug.
+- `TOG146` **Pomni:** I’d rather have the switch.
+
+- `TOG147` **Vox:** You get thirty seconds. No encores.
+- `TOG148` **Pierrot:** *bows, points to Vox for the applause* 🙇 👏
+- `TOG149` **Vox:** …They’re still clapping. You manipulative little genius.
+
+- `TOG150` **SMG4:** Found something you missed on your list.
+- `TOG151` **Pomni:** If it’s the floor disappearing, turn it over.
+- `TOG152` **SMG4:** The list?
+- `TOG153` **Pomni:** The floor. It’s on the other side.
+
+- `TOG154` **SMG4:** Did you replace my script with a pizza menu?
+- `TOG155` **Jax:** You read all the way to “extra cheese” before you noticed.
+- `TOG156` **SMG4:** It said “Cut into eight”. I thought it was a direction.
+
 ## A few words between friends on a walk (small bubbles; only while both are there)
 
-- `TOG143` **Gojo:** I’m watching you, stitches.
-- `TOG144` **Mahito:** Hee hee. Which one of me?
+- `TOG157` **Gojo:** I’m watching you, stitches.
+- `TOG158` **Mahito:** Hee hee. Which one of me?
 
-- `TOG145` **Vox:** You’re standing in my light.
-- `TOG146` **Gojo:** I am the light. Common mistake.
+- `TOG159` **Vox:** You’re standing in my light.
+- `TOG160` **Gojo:** I am the light. Common mistake.
 
-- `TOG147` **SMG4:** Gojo. You’re in the shot. Again.
-- `TOG148` **Gojo:** You’re welcome, director.
+- `TOG161` **SMG4:** Gojo. You’re in the shot. Again.
+- `TOG162` **Gojo:** Wait till you see the aerial shots. I’m waving up there too.
 
-- `TOG149` **Vox:** My show has the bigger screen.
-- `TOG150` **SMG4:** Yeah. It’s your face, mate.
+- `TOG163` **Vox:** My show has the bigger screen.
+- `TOG164` **SMG4:** Yeah. It’s your face, mate.
 
-- `TOG151` **SMG4:** And… action!
-- `TOG152` **Pierrot:** *bows at once, very low* 🎩
+- `TOG165` **SMG4:** And… action!
+- `TOG166` **Pierrot:** *bows at once, very low* 🎩
 
-- `TOG153` **Mahito:** Your camera eats little pictures of people.
-- `TOG154` **SMG4:** That’s… actually what it does. Huh.
+- `TOG167` **Mahito:** Your camera eats little pictures of people.
+- `TOG168` **SMG4:** Yeah. And if you give it teeth I’m sending you the repair bill.
 
-- `TOG155` **Mahito:** And who holds your strings?
-- `TOG156` **Pierrot:** *wiggles ten free fingers* 🖐️
+- `TOG169` **Mahito:** And who holds your strings?
+- `TOG170` **Pierrot:** *wiggles ten free fingers* 🖐️
 
-- `TOG157` **Pomni:** Jax, did you move my left shoe?
-- `TOG158` **Jax:** Heh. Ask the geese.
+- `TOG171` **Pomni:** Jax, did you move my left shoe?
+- `TOG172` **Jax:** Nah. Moved all the right ones. Yours is the only shoe in the right place.
 
-- `TOG159` **Jax:** You look lost, jester. Suits you.
-- `TOG160` **Pomni:** I’m with you. That’s worse.
+- `TOG173` **Jax:** You look lost, jester. Suits you.
+- `TOG174` **Pomni:** I’m with you. That’s worse.
 
-- `TOG161` **Jax:** The jam and glue thing. Tomorrow?
-- `TOG162` **Mahito:** Hee hee. I already did it.
+- `TOG175` **Jax:** The jam and glue thing. Tomorrow?
+- `TOG176` **Mahito:** Hee hee. I already did it.
 
-- `TOG163` **Mahito:** You’re trembling. So musical!
-- `TOG164` **Pomni:** Um. I’ll go stand over there.
+- `TOG177` **Mahito:** You’re trembling. So musical!
+- `TOG178` **Pomni:** Great. I’ll be listening to the rest of the concert from over there.
 
-- `TOG165` **Jax:** Nice blindfold. Bump into much?
-- `TOG166` **Gojo:** Only greatness, long-ears.
+- `TOG179` **Jax:** Nice blindfold. Bump into much?
+- `TOG180` **Gojo:** Only greatness, long-ears.
 
-- `TOG167` **Gojo:** Quiet one! Applause for my entrance?
-- `TOG168` **Pierrot:** *claps twice, politely* 👏
+- `TOG181` **Gojo:** Quiet one! Applause for my entrance?
+- `TOG182` **Pierrot:** *claps twice, politely* 👏
 
-- `TOG169` **The Grinch:** Stop wagging, Max. They’ll think we’re happy.
-- `TOG170` **Max:** Woof! [wag]
+- `TOG183` **The Grinch:** Stop wagging, Max. They’ll think we’re happy.
+- `TOG184` **Max:** Woof! [wag]
 
-- `TOG171` **The Grinch:** Finally. Somebody who shuts up.
-- `TOG172` **Pierrot:** *nods, one finger on his lips* 🤫
+- `TOG185` **The Grinch:** Finally. Somebody who shuts up.
+- `TOG186` **Pierrot:** *nods, one finger on his lips* 🤫
 
-- `TOG173` **Gojo:** Whatever you’re making, unmake it.
-- `TOG174` **Mahito:** It’s a sandwich.
-- `TOG175` **Gojo:** It’s looking at me.
+- `TOG187` **Gojo:** Whatever you’re making, unmake it.
+- `TOG188` **Mahito:** It’s a sandwich.
+- `TOG189` **Gojo:** It’s looking at me.
 
-- `TOG176` **Mahito:** Can I touch your face? For science.
-- `TOG177` **Gojo:** You can touch the air near it.
+- `TOG190` **Mahito:** May I touch your face? Just to see where you start.
+- `TOG191` **Gojo:** Sure. Start whenever. I’ll let you know when you’ve started.
 
-- `TOG178` **Mahito:** You sleep with that blindfold on?
-- `TOG179` **Gojo:** You sleep? That’s worse.
+- `TOG192` **Mahito:** You sleep with that blindfold on?
+- `TOG193` **Gojo:** You sleep? That’s worse.
 
-- `TOG180` **Gojo:** Stitches. Hands where I can’t be bothered to see them.
-- `TOG181` **Mahito:** Which hands? I’ve several.
+- `TOG194` **Gojo:** Stitches. Both hands where I can see them.
+- `TOG195` **Mahito:** Which hands? I’ve several.
 
-- `TOG182` **Mahito:** I made a little you. It talks less.
-- `TOG183` **Gojo:** Then it’s a terrible likeness.
+- `TOG196` **Mahito:** I made a little you. It talks less.
+- `TOG197` **Gojo:** Then it’s a terrible likeness.
 
-- `TOG184` **Gojo:** What’s your deal, telly?
-- `TOG185` **Vox:** Ratings, darling. What’s yours?
-- `TOG186` **Gojo:** Being fucking gorgeous.
+- `TOG198` **Mahito:** How close did I get that time?
+- `TOG199` **Gojo:** To me? Nowhere near.
+- `TOG200` **Mahito:** To the puppy.
+- `TOG201` **Gojo:** I know what you meant.
 
-- `TOG187` **Vox:** Nobody can even see your eyes.
-- `TOG188` **Gojo:** The insurance won’t cover it.
+- `TOG202` **Gojo:** What’s your deal, telly?
+- `TOG203` **Vox:** Ratings, darling. What’s yours?
+- `TOG204` **Gojo:** Being gorgeous enough to save yours.
 
-- `TOG189` **Vox:** Guest spot. Tonight. Don’t upstage me.
-- `TOG190` **Gojo:** I’d have to stay home for that.
+- `TOG205` **Vox:** Nobody can even see your eyes.
+- `TOG206` **Gojo:** The insurance won’t cover it.
 
-- `TOG191` **Gojo:** Do you get the football?
-- `TOG192` **Vox:** I am prime-time entertainment!
-- `TOG193` **Gojo:** So that’s a no.
+- `TOG207` **Vox:** Guest spot. Tonight. Don’t upstage me.
+- `TOG208` **Gojo:** I’d have to stay home for that.
 
-- `TOG194` **SMG4:** Can you be in the background, maybe?
-- `TOG195` **Gojo:** I don’t have a background setting.
+- `TOG209` **Gojo:** Do you get the football?
+- `TOG210` **Vox:** I am prime-time entertainment!
+- `TOG211` **Gojo:** So that’s a no.
 
-- `TOG196` **SMG4:** My whole stunt budget is four coins.
-- `TOG197` **Gojo:** I’ll do it for three and a cake.
+- `TOG212` **Vox:** Would you care to explain why my audience is waving at a window?
+- `TOG213` **Gojo:** Hi.
+- `TOG214` **Vox:** That’s the forty-third floor.
+- `TOG215` **Gojo:** I know. You missed a spot.
 
-- `TOG198` **Gojo:** Cast me as the hero.
-- `TOG199` **SMG4:** I’ve cast you as a tree.
-- `TOG200` **Gojo:** The strongest tree.
+- `TOG216` **SMG4:** Can you be in the background, maybe?
+- `TOG217` **Gojo:** I don’t have a background setting.
 
-- `TOG201` **Pierrot:** *builds an invisible wall, very politely* 🧱
-- `TOG202` **Gojo:** Hey. That’s my thing.
+- `TOG218` **SMG4:** My whole stunt budget is four coins.
+- `TOG219` **Gojo:** I’ll do it for three and a cake.
 
-- `TOG203` **Gojo:** She likes me best. Nod if you agree.
-- `TOG204` **Pierrot:** *shakes his head until his bells ring* 🔔
+- `TOG220` **Gojo:** Cast me as the hero.
+- `TOG221` **SMG4:** I’ve cast you as a tree.
+- `TOG222` **Gojo:** The strongest tree.
 
-- `TOG205` **Gojo:** You’re a good listener, quiet one.
-- `TOG206` **Pierrot:** *has been asleep standing up* 💤
+- `TOG223` **SMG4:** How are you in the establishing shot? It’s a map.
+- `TOG224` **Gojo:** See that little dot?
+- `TOG225` **SMG4:** Yeah.
+- `TOG226` **Gojo:** Zoom in. I’m waving.
 
-- `TOG207` **Jax:** There’s something on your face.
-- `TOG208` **Gojo:** Yeah. Perfection.
-- `TOG209` **Jax:** I hate that I walked into that.
+- `TOG227` **Pierrot:** *builds an invisible wall, very politely* 🧱
+- `TOG228` **Gojo:** Hey. That’s my thing.
 
-- `TOG210` **Jax:** Bet I can prank you.
-- `TOG211` **Gojo:** Bet you can’t reach me.
-- `TOG212` **Jax:** …Shit.
+- `TOG229` **Gojo:** She likes me best. Nod if you agree.
+- `TOG230` **Pierrot:** *shakes his head until his bells ring* 🔔
 
-- `TOG213` **Vox:** Nine million viewers last night, darling.
-- `TOG214` **SMG4:** I had nine. One was Mario.
+- `TOG231` **Gojo:** You’re a good listener, quiet one.
+- `TOG232` **Pierrot:** *has been asleep standing up* 💤
 
-- `TOG215` **SMG4:** Your show’s just you, talking.
-- `TOG216` **Vox:** And yet it never disappoints.
+- `TOG233` **Jax:** There’s something on your face.
+- `TOG234` **Gojo:** Yeah. Perfection.
+- `TOG235` **Jax:** I hate that I walked into that.
 
-- `TOG217` **Vox:** Who does your lighting? Fire him.
-- `TOG218` **SMG4:** It’s the sun.
-- `TOG219` **Vox:** Fire it.
+- `TOG236` **Jax:** Bet I can prank you.
+- `TOG237` **Gojo:** Bet you can’t reach me.
+- `TOG238` **Jax:** Don’t have to. Listen. *HONK*. Gets right through, huh? *HONK*.
 
-- `TOG220` **SMG4:** Do you have an off switch?
-- `TOG221` **Vox:** Do you have a career?
-- `TOG222` **SMG4:** Okay. Ow.
+- `TOG239` **Gojo:** You’re late.
+- `TOG240` **Jax:** You got here two seconds ago.
+- `TOG241` **Gojo:** I put your bucket back over the door marked “Jax”.
+- `TOG242` **Jax:** Good. Swapped the signs before you got here.
 
-- `TOG223` **Vox:** You’re hiding something.
-- `TOG224` **Mahito:** Several someones. Hee hee.
-- `TOG225` **Vox:** …We’ll cut that.
+- `TOG243` **Jax:** Bet you can’t tell what I’m holding behind my back.
+- `TOG244` **Gojo:** My wallet. Keep it.
+- `TOG245` **Jax:** It’s empty.
+- `TOG246` **Gojo:** You bought the class dessert. Such a generous boy.
 
-- `TOG226` **Mahito:** What’s behind the glass?
-- `TOG227` **Vox:** Talent.
-- `TOG228` **Mahito:** It rattles.
+- `TOG247` **Vox:** Nine million viewers last night, darling.
+- `TOG248` **SMG4:** Nine million people and you’re here asking what the dog thought.
 
-- `TOG229` **Mahito:** I could make you a flat screen.
-- `TOG230` **Vox:** Touch me and I’ll sue your stitching.
+- `TOG249` **SMG4:** I watched your entire show. You spent an hour selling me the next hour.
+- `TOG250` **Vox:** And you stayed for the pitch.
 
-- `TOG231` **Vox:** Smile for the camera!
-- `TOG232` **Mahito:** I am. It’s the camera that isn’t.
+- `TOG251` **Vox:** Who does your lighting? Fire him.
+- `TOG252` **SMG4:** It’s the sun.
+- `TOG253` **Vox:** Fire it.
 
-- `TOG233` **Mahito:** I fixed your actor.
-- `TOG234` **SMG4:** Which actor?
-- `TOG235` **Mahito:** Both of him.
+- `TOG254` **SMG4:** Do you have an off switch?
+- `TOG255` **Vox:** Do you have a career?
+- `TOG256` **SMG4:** That’s going in the trailer. Thanks for the free voiceover.
 
-- `TOG236` **SMG4:** Did you eat my prop cheese?
-- `TOG237` **Mahito:** It asked me to.
+- `TOG257` **Vox:** How much for the rights to her first bark?
+- `TOG258` **SMG4:** She yawned halfway through it.
+- `TOG259` **Vox:** I’ll take the yawn too.
 
-- `TOG238` **SMG4:** Rule one: no real monsters on set.
-- `TOG239` **Mahito:** Then who does your catering?
+- `TOG260` **SMG4:** You put an ad in the middle of her jump.
+- `TOG261` **Vox:** Highest retention we’ve ever had.
+- `TOG262` **SMG4:** She’s been in the air since Tuesday. Let the dog land.
 
-- `TOG240` **SMG4:** You’re the only one who hits his mark.
-- `TOG241` **Pierrot:** *checks his mark, moves one inch, bows* 🎩
+- `TOG263` **Vox:** You’re hiding something.
+- `TOG264` **Mahito:** Several someones. Hee hee.
+- `TOG265` **Vox:** …Cut that. Sell the uncut version separately.
 
-- `TOG242` **SMG4:** Say your line.
-- `TOG243` **Pierrot:** *opens his mouth, closes it* 🤐
-- `TOG244` **SMG4:** Perfect. God, you’re good.
+- `TOG266` **Mahito:** What’s behind the glass?
+- `TOG267` **Vox:** Talent.
+- `TOG268` **Mahito:** It rattles.
 
-- `TOG245` **Pierrot:** *mimes being trapped in a box* 📦
-- `TOG246` **SMG4:** That’s my whole career, man.
+- `TOG269` **Mahito:** I could make you a flat screen.
+- `TOG270` **Vox:** Touch me and I’ll sue your stitching.
 
-- `TOG247` **Mahito:** Your face never moves. I like it.
-- `TOG248` **Pierrot:** *smiles exactly as much as before* 🙂
+- `TOG271` **Vox:** Smile for the camera!
+- `TOG272` **Mahito:** I am. It’s the camera that isn’t.
 
-- `TOG249` **Mahito:** I could give you a voice.
-- `TOG250` **Pierrot:** *covers his mouth, takes two steps back* 🤐
+- `TOG273` **Mahito:** I’ve been experimenting with your actor.
+- `TOG274` **SMG4:** Which actor?
+- `TOG275` **Mahito:** Both of him.
 
-- `TOG251` **Pierrot:** *tucks a flower into one of his stitches* 🌸
-- `TOG252` **Mahito:** Oh. How disgusting. Leave it there.
+- `TOG276` **SMG4:** Did you eat my prop cheese?
+- `TOG277` **Mahito:** It asked me to.
 
-- `TOG253` **Pomni:** Um, are you blinking on purpose?
-- `TOG254` **Mahito:** One of them is.
+- `TOG278` **SMG4:** Rule one: no real monsters on set.
+- `TOG279` **Mahito:** Then who does your catering?
 
-- `TOG255` **Mahito:** What are you scared of?
-- `TOG256` **Pomni:** Do you want the list?
-- `TOG257` **Mahito:** Oh, yes please.
+- `TOG280` **SMG4:** Why’s my camera breathing?
+- `TOG281` **Mahito:** You said it couldn’t focus.
+- `TOG282` **SMG4:** So?
+- `TOG283` **Mahito:** Try asking it what’s on its mind.
 
-- `TOG258` **Jax:** I hid a frog in the post.
-- `TOG259` **Mahito:** I hid the post in a frog.
-- `TOG260` **Jax:** Damn. Respect.
+- `TOG284` **SMG4:** You’re the only one who hits his mark.
+- `TOG285` **Pierrot:** *checks his mark, moves one inch, bows* 🎩
 
-- `TOG261` **Mahito:** You laugh before the joke.
-- `TOG262` **Jax:** You are the joke, patches.
+- `TOG286` **SMG4:** Say your line.
+- `TOG287` **Pierrot:** *opens his mouth, closes it* 🤐
+- `TOG288` **SMG4:** Perfect. God, you’re good.
 
-- `TOG263` **Jax:** So who’s next?
-- `TOG264` **Mahito:** You. Yesterday.
-- `TOG265` **Jax:** …What did you do?
+- `TOG289` **Pierrot:** *mimes being trapped in a box* 📦
+- `TOG290` **SMG4:** That’s my whole career, man.
 
-- `TOG266` **Jax:** You do anything besides cry?
-- `TOG267` **Pomni:** I scream. I’m very well-rounded.
+- `TOG291` **Mahito:** Your face never moves. I like it.
+- `TOG292` **Pierrot:** *smiles exactly as much as before* 🙂
 
-- `TOG268` **Pomni:** You said the bridge was safe!
-- `TOG269` **Jax:** I said it was a bridge.
+- `TOG293` **Mahito:** I could give you a voice.
+- `TOG294` **Pierrot:** *covers his mouth, takes two steps back* 🤐
 
-- `TOG270` **Jax:** You’re smiling. Gross. Stop it.
-- `TOG271` **Pomni:** No. It’s mine. I found it.
+- `TOG295` **Pierrot:** *tucks a flower into one of his stitches* 🌸
+- `TOG296` **Mahito:** Oh. How disgusting. Leave it there.
 
-- `TOG272` **The Grinch:** You again. Good. Don’t say anything.
-- `TOG273` **Pierrot:** *says nothing, beautifully* 🎩
-- `TOG274` **The Grinch:** Best talk I’ve had all year.
+- `TOG297` **Pomni:** Um, are you blinking on purpose?
+- `TOG298` **Mahito:** One of them is.
 
-- `TOG275` **Pierrot:** *offers him a flower* 🌹
-- `TOG276` **The Grinch:** What the hell am I supposed to do with that?
-- `TOG170` **Max:** Woof! [wag]
+- `TOG299` **Mahito:** What are you scared of?
+- `TOG300` **Pomni:** Do you want the list?
+- `TOG301` **Mahito:** Oh, yes please.
 
-- `TOG277` **SMG4:** Right. Who moved my tripod?
-- `TOG278` **Gojo:** Him.
-- `TOG279` **Mahito:** It moved itself. I only helped.
+- `TOG302` **Jax:** I hid a frog in the post.
+- `TOG303` **Mahito:** I hid the post in a frog.
+- `TOG304` **Jax:** …Which frog? The one in my pocket? Hey. Which frog?
 
-- `TOG280` **Pomni:** Why is my hat ticking?
-- `TOG281` **Jax:** Mahito.
-- `TOG282` **Mahito:** Jax.
-- `TOG283` **Pomni:** Oh my god.
+- `TOG305` **Mahito:** You laugh before the joke.
+- `TOG306` **Jax:** You are the joke, patches.
 
-- `TOG284` **Vox:** Group photo. I’m in the middle.
-- `TOG285` **Gojo:** I am the middle.
-- `TOG286` **Mahito:** I’m behind all of you. Hee hee.
+- `TOG307` **Jax:** So who’s next?
+- `TOG308` **Mahito:** You. Yesterday.
+- `TOG309` **Jax:** …What did you do?
+
+- `TOG310` **Jax:** I got a spare key to every room in the tent.
+- `TOG311` **Mahito:** The one in your left pocket’s trying to get out.
+- `TOG312` **Jax:** …How’d you know which pocket?
+- `TOG313` **Mahito:** You think that’s a pocket?
+
+- `TOG314` **Jax:** You do anything besides cry?
+- `TOG315` **Pomni:** I scream. I’m very well-rounded.
+
+- `TOG316` **Pomni:** You said the bridge was safe!
+- `TOG317` **Jax:** I said it was a bridge.
+
+- `TOG318` **Jax:** You’re smiling. Gross. Stop it.
+- `TOG319` **Pomni:** No. It’s mine. I found it.
+
+- `TOG320` **Jax:** Hey, Pomni. Your name’s off the list.
+- `TOG321` **Pomni:** Tricky keeping it on a piece of paper that doesn’t exist.
+- `TOG322` **Jax:** You still called the complaints line.
+- `TOG323` **Pomni:** Yeah. They’re calling you back.
+
+- `TOG324` **The Grinch:** You again. Good. Don’t say anything.
+- `TOG325` **Pierrot:** *says nothing, beautifully* 🎩
+- `TOG326` **The Grinch:** Best talk I’ve had all year.
+
+- `TOG327` **Pierrot:** *offers him a flower* 🌹
+- `TOG328` **The Grinch:** What the hell am I supposed to do with that?
+- `TOG184` **Max:** Woof! [wag]
+
+- `TOG329` **The Grinch:** You clap without making any noise.
+- `TOG330` **Pierrot:** *claps for him, to show how* 👏
+- `TOG331` **The Grinch:** …Do that again. For the brass band. While they’re looking.
+
+- `TOG332` **SMG4:** Right. Who moved my tripod?
+- `TOG333` **Gojo:** Him. The tripod’s got his walk.
+- `TOG334` **Mahito:** It moved itself. I only helped.
+
+- `TOG335` **Pomni:** Why is my hat ticking?
+- `TOG336` **Jax:** Mahito.
+- `TOG337` **Mahito:** Jax.
+- `TOG338` **Pomni:** Oh my god.
+
+- `TOG339` **Vox:** Group photo. I’m in the middle.
+- `TOG340` **Gojo:** I am the middle.
+- `TOG341` **Mahito:** I’m behind all of you. Hee hee.

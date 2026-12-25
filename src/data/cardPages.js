@@ -29,5 +29,5 @@ export const WAYS = {
 export const BINDER = {
   full: (coins) => `This page is full! Take ${coins} 🪙`, got: (coins) => `+${coins} 🪙 for a full page!`, done: 'Full page ✓',
   copies: (n) => `Lara has ${n === 1 ? 'one copy' : `${n} copies`}.`, third: 'The third copy makes it shiny ✨', shiny: 'Shiny ✨ Just for looks: it plays as before.',
-  empty: 'No cards yet! Teach Lara to Dig on the park mat, then dig up the sparkly cracks in the park. The first one hides a chest…',
+  empty: 'No cards yet! Teach Lara to Dig in the training ring, then dig up the sparkly cracks in the park. The first one hides a chest…',
 };

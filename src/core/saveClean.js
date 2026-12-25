@@ -38,6 +38,7 @@ import { DREAMS, MEMORY_KEEP } from '../data/bedtime.js';
 import { VISITS } from '../data/visits.js';
 import { ECONOMY } from '../data/economy.js';
 import { STORY } from '../data/circusStory.js';
+import { TALKS } from '../data/talks.js';
 import { MOMENTS } from '../data/circusMoments.js';
 import { NOTES } from '../data/residentLines.js';
 
@@ -190,6 +191,9 @@ export function sanitize() {
   if (!isObj(state.cross)) state.cross = {};
   const x = state.cross;   // the friends and each other
   Object.assign(x, { day: whole(x.day), seen: [...new Set((Array.isArray(x.seen) ? x.seen : []).filter((id) => CROSS_SCENES[id]))], heard: Object.fromEntries(Object.entries(isObj(x.heard) ? x.heard : {}).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.filter(Number.isInteger)])) });
+  if (!isObj(state.talks)) state.talks = {};
+  const t = state.talks, pairs = (v, ok) => Object.fromEntries(Object.entries(isObj(v) ? v : {}).filter(([, y]) => ok(y)));   // what friends told her
+  Object.assign(t, { told: [...new Set((Array.isArray(t.told) ? t.told : []).filter((id) => TALKS[id]))], heard: pairs(t.heard, (y) => Array.isArray(y) && y.every(Number.isInteger)), today: pairs(t.today, (y) => isObj(y) && Number.isFinite(y.day) && Number.isFinite(y.n)) });
   for (const [id, n] of Object.entries(state.bag.finds)) if (!FINDS[id] || !(n > 0)) delete state.bag.finds[id];
 }
 

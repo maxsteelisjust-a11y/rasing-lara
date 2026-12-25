@@ -8,7 +8,7 @@ export const PRESENTS = {
   },
   mahito: {
     4: ['I sewed you a cushion. It’s smiling. It wasn’t at first.', 'Be nice to it. It remembers who sits down. Hee hee.'],
-    6: ['A bow. Bits of three others. They’re getting along beautifully.', '[shy] Hold still, little one. …There. My best work has fur.'],
+    6: ['A bow. Bits of three others. They’re getting along beautifully.', '[happy] Hold still, little one. …There. Two of them want to see how you look. The third one’s scared of mirrors.'],
   },
   vox: {
     4: ['Your own studio, darling. Smaller than mine. Obviously smaller.', 'It only gets one channel. Guess which. Go on, guess.'],
@@ -16,21 +16,21 @@ export const PRESENTS = {
   },
   pierrot: {
     4: [{ text: '*carries in a tiny theatre, dusts the only seat* 🎭 ♥', words: 'A stage for your house. …So I am always near.' },
-      { text: '*adjusts its rose nine times, steps back, adjusts it again* 🌹', words: '*adjusts its rose nine times* 🌹 …Perfect. Like you.' }],
+      { text: '*adjusts its rose nine times, steps back, adjusts it again* 🌹', words: '*adjusts its rose nine times* 🌹 …Now it can see you.' }],
     6: [{ text: '*lifts his hat: under it, a smaller hat* 🎩 ⭐', words: 'Under my hat was a smaller hat. Yours, little star.' },
       { text: '*puts it on you, claps without a sound* 👏 ♥', words: 'Now we match. …Please never take it off.' }],
   },
   smg4: {
-    4: ['Director’s chair. Slightly repaired. Mario sat on it. Twice.', 'It’s yours now. Stars get chairs. Union rules.'],
-    6: ['Okay, the cap. Everyone on my crew gets one.', '[shy] The crew is you, legend. It’s always been you.'],
+    4: ['Director’s chair. Slightly repaired. Mario sat on it. From the roof.', 'It’s yours now. Stars get chairs. Directors get a bucket.'],
+    6: ['Okay, the cap. Everyone on my crew gets one.', '[happy] That makes you head of sound. You fixed an entire park with one bark. My last guy recorded himself asking if we were recording.'],
   },
   pomni: {
     4: ['I made a bowl. For the juggling balls I, um, drop.', 'If they’re in there, they can’t roll at me. Genius, right?'],
-    6: ['Um, it’s a hat. Like mine. Yours comes off, though. Lucky.', '[happy] You look less scared in it than I do. That helps.'],
+    6: ['Um, it’s a hat. Like mine. Yours comes off, though. Lucky.', '[annoyed] Oh, come on. How do you make it look like something you’d wear on purpose?'],
   },
   jax: {
     4: ['Got you a crate. Don’t open it. …You opened it. Heh.', 'A carrot on a spring. Peak comedy. You’re welcome, fluffball.'],
-    6: ['Here. Ears. Yours are a disaster, so I brought spares.', '[annoyed] No, we don’t match. Shut up. …Looks good, damn it.'],
+    6: ['Here. Ears. Yours are a disaster, so I brought spares.', '[annoyed] No, we don’t match. I’m the one people are trying to catch. …Put those on and run left.'],
   },
 };
 

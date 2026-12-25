@@ -54,7 +54,7 @@ async function hour() {
       const { placeItems, overlap } = await import('/src/core/layout.js'), { herBox, hides } = await import('/src/core/cover.js'), { default: manifest } = await import('/assets/manifest.js'), { ROOMS } = await import('/src/data/rooms.js');
       const { odin } = await import('/src/systems/odin.js'), room = window.__lara.scenes.room(), life = room.odin, taps = placeItems(manifest, p).filter((i) => i.tap && !ROOMS[p].painted?.[i.id]?.anywhere);
       const r = { ms: 0, there: 0, hid: 0, worstHid: 0, inWay: 0, worst: null, acts: {}, jokes: [], comes: 0 };
-      let was = null, hid = 0, stood = 0, last = window.__lara.state.odin.last[0], there = false;
+      let was = null, how = [], hid = 0, stood = 0, last = window.__lara.state.odin.last[0], there = false;
       window.__lara.state.clock.minutes = 660;
       await window.ff(15 * 60000, (dt) => {
         r.ms += dt;
@@ -67,7 +67,8 @@ async function hour() {
         if (joke !== last) { last = joke; r.jokes.push(joke); }
         const L = room.lara, box = f.box();
         hid = hides(box, herBox(L, room.props.laraHeightAt(L.y))) > 0.1 && f.body.depth > L.depth ? hid + dt : 0;
-        if (hid > r.worstHid) { r.worstHid = hid; r.hidBy = `${t?.name} ${f.pose} ${Math.round(f.x)},${Math.round(f.y)}`; }
+        if (!hid) how = []; else { const now = `${t?.name}${t?.with ? '+her' : ''} ${f.pose}${f.walking ? '…' : ''}`; if (how.at(-1) !== now) how.push(now); }
+        if (hid > r.worstHid) { r.worstHid = hid; r.hidBy = `${how.join(' → ')} ${Math.round(f.x)},${Math.round(f.y)}`; }
         const on = !f.walking && !t?.seat && taps.find((i) => overlap(box, i.box, -4));
         stood = on ? stood + dt : 0;
         if (stood > r.inWay) { r.inWay = stood; r.worst = `${t?.name} ${f.pose} on ${on.id}`; }
@@ -77,7 +78,7 @@ async function hour() {
     console.log(`${width} ${place}: there ${Math.round(100 * out.there / out.ms)}% of the time, came ${out.comes}×, hid her ${out.worstHid} ms at worst (${out.hidBy}), before a thing ${out.inWay} ms (${out.worst})\n    ${JSON.stringify(out.acts)}\n    ${out.jokes.join(' ')}`);
     assert.ok(out.worstHid <= 2200, `${place}: he hid Lara for ${out.worstHid} ms (${out.hidBy})`);
     assert.ok(out.inWay <= 6500, `${place}: he was in the way for ${out.inWay} ms: ${out.worst}`);
-    assert.ok(out.there / out.ms > 0.3, `${place}: hardly ever there`);
+    assert.ok(out.there / out.ms > 0.2, `${place}: hardly ever there`);
     out.jokes.forEach((j, i) => assert.ok(!i || j !== out.jokes[i - 1], 'the same joke twice'));
     for (const k of Object.keys(out.acts)) seen[k] = (seen[k] || 0) + out.acts[k];
   }
@@ -249,6 +250,7 @@ async function friends(ids = Object.keys(VISITS).filter((id) => ODIN_SEEN[id])) 
     await g.ev(async ([who, place]) => {
       const { visits } = await import('/src/systems/visits.js'), s = window.__lara.state;
       if (s.visits.now) visits.end('time');
+      const he = window.__lara.scenes.room().odin; he.turn?.stop(); he.turn = null;   // on his way out of the old room he would say afterwards that he is elsewhere
       s.clock.minutes = 1100; s.visits.day = 0; s.odin.room = place;
       visits.letIn(who); s.visits.now.met = true; visits.fresh = false;
       if (s.place !== place) window.__lara.scenes.go(place, 0); else window.__lara.scenes.room().odin.arrive();

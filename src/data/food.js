@@ -25,7 +25,7 @@ export const FOODS = {
   bone:    { name: 'Chew bone',    kind: 'snack', uses: SNACK, img: 'items/bone',    gain: { hunger: 6, fun: 10 },
     say: ['*chomp chomp*', 'My bone!'] },
   treats:  { name: 'Treat jar',    kind: 'snack', uses: SNACK, img: 'items/treats',  gain: { hunger: 10, affection: 6 },
-    say: ['Treats! You\'re the best, Daddy!', '*happy crunching*'] },
+    say: ['Treats! You’re the best, Daddy!', '*happy crunching*'] },
 
   water:   { name: 'Fresh water',  kind: 'drink', uses: DRINK, img: 'items/food_water', gain: { thirst: 60 },
     say: ['Ahh, so fresh!', '*lap lap lap*'] },

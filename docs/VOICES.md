@@ -1,7 +1,7 @@
 # Visitor voices: the standard for every line of dialogue (owner, 20 Dec 2026)
 Personality, likes, never-lists and heart ladders for each visitor live in `docs/CHARACTERS.md`. Read it first.
 One rule: **each visitor must sound like themselves, in as many words as the moment needs.** Used by Claude when writing line pools in
-`src/data/visitors.js` (DESIGN §7), and by Astra when making portrait art. Owner supplied the Pomni and Jax samples
+`src/data/visitors.js`, `friendLines.js` and `talks.js` (DESIGN §7), and by Astra when making portrait art. Owner supplied the Pomni and Jax samples
 (the reference image); the other four are my drafts for the owner to tweak. Lines marked [owner] are final.
 
 ## House rules

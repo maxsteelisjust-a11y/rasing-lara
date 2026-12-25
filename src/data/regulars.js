@@ -19,9 +19,9 @@ export const SYMBOLS = { bun: '🍞', tart: '🥧', mochi: '🍡', pizza: '🍕'
 
 export const TWIST_LINES = {
   more: ['…and one more. I’m worth it.', 'Actually… one more. Teacher’s orders.'],
-  change: ['No, wait! Too much. The smaller one. Sorry!', 'Oh shit, that’s a lot. Simpler! Sorry!'],
+  change: ['No, wait! Too much. The smaller one. Sorry!', 'Oh *boing*, that’s a lot! Simpler! …Please tell me you didn’t hear that.'],
   swap: ['I fixed your labels, fluffball. You’re welcome.', 'New name tags. Totally accurate. Mostly. No.'],
-  retake: ['Cut! Take two! No pressure, legend.', 'Again! The kitchen blinked. Take two!'],
+  retake: ['Again. Same order, same angle. Whoever moved the garnish, I can tell.', 'Again! The kitchen blinked. Take two!'],
   liveGood: ['Viewers, FLAWLESS. Buy the mug, darlings.', 'Live and perfect. Much like me.'],
   liveBad: ['Live on air and THAT? Tragic, darling.', 'Cut to adverts. Quickly. My God.'],
 };

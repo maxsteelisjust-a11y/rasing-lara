@@ -14,6 +14,9 @@
 .dialogue .bubble p{margin:0;font:600 15px/1.35 "Trebuchet MS",sans-serif;color:#5b3050}
 .dialogue .bubble p.in{animation:lineIn .22s ease-out}
 .dialogue .more{position:absolute;right:10px;bottom:2px;font-style:normal;font-size:12px;color:#b98ac8;animation:twinkle 1.2s ease-in-out infinite}
+.dialogue .panel.lara .portrait{object-position:50% 8%;border-color:#f2a9c8;background:#fde9f2}.dialogue .panel.lara .hearts{visibility:hidden}.dialogue .panel.lara .bubble{background:linear-gradient(#fffafd,#fde3ee);border-color:#f2a9c8}
+.dialogue .panel.lara .bubble::before{border-bottom-color:#f2a9c8}
+.dialogue .bubble p.does{font-style:italic;font-weight:500;text-align:center;color:#8a6480}   /* what happens, told by nobody */
 .dialogue .choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .dialogue .choices:empty{display:none}
 .dialogue .choices button{flex:1 1 30%;border:2px solid var(--pink);background:#fff;border-radius:14px;min-height:46px;justify-content:center;padding:6px 5px;font:700 13.5px/1.1 "Trebuchet MS",sans-serif;color:var(--plum);

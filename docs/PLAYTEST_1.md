@@ -49,7 +49,7 @@ Every text that names a day or an hour is checked against the new table ("Come b
 **4c. The flow, no new rules:** tap the ring or Train, tap a lesson, it starts: under a second and a half, no tip card once she has done that lesson twice. Steps run into each other without a stop. At the end one small result over the lawn (stars, the XP bar filling, a level up gets its moment) with **Again** and **Done**; Again starts at once, without walking or the picker. Lara goes to the mat by herself and stays there between lessons. Every tap answers at once: sound, a small bounce, her face. No dropped frames at `SLOW_CPU=6`.
 **4d.** What depends on it is looked at again: energy per lesson, cups, bakery stars and quests that ask for a level. Nothing may be skipped or blocked because she learns faster.
 
-## 5. Lines (step P2 on the board, NOT part of P1)
+## 5. Lines (step P2 on the board, NOT part of P1): BUILT 25 Dec 2026
 **The words are not written by Claude Code.** Astra writes them, the Claude chat checks them, they lie ready in `docs/voices/ready/` (how: docs/voices/README.md, last part). P2 is: put them in with the tool, build what they need (pools by hearts, talks, the checker without the 12 word rule, longer bubbles that are easy to read), do the scene changes named in 5c, test. In P1 only texts change that become wrong through sections 1 to 4: hints, days, hours, names of places and tabs.
 
 **5a. More than one-liners (owner, 25 Dec 2026).** "Voice lines can be short and snappy, but not every line has to be close to a one-liner. They should have substance." Today `tools/check_content.mjs` stops every line at 12 words, so everybody talks in punchlines. The new standard and one finished example per character: **docs/VOICES.md, "Talks"**. Read it before writing.
@@ -82,7 +82,7 @@ Every text that names a day or an hour is checked against the new table ("Come b
 - **The Jester:** stays in control. "He burned water" and "I don't have favourites… shut up" go or change. Keeping Pierrot silent is his rule because it works, he explains nothing kind about it. The shared poster is newer than Lara's first visit.
 - **The Ticket Master:** exactly ninety rules, rule one is LET THEM IN everywhere ("Rule one: enjoy yourself" → rule two). One punch a day is true, also in his chat. Paw prints stay because of a regulation he made up, not because of his heart. "She waited. I have the hours." goes: nobody makes Daddy feel guilty.
 - **The Grinch:** the Christmas meeting has a second opening for when she knows him already. The joke about Max's terrible taste once. Max is never ashamed of being happy.
-- **Max:** both at once (owner): sleepy and cuddly, and he notices everything. His lines are ready, `docs/voices/ready/max.md`.
+- **Max:** both at once (owner): sleepy and cuddly, and he notices everything. His lines are in, `docs/voices/done/max.md`.
 - **Not taken over:** the Jester counting eight words stays.
 
 A changed line must fit the scene, the quest and the line before and after it. Lines that work stay as they are.

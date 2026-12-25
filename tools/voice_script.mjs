@@ -31,8 +31,8 @@ const brief = (v) => JSON.stringify(v, (k, x) => (typeof x === 'function' ? unde
 
 // ---- write the script ------------------------------------------------------------------------------------------------
 async function make() {
-  const [V, M, CF, CS, BS, VI, ST, NO, PR, TR, BA, FR, CM, TF, NL, RG, SC, BU, HS, PG, PU, XS, GE, CI, MO, RL, PJ, AC, CC, DF, OD] = await Promise.all(
-    ['visitors', 'meetings', 'closeFriends', 'closeScenes', 'bigScenes', 'visits', 'strolls', 'notices', 'presents', 'tricks', 'banter', 'friendRules', 'cardMoments', 'townsfolk', 'noodleLines', 'regulars', 'scents', 'burrow', 'homeSpots', 'playGames', 'puppetShows', 'crossScenes', 'groupEvents', 'circusStory', 'circusMoments', 'residentLines', 'presentJob', 'acts', 'cardCup', 'duelFoes', 'odinLines'].map(mod));
+  const [V, M, CF, CS, BS, VI, ST, NO, PR, TR, BA, FR, CM, TF, NL, RG, SC, BU, HS, PG, PU, XS, GE, CI, MO, RL, PJ, AC, CC, DF, OD, FL, TK] = await Promise.all(
+    ['visitors', 'meetings', 'closeFriends', 'closeScenes', 'bigScenes', 'visits', 'strolls', 'notices', 'presents', 'tricks', 'banter', 'friendRules', 'cardMoments', 'townsfolk', 'noodleLines', 'regulars', 'scents', 'burrow', 'homeSpots', 'playGames', 'puppetShows', 'crossScenes', 'groupEvents', 'circusStory', 'circusMoments', 'residentLines', 'presentJob', 'acts', 'cardCup', 'duelFoes', 'odinLines', 'friendLines', 'talks'].map(mod));
   const index = {}, seen = new Map();
   let out, n, prefix;
   const p = (s = '') => out.push(s);
@@ -100,6 +100,15 @@ async function make() {
     }
   };
   const quests = (qs, file, at, f) => qs.forEach((q, i) => { if (!q) return; head(`Quest: ${q.title}`, { gate: q.gate, need: q.need, after: q.after }); p(`- 🔒 hint for Daddy: ${q.hint}`); p(`- 🔒 she gets: ${brief(q.reward)}`); p('- _asks:_'); list(q.ask, file, `${at}.${i}.ask`, f); if (q.nudge) p(`- 🔒 reminder: ${q.nudge}`); if (q.found && CS.CLOSE_SCENES[q.found]) { p(`- _then this scene plays:_`); scene(CS.CLOSE_SCENES[q.found].steps, 'closeScenes', `CLOSE_SCENES.${q.found}.steps`); } p('- _at the end:_'); list(q.done, file, `${at}.${i}.done`, f); });
+  /** Their small conversations: the first Chat of a day is one she has not heard. */
+  const talksOf = (f) => {
+    const mine = Object.entries(TK.TALKS).filter(([, t]) => t.who === f); if (!mine.length) return;
+    p(); p('## Talks (each told once, one a day, with the first Chat)');
+    for (const [id, t] of mine) {
+      head(`“${t.title}”`); p(`- 🔒 ${t.story ? `after scene ${t.story} of “One little star”` : `from ${t.from} hearts`}`);
+      t.steps.forEach((x, i) => { const at = `TALKS.${id}.steps.${i}`; if (typeof x === 'string') line(x, 'talks', at, f, { name: true }); else p(`- \`${code(x.lara ?? x.does, 'talks', `${at}.${x.lara ? 'lara' : 'does'}`, x.lara ? 'lara' : 'tells')}\` ${x.lara ? '**Lara:**' : '_(what happens)_'} ${x.lara ?? x.does}`); });
+    }
+  };
   const start = (title, pre) => { out = []; n = 0; prefix = pre; p(`# ${title}`); p('_Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines go into docs/voices/new/ (see docs/voices/README.md). 🔒 = only to understand it, can’t be changed._'); };
   const files = {};
 
@@ -108,10 +117,12 @@ async function make() {
     const v = V.VISITORS[f];
     if (v) {
       for (const [id, m] of Object.entries(M.MEETINGS)) if (m.who === f && m.steps) { head(`First meeting (${id})`, { trigger: m.trigger }); scene(m.steps, 'meetings', `MEETINGS.${id}.steps`); if (m.result?.note) note(m.result.note, 'meetings', `MEETINGS.${id}.result.note`); }
-      const L = { greet: 'Hello', chat: 'Chat (Daddy taps Chat; one at random)', hungry: 'Lara is hungry', sleepy: 'Lara is sleepy', again: 'Enough chat for today', liked: 'Gets a present they like', ok: 'Gets an ordinary present', disliked: 'Gets a present they don’t like', giftAgain: 'Second present on one day', playStart: 'A game together starts', playDone: 'The game is over', playAgain: 'Already played today', bye: 'Goodbye', treat: 'Gets the treat from the bakery made just for them', jealous: 'Somebody else is with Lara' };
+      const L = { greet: 'Hello', chat: 'Chat (Daddy taps Chat; none twice a day)', bye: 'Goodbye', hungry: 'Lara is hungry', sleepy: 'Lara is sleepy', again: 'Enough chat for today', liked: 'Gets a present they like', ok: 'Gets an ordinary present', disliked: 'Gets a present they don’t like', giftAgain: 'Second present on one day', playStart: 'A game together starts', playDone: 'The game is over', playAgain: 'Already played today', treat: 'Gets the treat from the bakery made just for them', jealous: 'Somebody else is with Lara' };
       p(); p('## Every day');
-      for (const [k, ls] of Object.entries(v.lines)) if (k !== 'away') { head(L[k] || k); list(ls.map((l) => (CF.CLOSER[f]?.includes(l) ? null : l)), 'visitors', `VISITORS.${f}.lines.${k}`, f); }   // CLOSER lines stand in closeFriends.js: below
+      for (const pool of ['greet', 'chat', 'bye']) FL.FRIEND_LINES[f][pool].forEach((ls, i) => { head(`${L[pool]}, ${['0 to 3', '4 to 7', '8 to 10'][i]} hearts`); list(ls, 'friendLines', `FRIEND_LINES.${f}.${pool}.${i}`, f); });
+      for (const [k, ls] of Object.entries(v.lines)) if (!['away', 'greet', 'chat', 'bye'].includes(k)) { head(L[k] || k); list(ls, 'visitors', `VISITORS.${f}.lines.${k}`, f); }
       if (CF.CLOSER[f]) { head('More chat, once they know each other better (from = hearts, needs = only if she has met them)'); CF.CLOSER[f].forEach((l, i) => { line(l, 'closeFriends', `CLOSER.${f}.${i}`, f); if (l.from) out[out.length - 1] += ` _(from ${l.from} hearts)_`; }); }
+      talksOf(f);
       p(); p('## Quests');
       const own = [CF.CLOSE_QUESTS[f], CF.LATER_QUESTS[f]].flat().map((q) => q?.id);          // those stand in closeFriends.js
       quests((v.quests || []).map((q) => (own.includes(q.id) ? null : q)), 'visitors', `VISITORS.${f}.quests`, f);
@@ -147,6 +158,7 @@ async function make() {
       p(); p('## Every day at the circus');
       const names = { hello: 'Hello', idle: 'Chat', after: 'Chat after the story “One little star”', before: 'Before a show', bye: 'Goodbye', kind: 'Kind, filed as something else', people: 'About the others', staff: 'The puppet staff speaks' };
       for (const [k, ls] of Object.entries(RL.RESIDENT_LINES[f])) { head(names[k] || k); rest(ls, 'residentLines', `RESIDENT_LINES.${f}.${k}`, f); }
+      talksOf(f);
       if (f === 'ticket_master') { head('What he wrote down (only said when it is true; {…} is filled in and must stay)'); for (const [k, x] of Object.entries(RL.NOTES)) { p(`- _${k}:_`); list(x.lines, 'residentLines', `NOTES.${k}.lines`, f); } head('He punches her ticket, once a day'); rest(RL.PUNCH, 'residentLines', 'PUNCH', f); rest(RL.PUNCH_AGAIN, 'residentLines', 'PUNCH_AGAIN', f); }
       if (f === 'jester') { head('In his tent: the circus acts and the Card Cup'); for (const [id, a] of Object.entries(AC.ACTS)) { const who = { juggle: 'pomni', hats: 'jax' }[id] || f; p(`- _the act of ${WHO[who]}, who speaks here:_`); rest(a.lines, 'acts', `ACTS.${id}.lines`, who, { busy: BUSY, name: true }); } p('- _the Card Cup, Pierrot hosts it in mime:_'); rest(CC.CARD_CUP.says, 'cardCup', 'CARD_CUP.says', 'pierrot', { name: true }); }
     }
@@ -159,6 +171,7 @@ async function make() {
   for (const [id, s] of Object.entries(XS.CROSS_SCENES)) { head(s.title, { place: s.place, after: s.after, hours: s.hours }); scene(s.steps, 'crossScenes', `CROSS_SCENES.${id}.steps`); note(s.note, 'crossScenes', `CROSS_SCENES.${id}.note`); }
   p(); p('## Movie night and picnic (whoever Lara knows is there; the others’ lines are left out)');
   for (const [id, g] of Object.entries(GE.GROUP_EVENTS)) { head(`${g.name}, the first time`); scene(g.first, 'groupEvents', `GROUP_EVENTS.${id}.first`); g.again.forEach((s, i) => { head(`${g.name}, later (${i + 1})`); scene(Array.isArray(s) ? s : s.steps || [], 'groupEvents', `GROUP_EVENTS.${id}.again.${i}`); }); }
+  head('A few words while everybody sits down (one each time, only when both are there)'); GE.ASIDES.forEach((x, i) => { p(); scene(x, 'groupEvents', `ASIDES.${i}`); });
   p(); p('## A few words between friends on a walk (small bubbles; only while both are there)');
   ST.CHATS.forEach((c, i) => { p(); c.forEach((l, j) => line(l[1], 'strolls', `CHATS.${i}.${j}.1`, l[0], { name: true, busy: BUSY })); });
   files['12_together'] = out;

@@ -16,7 +16,7 @@ export const VISITS = {
   gojo: {
     room: 'kitchen', hours: [600, 1200],
     knock: 'Yo. Door’s locked. Not that it would stop me.',
-    later: 'Your loss, kiddo. Kidding. I’ll swing by again.',
+    later: 'Busy? Perfect. For once I get to be the one who says “I was here on time.”',
     versions: [
       {
         id: 'gojo_fridge',
@@ -36,12 +36,12 @@ export const VISITS = {
       {
         id: 'gojo_pancakes',
         cast: [{ who: 'gojo', at: [385, 1012], sprite: 'idle' }],
-        hello: [{ say: 'gojo', line: 'I cooked. It floats. Nobody can touch my pancakes. Nobody.' }, { lara: 'tilt', line: 'Not even you?' }, { say: 'gojo', line: '…Huh. Didn’t think that one through.', pose: 'surprised' }],
+        hello: [{ say: 'gojo', line: 'I cooked. It floats. Nobody can touch my pancakes. Nobody.' }, { lara: 'tilt', line: 'Not even you?' }, { say: 'gojo', line: 'I was about to cover that. Stop skipping ahead, you’ll make the rest of the class look bad.', pose: 'surprised' }],
         join: [{ pose: 'look', ms: 7000 }],
         idle: ['They’re not burnt. They’re powerful.', 'I could eat them any time. I’m choosing not to.', 'Smell that? Talent. And a little smoke.'],
         thing: { img: 'items/dish_pancakes', at: [498, 1040], size: 0.42, hover: 60, taps: [
-          [{ lara: 'pounce', go: 'thing' }, { thing: { hop: 50 }, fx: 'gojo_infinity' }, { say: 'gojo', line: 'Infinity, kiddo. You get closer and never arrive. Like Mondays.' }],
-          [{ lara: 'paw', line: 'Pleeease?' }, { thing: { up: 24 } }, { say: 'gojo', line: 'Okay, okay. Puppy eyes. My one weakness. Don’t spread that.', pose: 'shy' }],
+          [{ lara: 'pounce', go: 'thing' }, { thing: { hop: 50 }, fx: 'gojo_infinity' }, { say: 'gojo', line: 'See that last little gap? Halfway across, there’s another half. Then another. I can do this all day. You’re drooling.' }],
+          [{ lara: 'paw', line: 'Pleeease?' }, { thing: { up: 24 } }, { say: 'gojo', line: 'Oh, very clever. You can’t reach the pancakes, so you’re working on the guy who can.', pose: 'shy' }],
           [{ thing: { up: 0 } }, { say: 'gojo', line: 'Infinity off. Eat. Ten out of ten, obviously. I cooked.', pose: 'celebrate' }, { lara: 'eat', go: 'thing', fx: 'food_crumbs' }, { thing: { up: 60 } }],
         ] },
         bye: [{ say: 'gojo', line: 'Kitchen’s clean. I looked at it and it got scared.', pose: 'wave' }],
@@ -64,7 +64,7 @@ export const VISITS = {
         thing: { img: 'items/toy_duck', at: [440, 1190], size: 0.3, taps: [
           [{ lara: 'paw', go: 'thing' }, { thing: { img: 'items/toy_bunny', hop: 30 }, fx: 'mahito_smoke' }, { say: 'mahito', line: 'You tapped it. Now it’s nervous. Nervous things grow ears.' }],
           [{ thing: { img: 'items/toy_star', hop: 30 }, fx: 'mahito_smoke' }, { say: 'mahito', line: 'Ooh. Pointy. That’s its holiday shape.', pose: 'surprised' }, { lara: 'tilt', line: 'Ball, please?' }],
-          [{ thing: { img: 'items/toy_ball', hop: 40 }, fx: 'mahito_smoke' }, { lara: 'pounce', go: 'thing', line: 'My ball!' }, { say: 'mahito', line: 'Fine. Round again. Happy? You are. How warm.' }],
+          [{ thing: { img: 'items/toy_ball', hop: 40 }, fx: 'mahito_smoke' }, { lara: 'pounce', go: 'thing', line: 'My ball!' }, { say: 'mahito', line: 'Round again, just as you asked. …Oh, look! You’re happier to see it now than you were before I took it.' }],
         ] },
         bye: [{ thing: { img: 'items/toy_ball' }, fx: 'mahito_smoke' }, { say: 'mahito', line: 'I put its soul back. Mostly the right way round.', pose: 'wave' }],
         note: 'Mahito turned Lara’s ball into a duck. It is a ball again. Probably.',
@@ -74,11 +74,11 @@ export const VISITS = {
         cast: [{ who: 'mahito', at: [285, 1195], sprite: 'sit' }],
         hello: [{ say: 'mahito', line: 'I gave your bunny legs. Small ones. On the inside.' }, { lara: 'startled', line: 'It looked at me!' }, { say: 'mahito', line: 'It looks at everyone, little one. It’s new.', pose: 'liked' }],
         join: [{ pose: 'bow', ms: 2500 }, { pose: 'look', ms: 6000 }],
-        idle: ['Shh. It’s deciding who it wants to be.', 'Running is just falling with ideas, little one.', 'It likes you best. I asked. It nodded.'],
+        idle: ['Shh. It’s deciding who it wants to be.', 'I only taught it to run. Where did it learn to run away?', 'It likes you best. I asked. It nodded.'],
         thing: { img: 'items/toy_bunny', at: [430, 1185], size: 0.32, taps: [
           [{ thing: { to: [535, 1130], hop: 60 } }, { say: 'mahito', line: 'There it goes! Freedom. It has no idea what that is.' }, { lara: 'bow', go: 'thing', line: 'Come back!' }],
           [{ thing: { to: [420, 1050], hop: 60 } }, { lara: 'pounce', go: 'thing' }, { say: 'mahito', line: 'Faster, little one! Its soul is mostly legs now.', pose: 'wave' }],
-          [{ thing: { to: [430, 1185], hop: 40 } }, { lara: 'happy', go: 'thing', fx: 'belly_hearts' }, { say: 'mahito', line: 'Oh. It picked you. Hold it gently. It’s only young.' }],
+          [{ thing: { to: [430, 1185], hop: 40 } }, { lara: 'happy', go: 'thing', fx: 'belly_hearts' }, { say: 'mahito', line: 'Oh, it picked you. How did you do that? I was holding the strings.' }],
         ] },
         bye: [{ say: 'mahito', line: 'Legs off. It says thank you. It can’t, but still.', pose: 'wave' }],
         note: 'Mahito taught the bunny to run. It ran straight to Lara.',
@@ -89,7 +89,7 @@ export const VISITS = {
   vox: {
     room: 'lounge', hours: [960, 1230],
     knock: 'Open up, darling! Your doorbell needs a theme song. Mine.',
-    later: 'Fully booked? I love that for you, darling. Another night!',
+    later: 'Booked solid? Give me the name of your agent. I’m buying the agency.',
     versions: [
       {
         id: 'vox_twice',
@@ -101,21 +101,21 @@ export const VISITS = {
         thing: { painted: 'tv', taps: [
           [{ fx: 'vox_glitch' }, { say: 'tv', line: 'Welcome back to me! Tonight: me, live, next to me.' }, { lara: 'tilt' }],
           [{ fx: 'vox_glitch' }, { say: 'vox', line: 'Did he just wink? That’s my wink. Bark at him, darling.', pose: 'annoyed' }, { lara: 'howl', line: 'Woof!' }],
-          [{ lara: 'celebrate', line: 'Woof for both!' }, { fx: 'confetti' }, { say: 'vox', line: 'Standing ovation! One puppy, four paws. My best ratings ever.', pose: 'liked' }],
+          [{ lara: 'celebrate', line: 'Woof for both!' }, { fx: 'confetti' }, { say: 'vox', line: 'Both? Darling, you can’t vote twice. …Hold that thought. Get me the head of polling.', pose: 'liked' }],
         ] },
-        bye: [{ say: 'vox', line: 'And we’re off air. Both of us. Goodnight, darling!', pose: 'wave' }],
+        bye: [{ say: 'vox', line: 'And we’re off air. Unplug the smug bastard before he gets his own show.', pose: 'wave' }],
         note: 'Vox was on the TV, and also next to it. They argued.',
       },
       {
         id: 'vox_sofa_talk',
         cast: [{ who: 'vox', at: [330, 1150], sprite: 'idle' }],   // his standing picture has its own armchair
-        hello: [{ say: 'vox', line: 'Welcome to Sofa Talk. I brought my own chair. Obviously.' }, { lara: 'tilt', line: 'Can I have a chair?' }, { say: 'vox', line: 'You’re the guest of honour. Stars get the good rug.' }],
+        hello: [{ say: 'vox', line: 'Welcome to Sofa Talk. I brought my own chair. It’s taller.' }, { lara: 'tilt', line: 'Can I have a chair?' }, { say: 'vox', line: 'You’re the guest of honour. Stars get the good rug.' }],
         join: [{ pose: 'idle', ms: 2500 }, { pose: 'happy', ms: 6000 }],
         idle: ['Tonight’s big question: why am I so good at this?', 'My guest is adorable. The host is better. Moving on.', 'Cut to me. We’re on me? Good. Stay there.'],
         thing: { img: 'items/star_full', at: [478, 1180], size: 0.32, taps: [
           [{ thing: { hop: 26 }, fx: 'magic_twinkle' }, { say: 'vox', line: 'That star means applause, darling. Again. With feeling.' }, { lara: 'paw', go: 'thing' }],
           [{ thing: { hop: 26 }, fx: 'confetti' }, { lara: 'celebrate', line: 'Yay, Vox!' }, { say: 'vox', line: 'Thank you! Too kind! Don’t stop, I have all hour.', pose: 'celebrate' }],
-          [{ thing: { hop: 40 }, fx: 'confetti' }, { say: 'vox', line: '[shy] Fine. Some of that was for you. Most of it.', pose: 'shy' }, { lara: 'happy', fx: 'belly_hearts' }],
+          [{ thing: { hop: 40 }, fx: 'confetti' }, { say: 'vox', line: '[annoyed] She’s getting more applause than I am. On my show. …Keep rolling. I own the show.', pose: 'shy' }, { lara: 'happy', fx: 'belly_hearts' }],
         ] },
         bye: [{ say: 'vox', line: 'That’s our show! Same rug, another day. Bring snacks.', pose: 'celebrate' }],
         note: 'Vox held a talk show in the lounge. Lara was the guest of honour.',
@@ -126,7 +126,7 @@ export const VISITS = {
   pierrot: {
     room: 'bedroom', hours: [1020, 1230],
     knock: '*stands outside. Has been there an hour. Did not knock.* 🌹',
-    later: '*bows, points at tomorrow, blows a kiss at the door* 🌙 ♥',
+    later: '*bows, points at tomorrow, sits down on the step anyway* 🌙',
     versions: [
       {
         id: 'pierrot_flower',
@@ -162,7 +162,7 @@ export const VISITS = {
 
   pomni: {
     room: 'lounge', hours: [660, 1080],
-    knock: 'Hi! I knocked. Was that too loud? Sorry. It’s me.',
+    knock: 'It’s Pomni. Is this a bad time? You can say yes. I’m trying to get that to catch on.',
     later: 'Okay! That’s fine! Really! I like doors. Bye!',
     versions: [
       {
@@ -176,7 +176,7 @@ export const VISITS = {
           [{ say: 'pomni', line: 'Breathe in, breathe out. The pillow’s better at it.' }, { lara: 'yawn' }, { say: 'pomni', line: 'You yawned. Now I… oh no. Aaah. That’s nice.' }],
           [{ lara: 'settle', go: 'friend', fx: 'belly_hearts', ms: 1600 }, { say: 'pomni', line: 'She’s lying on my foot. I live here now.', pose: 'pet' }],
         ] },
-        bye: [{ say: 'pomni', line: 'A whole hour without screaming! Thank you, Lara.', pose: 'wave' }],
+        bye: [{ say: 'pomni', line: 'A whole hour without screaming. If anyone asks what we did, say nothing. I want to watch them try to process that.', pose: 'wave' }],
         note: 'Pomni came to sit down. That was the whole plan. It worked.',
       },
       {
@@ -188,7 +188,7 @@ export const VISITS = {
         thing: { img: 'items/juggling_ball', at: [440, 1115], size: 0.28, taps: [
           [{ thing: { to: [500, 1175], hop: 12 } }, { say: 'pomni', line: 'It moved! I knew it! I hate being right!' }, { lara: 'bow', go: 'thing' }],
           [{ lara: 'pounce', go: 'thing', line: 'Grrr!' }, { thing: { to: [390, 1180], hop: 26 } }, { say: 'pomni', line: 'You bit it? You’re so brave. I’m so sweaty.', pose: 'surprised' }],
-          [{ thing: { to: [440, 1115], hop: 12 } }, { say: 'pomni', line: 'Oh. It’s warm. Hi, ball. I’m sorry I screamed, ball.', pose: 'laugh' }, { lara: 'happy', fx: 'belly_hearts' }],
+          [{ thing: { to: [440, 1115], hop: 12 } }, { say: 'pomni', line: 'Okay, ball. I’m sorry I screamed. You’re sorry you followed me home. That second part’s important.', pose: 'laugh' }, { lara: 'happy', fx: 'belly_hearts' }],
         ] },
         bye: [{ say: 'pomni', line: 'I’m taking it home. We talked. Well, I talked.', pose: 'wave' }],
         note: 'A juggling ball followed Pomni into the lounge. They made up.',
@@ -204,16 +204,16 @@ export const VISITS = {
       {
         id: 'jax_lid',
         cast: [{ who: 'jax', at: [629, 704], sprite: 'sit', up: [590, 862] }],
-        hello: [{ say: 'jax', line: 'Occupied. Obviously. Go in the garden, fluffball.' }, { lara: 'howl', line: 'That’s MY seat!' }, { say: 'jax', line: 'Don’t see your name on it. I looked. Twice.' }],
+        hello: [{ say: 'jax', line: 'Occupied. Obviously. Go in the garden, fluffball.' }, { lara: 'howl', line: 'That’s MY seat!' }, { say: 'jax', line: 'Don’t see your name on it. See mine? I just wrote it.' }],
         join: [{ pose: 'look', ms: 7000 }],
         idle: ['Best chair in the house. Don’t tell the sofa.', 'I’m thinking. This is where people do it. Apparently.', 'You’re staring. Take a number, like everybody else.'],
         thing: { img: 'items/rubber_chicken', at: [470, 930], size: 0.46, taps: [
           [{ lara: 'sniff', go: 'thing' }, { say: 'jax', line: 'That’s Gerald. He’s next in line.' }],
           [{ thing: { hop: 34 }, fx: 'surprise_bubble' }, { lara: 'startled', line: 'It honked!' }, { say: 'jax', line: 'You squeezed him? He was about to tell me something.', pose: 'surprised' }],
-          [{ say: 'jax', line: 'He likes you. He hates everyone. …Yeah, me too. Shut up.' }, { lara: 'happy', go: 'thing' }],
+          [{ say: 'jax', line: 'He says you can cut in front of him. He’s lying. I taught him that.' }, { lara: 'happy', go: 'thing' }],
         ] },
         way: { at: [205, 1005], sprite: 'sulk', line: 'Fine! Damn. I’m up, I’m up. It was just getting warm.', idle: ['You took my seat. Fine. It was yours. Technically.', 'I’m not looking. Nobody’s looking. Gerald, turn around.'] },
-        bye: [{ say: 'jax', line: 'Lid’s warm. You’re welcome. That’s my good deed done.', pose: 'bye' }],
+        bye: [{ say: 'jax', line: 'Lid’s warm. I’m charging by the hour. You owe me for the last one.', pose: 'bye' }],
         note: 'Jax sat on the toilet lid for an hour. He called it thinking.',
       },
       {
@@ -225,10 +225,10 @@ export const VISITS = {
         thing: { img: 'items/shampoo_rose', at: [345, 1010], size: 0.42, taps: [
           [{ lara: 'sniff', go: 'thing' }, { thing: { hop: 20 }, fx: 'bath_foam' }, { say: 'jax', line: 'Ha! It foams! …It’s supposed to do that. Never mind.', pose: 'laugh' }],
           [{ say: 'jax', line: 'I swapped it. With the same shampoo. Think about it.' }, { lara: 'tilt', line: 'Huh?' }],
-          [{ thing: { hop: 20 }, fx: 'bath_foam' }, { lara: 'shake', go: 'thing', fx: 'rinse_shake' }, { say: 'jax', line: 'You smell nice. The BOTTLE. I meant the bottle.', pose: 'shy' }],
+          [{ thing: { hop: 20 }, fx: 'bath_foam' }, { lara: 'shake', go: 'thing', fx: 'rinse_shake' }, { say: 'jax', line: 'Look at you. Still checking. Heh.', pose: 'shy' }],
         ] },
         way: { at: [205, 1005], sprite: 'sulk', line: 'Nope. Nope. Turning round. I was never here.', idle: ['All done? Good. I was humming. Loudly.', 'I heard nothing. You’re welcome, fluffball.'] },
-        bye: [{ say: 'jax', line: 'It was just shampoo. All of it. I’m losing my touch.', pose: 'bye' }],
+        bye: [{ say: 'jax', line: 'You know what’s in the other bottle? …Later, fluffball.', pose: 'bye' }],
         note: 'Jax swapped the shampoo with the same shampoo. He is very proud.',
       },
     ],
@@ -242,20 +242,20 @@ export const VISITS = {
       {
         id: 'smg4_tour',
         cast: [{ who: 'smg4', at: [318, 1120], sprite: 'film' }],
-        hello: [{ say: 'smg4', line: 'Welcome to Lara’s Crib! Wipe your lens at the door.' }, { lara: 'happy', line: 'Am I the host?' }, { say: 'smg4', line: 'You’re the star, legend. I just do the talking.' }],
+        hello: [{ say: 'smg4', line: 'Welcome to Lara’s Crib! Wipe your lens at the door.' }, { lara: 'happy', line: 'Am I the host?' }, { say: 'smg4', line: 'You’re the star. I talk, you hit your marks. We’ve been over this. You ate a mark.' }],
         join: [{ pose: 'celebrate', ms: 1500 }, { pose: 'happy', ms: 5000 }],
         tour: [
           { at: [318, 1120], sprite: 'filmLow', line: 'And this is a rug. Riveting stuff. Moving on.' },
           { at: [300, 1024], sprite: 'film', line: 'A fireplace. Warm. On brand. Who pays the gas bill?' },
           { at: [392, 1044], sprite: 'film', line: 'The sofa. Purple. Smells like dog. Five stars.' },
-          { at: [318, 1120], sprite: 'film', line: 'And the owner! Look at that face. That’s the whole video.' },
+          { at: [318, 1120], sprite: 'film', line: 'And there’s the owner. Two hours lighting that sofa and the best shot’s her tail blocking it.' },
         ],
         thing: { img: 'items/popcorn_bowl', at: [462, 1170], size: 0.36, taps: [
           [{ lara: 'sniff', go: 'thing' }, { say: 'smg4', line: 'Don’t touch the popcorn. It’s a prop. It’s older than you.' }],
           [{ lara: 'eat', go: 'thing', fx: 'food_crumbs' }, { say: 'smg4', line: 'She’s eating the prop. Keep rolling. This is cinema.', pose: 'surprised' }],
           [{ fx: 'smg4_flash' }, { say: 'smg4', line: 'Fine, it’s fresh. I lied. Drama needs stakes, legend.', pose: 'laugh' }, { lara: 'celebrate' }],
         ] },
-        bye: [{ say: 'smg4', line: 'And that’s the house! Like, subscribe, mind the step.', pose: 'bye' }],
+        bye: [{ say: 'smg4', line: 'That’s the tour. Who gave the rug two minutes? Shit. I did.', pose: 'bye' }],
         note: 'SMG4 filmed a tour of the lounge. The rug got a full two minutes.',
       },
       {
@@ -263,13 +263,13 @@ export const VISITS = {
         cast: [{ who: 'smg4', at: [300, 1080], sprite: 'film' }],
         hello: [{ say: 'smg4', line: 'Special effects day! That tennis ball is a dragon.' }, { lara: 'tilt', line: 'It’s a ball!' }, { say: 'smg4', line: 'In post, legend! In post it’s a dragon. Be terrified.', pose: 'talk' }],
         join: [{ pose: 'bow', ms: 2500 }, { pose: 'look', ms: 5000 }],
-        idle: ['The dragon’s budget was four coins. Can you tell?', 'I’ll add the fire later. And the wings. And the dragon.', 'Mario read for the dragon. He ate the script.'],
+        idle: ['The dragon’s budget was four coins. Can you tell?', 'I’ll add the fire later. And the wings. And the dragon.', 'Mario auditioned for the dragon. Sent me a three-hour video of an egg. Didn’t hatch.'],
         thing: { img: 'items/tennis', at: [446, 1120], size: 0.24, taps: [
           [{ lara: 'pounce', go: 'thing', line: 'Got it!' }, { say: 'smg4', line: 'No, no, you’re scared of it! Scared, Lara!', pose: 'surprised' }],
           [{ thing: { to: [500, 1180], hop: 40 } }, { lara: 'startled', line: 'Eek!' }, { say: 'smg4', line: 'Yes! Terror! Real terror! You’re a natural, legend.', pose: 'celebrate' }],
-          [{ lara: 'pounce', go: 'thing', line: 'Grrr!' }, { thing: { to: [446, 1120], hop: 40 }, fx: 'smg4_flash' }, { say: 'smg4', line: 'Dragon’s dead. Damn. Fine. New ending. I love it.', pose: 'laugh' }],
+          [{ lara: 'pounce', go: 'thing', line: 'Grrr!' }, { thing: { to: [446, 1120], hop: 40 }, fx: 'smg4_flash' }, { say: 'smg4', line: 'There goes the dragon. And the sequel. And the theme park. …Run that back, that was brilliant.', pose: 'laugh' }],
         ] },
-        bye: [{ say: 'smg4', line: 'That’s a wrap! The dragon’s agent says hi.', pose: 'bye' }],
+        bye: [{ say: 'smg4', line: 'Cut! Get the ball’s agent on the phone. We’re doing a prequel.', pose: 'bye' }],
         note: 'SMG4 filmed Lara and a dragon. The dragon was a tennis ball.',
       },
     ],

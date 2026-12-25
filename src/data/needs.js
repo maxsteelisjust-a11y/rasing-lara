@@ -7,7 +7,7 @@ export const NEEDS = {
   energy:    { label: 'Energy', icon: '⚡', color: '#f7cf7a', start: 90, drain: 3,   weight: 1.0, help: 'bed', comes: 'A night in her den, or a nap by day 😴' },
   hygiene:   { label: 'Clean',  icon: '🫧', color: '#a9e0d4', start: 85, drain: 2,   weight: 0.7, help: 'bath', comes: 'Bath in the bathroom tub 🛁 · brushing helps too' },
   bladder:   { label: 'Potty',  icon: '🚽', color: '#c9b3f0', start: 90, drain: 4,   weight: 0.6, help: 'potty', comes: 'A trip to the toilet in the bathroom 🚽' },
-  fun:       { label: 'Fun',    icon: '🎾', color: '#ffb38a', start: 70, drain: 3,   weight: 1.0, help: 'toys', comes: 'Play in the bedroom, a lesson on the park mat, or a happy hop when you tap her 🎾' },
+  fun:       { label: 'Fun',    icon: '🎾', color: '#ffb38a', start: 70, drain: 3,   weight: 1.0, help: 'toys', comes: 'Play in the bedroom, a lesson in the training ring, or a happy hop when you tap her 🎾' },
   affection: { label: 'Love',   icon: '💗', color: '#ff7aa8', start: 70, drain: 2.5, weight: 1.2, comes: 'Stroke her with your finger to fill it' },
 };
 

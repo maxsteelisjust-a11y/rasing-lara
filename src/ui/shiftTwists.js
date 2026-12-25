@@ -1,5 +1,6 @@
 // The regulars' twists on the shift screen (data/regulars.js): how each visitor's order shows and what they pull at the counter, plus the surprises that
 // belong to one of them (Pierrot's juggling ball, Vox's advert, Gojo and the window). ui/shift.js calls these at its moments.
+import { readMs } from '../systems/talks.js';
 import { url } from '../core/assets.js';
 import { REGULARS, SYMBOLS, TWIST_LINES, TWIST_TEXT } from '../data/regulars.js';
 import { toast } from './toast.js';
@@ -37,8 +38,9 @@ export function twistFor(shift, c) {
         b.append(tag);
         return tag;
       });
-      shift.say(pick(TWIST_LINES.swap));
-      setTimeout(() => shift.say(null), SAY_MS);
+      const line = pick(TWIST_LINES.swap);
+      shift.say(line);
+      setTimeout(() => shift.say(null), readMs(line, SAY_MS));
     },
     end() { tags.forEach((t) => t.remove()); },
 

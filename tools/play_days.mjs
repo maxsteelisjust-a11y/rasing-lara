@@ -25,6 +25,8 @@ export const PLAYERS = {
   keen: { sitting: 60, away: 600, stars: [0.7, 0.27], wins: [0.97, 0.75, 0.5, 0.5], shifts: 3, lessons: 3, digs: 3, battles: 2 },
   calm: { sitting: 15, away: 1425, stars: [0.35, 0.5], wins: [0.9, 0.55, 0.3, 0.3], shifts: 1, lessons: 1, digs: 1, battles: 1 },
 };
+/** What they say is drawn with dice of its own: the lines never change his luck. */
+const words = (fn) => { const luck = Math.random; Math.random = () => 0.5; try { return fn(); } finally { Math.random = luck; } };
 const COST = { cook: 75, drink: 8, bath: 60, brush: 45, potty: 20, pet: 15, toy: 25, lesson: 60, dig: 20, scent: 35, shift: 150, chat: 14, gift: 10, play: 45, quest: 25, meeting: 75, battle: 200, cup: 170, act: 80, puppet: 55, party: 120, scene: 75, visit: 25, pack: 20, shop: 20, walk: 8, wait: 30 };   // real seconds
 
 let onGoodDay = () => {}, why = '', book = () => {};   // why = what the coins are for right now
@@ -99,7 +101,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
     for (const id of Object.keys(state.friends)) {
       const f = S.friends.of(id), at = S.whereabouts.at(id)?.zone;
       if (!f.met || !at) continue;
-      if (f.talkDay !== state.clock.day && time('chat')) { go(at); heard(id, S.friends.chat(id).scenes); }
+      if (f.talkDay !== state.clock.day && time('chat')) { go(at); heard(id, words(() => S.friends.chat(id)).scenes); }
       const like = D.VISITORS[id].likes?.find((x) => S.fridge.count(x)) || D.VISITORS[id].likes?.filter((x) => (D.ECONOMY.prices[x] || 99) <= 12)[0];
       if (like && S.friends.canGift(id) && (kind === 'keen' || state.clock.day % 3 === 0) && state.daddy.coins > 60 && time('gift')) { if (buyFood({ [like]: 1 })) heard(id, S.friends.gift(id, like)?.scenes); }
       if (S.friends.canPlay(id) && (kind === 'keen' || Object.keys(state.friends).indexOf(id) === state.clock.day % 5) && time('play')) heard(id, S.friends.played(id));
@@ -132,8 +134,8 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
     if (r.finds.some((f) => f.kind === 'prize')) news('rug', 'the moon rug');
   };
   const work = () => {
-    const job = S.noodleBar.hiring() && !S.noodleBar.blocked() ? S.noodleBar : S.bakery;
-    if (today.shifts >= P.shifts || !job.hiring() || !S.places.open(job === S.bakery ? 'bakery' : 'noodle_bar') || job.blocked() || !time('shift')) return false;
+    const late = !!S.bakery.lateGuest(), job = !late && S.noodleBar.hiring() && !S.noodleBar.blocked() ? S.noodleBar : S.bakery;   // late = a quest: somebody wants to be served after closing time
+    if ((today.shifts >= P.shifts && !late) || !job.hiring() || !S.places.open(job === S.bakery ? 'bakery' : 'noodle_bar') || job.blocked() || !time('shift')) return false;
     go(job === S.bakery ? 'bakery' : 'noodle_bar'); today.shifts++;
     const plan = job.plan(), served = plan.customers.map((c) => { const right = Math.random() < (kind === 'keen' ? 0.95 : 0.85), touch = Math.random() < P.stars[0] + 0.15 ? 0.9 : 0.5, j = job.judge(c, right ? c.want : [], touch); return { who: c.who, guest: c.guest, flawless: right && Math.random() < 0.8, ...j }; });
     const r = settle(job, served, plan.customers.length, { goosed: plan.surprise?.id === 'goose' && Math.random() < 0.9, late: plan.late });
@@ -215,7 +217,7 @@ export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {})
       if (round % 3 === 2) showCups();
       if (round) { fights(); extras(); }
       today.low = Math.min(today.low, state.lara.needs.affection);
-      if (state.clock.minutes > 1290 || state.clock.minutes < 360) { closeDay(); state.lara.activity = 'sleeping'; morning.skip(); state.lara.activity = 'awake'; }
+      if (state.clock.minutes > 1290 || state.clock.minutes < 360) { if (state.clock.minutes > 1290 && S.bakery.lateGuest()) work(); closeDay(); state.lara.activity = 'sleeping'; morning.skip(); state.lara.activity = 'awake'; }
       else if (left > 30) time('wait');
       turn();
       if (state.clock.day > days) break;

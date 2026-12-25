@@ -90,7 +90,7 @@ async function door(to) {
 }
 const DOORS = { bakery: 'town', noodle_bar: 'town', circus_stage: 'circus_gate', circus_lantern_lane: 'circus_gate', circus_willow_bridge: 'park' };   // not on the Map, or only on some days: in through a door
 const go = async (place) => { const t = Date.now(), from = (await g.place()).room; await walk(place); if (from !== place) eyes.went(place, Date.now() - t); };
-const walk = async (place) => { await settle(); await closeSheets(); if (DOORS[place] && (await g.place()).room !== place) { await go(DOORS[place]); await door(place); return; } if ((await g.place()).room !== place) { await bot.go(place).catch(async (e) => { if (await bot.busy() === 'free') throw e; await settle(); await bot.go(place); }); await sleep(700); await settle(); await screen(`room ${place}`); await marks(); } };
+const walk = async (place) => { await settle(); await closeSheets(); if (DOORS[place] && (await g.place()).room !== place) { await go(DOORS[place]); await door(place); return; } if ((await g.place()).room !== place) { await bot.go(place).catch(async (e) => { if (await bot.busy() === 'free') throw e; await settle(); await bot.go(place); }); if ((await g.place()).room !== place) { await settle(); await bot.go(place); if ((await g.place()).room !== place) wrong(`the Map to ${place}: she stays in ${(await g.place()).room}`); } await sleep(700); await settle(); await screen(`room ${place}`); await marks(); } };
 /** Is anything on the screen cut off, outside or covered? */
 async function screen(name) {
   for (const f of await ev(look, [12, 40])) wrong(`${name}: ${f}`);
@@ -180,7 +180,7 @@ const DO = {
     }
     if (!up) { wrong(`tapped her four times, no ring (${JSON.stringify(await ev(() => { const r = window.__lara.scenes.room(), b = r.brain; return { mode: r.touch.mode, zone: r.touch.zone, pose: r.lara.pose, sleeps: b.sleeping, plan: b.planOwner, potty: r.potty.on, play: r.play.mode, place: r.place }; }))})`); return false; }
     await sleep(500); await screen('ring');
-    await page.locator('#ring button').nth(did['pet'] % 2 || 0).click({ timeout: 2500 }).catch(() => {}); count('pet'); await sleep(3500); await settle();
+    await bot.tap(`#ring button:nth-child(${(did.pet || 0) % 2 + 1})`); count('pet'); await sleep(3500); await settle();
   },
   async toy() {
     await go('bedroom'); await dock('Toys'); await screen('toys');

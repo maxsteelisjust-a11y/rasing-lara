@@ -140,13 +140,13 @@ export const HOME_SPOTS = {
   burrow_teddy: {
     weight: 3, gain: { affection: 2 },
     daddy: [{ pose: 'tilt', ms: 1600, act: 'chime', line: ['What time is it, teddy?', 'Teddy says now. Right now, Daddy.', 'It’s always cuddle time. I checked.'] }, { cuddle: true },
-      { pose: 'happy', ms: 3400, host: ['It’s always that time. I broke it until it smiled.', 'I asked it for noon once. It hugged me. Dreadful.', 'Tick, tock, squeeze. Such a simple little soul.'] }],
+      { pose: 'happy', ms: 3400, host: ['It’s always that time. I broke it until it smiled.', 'I asked it for noon once. It hugged me twelve times.', 'Tick, tock, squeeze. Such a simple little soul.'] }],
     own: [[{ pose: 'look', ms: 1800, act: 'chime' }, { pose: 'paw', ms: 2200, line: ['It’s time, Daddy. It’s on the clock.', 'Late for cuddles! Hurry!'] }]],
   },
   burrow_lamp: {
     weight: 2, gain: { fun: 1 },
     daddy: [{ pose: 'look', ms: 2400, act: 'bend', line: ['It’s looking at me!', 'It bowed. I’m a princess.', 'Hello, flower. Do you see me too?'] }, { pose: 'happy', ms: 1200 },
-      { pose: 'tilt', ms: 3200, host: ['It leans to whoever’s warmest. Never once to me.', 'Don’t pet it. It follows people home.', 'Crooked? No. Everyone else stands wrong.'] }],
+      { pose: 'tilt', ms: 3200, host: ['It leans towards the warmest thing in the room. You just beat a light bulb.', 'Don’t pet it. It follows people home.', 'Crooked? No. Everyone else stands wrong.'] }],
     own: [[{ pose: 'look', ms: [2600, 3600], act: 'bend' }, { pose: 'tilt', ms: 1700, line: ['You’re bent, flower.', 'It wants a pat, I think.'] }]],
   },
   burrow_strings: {

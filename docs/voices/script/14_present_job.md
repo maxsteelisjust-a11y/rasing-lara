@@ -6,10 +6,10 @@ The Grinch’s first meeting is in 08_grinch.md. Everybody is in on it; it all g
 ### Taking Gojo’s present
 - `PRE001` **Gojo:** I see everything, kiddo.
 - _(Lara: look, “…”)_
-- `PRE002` **Gojo:** Go on. Take it. I want to see where this goes.
+- `PRE002` **Gojo:** Go on. Take it. I’m grading the getaway.
 - _(Lara: happy)_
 - _gets it back:_
-- `PRE003` **Gojo:** My present! Stolen and returned! I’m shocked. Look. Shocked face.
+- `PRE003` **Gojo:** Back already? Ten for speed. Zero for returning to the scene of the crime. Want to see how I’d do it?
 
 ### Taking Mahito’s present
 - `PRE004` **Mahito:** Careful. It bites. Hee hee. No, it doesn’t.
@@ -23,7 +23,7 @@ The Grinch’s first meeting is in 08_grinch.md. Everybody is in on it; it all g
 - _(Vox: talk)_
 - `PRE007` **Vox:** Breaking news! A robbery! Of me! Ratings are superb!
 - _(Lara: look)_
-- `PRE008` **Vox:** Slower, darling. Let them see the box.
+- `PRE008` **Vox:** Slower, darling. Label towards the camera. The sponsor paid for the robbery.
 - _(Lara: bow)_
 - _(Lara: happy)_
 - _gets it back:_
@@ -43,7 +43,7 @@ The Grinch’s first meeting is in 08_grinch.md. Everybody is in on it; it all g
 
 ### Taking Pomni’s present
 - _(Pomni: panic)_
-- `PRE011` **Pomni:** Is this a robbery? Take it! I’m so sorry!
+- `PRE011` **Pomni:** Is this a robbery?! Fine, take it! Why am I getting robbed by a DOG?
 - _(Lara: tilt, “…Woof?”)_
 - _(Pomni: gift)_
 - `PRE012` **Pomni:** Do you need a bag? I have a bag.
@@ -58,7 +58,7 @@ The Grinch’s first meeting is in 08_grinch.md. Everybody is in on it; it all g
 - `PRE014` **Jax:** What? I’m helping. Him. You. Whoever’s winning.
 - _(Lara: look, “…”)_
 - _(Jax: shy)_
-- `PRE015` **Jax:** Tell nobody I returned something.
+- `PRE015` **Jax:** I put it back. You saw me steal it. That’s where the story ends.
 - _(loot leaves)_
 - _gets it back:_
 - `PRE016` **Jax:** Huh. It’s lighter. I’m not accusing anybody. Yet. Fluffball.

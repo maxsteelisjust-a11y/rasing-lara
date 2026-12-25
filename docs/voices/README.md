@@ -1,11 +1,13 @@
 # The voices: how the words get into the game
-**Words and code are two separate jobs.** Astra writes the words, the Claude chat checks them, Claude Code puts them in with a tool that can change nothing else. Claude Code: leave this folder alone until step **P2** on the board.
+**Words and code are two separate jobs.** Astra writes the words, the Claude chat checks them, Claude Code puts them in with a tool that can change nothing else. 
+**All of it is in the game since 25 Dec 2026 (step P2).** `script/` is made new from the game as it is now, so new lines can start from there at any time. The files that went in lie in `done/`: read them as examples, never `apply` them again, their codes belong to the old script.
 
 | Folder | What | Who writes |
 |---|---|---|
 | `script/` | every line in the game today, per friend, in story order, each with a code (made by `node tools/voice_script.mjs make`) | the tool |
 | `new/` | Astra's new lines, one file per friend: `mahito.md`, `pomni.md` … | Astra |
-| `ready/` | checked and approved, this is what goes into the game | Claude chat |
+| `ready/` | checked and approved, this is what goes into the game next (empty now) | Claude chat |
+| `done/` | in the game since 25 Dec 2026; `done/astra/` = her files before they were checked | – |
 
 ## For Astra: understand it first
 Raising Lara is a small story and parody game on a phone. Daddy (the player) raises Lara, a pink puppy. Characters from other shows live around her and slowly become her friends, from 0 to 10 hearts. There are no voice recordings: every line is read in a bubble.
@@ -44,7 +46,7 @@ At the end of your file write `SOFTER: ` and the codes of lines that did get mil
 - It fits the line before it, the line after it and what is happening in the scene. Nobody knows something that has not happened yet.
 - Leave good lines alone. The ones under "Protect" in `docs/LINE_REVIEW_ASTRA.md` stay word for word.
 
-**Learned so far (`ready/` holds the examples to follow; Pomni, Vox and SMG4 needed almost nothing):**
+**Learned so far (`done/` holds the examples to follow; Pomni, Vox and SMG4 needed almost nothing):**
 - Keep the edge. When an old line is sharper, stranger or creepier than the new one, the old one stays. Whimsical alone is too soft.
 - A Chat line comes out of nowhere: it must make sense without the line before it in the list.
 - Quests: keep the reason ("then they wandered off") and say it like a person: "before noon", not "between 10:00 and 12:00".
@@ -58,7 +60,7 @@ At the end of your file write `SOFTER: ` and the codes of lines that did get mil
 - If something happens in a TALK, give it a line of its own: *two little knocks come back*.
 
 ## Scenes with more than one of them
-All eleven are written and lie in `ready/` (25 Dec 2026): Mahito, Pomni, Vox, SMG4, Jax and Gojo by Astra, checked by the Claude chat; **Pierrot, the Grinch, Max, the Jester, the Ticket Master, `acts.md` and `together.md` by the Claude chat** because Astra was out of credits. Those are worth a second reader when she is back.
+All eleven are written, in the game and lie in `done/` (25 Dec 2026): Mahito, Pomni, Vox, SMG4, Jax and Gojo by Astra, checked by the Claude chat; **Pierrot, the Grinch, Max, the Jester, the Ticket Master, `acts.md` and `together.md` by the Claude chat** because Astra was out of credits. Those are worth a second reader when she is back.
 - **First each alone, then together.** Write both friends' own files, then read every scene they are in: `12_together.md`, `13_circus.md`, `14_present_job.md`, and their lines in somebody else's script (Jax speaks in Pomni's first meeting).
 - **They answer each other.** A group scene is not everybody saying one funny line in turn. Somebody wants something, somebody is in the way, somebody makes it worse, one of them wins, and Lara changes something.
 - **You may change the other one's line in a scene too, when the answer needs it.** Then it must be right for both. For friends who are ready, only when the scene is really better for it, with the reason behind it in the file.
@@ -114,5 +116,14 @@ Before you hand in: read the friend once more from top to bottom with your new l
 The codes belong to the script as it is now: don’t run `make` again before the new lines are in the game.
 `node tools/voice_script.mjs check docs/voices/new/<friend>.md`, then `compare`: every line beside its old one against "The edge" (this comes first, before anything else), read it as a story, fix, copy to `ready/`. Try all of `ready/` with `apply`, run `test_quests` and the browser scenes, put `src` back.
 
-## For Claude Code, in step P2
-`node tools/voice_script.mjs apply docs/voices/ready/*.md` puts in every changed line. It compares all data before and after and undoes everything if anything else changed. A line that is not the same as in the script any more is left out and listed: put that one in by hand. `acts.md` = the two circus acts, `together.md` = the last pass over the group scenes. **Lara’s own lines (`data/speech.js`, `data/homeSpots.js`) stay exactly as they are** (owner, 25 Dec 2026). Pierrot’s NEW lines: `*mime* | alone: what he says instead` = { text, words }. **ASIDE** = like a WALK, but these two are never in the park or town at the same time: “circus stage” ones are little moments there (data/circusMoments.js, bubbles), “get-together” ones play while everybody sits down for a movie night or picnic, one each time, only when both are there. STAGE, NEW, TALK, WALK (at the end of their people's in CHATS, data/strolls.js) and every WISH marked “yes” are built with docs/PLAYTEST_1.md section 5. Write no lines of your own; a line that doesn't fit its bubble is noted in the LOG.
+## For Claude Code: putting new ones in
+1. `node tools/voice_script.mjs apply docs/voices/ready/*.md` puts in every changed line. It compares all data before and after and undoes everything if anything else changed. A line that is not the same as in the script any more is left out and listed: put that one in by hand.
+2. By hand, words only, in the file's own order:
+   - **NEW** hello, chat, goodbye → `data/friendLines.js` (three lists per pool, from 0, 4 and 8 hearts); **STAGE** = in which list. Pierrot's `*mime* | alone: what he says instead` = `{ text, words }`.
+   - **TALK** → `data/talks.js` (`from` hearts, or `story` = after so many scenes of "One little star"; Lara's answers `{ lara }`, what happens `{ does }`).
+   - **WALK** → at the end of their people's in CHATS, `data/strolls.js`.
+   - **ASIDE** (these two are never in the park or town together): "circus stage" → `data/circusMoments.js`; "get-together" → ASIDES in `data/groupEvents.js`, one while everybody sits down.
+   - every **WISH** marked "yes".
+3. `node tools/check_content.mjs` (length, swearing, names, faces), `node tools/test_talks.mjs`, `node tools/test_talks_play.mjs`, `node tools/test_quests.mjs`. Then `make` once, and move what went in to `done/`.
+
+**Lara’s own lines (`data/speech.js`, `data/homeSpots.js`) stay exactly as they are** (owner, 25 Dec 2026). Write no lines of your own; a line that doesn't fit its bubble is noted in the LOG.

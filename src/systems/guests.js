@@ -7,8 +7,9 @@ import { VISITORS, heartsOf } from '../data/visitors.js';
 import { whereabouts } from './whereabouts.js';
 import { GUESTS, GUESTS_PER_SHIFT } from '../data/guests.js';
 
-/** The lines that may be said now; a line is a string, or { text, needs: visitor id }. */
-export const speakable = (lines) => lines.filter((l) => !l.needs || state.friends[l.needs]?.met).map((l) => l.text ?? l);
+const met = (id) => !!state.friends[id]?.met, known = (l) => (!l.needs || met(l.needs)) && (!l.unless || !met(l.unless));
+/** The lines that may be said now; a line is a string, or { text, needs: visitor id } (unless = only as long as she has not met them). */
+export const speakable = (lines) => lines.filter(known).map((l) => l.text ?? l);
 
 /** Is this quest of theirs done? (the save counts how far each chain is) */
 export function questDone(who, quest) {
@@ -20,10 +21,12 @@ export const questAsked = (quest) => Object.keys(VISITORS).some((who) => questDo
 
 /** Has a silent visitor said their first words? From the quest `speaks` on (data/visitors.js). */
 export const speaks = (id) => questDone(id, VISITORS[id]?.speaks);
-/** speakable() for one visitor: a line with `from` waits for that many hearts, and alone with Lara a visitor who has found their voice says the line's `words`: { text, words }. */
+/** May this visitor say this line now? One with `from` / `to` belongs to so many hearts. */
+export const fitsNow = (id, l, hearts = heartsOf(state.friends[id]?.points || 0)) => known(l) && hearts >= (l.from || 0) && hearts <= (l.to ?? Infinity);
+/** speakable() for one visitor: the lines that fit her hearts, and alone with Lara a visitor who has found their voice says the line's `words`: { text, words }. */
 export const voiced = (id, lines, alone) => {
-  const words = alone && speaks(id), hearts = heartsOf(state.friends[id]?.points || 0);
-  return speakable(lines.filter((l) => !l.from || hearts >= l.from).map((l) => (words && l.words ? { ...l, text: l.words } : l)));
+  const words = alone && speaks(id);
+  return lines.filter((l) => fitsNow(id, l)).map((l) => (words && l.words) || (l.text ?? l));
 };
 
 export const guests = {

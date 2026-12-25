@@ -18,7 +18,7 @@ export const KEEPSAKES = {
   gojo:    { name: 'Empty sweet box', who: 'gojo', img: 'items/keepsake_gojo', at: ['gojo_academy', 'park'], smell: 'Sugar! So much sugar…',
     line: 'I left one for you, kiddo. Then I ate that one too.' },
   mahito:  { name: 'Sock, nearly a duck', who: 'mahito', img: 'items/keepsake_mahito', at: ['mahito_burrow', 'park'], smell: 'Sock. No, duck. No, sock?',
-    line: 'Sock on Monday. Duck on Friday. It got stuck on Wednesday, hee hee.' },
+    line: 'Sock on Monday. Duck on Friday. It got stuck on Wednesday.' },
   vox:     { name: 'Vox, framed by Vox', who: 'vox', img: 'items/keepsake_vox', at: ['lara_live', 'park'], smell: 'It smells… shiny?',
     line: 'My spare portrait, darling. There are forty. Do dust this one.' },
   jax:     { name: 'Daddy’s missing spoon', who: 'jax', img: 'items/keepsake_jax', at: ['circus_gate', 'town'], smell: 'Hey! That’s OUR kitchen!',

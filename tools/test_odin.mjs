@@ -132,11 +132,11 @@ test('he waits by the door when she comes home, and not when the setting is off'
   state.clock.day = 50; odin.morning(); assert.equal(state.odin.need, null); assert.ok(!odin.hungry());
 });
 
-test('what friends say: everybody who comes to the house, two at least, 12 words at most, Pierrot in mime', () => {
+test('what friends say: everybody who comes to the house, two at least, lines that fit a small bubble, Pierrot in mime', () => {
   for (const id of Object.keys(VISITS)) if (id !== 'max') assert.ok(ODIN_SEEN[id]?.lines.length >= 2, id);
-  const words = (l) => (l.text || l).replace(/\*[^*]*\*/g, '').split(/\s+/).filter((w) => /\w/.test(w)).length;
-  for (const [id, { lines }] of Object.entries(ODIN_SEEN)) { assert.ok(VISITORS[id]); for (const l of lines) { assert.ok(words(l) <= 12, l); if (id === 'pierrot') assert.match(l.text || l, /^\*/); } }
-  for (const [id, b] of Object.entries(BEGS)) { assert.ok(VISITORS[id]); assert.ok(words(b.line) <= 12, b.line); }
+  const words = (l) => l.replace(/\*[^*]*\*/g, '').split(/\s+/).filter((w) => /\w/.test(w)).length, fits = (l) => assert.ok((l.text || l).length <= 110, l);
+  for (const [id, { lines }] of Object.entries(ODIN_SEEN)) { assert.ok(VISITORS[id]); for (const l of lines) { fits(l); if (id === 'pierrot') assert.match(l.text || l, /^\*/); } }
+  for (const [id, b] of Object.entries(BEGS)) { assert.ok(VISITORS[id]); fits(b.line); }
   for (const l of Object.values(LARA).flat()) assert.ok(words(l) <= 9, l);
   for (const id of [...Object.keys(CARE), 'food']) assert.ok(NOTES[id].length >= 2, id);
   assert.ok(ODIN.size < 1);

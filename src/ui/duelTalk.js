@@ -7,6 +7,7 @@ import { CHEER } from '../data/duels.js';
 import { BANTER, BANTER_RULES as B } from '../data/banter.js';
 import { HERO } from '../systems/duel.js';
 import { voiced } from '../systems/guests.js';
+import { readMs } from '../systems/talks.js';
 
 const PAL_TALKS = 0.35;   // how often the second one of a pair speaks up
 export const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
@@ -39,11 +40,12 @@ export function makeTalk(el, { voice = null, name = '', head = null, pal = null,
     spoke = round;
     setTimeout(() => {
       if (!el.isConnected) return;
-      bubble('header', 'du-taunt', by.name, banter(by.voice, moment), B.ms);
+      const line = banter(by.voice, moment), ms = readMs(line, B.ms);
+      bubble('header', 'du-taunt', by.name, line, ms);
       talk.face = headOf(by.head, B.mood[moment]);
       redraw();
       clearTimeout(faceTimer);
-      faceTimer = setTimeout(() => { talk.face = null; if (el.isConnected) redraw(); }, B.ms);
+      faceTimer = setTimeout(() => { talk.face = null; if (el.isConnected) redraw(); }, ms);
     }, B.wait);
     return true;
   }

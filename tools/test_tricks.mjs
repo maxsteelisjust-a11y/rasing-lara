@@ -21,7 +21,6 @@ import { friends } from '../src/systems/friends.js';
 habits.init();
 const tests = [], test = (name, fn) => tests.push([name, fn]);
 const fresh = () => replaceState(freshState());
-const words = (l) => l.replace(/\[[a-z ]+\]/g, '').split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
 const text = (l) => (typeof l === 'string' ? [l] : [l.text, l.words]);
 const ids = Object.keys(TRICKS), FX = Object.keys(manifest.fx);
 
@@ -44,14 +43,14 @@ test('the data: real poses and effects, one trick per friend, one lesson per fri
   assert.deepEqual(Object.keys(REACT).sort(), Object.keys(VISITORS).sort(), 'everybody has a word to it');
 });
 
-test('the lines: short, never twice the same, Pierrot only mimes, Max only barks, at most one swear a lesson', () => {
+test('the lines: short, never twice the same, Pierrot only mimes, Max only barks', () => {
   const said = [];
-  for (const [who, l] of Object.entries(LESSONS)) { said.push(...[...l.show, ...l.oops, ...l.done].flatMap(text)); assert.ok(([...l.show, ...l.oops, ...l.done].flatMap(text).join(' ').match(/\b(hell|damn|shit|ass)\b/gi) || []).length <= 1, who); }
+  for (const l of Object.values(LESSONS)) { said.push(...[...l.show, ...l.oops, ...l.done].flatMap(text)); }
   for (const r of Object.values(REACT)) said.push(...r.mine, ...Object.values(r.others).flat(), ...r.any);
   for (const id of ids) { said.push(...TRICKS[id].proud, ...TRICKS[id].steps.map((s) => s.say), ...TRICKS[id].wrong.flat().map((s) => s.say)); }
   said.push(...UNSURE, ...DONE, ...PROUD);
   const lines = said.filter(Boolean);
-  for (const l of lines) assert.ok(words(l) <= 13, `"${l}" is ${words(l)} words`);
+  for (const l of lines) assert.ok(l.length <= 110, `"${l}" does not fit a small bubble`);
   assert.equal(new Set(lines).size, lines.length - 1, 'every line once (her two sneezes are the same on purpose)');
   for (const l of [...REACT.pierrot.mine, ...Object.values(REACT.pierrot.others).flat(), ...REACT.pierrot.any]) assert.match(l, /^\*.*\*/, l);
   for (const l of REACT.max.any) assert.match(l, /^(Woof!( \[wag\])?|\*.*\*)$/, l);

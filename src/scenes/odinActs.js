@@ -20,7 +20,12 @@ const toward = (t, x) => t.fig.face(x - t.fig.x || 1);
 const beside = (t, p, dx) => t.room.standPoint({ x: Phaser.Math.Clamp(p.x + dx, t.room.room.floor.left + 60, t.room.room.floor.right - 60), y: p.y });
 
 export const ACTS = {
-  async sit(t, ms = [7000, 14000]) { await t.hold(pick(UP), between(ms) * 0.55); await t.hold('sit', between(ms) * 0.45); },
+  /** Where he is; broken off on his way past the sofa or a bowl, he finds the next free spot first. */
+  async sit(t, ms = [7000, 14000]) {
+    const { fig } = t, at = [fig.x, fig.y];
+    if (!fig.seat && !t.life.spots.stays(at)) await t.walk(t.spot('sit', { near: at }));
+    await t.hold(pick(UP), between(ms) * 0.55); await t.hold('sit', between(ms) * 0.45);
+  },
 
   async stroll(t, ms) {
     const tree = t.room.props.items.tree;
@@ -199,7 +204,7 @@ export const ACTS = {
     const her = L(t), room = t.room, gap = room.props.laraHeightAt(her.y);
     t.with = true;
     const place = room.standPoint({ x: Phaser.Math.Clamp(her.x, room.room.floor.left + 110, room.room.floor.right - gap * 1.5), y: her.y });
-    const at = [place.x + gap * 1.25, place.y + 2];
+    const at = [place.x + gap * 1.25, place.y - 2];
     if (!t.life.spots.fits('play', at, true)) return ACTS.chase(t);
     const goes = t.walk(at, 'run', 0.8);
     if (!await t.lara([{ walk: place }])) return undefined;

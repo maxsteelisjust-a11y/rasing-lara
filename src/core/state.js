@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 59;
+export const SAVE_VERSION = 60;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -51,6 +51,7 @@ export function freshState() {
     acts: asMap(),                         // circus acts (systems/acts.js): { juggle: { day, today: paid shows that day, friendDay, best: [stars per level] } }
     puppets: { day: 0, count: 0 },         // Pierrot's puppet stories (systems/puppetShows.js): the last show's game day, shows seen
     cross: { day: 0, seen: [], heard: {} },   // the friends and each other (systems/crossover.js): the last little scene's game day, scenes seen, chats heard per company
+    talks: { told: [], heard: asMap(), today: asMap() },   // what friends have told her (systems/talks.js): conversations (data/talks.js), lines heard per list { 'gojo:chat': [3, 0] }, today's short lines per friend
     stories: { day: 0, seen: [] },         // the 8 and 10 heart scenes (systems/bigScenes.js): the last one's game day, scenes seen
     circus: { story: { n: 0, part: 0, day: 0, choice: null }, // the two who run the circus: their story (systems/circusStory.js): scenes done, parts done of the one that is on, game day of the last one, what Daddy chose
       ticket: { n: 0, day: 0, full: 0, room: 0 },          // Lara's ticket (systems/ticket.js): punches on this card, game day of the last one, full cards, furniture she had then

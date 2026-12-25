@@ -14,15 +14,15 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 
 ### Chat
 - `TIC008` I colour every ticket by hand. This one took a feeling.
-- `TIC009` There is a spreadsheet, sir. You’re in it. Column G.
+- `TIC009` There is a spreadsheet, sir. You’re in it. Column G. You’ve gone up twice, and down once, for the whistling.
 - `TIC010` I don’t sleep. I have espresso and a purpose.
 - `TIC011` [annoyed] No running. No shouting. No Jax. That’s rule nine. _(met: jax)_
 - `TIC012` I’ve read the ethics book twice. We’re fine. Mostly.
-- `TIC013` Rule one: enjoy yourself. Rule two is much longer.
+- `TIC013` Rule one is very short, miss. “Let them in.” I’ve spent eighty-nine rules recovering from it.
 - `TIC014` Rule forty: no juggling in the queue. There was an incident.
 - `TIC015` The management thinks he hired me. I let him.
 - `TIC016` I count the stars at closing. One was late. We spoke.
-- `TIC017` Stripes must line up. I measured the tent. Twice.
+- `TIC017` Stripes must line up. I measured the tent. It has apologised.
 - `TIC018` Nine languages, he says. I check the spelling.
 - `TIC019` Tea for Pierrot. Four sugars.
 - `TIC020` [happy] He believes I haven’t noticed.
@@ -34,12 +34,12 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `TIC024` [annoyed] Is that mud, miss? How… seasonal. _(if: dirty)_
 - `TIC025` [annoyed] Someone moved my pen. I’m not upset. I’m listing suspects.
 - `TIC026` [surprised] Please don’t lick the rope. It’s been sorted.
-- `TIC027` [happy] Paw prints. A perfect row. I haven’t the heart to mop.
+- `TIC027` [happy] Paw prints. A perfect row. Rule nineteen: evidence is not to be mopped.
 - `TIC028` [annoyed] Glitter is forever, miss. I’ve accepted that. On paper.
 
 ### Kind, filed as something else
 - `TIC029` Row one, seat one. It has a cushion. That’s a safety measure.
-- `TIC030` [happy] I punched your ticket twice. A clerical error. Keep it.
+- `TIC030` [happy] I’ve put you down as staff, miss. It’s the only way to give a dog a chair.
 - `TIC031` [happy] You may sit with me, miss. It’s allowed. I changed the rule.
 - `TIC032` The muffin is for inspection. She has inspected it. Good.
 - `TIC033` [happy] I’ve filed you under ‘essential’. It’s a very short list.
@@ -56,7 +56,7 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 
 ### Goodbye
 - `TIC042` Goodnight, miss. I’ll do the lights. I always do the lights. _(if: evening)_
-- `TIC043` Safe home, sir. Text when… no. She can’t. Pity.
+- `TIC043` Safe home, sir. The third lamp on your street flickers. I’ve written to it.
 - `TIC044` Until tomorrow, miss. I’ve pencilled you in. In ink.
 - `TIC045` The gate will be here, miss. So will I. That’s certain.
 
@@ -73,57 +73,75 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - `TIC055` Pierrot asked for a second poster. For home. By mime. Twice.
 - `TIC056` [surprised] The dust came back, miss. When I looked at the poster.
 
+## Talks (each told once, one a day, with the first Chat)
+
+### “Rule one”
+- 🔒 after scene 1 of “One little star”
+- `TIC057` **The Ticket Master:** The wall says ninety rules, miss. I wrote eighty-nine. The first was already painted on the booth when I came: LET THEM IN. No signature. I looked.
+- `TIC058` **The Ticket Master:** I have been adding to it for years. Who may not. When not. With what under their coat. One gets carried away.
+- `TIC059` **The Ticket Master:** Then you came, with a flyer that had been inside a goose, and licked my ink. There was a rule about dogs. I had the pen in my hand.
+- `TIC060` **The Ticket Master:** But rule one was there first, miss. One has to respect the paint.
+
+### “Lost property”
+- 🔒 after scene 1 of “One little star”
+- `TIC061` **The Ticket Master:** This is the lost property, miss. One glove. Four umbrellas. A tooth. A marriage, briefly. They came back for it.
+- `TIC062` **Lara:** What’s that one?
+- `TIC063` **The Ticket Master:** A Tuesday. A gentleman said he had lost it here. I looked everywhere. In the end I gave him a Wednesday.
+- `TIC064` **Lara:** *puts her ball in the box*
+- `TIC065` **The Ticket Master:** That isn’t lost, miss. You’re holding the… Ah. I see. You wish to have to come back for it.
+- `TIC066` **The Ticket Master:** I’ll need a signature. …Not with the tongue. Thank you. That will do.
+
 ### What he wrote down (only said when it is true; {…} is filled in and must stay)
 - _away:_
-- `TIC057` {days} days, sir. She waited. I have the hours.
-- `TIC058` {days} days without you, sir. I kept the seat warm.
+- `TIC067` {days} days, sir. Somebody asked for your seat. He’s been spoken to.
+- `TIC068` {days} days without you, sir. I kept the seat warm.
 - _cup:_
-- `TIC059` [happy] First place. I’d left room for it on the list.
-- `TIC060` [happy] A cup, miss. I had already dusted the shelf.
+- `TIC069` [happy] First place. I’d left room for it on the list.
+- `TIC070` [happy] A cup, miss. I had already dusted the shelf.
 - _won:_
-- `TIC061` [happy] You beat {friend}. I’ve filed it under ‘finally’.
-- `TIC062` [laugh] {friend} lost to a puppy. I framed the page.
+- `TIC071` [happy] You beat {friend}. I’ve filed it under ‘finally’.
+- `TIC072` [laugh] {friend} lost to a puppy. I framed the page.
 - _trick:_
-- `TIC063` [happy] She can do ‘{skill}’ now. I added a column.
-- `TIC064` [happy] ‘{skill}’, says my list. Underlined. By me.
+- `TIC073` [happy] She can do ‘{skill}’ now. I added a column.
+- `TIC074` [happy] ‘{skill}’, says my list. Underlined. By me.
 - _furniture:_
-- `TIC065` New: {furniture}. Good. The room was untidy without it.
-- `TIC066` {furniture}, I hear. Straight, I hope. I could come and check.
+- `TIC075` New: {furniture}. Good. The room was untidy without it.
+- `TIC076` {furniture}, I hear. Straight, I hope. I could come and check.
 - _visitor:_
-- `TIC067` {friend} was at your house. Do count the spoons.
-- `TIC068` {friend} came to see you, miss. I have the guest list.
+- `TIC077` {friend} was at your house. Do count the spoons.
+- `TIC078` {friend} came to see you, miss. I have the guest list.
 - _lost:_
-- `TIC069` {friend} won. I checked {their} sleeves. Twice.
-- `TIC070` {friend} won. It happens. I’ve asked for a recount.
+- `TIC079` {friend} won. I checked {their} sleeves. Twice.
+- `TIC080` {friend} won. It happens. I’ve asked for a recount.
 - _oops:_
-- `TIC071` [happy] We won’t mention the rug, miss. It’s in the file.
-- `TIC072` An accident at home, miss. Everybody’s file has that page.
+- `TIC081` [happy] We won’t mention the rug, miss. It’s in the file.
+- `TIC082` An accident at home, miss. Everybody’s file has that page.
 - _bath:_
-- `TIC073` [happy] Freshly washed. Thank you. Truly. Thank you.
-- `TIC074` [happy] A bath today. I could smell the shampoo from the lane.
+- `TIC083` [happy] Freshly washed. Thank you. Truly. Thank you.
+- `TIC084` [happy] A bath today. I could smell the shampoo from the lane.
 - _late:_
-- `TIC075` It’s past her bedtime. I made a chart. It’s laminated.
-- `TIC076` It’s late, miss. I didn’t see you. Officially.
+- `TIC085` It’s past her bedtime. I made a chart. It’s laminated.
+- `TIC086` It’s late, miss. I didn’t see you. Officially.
 - _place:_
-- `TIC077` {place}, {time}. You brought some of it with you.
-- `TIC078` {place} first, then us. I’m not offended. I noted it.
+- `TIC087` {place}, {time}. You brought some of it with you.
+- `TIC088` {place} first, then us. I’m not offended. I noted it.
 - _meal:_
-- `TIC079` {food}. There’s a little on your chin, miss.
-- `TIC080` {food}, all of it. I’ve updated the chart.
+- `TIC089` {food}. There’s a little on your chin, miss.
+- `TIC090` {food}, all of it. I’ve updated the chart.
 - _quiet:_
-- `TIC081` A quiet day, miss. Those fit on one line.
-- `TIC082` [happy] Nothing to report, miss. I reported it anyway.
+- `TIC091` A quiet day, miss. Those fit on one line.
+- `TIC092` [happy] Nothing to report, miss. I reported it anyway.
 
 ### He punches her ticket, once a day
-- `TIC083` Punch four. A good one. Slightly left. _(n: 4)_
-- `TIC084` Half a card, miss. The other half is looking forward to it. _(n: 5)_
-- `TIC085` Nine. I’ve sharpened the pencils. No reason. _(n: 9)_
-- `TIC086` [laugh] Ten, miss. A full card.
-- `TIC087` [happy] I’ll allow myself a smile. There. _(n: 10)_
-- `TIC088` [happy] Punched, miss. The hole is round. I’m pleased.
-- `TIC089` There. One more star. Please don’t eat this one.
-- `TIC090` Hold still. Not you, miss. The ticket.
-- `TIC091` [happy] A clean punch. They call me the Ticket Master, miss.
-- `TIC092` One a day, miss. I made the rule. It’s a good rule.
-- `TIC093` Punched already. I remember. I remember everything, miss.
-- `TIC094` Tomorrow, miss. The puncher rests at night. I oil it.
+- `TIC093` Punch four. A good one. Slightly left. _(n: 4)_
+- `TIC094` Half a card, miss. The other half is looking forward to it. _(n: 5)_
+- `TIC095` Nine. I’ve sharpened the pencils. No reason. _(n: 9)_
+- `TIC096` [laugh] Ten, miss. A full card.
+- `TIC097` [happy] I’ll allow myself a smile. There. _(n: 10)_
+- `TIC098` [happy] Punched, miss. The hole is round. I’m pleased.
+- `TIC099` There. One more star. Please don’t eat this one.
+- `TIC100` Hold still. Not you, miss. The ticket.
+- `TIC101` [happy] A clean punch. They call me the Ticket Master, miss.
+- `TIC102` One a day, miss. I made the rule. It’s a good rule.
+- `TIC103` Punched already. I remember. I remember everything, miss.
+- `TIC104` Tomorrow, miss. The puncher rests at night. I oil it.

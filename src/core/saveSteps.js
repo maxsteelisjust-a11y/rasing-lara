@@ -414,4 +414,10 @@ export const MIGRATIONS = {
     d.version = 59;
     return d;
   },
+  // v59 -> v60: friends have real conversations now and don't repeat themselves: nothing told and nothing heard yet. Whoever knows Lara well starts with the first ones, one a day
+  59: (d) => {
+    d.talks = { told: [], heard: {}, today: {} };
+    d.version = 60;
+    return d;
+  },
 };

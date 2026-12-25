@@ -54,7 +54,7 @@ export const PACE = { ring: 0.8, ringFirst: 350, ringLeast: 850, hold: 0.85, bet
 
 // Cooking games and the bakery's one touch share one stage: Lara watches from the corner, begging with her paw.
 export const COOK_STAGE = { lara: { pose: 'paw', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_kitchen' };
-// Training games (park mat, data/skills.js): Lara on the lawn.
+// Training games (training ring, data/skills.js): Lara on the lawn.
 const TRAIN_STAGE = { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_park' };
 const HURDLE = 'furniture/train_hurdle';
 
@@ -180,7 +180,7 @@ export const MINIGAMES = {
     ],
   },
 
-  // Training (park mat, data/skills.js). Never a game over; stars give bonus XP.
+  // Training (training ring, data/skills.js). Never a game over; stars give bonus XP.
   train_manners: {
     title: 'Sit, wait, paw', icon: '🐾', stage: TRAIN_STAGE, fun: 'train', flow: true,
     steps: [

@@ -17,7 +17,7 @@ export const MOMENTS = {
     { lara: 'paw', near: J, ms: 900 }, { by: T, say: 'Shall I remove her, sir?' }, { by: J, say: '…In a minute.', look: 'surprised' }, { by: T, say: '[happy] It’s been nine.', look: 'laugh' },
   ] },
   birthday: { place: STAGE, cast: [J], steps: [
-    { by: J, say: '[staff] He asked what dogs like for their birthday.', look: 'surprised' }, { by: J, say: '[annoyed] It was a trade question.', look: 'annoyed' }, { lara: 'tilt', near: J, ms: 900 },
+    { by: J, say: '[staff] He asked what dogs like for their birthday.', look: 'surprised' }, { by: J, say: '[annoyed] I ask about everyone’s birthday. It’s when they’re careless.', look: 'annoyed' }, { lara: 'tilt', near: J, ms: 900 },
   ] },
   scheduled: { place: GATE, cast: [T], needs: ['pomni'], steps: [
     { by: 'pomni', say: 'The Jester… is he… mad at me?', look: 'shy' }, { by: T, say: 'No, miss. That’s Thursday. It’s scheduled.', look: 'hush' }, { by: 'pomni', look: 'panic', ms: 900 },
@@ -34,6 +34,12 @@ export const MOMENTS = {
   ] },
   own_ticket: { place: GATE, cast: [T, P], steps: [
     { by: P, say: '*holds up a home-made ticket: a star and a clown* 🎫 ♥', look: 'gift' }, { by: T, say: '[annoyed] He coloured outside the lines.', look: 'annoyed' }, { by: T, say: '[happy] …I’ll allow it.', look: 'offer' }, { by: P, look: 'celebrate', ms: 1000 },
+  ] },
+  box_with_a_lid: { place: STAGE, cast: [P], needs: ['pomni'], steps: [
+    { by: 'pomni', say: 'You’re in the box again? How’s the box?' }, { by: P, say: '*shows her the lid. It has a lid now* 📦' }, { by: 'pomni', say: 'Oh my god. Does it open from the inside?' }, { by: P, say: '*had not thought about that*' },
+  ] },
+  two_socks: { place: STAGE, cast: [P], needs: ['jax'], steps: [
+    { by: 'jax', say: 'Hey, clown. Found your sock.' }, { by: P, say: '*holds out his hand* 🧦' }, { by: 'jax', say: 'Didn’t say I was giving it back.' }, { by: P, say: '*holds up Jax’s sock. The one he is wearing. Smiles*' },
   ] },
   // ---- after the story
   bows: { place: STAGE, cast: [J, P], after: true, steps: [{ bows: [J, P] }, { by: J, say: '[laugh] I won. Get up. …Again?', look: 'laugh' }] },

@@ -12,6 +12,23 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · P2: the new lines are in
+Did (docs/PLAYTEST_1.md section 5, words by Astra and the director chat, none of my own):
+**Every line of eleven friends** is the new one: quests, first meetings, scenes, visits, walks, minigames, bakery and Noodle Bar, battles, circus acts.
+**By how well they know her:** hello, chat and goodbye come in three lists each (from 0, 4 and 8 hearts), `data/friendLines.js`.
+**34 small talks** (`data/talks.js`): the first Chat of a day is one she has not heard yet, each once. Lara answers in them, with her own face and name. After a talk Chat goes on with single lines, never the same one twice until all were said.
+**Walks, picnic, movie night:** eleven more short exchanges between friends on a walk, a few words while everybody sits down, two more moments at the circus. All wishes the scenes had (a lamp turned down, a long silence, a face) are built.
+**Long lines get the time they need:** every bubble that goes away by itself (battles, customers, minigames, walks) stays as long as its line takes to read. At a job a tap goes on sooner.
+The checker's 12 word and "one swear" rules are gone. New: 35 words a bubble at most, letters by place for the small ones, and Gojo, Pierrot, Max and the Ticket Master never swear.
+Decided: old saves with many hearts hear the talks one a day, lowest hearts first · Chat is never grey; "come back tomorrow" only when everything that fits was said today · Pierrot's talks wait until he has found his words and is alone with her · Vox's picnic words come at the picnic only · the Jester mentions her empty tummy before a talk · "park mat" and "training mat" are "training ring" everywhere, that is what the picture shows · Lara's own lines are untouched.
+Script for new lines made fresh from the game (2936 codes); the files that went in lie in `docs/voices/done/`. How the next ones go in: docs/voices/README.md, last part.
+Found and mended on the way: Odin could stand in front of Lara for a few seconds, about once in two hours: on his way past, on the sofa while she watched TV, after a game together. He runs past now, sits behind her, gives the sofa back, and looks for a spot beside her way · with his head tilted he reached into the tap area of the fireplace · in long games on paper nobody served Vox late in the evening, so his quest could wait for weeks; that was the paper player, not the game.
+Save **v60** (which talks and lines were heard); old saves keep everything.
+Tested: content check, every plain Node test; in the browser: a talk by taps and every talk and the longest lines measured in the panel, normal and bigger text (360 and 412), the small bubbles in battles, at the bakery, on the minigame stage and on a walk; an old save, minigames, settings, sound, lesson, long sleep, the circus and its whole story, closing in the middle, memory, all screens. Odin: nine hours in fast motion.
+Open: every line on the real phone (are the long ones comfortable to read?).
+Next: the weeks by taps with these lines (P1 section 6), then C0b.
+Art needed: none.
+
 ## 2026-12-25 · Claude · P1 saved: what is done, half done and missing
 Did: everything of P1 that is built is on `main` now and in the play build (the entry below says what it is).
 **Done:** docs/PLAYTEST_1.md sections 1 to 4: the mended things, the ways out, the long sleep, less waiting, quicker training, the gear, the Dolls page. All plain Node tests, the content check and the browser tests pass at 360 (ways out, long sleep and screens also at 412).
