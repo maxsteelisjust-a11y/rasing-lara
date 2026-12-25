@@ -20,6 +20,7 @@ import { cardPages } from './cardPages.js';
 import { cups } from './cups.js';
 import { fridge } from './fridge.js';
 import { friends } from './friends.js';
+import { packs } from './packs.js';
 import { groupEvents } from './groupEvents.js';
 import { places } from './places.js';
 import { puppetShows } from './puppetShows.js';
@@ -76,8 +77,8 @@ const about = {
   scent() { return scents.today() ? { where: scents.where() } : null; },
   ticket() { const { n, of } = ticket.card(); return ticket.ready() ? { n: n % of, of } : null; },
   reel() { return places.open('glitch_studio') && !bloopers.spent() && bloopers.tape().length ? {} : null; },
-  page() {   // the fullest page she has started
-    const p = state.cards.starter ? least(cardPages.list().filter((x) => x.own && !x.full), (x) => x.cards.length - x.own) : null;
+  page() {   // the fullest page she has started, on a day on which a pack can be opened
+    const p = state.cards.starter && !packs.blocked() ? least(cardPages.list().filter((x) => x.own && !x.full), (x) => x.cards.length - x.own) : null;
     return p ? { name: p.name, n: p.cards.length - p.own } : null;
   },
 };
