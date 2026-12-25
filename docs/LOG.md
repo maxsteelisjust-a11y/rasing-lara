@@ -12,6 +12,14 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · P3 part 5: brush-ups
+Did (docs/POLISH_PLAN.md section 5), after a walk through all 53 screens at 360: **Journal tabs** have a word under the picture, all six fit. **Training picker:** the grey text is gone, every lesson is a small card with its level, a bar and a 🏆 or 👃 when something is waiting; one short line says what. **Signs in the world** are about a fifth bigger, keep clear of Lara, and step back when a friend stands behind them; the kitchen's sign says "Bath". **Every button** gives a little when pressed. Doubled or long explanations are shorter (skills, friends, card packs). The noodle lantern's "opens at 18:00" no longer runs out of the picture. The 🧭 goes away at once when a page opens.
+**Played like somebody new:** `tools/play_guided.mjs` knows nothing about the game and only follows the 🧭 by taps. It found, and mended is: after the first ten minutes the guide only said "The town opens tomorrow" (now something she can do today comes first) · "Cook Berry milk porridge" lit up another recipe, and stayed when there was no money for it · "Ready for the Puppy Cup" lit up the tab and then nothing (now the cup itself) · with a tired Lara it kept saying "Train Sit" (now "She is sleepy: time for a nap" comes first, lessons, cups and shifts wait behind it) · "opens tomorrow" opens the sleep card at once instead of only pointing at the bed.
+**For the owner (not built, only noticed):** the first day has about ten minutes of things to do before the town opens; step P5 (docs/STORY_DAYS.md) is about exactly that.
+Tested: all screens at 360 and 412 (`test_screens`), `test_exits` on paper and by taps, `test_in_view`, `test_reopen`, `test_guide`, `test_guide_play` (first ten minutes, 🧭), `test_odin_play`, `test_days`, save migration, content check. The whole suite runs once more on this state while the next step is built; its result stands in the next entry. The battle table of part 2 is in docs/CARDS.md section 7.
+Next: P4, quests and big scenes with something to do (docs/QUEST_TWISTS.md).
+Art needed: none.
+
 ## 2026-12-25 · Claude · P3 part 4: guidance, "take me there"
 Did (docs/POLISH_PLAN.md section 4): **every hint has a Go button** now: in What next?, on a friend's running quest and big scene, on today's ideas, and on whatever is locked (cups, circus acts, puppet stories, shops, wardrobe, Decorate, shut doors, places on the Map, friends in the Battle tab): the message says what opens it and Go leads there. Go takes Lara to the place as the Map does, then the thing itself has a soft golden ring and a small bouncing 🐾 until it is tapped or 15 seconds are over; if a page opens, the right button in it lights up too.
 **Somebody isn't there yet:** a card says when they come, and offers a nap until then (she wakes up when they are there, and the message brings Go along) or the long sleep until tomorrow.
