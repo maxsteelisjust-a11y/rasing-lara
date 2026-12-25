@@ -205,9 +205,10 @@ async function taps() {
   const { g, bot } = await game({ place: 'lounge' }), life = (fn, arg) => g.ev(fn, arg);
   const doing = (name) => until(g, `doing ${name}`, (n) => window.__lara.scenes.room().odin.turn?.name === n, name);
   // a scratch, and another one: his tummy
-  await calm(g); await touch(g); await doing('pet'); await shot(g, 'scratch'); await touch(g);
+  const petted = async (how) => { for (let k = 0; k < 6; k++) { await calm(g); await how(g); if (await g.page.waitForFunction(() => window.__lara.scenes.room().odin.turn?.name === 'pet', null, { timeout: 3000, polling: 60 }).then(() => true, () => false)) return; await g.sleep(1500); } await doing('pet'); };   // he may just have dozed off
+  await petted(touch); await shot(g, 'scratch'); await touch(g);
   await until(g, 'on his back', () => window.__lara.scenes.room().odin.fig.pose === 'belly'); await shot(g, 'belly');
-  await calm(g); await g.sleep(6500); await stroke(g); await doing('pet');
+  await g.sleep(6500); await petted(stroke);
   // asleep: one ear, no more
   await calm(g); await g.sleep(6500); await life(async () => { const { ACTS } = await import('/src/scenes/odinActs.js'), l = window.__lara.scenes.room().odin; l.run('nap', ACTS.sleep, 'sleep', 60000); }); await g.sleep(400);
   await touch(g); assert.equal(await life(() => window.__lara.scenes.room().odin.fig.pose), 'sleep');

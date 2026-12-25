@@ -48,8 +48,8 @@ const open = async (more = {}) => { const g = await openGame(more); g.page.setDe
 /** A tap that does nothing (the coins in the top bar). */
 const touch = (g) => g.page.locator('#coinPill').click();
 const wake = async (g) => { await touch(g); await g.page.waitForFunction(() => window.__lara.sound.look().loaded.length >= 24, null, { timeout: 15000 }); await g.sleep(1200); };
-/** She does nothing by herself for the test: only what is told is heard. */
-const still = (g) => g.ev(() => { const r = window.__lara.scenes.room(); r.brain.update = () => {}; r.brain.setPlan([]); });
+/** She does nothing by herself for the test, and no friend knocks: only what is told is heard. */
+const still = (g) => g.ev(() => { const r = window.__lara.scenes.room(), s = window.__lara.state; r.brain.update = () => {}; r.brain.setPlan([]); s.visits.day = s.clock.day + 1; });
 const setting = (g, k, v) => g.ev(async ([a, b]) => (await import('/src/core/settings.js')).settings.set(a, b), [k, v]);
 
 const g = await open();
