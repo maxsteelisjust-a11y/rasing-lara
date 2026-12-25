@@ -332,60 +332,69 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: laugh)_
 - `GRI143` **Diary:** The Grinch arrested a bell. He was seen ringing it.
 
+### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
+- `GRI144` That one doesn’t smile. Finally. Somebody with standards.
+- `GRI145` We looked at each other for ten minutes. Best talk all year.
+- `GRI146` No tail wagging. No singing. I like him. Damn it.
+
+### Odin begs from them
+- 🔒 he gets nothing
+- `GRI147` My onion. Mine. Look somewhere else, you furry little judge.
+
 ## At Lara’s work
 
 ## Card battles (short: the game goes on)
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `GRI144` I borrowed a deck. From everybody. They haven’t noticed.
-- `GRI145` Quiet battle, please. No cheering. Especially from the Daddy.
-- `GRI146` Max and me versus you, pup. He’s on my side. Allegedly.
+- `GRI148` I borrowed a deck. From everybody. They haven’t noticed.
+- `GRI149` Quiet battle, please. No cheering. Especially from the Daddy.
+- `GRI150` Max and me versus you, pup. He’s on my side. Allegedly.
 - _hit:_
-- `GRI147` There. Cold as my soup.
-- `GRI148` Did that hurt? Good. Wait. How much?
-- `GRI149` Take that. And stop wagging while I’m winning.
-- `GRI150` I practised on a snowman. He cried too.
+- `GRI151` There. Cold as my soup.
+- `GRI152` Did that hurt? Good. Wait. How much?
+- `GRI153` Take that. And stop wagging while I’m winning.
+- `GRI154` I practised on a snowman. He cried too.
 - _ko:_
-- `GRI151` One less cheerful face. Progress.
-- `GRI152` Shh. It’s asleep. Finally, some quiet.
-- `GRI153` Into the sack with that one.
-- `GRI154` Down it goes. Nobody sing about it.
+- `GRI155` One less cheerful face. Progress.
+- `GRI156` Shh. It’s asleep. Finally, some quiet.
+- `GRI157` Into the sack with that one.
+- `GRI158` Down it goes. Nobody sing about it.
 - _ouch:_
-- `GRI155` Ow. My good side. I only had one.
-- `GRI156` What the hell was that? Fluff with knuckles?
-- `GRI157` That was personal. I respect it. I hate it.
-- `GRI158` Max! You’re supposed to bark BEFORE that happens!
+- `GRI159` Ow. My good side. I only had one.
+- `GRI160` What the hell was that? Fluff with knuckles?
+- `GRI161` That was personal. I respect it. I hate it.
+- `GRI162` Max! You’re supposed to bark BEFORE that happens!
 - _lost:_
-- `GRI159` Fine. It smiled too much anyway.
-- `GRI160` Hey! I stole that one fair and square!
-- `GRI161` There goes my favourite. I have no favourites.
-- `GRI162` Rude. I was nearly not hating that one.
+- `GRI163` Fine. It smiled too much anyway.
+- `GRI164` Hey! I stole that one fair and square!
+- `GRI165` There goes my favourite. I have no favourites.
+- `GRI166` Rude. I was nearly not hating that one.
 - _low:_
-- `GRI163` I’m not losing. I’m hibernating.
-- `GRI164` Max, get the sled. Quietly. We were never here.
+- `GRI167` I’m not losing. I’m hibernating.
+- `GRI168` Max, get the sled. Quietly. We were never here.
 - _ahead:_
-- `GRI165` Give up, pup. Go home. Get warm. Not because I care.
-- `GRI166` Nearly done. Don’t cry. It echoes.
+- `GRI169` Give up, pup. Go home. Get warm. Not because I care.
+- `GRI170` Nearly done. Don’t cry. It echoes.
 - _self:_
-- `GRI167` Me. In person. Try to contain your joy.
-- `GRI168` Fine. I’ll do it myself. Like every year.
+- `GRI171` Me. In person. Try to contain your joy.
+- `GRI172` Fine. I’ll do it myself. Like every year.
 - _mirror:_
-- `GRI169` Whose side am I on? Traitor. Handsome traitor.
-- `GRI170` You stole ME? …I’m weirdly proud.
+- `GRI173` Whose side am I on? Traitor. Handsome traitor.
+- `GRI174` You stole ME? …I’m weirdly proud.
 - _win:_
-- `GRI171` I win. No songs, please.
-- `GRI172` Victory. It feels warm. I should see somebody about that.
-- `GRI173` I won, pup. You may sulk beside me.
+- `GRI175` I win. No songs, please.
+- `GRI176` Victory. It feels warm. I should see somebody about that.
+- `GRI177` I won, pup. You may sulk beside me.
 - _lose:_
-- `GRI174` You won. Take your joy and go.
-- `GRI175` Beaten by a cushion. Nobody writes this down.
-- `GRI176` Good game. I said nothing. Max, did I say something?
+- `GRI178` You won. Take your joy and go.
+- `GRI179` Beaten by a cushion. Nobody writes this down.
+- `GRI180` Good game. I said nothing. Max, did I say something?
 
 ### Their own rule
 - 🔒 the rule: Nobody can heal. Cards that only heal do nothing.
-- `GRI177` No healing. No hugs. No get-well cards. My cave, my rules.
+- `GRI181` No healing. No hugs. No get-well cards. My cave, my rules.
 
 ### Their card is played (32 letters at most)
-- `GRI178` Fine. I’m here. Happy?
-- `GRI179` Keep the damn jingling down.
+- `GRI182` Fine. I’m here. Happy?
+- `GRI183` Keep the damn jingling down.

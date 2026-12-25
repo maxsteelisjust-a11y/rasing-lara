@@ -30,8 +30,8 @@ const brief = (v) => JSON.stringify(v, (k, x) => (typeof x === 'function' ? unde
 
 // ---- write the script ------------------------------------------------------------------------------------------------
 async function make() {
-  const [V, M, CF, CS, BS, VI, ST, NO, PR, TR, BA, FR, CM, TF, NL, RG, SC, BU, HS, PG, PU, XS, GE, CI, MO, RL, PJ, AC, CC, DF] = await Promise.all(
-    ['visitors', 'meetings', 'closeFriends', 'closeScenes', 'bigScenes', 'visits', 'strolls', 'notices', 'presents', 'tricks', 'banter', 'friendRules', 'cardMoments', 'townsfolk', 'noodleLines', 'regulars', 'scents', 'burrow', 'homeSpots', 'playGames', 'puppetShows', 'crossScenes', 'groupEvents', 'circusStory', 'circusMoments', 'residentLines', 'presentJob', 'acts', 'cardCup', 'duelFoes'].map(mod));
+  const [V, M, CF, CS, BS, VI, ST, NO, PR, TR, BA, FR, CM, TF, NL, RG, SC, BU, HS, PG, PU, XS, GE, CI, MO, RL, PJ, AC, CC, DF, OD] = await Promise.all(
+    ['visitors', 'meetings', 'closeFriends', 'closeScenes', 'bigScenes', 'visits', 'strolls', 'notices', 'presents', 'tricks', 'banter', 'friendRules', 'cardMoments', 'townsfolk', 'noodleLines', 'regulars', 'scents', 'burrow', 'homeSpots', 'playGames', 'puppetShows', 'crossScenes', 'groupEvents', 'circusStory', 'circusMoments', 'residentLines', 'presentJob', 'acts', 'cardCup', 'duelFoes', 'odinLines'].map(mod));
   const index = {}, seen = new Map();
   let out, n, prefix;
   const p = (s = '') => out.push(s);
@@ -131,6 +131,8 @@ async function make() {
       if (f === 'mahito') for (const [id, s] of Object.entries(HS.HOME_SPOTS)) if (id.startsWith('burrow_')) { const m = out.length; head(`In his burrow: ${id.slice(7)}`); scene(s.daddy || [], 'homeSpots', `HOME_SPOTS.${id}.daddy`, { host: f }); if (!out.slice(m).some((l) => l.includes('**Mahito:**'))) out.length = m; }
       if (f === 'pierrot') { head('His puppet stories (only the last line is his)'); PU.PUPPET_SHOWS.shows.forEach((s, i) => { p(`- 🔒 story: ${s.title}`); line(s.last, 'puppetShows', `PUPPET_SHOWS.shows.${i}.last`, f); }); }
       const vi = VI.VISITS[f]; if (vi) { p(); p('## A visit at Lara’s house'); head('At the door', { room: vi.room }); for (const k of ['knock', 'later']) line(vi[k], 'visits', `VISITS.${f}.${k}`, f); vi.versions.forEach((x, i) => { head(`Visit ${i + 1} (${x.id})`); rest(x, 'visits', `VISITS.${f}.versions.${i}`, f); }); }
+      if (OD.ODIN_SEEN[f]) { head('About Odin, the small, calm French bulldog who lives with Lara and never changes his face'); list(OD.ODIN_SEEN[f].lines, 'odinLines', `ODIN_SEEN.${f}.lines`, f); }
+      if (OD.BEGS[f]) { head('Odin begs from them'); p(`- 🔒 ${OD.BEGS[f].gives ? 'he gets something' : 'he gets nothing'}`); line(OD.BEGS[f].line, 'odinLines', `BEGS.${f}.line`, f); }
       p(); p('## At Lara’s work');
       for (const [T, file, t] of [[TF.GUEST_LINES, 'townsfolk', 'Customer in the bakery'], [NL.NOODLE_LINES, 'noodleLines', 'Customer in the Noodle Bar']]) if (T[f]) { head(`${t} (order, right, wrong, a joke; small bubble)`); rest(T[f], file, `${file === 'townsfolk' ? 'GUEST_LINES' : 'NOODLE_LINES'}.${f}`, f, { busy: BUSY }); }
       const twist = Object.entries({ gojo: ['more'], pomni: ['change'], jax: ['swap'], smg4: ['retake'], vox: ['liveGood', 'liveBad'] }[f] || []);

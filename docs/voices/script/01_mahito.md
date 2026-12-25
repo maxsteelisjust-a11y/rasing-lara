@@ -420,86 +420,95 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: wave)_
 - `MAH179` **Diary:** Mahito taught the bunny to run. It ran straight to Lara.
 
+### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
+- `MAH180` Nothing to change there. That one is already finished. Hee hee.
+- `MAH181` His soul is a perfect cube. I’d only spoil it.
+- `MAH182` I asked his soul a question. It yawned.
+
+### Odin begs from them
+- 🔒 he gets nothing
+- `MAH183` He wants my biscuit. He wants it with his whole soul.
+
 ## At Lara’s work
 
 ### Customer in the bakery (order, right, wrong, a joke; small bubble)
 - _order:_
-- `MAH180` Make it this shape, little one. I want it to wobble.
-- `MAH181` Bread is just dough that gave up. Give me one!
+- `MAH184` Make it this shape, little one. I want it to wobble.
+- `MAH185` Bread is just dough that gave up. Give me one!
 - _happy:_
-- `MAH182` Hee hee. You didn’t flinch once. Do it again.
-- `MAH183` It had a nicer shape inside. I looked.
+- `MAH186` Hee hee. You didn’t flinch once. Do it again.
+- `MAH187` It had a nicer shape inside. I looked.
 - _wrong:_
-- `MAH184` Wrong! Ooh, look at your face. What a shape.
-- `MAH185` I asked for one thing and got another. How human.
+- `MAH188` Wrong! Ooh, look at your face. What a shape.
+- `MAH189` I asked for one thing and got another. How human.
 - _joke:_
-- `MAH186` *squishes a bun* It had a better one inside.
+- `MAH190` *squishes a bun* It had a better one inside.
 
 ### Customer in the Noodle Bar (order, right, wrong, a joke; small bubble)
 - _order:_
-- `MAH187` Long, soft and no bones. Just how I like it.
-- `MAH188` Tie mine in a knot, little one. Surprise me.
+- `MAH191` Long, soft and no bones. Just how I like it.
+- `MAH192` Tie mine in a knot, little one. Surprise me.
 - _happy:_
-- `MAH189` Hee hee. It wriggled all the way down.
-- `MAH190` So that’s comfort food. I feel… nothing! Delicious!
+- `MAH193` Hee hee. It wriggled all the way down.
+- `MAH194` So that’s comfort food. I feel… nothing! Delicious!
 - _wrong:_
-- `MAH191` Not mine! Ooh, let’s see what it turns into.
-- `MAH192` You mixed it up. And humans cry over that? Fascinating.
+- `MAH195` Not mine! Ooh, let’s see what it turns into.
+- `MAH196` You mixed it up. And humans cry over that? Fascinating.
 - _joke:_
-- `MAH193` *builds a tiny noodle man* He has your eyes.
+- `MAH197` *builds a tiny noodle man* He has your eyes.
 
 ## Card battles (short: the game goes on)
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `MAH194` Ooh, let’s see which of your friends bends first.
-- `MAH195` You brought me dolls! I’ll put them back differently.
-- `MAH196` Hee hee. Your soul’s already shaking. Shall we?
+- `MAH198` Ooh, let’s see which of your friends bends first.
+- `MAH199` You brought me dolls! I’ll put them back differently.
+- `MAH200` Hee hee. Your soul’s already shaking. Shall we?
 - _hit:_
-- `MAH197` There! I felt your soul crease.
-- `MAH198` Your Daddy flinched. I love that part.
-- `MAH199` Hee hee. You make such a nice sound.
-- `MAH200` Hold still, little one. I’m shaping.
+- `MAH201` There! I felt your soul crease.
+- `MAH202` Your Daddy flinched. I love that part.
+- `MAH203` Hee hee. You make such a nice sound.
+- `MAH204` Hold still, little one. I’m shaping.
 - _ko:_
-- `MAH201` Folded! Like a napkin. Hee hee.
-- `MAH202` Snip. No more strings on that one.
-- `MAH203` Aww. Your doll stopped dancing.
-- `MAH204` So brave. So squishy. So gone.
+- `MAH205` Folded! Like a napkin. Hee hee.
+- `MAH206` Snip. No more strings on that one.
+- `MAH207` Aww. Your doll stopped dancing.
+- `MAH208` So brave. So squishy. So gone.
 - _ouch:_
-- `MAH205` Ooh! Do that again. Slower.
-- `MAH206` Hee hee, it tickles where I’d keep feelings.
-- `MAH207` You dented me. I’ll just wear it differently.
-- `MAH208` So there’s a bite in that fluff.
+- `MAH209` Ooh! Do that again. Slower.
+- `MAH210` Hee hee, it tickles where I’d keep feelings.
+- `MAH211` You dented me. I’ll just wear it differently.
+- `MAH212` So there’s a bite in that fluff.
 - _lost:_
-- `MAH209` Oh well. I’ll make another one.
-- `MAH210` You broke my toy. Now I’m interested.
-- `MAH211` Only clay with a name.
-- `MAH212` Rude little paws. I was playing with that.
+- `MAH213` Oh well. I’ll make another one.
+- `MAH214` You broke my toy. Now I’m interested.
+- `MAH215` Only clay with a name.
+- `MAH216` Rude little paws. I was playing with that.
 - _low:_
-- `MAH213` I’m coming apart. How exciting. Don’t stop.
-- `MAH214` Is this losing? What an ugly little shape.
+- `MAH217` I’m coming apart. How exciting. Don’t stop.
+- `MAH218` Is this losing? What an ugly little shape.
 - _ahead:_
-- `MAH215` One more tug and you’ll come undone.
-- `MAH216` Shh. Your strings are almost out, little one.
+- `MAH219` One more tug and you’ll come undone.
+- `MAH220` Shh. Your strings are almost out, little one.
 - _self:_
-- `MAH217` Now I’ll play with them myself.
-- `MAH218` Make room. The puppeteer wants a turn.
+- `MAH221` Now I’ll play with them myself.
+- `MAH222` Make room. The puppeteer wants a turn.
 - _mirror:_
-- `MAH219` You put strings on me? Oh, I adore you.
-- `MAH220` A little me, on your side. Traitor. Hee hee.
+- `MAH223` You put strings on me? Oh, I adore you.
+- `MAH224` A little me, on your side. Traitor. Hee hee.
 - _win:_
-- `MAH221` All your dolls, all in a heap. Pretty.
-- `MAH222` You lost so nicely. I’ll remember the shape.
-- `MAH223` Don’t pout. Broken is just a new shape.
+- `MAH225` All your dolls, all in a heap. Pretty.
+- `MAH226` You lost so nicely. I’ll remember the shape.
+- `MAH227` Don’t pout. Broken is just a new shape.
 - _lose:_
-- `MAH224` You won. My soul went “pop”. What was that?
-- `MAH225` Boo. You bent me, little one. Nobody bends me.
-- `MAH226` Hee hee… no, really, how? Let me see that soul again.
+- `MAH228` You won. My soul went “pop”. What was that?
+- `MAH229` Boo. You bent me, little one. Nobody bends me.
+- `MAH230` Hee hee… no, really, how? Let me see that soul again.
 
 ### Their own rule
 - 🔒 the rule: At the start of a turn, two friends of that side trade lanes.
-- `MAH227` I’ll keep rearranging your friends. Mine too. Fair’s fair. Hee hee.
+- `MAH231` I’ll keep rearranging your friends. Mine too. Fair’s fair. Hee hee.
 
 ### Their card is played (32 letters at most)
-- `MAH228` Ooh, who shall I rearrange?
-- `MAH229` Hee hee. New dolls.
+- `MAH232` Ooh, who shall I rearrange?
+- `MAH233` Hee hee. New dolls.

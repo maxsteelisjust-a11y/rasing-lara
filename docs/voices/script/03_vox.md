@@ -306,92 +306,101 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: celebrate)_
 - `VOX139` **Diary:** Vox held a talk show in the lounge. Lara was the guest of honour.
 
+### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
+- `VOX140` I gave him my best smile. Nothing. Is he broken, darling?
+- `VOX141` Three cameras on him. Not one blink. What’s his secret?
+- `VOX142` He won’t react. To ME. Turn him off and on again.
+
+### Odin begs from them
+- 🔒 he gets nothing
+- `VOX143` Those eyes would sell anything, darling. No.
+
 ## At Lara’s work
 
 ### Customer in the bakery (order, right, wrong, a joke; small bubble)
 - _order:_
-- `VOX140` Cheapest bun, darling. Flawless. We’re live.
-- `VOX141` Darling, nobody buys bread. They buy the ad.
+- `VOX144` Cheapest bun, darling. Flawless. We’re live.
+- `VOX145` Darling, nobody buys bread. They buy the ad.
 - _happy:_
-- `VOX142` Five screens out of five! You’re welcome, bakery.
-- `VOX143` Now THAT sells. Mention my name.
+- `VOX146` Five screens out of five! You’re welcome, bakery.
+- `VOX147` Now THAT sells. Mention my name.
 - _wrong:_
-- `VOX144` Viewers, look at this shit. Tragic. Great ratings.
-- `VOX145` We’ll fix it in the edit. We always do.
+- `VOX148` Viewers, look at this shit. Tragic. Great ratings.
+- `VOX149` We’ll fix it in the edit. We always do.
 - _joke:_
-- `VOX146` This bite is sponsored by me. Buy me.
+- `VOX150` This bite is sponsored by me. Buy me.
 
 ### Customer in the Noodle Bar (order, right, wrong, a joke; small bubble)
 - _order:_
-- `VOX147` Cheapest one, darling. Make it look expensive. We’re live.
-- `VOX148` Dinner for me and two million viewers. This, darling.
+- `VOX151` Cheapest one, darling. Make it look expensive. We’re live.
+- `VOX152` Dinner for me and two million viewers. This, darling.
 - _happy:_
-- `VOX149` THAT is primetime dinner. Applause! Somebody! Anybody!
-- `VOX150` Exquisite, darling. I’ll tell them I cooked it.
+- `VOX153` THAT is primetime dinner. Applause! Somebody! Anybody!
+- `VOX154` Exquisite, darling. I’ll tell them I cooked it.
 - _wrong:_
-- `VOX151` What the hell is this, darling? A cry for help?
-- `VOX152` Wrong dinner on live television. Roll the adverts.
+- `VOX155` What the hell is this, darling? A cry for help?
+- `VOX156` Wrong dinner on live television. Roll the adverts.
 - _joke:_
-- `VOX153` *steam on his screen* I’m not crying. It’s moisture damage.
+- `VOX157` *steam on his screen* I’m not crying. It’s moisture damage.
 
 ### As a customer they change their mind or make trouble (small bubble)
-- `VOX154` Viewers, FLAWLESS. Buy the mug, darlings.
-- `VOX155` Live and perfect. Much like me.
-- `VOX156` Live on air and THAT? Tragic, darling.
-- `VOX157` Cut to adverts. Quickly. My God.
+- `VOX158` Viewers, FLAWLESS. Buy the mug, darlings.
+- `VOX159` Live and perfect. Much like me.
+- `VOX160` Live on air and THAT? Tragic, darling.
+- `VOX161` Cut to adverts. Quickly. My God.
 
 ## Card battles (short: the game goes on)
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `VOX158` Tonight, live: a puppy gets cancelled. Smile, darling.
-- `VOX159` Lara versus me. I’ve already sold the replay.
-- `VOX160` Welcome to the show, darling. I wrote the ending.
+- `VOX162` Tonight, live: a puppy gets cancelled. Smile, darling.
+- `VOX163` Lara versus me. I’ve already sold the replay.
+- `VOX164` Welcome to the show, darling. I wrote the ending.
 - _hit:_
-- `VOX161` And the crowd goes wild! For me!
-- `VOX162` Oh, that’s going in the trailer.
-- `VOX163` Bad reviews hurt, don’t they, darling?
-- `VOX164` Damn, what a shot. Replay it. Twice.
+- `VOX165` And the crowd goes wild! For me!
+- `VOX166` Oh, that’s going in the trailer.
+- `VOX167` Bad reviews hurt, don’t they, darling?
+- `VOX168` Damn, what a shot. Replay it. Twice.
 - _ko:_
-- `VOX165` Your co-star’s been written out.
-- `VOX166` Cancelled after one episode. Brutal.
-- `VOX167` Security, remove that amateur from my stage.
-- `VOX168` And we cut to… nobody. How sad.
+- `VOX169` Your co-star’s been written out.
+- `VOX170` Cancelled after one episode. Brutal.
+- `VOX171` Security, remove that amateur from my stage.
+- `VOX172` And we cut to… nobody. How sad.
 - _ouch:_
-- `VOX169` Bzzt! My screen! That’s premium glass!
-- `VOX170` Who the hell approved that stunt?
-- `VOX171` Ahem. Technical difficulties. Stay tuned.
-- `VOX172` Not the face! It’s the entire head!
+- `VOX173` Bzzt! My screen! That’s premium glass!
+- `VOX174` Who the hell approved that stunt?
+- `VOX175` Ahem. Technical difficulties. Stay tuned.
+- `VOX176` Not the face! It’s the entire head!
 - _lost:_
-- `VOX173` Fine. Only ever an extra.
-- `VOX174` That contract had no nap clause.
-- `VOX175` Somebody get me a new sidekick. Cheaper.
-- `VOX176` We’ll recast. Nobody will notice.
+- `VOX177` Fine. Only ever an extra.
+- `VOX178` That contract had no nap clause.
+- `VOX179` Somebody get me a new sidekick. Cheaper.
+- `VOX180` We’ll recast. Nobody will notice.
 - _low:_
-- `VOX177` Cut the feed. Cut the damn feed!
-- `VOX178` Bzzt, my ratings! Nobody look at the score!
+- `VOX181` Cut the feed. Cut the damn feed!
+- `VOX182` Bzzt, my ratings! Nobody look at the score!
 - _ahead:_
-- `VOX179` Final episode, darling. Any last sponsors?
-- `VOX180` You’re trending, darling. Under “disasters”.
+- `VOX183` Final episode, darling. Any last sponsors?
+- `VOX184` You’re trending, darling. Under “disasters”.
 - _self:_
-- `VOX181` Enter: the star. Hold your applause. Actually, don’t.
-- `VOX182` You’re welcome. It’s me, in high definition.
+- `VOX185` Enter: the star. Hold your applause. Actually, don’t.
+- `VOX186` You’re welcome. It’s me, in high definition.
 - _mirror:_
-- `VOX183` You can’t afford me! Who sold you that?!
-- `VOX184` My own card, on a rival channel? Lawsuit.
+- `VOX187` You can’t afford me! Who sold you that?!
+- `VOX188` My own card, on a rival channel? Lawsuit.
 - _win:_
-- `VOX185` Aaand that’s the finale. The puppy loses. Goodnight, everybody!
-- `VOX186` I win, in prime time. Do like and subscribe.
-- `VOX187` Don’t cry on camera, darling. Actually, do.
+- `VOX189` Aaand that’s the finale. The puppy loses. Goodnight, everybody!
+- `VOX190` I win, in prime time. Do like and subscribe.
+- `VOX191` Don’t cry on camera, darling. Actually, do.
 - _lose:_
-- `VOX188` This never aired. Delete it. DELETE it.
-- `VOX189` Rigged! The puppy has better lighting!
-- `VOX190` Ahem. As I was not losing… oh, shut up.
+- `VOX192` This never aired. Delete it. DELETE it.
+- `VOX193` Rigged! The puppy has better lighting!
+- `VOX194` Ahem. As I was not losing… oh, shut up.
 
 ### Their own rule
 - 🔒 the rule: Every round the audience picks a lane. Friends there hit 2 harder.
-- `VOX191` The audience picks the hot lane. I own the audience. Allegedly.
+- `VOX195` The audience picks the hot lane. I own the audience. Allegedly.
 
 ### Their card is played (32 letters at most)
-- `VOX192` And we’re live, darlings!
-- `VOX193` Don’t touch that dial.
+- `VOX196` And we’re live, darlings!
+- `VOX197` Don’t touch that dial.

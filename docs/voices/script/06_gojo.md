@@ -315,111 +315,120 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: wave)_
 - `GOJ141` **Diary:** Gojo made pancakes that nobody could touch. Then he saw Lara’s eyes.
 
+### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
+- `GOJ142` That dog looked at me. I moved. First time ever.
+- `GOJ143` He’s not impressed by me. I respect that. I hate it.
+- `GOJ144` Strongest in this room? Me. …Him. Don’t tell anyone.
+
+### Odin begs from them
+- 🔒 he gets something
+- `GOJ145` He’s using my own trick on me. …Take the cake, kid.
+
 ## At Lara’s work
 
 ### Customer in the bakery (order, right, wrong, a joke; small bubble)
 - _order:_
-- `GOJ142` This, kiddo. And one more. I’m worth it.
-- `GOJ143` I’ll take the left side. Of the shop.
+- `GOJ146` This, kiddo. And one more. I’m worth it.
+- `GOJ147` I’ll take the left side. Of the shop.
 - _happy:_
-- `GOJ144` Flawless. Obviously you learned from watching me.
-- `GOJ145` Too sweet? Kiddo, that’s not a thing.
+- `GOJ148` Flawless. Obviously you learned from watching me.
+- `GOJ149` Too sweet? Kiddo, that’s not a thing.
 - _wrong:_
-- `GOJ146` Wow. Bold. Weak, but bold. I’ll still take it.
-- `GOJ147` I see everything, and I did not see my order.
+- `GOJ150` Wow. Bold. Weak, but bold. I’ll still take it.
+- `GOJ151` I see everything, and I did not see my order.
 - _joke:_
-- `GOJ148` *already eating the display* What? I’m taste-testing.
+- `GOJ152` *already eating the display* What? I’m taste-testing.
 
 ### Customer in the Noodle Bar (order, right, wrong, a joke; small bubble)
 - _order:_
-- `GOJ149` This, kiddo. My student swears by it. Impress me.
-- `GOJ150` Dinner before dessert. I’m basically an adult now.
+- `GOJ153` This, kiddo. My student swears by it. Impress me.
+- `GOJ154` Dinner before dessert. I’m basically an adult now.
 - _happy:_
-- `GOJ151` Strongest dinner in town. Second strongest thing in here.
-- `GOJ152` My student will be so jealous. I’m sending him pictures.
+- `GOJ155` Strongest dinner in town. Second strongest thing in here.
+- `GOJ156` My student will be so jealous. I’m sending him pictures.
 - _wrong:_
-- `GOJ153` Weak, kiddo. Brave, but weak. I’m still finishing it.
-- `GOJ154` Not mine. Lucky for you, nothing can touch me.
+- `GOJ157` Weak, kiddo. Brave, but weak. I’m still finishing it.
+- `GOJ158` Not mine. Lucky for you, nothing can touch me.
 - _joke:_
-- `GOJ155` *tips sugar in it* What? Now it’s perfect.
+- `GOJ159` *tips sugar in it* What? Now it’s perfect.
 
 ### As a customer they change their mind or make trouble (small bubble)
-- `GOJ156` …and one more. I’m worth it.
-- `GOJ157` Actually… one more. Teacher’s orders.
+- `GOJ160` …and one more. I’m worth it.
+- `GOJ161` Actually… one more. Teacher’s orders.
 
 ## Card battles (short: the game goes on)
 
 ### Teaches Daddy to play cards (★ and what to tap must stay)
-- `GOJ158` Card battles, kiddo. I’m unbeatable, so I’ll hold back. A lot.
+- `GOJ162` Card battles, kiddo. I’m unbeatable, so I’ll hold back. A lot.
 - _start:_
-- `GOJ159` Tap the glowing card, kiddo. The ★ on it is the price.
+- `GOJ163` Tap the glowing card, kiddo. The ★ on it is the price.
 - _picked:_
-- `GOJ160` Now tap a glowing lane. That’s where it stands and fights.
+- `GOJ164` Now tap a glowing lane. That’s where it stands and fights.
 - _placed:_
-- `GOJ161` Look at you! Press End turn: your friends attack straight across.
+- `GOJ165` Look at you! Press End turn: your friends attack straight across.
 - _hurt:_
-- `GOJ162` You took a hit. Good Girl! heals 2 for one ★. Use it.
+- `GOJ166` You took a hit. Good Girl! heals 2 for one ★. Use it.
 - _late:_
-- `GOJ163` Sudden Death is next. Everybody starts losing 💗. So finish me. Try.
+- `GOJ167` Sudden Death is next. Everybody starts losing 💗. So finish me. Try.
 - _lanes:_
-- `GOJ164` Empty lane across? The hit lands on the hero. Block mine. Hit me.
+- `GOJ168` Empty lane across? The hit lands on the hero. Block mine. Hit me.
 - _scoot:_
-- `GOJ165` Once a turn a friend can scoot. Tap it, then another lane.
+- `GOJ169` Once a turn a friend can scoot. Tap it, then another lane.
 - _hold:_
-- `GOJ166` Hold any card to see it big. Stuck? 💡 Hint knows things.
-- `GOJ167` You beat me. Me! I was holding back. Obviously. …Good girl.
-- `GOJ168` I won. Shocking, I know. Lesson passed anyway. Go bother the others.
+- `GOJ170` Hold any card to see it big. Stuck? 💡 Hint knows things.
+- `GOJ171` You beat me. Me! I was holding back. Obviously. …Good girl.
+- `GOJ172` I won. Shocking, I know. Lesson passed anyway. Go bother the others.
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `GOJ169` You versus me? Adorable. I’ll use one finger.
-- `GOJ170` Go ahead, kiddo. Hit me. Oh wait, nobody can.
-- `GOJ171` I’d wish you luck, but luck’s scared of me.
+- `GOJ173` You versus me? Adorable. I’ll use one finger.
+- `GOJ174` Go ahead, kiddo. Hit me. Oh wait, nobody can.
+- `GOJ175` I’d wish you luck, but luck’s scared of me.
 - _hit:_
-- `GOJ172` Too slow! Class dismissed.
-- `GOJ173` Did that sting? I barely sneezed.
-- `GOJ174` That was my weak one. Seriously.
-- `GOJ175` Damn, I look good winning.
+- `GOJ176` Too slow! Class dismissed.
+- `GOJ177` Did that sting? I barely sneezed.
+- `GOJ178` That was my weak one. Seriously.
+- `GOJ179` Damn, I look good winning.
 - _ko:_
-- `GOJ176` Next! Send one that can stand.
-- `GOJ177` Your friend needs a nap. And a better career.
-- `GOJ178` Gone. I wasn’t even looking. Blindfold, remember?
-- `GOJ179` Was that your best card? Oh. Oh no.
+- `GOJ180` Next! Send one that can stand.
+- `GOJ181` Your friend needs a nap. And a better career.
+- `GOJ182` Gone. I wasn’t even looking. Blindfold, remember?
+- `GOJ183` Was that your best card? Oh. Oh no.
 - _ouch:_
-- `GOJ180` Hey! Who taught you that? Me. Damn.
-- `GOJ181` I let that through. For science.
-- `GOJ182` Ow? Is this “ow”? Fascinating.
-- `GOJ183` Okay, weakling, that one counted.
+- `GOJ184` Hey! Who taught you that? Me. Damn.
+- `GOJ185` I let that through. For science.
+- `GOJ186` Ow? Is this “ow”? Fascinating.
+- `GOJ187` Okay, weakling, that one counted.
 - _lost:_
-- `GOJ184` That one was on loan anyway.
-- `GOJ185` My student’s getting extra homework for that.
-- `GOJ186` Rude. I liked that one.
-- `GOJ187` One down. I still have me.
+- `GOJ188` That one was on loan anyway.
+- `GOJ189` My student’s getting extra homework for that.
+- `GOJ190` Rude. I liked that one.
+- `GOJ191` One down. I still have me.
 - _low:_
-- `GOJ188` Hold on. Am I… losing? Is that legal?
-- `GOJ189` Nobody tell the others about this.
+- `GOJ192` Hold on. Am I… losing? Is that legal?
+- `GOJ193` Nobody tell the others about this.
 - _ahead:_
-- `GOJ190` Wobbly already, kiddo? I haven’t stretched yet.
-- `GOJ191` Say “Gojo’s the strongest” and I’ll go easy. Liar’s promise.
+- `GOJ194` Wobbly already, kiddo? I haven’t stretched yet.
+- `GOJ195` Say “Gojo’s the strongest” and I’ll go easy. Liar’s promise.
 - _self:_
-- `GOJ192` And now, the main event. Me.
-- `GOJ193` Best card in the deck. Look at that jawline.
+- `GOJ196` And now, the main event. Me.
+- `GOJ197` Best card in the deck. Look at that jawline.
 - _mirror:_
-- `GOJ194` You’re hitting me… with me? Hell yes.
-- `GOJ195` Finally, a worthy opponent. Handsome, too.
+- `GOJ198` You’re hitting me… with me? Hell yes.
+- `GOJ199` Finally, a worthy opponent. Handsome, too.
 - _win:_
-- `GOJ196` The strongest wins. Alert absolutely nobody.
-- `GOJ197` Cry about it, kiddo. Then train. Then lose again.
-- `GOJ198` Good fight. For you. I was planning lunch.
+- `GOJ200` The strongest wins. Alert absolutely nobody.
+- `GOJ201` Cry about it, kiddo. Then train. Then lose again.
+- `GOJ202` Good fight. For you. I was planning lunch.
 - _lose:_
-- `GOJ199` You beat me?! Best two out of nine hundred.
-- `GOJ200` I slipped. On my own greatness. Rematch.
-- `GOJ201` What the hell, kiddo. …I’m a brilliant teacher.
+- `GOJ203` You beat me?! Best two out of nine hundred.
+- `GOJ204` I slipped. On my own greatness. Rematch.
+- `GOJ205` What the hell, kiddo. …I’m a brilliant teacher.
 
 ### Their own rule
 - 🔒 the rule: The first hit of every turn does nothing.
-- `GOJ202` House rule: nobody gets touched. Not on the first try, anyway.
+- `GOJ206` House rule: nobody gets touched. Not on the first try, anyway.
 
 ### Their card is played (32 letters at most)
-- `GOJ203` Relax. I’m here now.
-- `GOJ204` Blink and you’ll miss it.
+- `GOJ207` Relax. I’m here now.
+- `GOJ208` Blink and you’ll miss it.

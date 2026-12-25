@@ -377,113 +377,122 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: bye)_
 - `PIE117` **Diary:** Pierrot put the teddy to bed. The teddy had not asked.
 
+### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
+- `PIE118` *bows to Odin. Waits. Odin does not bow back. Bows deeper* 🎩
+- `PIE119` *offers Odin an invisible flower. Odin sits on it* 🌹
+- `PIE119w` (alone with Lara, he says instead) He sat on my flower. …I think he liked it.
+
+### Odin begs from them
+- 🔒 he gets nothing
+- `PIE120` *breaks an invisible biscuit in two, gives Odin the bigger half* 🍪
+
 ## At Lara’s work
 
 ### Customer in the bakery (order, right, wrong, a joke; small bubble)
 - _order:_
-- `PIE118` *mimes the food, a heart, then points only at you*
-- `PIE119` *was here before you opened. waves.*
+- `PIE121` *mimes the food, a heart, then points only at you*
+- `PIE122` *was here before you opened. waves.*
 - _happy:_
-- `PIE120` *presses it to his chest, refuses to eat it* ♥
-- `PIE121` *bows so low his hat falls off*
+- `PIE123` *presses it to his chest, refuses to eat it* ♥
+- `PIE124` *bows so low his hat falls off*
 - _wrong:_
-- `PIE122` *eats it anyway, without blinking, watching you* ♥
-- `PIE123` *one single tear. a big bow.*
+- `PIE125` *eats it anyway, without blinking, watching you* ♥
+- `PIE126` *one single tear. a big bow.*
 - _joke:_
-- `PIE124` *glares at the next customer, smiling very wide* 💢
+- `PIE127` *glares at the next customer, smiling very wide* 💢
 
 ### Customer in the Noodle Bar (order, right, wrong, a joke; small bubble)
 - _order:_
-- `PIE125` *mimes a very long noodle, a heart, then you*
-- `PIE126` *has kept this seat warm since lunch. waves.*
+- `PIE128` *mimes a very long noodle, a heart, then you*
+- `PIE129` *has kept this seat warm since lunch. waves.*
 - _happy:_
-- `PIE127` *slurps without one sound, hand on his heart* ♥
-- `PIE128` *ties the last bite in a bow and keeps it* 🎀
+- `PIE130` *slurps without one sound, hand on his heart* ♥
+- `PIE131` *ties the last bite in a bow and keeps it* 🎀
 - _wrong:_
-- `PIE129` *eats it, smiling, eyes a little too wide* ♥
-- `PIE130` *a tear drops in the plate. he salutes you.*
+- `PIE132` *eats it, smiling, eyes a little too wide* ♥
+- `PIE133` *a tear drops in the plate. he salutes you.*
 - _joke:_
-- `PIE131` *moves every other seat further away from you* 💢
+- `PIE134` *moves every other seat further away from you* 💢
 
 ## Card battles (short: the game goes on)
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `PIE132` *bows, deals the cards, never blinks* 🃏 ♥
-- `PIE132w` (alone with Lara, he says instead) …Only us.
-- `PIE133` *places one flower on your side of the table* 🌸 ⚔️
-- `PIE133w` (alone with Lara, he says instead) …Now, war.
-- `PIE134` *points at the trophy, then at your cushion* 🏆 🐾 ❓
-- `PIE134w` (alone with Lara, he says instead) If I win, little star, you stay. Yes?
+- `PIE135` *bows, deals the cards, never blinks* 🃏 ♥
+- `PIE135w` (alone with Lara, he says instead) …Only us.
+- `PIE136` *places one flower on your side of the table* 🌸 ⚔️
+- `PIE136w` (alone with Lara, he says instead) …Now, war.
+- `PIE137` *points at the trophy, then at your cushion* 🏆 🐾 ❓
+- `PIE137w` (alone with Lara, he says instead) If I win, little star, you stay. Yes?
 - _hit:_
-- `PIE135` *winces for you, smiling far too widely* ❓
-- `PIE135w` (alone with Lara, he says instead) …Again?
-- `PIE136` *mimes your heart cracking, pockets the pieces* 💔
-- `PIE137` *mimes that it hurts him more* 💔 *it does not*
-- `PIE137w` (alone with Lara, he says instead) …It hurts me more. *it does not*
-- `PIE138` *counts your Hearts on his fingers, tenderly* ➖ ♥
-- `PIE138w` (alone with Lara, he says instead) …Fewer now. ♥
+- `PIE138` *winces for you, smiling far too widely* ❓
+- `PIE138w` (alone with Lara, he says instead) …Again?
+- `PIE139` *mimes your heart cracking, pockets the pieces* 💔
+- `PIE140` *mimes that it hurts him more* 💔 *it does not*
+- `PIE140w` (alone with Lara, he says instead) …It hurts me more. *it does not*
+- `PIE141` *counts your Hearts on his fingers, tenderly* ➖ ♥
+- `PIE141w` (alone with Lara, he says instead) …Fewer now. ♥
 - _ko:_
-- `PIE139` *tucks your friend in, very neatly* 🛏️ 💢
-- `PIE139w` (alone with Lara, he says instead) …Stood too close to you.
-- `PIE140` *waves goodbye to your friend. Much too happily* 👋
-- `PIE141` *scoots happily into the empty space* 🐶 ♥
-- `PIE141w` (alone with Lara, he says instead) Now there is more room beside you.
-- `PIE142` *mimes a curtain falling* 🎭
-- `PIE142w` (alone with Lara, he says instead) …Finished. 🎭
+- `PIE142` *tucks your friend in, very neatly* 🛏️ 💢
+- `PIE142w` (alone with Lara, he says instead) …Stood too close to you.
+- `PIE143` *waves goodbye to your friend. Much too happily* 👋
+- `PIE144` *scoots happily into the empty space* 🐶 ♥
+- `PIE144w` (alone with Lara, he says instead) Now there is more room beside you.
+- `PIE145` *mimes a curtain falling* 🎭
+- `PIE145w` (alone with Lara, he says instead) …Finished. 🎭
 - _ouch:_
-- `PIE143` *staggers, hand on heart, delighted* 👀 ♥
-- `PIE143w` (alone with Lara, he says instead) …You noticed me!
-- `PIE144` *catches the hit like a bouquet* 🌸
-- `PIE144w` (alone with Lara, he says instead) …Thank you.
-- `PIE145` *grin stays. One juggling ball drops* 🔴
-- `PIE145w` (alone with Lara, he says instead) …Oh.
-- `PIE146` *admires his new bruise, frames it* 🖼️ ♥
-- `PIE146w` (alone with Lara, he says instead) From you? …I will treasure this.
+- `PIE146` *staggers, hand on heart, delighted* 👀 ♥
+- `PIE146w` (alone with Lara, he says instead) …You noticed me!
+- `PIE147` *catches the hit like a bouquet* 🌸
+- `PIE147w` (alone with Lara, he says instead) …Thank you.
+- `PIE148` *grin stays. One juggling ball drops* 🔴
+- `PIE148w` (alone with Lara, he says instead) …Oh.
+- `PIE149` *admires his new bruise, frames it* 🖼️ ♥
+- `PIE149w` (alone with Lara, he says instead) From you? …I will treasure this.
 - _lost:_
-- `PIE147` *takes off his hat. Holds a very small funeral* 🎩
-- `PIE148` *looks at the empty place. Looks at you. Keeps looking*
-- `PIE149` *pushes the others aside, points at himself* ☝️ ♥
-- `PIE149w` (alone with Lara, he says instead) …Not needed. Only I am needed.
-- `PIE150` *sweeps the loser behind the curtain with one foot*
+- `PIE150` *takes off his hat. Holds a very small funeral* 🎩
+- `PIE151` *looks at the empty place. Looks at you. Keeps looking*
+- `PIE152` *pushes the others aside, points at himself* ☝️ ♥
+- `PIE152w` (alone with Lara, he says instead) …Not needed. Only I am needed.
+- `PIE153` *sweeps the loser behind the curtain with one foot*
 - _low:_
-- `PIE151` *trembling, still smiling* 🥺 🌙
-- `PIE151w` (alone with Lara, he says instead) …Do not let it end.
-- `PIE152` *mimes falling, peeks to see you watching* 👀 ❓
-- `PIE152w` (alone with Lara, he says instead) …If I fall, will you look at me?
+- `PIE154` *trembling, still smiling* 🥺 🌙
+- `PIE154w` (alone with Lara, he says instead) …Do not let it end.
+- `PIE155` *mimes falling, peeks to see you watching* 👀 ❓
+- `PIE155w` (alone with Lara, he says instead) …If I fall, will you look at me?
 - _ahead:_
-- `PIE153` *opens his arms to catch you* ⭐
-- `PIE153w` (alone with Lara, he says instead) …Fall, little star.
-- `PIE154` *hugs the air, then hides it, too late* 🤗
-- `PIE154w` (alone with Lara, he says instead) Nearly mine. *covers his mouth*
+- `PIE156` *opens his arms to catch you* ⭐
+- `PIE156w` (alone with Lara, he says instead) …Fall, little star.
+- `PIE157` *hugs the air, then hides it, too late* 🤗
+- `PIE157w` (alone with Lara, he says instead) Nearly mine. *covers his mouth*
 - _self:_
-- `PIE155` *steps onto the table and bows* 🌹
-- `PIE155w` (alone with Lara, he says instead) …For you.
-- `PIE156` *steps out from behind his own card* ✨
-- `PIE156w` (alone with Lara, he says instead) …Surprise.
+- `PIE158` *steps onto the table and bows* 🌹
+- `PIE158w` (alone with Lara, he says instead) …For you.
+- `PIE159` *steps out from behind his own card* ✨
+- `PIE159w` (alone with Lara, he says instead) …Surprise.
 - _mirror:_
-- `PIE157` *sees his card in your paws. Weeps* 🃏 ♥
-- `PIE157w` (alone with Lara, he says instead) …You kept me.
-- `PIE158` *walks round to your side. Stays there* 🤝
-- `PIE158w` (alone with Lara, he says instead) …I would stand on your side. Always.
+- `PIE160` *sees his card in your paws. Weeps* 🃏 ♥
+- `PIE160w` (alone with Lara, he says instead) …You kept me.
+- `PIE161` *walks round to your side. Stays there* 🤝
+- `PIE161w` (alone with Lara, he says instead) …I would stand on your side. Always.
 - _win:_
-- `PIE159` *a deep bow, holding your paw too long* 🌙
-- `PIE159w` (alone with Lara, he says instead) …Stay.
-- `PIE160` *points at your cushion, then at tomorrow* 🛏️ 🌙
-- `PIE160w` (alone with Lara, he says instead) So you stay. …No? Again tomorrow.
-- `PIE161` *throws you a rose. Catches it himself. Throws again* 🌹
+- `PIE162` *a deep bow, holding your paw too long* 🌙
+- `PIE162w` (alone with Lara, he says instead) …Stay.
+- `PIE163` *points at your cushion, then at tomorrow* 🛏️ 🌙
+- `PIE163w` (alone with Lara, he says instead) So you stay. …No? Again tomorrow.
+- `PIE164` *throws you a rose. Catches it himself. Throws again* 🌹
 - _lose:_
-- `PIE162` *falls beautifully, one eye open to see you watching* ♥
-- `PIE163` *tells everyone you won, in big mime* 📣 🏆
-- `PIE163w` (alone with Lara, he says instead) …I lost to you. I will tell everyone.
-- `PIE164` *applauds until his gloves smoke* 👏 ❓
-- `PIE135w` (alone with Lara, he says instead) …Again?
+- `PIE165` *falls beautifully, one eye open to see you watching* ♥
+- `PIE166` *tells everyone you won, in big mime* 📣 🏆
+- `PIE166w` (alone with Lara, he says instead) …I lost to you. I will tell everyone.
+- `PIE167` *applauds until his gloves smoke* 👏 ❓
+- `PIE138w` (alone with Lara, he says instead) …Again?
 
 ### Their own rule
 - 🔒 the rule: The first card of every turn costs 1 ★ less.
-- `PIE165` *stamps a ticket, tears it in half, gives you the bigger half*
+- `PIE168` *stamps a ticket, tears it in half, gives you the bigger half*
 
 ### Their card is played (32 letters at most)
-- `PIE166` *offers a rose, both hands* 🌹
-- `PIE166w` (alone with Lara, he says instead) …For you, little star.
-- `PIE167` *deep, silent bow*
+- `PIE169` *offers a rose, both hands* 🌹
+- `PIE169w` (alone with Lara, he says instead) …For you, little star.
+- `PIE170` *deep, silent bow*

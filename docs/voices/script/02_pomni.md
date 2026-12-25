@@ -297,90 +297,99 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: wave)_
 - `POM131` **Diary:** A juggling ball followed Pomni into the lounge. They made up.
 
+### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
+- `POM132` He’s so calm. If I sit next to him, I’m calm.
+- `POM133` He doesn’t blink much. Weirdly, that helps.
+- `POM134` Is he okay? He looks how I feel. But peaceful.
+
+### Odin begs from them
+- 🔒 he gets something
+- `POM135` Oh no. He’s sad. Is it me? Here! Take it!
+
 ## At Lara’s work
 
 ### Customer in the bakery (order, right, wrong, a joke; small bubble)
 - _order:_
-- `POM132` Um, that one. No! Wait. The simple one. Sorry!
-- `POM133` Okay. It’s bread. Bread is safe. This one, please.
+- `POM136` Um, that one. No! Wait. The simple one. Sorry!
+- `POM137` Okay. It’s bread. Bread is safe. This one, please.
 - _happy:_
-- `POM134` It’s just normal bread! I could cry! I might!
-- `POM135` Thank you, Lara. I needed a normal bun.
+- `POM138` It’s just normal bread! I could cry! I might!
+- `POM139` Thank you, Lara. I needed a normal bun.
 - _wrong:_
-- `POM136` Is this a trick? Lara, is this part of it?!
-- `POM137` Um. That’s okay. I’ve had stranger lunches.
+- `POM140` Is this a trick? Lara, is this part of it?!
+- `POM141` Um. That’s okay. I’ve had stranger lunches.
 - _joke:_
-- `POM138` *checks the door still opens* Okay. Good. Good.
+- `POM142` *checks the door still opens* Okay. Good. Good.
 
 ### Customer in the Noodle Bar (order, right, wrong, a joke; small bubble)
 - _order:_
-- `POM139` Um. Dinner. Dinner is normal. This one, please?
-- `POM140` This one! I worked a till once. I’m so sorry.
+- `POM143` Um. Dinner. Dinner is normal. This one, please?
+- `POM144` This one! I worked a till once. I’m so sorry.
 - _happy:_
-- `POM141` It’s warm and nothing jumped out! Thank you, Lara!
-- `POM142` Okay. Okay! That’s the nicest dinner I’ve ever held.
+- `POM145` It’s warm and nothing jumped out! Thank you, Lara!
+- `POM146` Okay. Okay! That’s the nicest dinner I’ve ever held.
 - _wrong:_
-- `POM143` Oh shit, is it moving?! …No. It’s dinner. Okay.
-- `POM144` Not mine, but don’t worry! I’ve served so much worse.
+- `POM147` Oh shit, is it moving?! …No. It’s dinner. Okay.
+- `POM148` Not mine, but don’t worry! I’ve served so much worse.
 - _joke:_
-- `POM145` *counts the exits, then the noodles* Fine. We’re fine.
+- `POM149` *counts the exits, then the noodles* Fine. We’re fine.
 
 ### As a customer they change their mind or make trouble (small bubble)
-- `POM146` No, wait! Too much. The smaller one. Sorry!
-- `POM147` Oh shit, that’s a lot. Simpler! Sorry!
+- `POM150` No, wait! Too much. The smaller one. Sorry!
+- `POM151` Oh shit, that’s a lot. Simpler! Sorry!
 
 ## Card battles (short: the game goes on)
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `POM148` We’re fighting? On purpose? Okay. Okay okay okay.
-- `POM149` Sorry in advance! For hitting you! Or for losing!
-- `POM150` I practised being scary. Grr. Was that too much?
+- `POM152` We’re fighting? On purpose? Okay. Okay okay okay.
+- `POM153` Sorry in advance! For hitting you! Or for losing!
+- `POM154` I practised being scary. Grr. Was that too much?
 - _hit:_
-- `POM151` I’m so sorry! …Wait, that was amazing.
-- `POM152` Did I do that? I did that!
-- `POM153` Take that! Um. If you want it.
-- `POM154` Oh no, I’m good at this. Oh no.
+- `POM155` I’m so sorry! …Wait, that was amazing.
+- `POM156` Did I do that? I did that!
+- `POM157` Take that! Um. If you want it.
+- `POM158` Oh no, I’m good at this. Oh no.
 - _ko:_
-- `POM155` Are they okay?! They’re okay. I win that bit!
-- `POM156` Sorry! Sorry! Not sorry! No, sorry!
-- `POM157` They fell over. I think I’m the villain.
-- `POM158` One down! Why does that feel great?
+- `POM159` Are they okay?! They’re okay. I win that bit!
+- `POM160` Sorry! Sorry! Not sorry! No, sorry!
+- `POM161` They fell over. I think I’m the villain.
+- `POM162` One down! Why does that feel great?
 - _ouch:_
-- `POM159` Aah! Why is everything always at my face?
-- `POM160` Oh my god, the fluffy one has teeth!
-- `POM161` This is fine. This is fine, right? Right?
-- `POM162` Ow! I knew it. I knew sitting was safer.
+- `POM163` Aah! Why is everything always at my face?
+- `POM164` Oh my god, the fluffy one has teeth!
+- `POM165` This is fine. This is fine, right? Right?
+- `POM166` Ow! I knew it. I knew sitting was safer.
 - _lost:_
-- `POM163` No! Not that one! That one had feelings!
-- `POM164` Come back! Don’t leave me out here!
-- `POM165` That’s it, I’m panicking. In a fighting way.
-- `POM166` Damn it, damn it, that was my calm one!
+- `POM167` No! Not that one! That one had feelings!
+- `POM168` Come back! Don’t leave me out here!
+- `POM169` That’s it, I’m panicking. In a fighting way.
+- `POM170` Damn it, damn it, that was my calm one!
 - _low:_
-- `POM167` Where’s the exit? There’s never a damn exit!
-- `POM168` I can hear my own bells shaking.
+- `POM171` Where’s the exit? There’s never a damn exit!
+- `POM172` I can hear my own bells shaking.
 - _ahead:_
-- `POM169` Wait. I’m winning? What do people do when winning?
-- `POM170` You look worried. That’s usually my job!
+- `POM173` Wait. I’m winning? What do people do when winning?
+- `POM174` You look worried. That’s usually my job!
 - _self:_
-- `POM171` I’m going in! Why am I going in?!
-- `POM172` It’s me. Hi. Please don’t hit me first.
+- `POM175` I’m going in! Why am I going in?!
+- `POM176` It’s me. Hi. Please don’t hit me first.
 - _mirror:_
-- `POM173` Why is there another me? Which one’s me?!
-- `POM174` You brought me to fight me? That’s so mean!
+- `POM177` Why is there another me? Which one’s me?!
+- `POM178` You brought me to fight me? That’s so mean!
 - _win:_
-- `POM175` I won? I never win. Is this a trick?
-- `POM176` I beat you! I’m awful! I’m… great, actually!
-- `POM177` Yes! Ha! Sorry. Was that gloating? One more: ha!
+- `POM179` I won? I never win. Is this a trick?
+- `POM180` I beat you! I’m awful! I’m… great, actually!
+- `POM181` Yes! Ha! Sorry. Was that gloating? One more: ha!
 - _lose:_
-- `POM178` I lost. Good. Familiar. I know how this goes.
-- `POM179` You were terrifying. Really. Your ears did nothing to help.
-- `POM180` Okay, but I only screamed twice. Personal best!
+- `POM182` I lost. Good. Familiar. I know how this goes.
+- `POM183` You were terrifying. Really. Your ears did nothing to help.
+- `POM184` Okay, but I only screamed twice. Personal best!
 
 ### Their own rule
 - 🔒 the rule: Everybody draws 2 cards a turn, but can hold only 4.
-- `POM181` So many cards. Where do they GO? Why are there more?!
+- `POM185` So many cards. Where do they GO? Why are there more?!
 
 ### Their card is played (32 letters at most)
-- `POM182` Um… is it safe here?
-- `POM183` Okay. Okay. I can do this.
+- `POM186` Um… is it safe here?
+- `POM187` Okay. Okay. I can do this.

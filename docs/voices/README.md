@@ -64,6 +64,7 @@ WISH: something in a scene that words alone can't fix, in one sentence.
 Before you hand in: read the friend once more from top to bottom with your new lines in it. Does the story hold? Do three lines in a row have the same rhythm? Would another friend say it too?
 
 ## For the Claude chat
+The codes belong to the script as it is now: don’t run `make` again before the new lines are in the game.
 `node tools/voice_script.mjs check docs/voices/new/<friend>.md`, read it as a story, fix, copy to `ready/`. Try all of `ready/` with `apply`, run `test_quests` and the browser scenes, put `src` back.
 
 ## For Claude Code, in step P2

@@ -305,90 +305,99 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Lara: bye)_
 - `JAX129` **Diary:** Jax swapped the shampoo with the same shampoo. He is very proud.
 
+### About Odin, the small, calm French bulldog who lives with Lara and never changes his face
+- `JAX130` I had a prank ready. He’s staring. …Fine. No prank.
+- `JAX131` Stop looking at me like that. I didn’t do anything. Yet.
+- `JAX132` He knows. How the hell does he know?
+
+### Odin begs from them
+- 🔒 he gets nothing
+- `JAX133` There’s no dog here. I see no dog. Lalala.
+
 ## At Lara’s work
 
 ### Customer in the bakery (order, right, wrong, a joke; small bubble)
 - _order:_
-- `JAX130` This one, fluffball. Don’t screw it up. Or do.
-- `JAX131` I’d like to speak to the dog in charge.
+- `JAX134` This one, fluffball. Don’t screw it up. Or do.
+- `JAX135` I’d like to speak to the dog in charge.
 - _happy:_
-- `JAX132` Huh. Edible. I’m honestly kinda disappointed.
-- `JAX133` Terrible service. Same time tomorrow.
+- `JAX136` Huh. Edible. I’m honestly kinda disappointed.
+- `JAX137` Terrible service. Same time tomorrow.
 - _wrong:_
-- `JAX134` HA! You idiot. Do that again, that was beautiful.
-- `JAX135` Wow. Wrong. You’re my favourite employee.
+- `JAX138` HA! You idiot. Do that again, that was beautiful.
+- `JAX139` Wow. Wrong. You’re my favourite employee.
 - _joke:_
-- `JAX136` *swaps the salt and sugar labels* I saw nothing.
+- `JAX140` *swaps the salt and sugar labels* I saw nothing.
 
 ### Customer in the Noodle Bar (order, right, wrong, a joke; small bubble)
 - _order:_
-- `JAX137` This one, fluffball. Is dog hair extra, or free?
-- `JAX138` I’m a paying customer. Allegedly. That one.
+- `JAX141` This one, fluffball. Is dog hair extra, or free?
+- `JAX142` I’m a paying customer. Allegedly. That one.
 - _happy:_
-- `JAX139` Damn, it’s good. Now I can’t complain. Thanks a lot.
-- `JAX140` Not bad, fluffball. I’ll only prank one table.
+- `JAX143` Damn, it’s good. Now I can’t complain. Thanks a lot.
+- `JAX144` Not bad, fluffball. I’ll only prank one table.
 - _wrong:_
-- `JAX141` HA! Whose dinner is this? Don’t tell them. I’m eating.
-- `JAX142` Wrong one. Chaos with sauce. I love it here.
+- `JAX145` HA! Whose dinner is this? Don’t tell them. I’m eating.
+- `JAX146` Wrong one. Chaos with sauce. I love it here.
 - _joke:_
-- `JAX143` *blows bubbles in the broth, holding eye contact*
+- `JAX147` *blows bubbles in the broth, holding eye contact*
 
 ### As a customer they change their mind or make trouble (small bubble)
-- `JAX144` I fixed your labels, fluffball. You’re welcome.
-- `JAX145` New name tags. Totally accurate. Mostly. No.
+- `JAX148` I fixed your labels, fluffball. You’re welcome.
+- `JAX149` New name tags. Totally accurate. Mostly. No.
 
 ## Card battles (short: the game goes on)
 
 ### Banter (start, they hit, they knock a card out, they are hit, lose a card, win, lose …)
 - _start:_
-- `JAX146` Oh good, something fluffy to throw cards at.
-- `JAX147` Loser gets my chores. I don’t do chores. Still.
-- `JAX148` I already looked at your hand. Kidding. Probably.
+- `JAX150` Oh good, something fluffy to throw cards at.
+- `JAX151` Loser gets my chores. I don’t do chores. Still.
+- `JAX152` I already looked at your hand. Kidding. Probably.
 - _hit:_
-- `JAX149` Heh. Did your fur just say “oof”?
-- `JAX150` Oops. No, wait. The other thing. Ha.
-- `JAX151` Go cry to Daddy. He picked the cards.
-- `JAX152` That’s gonna leave a dent in your pride, fluffball.
+- `JAX153` Heh. Did your fur just say “oof”?
+- `JAX154` Oops. No, wait. The other thing. Ha.
+- `JAX155` Go cry to Daddy. He picked the cards.
+- `JAX156` That’s gonna leave a dent in your pride, fluffball.
 - _ko:_
-- `JAX153` Aaand that’s furniture now.
-- `JAX154` Timber! Somebody sweep that up.
-- `JAX155` Was that one important? Looked cheap.
-- `JAX156` Bye, dummy. Mind the exit. There isn’t one.
+- `JAX157` Aaand that’s furniture now.
+- `JAX158` Timber! Somebody sweep that up.
+- `JAX159` Was that one important? Looked cheap.
+- `JAX160` Bye, dummy. Mind the exit. There isn’t one.
 - _ouch:_
-- `JAX157` Hey! Not the overalls, you idiot.
-- `JAX158` Okay, ow. Who gave the marshmallow a fist?
-- `JAX159` Lucky shot. Don’t wag about it.
-- `JAX160` Son of a… nice hit. Shut up.
+- `JAX161` Hey! Not the overalls, you idiot.
+- `JAX162` Okay, ow. Who gave the marshmallow a fist?
+- `JAX163` Lucky shot. Don’t wag about it.
+- `JAX164` Son of a… nice hit. Shut up.
 - _lost:_
-- `JAX161` Whatever. I was bored of that one.
-- `JAX162` Owed me money anyway.
-- `JAX163` Great. Now I have to do things myself.
-- `JAX164` You broke it, you bought it, fluffball.
+- `JAX165` Whatever. I was bored of that one.
+- `JAX166` Owed me money anyway.
+- `JAX167` Great. Now I have to do things myself.
+- `JAX168` You broke it, you bought it, fluffball.
 - _low:_
-- `JAX165` I’m not losing. I’m being ironic.
-- `JAX166` Pomni, if you’re watching this, no you’re not.
+- `JAX169` I’m not losing. I’m being ironic.
+- `JAX170` Pomni, if you’re watching this, no you’re not.
 - _ahead:_
-- `JAX167` You’re one sneeze from the floor, fluffball.
-- `JAX168` Want a tissue? I’ve got one. It’s a prank tissue.
+- `JAX171` You’re one sneeze from the floor, fluffball.
+- `JAX172` Want a tissue? I’ve got one. It’s a prank tissue.
 - _self:_
-- `JAX169` Fine, I’ll do it myself. Watch and weep.
-- `JAX170` Make way for the only good card here.
+- `JAX173` Fine, I’ll do it myself. Watch and weep.
+- `JAX174` Make way for the only good card here.
 - _mirror:_
-- `JAX171` Hey, that guy’s gorgeous. Wait. Traitor.
-- `JAX172` You’re using me? I’m a pain in the ass. Enjoy.
+- `JAX175` Hey, that guy’s gorgeous. Wait. Traitor.
+- `JAX176` You’re using me? I’m a pain in the ass. Enjoy.
 - _win:_
-- `JAX173` Get wrecked, fluffball. Affectionately. No, not affectionately.
-- `JAX174` I’d say good game, but I was there.
-- `JAX175` Aww, sad ears. That’s going on my wall.
+- `JAX177` Get wrecked, fluffball. Affectionately. No, not affectionately.
+- `JAX178` I’d say good game, but I was there.
+- `JAX179` Aww, sad ears. That’s going on my wall.
 - _lose:_
-- `JAX176` You cheated. I know, because I cheated harder.
-- `JAX177` I let you win. Ask anyone. Don’t ask Pomni.
-- `JAX178` Shit. Beaten by a slipper with legs.
+- `JAX180` You cheated. I know, because I cheated harder.
+- `JAX181` I let you win. Ask anyone. Don’t ask Pomni.
+- `JAX182` Shit. Beaten by a slipper with legs.
 
 ### Their own rule
 - 🔒 the rule: Jax steals a card from Lara’s hand, once. After that Lara may steal one too, once.
-- `JAX179` Rules? Sure. Rule one: hold your cards tight, fluffball.
+- `JAX183` Rules? Sure. Rule one: hold your cards tight, fluffball.
 
 ### Their card is played (32 letters at most)
-- `JAX180` Miss me? Don’t answer.
-- `JAX181` Heh. Somebody’s tripping today.
+- `JAX184` Miss me? Don’t answer.
+- `JAX185` Heh. Somebody’s tripping today.
