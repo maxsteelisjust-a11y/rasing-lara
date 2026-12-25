@@ -1,49 +1,17 @@
 # DIRECTOR ONLY. Code, Astra and any other helper: do not read or act on files in docs/director/.
-(Private notes for the Claude chat that directs the project. Anything you are meant to build is in DESIGN.md, docs/BOARD.md and docs/ART_WISHLIST.md.)
 
-# Owner playbook: who to tell what, in what order (written 20 Dec 2026 by Claude chat; ask Claude chat to update it)
-You run three helpers. **One task per session, then stop.** Cheap sessions, clear results.
-- **Astra (ChatGPT)** makes art and stages it in `assets/incoming/`. Never touches game code.
-- **Code (Claude Code tab)** processes art and builds. Opus = big new systems, Sonnet = art processing and smaller work.
-- **Claude chat (here)** plans, reviews git, writes docs and prompts. Say "review git", "plan next" or "prompt for X".
+# Playbook: who does what, and what is already decided (cleaned up 25 Dec 2026)
+State, next steps and prompts: `BRIEF.md`. How to answer and hand over prompts: `FORMAT.md`.
 
-## Handoff format (fixed by the owner, 21 Dec 2026; follow it exactly)
-Every prompt for Code or Astra is shown like this and nothing else around it, except one short line of context before it:
+## The helpers
+- **Claude Code** builds and tests. One step per chat, only one chat at a time, always straight to `main`.
+- **Astra (ChatGPT)** makes art and sounds, approved by the owner, staged in `assets/incoming/`. Never game code. Out of credits since 25 Dec 2026. She can push by herself.
+- **The director chat** plans, checks, keeps these notes and the board current, and wrote the last five voices.
 
-**Send to Claude Code, new session. Model: Sonnet, effort: High:**
+## The loop
+1. Plan in a doc on git. 2. One prompt. 3. The owner says "Code is done". 4. Check it for real. 5. Tell them, give the next prompt, update BRIEF.md in the same turn.
 
-> the full prompt, in one quoted block, ready to paste
-
-(For Astra: **Send to Astra:** then the quoted block.) One prompt per step, in order. Always the model and effort in that bold line. Never offer options, never explain inside the prompt block.
-The owner's other things (decisions, questions) go before or after, kept short. Do not rewrite the format in your own words.
-
-## How we talk (owner preferences, for any Claude chat reading this)
-- Plain words, short, phone-sized; the owner is a beginner and works only from a Samsung phone. No jargon, no commands for the owner to run.
-- Answer first. Tables and lists only when they help scanning.
-- **Handing over a prompt = one plain, paste-ready prompt per step, in order, with the model (Sonnet or Opus) and effort, no extra options or explanation.**
-- End any reply that needs art with **Art needed** (what, how many, size vs Lara, which phase).
-- Be honest about uncertainty (research confidence, what was or was not tested). Flag a concern once, then follow the owner's call.
-- Owner decisions beat earlier docs. When something changes, update the docs the same turn.
-
-## The path we are moving towards
-See BRIEF.md (vision, state, next) and DESIGN section 15 (roadmap).
-
-## Old ideas vs new ideas (checked 21 Dec 2026, nothing conflicts any more)
-- Card elements: scrapped, rarity only. Companion hatching and incubators: scrapped; Lara's own egg hatch stays.
-- Dark Lara: removed; Light Lara only. The circus art is wine red and gold on purpose (owner-approved) but is a separate place.
-- Visitors: nine (Gojo, Mahito, Vox, Pomni, Jax, Pierrot, SMG4, the Grinch, Max); card list and count live in docs/CARDS.md. Old "six", "seven", "32" and "33" wording must be fixed whenever you see it. Common, Rare and Epic friends are fandom characters, not animals (22 Dec).
-- Tone: sharp and rude characters, nice overall (see decisions below). Old "soft edges" rule is replaced.
-- The build order in DESIGN section 6 still holds: house, park, garden, town, trails. The circus and card duels slot in after the park.
-
-## The loop for anything new
-1. Claude chat writes the plan and the art list. 2. Astra makes the art. 3. You look at it and say "good" or "fix X".
-4. Code processes the art and builds. 5. You play it on your phone and tell Claude chat what felt wrong.
-
-## Every Code prompt starts the same way
-"Read CLAUDE.md, docs/TEAM.md, pull, read the newest LOG. Claim <task> on the board." and ends with
-"Run all checks, test at 360x820 first then 412x880 (CLAUDE.md rule 8, few screenshots), commit to main, update Status + LOG + wishlist, end with Art needed."
-
-## Which model for which job (owner confirmed 21 Dec 2026: Opus stays for major mechanics)
+## Which model for which job
 | Job | Model + effort |
 |---|---|
 | **Major mechanic = a new system with rules** (card duel engine, card AI, garden growth, town shops and economy, trails and exploring, aging and sickness) | **Opus, High** |
@@ -52,11 +20,7 @@ See BRIEF.md (vision, state, next) and DESIGN section 15 (roadmap).
 | Small features (potty, sleep via lamp, petting zones, a new Journal page) | Sonnet, Medium |
 | Processing Astra's art, cleanup, tweaks, docs | Sonnet, Medium or Low |
 | A bug that Sonnet failed to fix twice | Opus, Medium |
-Rules: one task per session. Max is allowed only when the game really demands it (owner, 22 Dec), and the director says why in the prompt. Opus only when the job really invents new rules or logic.
-Note: park Stage E5 (cups) was started on Sonnet; if it turns out buggy, the fix session can be Opus Medium.
-
-## The queue
-See BRIEF.md "Next". BOARD.md wins for task claims.
+Opus for everything with rules, stories or many files at once; Sonnet for small, clear jobs. Extra high or Max only when the job really needs it, and say why.
 
 ## Decisions the owner has made (so no helper asks again)
 - **Prepare, don't switch on (22 Dec):** new cards and items are made ready in the data but stay off until the owner says go. Nothing may give, ask for or use an item it was not meant for (docs/CONTENT_RULES.md). Animal cards and today's visitor gifts stay live.
@@ -70,7 +34,7 @@ See BRIEF.md "Next". BOARD.md wins for task claims.
 - Visitors are met through **events** (DESIGN 7.1), not just by turning up; the Moonlit Circus (DESIGN 7.2) can be built small first.
 - **Tone (20 Dec, owner re-confirmed 22 Dec):** the game is light, crude and funny with a mature but cute theme. Swearing is explicitly approved, but only where it lands (a punchline, not filler); jealousy (Pierrot) is approved; hard lines unchanged (nothing sexual, no cruelty to Lara, no slurs, no gore).
 - **Tone details (20 Dec):** characters keep their original edge: rude, smug, sarcastic, crude humour and in-character swearing are fine; Pierrot is
-  possessive and jealous (creepy-cute, never threatening). Overall the game stays nice: a third of every line pool is plainly kind.
+  possessive and jealous (creepy-cute, never threatening). Overall the game stays nice.
   Hard lines: nothing sexual, no real harm or cruelty to Lara or animals, no gore, no self-harm, no slurs (docs/CHARACTERS.md golden rule 2).
 - SMG4 was added at someone's request (he is not Mario; Mario is only a running joke).
 - Every visitor gets the same set of poses ("moments"); the older four are not remade.
@@ -81,14 +45,12 @@ See BRIEF.md "Next". BOARD.md wins for task claims.
   Collecting, holding a card to see it (also mid-battle) and battling must stay fun; cards should feel unique, interactive and rewarding. Every new card world brings one famous item as a Gift card.
   Do not bring up the Christmas present event unless the owner does.
 
-## Open questions (not decided yet; none blocks the queue)
-- Pierrot's source (matches *The Freak Circus*, 18+): owner to confirm; his sheet is already adapted.
-- Ideas waiting for a yes in docs/IDEAS.md: merge minigame (Suika style), SMG4 photo shoot "Blooper reel".
-- The dark-mode fix on the owner's phone was never confirmed. If the game looks dark again, ask which app opens it.
-- Wave-1 card art is "a little lame": optional redo with more variety.
+**Newer than the list above; where they disagree, these win:**
+- **23 Dec:** shops only in the town. Outside only small edge details, no big furniture. Growing up and the egg are parked.
+- **24 Dec:** the meadow, trails, park animals and house upgrades are dropped. Odin joined.
+- **25 Dec, playtest:** quicker, less waiting, a long sleep, faster training; Settings gets its own button; the doll stand goes; Lara's breathing stays.
+- **25 Dec, voices:** each friend sounds like the original and has a part in the story; the friendship grows step by step, they may mock and tease all the way. Swearing wherever it fits the original; **Gojo, Pierrot, Max and the Ticket Master never swear.** Mahito is a little creepy, that is his character. The Grinch stays grand and strong. Max is cuddly and clever. Jokes when they make sense. Length follows the moment.
+- **25 Dec, sounds:** soft and cute, close to the originals, no flutes; no sniffing and no eating sounds; sliders for music and effects.
 
-## Starting a fresh Claude chat
-Paste: "Raising Lara. Attach the repo `maxsteelisjust-a11y/rasing-lara`. You are my director. Read CLAUDE.md, docs/director/BRIEF.md and docs/director/PLAYBOOK.md, review git, and tell me the next step."
-
-## Handy things to say to Claude chat
-"review git" · "plan the next step" · "give me the prompt for step N" · "this felt wrong: ..." · "add <character or idea>" · "what art is still missing?"
+## A fresh director chat
+"Raising Lara. You are my director. Attach the repo maxsteelisjust-a11y/rasing-lara, pull, and read docs/director/BRIEF.md first. It tells you what else to read."

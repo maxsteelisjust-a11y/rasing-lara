@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · Notes brought up to date
+Did: the handbook's "where the game is today" and the director's own notes follow the newest state. The order stays: P1 (claimed, nothing on git yet), P2, C0b, C1, C2, C3. No game code changed.
+Tested: nothing to test.
+Art needed: none
+
 ## 2026-12-25 · Claude (director chat) · Lara keeps her own lines
 Did: the owner wants Lara's lines as they were: `lara.md` and the `SWAP` lines in `voice_script.mjs` are gone again. All other changed and new lines of the friends stay in `docs/voices/ready/` and go in with step P2.
 Tested: `check` and a trial `apply` with the rest; Lara's data files untouched.

@@ -1,7 +1,8 @@
 # DIRECTOR ONLY. Code, Astra and any other helper: do not read or act on files in docs/director/.
 (Private notes for the Claude chat that directs the project. Anything you are meant to build is in DESIGN.md, docs/BOARD.md and docs/ART_WISHLIST.md.)
 
-# Director brainstorm (21 Dec 2026). Status of each idea
+# Director brainstorm (21 Dec 2026), kept for reference only
+**Out of date in parts:** house upgrades and park animals were dropped (24 Dec), save copies, sound, big text, presents, get-togethers and the Blooper reel are built. The game is nearly finished: suggest nothing from here unless the owner asks for ideas.
 **Owner said YES (21 Dec 2026), now in DESIGN section 18:** house upgrades, park animals as friends, visitor decorations, visitor costumes for Lara,
 a small Christmas present event (winter, kept small), group events.
 **Not decided yet (still proposals):** everything else below. Ask before building any of it.

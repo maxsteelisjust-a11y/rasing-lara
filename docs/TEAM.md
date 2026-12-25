@@ -23,12 +23,14 @@ It should feel like a polished phone app: every tap answers with motion and spar
 
 Full detail: `DESIGN.md` (numbered sections, e.g. "§4.2 bath").
 
-## 2. Where the game is today (23 Dec 2026, save v38)
+## 2. Where the game is today (25 Dec 2026, save v58)
 Playable from start to a long way in:
 - **Home:** bedroom, lounge, kitchen, bathroom. Eating, cooking, bath, brushing, potty, sleep and dreams, toys, dress-up, Decorate.
 - **Outside:** park (training, dog-show cups, digging), town (bakery, Noodle Bar, two shops), the Moonlit Circus, friends' places, the Grinch's mountain.
 - **Friends:** Gojo, Mahito, Vox, Pierrot, Pomni, Jax, SMG4, the Grinch and Max, with hearts, quests, presents and get-togethers.
-- **Cards:** collecting, packs, decks and battles.
+- **Cards:** collecting, packs, decks, battles and the Card Cup.
+- **Lara:** tricks, habits, following scents to keepsakes; Odin, the small dog, lives in the house. Sound and music are in.
+- **Waiting to go in (step P2):** new lines for eleven friends, `docs/voices/ready/`.
 
 Now: the list on `docs/BOARD.md` is the road to the finished game. All art for it is ready (24 Dec 2026).
 Not built yet: the APK. Parked: egg and growing up, garden. Dropped: meadow and trails.
