@@ -12,6 +12,11 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · Quests with something to do, and small chapters
+Did: two plans for after P3. **P4, docs/QUEST_TWISTS.md:** ten quests get a little scene of their own, sixteen heart scenes one thing for the fingers, five lines lose clock times that no longer fit; all words are written there. **P5, docs/STORY_DAYS.md:** every day a small chapter. No game code changed.
+Tested: nothing to test; every quest and big scene read, pictures looked at.
+Art needed: none
+
 ## 2026-12-25 · Claude · P3 part 1b: the bakery is open from 8:00 to 24:00
 Did (docs/POLISH_PLAN.md 1b, the owner's final hours): **the bakery opens at 8:00 and shuts at 24:00**, the Noodle Bar stays 18:00 to 21:00.
 **Always easy to see:** a small tag under the bakery's sign in town and under the noodle lantern ("Open 8:00 to 24:00" / "Closed · opens at 8:00" / "Sold out · opens at 8:00") · the Jobs pages begin with the time, the hours and the shifts left, in the last hour "Closes at 24:00" · the Map has a new row "Lara's jobs" ("Open until 24:00", "Opens at 18:00"). Every hour comes from the data now, also in B.'s notes and the hints.

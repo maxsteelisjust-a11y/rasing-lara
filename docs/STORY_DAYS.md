@@ -1,5 +1,5 @@
-# P4: every day is a small chapter, and the last polish (plan by the director chat, 25 Dec 2026)
-**The owner:** "At first I wanted more a simulation game, but as time went on I enjoy this story with casual simulation aspects, close to what we have." So: **the story leads, caring for Lara is the cosy part in between.** No rebuild and no new systems next to old ones: the days, scenes, quests and hints that are there get a better order. After P3.
+# P5: every day is a small chapter, and the last polish (plan by the director chat, 25 Dec 2026)
+**The owner:** "At first I wanted more a simulation game, but as time went on I enjoy this story with casual simulation aspects, close to what we have." So: **the story leads, caring for Lara is the cosy part in between.** No rebuild and no new systems next to old ones: the days, scenes, quests and hints that are there get a better order. After P4 (the quests, docs/QUEST_TWISTS.md).
 Same rules as P3: no quest, scene, trigger or old save may break; no new lines for the friends; no new art.
 
 ## What the paper players show today (tools/play_days.mjs)
