@@ -58,9 +58,9 @@ replaceState(freshState());
 for (const id of approaches) assert.ok(!places.open(id) && places.hidden(id), `${id} is hidden in a new game`);
 assert.equal(places.lockText('circus_willow_bridge'), places.lockText('circus_gate'));
 state.friends.pierrot = { points: 20, quest: 1 };   // two hearts and his flyers
+state.clock.day = 2;
+for (const id of approaches) assert.ok(!places.open(id), `${id} waits for day 3`);
 state.clock.day = 3;
-for (const id of approaches) assert.ok(!places.open(id), `${id} waits for day 4`);
-state.clock.day = 4;
 state.friends.pierrot.quest = 0;
 for (const id of approaches) assert.ok(!places.open(id), `${id} waits for his flyers`);
 state.friends.pierrot.quest = 1;

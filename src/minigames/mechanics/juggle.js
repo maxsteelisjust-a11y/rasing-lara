@@ -6,19 +6,22 @@ import { LOOK, ring } from '../look.js';
 import { planBalls } from '../actPlans.js';
 
 const BALLS = ['items/act_ball_red', 'items/act_ball_violet', 'items/act_ball_gold'];
-const NOSE = [0.03, 0.2];        // where she boops: just off the tip of her nose, so her face stays free (lara/look, flipped to face the friend), shares of the picture
-const SIZE = 0.17;                // a ball, share of the area
+const SIZE = 0.17, RING = 0.56;   // a ball, share of the area; the ring they fly into, share of a ball
 const HAND = [0.32, 0.46];        // where a ball leaves the friend's hand (area shares)
 const PEAK = 0.34;                // how high it flies above the straight line
 const MAX_STEP = 50;              // ms: a hiccup of the phone never eats a ball
+
+/** Where she boops: right in front of her nose (she looks to the left, at the friend), so the ring never lies on her head. */
+export const catchAt = (head, s) => ({ x: head.x - head.rx - ringSize(s) - GAP, y: head.y + head.ry * 0.45, r: ringSize(s) });
+const ringSize = (s) => s * SIZE * RING, GAP = 16;
 
 export class Juggle {
   static images = BALLS;
 
   constructor(mg, step) {
     Object.assign(this, { mg, step, t: 0, judged: 0, streak: 0, w: mg.windows('timing'), holdsLara: 'nose' });   // she keeps her nose still; her hop would move it
-    const sc = mg.scene, L = mg.lara;
-    this.nose = { x: L.x + (NOSE[0] - 0.5) * this.laraWidth(), y: mg.her.y + (NOSE[1] - 1) * mg.her.h };
+    const sc = mg.scene;
+    this.nose = catchAt(mg.her.head(), mg.area.s);
     this.hand = mg.at(...HAND);
     this.ring = sc.add.graphics().setDepth(7);
     this.drawRing(false);
@@ -26,13 +29,11 @@ export class Juggle {
     mg.guest?.say('start', { calm: true });
   }
 
-  laraWidth() { const L = this.mg.lara; return (this.mg.her.h * L.width) / L.height; }
-
   /** The bold hollow ring the balls fly into (look.js): gold and thicker while a tap counts. */
   drawRing(near) {
     if (near === this.near) return;
     this.near = near;
-    ring(this.ring.clear(), this.nose.x, this.nose.y, this.mg.area.s * SIZE * 0.56, near ? 16 : 10, near ? LOOK.gold : LOOK.white);
+    ring(this.ring.clear(), this.nose.x, this.nose.y, this.mg.area.s * SIZE * RING, near ? 16 : 10, near ? LOOK.gold : LOOK.white);
   }
 
   focus() { return this.nose; }

@@ -36,9 +36,12 @@ small{font-size:max(12px,.83em)}   /* never smaller than anybody can read, where
 .pill{position:relative;flex:none;display:flex;align-items:center;gap:3px;height:32px;background:var(--cream);border:2px solid var(--pink);border-radius:18px;padding:0 9px;font-weight:700;font-size:13.5px}
 .pill i{font-style:normal;font-size:15px}
 .pill.fast{box-shadow:0 0 0 2px var(--rose)}
-@media (max-width:400px){.topbar{gap:4px}.pill{padding:0 6px;font-size:12.5px}}   /* room for three low rings on the small phone */
+@media (max-width:400px){.topbar{gap:4px}.pill{padding:0 6px;font-size:12.5px}}
+.stats{flex:none;display:flex;gap:inherit}
+.crowded .stats{flex-direction:column;gap:2px}.crowded .pill{height:21px;justify-content:center;font-size:12.5px;padding:0 6px;border-width:1.5px}.crowded .pill i{font-size:12px}.crowded .pill::before{inset:-18px -2px -1px;--reach:9.5px}.crowded .coins::before{inset:0}   /* two or three low needs: the time above the coins makes room for their rings */
 #journalBtn img{width:24px;height:28px;object-fit:contain;display:block;margin:auto}
 .icon{position:relative;flex:none;width:38px;height:38px;border:0;border-radius:50%;background:var(--cream);box-shadow:0 2px 8px #b0507a26;font-size:19px;padding:0}
+.icon.gear{width:32px;height:32px;font-size:16px}.icon.gear::before{inset:-6px -4px -6px -2px;--reach:6px}
 #bang{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:var(--rose);color:#fff;font:900 12px/17px sans-serif;font-style:normal;text-align:center;display:none}
 #bang.on{display:block;animation:pop .35s cubic-bezier(.3,1.8,.5,1),nudge 2.4s 1s infinite}
 @keyframes nudge{0%,88%,100%{transform:none}92%{transform:scale(1.25) rotate(-8deg)}96%{transform:scale(1.25) rotate(8deg)}}
@@ -193,7 +196,7 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 .journal-book h2 .cover{height:34px;filter:drop-shadow(0 2px 3px #9a3e6a33);transform:rotate(-4deg)}
 .journal .tabs{gap:3px}
 .journal .tabs button{flex:1 1 auto;padding:4px 5px;font-size:12px;white-space:nowrap}
-.journal .tabs button:not(.on) .lbl{display:none}   /* 7 tabs fit a phone: only the open page shows its name */
+.journal .tabs button:not(.on) .lbl{display:none}   /* they fit a phone: only the open page shows its name */
 .journal .tabs{position:sticky;top:0;z-index:5;background:var(--paper) 0 0/256px repeat,var(--cream);margin:0 -2px;padding:2px 2px 8px}
 .journal .grid{grid-template-columns:repeat(4,1fr)}
 .journal .item{min-height:78px}

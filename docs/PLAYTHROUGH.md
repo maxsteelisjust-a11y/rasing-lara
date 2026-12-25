@@ -1,45 +1,45 @@
 # The first weeks: what happens on which day
-**Part 1 is how it is now (24 Dec 2026, night plan part 9). Part 2 below is the first long playthrough of 23 December, kept as "before".**
+**Part 1 is how it is now (25 Dec 2026, Playtest 1). Part 2 below is the first long playthrough of 23 December, kept as "before".**
 
 ## Now: the day table
 Measured by a paper player that uses the game's own rules (`node tools/play_days.mjs`, held to its promises by `node tools/test_days.mjs`), 24 games of 28 days for each kind of player.
 **Keen** = an hour, twice a day. **Calm** = 15 minutes, once a day. Outside the Christmas weeks. The middle game is shown; quests, hearts, skill levels, single card battles and shopping come on top of this nearly every day.
 
-| Day | Before | Now: keen | Now: calm |
-|---|---|---|---|
-| 1 | Park, first lesson, first dig, Gojo | the same | the same |
-| 2 | (nothing) | card lesson | card lesson |
-| 3 | Town, Pierrot, bakery job, star 1, Bow Shop, **tent, Pomni and Jax** | Town, Pierrot, bakery job, star 1, Bow Shop | the same |
-| 4 | Vox, star 2, Curio Shop, **the Grinch and Max** | circus tent, Pomni and Jax, star 2, first visit at home | circus tent, Pomni and Jax, first visit at home |
-| 5 | Mahito, Puppy Cup | **Vox**, movie night | **Vox** |
-| 6 | SMG4 | first Card Cup, first Puppy Cup, star 3, circus acts | hearts and quests |
-| 7 | star 3, circus acts | **Mahito**, Pierrot's 8 heart scene | **Mahito**, star 2 |
-| 8 | (a little empty) | picnic, Pierrot's 10 heart scene | quests |
-| 9 | (a little empty) | **SMG4**, Jax's 8 heart scene | **SMG4** |
-| 10 | star 4: the Noodle Bar hires | star 4: the Noodle Bar hires, Ticket Cup | quests |
-| 11 | first evening shift | **the Grinch and Max** | **the Grinch and Max**, movie night |
-| 12 to 14 | nothing left in What next? | first evening shift, 10 heart scenes, second Card Cup, the 7 good care days card | Pierrot's big scenes, Card Cup |
-| 15 to 21 | nothing left in What next? | friends' own places, Vox's and SMG4's big scenes, third Card Cup rank | picnic, circus acts, Pomni's big scenes |
-| 22 to 28 | nothing left in What next? | the Grinch's mountain and scenes | SMG4's Edit Bay, Jax's and SMG4's big scenes |
+| Day | Now: keen | Now: calm |
+|---|---|---|
+| 1 | Park, first lesson, first dig, Gojo | the same |
+| 2 | Town, Pierrot, bakery job, star 1, Bow Shop, card lesson, first keepsake | the same, no keepsake yet |
+| 3 | circus tent, Pomni and Jax, "Ticket, please" | the same, first visit at home |
+| 4 | **Vox**, star 2, movie night, first Card Cup, Puppy Cup (Sit), first visit at home | **Vox** |
+| 5 | **Mahito** | **Mahito**, first keepsake |
+| 6 | **SMG4**, picnic, Puppy Cup (Come) | **SMG4**, star 2 |
+| 7 | **the Grinch and Max**, Mahito's burrow, star 3 and the circus acts, Pierrot's 8 heart scene, Puppy Cup (Jump) | **the Grinch and Max**, movie night |
+| 8 to 9 | Pierrot's 10 heart scene, Gojo's academy, Puppy Cup (Dig), Card Cup rank 2 | Mahito's burrow |
+| 10 to 12 | Gojo's 8 and 10 heart scenes, Ticket Cup, three scenes of the friends among themselves, Pomni's 8 heart scene | quests, keepsakes, hearts |
+| 13 to 15 | star 4: the Noodle Bar hires, first evening shift, Pomni's and Jax's 10 heart scenes | picnic, Pierrot's 8 heart scene, star 3 |
+| 16 to 18 | the Grinch's mountain, his 8 and 10 heart scenes, Garden Cups, the 7 good care days card | Pierrot's 10 heart scene |
+| 19 to 21 | SMG4's Edit Bay and big scenes, star 5, Big Top Cup, circus story "The headline" | circus acts, Pomni's 8 heart scene |
+| 22 to 28 | the rest of the circus story, the last cups | SMG4's Edit Bay, Pomni's and Jax's big scenes |
 
+Before Playtest 1 (the day table of 24 December) the town came on day 3, the tent on day 4 and the friends on days 5, 7, 9 and 11.
 Since 25 December her nose is new too: Track from day 2 or 3, then a keepsake from a friend on most days until about day 14 (keen) or 20 (calm), and the moon rug with the fourth.
-What makes the difference: the friends arrive every other day; a friend asks **one new quest a day**; movie night and the picnic keep three days between them; "What next?" always has something for today; and
+What makes the difference: somebody new nearly every day of the first week; a friend asks up to **two new quests a day**; movie night and the picnic keep two days between them; a lesson brings two and a half times the XP; "What next?" always has something for today, and when it has nothing Lara can sleep on (hold her bed); and
 whoever plays once a day now sees mornings, afternoons and evenings in turn (before, a calm player came back to 17:30 every single day from day 5 on).
 
 ## Now: money
 | | Day 3 | 5 | 7 | 9 | 12 | 15 | 18 | 21 |
 |---|---|---|---|---|---|---|---|---|
-| Keen: earned that day | 250 | 300 | 550 | 610 | 260 | 30 to 300 | 200 | 360 |
-| Keen: coins in the evening, after shopping | 130 | 190 | 400 | 620 | 320 | 320 | 400 | 450 |
-| Calm: earned that day | 140 | 115 | 115 | 125 | 125 | 95 | 105 | 90 |
-| Calm: coins in the evening, after shopping | 85 | 115 | 120 | 120 | 210 | 180 | 290 | 280 |
+| Keen: earned that day | 70 | 140 | 640 | 590 | 290 | 180 to 320 | 580 | 590 |
+| Keen: coins in the evening, after shopping | 95 | 115 | 355 | 525 | 290 | 330 | 490 | 670 |
+| Calm: earned that day | 100 | 125 | 140 | 105 | 70 | 85 | 90 | 100 |
+| Calm: coins in the evening, after shopping | 100 | 130 | 135 | 140 | 200 | 195 | 280 | 290 |
 
-- A keen player earns by shifts (28%), circus acts (24%), battles (12%), quests, cups and scenes. A calm one mostly by a shift a day (28%), the morning coins (18%), quests (15%) and battles (12%).
+- A keen player earns by shifts (27%), circus acts (20%), cups (16%), battles (10%), quests and scenes. A calm one mostly by a shift a day (28%), the morning coins (18%), quests (16%) and battles (11%). A day slept away brings no morning coins.
 - **Circus acts paid too well**: per minute a third more than a shift. The extra for harder levels went from 8 to 6 coins (a three star show on the hardest level: 34 instead of 38).
 - **Saving up:** most things cost 70 to 240 coins: a third of a day to one day for a keen player, one to two days for a calm one. The dear ones (Moonlight Veil 380, Bread-loaf bed 380, Aurora Bow 450, Golden Bell Crown 600, Vox's
   Premium bow 777) take a keen player one to two days and a calm one three to seven.
 - Before, a keen player had bought out the Bow Shop in about 25 days. A new game now starts with the first set of furniture only: Moon nest 320, Pearl seashell 260, Crescent lamp 220 are sold in the shop (the Lilac moon rug is a tracking prize since 25 Dec 2026), and five more
-  pieces are real cup prizes. The shop sells for about 6,000 coins in all, and old saves keep every piece they have.
+  pieces are real cup prizes. The shop sells for about 5,900 coins in all, and old saves keep every piece they have.
 - **Love** no longer sinks to nothing on a busy day: a lesson, a shift and a circus act give 5 instead of 3, a bath 4 more.
 
 # Before: a playthrough from a brand-new save (23 Dec 2026, Claude)
@@ -71,7 +71,7 @@ With two shifts a day instead of three, star 4 comes around day 13 by the number
 | Coins in the evening | 275 | 377 | 603 | 770 | 971 | 1130 | 1324 | 1479 | 1544 |
 
 - A shift pays 35 to 60 coins. Three shifts make 130 to 160 a day; food and water cost about 20 to 60.
-- The robot hardly shopped, so this is what a careful player would have saved. Everything the Bow Shop sells adds up to about 5,500 coins, so there is plenty to spend on, but only **four things a day** are on the shelf.
+- The robot hardly shopped, so this is what a careful player would have saved. Everything the Bow Shop sold then added up to about 5,500 coins, so there is plenty to spend on, but only **four things a day** are on the shelf.
 - **What I would change:** nothing yet for prices. If it feels too rich when you play, make the later stars pay a little less first, not the early ones: the first days feel right.
 
 ## Energy: about right

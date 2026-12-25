@@ -34,7 +34,7 @@ const AFTER_TOUCH = 5000;                  // Daddy is busy with Lara: so long n
 const time = odin.time = { now: 0, joke: 90000, play: 60000, calm: 0, move: 0 };   // his own clock, ms: it runs only while Daddy is in the house, and goes on from room to room
 
 /** The pictures the house needs for him. */
-export const odinImages = (place) => (HOUSE.includes(place) && odin.on ? ODIN_IMAGES : []);
+export const odinImages = (place) => (HOUSE.includes(place) && odin.on ? ODIN_IMAGES : []);   // switched off: nothing of his is loaded, his bowl too comes only with him
 
 export class RoomOdin {
   constructor(room) {
@@ -45,7 +45,7 @@ export class RoomOdin {
     const picks = Object.fromEntries(Object.keys(room.room.slots).map((s) => [s, decor.chosen(room.place, s)]));
     this.replan = () => { this.spots = new OdinSpots(room.place, room.room.floor, Object.fromEntries(Object.keys(picks).map((s) => [s, decor.chosen(room.place, s)])), (y) => room.props.laraHeightAt(y)); };
     this.replan();
-    this.dish = SPOTS[room.place].dish ? new OdinDish(room, () => this.tapDish()) : null;
+    this.dish = null;
     const offs = [
       bus.on('prop:swapped', () => { this.replan(); this.makeWay(true); }),
       bus.on('odin:home', () => this.setting()),
@@ -94,12 +94,23 @@ export class RoomOdin {
   /** Daddy has just come into this room. */
   async arrive() {
     const { room } = this, from = room.enter?.from;
+    if (!odin.on) return;
     await ensure(ODIN_IMAGES);
-    if (!this.active || !odin.on || this.fig) return;
+    if (!this.active || !odin.on) return;
+    this.setDish();
+    if (this.fig) return;
     if (odin.here(room.place)) { this.appear(); return; }
     const tails = odin.doors(room.place).includes(from) && odin.room === from && !odin.ill() && !odin.sleeps && Math.random() < ODIN.follow.chance;
     this.next = time.now + (tails ? between(ODIN.follow.after) : between(ODIN.room.away));
     this.tail = tails;
+  }
+
+  /** His bowl stands in the kitchen as long as he lives here. */
+  setDish() {
+    if (!SPOTS[this.room.place].dish) return;
+    this.dish ||= new OdinDish(this.room, () => this.tapDish());
+    this.dish.show(true);
+    this.dish.sync();
   }
 
   /** He is here already: asleep in the evening, sitting by the door when she comes home, else just there. */
@@ -156,8 +167,7 @@ export class RoomOdin {
   drop() { this.next = time.now + between(ODIN.room.away); this.turn?.stop(); this.turn = null; const f = this.fig; this.fig = null; f?.fade(false, 300).then(() => f.destroy()); }
 
   setting() {
-    this.dish?.show(odin.on);
-    if (!odin.on) { this.drop(); return; }
+    if (!odin.on) { this.dish?.show(false); this.drop(); return; }
     odin.morning();
     odin.go(this.room.place);
     this.arrive();
@@ -223,7 +233,7 @@ export class RoomOdin {
     return this.run(l.act, ACTS[l.act], l.ms);
   }
 
-  /** He is in the way: a few steps aside. The bed and the sofa are hers as soon as she wants them. */
+  /** He is in the way: a few steps aside, at a run while she walks herself. The bed and the sofa are hers as soon as she wants them. */
   makeWay(now = false) {
     const { fig, turn } = this, { brain } = this.room;
     if (!fig || fig.walking || (!now && time.now - this.asideAt < ASIDE_MS)) return;
@@ -236,7 +246,7 @@ export class RoomOdin {
       const lie = fig.lying && !up;
       if (!lie) fig.show('stand');
       const at = t.spot(lie ? fig.pose : 'sit', { near: [fig.x, fig.y], from: 40 });
-      if (at) await t.walk(at, 'run', 0.65); else await this.leave(t);
+      if (at) await t.walk(at, 'run', brain.goal ? 1 : 0.65); else await this.leave(t);
       if (this.fig) await ACTS.sit(t, [5000, 9000]);
     });
   }

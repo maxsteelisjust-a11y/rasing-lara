@@ -86,7 +86,7 @@ const PLAYERS = [
   { shifts: 2, wrong: 0.21, great: 0.29, food: 26, plan: { one: 50, five: 123, first: 2, stars: 24, all: 48 } },
   { shifts: 3, wrong: 0.08, great: 0.48, food: 35, plan: { one: 82, five: 194, first: 1, stars: 14, all: 29 } },
 ];
-const SHOP = [70, 80, 80, 90, 150, 170, 180, 200, 220, 240, 380, 450, 600, 90, 110, 120, 160, 140, 160, 380];
+const SHOP = [70, 80, 80, 90, 170, 180, 200, 220, 240, 380, 450, 600, 90, 110, 120, 160, 140, 160, 380];
 const FIRST = Math.min(...SHOP), ALL = SHOP.reduce((a, b) => a + b);
 const RUNS = 300;
 const mean = (a) => a.reduce((t, v) => t + v, 0) / a.length;

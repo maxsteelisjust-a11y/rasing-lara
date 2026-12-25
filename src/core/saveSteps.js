@@ -399,4 +399,19 @@ export const MIGRATIONS = {
     d.version = 58;
     return d;
   },
+  // v58 -> v59: morning coins come after a day on which something was done: today counts. The doll stand has left the lounge, the dolls live on their own page of the Collection. Nobody loses a doll; whoever bought the bookcase for them gets its 150 coins back.
+  58: (d) => {
+    const stands = ['plush_shelf_rose', 'plush_shelf_lilac'], had = Array.isArray(d.bag?.furniture) ? d.bag.furniture : [], paid = had.includes('plush_shelf_lilac') && Number.isFinite(d.daddy?.coins);
+    if (paid) d.daddy.coins += 150;
+    if (d.daddy) d.daddy.busyDay = d.clock?.day || 1;
+    if (d.bag) d.bag.furniture = had.filter((id) => !stands.includes(id));
+    delete d.home?.lounge?.plush_shelf;
+    if (d.shop?.hold === 'plush_shelf_lilac') d.shop.hold = null;
+    if (Array.isArray(d.shop?.shelf)) d.shop.shelf = d.shop.shelf.filter((id) => id !== 'plush_shelf_lilac');
+    const t = d.circus?.ticket;
+    if (Number.isFinite(t?.room)) t.room = Math.max(0, t.room - had.filter((id) => stands.includes(id)).length);   // the Ticket Master counted them too
+    if (paid || d.bag?.toys?.some?.((id) => String(id).startsWith('plush_'))) d.notes = [{ t: Date.now(), icon: '🎀', text: `Her dolls have moved: they live in the Collection now, tap one and she plays with it.${paid ? ' You got 150 🪙 back for the stand.' : ''}`, when: `Day ${d.clock?.day || 1}` }, ...(Array.isArray(d.notes) ? d.notes : [])];
+    d.version = 59;
+    return d;
+  },
 };

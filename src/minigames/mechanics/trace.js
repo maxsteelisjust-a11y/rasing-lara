@@ -138,7 +138,7 @@ export class Trace {
     if (this.step.glint && tier !== 'almost') this.mg.scene.fxAt?.(this.step.glint, this.end, 1.5);
     this.mg.progress(this.k / this.paths.length);
     this.show();
-    if (this.k >= this.paths.length) { this.over = true; this.timer = this.mg.scene.time.delayedCall(500, () => this.mg.done()); }
+    if (this.k >= this.paths.length) { this.over = true; this.timer = this.mg.scene.time.delayedCall(this.mg.endMs, () => this.mg.done()); }
   }
 
   /** Is there food under this point (a bit of room round it too)? */

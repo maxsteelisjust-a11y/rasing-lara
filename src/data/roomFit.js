@@ -3,8 +3,13 @@
 //   size = the "Visitor size (test)" slider in Settings, on top of that (1 = data size; base = default). The safe-zone check uses max.
 // EXITS: the pulsing sign and arrow at each way out. near = how close Lara has to be for the sign to glow brighter,
 //   inset = room px kept between a pinned edge sign and the screen edge, tap = least tap area (w, h), pulse = glow size range, hideNearBubble = a sign this close to her speech bubble fades, overLara = [x, y] reach within which a sign fades so it never covers her body.
+//   area = where Daddy points when he means a way out (core/exitArea.js): strip = how far in from a side edge, beside = how far up and down from a path at that edge, bottom = [to each side of the spot, up from the floor's
+//     lower edge], round = [x, y] round the spot in front of a door, an arch or a path, door = this far outside the painted door.
+//   A tap there takes her out. The finger she follows has to rest there (hold = [ms, room px it may move]) while she is there too, so nobody leaves by walking past; letting go right at it (sure = share of the area) counts at once.
+//   quiet = ms after coming in in which a tap on the floor is no way out (a tap too many must not take her on to the next room).
 export const VISITORS = { scale: 0.7, size: { base: 1.15, min: 1, max: 1.35, step: 0.05 } };
-export const EXITS = { near: 170, inset: 6, tap: [132, 96], pulse: [0.9, 1.25], hideNearBubble: 150, overLara: [64, 70] };
+export const EXITS = { near: 170, inset: 6, tap: [118, 112], pulse: [0.9, 1.25], hideNearBubble: 150, overLara: [64, 70],
+  area: { strip: 160, beside: 210, bottom: [240, 120], round: [130, 100], door: 36 }, hold: [420, 34], sure: 0.55, quiet: 700 };
 
 // SAFE ZONE (docs/ROOM_LAYOUT.md "Safe zone"; read by core/layout.js and tools/check_content.mjs, not by the game itself).
 // Everything tappable must be fully on screen at the default zoom with the camera centred, never overlap another tappable

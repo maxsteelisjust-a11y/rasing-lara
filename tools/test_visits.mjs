@@ -48,10 +48,10 @@ for (const id of ids) {
 }
 assert.ok(ids.every((id) => VISITORS[id]) && Object.keys(VISITORS).every((id) => VISITS[id] || Object.values(VISITS).some((v) => v.versions.every((x) => x.cast.some((c) => c.who === id)))), 'every friend comes');
 
-// 2. When: never in the first three days, only at home, awake, free, not at bedtime, not while the Christmas presents wait to go home.
+// 2. When: never in the first two days, only at home, awake, free, not at bedtime, not while the Christmas presents wait to go home.
 start();
-for (const day of [1, 2, 3]) { state.clock.day = day; assert.ok(!visits.canKnock(), `day ${day}`); }
-state.clock.day = 4; assert.ok(visits.canKnock(), 'day 4');
+for (const day of [1, 2]) { state.clock.day = day; assert.ok(!visits.canKnock(), `day ${day}`); }
+state.clock.day = 3; assert.ok(visits.canKnock(), 'day 3');
 for (const place of Object.keys(ROOMS)) { state.place = place; assert.equal(visits.canKnock(), HOUSE.includes(place), place); }
 state.place = 'bedroom';
 for (const what of ['moving', 'minigame', 'potty', 'scene', 'lara', 'dialogue', 'sheet']) assert.ok(!visits.canKnock([what]), `not during: ${what}`);

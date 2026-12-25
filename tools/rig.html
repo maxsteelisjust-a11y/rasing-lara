@@ -6,11 +6,9 @@
 <body><div id="game"></div>
 <script src="../lib/phaser.min.js"></script>
 <script type="module">
-import { queue } from '../src/core/assets.js';
+import { queue, LoaderScene } from '../src/core/assets.js';
 import { POSES } from '../src/data/lara.js';
-import { ACCESSORIES } from '../src/data/accessories.js';
-import { Lara } from '../src/actors/Lara.js';
-import { prepareLaraLook } from '../src/actors/laraLook.js';
+import { Lara, wornImages } from '../src/actors/Lara.js';
 
 const q = new URLSearchParams(location.search);
 const wear = { fur: q.get('fur'), neck: q.get('neck') ?? 'collar12', charm: q.get('charm'), head: q.get('head') ?? 'ribbon' };
@@ -21,10 +19,9 @@ const COLS = +(q.get('cols') || 5), CELL = +(q.get('cell') || 330);
 class Preview extends Phaser.Scene {
   preload() {
     this.load.setBaseURL('../');
-    queue(this, ['bare/*', ...names.map((n) => POSES[n].img), ...Object.values(wear).filter(Boolean).map((id) => ACCESSORIES[id].img)]);
+    queue(this, [...names.map((n) => POSES[n].img), ...wornImages(wear, this.textures)]);
   }
   create() {
-    prepareLaraLook(this);
     names.forEach((name, i) => {
       const x = (i % COLS) * CELL + CELL / 2, y = Math.floor(i / COLS) * CELL + CELL - 30;
       this.add.rectangle(x, y - CELL / 2 + 30, CELL - 8, CELL - 8, 0x5a5060).setStrokeStyle(1, 0x8a7f90);
@@ -45,5 +42,5 @@ class Preview extends Phaser.Scene {
   }
 }
 new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: COLS * CELL, height: Math.ceil(names.length / COLS) * CELL,
-  backgroundColor: '#3a3340', scene: [Preview] });
+  backgroundColor: '#3a3340', scene: [Preview, LoaderScene] });
 </script></body></html>

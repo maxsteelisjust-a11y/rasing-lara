@@ -1,4 +1,4 @@
-// Toy sheet (in the house: the toy basket, the plush display, Play on the home dock): every toy Daddy owns with Lara's
+// Toy sheet (in the house: the toy basket, Play on the home dock): every toy Daddy owns with Lara's
 // favourite starred and a heart row for how much she loves it; each toy offers its games (fetch / tug) from data/toys.js
 // and a ⭐ button to make it her favourite (the one toy she takes along: Play on the tap-Lara ring, ui/ring.js).
 import { state } from '../core/state.js';

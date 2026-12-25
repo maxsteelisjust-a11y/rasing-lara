@@ -1,7 +1,7 @@
 // Dress-up: accessory slots and every accessory (name, slot, image, how it sits on its anchor, price).
 // fit    = width as a share of the anchor width (`bib` or `hat` of the pose table, data/lara.js).
 // ox, oy = which point of the picture sits on the anchor (0..1). dx, dy = extra offset in anchor widths.
-// cut    = share of the picture's top to hide (collars: hides the back of the band behind her chin).
+// front  = the near half of a ring collar (tools/make_bare.py): the whole ring lies behind her, this part in front. cut = share of the top to hide (a charm's chain under a collar).
 // layer  = draw order on Lara (higher = in front). price = coins (at the Bow Shop when `stock`).
 // stock  = sold in town: 'bow' = the Bow Shop's daily stock, 'vox' = Vox's Premium rack there. No stock = a gift, prize or starter piece.
 // made   = not sold: Mahito reshapes it from finds (data/shops.js CRAFTS). earned = given by the game (the baker's cap, data/bakery.js).
@@ -19,7 +19,7 @@ export const SLOTS = {
 };
 
 const collar = (n, name, price, extra = {}) =>
-  ({ name, slot: 'neck', img: `accessories/collar${n}`, fit: 1.3, oy: 0.5, cut: 0.27, price, ...extra });
+  ({ name, slot: 'neck', img: `accessories/collar${n}`, front: `accessories/collar${n}_front`, fit: 1.3, oy: 0.58, price, ...extra });
 
 // The town's clothes. Sizes were fitted on every pose (tools/check_fit.py): re-run it after changing one.
 const piece = (slot, id, name, price, fit, oy, extra = {}) =>
@@ -37,15 +37,15 @@ export const ACCESSORIES = {
   collar15: collar(15, 'Lace & Pearls', 45),
   collar16: collar(16, 'Angel Heart', 55),
   collar18: collar(18, 'Blossom Ring', 45),
-  collar19: collar(19, 'Little Crown', 70),
+  collar19: collar(19, 'Little Crown', 70, { front: undefined, oy: 0.5 }),
   collar21: collar(21, 'Puffy Bow', 40),
-  collar22: collar(22, 'Halo Bow', 75, { cut: 0.05, oy: 0.3 }),
+  collar22: collar(22, 'Halo Bow', 75, { oy: 0.62 }),
   collar23: collar(23, 'Pearl Drop', 60),
 
   // Charms: a necklace on their own; with a collar on, they hang from the collar's front ring instead.
-  roseQuartz: { name: 'Rose Quartz Heart', slot: 'charm', img: 'accessories/roseQuartz', fit: 0.7, oy: 0.34, cut: 0.1, price: 90,
+  roseQuartz: { name: 'Rose Quartz Heart', slot: 'charm', img: 'accessories/roseQuartz', fit: 0.7, oy: 0.34, price: 90,
     withCollar: { fit: 0.5, cut: 0.3, oy: 0.3, dy: 0.12 } },
-  skyFeather: { name: 'Sky Feather Gem',   slot: 'charm', img: 'accessories/skyFeather', fit: 0.76, oy: 0.34, cut: 0.1, price: 90,
+  skyFeather: { name: 'Sky Feather Gem',   slot: 'charm', img: 'accessories/skyFeather', fit: 0.76, oy: 0.34, price: 90,
     withCollar: { fit: 0.56, cut: 0.3, oy: 0.3, dy: 0.12 } },
   starlight:  { name: 'Starlight Pendant', slot: 'charm', img: 'accessories/starlight',  fit: 0.66, oy: 0.32, price: 110,
     withCollar: { fit: 0.48, cut: 0.1, oy: 0.12, dy: 0.1 } },
@@ -91,11 +91,11 @@ export const ACCESSORIES = {
 
   // Christmas: given by The Present Job (data/presentJob.js), each with its day in the story.
   santa_hat:        { name: 'Santa Hat',         slot: 'head', img: 'accessories/santa_hat',        fit: 0.86, oy: 1.05, price: 0, job: 'hired' },
-  winter_scarf:     { name: 'Winter Scarf',      slot: 'neck', img: 'accessories/winter_scarf',     fit: 1.2, oy: 0.2, price: 0, job: 'third' },
+  winter_scarf:     { name: 'Winter Scarf',      slot: 'neck', img: 'accessories/winter_scarf',     fit: 1.2, oy: 0.36, price: 0, job: 'third' },
   reindeer_antlers: { name: 'Reindeer Antlers',  slot: 'head', img: 'accessories/reindeer_antlers', fit: 1.02, oy: 1.0, price: 0, job: 'end' },
 
-  fur_front: { name: 'Fluffy Ruff',     slot: 'fur', img: 'accessories/fur_front', fit: 1.75, oy: 0.18, price: 60 },
-  fur_side:  { name: 'Swept Ruff',      slot: 'fur', img: 'accessories/fur_side',  fit: 1.75, oy: 0.18, price: 60 },
+  fur_front: { name: 'Fluffy Ruff',     slot: 'fur', img: 'accessories/fur_front', fit: 1.75, oy: 0.26, price: 60 },
+  fur_side:  { name: 'Swept Ruff',      slot: 'fur', img: 'accessories/fur_side',  fit: 1.75, oy: 0.26, price: 60 },
 };
 
 // What Daddy owns in a brand-new game.

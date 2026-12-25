@@ -4,32 +4,10 @@ export const LOOK = {
   edge: 0x4b1d43, white: 0xfffaff, pink: 0xff2f86, gold: 0xffc928, blue: 0x3a9ff2, orange: 0xff7f32, violet: 0x8d5bff, track: 0xefe0fa,
 };
 const EDGE = 4;                 // plum edge on each side of a line
-const PIECES = 72;              // a ring that is partly cut away is drawn in this many pieces
-
-/** The visible parts of a circle as [from, to] angles; null = the whole circle shows. hidden(x, y) = that point must stay empty. */
-export function visibleArcs(x, y, r, hidden) {
-  const step = (Math.PI * 2) / PIECES, off = [];
-  let any = false;
-  for (let i = 0; i < PIECES; i++) { const a = (i + 0.5) * step; off[i] = hidden(x + Math.cos(a) * r, y + Math.sin(a) * r); any ||= off[i]; }
-  if (!any) return null;
-  const out = [], first = off.indexOf(true);
-  let from = null;
-  for (let k = 1; k <= PIECES; k++) {      // start just after a cut piece, so no arc is split in two
-    const i = (first + k) % PIECES;
-    if (!off[i] && from === null) from = first + k;
-    if (off[i] && from !== null) { out.push([from * step, (first + k) * step]); from = null; }
-  }
-  return out;
-}
 
 /** A hollow ring: a bright line with a plum edge. Nothing is ever drawn in the middle. */
-export function ring(g, x, y, r, width, colour, { alpha = 1, hidden = null } = {}) {
-  const arcs = hidden && visibleArcs(x, y, r, hidden);
-  for (const [w, c] of [[width + EDGE * 2, LOOK.edge], [width, colour]]) {
-    g.lineStyle(w, c, alpha);
-    if (!arcs) g.strokeCircle(x, y, r);
-    else for (const [a, b] of arcs) { g.beginPath(); g.arc(x, y, r, a, b); g.strokePath(); }
-  }
+export function ring(g, x, y, r, width, colour, { alpha = 1 } = {}) {
+  for (const [w, c] of [[width + EDGE * 2, LOOK.edge], [width, colour]]) g.lineStyle(w, c, alpha).strokeCircle(x, y, r);
 }
 
 /** A fat line through points, with round ends. edge: false = no plum edge. */

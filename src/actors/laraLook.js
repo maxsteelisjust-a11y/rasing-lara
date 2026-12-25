@@ -1,13 +1,9 @@
-// Lara's look in the room, made once per pose from her pictures (tuning: LOOK in data/lara.js), when she first takes it; the other poses follow in quiet moments, so the game starts sooner (warmLook):
+// Lara's look in the room, made once per pose from her pictures (tuning: LOOK in data/lara.js), when she first takes it; the other poses follow in quiet moments, so the game starts sooner (laraWarm.js):
 // softens her (and her worn accessories') dark sticker outline towards plum, makes a warm rim-light picture per pose (one per light
-// side for poses that mirror when she turns), makes a copy of each pose without the bow painted on her neck (assets/bare patches,
-// tools/make_bare.py) and cuts out the bits of a pose that go over a neck piece (data/lara.js `front`), and makes a soft
-// contact-shadow texture (also used under props).
+// side for poses that mirror when she turns), and makes a soft contact-shadow texture (also used under props). Her neck under a collar: laraNeck.js.
 import { POSES, LOOK } from '../data/lara.js';
 
 export const rimKey = (img, side) => `${img}#rim${side}`;
-export const frontKey = (img) => `${img}#front`;
-export const bareKey = (img) => `${img}#bare`;
 const rgb = (c) => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
 
 /** Soft round shadow, white so it can be tinted (128×40). */
@@ -34,56 +30,11 @@ const done = new Set();
 export function poseLook(scene, img) {
   if (done.has(img) || !scene.textures.exists(img)) return;
   done.add(img);
-  const name = byImg.get(img), p = POSES[name];
-  if (scene.textures.exists(`bare/${name}`)) makeBare(scene, img, `bare/${name}`);
-  try { processPose(scene, img, p.faces === 'right'); } catch { /* keep the original picture */ }
-  if (p.front) makeFront(scene, img, p.front);
+  try { processPose(scene, img, POSES[byImg.get(img)].faces === 'right'); } catch { /* keep the original picture */ }
 }
 
-/** The poses she has not taken yet, one by one while nothing else is going on. busy() = not now. */
-export function warmLook(scene, busy) {
-  const { textures } = scene, idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 60));
-  const next = () => {
-    const img = [...byImg.keys()].find((k) => !done.has(k) && textures.exists(k));
-    if (!img) return;
-    if (!busy()) poseLook({ textures }, img);
-    setTimeout(() => idle(next, { timeout: 500 }), busy() ? 400 : 60);
-  };
-  next();
-}
-
-/** A copy of a pose with her own fur over the painted neck bow (worn under a collar or ruff). Made before the softening. */
-function makeBare(scene, key, patch) {
-  const bk = bareKey(key);
-  if (scene.textures.exists(bk)) return;
-  const src = scene.textures.get(key).getSourceImage();
-  const cv = document.createElement('canvas');
-  cv.width = src.width; cv.height = src.height;
-  const ctx = cv.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(src, 0, 0);
-  ctx.drawImage(scene.textures.get(patch).getSourceImage(), 0, 0);
-  try { softenCanvas(ctx, cv); } catch { /* keep the unsoftened copy */ }
-  scene.textures.addCanvas(bk, cv).customData.soft = true;
-  scene.textures.remove(patch);
-}
-
-/** A copy of a pose with only what is inside the polygons (percent of the picture). */
-function makeFront(scene, key, polys) {
-  const fk = frontKey(key);
-  if (scene.textures.exists(fk)) return;
-  const src = scene.textures.get(key).getSourceImage(), w = src.width, h = src.height;
-  const cv = document.createElement('canvas');
-  cv.width = w; cv.height = h;
-  const ctx = cv.getContext('2d');
-  ctx.beginPath();
-  for (const poly of polys) {
-    poly.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo']((x * w) / 100, (y * h) / 100));
-    ctx.closePath();
-  }
-  ctx.clip('nonzero');
-  ctx.drawImage(src, 0, 0);
-  scene.textures.addCanvas(fk, cv);
-}
+/** The next pose picture nobody has made ready yet (laraWarm.js does it in a quiet moment). */
+export const lookWaiting = (textures) => [...byImg.keys()].find((k) => !done.has(k) && textures.exists(k));
 
 /** Soften a worn accessory's outline the same way (once per picture). */
 export function softenAccessory(scene, key) {
@@ -99,6 +50,19 @@ function softenCanvas(ctx, { width: w, height: h }) {
   soften(data.data, d, w * h);
   ctx.putImageData(data, 0, 0);
   return { px: data.data, d, w, h };
+}
+
+/** The same for only the part of a canvas that lies under the picture `patch` (the rest is soft already). */
+export function softenWith(ctx, { width: w, height: h }, patch) {
+  const whole = ctx.getImageData(0, 0, w, h), was = new Uint8ClampedArray(whole.data);
+  soften(whole.data, distanceMap(whole.data, w, h), w * h);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const p = c.getContext('2d', { willReadFrequently: true });
+  p.drawImage(patch, 0, 0);
+  const on = p.getImageData(0, 0, w, h).data;
+  for (let i = 0; i < w * h; i++) if (!on[i * 4 + 3]) for (let k = 0; k < 3; k++) whole.data[i * 4 + k] = was[i * 4 + k];
+  ctx.putImageData(whole, 0, 0);
 }
 
 /** Put the softened copy in a picture's place: the texture stays the same one, so whoever shows it simply goes on. */

@@ -1,5 +1,5 @@
 // Her habits (data/habits.js): counts what Daddy does with Lara, day by day, and tells what she is into lately: how strongly each kind colours her own ideas (actors/brain.js) and the line on her Journal
-// page. Only the last days count, so it drifts. Data and state only, so plain Node can test it (tools/test_tricks.mjs). Saved in state.habits = { game day: { dig: points } }.
+// page. Only the last days on which something was done count, so it drifts, and a day slept away changes nothing. Data and state only, so plain Node can test it (tools/test_tricks.mjs). Saved in state.habits = { game day: { dig: points } }.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { HABITS as H } from '../data/habits.js';
@@ -10,13 +10,13 @@ export const habits = {
   add(kind, points) {
     const day = (state.habits[state.clock.day] ||= {});
     day[kind] = Math.min(H.most, (day[kind] || 0) + points);
-    for (const d of Object.keys(state.habits)) if (+d <= state.clock.day - H.days) delete state.habits[d];
+    for (const d of Object.keys(state.habits).sort((a, b) => b - a).slice(H.days)) delete state.habits[d];
   },
 
   /** { cuddle: points, ... } of the last days. */
   lately() {
     const out = Object.fromEntries(Object.keys(H.kinds).map((k) => [k, 0]));
-    for (const [d, day] of Object.entries(state.habits)) if (+d > state.clock.day - H.days && +d <= state.clock.day) for (const k of Object.keys(out)) out[k] += day[k] || 0;
+    for (const day of Object.values(state.habits)) for (const k of Object.keys(out)) out[k] += day[k] || 0;
     return out;
   },
 

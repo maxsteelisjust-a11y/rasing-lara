@@ -1,4 +1,4 @@
-// Settings (a page of the Journal): draws the rows of data/settings.js and does what their buttons say. What a setting changes: core/settings.js.
+// The Settings sheet (the ⚙️ in the top bar): draws the rows of data/settings.js and does what their buttons say. What a setting changes: core/settings.js.
 import { state, SAVE_VERSION } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { saveGame, safetyCopy, swapGame } from '../core/save.js';
@@ -9,7 +9,7 @@ import { help } from '../systems/help.js';
 import { GROUPS, RANGES, NORMAL, ASK } from '../data/settings.js';
 import { ACCESSORIES } from '../data/accessories.js';
 import { liveIds } from '../core/content.js';
-import { closeSheet } from './sheet.js';
+import { openSheet, closeSheet } from './sheet.js';
 import { ask } from './ask.js';
 import { saveCopy, loadCopy } from './copyCards.js';
 import { startMinigame } from '../minigames/engine.js';
@@ -58,8 +58,13 @@ const draw = (g) => {
   return g.extra ? `<details class="setgroup" data-group="${g.id}"><summary>${g.title}</summary>${rows}<p class="ver">Save version ${SAVE_VERSION}</p></details>` : `<section class="setgroup" data-group="${g.id}">${g.title ? `<h3>${g.title}</h3>` : ''}${rows}</section>`;
 };
 
-/** Fill the Journal's Settings page. Returns a function that stops its clock when the page closes. */
-export function settingsPage(body) {
+export function openSettings() {
+  let stop;
+  openSheet({ id: 'settings', title: '⚙️ Settings', build: (body) => { stop = settingsPage(body); }, onClose: () => stop?.() });
+}
+
+/** Fill the sheet. Returns a function that stops its clock when it closes. */
+function settingsPage(body) {
   body.innerHTML = GROUPS.map(draw).join('');
   const all = (sel) => body.querySelectorAll(sel), rows = GROUPS.flatMap((g) => g.rows), safety = safetyCopy();
   const live = { saved: () => ASK.saved(ago(state.lastSaved)), safety: () => (safety ? ASK.safety(about(safety)) : '') };

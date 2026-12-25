@@ -38,23 +38,23 @@ export const ZONES = {
     light: 0xfffaf2,
     slots: {},
     painted: {
-      // The training ring has the left of the lawn, Mahito's front door the right; the middle and the whole front stay open. Neither can be moved in Decorate.
-      ring:   { box: [36, 805, 470, 1112], back: true, tap: 'train', anywhere: true, mat: [238, 1052], stand: [168, 1006], face: -1, tunnel: { mouth: [112, 972], far: [216, 956] },   // a lesson: she sits on the mat (ui/training.js); by herself she stands at the tunnel and goes through (scenes/burrowActs.js)
-        pieces: [{ img: 'scenery/training_ring', at: [8, 797, 470] }, { img: 'scenery/training_cones', at: [62.9, 997.2, 346.2], y: 1080 }] },
+      // The training ring lies far back on the left, Mahito's front door on the right: the way from Town to Home, the middle and the whole front stay open. Neither can be moved in Decorate.
+      ring:   { box: [66, 713, 435, 974], back: true, tap: 'train', anywhere: true, mat: [238, 923], stand: [178, 884], face: -1, tunnel: { mouth: [130, 855], far: [219, 841] },   // a lesson: she sits on the mat (ui/training.js); by herself she stands at the tunnel and goes through (scenes/burrowActs.js)
+        pieces: [{ img: 'scenery/training_ring', at: [42, 706, 400] }, { img: 'scenery/training_cones', at: [88.7, 876.2, 294.3], y: 947 }] },
       burrow: { box: [540, 716, 655, 852], back: true, tap: 'burrow', pieces: [{ img: 'scenery/burrow_door', at: [466, 644, 248] }], looks: { shut: { img: 'scenery/burrow_shut', at: [466, 644, 248] } } },   // scenes/burrowDoor.js
     },
-    blocks: [[0, 805, 420, 952], [0, 850, 198, 1000], [0, 990, 146, 1084], [336, 930, 468, 1014], [330, 1004, 456, 1084], [488, 680, 720, 846]],   // the fence and the hurdle, tunnel, cones, poles, cones; the burrow
-    lanterns: [{ x: 96, y: 948, r: 46, soft: true }, { x: 497, y: 806, r: 34, soft: true }, { x: 664, y: 800, r: 34, soft: true }],   // the tunnel and the burrow's mushrooms; else the night belongs to the fireflies
+    blocks: [[59, 713, 392, 838], [59, 751, 204, 879], [69, 870, 159, 950], [321, 819, 433, 890], [316, 882, 423, 950], [488, 680, 720, 846]],   // the fence and the hurdle, tunnel, cones, poles, cones; the burrow
+    lanterns: [{ x: 117, y: 834, r: 39, soft: true }, { x: 497, y: 806, r: 34, soft: true }, { x: 664, y: 800, r: 34, soft: true }],   // the tunnel and the burrow's mushrooms; else the night belongs to the fireflies
     floor: { left: 24, right: 696, top: 690, bottom: 1430 },
     depth: { top: 640, topScale: 0.5, bottom: 1430, bottomScale: 1.05 },
     home: { x: 360, y: 1200 },
     wider: 0.1,
     ambient: { day: 'petals', night: 'fireflies', seasonal: { christmas: 'snow' } },
     favourites: [
-      { x: 290, y: 740, poses: ['look', 'idle'] },          // by the fountain
+      { x: 250, y: 702, poses: ['look', 'idle'] },          // by the fountain
       { x: 640, y: 1400, poses: ['sniff'] },                // the flowers
       { x: 560, y: 1130, poses: ['stretch', 'idle'] },      // a sunny patch of grass
-      { x: 440, y: 740, poses: ['look', 'tilt'] },          // under the open arch
+      { x: 442, y: 702, poses: ['look', 'tilt'] },          // under the open arch
     ],
     entries: { bedroom: { start: [300, 1490], to: [300, 1340] }, gojo_academy: { start: [300, 1490], to: [300, 1340] }, lara_live: { start: [300, 1490], to: [300, 1340] }, glitch_studio: { start: [300, 1490], to: [300, 1340] }, circus_willow_bridge: { start: [450, 650], to: [450, 790] }, circus_lantern_lane: { start: [450, 650], to: [450, 790] }, circus_gate: { start: [450, 650], to: [450, 790] }, circus_stage: { start: [450, 650], to: [450, 790] }, mahito_burrow: { start: [597, 862], to: [545, 940] } },
     stroll: true,
@@ -76,7 +76,7 @@ export const ZONES = {
     day: 'rooms/town_day',
     night: 'rooms/town_night',
     light: 0xfff4f0,
-    opens: { day: 3, skill: { skill: 'manners', level: 1 }, text: 'Town. Dogs must know Sit. Geese banned.', early: 'Town. Geese banned. Come back on day 3.' },
+    opens: { day: 2, skill: { skill: 'manners', level: 1 }, text: 'Town. Dogs must know Sit. Geese banned.', early: 'Town. Geese banned. Come back on day 2.' },
     slots: {},
     lanterns: [{ x: 48, y: 555, r: 46 }, { x: 301, y: 549, r: 46 }, { x: 498, y: 562, r: 40 }, { x: 632, y: 566, r: 34 }, { x: 140, y: 570, r: 60, soft: true }],
     floor: { left: 24, right: 696, top: 770, bottom: 1430 },
@@ -107,7 +107,7 @@ export const ZONES = {
     finds: { flyer: [[130, 830], [468, 905], [285, 1235], [505, 1050]] },
     exits: {
       bakery: { to: 'bakery', door: { x: 105, y: 617, w: 66, h: 200 }, spot: [130, 775], sign: [118, 700], label: '🥐 Bakery' },
-      right: { to: 'park', door: { x: 668, y: 515, w: 84, h: 130 }, spot: [690, 790], sign: [650, 672], label: 'Park' },   // tap the moon arch or the sign
+      right: { to: 'park', door: { x: 668, y: 515, w: 84, h: 130 }, spot: [690, 790], sign: [650, 680], label: 'Park' },   // tap the moon arch or the sign
     },
   },
 
@@ -255,9 +255,9 @@ export const ZONES = {
     day: 'rooms/circus_gate_day', night: 'rooms/circus_gate_night',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf4dccf,
-    opens: { friend: { id: 'pierrot', hearts: 2 }, quest: 'pierrot_flyers', day: 4, secret: true, text: 'Pierrot knows a place… be better friends first (2 💗)',
+    opens: { friend: { id: 'pierrot', hearts: 2 }, quest: 'pierrot_flyers', day: 3, secret: true, text: 'Pierrot knows a place… be better friends first (2 💗)',
       lock: { quest: '*turns out his empty pockets* Pierrot can’t open without his flyers. Find them in town 📄' },
-      early: 'The striped tent isn’t up yet. Come back on day 4 🎪',
+      early: 'The striped tent isn’t up yet. Come back on day 3 🎪',
       appear: '🎪 A striped tent has appeared past the park’s back arch!' },
     slots: {},
     lanterns: [{ x: 234, y: 470, r: 64 }, { x: 486, y: 470, r: 64 }, { x: 360, y: 560, r: 70, soft: true }],

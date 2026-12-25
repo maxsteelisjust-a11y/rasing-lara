@@ -35,8 +35,24 @@ const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 test('three weeks: something new nearly every day, and never more than four new places, friends or jobs on one day', () => each((log, who) => {
   const weeks = log.filter((d) => d.day <= 21), empty = weeks.filter((d) => !d.news.some((n) => n.text)).map((d) => d.day);
   assert.ok(empty.length <= 2, `${who}: nothing new on days ${empty}`);
-  for (const d of weeks) { const big = d.news.filter((n) => n.opens); assert.ok(big.length <= (d.day === 3 ? 5 : 4), `${who}: day ${d.day} opens ${big.map((n) => n.text).join(', ')}`); }
+  for (const d of weeks) { const big = d.news.filter((n) => n.opens); assert.ok(big.length <= (d.day === 2 ? 5 : 4), `${who}: day ${d.day} opens ${big.map((n) => n.text).join(', ')}`); }
 }));
+test('three long sleeps in a row on any day: nothing gets lost or stuck, everything still comes', () => {
+  for (const kind of Object.keys(PLAYERS)) for (let on = 1; on <= 24; on++) {
+    seeded(on * 31); const plain = playGame(kind, 35), who = `${kind}, asleep from day ${on}`; seeded(on * 31); const log = playGame(kind, 35, { sleepOn: on }), nights = log.filter((d) => d.asleep);
+    assert.equal(nights.length, 3, who);
+    for (const { day, asleep: { before: a, after: b } } of nights) {
+      assert.equal(b.day, a.day + 1, who); assert.ok(b.coins >= a.coins, `${who}: coins ${a.coins} → ${b.coins}`); assert.deepEqual([b.met, b.quests, b.cards], [a.met, a.quests, a.cards], who);
+      for (const [id, p] of Object.entries(a.hearts)) assert.ok(b.hearts[id] >= p, `${who}: ${id} likes her less`);
+      for (const [n, v] of Object.entries(b.needs)) assert.ok(v >= Math.min(35, a.needs[n]), `${who}: ${n} ${a.needs[n]} → ${v}`);
+      assert.ok(b.next.length >= 2, `${who}: What next? on day ${day}: ${b.next}`);
+    }
+    const when = (l) => Object.fromEntries(l.flatMap((d) => d.news.filter((n) => n.opens).map((n) => [n.text, d.day]))), a = when(plain), b = when(log);
+    for (const [what, day] of Object.entries(a)) if (day <= 20 && !/circus act/.test(what)) assert.ok(b[what] <= day + 3 + (kind === 'keen' ? 7 : 11), `${who}: ${what} on day ${b[what]}, else on day ${day}`);
+    const twice = log.flatMap((d) => d.news.map((n) => n.text)).filter((t, i, l) => /opens|appears|meets/.test(t) && l.indexOf(t) !== i); assert.deepEqual(twice, [], who);
+  }
+  Math.random = luck;
+});
 test('the Journal always knows what next, also after three weeks', () => each((log, who) => { for (const d of log) assert.ok(d.next.length >= 2, `${who}: day ${d.day} shows ${d.next}`); }));
 test('its text for today changes from day to day', () => each((log, who) => { assert.ok(new Set(log.filter((d) => d.day > 5).map((d) => d.next.at(-1))).size >= 6, who); }));
 test('whoever plays a little every day sees every part of the day', () => { const at = games.calm[0].slice(0, 12).flatMap((d) => d.hours).map((h) => +h.split(':')[0]); assert.ok(at.some((h) => h < 9) && at.some((h) => h >= 11 && h < 15) && at.some((h) => h >= 17), at.join()); });
@@ -58,28 +74,29 @@ test('love: lessons, shifts and a bath hold most of it up without stroking', () 
   const day = 2 * TRAIN.gain.affection + 2 * ECONOMY.bakery.gain.affection + 8, lost = 15 * NEEDS.affection.drain;
   assert.ok(day > lost * 0.6 && day < lost, `${day} of ${lost}`);
 });
-test('one new quest a day from each friend; a running one is never held up', () => {
+test('two quests a day from each friend; a running one is never held up', () => {
   replaceState(freshState()); state.clock.day = 5;
   Object.assign(friends.of('gojo'), { met: true, points: 30 });
   friends.accept('gojo'); state.skills.jump.level = 1;
   assert.equal(friends.questState('gojo'), 'ready');
-  friends.complete('gojo');
+  friends.complete('gojo'); assert.equal(friends.questState('gojo'), 'new', 'one more today');
+  friends.accept('gojo'); friends.complete('gojo');
   assert.deepEqual([friends.questState('gojo'), friends.held('gojo')], [null, 'Something new to ask tomorrow']);
   state.clock.day = 6; assert.equal(friends.questState('gojo'), 'new');
   delete state.friends.gojo.questDay; assert.equal(friends.questState('gojo'), 'new', 'a save without the day');
 });
-test('movie night and the picnic: seven days between two of the same, three between the two', () => {
+test('movie night and the picnic: four days between two of the same, two between the two', () => {
   replaceState(freshState()); state.clock.day = 10;
   for (const id of ['gojo', 'vox', 'jax']) Object.assign(friends.of(id), { met: true, points: 45 });
   assert.ok(groupEvents.ready('movie') && groupEvents.ready('picnic'));
   groupEvents.finish('movie');
-  assert.deepEqual([groupEvents.nextDay('movie'), groupEvents.nextDay('picnic')], [17, 13]);
-  state.clock.day = 13; assert.ok(groupEvents.ready('picnic') && !groupEvents.ready('movie'));
+  assert.deepEqual([groupEvents.nextDay('movie'), groupEvents.nextDay('picnic')], [14, 12]);
+  state.clock.day = 12; assert.ok(groupEvents.ready('picnic') && !groupEvents.ready('movie'));
 });
 test('something that opens is told once; an old save hears nothing about what it has long had', () => {
   replaceState(freshState());
   assert.deepEqual(openings(), []);
-  state.clock.day = 3; assert.deepEqual(openings(), []);
+  state.clock.day = 2; assert.deepEqual(openings(), []);
   state.skills.manners.level = 1;
   assert.deepEqual([openings().map((o) => o.id), openings()], [['town'], []]);
   replaceState({ ...freshState(), ...MIGRATIONS[50]({ version: 50 }) }); state.version = 51;

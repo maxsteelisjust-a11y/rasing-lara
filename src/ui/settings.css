@@ -1,4 +1,4 @@
-/* The Settings page (ui/settings.js), the small card that asks (ui/ask.js), and what "Bigger text" and "Less effects" change (core/settings.js puts the classes on the page). */
+/* The Settings sheet (ui/settings.js), the small card that asks (ui/ask.js), and what "Bigger text" and "Less effects" change (core/settings.js puts the classes on the page). */
 .setgroup{background:#fffdf8;border:2px solid #f6dbe8;border-radius:18px;padding:4px 12px 8px;margin:0 0 10px}
 .setgroup h3{margin:8px 0 4px}
 .setgroup .info{font-size:13px;margin:0 0 4px}
@@ -37,13 +37,28 @@ details.setgroup summary::after{content:'▾';margin-left:auto;font-size:18px}de
 .ask-card [hidden]{display:none}
 .ask-card .btns{display:flex;flex-wrap:wrap;gap:8px}
 .ask-card .btns button{flex:1 1 40%;min-height:48px;border:2px solid var(--pink);border-radius:16px;background:#fff;font-weight:700;font-size:15px;padding:6px 10px}
+.ask-card .btns .wide{flex-basis:100%}.ask-card .btns small{display:block;font-weight:400;font-size:13px}
 .ask-card .btns .hot{background:var(--rose);border-color:var(--rose);color:#fff}
 .ask-card .btns .danger{border-color:#e99aab;background:#ffd9df}
 
 /* Bigger text: everything one reads grows by a sixth and flows on as before. The game tables (cards, shop counter, minigames) keep their size. */
 .bigtext .sheet .body,.bigtext .sheet header,.bigtext .dialogue .panel,.bigtext .ask-card section,.bigtext #knock,.bigtext #toast,.bigtext .tip,.bigtext .needs-card,.bigtext .digtap .hint{zoom:1.16}
-.bigtext .journal .tabs{zoom:.862}   /* seven tabs still fit */
+.bigtext .journal .tabs{zoom:.862}   /* the tabs still fit */
 
 /* Less effects: no see-through blur, and nothing that moves without end. */
 .lesseffects .topbar,.lesseffects .needs-card,.lesseffects #dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff7fbf2}
 .lesseffects :not(#waiting i),.lesseffects ::before,.lesseffects ::after{animation-iteration-count:1!important}
+/* the end of a lesson (ui/lessonEnd.js): small, under her so she is seen being proud, nothing goes dark */
+.ask-card.lesson{background:none;align-items:flex-end;padding-bottom:12vh}
+.lesson section{width:min(100%,300px);text-align:center}
+.lesson h2{font-size:17px;margin:0}
+.lesson .stars{font-size:38px;line-height:1.15;letter-spacing:4px}
+.lesson .stars i{display:inline-block;font-style:normal;color:#eadcf2;animation:pop .35s both}
+.lesson .stars .on{color:#f6c75a;-webkit-text-stroke:1.5px #b9803a}
+.lesson .xp{display:flex;align-items:center;gap:8px;font-size:14px}
+.lesson .xp i{flex:1;height:14px;border-radius:8px;background:#f0e2f3;overflow:hidden}
+.lesson .xp u{display:block;height:100%;border-radius:8px;background:#d9a5e8}
+.lesson .xp b,.lesson .xp small{white-space:nowrap}
+.lesson .up{margin:6px 0 0;font:700 22px Georgia,serif;color:var(--rose);opacity:0}
+.lesson .up.now{opacity:1;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.lesson .note{margin:6px 0 10px;font-size:13px}

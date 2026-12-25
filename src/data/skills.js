@@ -10,8 +10,8 @@ export const TIERS = [3, 6, 10];
 
 export const XP = {
   need: [10, 20, 30, 45, 60, 80, 100, 125, 150, 180],
-  base: 6,
-  stars: { 1: 0, 2: 3, 3: 6 },
+  base: 15,
+  stars: { 1: 0, 2: 7, 3: 15 },
 };
 
 export const TRAIN = { gain: { fun: 6, affection: 5, energy: -6 }, energyMin: 15 };

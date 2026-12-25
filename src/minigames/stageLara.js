@@ -27,15 +27,16 @@ export class StageLara {
   scaleFor(pose, img = this.img) { return (this.h * pose.h) / this.base.h / img.height; }
   pose(pose) { this.img.setTexture(pose.img); this.img.setScale(this.scaleFor(pose)); }
 
-  /** Steps done on Lara have her centre stage; for the others she watches from the corner. step.pose = her pose during the step. */
+  /** Steps done on Lara have her centre stage (or where step.stand says, [x, y] of the area like the stage's `at`); for the others she watches from the corner. step.pose = her pose during the step. */
   place(step) {
     const a = this.scene.area, on = step.on === 'lara' || step.onLara;
     this.look = null; this.tremble = 0; this.feeling = null;
     this.img.setDepth(2).setAlpha(1).setFlipX(!!this.spec.flip);
     this.corner = !on;
     this.h = this.spec.h * a.s * (on ? 1 : CORNER);
-    this.x = on ? this.home.x : a.x - a.s * 0.4;
-    this.y = on ? this.home.y : a.y + a.s / 2 + 6;
+    const stand = step.stand ? { x: a.x + (step.stand[0] - 0.5) * a.s, y: a.y + (step.stand[1] - 0.5) * a.s } : this.home;
+    this.x = on ? stand.x : a.x - a.s * 0.4;
+    this.y = on ? stand.y : a.y + a.s / 2 + 6;
     this.stepPose = POSES[step.pose] || null;
     const pose = this.stepPose || this.base;
     if (!on) this.x = Math.max(this.x, a.x - a.s / 2 + this.box().w / 2);     // long poses stay inside the window too
@@ -63,6 +64,14 @@ export class StageLara {
   face() {
     const b = this.box(), [hx, hy, hw] = b.pose.hat, [u, v, rx, ry] = FACES[b.pose.img.split('/')[1]] || [hx + 0.03, hy + 0.1, hw * 0.55, 0.15];
     return { x: b.x + (b.flip ? 1 - u : u) * b.w, y: b.y + v * b.h, rx: rx * b.w, ry: ry * b.h };
+  }
+
+  /** Her whole head, hair to chin, as an ellipse on screen (the chin line of data/laraChin.js; her ears hang beside it): no ring comes near it. */
+  head() {
+    const b = this.box(), { chin, hat } = b.pose;
+    if (!chin) { const f = this.face(); return { ...f, rx: f.rx * 1.6, ry: f.ry * 1.9 }; }
+    const xs = chin.map((p) => p[0] / 100), low = Math.max(...chin.map((p) => p[1])) / 100, u = (Math.min(...xs) + Math.max(...xs)) / 2;
+    return { x: b.x + (b.flip ? 1 - u : u) * b.w, y: b.y + hat[1] * b.h, rx: ((Math.max(...xs) - Math.min(...xs)) / 2) * 1.05 * b.w, ry: (low - hat[1]) * 1.05 * b.h };
   }
 
   /** The bridge of her nose, and how big a thing may sit on it. */
@@ -161,6 +170,14 @@ export class StageLara {
     this.pose(POSES.run);
     this.img.setFlipX(!away);
     this.scene.tweens.chain({ targets: this.img, tweens: [{ x: far, duration: ms * 0.42, ease: 'Sine.easeInOut', onComplete: () => this.img.setFlipX(away) }, { x, duration: ms * 0.42, ease: 'Sine.easeInOut', onComplete: () => { this.img.setFlipX(!!this.spec.flip); this.pose(this.now); } }] });
+  }
+
+  /** He touched the window and nothing was to be judged: a small bounce, and she looks at him. */
+  nudge() {
+    if (this.going || this.back?.getRemaining() > 0 || this.scene.tweens.isTweening(this.img)) return;
+    const s = this.img.scaleY;
+    this.scene.tweens.add({ targets: this.img, scaleY: s * 0.965, duration: 70, yoyo: true, ease: 'Quad.easeOut', onComplete: () => this.img.setScale(this.scaleFor(this.now)) });
+    this.sign('♪');
   }
 
   /** Her answer to a hit: hearts and a happy hop, or a head tilt for a miss. still = she may not change her pose (foam or a line lies on her): a happy

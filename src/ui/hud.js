@@ -1,6 +1,6 @@
 // Slim top bar (DESIGN §12): Lara's face with her mood ring (tap = a card with all her needs), small rings only
-// for needs that are low (hidden otherwise), the sun/moon with the time, coins, and the Journal book, which shows a
-// "!" when the diary has news (it replaces the old bell). Settings and full screen live in the Journal.
+// for needs that are low (hidden otherwise), the sun/moon with the time, coins, the Journal book, which shows a
+// "!" when the diary has news (it replaces the old bell), and the small ⚙️ that opens Settings (full screen too).
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { clock } from '../core/clock.js';
@@ -12,6 +12,7 @@ import { unread } from './notes.js';
 import { CARE_MENU, PLAY } from '../data/careMenu.js';
 import { careGo } from './care.js';
 import { openJournal } from './journal.js';
+import { openSettings } from './settings.js';
 import { news } from './toast.js';
 
 const C = 2 * Math.PI * 15;    // need ring circumference
@@ -32,9 +33,12 @@ export function initHud() {
       </button>
       <div class="lows" id="lows"></div>
       <span class="grow"></span>
-      <button class="pill" id="sunPill" aria-label="Time of day"><i id="sunIcon"></i><span id="time"></span></button>
-      <div class="pill coins" id="coinPill">🪙 <span id="coins"></span><i id="coinPop"></i></div>
+      <div class="stats">
+        <button class="pill" id="sunPill" aria-label="Time of day"><i id="sunIcon"></i><span id="time"></span></button>
+        <div class="pill coins" id="coinPill">🪙 <span id="coins"></span><i id="coinPop"></i></div>
+      </div>
       <button class="icon" id="journalBtn" aria-label="Journal"><img src="${url('ui/journal_cover')}" alt=""><i id="bang">!</i></button>
+      <button class="icon gear" id="settingsBtn" aria-label="Settings">⚙️</button>
     </div>
     <div class="needs-card" id="needsCard">
       <div class="who"><b>${state.lara.name}</b> <span id="moodWord"></span><span id="chips"></span></div>
@@ -48,8 +52,9 @@ export function initHud() {
   $('needsCard').addEventListener('click', (e) => { const b = e.target.closest('[data-need]'); if (b) explain(b.dataset.need); else if (e.target === $('needsCard')) toggleCard(null, false); });
   $('needGo').addEventListener('click', () => { toggleCard(null, false); careGo($('needGo').dataset.go); });
   bus.on('sheet:opened', () => toggleCard(null, false));
-  $('sunPill').addEventListener('click', () => showTip(`Day ${state.clock.day} · ${clock.time()} · ${clock.phase().label}${clock.fast ? ' · ⏩ fast' : ''}`));
+  $('sunPill').addEventListener('click', () => showTip(`Day ${state.clock.day} · ${clock.time()} · ${clock.phase().label}${clock.flies() ? ' · the time flies while she sleeps' : clock.fast ? ' · ⏩ fast' : ''}`));
   $('journalBtn').addEventListener('click', () => openJournal(unread() ? 'diary' : null));
+  $('settingsBtn').addEventListener('click', openSettings);
   document.addEventListener('pointerdown', (e) => { if (cardOpen() && !e.target.closest('#needsCard, #portrait, #lows')) toggleCard(null, false); }, true);
 
   bus.on('needs:changed', renderNeeds);
@@ -116,7 +121,7 @@ function renderNeeds() {
   const n = state.lara.needs;
   // Only low needs get a ring in the bar (most urgent first, at most three).
   const lows = Object.keys(NEEDS).filter((k) => n[k] < LOW).sort((a, b) => n[a] - n[b]).slice(0, 3);
-  if (lows.join() !== lowKeys) { lowKeys = lows.join(); $('lows').innerHTML = lows.map((k) => ring(k, 'need low')).join(''); }
+  if (lows.join() !== lowKeys) { lowKeys = lows.join(); $('lows').innerHTML = lows.map((k) => ring(k, 'need low')).join(''); $('hud').classList.toggle('crowded', lows.length > 1); }
   for (const el of document.querySelectorAll('#hud .need')) fill(el, n[el.dataset.need]);
   if (cardOpen()) {
     for (const el of document.querySelectorAll('#needsCard small[data-v]')) el.textContent = `${Math.round(n[el.dataset.v])}%`;
@@ -137,7 +142,7 @@ let lastAsleep = null;
 function renderTime() {
   $('time').textContent = clock.time();
   $('sunIcon').textContent = clock.sky().night > 0.5 ? '🌙' : '☀️';
-  $('sunPill').classList.toggle('fast', clock.fast);
+  $('sunPill').classList.toggle('fast', clock.fast || clock.flies());
   $('coins').textContent = state.daddy.coins;
   const asleep = state.lara.activity === 'sleeping';
   if (asleep !== lastAsleep) { lastAsleep = asleep; lastDraw = 0; renderNeeds(); }

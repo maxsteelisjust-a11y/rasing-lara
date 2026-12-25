@@ -91,7 +91,7 @@ for (const id of IDS) {
 // ---- 4. what it waits for ----
 const all = (days = 6) => { const got = new Set(); for (let d = state.clock.day, i = 0; i < days; i++) for (let m = 0; m < 1440; m += 15) { at(d + i, m); for (const p of ['park', 'circus_stage']) { const id = crossover.due(p); if (id) got.add(id); } } return got; };
 world(39); assert.equal(all().size, 0, 'four hearts first');
-world(45, { day: 4 }); assert.equal(all(6).size, 0, 'not before day 10'); world(45, { day: CROSS.day }); assert.ok(all().size > 0);
+world(45, { day: 1 }); assert.equal(all(6).size, 0, 'not before day 7'); world(45, { day: CROSS.day }); assert.ok(all().size > 0);
 world(45, { quests: false }); assert.equal(all().size, 0, 'a "!" comes first');
 world(45); friends.of('vox').met = false; { const got = all(); assert.ok(!got.has('two_directors') && !got.has('one_bow') && got.size > 0, 'nobody she has not met'); }
 world(45); state.cross.seen = ['eyes_on_you']; assert.ok(!all().has('eyes_shut'), 'the second part waits for his 8-heart scene');

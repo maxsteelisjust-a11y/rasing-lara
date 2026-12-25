@@ -8,7 +8,6 @@ import { ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
 import { bus } from '../core/bus.js';
 import { hear } from '../actors/listen.js';
-import { PlushShelf } from './plushShelf.js';
 import { RoomLamp } from './roomLamp.js';
 import { RoomBedtime } from './roomBedtime.js';
 import { DreamBubble } from './dreamBubble.js';
@@ -86,7 +85,6 @@ export class RoomScene extends Phaser.Scene {
     this.backdrop = new RoomBackdrop(this, r);
     this.painted = new RoomPainted(this);
     this.props = new RoomProps(this);
-    this.plush = new PlushShelf(this);
     this.lamp = new RoomLamp(this);
     this.exits = new RoomExits(this);
     this.digs = new DigSpots(this);
@@ -270,7 +268,6 @@ export class RoomScene extends Phaser.Scene {
     this.props.tint(tint);
     this.painted.tint(tint);
     this.painted.shell(this.backdrop.shown, this.backdrop.light);
-    this.plush.tint(tint);
     this.lamp.update(sky.night);
     this.scent?.tint(tint);
     this.shop.applySky(this.backdrop.shown, tint);

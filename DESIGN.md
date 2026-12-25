@@ -164,7 +164,7 @@ Each room has ONE clear purpose, so the house has a daily rhythm:
   levels with visitors, quests, and exploring (finds on trails). Data: each furniture entry has `unlock:
   {shop: price} | {friend: name, level} | {quest: id} | {scent: true}` in `src/data/furniture.js`.
 - **Lounge (owner: a cosy place):** the comfort room. Sofa for cuddles (raises Bond and happiness), TV for
-  cosy shows, the **plush dolls** display and the **card binder**: the lounge is the **collection area** (§8).
+  cosy shows and the **card binder**: the lounge is the **collection area** (§8). The plush dolls have a page in the Journal's Collection and come out from under the sofa when she plays (the stand went on 25 Dec 2026, owner).
   Training is NOT here: it is outside in the park (§5).
   **As built (23 Dec 2026):** the big furniture is painted in and every piece can be tapped (`painted` in `data/rooms.js`): sofa = cuddle, TV = a short show, fire = evening nap, window = garden watching, left shelf = cups won, frames = her two closest friends. She does these alone too, more often the ones Daddy uses (`data/homeSpots.js`, `systems/cosy.js`).
 - **The other rooms live the same way (24 Dec 2026):** bedroom window, shelf, hanging moon; kitchen cookie jar (one a game day), sink, oven, cushion; bathroom tub, towels, window, rug. Her day has a gentle rhythm: stretch and window in the morning, kitchen at mealtimes, lounge in the evening, bedroom when sleepy. She may ask at a door, at most twice; only Daddy changes rooms.
@@ -193,7 +193,7 @@ tier's top level Lara must **win that skill's Cup** (§5.2). So cups gate skill 
 | **Swim** | hold-and-release strokes against a current | rivers, the lake, water routes |
 | **Performance** | repeat a growing pose/trick sequence | cups, Vox's "Lara Live", town shows |
 **Tricks** ✔ built (25 Dec 2026, `data/tricks.js`): Daddy asks for one with Talk. What a lesson taught her goes by its level (0 = a sweet wrong try, 1 wobbly, 3 neat, 6 showing off);
-each friend but Max teaches one more at 4 hearts, better with every time she does it. **Habits** (`data/habits.js`): what Daddy did most in the last 7 days tints her own ideas a little.
+each friend but Max teaches one more at 4 hearts, better with every time she does it. **Habits** (`data/habits.js`): what Daddy did most in the last 7 days on which he did something tints her own ideas a little.
 Later skills can be added the same way (Moon Energy from Gojo at 6 hearts: a hero power in card duels, §8).
 
 ### 5.2 Cups (dog-show tournaments in the park)
@@ -216,7 +216,7 @@ win also gives the Moon Sprite card. Numbers in `ECONOMY.cups`.
 ## 6. World & progression
 **Unlock order (tutorial flows into progression):**
 1. **Bedroom** — hatch egg, pet, feed. 2. **Kitchen, bathroom** — wash, potty, cook later.
-3. **Lounge** — cosy room, **collection area** (plush dolls, card binder; §4.8, §8). 4. **Garden** — dig with Lara, plant.
+3. **Lounge** — cosy room, **collection area** (card binder, trophies, keepsakes; §4.8, §8). 4. **Garden** — dig with Lara, plant.
 5. **Park** (home door → park; training area, cup stage, **first visitor**, fetch).
 6. **Town** — Lara's Bakery (job), Bow Shop, Curio Shop (§6.1).
 7. ~~Trails~~ dropped (owner, 24 Dec 2026): no meadow, woods or lake. Tracking happens in the places that exist (docs/REFINE_PLAN.md §6).
@@ -232,7 +232,7 @@ earns things that come back home. Outside places may be pixel style but must fol
 ### 6.1 Town (the full plan: docs/TOWN_PLAN.md, 22 Dec 2026)
 The town is where Lara gets a job, a wardrobe and a goose problem: **Lara's Bakery** earns coins, the **Bow Shop** spends them,
 the **Curio Shop** gives dig finds a use. Later updates are new recipes, stock and jobs, never a new system.
-- **Opens** on game day 3 with Sit / Wait / Paw level 1. The park sign is always there: "Town. Dogs must know Sit. Geese banned."
+- **Opens** on game day 2 with Sit / Wait / Paw level 1. The park sign is always there: "Town. Dogs must know Sit. Geese banned."
 - **Nobody appears before they are earned** (TOWN_PLAN §4): one rule, `systems/guests.js` + `data/guests.js` (met, hearts, bakery
   stars, their hour in town, at most 2 in a shift). A line naming a friend waits until they are met.
 - **Customers** are parody townsfolk: the card characters who are not visitors, not animals (TOWN_PLAN "Parody town").
@@ -299,10 +299,10 @@ scene where Lara helps). After meeting, each gets a **home zone** that is telepo
 | Visitor | Kind | Trigger | What happens | Home zone |
 |---|---|---|---|---|
 | **Gojo** | Event | her first lesson in the park | he strolls over in the middle of it and has an opinion, then he is a park regular | Gojo's academy (after his 6-heart quest) |
-| **Mahito** | Found | from day 7, after her first dig: a toy goes missing | paw-print clue trail (uses Track/sniff), a giggle, he pops out of a hollow | the Prank Burrow (under a big tree in the park) |
-| **Vox** | Arrives | first time Lara turns on the lounge TV from day 5 on (later: buying a TV in town) | the screen fuzzes and his face appears and invites her to "Lara Live"; next day he is in the park | the Lara Live studio (a TV-set zone) |
-| **Pierrot** | Event (BUILT in town, T1) | the first walk into town (day 3 + Sit), starts by itself | he holds out a flyer nobody takes; the goose charges (HONK. [extremely rude]); Lara barks it off and Daddy taps to give him a plaster; not one word, only pantomime. Then his quest: find 4 flyers. A save that met him in the park sees it once as "The goose is back" | the Moonlit Circus (below) |
-| **SMG4** | Event | park, from day 9 and 2 digs | the park freezes with a spinning blue "buffering" ring; Lara barks it back to life; he pops up from behind a laptop, "Nobody touch the park!" and asks to film her | SMG4's Edit Bay (a studio of screens, later) |
+| **Mahito** | Found | from day 5, after her first dig: a toy goes missing | paw-print clue trail (uses Track/sniff), a giggle, he pops out of a hollow | the Prank Burrow (under a big tree in the park) |
+| **Vox** | Arrives | first time Lara turns on the lounge TV from day 4 on (later: buying a TV in town) | the screen fuzzes and his face appears and invites her to "Lara Live"; next day he is in the park | the Lara Live studio (a TV-set zone) |
+| **Pierrot** | Event (BUILT in town, T1) | the first walk into town (day 2 + Sit), starts by itself | he holds out a flyer nobody takes; the goose charges (HONK. [extremely rude]); Lara barks it off and Daddy taps to give him a plaster; not one word, only pantomime. Then his quest: find 4 flyers. A save that met him in the park sees it once as "The goose is back" | the Moonlit Circus (below) |
+| **SMG4** | Event | park, from day 6 and 2 digs | the park freezes with a spinning blue "buffering" ring; Lara barks it back to life; he pops up from behind a laptop, "Nobody touch the park!" and asks to film her | SMG4's Edit Bay (a studio of screens, later) |
 | **Pomni + Jax** | Found (BUILT) | after Pierrot reaches 2 hearts, "a circus tent has appeared" | Pomni hides behind the tent and needs a quiet minigame to coax her out; Jax is caught pranking on the roof | the circus caravan |
 Rules: events are **never missable** (they wait until the trigger is met, then show a "!"); **no fear or danger** (the goose is
 silly); every meeting gives a small reward and a first heart; the first meeting is a short scene (4-8 bubbles) plus at most one tiny minigame.
@@ -322,7 +322,7 @@ enough for Pierrot, the cups and the circus minigames), **medium = 2 + 3 + 4** (
 arrives at Willow Bridge; the three open together (`opens: { place: 'circus_gate' }`), so an open circus stays open. The water: `creek` in the zone, walked round by `core/walk.js`
 (a tap in it lands on the nearest bank; walking across goes over the bridge). The stones: `creek.stones` (`scenes/creek.js`): a sign, a hint the first time Daddy arrives,
 a tap that hops her over at Jump 3. Nothing is paid for it. The Map's friends' pin still jumps straight to the Tent Gate. Test `tools/test_creek.mjs`.
-**Built (small, 21 Dec 2026):** `circus_gate` + `circus_stage` in `data/zones.js` (fixed warm lighting `sky`, no day/night pair, `map: false`). It **opens when Pierrot has 2 hearts**, from game day 4 at the earliest
+**Built (small, 21 Dec 2026):** `circus_gate` + `circus_stage` in `data/zones.js` (fixed warm lighting `sky`, no day/night pair, `map: false`). It **opens when Pierrot has 2 hearts**, from game day 3 at the earliest
 (`opens` in the zone data, `systems/places.js`): a "🎪 Circus" sign appears in the park, the Map pin says what is missing until then. Pomni + Jax are met at the Tent Gate
 (`pomni_jax` in `data/meetings.js`: a quiet moon trail to coax Pomni out, Jax dropping off the tent roof) and visit it 17-22h. The Stage hosts the **circus cups**
 (`data/circusCups.js`, Circus cups on the circus dock): Ticket / Big Top / Starlit Gala, each three acts = the Sit, Come and Jump minigames, gated by those skills at 3 / 6 / 8 and by winning the cup before; Pierrot judges in pantomime.
@@ -369,7 +369,7 @@ art list). Decisions (design session, 20 Dec 2026):
 - **Encounter feel:** exploring can trigger a Pokémon-style swirl ("Oh no, Lara sniffed out danger!") into a short wild duel
   (8 Hearts each, a few cards), then swirl back. Escaping is always possible (Come / Agility / Track help).
 - **Where it lives:** the **Lounge is the collection area**: the card binder (opens the Journal's Collection page, with a
-  Deck tab), the plush dolls display, trophies. Duels start from the Visitors dock and trails.
+  Deck tab), trophies and keepsakes. Duels start from the Visitors dock and trails.
 - Data: `src/data/cards.js` (cards), `duels.js` (opponents), `loot.js` (odds), `economy.js` (prices); owned cards and decks
   are in the save. Build order: park plan stage E3, then B1–B4 in `docs/CARDS.md` §10.
 
@@ -465,12 +465,11 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - **Coins** from training (tiny), cups, jobs, quests, selling crops. **Hearts** (earned only) for rare items.
 - XP → Daddy level unlocks shop tiers & places. Skill XP raises skill levels (capped by cups, §5).
 - Morning coins: 40 a game day, 20 once Lara has finished her first bakery shift (never before).
-- Daily: login gift, Lara's wish, visitor gift. Collections: sticker album, trophies, plush shelf.
+- Daily: login gift, Lara's wish, visitor gift. Collections: trophies, keepsakes, dolls (Journal).
 - **Tuning rule (keep gains slow):** all numbers live in `src/data/economy.js` so they can be tuned after
   playtests. Starting values:
-  - Training session (~1–2 min): skill XP 10, coins 5, costs 10 energy. Level n needs 30×n XP, so level 1→2
-    is about 3 sessions and level 9→10 about 27. Energy limits her to roughly 8 sessions a day.
-  - **Diminishing returns:** after 3 sessions of the same skill in a day XP halves, she gets bored.
+  - A lesson (under half a minute, `data/skills.js`): 15 XP plus 0 / 7 / 15 for one / two / three stars, no coins, costs 6 energy (she stops below 15, so about a dozen in a row at most). Level 1 needs 10 XP, level 3 another 30, level 10 another 180;
+    the cups hold a skill at 3 and 6. A followed scent gives 20 XP for Track. No diminishing returns.
   - Cups: coins 100 / 200 / 350 / 500 by cup, plus a decoration or accessory for 3 rosettes.
   - Prices: snack 10, meal ingredients 20–60, decor 80–600, accessory 150–800. A first decor item
     should take about 2 days of normal play. The bakery job: about 25 coins a shift at 1 star, 65 at 5 stars, 3 shifts a day (`ECONOMY.bakery`).
@@ -562,4 +561,4 @@ Gives the Santa hat, scarf, antlers, the lounge tree (a furniture slot that only
 Visitors can gather for a short scene when enough of them are friends. They are meetings (`data/meetings.js`) with several actors and a condition like "three visitors at heart 4". First ones:
 **movie night** in the lounge (everyone sits, SMG4's film, Vox on the TV), **picnic** in the park, a small **circus show** (after the circus). Rewards: hearts for everyone, coins, one card or costume.
 Uses the existing visitor `sit`, `happy`, `laugh` poses; the only new art is props (blanket, popcorn bowl). Quarrels between visitors are playful teasing only (duo dynamics in docs/CHARACTERS.md).
-**As built** (`data/groupEvents.js`, rules `systems/groupEvents.js`, numbers `ECONOMY.groupEvents`): **movie night** (lounge, 17:00–21:30, 🍿) and the **picnic** (park, 9:00–18:00, 🧺). Three friends at 4 hearts; every friend Lara has met comes, nobody else. First time: +5 friendship each and 60 coins. After that every 7 game days, +3 friendship each, no coins. Three versions of each. The circus show is not built (owner).
+**As built** (`data/groupEvents.js`, rules `systems/groupEvents.js`, numbers `ECONOMY.groupEvents`): **movie night** (lounge, 17:00–21:30, 🍿) and the **picnic** (park, 9:00–18:00, 🧺). Three friends at 4 hearts; every friend Lara has met comes, nobody else. First time: +5 friendship each and 60 coins. After that every 4 game days, +3 friendship each, no coins. Three versions of each. The circus show is not built (owner).

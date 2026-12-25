@@ -98,7 +98,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 **Voice:** starts careful, then runs away with itself, then one flat dry sentence. Not every line an "um" or a sorry. Calls her "Lara".
 **Hearts:** 2 less scared of the tent; blames Lara. 4 her card, checked twice for likeness. 6 *Was that me?*: a real laugh, loud, at the wrong moment. 8 they sit and nothing happens; almost boring; the best evening here. 10 zero panics today. She counted. Still wants out, but would come back for visits.
 **With others:** snaps at Jax and means it, talks shop with Pierrot about being stuck, swaps disasters with SMG4, stands behind something when Mahito is near.
-**Likes:** quiet, being asked first. **Dislikes:** sudden noise, being rushed. **Never:** hopelessness, cruelty at her expense. **Quest:** *Looking for the exit* (from day 8): no door; she is cross, and tries again on Thursday.
+**Likes:** quiet, being asked first. **Dislikes:** sudden noise, being rushed. **Never:** hopelessness, cruelty at her expense. **Quest:** *Looking for the exit* (from day 6): no door; she is cross, and tries again on Thursday.
 
 ## 5. Jax (The Amazing Digital Circus): the troublemaker
 **Core:** lazy, smug, selfish, mean for fun. First to run, last to help, and somebody else gets the blame. Sets things up and watches. Hates sincerity like water. Never explains himself. **The only one who does something decent and denies it.**
@@ -180,7 +180,7 @@ He never takes it out on Lara, never sulks at her for long, and one look from he
 ## How each one is met (summary; full table in DESIGN §7.1)
 Gojo: strolls over after her first lesson in the park and has an opinion. Mahito: missing-toy clue trail. Vox: the lounge TV switches on. Pierrot: Lara
 shoos a grumpy goose off a lonely clown (replaces canon's "defending him in town"; his devotion starts here). Pomni and
-Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" from day 9 and two digs; Lara barks it back to life. The Grinch (and Max): met in the Christmas event, The Present Job (he hires her in the park, `docs/REFINE_PLAN.md` section 2). If the event is missed, a short park meeting plays later (he sulks on a bench with a sack of someone's decorations). Meeting scenes use the same voice rules as everything else.
+Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" from day 6 and two digs; Lara barks it back to life. The Grinch (and Max): met in the Christmas event, The Present Job (he hires her in the park, `docs/REFINE_PLAN.md` section 2). If the event is missed, a short park meeting plays later (he sulks on a bench with a sack of someone's decorations). Meeting scenes use the same voice rules as everything else.
 
 ## Duo and group dynamics (for the Visitors screen and group events)
 | Pair | Dynamic |

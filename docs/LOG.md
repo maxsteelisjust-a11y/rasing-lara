@@ -12,6 +12,18 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · P1: what the owner found on the phone
+Did (docs/PLAYTEST_1.md sections 1 to 4, no new lines):
+**Mended.** Collars, scarf and ruffs lie behind her chin fluff in every pose. The training ring stands back left by the fountain, a little smaller, so the way from Town to Home is free. Every way out works at the first try: a tap anywhere near it, or a finger that rests there while she follows; passing by never takes her out. Rings in minigames start only as big as fits and never cover her face; the biscuit's ring sits beside her paw. A gear in the top bar opens Settings. The doll stand is gone: a Dolls page in the Collection shows all six (found or how to get it), and toys come out from under the sofa.
+**Long sleep.** Hold her bed: a nap until 17:00 (before 16:00) or a sleep until about 7:05 tomorrow, any time of day. About three seconds of night, she wakes up rested, nobody is hungry or in a hurry because of it. While she sleeps by herself the clock runs 20 times as fast.
+**Less waiting.** Town day 2, tent day 3, Vox 4, Mahito 5, SMG4 6, the Grinch and Max 7. A friend has up to two new quests a day. Card Cup on days 4 and 5 of every five, movie night and picnic every 4 days, visits from day 3. New day table: docs/PLAYTHROUGH.md.
+**Quicker training.** Rings close 20% faster and the first one comes at once (the windows for Perfect, Great and Good are as wide as before), gauges and pauses 15% shorter. A lesson gives 15 XP plus 0 / 7 / 15, a scent 20. It starts about a second after the tap, runs through without stops, no tip card after two lessons, and ends in one small card under her: stars, the bar filling up, "Again" or "Done". Every tap is answered at once.
+Decided: holding the bed is for sleep now, so its Decorate page opens with the Decorate button only · time does not fly while a friend is visiting · morning coins only after a day on which something was done, habits count the last seven such days (else sleeping would pay) · the card lesson stays on day 2 · "Looking for the exit" opens on day 6, "The smallest show" on day 3 · energy per lesson stays 6: about a dozen lessons in a row, the cups still hold a skill at 3 and 6 · XP at the top of a tier shows "full" instead of a number that would be lost · the two stand pictures wait in `not_used_yet/`; who had bought the lilac one got the coins back.
+Found and mended on the way: a short stutter of the phone could turn a tap into a long press, and nothing happened. A tap is measured by the finger's own time now · with Odin switched off in Settings the kitchen still asked for the picture of his bowl · he steps aside at a run when she comes his way.
+Tested: @@TESTED@@
+Open: section 6 (two weeks by taps) runs next. Section 5, the new lines, is step P2 and waits for `docs/voices/ready/`.
+Art needed: none.
+
 ## 2026-12-25 · Claude (director chat) · Odin, the softer sounds and the light version checked
 Did: P1 is paused, not lost: its chat hit the usage limit (resets 15:50), the work is still in that chat and not on git. Nobody else starts P1. Meanwhile B3, B4 and C0 were checked. No game code changed.
 Tested: content check, `test_odin`, `test_odin_play` (acts, taps, care, food), `test_quests`, `test_whereabouts`, `test_day`, `test_park`, `test_sound`, `test_memory` (day 92 MB, evening 97 MB), all fine at 360x820.

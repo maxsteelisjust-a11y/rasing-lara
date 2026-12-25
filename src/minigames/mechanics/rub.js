@@ -152,7 +152,7 @@ export class Rub {
     this.mg.hit(tier);
     this.score = scoreOf(tier);
     if (this.step.keep) { this.mg.keep(this.marks); this.marks = []; }
-    this.timer = this.mg.scene.time.delayedCall(600, () => this.mg.done(this.score));
+    this.timer = this.mg.scene.time.delayedCall(this.mg.endMs, () => this.mg.done(this.score));
   }
 
   destroy() {

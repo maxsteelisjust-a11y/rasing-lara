@@ -5,6 +5,8 @@ export const ECONOMY = {
 
   // Coins found each new game morning (2.4 real hours at normal speed). Once she has finished her first bakery shift it is `bakery.morning` instead.
   dailyGift: 40,
+  // Any of these makes it a day on which something was done: only after such a day the morning coins come (systems/wallet.js).
+  busy: ['lara:eat', 'bowl:done', 'care:done', 'train:done', 'toy:played', 'dig:done', 'scent:found', 'friend:points', 'quest:done', 'meeting:done', 'shift:paid', 'cup:done', 'duel:over'],
 
   // Market prices in coins (ids from data/food.js). Snacks about 10; one recipe's ingredients 20–60 in all.
   prices: {
@@ -71,7 +73,7 @@ export const ECONOMY = {
     // cards of a rematch: at most perDay a day (all friends together), only the first win of the day against a friend, chance = how often that gives one, odds per rarity in %
     rematch: { perDay: 2, chance: 0.5, odds: { common: 70, rare: 30 } } },
 
-  // The Card Cup (systems/cardCup.js): a lost try pays lose + beaten for every battle won in it; a rank won again gives a Friend Pack, or `again` coins once those are sold out. At most two tries in seven days.
+  // The Card Cup (systems/cardCup.js): a lost try pays lose + beaten for every battle won in it; a rank won again gives a Friend Pack, or `again` coins once those are sold out. At most two tries in five days.
   cardCup: { lose: 5, beaten: 5, again: 60 },
 
   // The town's shops (systems/bowShop.js, curio.js). Item prices live with each item. shelf = what the Bow Shop shows a day (clothes or toys, and home pieces);
@@ -99,7 +101,7 @@ export const ECONOMY = {
 
   // Scents (data/scents.js, systems/scents.js), one a game day: Track XP for following one; what a trail without a keepsake leads to (odds), coins [least, most], treats for the fridge;
   // rugCoins = for whoever has the moon rug already.
-  scents: { xp: 8, small: { treat: 52, coins: 36, card: 12 }, coins: [8, 18], treats: ['biscuit', 'bone', 'treats'], rugCoins: 60 },
+  scents: { xp: 20, small: { treat: 52, coins: 36, card: 12 }, coins: [8, 18], treats: ['biscuit', 'bone', 'treats'], rugCoins: 60 },
 
   // The two who run the circus. punches = holes on Lara's ticket until it is full (one a game day, systems/ticket.js), treat = what a full one brings (into the fridge).
   // story = the end of "One little star" (systems/circusStory.js), once: coins, friendship with Pierrot, a card.
@@ -109,11 +111,11 @@ export const ECONOMY = {
   stories: { 8: 30, 10: 60 },
 
   // Movie night and the picnic (systems/groupEvents.js): how many friends at how many hearts it takes; friendship for each friend there and coins the first time, later friendship only; game days between two of the same, and between movie night and picnic.
-  groupEvents: { friends: 3, hearts: 4, points: 5, coins: 60, pointsAgain: 3, every: 7, apart: 3 },
+  groupEvents: { friends: 3, hearts: 4, points: 5, coins: 60, pointsAgain: 3, every: 4, apart: 2 },
 
   // Friends who come to the house (systems/visits.js): the first game day somebody may knock, hearts it takes, about how many free game minutes it takes until they do, how long they stay, how long
   // (real seconds) a knock waits for an answer; friendship with each of them and fun for Lara, once a visit. No coins.
-  visits: { fromDay: 4, hearts: 2, every: 40, stay: 60, waitSecs: 25, points: 3, fun: 12 },
+  visits: { fromDay: 3, hearts: 2, every: 40, stay: 60, waitSecs: 25, points: 3, fun: 12 },
 
   // The Present Job at Christmas (systems/presentJob.js): presents a game day, friendship with the Grinch and Max for each one and at the end, with the friend she took it from, coins
   // at the end (once). bakerBelow = with fewer friends than this the bakery window is a job too. scarfAt = the present that earns the scarf.

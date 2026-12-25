@@ -146,7 +146,7 @@ export class Stir {
     this.done++;
     this.mg.progress(this.done / this.turns);
     this.mg.hit(tier);
-    if (this.done >= this.turns) { this.over = true; this.timer = this.mg.scene.time.delayedCall(500, () => this.mg.done()); }
+    if (this.done >= this.turns) { this.over = true; this.timer = this.mg.scene.time.delayedCall(this.mg.endMs, () => this.mg.done()); }
   }
 
   update(dt) {

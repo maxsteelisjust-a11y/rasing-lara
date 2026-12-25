@@ -77,7 +77,7 @@ const HOUSE_ROOMS = {
   },
 
   // Lounge: the cosy room and the collection area (§4.8). The sofa, fireplace, TV, frames, trophy shelf and keepsake shelf (with the card binder) are part of the
-  // picture (`painted`); the plush display, tree, rug and Friends' corners are separate. The floor starts in front of the hearth and the sofa; whoever sits up on the sofa keeps the
+  // picture (`painted`); the tree, rug and Friends' corners are separate. No toy basket here: what she plays with comes out from under the sofa (`toys`). The floor starts in front of the hearth and the sofa; whoever sits up on the sofa keeps the
   // size of someone right in front of it (`depth.top`). Open archways at both sides: left to the bedroom, right to the kitchen.
   lounge: {
     name: 'Lounge', icon: '🛋️',
@@ -87,15 +87,14 @@ const HOUSE_ROOMS = {
     light: 0xfff2f6,
     slots: {
       carpet:      { x: 372, y: 1128, w: 430, tilt: 0.36, taper: 0.84, default: 'carpet_rose', label: 'Rug' },
-      plush_shelf: { x: 545, y: 1010, default: 'plush_shelf_rose', tap: 'toys' },
       tree:        { x: 192, y: 1215, season: 'christmas' },   // only while the season is on; empty until she has a tree
       friend_left:  { type: 'friend', label: 'Left corner', x: 160, y: 1328 },
       friend_right: { type: 'friend', label: 'Right corner', x: 562, y: 1318 },
     },
     painted: {
-      sofa:     { box: [256, 690, 590, 930], stand: [370, 966], seat: [364, 842] },
+      sofa:     { box: [256, 704, 590, 930], stand: [370, 966], seat: [364, 842] },
       window:   { box: [262, 440, 545, 578], stand: [330, 966], seat: [322, 842] },
-      tv:       { box: [64, 692, 210, 802], tap: 'tv', stand: [92, 990], screen: [149, 748, 96.67], states: { vox: 'furniture/lounge_tv_vox_screen' } },   // she sits left of it: her `look` goes up to the right
+      tv:       { box: [64, 704, 210, 802], tap: 'tv', stand: [92, 990], screen: [149, 748, 96.67], states: { vox: 'furniture/lounge_tv_vox_screen' } },   // she sits left of it: her `look` goes up to the right
       fire:     { box: [64, 808, 248, 938], stand: [166, 1004], beside: { slot: 'tree', stand: [345, 1006] }, den: true },
       photos:   { box: [82, 345, 232, 432], tap: 'photos', frames: [[91, 365, 144, 421], [169, 365, 221, 421]] },
       trophies: { box: [80, 446, 232, 576], tap: 'trophies', boards: [[93, 223, 495, 29], [93, 223, 550, 35]] },
@@ -110,15 +109,16 @@ const HOUSE_ROOMS = {
     floor: { left: 30, right: 690, top: 955, bottom: 1340 },
     depth: { top: 905, topScale: 0.674, bottom: 1340, bottomScale: 1 },
     home: { x: 360, y: 1170 },
+    toys: { x: 536, y: 928, stand: [560, 975] },
     ambient: { day: 'motes', night: 'fireflies' },
     favourites: [
       { x: 380, y: 1130, poses: ['idle', 'happy'] },        // the rug
       { x: 310, y: 1050, poses: ['stretch', 'idle'] },      // the light from the window
-      { x: 425, y: 1035, poses: ['sniff'] },                // the plushies
+      { x: 560, y: 1040, poses: ['sniff', 'idle'] },        // the free corner beside the sofa
     ],
     exits: {
-      left:  { to: 'bedroom', sign: [70, 637], label: 'Bedroom', ask: [85, 1060] },
-      right: { to: 'kitchen', sign: [650, 637], label: 'Kitchen', ask: [640, 1095] },
+      left:  { to: 'bedroom', sign: [70, 644], label: 'Bedroom', ask: [85, 1060] },
+      right: { to: 'kitchen', sign: [653, 644], label: 'Kitchen', ask: [640, 1095] },
     },
   },
 

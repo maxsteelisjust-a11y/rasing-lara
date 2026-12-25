@@ -1,16 +1,17 @@
 // Minigame test, plain Node: node tools/test_minigames.mjs. Run after touching src/minigames/, data/minigames.js, SPOTS in data/lara.js or an act.
-// Rings: the closing ring is exactly the target's size at the perfect moment, the target goes round its thing, stays inside the window and clear of Lara's
-// face, and a closing ring never crosses her face or the window's edge. Lines stay inside the window and do not cross her eyes. The timing windows, zones
+// Rings: the closing ring is exactly the target's size at the perfect moment, the target goes round its thing, and both rings are always whole:
+// inside the window and off Lara's head. Lines stay inside the window and do not cross her eyes. The timing windows, zones
 // and scores are the ones the owner tuned: a change to them has to be made here too, on purpose.
 import assert from 'node:assert/strict';
-import { RATING, MINIGAMES, COOK_STAGE } from '../src/data/minigames.js';
+import { RATING, PACE, MINIGAMES, COOK_STAGE } from '../src/data/minigames.js';
 import { TOUCHES } from '../src/data/bakery.js';
 import { NOODLE_BAR } from '../src/data/noodleBar.js';
 import { PLAY_GAMES } from '../src/data/playGames.js';
 import { POSES, SPOTS } from '../src/data/lara.js';
 import manifest from '../assets/manifest.js';
-import { RING, ringAround, startSize, closingSize, keepClear } from '../src/minigames/ringPlan.js';
-import { visibleArcs } from '../src/minigames/look.js';
+import { RING, ringTimes, ringAround, startSize, closingSize } from '../src/minigames/ringPlan.js';
+import { catchAt } from '../src/minigames/mechanics/juggle.js';
+import { ACTS } from '../src/data/acts.js';
 import { StageLara } from '../src/minigames/stageLara.js';
 import { FUN, SURPRISES, SNEEZE_BITS } from '../src/data/surprises.js';
 import { help } from '../src/systems/help.js';
@@ -25,6 +26,7 @@ assert.deepEqual(RATING.timing, { perfect: 120, great: 220, good: 360 });
 assert.deepEqual(RATING.share, { perfect: 0.3, great: 0.6, good: 1 });
 assert.deepEqual(Object.values(RATING.tiers).map((t) => t.score), [1, 0.8, 0.6, 0.35]);
 assert.deepEqual([RATING.stars, RATING.overall, RATING.tighten, RATING.tightest], [{ two: 0.6, three: 0.84 }, { perfect: 0.92, great: 0.74, good: 0.52 }, 0.07, 0.6]);
+assert.deepEqual([PACE.ring, PACE.ringFirst, PACE.ringLeast, PACE.hold], [0.8, 350, 850, 0.85]);
 
 // ---- help stops by itself (systems/help.js) --------------------------------------------------------------------------
 const card = (move) => { const w = help.wants(move); if (w) help.shown(move); return w; };
@@ -40,7 +42,7 @@ const area = { x: 360, y: 787, s: 640 }, win = { x: area.x - 336, y: area.y - 33
 const at = (u, v) => ({ x: area.x + (u - 0.5) * area.s, y: area.y + (v - 0.5) * area.s });
 function lara(spec, step) {
   if (!spec) return null;
-  const L = Object.create(StageLara.prototype), on = step.on === 'lara' || step.onLara, home = at(...spec.at);
+  const L = Object.create(StageLara.prototype), on = step.on === 'lara' || step.onLara, home = at(...(step.stand || spec.at));
   Object.assign(L, { base: POSES[spec.pose], stepPose: POSES[step.pose] || null, h: spec.h * area.s * (on ? 1 : 0.42), img: { flipX: !!spec.flip },
     x: on ? home.x : area.x - area.s * 0.4, y: on ? home.y : area.y + area.s / 2 + 6,
     scene: { textures: { get: (id) => ({ getSourceImage: () => { const m = size(id); return { width: m.w, height: m.h }; } }) } } });
@@ -55,26 +57,27 @@ for (const [id, def] of Object.entries(games)) {
   if (def.dish) size(def.dish);
   if (def.fun) { ok(FUN[def.fun] && SNEEZE_BITS[def.fun], `${id}: its surprises exist`); for (const k of FUN[def.fun]) ok(def.steps.some((s) => (SURPRISES[k].after || SURPRISES[k].on).includes(s.mechanic)), `${id}: ${k} fits one of its steps`); }
   def.steps.forEach((step, i) => {
-    const name = `${id} step ${i + 1}`, her = lara(def.stage?.lara, step), face = her?.face();
+    const name = `${id} step ${i + 1}`, her = lara(def.stage?.lara, step), face = her?.face(), head = her?.head();
     if (step.mechanic === 'ring') {
       const names = step.spots || (step.spot ? [step.spot] : null), places = names ? names.map((n) => her.spot(n)) : [at(...(step.at || [0.5, 0.45]))];
       places.forEach((c, k) => {
         ok(c, `${name}: spot ${names?.[k]} exists on that pose`);
-        const px = step.img ? (step.imgSize ?? 0.38) * area.s : 0, R = px ? ringAround(px / 2) : (step.size ?? 0.15) * area.s, from = startSize(c, R, win), ms = step.ms ?? 1500;
+        const px = step.img ? (step.imgSize ?? 0.38) * area.s : 0, R = px ? ringAround(px / 2) : (step.size ?? 0.15) * area.s, from = startSize(c, R, win, head), { ms } = ringTimes(step);
+        for (let level = 1; level <= 10; level++) ok(ringTimes({ ...step, ms: (step.ms ?? 1500) + (step.grow?.ms || 0) * (level - 1) }).ms >= PACE.ringLeast, `${name}: never too quick to see`);
         ok(!px || R - RING.gold / 2 - 4 > px / 2, `${name}: the ring goes round the thing, not over it`);
         ok(!names || px || R - RING.gold / 2 - 4 >= c.r * 0.85, `${name}: the ring goes round her ${names?.[k]}`);
         ok(Math.abs(closingSize(ms, ms, from, R) - R) < 1e-6, `${name}: both rings meet exactly at the perfect moment`);
-        ok(from >= R * RING.least - 0.01, `${name}: the closing ring has room to close`);
+        ok(from >= R * RING.least, `${name}: the closing ring has room to close (${(from / R).toFixed(2)})`);
         for (const p of circle(c, R + RING.gold / 2 + 4)) {
           ok(p.x > win.x && p.y > win.y && p.x < win.x + win.w && p.y < win.y + win.h, `${name}: the target is inside the window`);
-          ok(!inFace(face, p.x, p.y), `${name}: the target does not touch her face`);
+          ok(!inFace(head, p.x, p.y), `${name}: the target does not touch her head`);
         }
-        const hidden = keepClear(win, face);
-        for (let t = 0; t < ms + 420; t += 40) {
-          const r = closingSize(t, ms, from, R), arcs = visibleArcs(c.x, c.y, r, hidden) || [[0, Math.PI * 2]];
-          for (const [a, b] of arcs) for (let q = a; q <= b; q += 0.05) ok(!inFace(face, c.x + Math.cos(q) * r, c.y + Math.sin(q) * r, -12), `${name}: the closing ring stays off her face`);
+        for (let t = 0; t < ms + 420; t += 40) for (const p of circle(c, closingSize(t, ms, from, R) + RING.width / 2 + 4)) {
+          ok(p.x > win.x && p.y > win.y && p.x < win.x + win.w && p.y < win.y + win.h, `${name}: the closing ring is whole`);
+          ok(!inFace(head, p.x, p.y), `${name}: the closing ring stays off her head`);
         }
       });
+      if (step.act === 'leap') { her.x = area.x + 0.38 * area.s; ok(startSize(places[0], ringAround((step.imgSize * area.s) / 2), win, her.head()) >= RING.least * ringAround((step.imgSize * area.s) / 2), `${name}: also from the other side`); }
     }
     if (step.mechanic === 'trace') for (const pts of step.paths) for (const [u, v] of pts) {
       const p = at(u, v);
@@ -91,6 +94,11 @@ for (const [id, def] of Object.entries(games)) {
     ok(!step.raw || step.raw[0] >= step.raw[1], `${name}: food cooks, it never gets raw again`);
     if (step.onto) { const c = at(...step.at), R = ringAround((step.imgSize * area.s) / 2), d = at(...step.onto.at); ok(d.y - (step.onto.size * area.s) / 2 > c.y + R - 40 && d.y + (step.onto.size * area.s) / 2 < win.y + win.h + 1, `${name}: the dish stands under the ring, in the window`); }
   });
+}
+// The circus: the ring the balls fly into is in front of her nose, whole and off her head.
+for (const act of Object.values(ACTS)) for (const step of act.game.steps.filter((x) => x.mechanic === 'juggle')) {
+  const head = lara(act.game.stage.lara, { ...step, onLara: true }).head(), c = catchAt(head, area.s);
+  for (const p of circle(c, c.r + 12)) ok(!inFace(head, p.x, p.y) && p.x > win.x && p.y > win.y && p.x < win.x + win.w && p.y < win.y + win.h, 'juggling: the ring is off her head');
 }
 for (const [pose, spots] of Object.entries(SPOTS)) { ok(POSES[pose], `SPOTS.${pose} is a pose`); for (const s of Object.values(spots)) ok(s.length === 3 && s.every((n) => n > 0 && n < 1), `SPOTS.${pose} are shares`); }
 console.log(`Minigames OK (${checks} checks, ${Object.keys(games).length} games)`);

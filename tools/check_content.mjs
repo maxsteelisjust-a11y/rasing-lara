@@ -67,7 +67,7 @@ const { CRAFTS, CRAFTER, SHOP_TEXT } = await load('src/data/shops.js');
 
 const errors = [], notes = [];
 const err = (m) => errors.push(m), note = (m) => notes.push(m);
-const USES = ['feed', 'gift', 'cook', 'quest', 'plant', 'sell', 'craft', 'wear', 'place', 'play'];
+const USES = ['feed', 'gift', 'cook', 'quest', 'plant', 'sell', 'craft', 'wear', 'play'];
 const has = (table, id) => !!table[id];
 const live = (table, id) => isOn(table[id]);
 /** A live thing pointing at `id` in `table`: it must exist and must not be off. */
@@ -129,7 +129,6 @@ for (const [id, f] of liveEntries(FOODS)) if (f.kind === 'treat') {
 for (const [vid, v] of liveEntries(VISITORS)) for (const f of [...(v.likes || []), ...(v.dislikes || [])]) mustUse(`visitor ${vid} gift taste`, FOODS, f, 'gift');
 for (const f of TREATS) mustUse('ring Treat button', FOODS, f, 'feed');
 for (const [id, r] of liveEntries(RECIPES)) for (const f of Object.keys(r.needs)) mustUse(`recipe ${id}`, FOODS, f, 'cook');
-for (const [id, t] of liveEntries(TOYS)) if (t.plush) mustUse('plush shelf', TOYS, id, 'place');
 // A line that names a food must name the one the quest really needs (e.g. not "bone biscuit" for the Chew bone).
 for (const { q } of quests) if (q.need?.give) {
   const want = FOODS[q.need.give]?.name.toLowerCase();

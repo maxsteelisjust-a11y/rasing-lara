@@ -35,7 +35,7 @@ for (const id of SEVEN) {
   reset(10); friends.of(id).quest = 0; assert.notEqual(friends.quest(id)?.id, CLOSE_QUESTS[id].id, 'the older quests come first');
 }
 // Jax's one more: for an old save that had finished his chain too, on another day than the 6-heart quest, in the park; it neither opens nor blocks a big scene.
-reset(8); friends.accept('jax'); friends.complete('jax'); assert.equal(friends.questState('jax'), null, 'one quest a day');
+reset(8); state.friends.jax.quest--; for (let i = 0; i < FRIENDSHIP.quests; i++) { friends.accept('jax'); friends.complete('jax'); } assert.equal(friends.questState('jax'), null, 'two quests a day');
 state.clock.day++; assert.equal(friends.quest('jax').id, 'jax_landing'); assert.equal(bigScenes.due('jax'), bigScenes.owed('jax')); assert.ok(bigScenes.due('jax'), 'the 8-heart scene does not wait for it');
 friends.accept('jax'); assert.equal(friends.visiting('park'), 'jax'); state.place = 'park'; assert.equal(friends.questState('jax'), 'ready'); assert.equal(friends.sceneAt('jax'), 'park');
 friends.complete('jax'); assert.ok(bigScenes.due('jax'), 'nor is today spent'); assert.equal(friends.quest('jax'), null);

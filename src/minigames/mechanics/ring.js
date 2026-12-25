@@ -1,7 +1,7 @@
 // Tap on the ring: a pink ring closes on a white one; tap when they meet. Both are bold hollow lines with a plum edge (look.js); in the good window both
 // turn gold and thicken. Rated by how many ms early or late the tap was (RATING.timing). Too early taps are ignored with a hint; a ring that passes is
-// "Almost". Where it goes and how big it is: ringPlan.js (round the thing, inside the window, never across Lara's face).
-// Step: count, ms (closing time), gap (pause between rings), img (the thing inside the ring), imgSize (its size as a share of the area), imgDone (the
+// "Almost". Where it goes and how big it is: ringPlan.js (round the thing, always whole, inside the window and off Lara's head).
+// Step: count, ms (closing time) and gap (pause between rings), both at the pace of PACE in data/minigames.js, img (the thing inside the ring), imgSize (its size as a share of the area), imgDone (the
 // picture it turns into after a good tap), at ([x, y] of the area) or, on the stage Lara, spot / spots (names in SPOTS, data/lara.js; a list = one ring on
 // each in turn), size (ring size when there is neither thing nor spot), fx (effect on a good tap), onLara: true = it is played on her.
 // act = what a good tap does with the thing: 'spin' (it flips over in the air, the usual), 'hop', 'serve' (a hop and steam), 'toss' (the pancake, food.js), 'leap' (Lara jumps over it).
@@ -10,7 +10,8 @@ import { bus } from '../../core/bus.js';
 import { rate } from '../rating.js';
 import { LOOK, ring } from '../look.js';
 import { Pancake, Topping } from '../food.js';
-import { RING, ringAround, startSize, closingSize, keepClear } from '../ringPlan.js';
+import { RING, ringTimes, ringAround, startSize, closingSize } from '../ringPlan.js';
+import { PACE } from '../../data/minigames.js';
 
 const IMG = 0.38;          // a thing's usual size, share of the area
 const SHOW_MS = 160;       // the target ring pops in this long before the closing ring starts
@@ -19,8 +20,8 @@ export class Ring {
   static images = [];
 
   constructor(mg, step) {
-    Object.assign(this, { mg, step, n: 0, state: 'gap', wait: 600, count: step.count ?? 4, ms: step.ms ?? 1500, w: mg.windows('timing') });
-    this.reactMs = Math.max(200, (step.gap ?? 550) - 130);     // she is back in her pose before the next ring sits on her
+    Object.assign(this, { mg, step, n: 0, state: 'gap', wait: PACE.ringFirst, count: step.count ?? 4, ...ringTimes(step), w: mg.windows('timing') });
+    this.reactMs = Math.max(200, this.gap - 130);     // she is back in her pose before the next ring sits on her
     const sc = mg.scene, names = step.spots || (step.spot ? [step.spot] : null);
     this.places = names ? names.map((n) => mg.her.spot(n)) : [mg.at(...(step.at || [0.5, 0.45]))];
     if (step.img) {
@@ -40,13 +41,12 @@ export class Ring {
     this.aim();
   }
 
-  /** Get ready for the next ring: its place, sizes and what it must not cross. */
+  /** Get ready for the next ring: its place and sizes. */
   aim() {
-    const { mg } = this, c = this.places[this.n % this.places.length], win = mg.window;
+    const { mg } = this, c = this.places[this.n % this.places.length];
     this.c = c;
     this.R = c.R;
-    this.from = startSize(c, c.R, win);
-    this.hidden = keepClear(win, mg.her?.face());
+    this.from = startSize(c, c.R, mg.window, mg.her?.head());
   }
 
   /** A new egg, a new berry: it pops up where the last one was. */
@@ -80,7 +80,7 @@ export class Ring {
     const { c, R, ms, t } = this, closing = this.state === 'closing', good = closing && Math.abs(t - ms) <= this.w.good, g = this.g.clear();
     const width = good ? RING.gold : RING.width, beat = good && Math.floor(t / 110) % 2;     // a soft gold / pale gold shimmer
     ring(g, c.x, c.y, R * pop, width, good ? (beat ? 0xffe27a : LOOK.gold) : LOOK.white, { alpha });
-    if (closing) ring(g, c.x, c.y, closingSize(t, ms, this.from, R), width, good ? LOOK.gold : LOOK.pink, { hidden: this.hidden });
+    if (closing) ring(g, c.x, c.y, closingSize(t, ms, this.from, R), width, good ? LOOK.gold : LOOK.pink);
   }
 
   down() {
@@ -96,7 +96,7 @@ export class Ring {
   judge(tier, word) {
     const sc = this.mg.scene, { thing } = this.c, c = this.c;
     this.state = 'gap';
-    this.wait = this.step.gap ?? 550;
+    this.wait = this.gap;
     this.g.clear();
     this.n++;
     this.mg.progress(this.n / this.count);
@@ -124,7 +124,7 @@ export class Ring {
       if (this.step.fx) sc.fxAt?.(this.step.fx, c);
     } else if (this.food) this.food.miss();
     else if (thing) sc.tweens.add({ targets: thing, x: { from: c.x - 9, to: c.x + 9 }, duration: 60, yoyo: true, repeat: 2, onComplete: () => { thing.x = c.x; } });
-    if (this.n >= this.count) { this.state = 'over'; this.timer = sc.time.delayedCall(550, () => this.mg.done()); } else this.aim();
+    if (this.n >= this.count) { this.state = 'over'; this.timer = sc.time.delayedCall(this.mg.endMs, () => this.mg.done()); } else this.aim();
   }
 
   destroy() {

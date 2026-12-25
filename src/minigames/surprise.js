@@ -65,13 +65,14 @@ export class StageSurprise {
     o.destroy();
   }
 
-  /** The step is over: the pause of about a second begins. */
+  /** The step is over, a pause begins. True = something happens in it. */
   end(i, spot) {
     this.wait = 0;
     if (this.kind === 'bubble') this.pop();
     if (!this.kind || i !== this.at) return;
     const what = this.s.then || (this.s.when === 'after' && this.kind);
     if (what) this[what](spot);
+    return !!what;
   }
 
   lick(spot) {

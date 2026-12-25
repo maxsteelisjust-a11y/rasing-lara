@@ -1,13 +1,13 @@
 // The Card Cup: a small card-battle tournament on the circus stage, judged by Pierrot (docs/CARDS.md §8; rules: systems/cardCup.js, screens: ui/cardCup.js, the sign on the stage: scenes/cupSign.js).
 // It has nothing to do with the dog-show cups (data/cups.js) and the circus cups (data/circusCups.js): always call it "the Card Cup", with 🃏.
-// every / days = it opens every so many game days, for so long (the last days of that stretch: 6 and 7, 13 and 14…) · friends = how many friends must be ready to battle · battles = in one try,
+// every / days = it opens every so many game days, for so long (the last days of that stretch: 4 and 5, 9 and 10…) · friends = how many friends must be ready to battle · battles = in one try,
 //   each against another friend · judge = never an opponent · gate = this place must be open (then Lara may go to the stage).
 // ranks: step = which battle step they play (data/duelFoes.js STEPS), hearts = Hearts more or less than usual there, so that a fitting deck wins all three battles about 1 time in 3
 //   (tools/test_duel.mjs), trophy = its picture (lounge shelf: board 0 up, 1 down), first = the prize of the very first win: { pack }, { choose: rarity } or { shiny } (a Legendary she owns);
 //   prize = that in words. What a later win and a lost try pay: ECONOMY.cardCup.
 export const CARD_CUP = {
   icon: '🃏', name: 'The Card Cup', place: 'circus_stage', gate: 'circus_gate', judge: 'pierrot',
-  every: 7, days: 2, friends: 3, battles: 3,
+  every: 5, days: 2, friends: 3, battles: 3,
   ranks: [
     { id: 'paper', name: 'Paper', step: 0, hearts: 1, trophy: 'items/trophy_card_paper', board: 0, first: { pack: true }, prize: 'a Friend Pack' },
     { id: 'ribbon', name: 'Ribbon', step: 1, hearts: 0, trophy: 'items/trophy_card_ribbon', board: 0, first: { choose: 'rare' }, prize: 'choose any Rare card' },

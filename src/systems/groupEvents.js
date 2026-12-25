@@ -1,4 +1,4 @@
-// Get-togethers (data/groupEvents.js): when one can be held (enough close friends, the hour, 7 game days since the last one), who comes (every friend Lara has met, nobody else),
+// Get-togethers (data/groupEvents.js): when one can be held (enough close friends, the hour, some game days since the last one), who comes (every friend Lara has met, nobody else),
 // the steps for exactly those friends, and what it gives: friendship for everyone there, coins the first time only.
 // Data and state only, so plain Node can test it (tools/test_friend_rewards.mjs). Saved in state.events ({ movie: { day: the last one's game day, count, told: the invitation came } }).
 import { state } from '../core/state.js';

@@ -108,8 +108,8 @@ for (const who of WHO) {
   // Then the 8 and the 10 heart scenes, on days of their own.
   for (const id of Object.keys(BIG_SCENES).filter((x) => BIG_SCENES[x].who === who)) {
     friends.of(who).points = BIG_SCENES[id].hearts * FRIENDSHIP.perHeart;
-    const first = LATER_QUESTS[who] && BIG_SCENES[id].hearts === 8;   // Jax's last quest is not a big day of its own
-    assert.equal(bigScenes.due(who), first ? id : null, `${id}: not on the same day`);
+    assert.ok(bigScenes.spent() || (LATER_QUESTS[who] && BIG_SCENES[id].hearts === 8), `${id}: the day had its big moment`);   // Jax's last quest is none
+    assert.equal(bigScenes.due(who), bigScenes.spent() ? null : id, `${id}: not on the same day`);
     state.clock.day++; reopen();
     assert.equal(bigScenes.due(who), id);
     assert.ok(places.open(bigScenes.place(id)), `${id}: ${bigScenes.place(id)} is open`);

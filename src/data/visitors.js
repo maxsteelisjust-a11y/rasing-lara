@@ -1,6 +1,6 @@
 // Visitors (DESIGN §7): famous friends with a day of their own. Data only; systems/friends.js runs friendship
 // and quests, scenes/visitors.js puts them in the zone, ui/dialogue.js + ui/visitorTalk.js do the talking.
-// FRIENDSHIP: points per heart, most hearts, what each kind of moment gives (talk / play once a day, one gift a day).
+// FRIENDSHIP: how many quests a friend finishes with her on one day, points per heart, most hearts, what each kind of moment gives (talk / play once a day, one gift a day).
 // Each visitor:
 //   name, zone (where they and Lara met: their quests end and their big scenes play there; when they are where: data/timetables.js), size = height next to
 //   Lara (before the "Visitor size" setting, data/roomFit.js; fixedSize = the setting leaves them as they are), portrait (Friends page fallback), head = dialogue head pictures (head + '_neutral' / '_happy' / '_annoyed'), bubble = their speech bubble tint (docs/VOICES.md), sprites (idle, wave, throw, celebrate, pet: pictures for moments), play = their
@@ -39,7 +39,7 @@ export const MOMENT_FALLBACK = { liked: ['celebrate'], disliked: ['annoyed', 'su
 
 import { CLOSER, CLOSE_QUESTS, LATER_QUESTS } from './closeFriends.js';
 
-export const FRIENDSHIP = { perHeart: 10, max: 10, talk: 2, play: 3, gift: { treat: 7, liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
+export const FRIENDSHIP = { quests: 2, perHeart: 10, max: 10, talk: 2, play: 3, gift: { treat: 7, liked: 5, ok: 2, disliked: 0 }, ownedToyCoins: 30 };
 
 /** Friendship points as hearts. */
 export const heartsOf = (points) => Math.min(FRIENDSHIP.max, Math.floor(points / FRIENDSHIP.perHeart));
@@ -226,14 +226,14 @@ export const VISITORS = {
         need: { goose: 2 }, hint: 'Chase the goose off in 2 bakery shifts. Pierrot “guards” the door.', nudge: '*practises with the rubber chicken. It squeaks* 🐔',
         done: [{ text: '*waves the rubber chicken at the empty door* 🐔 ✨', words: 'I was magnificent. You saw.' }, { text: '*presents a goose card like a trophy* 🪿 🃏', words: 'For you. He will not need it.' }],
         reward: { points: 10, card: 'goose_attack' } },
-      { id: 'pierrot_friend', title: 'The smallest show', gate: { hearts: 4, day: 4 },
+      { id: 'pierrot_friend', title: 'The smallest show', gate: { hearts: 4, day: 3 },
         ask: [{ text: '*mimes curtains, one seat, the circus tent* 🎭 ♥', words: 'Come to the circus stage. One seat. Yours.' }],
         need: { visit: 'circus_stage' }, found: 'pierrot_puppets', hint: 'Visit the Circus Stage while this quest runs.', nudge: '*taps one little ticket, points at the tent* 🎫 🎪',
         done: [{ text: '*three finger puppets bow to you alone* 🐶 🤡 🪿', words: 'The goose is voted out. Unanimously.' }, { text: '*gives you a tiny stuffed clown* 🧸 ♥', words: 'Keep me close, little star.' }],
         reward: { points: 10, toy: 'plush_pierrot' } },
     ],
   },
-  // Met through data/meetings.js (the park buffers, day 9 + 2 digs). Lines: docs/VOICES.md SMG4; hearts + quests: docs/CHARACTERS.md §7.
+  // Met through data/meetings.js (the park buffers, day 6 + 2 digs). Lines: docs/VOICES.md SMG4; hearts + quests: docs/CHARACTERS.md §7.
   smg4: {
     name: 'SMG4', zone: 'park', size: 1.7,
     portrait: 'visitors/friend58_smg4', head: 'visitors/head_smg4', bubble: '#dcf6f2',
@@ -294,7 +294,7 @@ export const VISITORS = {
   // Met at the Moonlit Circus Tent Gate (data/meetings.js pomni_jax), who visit it in the evening. Voices: docs/VOICES.md + CHARACTERS.md §4–5.
   // Hearts 2 / 4: small scenes, the Legendary cards at 4 (docs/CARDS.md "Duo"); a quest each, Jax's ends with the Pomni & Jax plush.
   pomni: {
-    name: 'Pomni', zone: 'circus_gate', den: { zone: 'circus_gate', spot: [210, 1140] }, size: 1.7,
+    name: 'Pomni', zone: 'circus_gate', den: { zone: 'circus_gate', spot: [210, 1126] }, size: 1.7,
     portrait: 'visitors/friend58_pomni', head: 'visitors/head_pomni', bubble: '#ffeef0',
     sprites: {
       idle: 'visitors/pomni', talk: 'visitors/pomni_talk', wave: 'visitors/pomni_wave', celebrate: 'visitors/pomni_celebrate',
@@ -332,7 +332,7 @@ export const VISITORS = {
         need: { clean: 1 }, hint: 'Finish a bakery shift with every order right.',
         done: ['Nothing went wrong. NOTHING. Is that allowed?', 'For the most normal dog alive. Thank you.'],
         reward: { points: 10, coins: 25 } },
-      { id: 'pomni_exit', title: 'Looking for the exit', gate: { day: 8 },
+      { id: 'pomni_exit', title: 'Looking for the exit', gate: { day: 6 },
         ask: ['I had a thought. What if the exit’s… underground?', 'Could you dig two sparkly spots? Just checking. Very casually.'],
         need: { dig: 2 }, hint: 'Dig up 2 sparkly cracks in the park, then talk to Pomni.',
         done: ['No door? No tunnel? Oh. Okay. That’s… fine. Totally fine.', 'Actually, I’m sort of glad. I’d have missed you.'],

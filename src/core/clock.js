@@ -1,7 +1,7 @@
 // Game clock and day/night: turns real time into game minutes, a smooth "night" amount 0..1 and phases.
 import { state } from './state.js';
 import { bus } from './bus.js';
-import { SKY, PHASES, BEDTIME, NIGHT, LIGHT_SHARE, FAST_FORWARD } from '../data/sky.js';
+import { SKY, PHASES, BEDTIME, NIGHT, LIGHT_SHARE, SLEEP_PACE, FAST_FORWARD } from '../data/sky.js';
 
 export const DAY = 24 * 60;
 
@@ -19,10 +19,13 @@ export const clock = {
 
   /** Advance by real milliseconds; returns game minutes passed. */
   advance(realMs) {
-    const gm = (realMs / 60000) * state.settings.speed * this.pace() * (this.fast ? FAST_FORWARD : 1);
+    const gm = (realMs / 60000) * state.settings.speed * this.pace() * (this.fast ? FAST_FORWARD : 1) * (this.flies() ? SLEEP_PACE : 1);
     this.add(gm);
     return gm;
   },
+
+  /** The time flies while Lara sleeps (not while a friend is at the house: they would be gone in a moment). */
+  flies() { return state.lara.activity === 'sleeping' && !state.visits.now; },
 
   /** How quickly time goes by at this hour: nights are quick, days are slow (data/sky.js). */
   pace(m = state.clock.minutes) { return this.isDark(m) ? PACE.dark : PACE.light; },

@@ -1,8 +1,8 @@
 // Room touch: tap the floor = Lara walks there, hold the floor = she follows Daddy's finger (the dock fades while
 // steering: bus 'steer'), tap Lara = her action ring (ui/ring.js; on her tail = startled), stroke Lara = petting the spot the
 // stroke started on (actors/petting.js), hold on her while she sleeps = cuddle, tap a prop with an action
-// (e.g. the toy basket) = that action, press and hold a piece of furniture still = its Decorate tab. Pointing past
-// the floor's left or right edge tells the exits (roomExits.js) Daddy wants to walk into the next room.
+// (e.g. the toy basket) = that action, press and hold a piece of furniture still = its Decorate tab (her bed = a long sleep, ui/longSleep.js; a small ring fills). A tap near a way
+// out, or the finger resting there while she follows it, takes her through (roomExits.js).
 // During a tug game every swipe anywhere is a pull; while she waits to fetch, holding the floor aims the
 // throw (dotted arch) and letting go throws (toyPlay.js).
 // During a potty trip, the walk included, every tap is for her and cheers her on (roomPotty.js); only the ways out still work.
@@ -15,9 +15,10 @@ import { bus } from '../core/bus.js';
 import { SLEEP_CUDDLE } from '../data/petting.js';
 
 const TAP_TRAVEL = 22;   // finger travel (canvas px) still counted as a tap
-const TAP_MS = 320;      // a press shorter than this is a tap
+const TAP_MS = 320;      // a press shorter than this is a tap (by the finger's own time, so a hitch of the phone never turns a tap into a long press)
 const STROKE_STEP = 70;  // finger travel on Lara per petting "stroke"
 const ODIN_STEP = 45, ODIN_FAR = 150;   // finger travel on Odin per stroke; so far from him (room units) the finger is after something else
+const HOLD_RING = { from: 120, r: 46, up: 64, width: 9, track: 0xfff7fb, fill: 0x9b7be0 };   // the ring over the finger on her bed: it shows after this many ms
 const TUG_STEP = 50;     // finger travel in one direction that counts as a tug pull (back and forth = 2)
 
 export class RoomInput {
@@ -76,18 +77,19 @@ export class RoomInput {
   }
 
   up(p) {
-    const mode = this.mode, quick = this.room.time.now - this.downAt < TAP_MS && this.travelled < TAP_TRAVEL;
+    const { brain } = this.room, quick = p.upTime - p.downTime < TAP_MS && this.travelled < TAP_TRAVEL;
+    let { mode } = this;
     this.mode = null;
-    const { brain } = this.room;
+    if (mode === 'follow' && quick) { brain.endFollow(); bus.emit('steer', false); mode = this.prop ? 'prop' : 'floor'; }     // the picture stood still under a tap, it looked like a long press
     if (mode === 'potty') this.room.potty.tap();
     else if (mode === 'aim') this.room.play.aimRelease();
-    else if (mode === 'follow') { brain.endFollow(); bus.emit('steer', false); }
+    else if (mode === 'follow') { brain.endFollow(); bus.emit('steer', false); this.room.exits.release(this.world(p)); }
     else if (mode === 'cuddle') this.room.petting.holdEnd();
     else if (mode === 'lara' && quick && !this.stroked) { this.room.exits.letGo(); if (this.room.tricks.dodged()) return; if (this.zone === 'tail') this.room.petting.tail(); else { bus.emit('tap'); bus.emit('lara:tapped'); } }
     else if (mode === 'odin') { if (quick && !this.stroked) this.room.odin.tap(); }
     else if (mode === 'prop' && quick) this.room.tapProp(this.prop, this.world(p));
     else if (mode === 'floor' && quick) {
-      this.room.exits.aim(this.world(p));
+      if (this.room.exits.tap(this.world(p))) return;
       const at = this.room.openPoint(this.world(p));
       if (brain.command(at)) this.room.tapMark(at);
       else this.hush();
@@ -120,19 +122,28 @@ export class RoomInput {
     if (this.asleep()) this.hushAt = this.room.time.now;      // mid-hop she just finishes it
   }
 
+  /** The small ring over the finger that fills while he holds her bed (share 0 = away). */
+  holdRing(share) {
+    if (share * STEER.bedHoldMs < HOLD_RING.from) { this.ringG?.clear(); return; }
+    const R = HOLD_RING, at = this.world(this.pointer), g = (this.ringG ||= this.room.add.graphics().setDepth(2800)).clear(), y = at.y - R.up;
+    g.lineStyle(R.width + 5, R.track, 0.95).strokeCircle(at.x, y, R.r).lineStyle(R.width, R.fill, 1).beginPath();
+    g.arc(at.x, y, R.r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, share)).strokePath();
+  }
+
   /** Every frame: a long press turns into "follow me", and the follow target tracks the finger. */
   update() {
+    const held = this.room.time.now - this.downAt, bed = this.slot === 'bed' && (this.mode === 'prop' || this.mode === 'floor') && this.pointer?.isDown;
+    this.holdRing(bed ? held / STEER.bedHoldMs : 0);
     if (!this.mode || !this.pointer?.isDown) return;
-    const held = this.room.time.now - this.downAt;
     if (this.mode === 'lara' && !this.stroked && held > SLEEP_CUDDLE.startMs && this.room.petting.holdStart()) this.mode = 'cuddle';
     if (this.mode === 'floor' || this.mode === 'prop') {
       // On furniture a still press opens its Decorate tab (moving the finger still steers); elsewhere it steers.
       if (!this.slot) { if (held > STEER.holdMs) this.startFollow(); }
-      else if (held > STEER.propHoldMs) { this.mode = null; navigator.vibrate?.(15); bus.emit('prop:hold', { slot: this.slot }); }
+      else if (held > (this.slot === 'bed' ? STEER.bedHoldMs : STEER.propHoldMs)) { this.mode = null; navigator.vibrate?.(15); if (this.slot === 'bed') bus.emit('bed:hold'); else bus.emit('prop:hold', { slot: this.slot }); }
     }
     if (this.mode === 'follow') {
       const raw = this.world(this.pointer);
-      this.room.exits.aim(raw);
+      this.room.exits.point(raw);
       this.room.brain.followTo(this.room.openPoint(raw));
     }
   }

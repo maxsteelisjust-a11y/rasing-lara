@@ -247,7 +247,7 @@ export const VISITS = {
         tour: [
           { at: [318, 1120], sprite: 'filmLow', line: 'And this is a rug. Riveting stuff. Moving on.' },
           { at: [300, 1024], sprite: 'film', line: 'A fireplace. Warm. On brand. Who pays the gas bill?' },
-          { at: [392, 1034], sprite: 'film', line: 'The sofa. Purple. Smells like dog. Five stars.' },
+          { at: [392, 1044], sprite: 'film', line: 'The sofa. Purple. Smells like dog. Five stars.' },
           { at: [318, 1120], sprite: 'film', line: 'And the owner! Look at that face. That’s the whole video.' },
         ],
         thing: { img: 'items/popcorn_bowl', at: [462, 1170], size: 0.36, taps: [

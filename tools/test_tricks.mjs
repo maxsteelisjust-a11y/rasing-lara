@@ -112,7 +112,7 @@ test('old saves: the step, and a broken one is mended without losing a trick', (
   state.tricks = null; state.habits = []; sanitize(); assert.deepEqual([state.tricks, state.habits], [{}, {}]);
 });
 
-test('habits: counted from what Daddy does, only the last seven days, one long evening is not everything', () => {
+test('habits: counted from what Daddy does, only the last seven days with something in them, one long evening is not everything', () => {
   fresh();
   assert.equal(habits.line(), null, 'nothing to tell on the first day');
   for (const [kind, k] of Object.entries(HABITS.kinds)) for (const [event, points] of k.on) { fresh(); bus.emit(event, {}); assert.equal(habits.lately()[kind], points, event); }
@@ -124,10 +124,9 @@ test('habits: counted from what Daddy does, only the last seven days, one long e
   for (let d = 0; d < HABITS.days; d++) { state.clock.day++; bus.emit('lara:petted'); bus.emit('lara:petted'); }
   assert.equal(habits.top(), 'cuddle', 'it drifts'); assert.equal(habits.lately().dig, 0);
   assert.ok(Object.keys(state.habits).length <= HABITS.days);
-  state.clock.day += 7;
-  for (const e of ['train:done', 'dig:done', 'toy:played', 'cook:end']) for (let i = 0; i < 4; i++) bus.emit(e, {});
+  const was = habits.lately(); state.clock.day += 30; assert.deepEqual(habits.lately(), was, 'days slept away change nothing');
+  for (let d = 0; d < HABITS.days; d++, state.clock.day++) for (const e of ['train:done', 'dig:done', 'toy:played', 'cook:end']) bus.emit(e, {});
   assert.equal(habits.top(), null); assert.equal(habits.line().text, HABITS.mixed);
-  state.clock.day += 30; assert.equal(habits.line(), null);
 });
 
 test('her own ideas are tinted, not turned over', () => {

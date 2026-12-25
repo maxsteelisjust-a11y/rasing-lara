@@ -102,7 +102,7 @@ For friends who never meet on a walk. Same shape as the lines there: `needs` = t
 ```
 
 ## 3. Five little scenes
-Each plays once, 20 to 40 seconds, by itself when Lara is there and nothing else is waiting; one a game day at most, from day 10, and it can come later if it was missed. A page in the diary, nothing else. Actors, poses and props we have; new scenes are data for `scenes/meetingScene.js`. A friend who has to come over arrives and leaves in the scene (Vox by glitch), and the Map and door notes agree while it plays. Everybody needs 4 hearts with Lara, unless it says more. *Italics are acted.* Give Lara something to do in each (a tap, a bark, a sniff).
+Each plays once, 20 to 40 seconds, by itself when Lara is there and nothing else is waiting; one a game day at most, from day 7, and it can come later if it was missed. A page in the diary, nothing else. Actors, poses and props we have; new scenes are data for `scenes/meetingScene.js`. A friend who has to come over arrives and leaves in the scene (Vox by glitch), and the Map and door notes agree while it plays. Everybody needs 4 hearts with Lara, unless it says more. *Italics are acted.* Give Lara something to do in each (a tap, a bark, a sniff).
 
 **1. "Eyes on you" (Gojo and Mahito, the park), two parts on different days**
 *Part 1: after "Nobody touches me" and "One duck too many".*

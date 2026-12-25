@@ -1,8 +1,7 @@
 // Toy play in a room: Lara fetches her favourite toy from the basket on her own and plays with it, and
 // Daddy's games from the toy sheet: fetch (she waits with the toy; Daddy HOLDS the floor to aim a dotted arch
 // and lets go to throw; she runs after it and brings it back; tap the toy to go again) and tug (swipe to pull).
-// Plushies live on their pads of the lounge plush display (plushShelf.js), other toys in the basket; a toy left
-// lying around hops back home.
+// Toys live in the basket, in the lounge under the sofa (`toys` in data/rooms.js); a toy left lying around hops back there.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { ensure } from '../core/assets.js';
@@ -22,7 +21,6 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 /** How fond she is of a toy (starting love + what play added). */
 export const toyLove = (id) => (TOYS[id]?.love ?? 0) + (state.lara.toyLove?.[id] ?? 0);
 
-/** Her favourite toy among the ones Daddy owns. */
 /** Her favourite: the toy Daddy picked in the house toy sheet, else the one she loves most. It is the toy she takes
  *  along (Play on the tap-Lara ring, anywhere) and fetches on her own. */
 export function favouriteToy() {
@@ -44,13 +42,12 @@ export class ToyPlay {
 
   get lara() { return this.room.lara; }
   get brain() { return this.room.brain; }
-  /** Where a toy lives: its plush pad (lounge display), or the basket (also for plushies in other rooms). */
+  /** Where a toy lives in this room: the basket, or under the sofa; null = there is neither. */
   source(id) {
     if (!id || !TOYS[id]) return null;
-    const pad = TOYS[id].plush && this.room.plush.spotOf(id);
-    if (pad) return pad;
-    const b = this.room.props.spot('toy_basket');
-    return b && { x: b.x, y: b.y, w: b.w, h: b.h, topY: b.y - b.h * 0.55 };
+    const b = this.room.props.spot('toy_basket'), under = this.room.room.toys;
+    if (b) return { x: b.x, y: b.y, w: b.w, topY: b.y - b.h * 0.55 };
+    return under ? { x: under.x, y: under.y, topY: under.y, stand: { x: under.stand[0], y: under.stand[1] } } : null;
   }
   sourceTop(id) {
     const s = this.source(id);
@@ -80,10 +77,8 @@ export class ToyPlay {
 
   begin(mode, id, keepToy = false) {
     if (!keepToy) this.clearToy();
-    if (this.outId && this.outId !== id) this.putBackPlush();
     this.mode = mode;
     this.id = id;
-    if (TOYS[id].plush) { this.outId = id; this.room.plush.hide(id); }
     this.aim = null;
     this.clearArc();
     this.token = { mode };
@@ -92,9 +87,6 @@ export class ToyPlay {
   }
 
   live(tok) { return tok === this.token && this.room.sys.isActive(); }
-
-  /** A plush that was out playing goes back on its pad. */
-  putBackPlush() { if (this.outId) this.room.plush.show(this.outId); this.outId = null; }
 
   // ---- on her own: favourite toy from the basket -----------------------------------------
   solo() {
@@ -121,7 +113,6 @@ export class ToyPlay {
   pullOut(tok) {
     if (!this.live(tok)) return;
     const from = this.sourceTop(this.id);
-    if (TOYS[this.id].plush) this.room.plush.hide(this.id);
     this.room.fx('magic_twinkle', from, 0.8);
     const s = this.room.add.image(from.x, from.y, TOYS[this.id].img).setDepth(FLOOR_DEPTH + from.floor + 1);
     s.setScale(this.toyHeight(from.floor) / Math.max(s.width, s.height));
@@ -355,7 +346,7 @@ export class ToyPlay {
     const id = this.id, to = this.sourceTop(id);
     s.disableInteractive().setDepth(2500);
     this.room.tweens.add({ targets: s, x: to.x, y: to.y, scale: s.scale * 0.8, angle: s.angle + 200, duration: 600, ease: 'Sine.easeInOut',
-      onComplete: () => { this.room.fx('magic_twinkle', to, 0.7); s.destroy(); if (this.outId === id && !this.mode) this.putBackPlush(); } });
+      onComplete: () => { this.room.fx('magic_twinkle', to, 0.7); s.destroy(); } });
   }
 
   update() {

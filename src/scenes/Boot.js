@@ -6,8 +6,9 @@ import { ROOMS } from '../data/rooms.js';
 import { places } from '../systems/places.js';
 import { state } from '../core/state.js';
 import { POSES } from '../data/lara.js';
-import { ACCESSORIES } from '../data/accessories.js';
-import { makeShadow, warmLook } from '../actors/laraLook.js';
+import { makeShadow } from '../actors/laraLook.js';
+import { warmUp } from '../actors/laraWarm.js';
+import { wornImages } from '../actors/Lara.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -23,14 +24,13 @@ export class BootScene extends Phaser.Scene {
         .fillStyle(0xd9789f).fillRoundedRect(160, cy + 20, Math.max(22, 400 * v), 22, 11);
     });
     this.load.once('complete', () => label.setText('💗'));
-    const worn = Object.values(state.lara.wear).filter(Boolean).map((id) => ACCESSORIES[id]?.img);
-    queue(this, [...new Set(Object.values(POSES).map((p) => p.img)), ...worn, 'bare/*', 'fx/sleep_zs', 'fx/affection_heart', 'fx/belly_hearts']);
+    queue(this, [...new Set(Object.values(POSES).map((p) => p.img)), ...wornImages(state.lara.wear, this.textures), 'fx/sleep_zs', 'fx/affection_heart', 'fx/belly_hearts']);
   }
 
   create() {
     this.makeTextures();
     makeShadow(this);
-    warmLook(this, () => scenes.moving || !scenes.room() || this.scene.isActive('Minigame'));
+    warmUp(this, () => scenes.moving || !scenes.room() || this.scene.isActive('Minigame'));
     // Leave on the first frame: a scene can't stop itself inside create() (Phaser marks it running after).
     // A place with opening hours that is shut by now (the Noodle Bar) lets her out into the street.
     const shut = ROOMS[state.place]?.opens?.hours && !places.open(state.place);

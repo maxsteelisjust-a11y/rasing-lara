@@ -2,12 +2,14 @@
 // recipe's steps) one step at a time: the step's name for a moment, its mechanic, praise + combo for every hit, Skip and Retry buttons, then the results
 // banner with 1–3 stars. There is no game over. A move Daddy does not know yet gets a tip card with a ghost hand first (how often: systems/help.js).
 // A `quick: true` game (one touch at the bakery) has a shorter tip card and no results banner: whoever started it says how it went.
+// A `flow: true` game (a lesson) runs from step to step without a stop. With opts.result it ends in the caller's own small card instead of the banner, and may start over at once.
 // A `walkOff: true` game (a circus act, a friend's own game) ends at once when Daddy taps Skip, with no result. A stage may have a picture behind it and a friend on it (stageGuest.js).
-// startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }), guest + lines (the friend on the stage and what they say) }).
+// startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }), guest + lines (the friend on the stage and what they say), known: true = no tip cards,
+//   result(outcome) → a promise of { level, known } to play it again, or null }). fetchMinigame(ids) = have their pictures ready before one of them is chosen.
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { ensure } from '../core/assets.js';
-import { MINIGAMES } from '../data/minigames.js';
+import { MINIGAMES, PACE } from '../data/minigames.js';
 import { Feedback, FEEDBACK_IMAGES, text } from './feedback.js';
 import { windows, scoreOf, mean, starsFor, tierFor } from './rating.js';
 import { makeMinigameTextures, ghostHand } from './stage.js';
@@ -20,7 +22,7 @@ import { MECHANICS } from './mechanics/index.js';
 import { help } from '../systems/help.js';
 
 const TIP_MS = 3500, QUICK_TIP_MS = 1900;
-const PAUSE_MS = 950, FADE_MS = 220;   // between two steps (what was made stays on the table so long), and how fast one step melts into the next
+const FADE_MS = 220;   // how fast one step melts into the next (the pause between them, when what was made stays on the table: PACE)
 let game = null;
 export function initMinigames(g) { game = g; }
 let coming = false;   // its pictures are still loading
@@ -34,6 +36,9 @@ export function startMinigame(def, opts = {}) {
   ensure([...FEEDBACK_IMAGES, ...imagesOf(def, opts.guest)], { slot: 'game', open: minigameOpen }).then(() => { coming = false; game.scene.start('Minigame', { def, opts }); });
   return true;
 }
+
+/** The pictures of games that may be chosen next. */
+export const fetchMinigame = (ids) => { if (!minigameOpen()) ensure([...FEEDBACK_IMAGES, ...ids.flatMap((id) => imagesOf(MINIGAMES[id]))], { slot: 'game' }); };
 
 /** Every picture a minigame uses (its steps, props and stage). */
 function imagesOf(def, guest) {
@@ -92,16 +97,23 @@ export class MinigameScene extends Phaser.Scene {
     this.makeButtons(a.y + s / 2 + 106);
     this.fb = new Feedback(this);
     this.api = this.makeApi();
-    this.surprise = new StageSurprise(this, this.def.fun, this.def.steps, this.opts.surprise);
-
     this.input.on('pointerdown', (p, over) => this.down(p, over));
     this.input.on('pointermove', (p) => { if (p.isDown && this.mech) { this.touch = { x: p.x, y: p.y }; this.fb.trail(p); this.mech.move?.(p); } });
     this.input.on('pointerup', (p) => { if (this.mech) this.touch = { x: p.x, y: p.y }; this.mech?.up?.(p); });
     this.events.once('shutdown', () => this.cleanup());
+    this.cameras.main.fadeIn(220, 251, 228, 239);
+    this.begin();
+  }
+
+  /** From the first step, also when it is played again right away. */
+  begin() {
+    this.surprise?.destroy();
+    this.surprise = new StageSurprise(this, this.def.fun, this.def.steps, this.opts.surprise);
+    this.outcome = null;
     this.results = [];
     this.index = -1;
     this.taught = new Set();   // moves whose card was shown in this game: their line stays under the title
-    this.cameras.main.fadeIn(220, 251, 228, 239);
+    this.dots.forEach((d) => d.setFillStyle(DOT.todo));
     this.next();
   }
 
@@ -134,6 +146,7 @@ export class MinigameScene extends Phaser.Scene {
       oops: (at, str) => { bus.emit('minigame:hit', 'almost'); this.fb.mark('almost', at); this.window.flash(false); this.fb.note(str, { x: a.x, y: a.y - a.s * 0.3 }); },
       progress: (p) => this.window.progress(p),
       done: (score) => this.stepDone(score),
+      endMs: this.def.flow ? PACE.endFlow : PACE.end,
       // Things a step leaves on the stage for the next one (foam from scrubbing that rinsing washes off).
       keep: (objs) => this.kept.push(...objs),
       kept: () => this.kept.filter((o) => o.active),
@@ -152,13 +165,13 @@ export class MinigameScene extends Phaser.Scene {
     this.index++;
     this.dots.forEach((d, i) => i === this.index && d.setFillStyle(DOT.now));
     if (this.index >= this.def.steps.length) { this.finish(); return; }
-    const step = this.def.steps[this.index], move = step.mechanic, card = help.wants(move) && !this.taught.has(move);
+    const step = this.def.steps[this.index], move = step.mechanic, card = !this.opts.known && help.wants(move) && !this.taught.has(move);
     if (card) { this.taught.add(move); help.shown(move); }
     if (card) this.clearOld();
     this.her?.place(step);
     this.tipText.setText(this.taught.has(move) ? step.tip || '' : '');
     if (card) this.showTip(step);
-    else this.announce((go, done) => this.fb.stepName(this.title.y - 6, step.title || this.def.title, go, done));
+    else this.announce((go, done) => this.fb.stepName(this.title.y - 6, step.title || this.def.title, go, done, this.def.flow));
   }
 
   /** Tip card: the step's name, one line and a ghost hand showing the gesture. Tap (or wait) to start. */
@@ -236,7 +249,9 @@ export class MinigameScene extends Phaser.Scene {
     if (!this.mech || over.some((o) => this.buttons.includes(o))) return;
     this.touch = { x: p.x, y: p.y };
     this.fb.ripple(p);
+    const hits = this.hits.length;
     this.mech.down?.(p);
+    if (this.hits.length === hits) { bus.emit('tap'); if (this.def.flow) this.her?.nudge(); }   // nothing to judge yet: he hears and sees all the same that she noticed
   }
 
   /** One judged action inside a step. Praise pops above the finger (or Lara's head), clear of what the mechanic
@@ -277,11 +292,11 @@ export class MinigameScene extends Phaser.Scene {
     old.rest?.();                              // the gauge and the rings go, what he made stays
     if (this.index === this.def.steps.length - 1 && this.def.dish) this.serve(old);
     this.her?.watch(null);
-    this.surprise.end(this.index, spot && { x: spot.x, y: spot.y });
+    const busy = this.surprise.end(this.index, spot && { x: spot.x, y: spot.y });
     this.dots[this.index].setFillStyle(DOT.done[tierFor(s)]);
     const move = this.def.steps[this.index].mechanic;
     if (help.played(move, tierFor(s) !== 'almost')) this.taught.delete(move);   // it went badly twice: its card comes back once
-    this.time.delayedCall(PAUSE_MS, () => this.next());
+    this.time.delayedCall(this.def.flow && !busy ? PACE.flow : PACE.between, () => this.next());
   }
 
   /** The finished dish, warm from the stove, in the place of what it was made of. */
@@ -309,6 +324,11 @@ export class MinigameScene extends Phaser.Scene {
     this.kept.forEach((o) => o.destroy());
     if (this.def.quick) { this.close(); return; }
     bus.emit('minigame:result', stars);
+    if (this.opts.result) {
+      if (stars === 3) this.fb.confetti(this.area.x, this.area.y - this.area.s * 0.3);
+      this.opts.result(this.outcome).then((again) => { if (!this.sys.isActive()) return; if (!again) this.close(); else { Object.assign(this.opts, again); this.level = again.level; this.begin(); } });
+      return;
+    }
     const lines = this.opts.rewards?.(stars, score) || [];
     this.fb.results({ stars, tier, title: this.def.title, ribbon: this.def.ribbon, lines, onDone: () => this.close() });
   }

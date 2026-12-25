@@ -53,4 +53,22 @@ for (const from of [1235, 1330, 1439, 60, 400]) {
   assert.ok(state.lara.needs.energy >= 90 && state.lara.needs.bladder >= 32 && state.lara.needs.thirst >= 35, 'rested, and nothing is urgent');
   assert.ok(!morning.can(), 'morning now');
 }
+// ---- a long sleep (hold her bed): at any hour, one new day, nothing urgent, and no coins for sleeping -----------
+const low = () => Object.assign(state.lara.needs, { hunger: 22, thirst: 60, energy: 95, bladder: 40, fun: 80, love: 80, hygiene: 30 });
+for (const from of [430, 700, 1019, 1200, 1380, 90, 424]) {
+  reset(from); low(); let days = 0; const off = bus.on('clock:newDay', () => days++), day = state.clock.day, next = from > 425 ? 1 : 0;
+  morning.pass(); off();
+  assert.deepEqual([Math.round(state.clock.minutes), state.clock.day, days], [425, day + next, next], `a long sleep from ${clock.time(from)}: the next morning`);
+  assert.deepEqual([state.lara.needs.energy, state.lara.needs.hunger >= 22, state.lara.needs.thirst >= 35, state.lara.needs.bladder >= 35, state.lara.needs.hygiene >= 30], [100, true, true, true, true], 'rested, nothing worse than it was and nothing urgent');
+}
+for (const [m, can] of [[300, false], [365, true], [700, true], [959, true], [960, false], [1100, false], [1300, false]]) { reset(m); assert.equal(morning.canNap(), can, `a nap at ${clock.time(m)}`); }
+reset(700); { const day = state.clock.day; morning.nap(); assert.deepEqual([Math.round(state.clock.minutes), state.clock.day, state.lara.needs.energy], [1020, day, 100], 'the nap ends at 17:00'); }
+reset(700); state.lara.activity = 'awake'; { const a = clock.advance(60000); state.lara.activity = 'sleeping'; const b = clock.advance(60000); assert.ok(Math.abs(b / a - 20) < 0.01, 'the time flies while she sleeps'); }
+{
+  const { initWallet } = await import('../src/systems/wallet.js'); initWallet();
+  reset(700); state.bakery.shifts = 0; const sleep = () => { const c = state.daddy.coins; morning.pass(); return state.daddy.coins - c; };
+  state.daddy.giftDay = state.clock.day; state.daddy.busyDay = state.clock.day - 1;
+  assert.deepEqual([sleep(), sleep(), sleep()], [0, 0, 0], 'days slept away bring no coins');
+  bus.emit('lara:eat', { snack: 'treat' }); assert.deepEqual([sleep(), sleep()], [40, 0], 'after a day with a meal they come, once');
+}
 console.log('Day and night test passed');

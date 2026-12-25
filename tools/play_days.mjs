@@ -35,8 +35,8 @@ S.careDays.init();
 initBakery();
 bus.on('careDay:done', (n) => onGoodDay(n));
 
-/** One game, a list of days: { day, news: [{ big, text, opens: a new place, friend, job or show }], in / out: coins by what they were for, coins: in the evening, next: hint ids of the morning, hours: when he sat down, … }. */
-export function playGame(kind, days = 21, { shopping = true } = {}) {
+/** One game, a list of days: { day, news: [{ big, text, opens: a new place, friend, job or show }], in / out: coins by what they were for, coins: in the evening, next: hint ids of the morning, hours: when he sat down, … }. sleepOn = the day on which she sleeps for a long time, three days in a row; those days carry `asleep` = what she had before and after. */
+export function playGame(kind, days = 21, { shopping = true, sleepOn = 0 } = {}) {
   const P = PLAYERS[kind];
   replaceState(freshState());
   const log = [];
@@ -198,9 +198,15 @@ export function playGame(kind, days = 21, { shopping = true } = {}) {
   };
   const closeDay = () => { if (today) Object.assign(today, { coins: state.daddy.coins, love: Math.round(state.lara.needs.affection) }); };
   const turn = () => { if (today?.day !== state.clock.day) { closeDay(); newDay(); } };
+  let slept = !sleepOn;
+  const has = () => ({ coins: state.daddy.coins, needs: { ...state.lara.needs }, met: [...state.meetings.done], hearts: Object.fromEntries(Object.entries(state.friends).map(([id, f]) => [id, f.points])), quests: Object.keys(state.friends).filter((id) => ['active', 'ready'].includes(S.friends.questState(id))).map((id) => S.friends.next(id).id), cards: { ...state.cards.owned }, day: state.clock.day, next: nextSteps().map((x) => x.text) });
   for (let sitting = 0; state.clock.day <= days && sitting < 400; sitting++) {
     left = P.sitting * 60;
     turn();
+    if (!slept && state.clock.day >= sleepOn) {
+      slept = true;
+      for (let i = 0; i < 3; i++) { const before = has(); state.lara.activity = 'sleeping'; morning.pass(); state.lara.activity = 'awake'; turn(); today.asleep = { before, after: has() }; }
+    }
     today.hours.push(clock.time());
     for (let round = 0; round < 40 && left > 30; round++) {
       opened(); meet(); care(); quests(); chats();

@@ -63,7 +63,7 @@ test(async (boot, page) => {
   assert.ok(!s.bag.toys.some((id) => id.startsWith('toy_')), 'no town toy given away');
   assert.deepEqual(s.noodle, { ...NOODLE, sign: { noted: false, told: false } }, 'no news before the fourth star');
   for (const id of ['manners', 'come', 'jump', 'dig', 'track']) assert.deepEqual(s.skills[id], { level: 0, xp: 0 }, `${id} starts new`);
-  for (const id of ['den_cream', 'bed_cloud', 'plush_shelf_lilac', 'mat_sage']) assert.ok(s.bag.furniture.includes(id), `${id} kept`);
+  for (const id of ['den_cream', 'bed_cloud', 'mat_sage']) assert.ok(s.bag.furniture.includes(id), `${id} kept`);
   for (const id of ['bed_bread_loaf', 'food_bowl_noodle']) assert.ok(!s.bag.furniture.includes(id), `${id} is not given away`);
 });
 
@@ -292,11 +292,11 @@ test(async (boot, page) => {
 test(async (boot, page) => {
   // v38: the lounge repaint. Sofa, TV and binder are painted in now: they leave the bag and the picks; everything else she owns, and where it stands, stays. New: the rug, the cosy spots.
   const v37 = await boot(full37);
-  assert.deepEqual([v37.version, v37.bag.furniture, v37.cosy], [NOW, full37.bag.furniture.slice(3), {}], 'v37 upgraded, only the painted pieces left the bag');
-  assert.deepEqual(v37.home, { bedroom: { carpet: 'carpet_cream' }, lounge: { plush_shelf: 'plush_shelf_lilac', tree: 'tree_christmas', friend_left: 'star_lantern', friend_right: 'prank_crate' } }, 'every other piece stands where it stood');
-  assert.deepEqual([v37.daddy.coins, v37.friends.gojo.points, v37.cards.owned, v37.cups.jump.puppy.best], [381, 100, { tari: 2 }, 3]);
-  const scene = await page.evaluate(() => { const r = window.__lara.scenes.room(); return { rug: r.props.items.carpet?.id, shelf: r.props.items.plush_shelf?.id, cups: r.painted.things.length - r.painted.photos.length, photos: r.painted.photos.length / 2, y: r.lara.y }; });
-  assert.deepEqual([scene.rug, scene.shelf, scene.cups, scene.photos], ['carpet_rose', 'plush_shelf_lilac', 1, 1], 'the room is dressed from the old save');
+  assert.deepEqual([v37.version, v37.bag.furniture, v37.cosy], [NOW, full37.bag.furniture.slice(5), {}], 'v37 upgraded, only the painted pieces and the doll stands left the bag');
+  assert.deepEqual(v37.home, { bedroom: { carpet: 'carpet_cream' }, lounge: { tree: 'tree_christmas', friend_left: 'star_lantern', friend_right: 'prank_crate' } }, 'every other piece stands where it stood');
+  assert.deepEqual([v37.daddy.coins, v37.friends.gojo.points, v37.cards.owned, v37.cups.jump.puppy.best], [531, 100, { tari: 2 }, 3], 'the stand’s 150 coins are back');
+  const scene = await page.evaluate(() => { const r = window.__lara.scenes.room(); return { rug: r.props.items.carpet?.id, cups: r.painted.things.length - r.painted.photos.length, photos: r.painted.photos.length / 2, y: r.lara.y }; });
+  assert.deepEqual([scene.rug, scene.cups, scene.photos], ['carpet_rose', 1, 1], 'the room is dressed from the old save');
   assert.ok(scene.y >= 955, 'Lara stood where the hearth is now: she is on the floor');
   const habits = await boot({ ...v11, version: 38, cosy: { tv: { n: 3, day: 2 }, throne: { n: 1, day: 1 } } });
   assert.deepEqual(habits.cosy, { tv: { n: 3, day: 2 } }, 'habits are kept');

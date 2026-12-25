@@ -17,7 +17,7 @@ if (!one || rest.length || (!FOES[one] && one !== 'cup')) {                     
 }
 
 const g = await openGame({ width: 360, height: 820 });
-await finishedSave(g, one === 'cup' ? { day: 13 } : {});
+await finishedSave(g, one === 'cup' ? { day: 14 } : {});
 await g.ev(async (id) => {
   const { state } = await import('/src/core/state.js'), { bus } = await import('/src/core/bus.js');
   state.duels.lesson = true;
@@ -56,7 +56,7 @@ async function cup() {
   const champion = await g.ev(() => !!document.querySelector('.cupwon'));
   await bot.settle();
   const s = await g.state();
-  assert.deepEqual([s.cardCup.run, s.cardCup.day], [null, 13]);
+  assert.deepEqual([s.cardCup.run, s.cardCup.day], [null, 14]);
   assert.equal(s.cardCup.won[3], champion ? 1 : 0);
   if (champion) assert.equal(s.cards.shiny.length, 1, 'the shiny Legendary was chosen');
   assert.deepEqual(g.errors, []);

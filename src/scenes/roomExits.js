@@ -1,7 +1,6 @@
-// Room exits (data/rooms.js `exits`): a soft sign at each way out, doorways Daddy can tap, and the edge slide:
-// when Lara is near a floor edge while Daddy points at the edge strip (tap or hold there, or past the floor), or
-// reaches a tapped doorway, the next room slides in (core/scenes.js). The strip is generous (ZONE) for rooms that
-// are open; places that are not open yet keep the strict edge and say so instead (a secret place shows no sign at all).
+// Room exits (data/rooms.js `exits`): a soft sign at each way out, and three ways to leave: tap its sign or door, tap anywhere near it, or walk her there with a finger that rests at it (where that is:
+// core/exitArea.js). Then she trots there and the next room comes (core/scenes.js). Only what Daddy points at counts: strolling, playing or passing by never takes her out.
+// A place that is not open yet says so instead, and only at its sign, its door or the very edge (a secret place shows no sign at all).
 import { scenes } from '../core/scenes.js';
 import { ensure } from '../core/assets.js';
 import { pictures } from '../core/pictures.js';
@@ -10,14 +9,13 @@ import { ROOMS } from '../data/rooms.js';
 import { toast } from '../ui/toast.js';
 import { places } from '../systems/places.js';
 import { EXITS, SAFE } from '../data/roomFit.js';
+import { exitAt } from '../core/exitArea.js';
 import { FONT } from '../minigames/feedback.js';
 
-const SIDES = { left: -1, right: 1 };   // any other exit (`down`, a tent door…) is tap only: a sign or doorway, no edge push
+const SIDES = { left: -1, right: 1 };   // any other exit (`down`, a tent door…) has no edge of its own to slide over
 const sideOf = (name) => SIDES[name] || 0;
 const nameOf = (side) => (side < 0 ? 'left' : side > 0 ? 'right' : 'down');
-const EDGE = 8;           // how close to the floor edge counts as "at the edge" (places that are not open yet)
-const ZONE = 80;          // open rooms: pointing this far in from the floor edge (and being that near it) is a way out
-const DOOR_PAD = 36;      // doorways can be tapped this far outside the painted door
+const AT = 12;            // this close to a spot is there
 const GLOW = [130, 250];  // a doorway's soft glow is never bigger than this, so a big painted door stays visible
 const STEP_IN = 110;      // how far she walks into a room after coming in
 const HURRY_MS = 900;     // a tapped way out never takes longer than this: she is still trotting there when the next place comes
@@ -48,11 +46,12 @@ export function signPill(sc, label) {
 export class RoomExits {
   constructor(room) {
     this.room = room;
-    this.push = 0;          // -1 / 1 while Daddy points past the left / right floor edge
-    this.pending = null;    // a doorway she is walking to
+    this.rest = null;       // Daddy's finger at a way out while she follows it: { name, since when, where }
+    this.pending = null;    // the way out she is walking to
     this.quietUntil = 0;
     this.signs = [];
     for (const [name, ex] of Object.entries(room.room.exits || {})) this.build(name, ex);
+    this.cameAt = room.time.now;
     this.refresh();
     const offs = ['friend:heart', 'meeting:done', 'clock:newDay'].map((e) => bus.on(e, () => this.refresh()));
     room.events.once('shutdown', () => offs.forEach((off) => off()));
@@ -76,16 +75,20 @@ export class RoomExits {
     if (on) for (const { objs } of this.signs) objs.forEach((o) => o.setVisible(false)); else this.refresh();
   }
 
-  /** How far in from the floor edge counts as the way out: a wide strip for open rooms, the bare edge otherwise. */
-  reach(side) { return this.isOpen(this.exit(side)) ? ZONE : EDGE; }
+  /** The way out a point in the room means, or null (`most`: core/exitArea.js). What is not open yet counts only past the very edge. */
+  at(p, most) {
+    if (this.hushed || this.room.leaving) return null;
+    const { floor } = this.room.room, past = (name) => (sideOf(name) < 0 ? p.x < floor.left : sideOf(name) > 0 && p.x > floor.right);
+    return exitAt(this.room.room, p, (name, ex) => !places.hidden(ex.to) && (this.isOpen(ex) || past(name)), most);
+  }
 
   isOpen(ex) { return !!ROOMS[ex?.to] && places.open(ex.to); }
 
-  /** The point she walks to for an exit: its doorway spot, or the floor edge at her height. */
-  spotFor(key) {
-    const ex = this.exit(key), side = typeof key === 'string' ? sideOf(key) : key, f = this.room.room.floor, L = this.room.lara;
+  /** The point she walks to for an exit: the spot in front of it, or the floor edge at this height (hers, if none is given). */
+  spotFor(name, y = this.room.lara?.y ?? this.room.room.home.y) {
+    const ex = this.exit(name), f = this.room.room.floor;
     if (ex?.spot) return { x: ex.spot[0], y: ex.spot[1] };
-    return { x: side < 0 ? f.left : f.right, y: Phaser.Math.Clamp(L?.y ?? this.room.room.home.y, f.top, f.bottom) };
+    return { x: sideOf(name) < 0 ? f.left : f.right, y: Phaser.Math.Clamp(y, f.top, f.bottom) };
   }
 
   build(name, ex) {
@@ -112,33 +115,54 @@ export class RoomExits {
       const spark = sc.add.image(d.x, d.y + d.h * 0.25, 'glow-big').setTint(0xfff0b8).setBlendMode(Phaser.BlendModes.ADD).setDepth(49).setScale(Math.min(d.w, GLOW[0]) / 90, Math.min(d.h, GLOW[1]) / 90).setAlpha(0.35);
       sc.tweens.add({ targets: spark, alpha: 0.75, scaleX: spark.scaleX * 1.15, scaleY: spark.scaleY * 1.15, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       objs.push(spark);
-      objs.push(sc.add.zone(d.x, d.y, d.w + DOOR_PAD * 2, d.h + DOOR_PAD).setDepth(50).setInteractive().setData('tap', go).setData('exit', true));
+      objs.push(sc.add.zone(d.x, d.y, d.w + EXITS.area.door * 2, d.h + EXITS.area.door).setDepth(50).setInteractive().setData('tap', go).setData('exit', true));
     }
     this.signs.push({ name, objs, sign, side, at, w: t.width + 24 + (side ? 56 : 0) });
   }
 
-  /** Daddy tapped a sign or doorway: she trots there and through. */
-  walkOut(name) {
+  /** Daddy tapped the floor: true when he meant a way out. */
+  tap(p) {
+    this.letGo();
+    const name = this.room.time.now - this.cameAt > EXITS.quiet && this.at(p);
+    if (name) this.walkOut(name, p.y);
+    return !!name;
+  }
+
+  /** Daddy tapped a sign or doorway, or near one: she trots there and through. */
+  walkOut(name, y) {
     const b = this.room.brain, open = this.isOpen(this.exit(name));
     if (b.sleeping) { this.room.touch.hush(); return; }
     if (b.hopping || (this.pending?.name === name && open)) return;   // on her way already
-    const p = this.spotFor(name);
+    const p = this.spotFor(name, y);
     b.command(p);
     this.room.tapMark(p);
     this.pending = { name, p, open, t: this.room.time.now };
-    this.push = sideOf(name);
   }
 
-  /** Where Daddy points (tap or held finger, before it is kept on the floor). */
-  aim(raw) {
-    const f = this.room.room.floor;
-    this.push = this.exit(-1) && raw.x < f.left + (this.reach(-1) > EDGE ? ZONE : -4) ? -1
-      : this.exit(1) && raw.x > f.right - (this.reach(1) > EDGE ? ZONE : -4) ? 1 : 0;
-    if (!this.push) this.pending = null;
+  /** The finger she follows (every frame): it has to rest at a way out for a moment while she is there too. */
+  point(raw) {
+    const now = this.room.time.now, [ms, still] = EXITS.hold, name = this.at(raw), r = this.rest;
+    this.pending = null;
+    if (!name) { this.rest = null; return; }
+    if (r?.name !== name || Math.hypot(raw.x - r.x, raw.y - r.y) > still) { this.rest = { name, t: now, x: raw.x, y: raw.y }; return; }
+    if (now - r.t > ms && now > this.quietUntil && this.there(name)) this.through(name);
+  }
+
+  /** Is she at this way out? (One that is not open yet lets her only up to the very edge.) */
+  there(name) {
+    const { lara, room } = this.room, ex = this.exit(name);
+    return this.isOpen(ex) ? exitAt(room, lara, (n) => n === name) === name : Math.abs(lara.x - this.spotFor(name).x) < AT;
+  }
+
+  /** The finger lets go: right at a way out she goes on through it. */
+  release(raw) {
+    this.rest = null;
+    const name = this.at(raw, EXITS.sure);
+    if (name) this.walkOut(name, raw.y);
   }
 
   /** Forget where Daddy pointed: from now on she only walks about inside. */
-  letGo() { this.push = 0; this.pending = null; }
+  letGo() { this.rest = null; this.pending = null; }
 
   /** Where she appears when she comes in from `enter.side`, and the spot she walks to. */
   entry(enter) {
@@ -181,19 +205,15 @@ export class RoomExits {
     if (sc.leaving || b.sleeping || sc.time.now < this.quietUntil) return;
     if (this.pending) {
       const { p, name, open, t } = this.pending, ms = sc.time.now - t, g = b.goal;
-      if (Math.hypot(L.x - p.x, L.y - p.y) < 12 || (open && ms > HURRY_MS)) { this.through(name); return; }
+      if (Math.hypot(L.x - p.x, L.y - p.y) < AT || (open && ms > HURRY_MS)) { this.through(name); return; }
       if (!open && ms > HURRY_MS && !(g && g.x === p.x && g.y === p.y)) this.pending = null;   // something else came up on the way to a door that is shut anyway
     }
-    if (!this.push) return;
-    const f = sc.room.floor, edge = this.push < 0 ? f.left : f.right;
-    if (Math.abs(L.x - edge) < this.reach(this.push) && this.exit(this.push)) this.through(this.push);
   }
 
-  /** Go through an exit (by name, or by side for the edge slide). */
-  through(key) {
-    const ex = this.exit(key), side = typeof key === 'string' ? sideOf(key) : key;
-    this.pending = null;
-    this.push = 0;
+  /** Go through an exit; at a side edge the next room slides in from there. */
+  through(name) {
+    const ex = this.exit(name), side = sideOf(name);
+    this.letGo();
     if (!ex) return;
     if (this.isOpen(ex)) { scenes.go(ex.to, side); return; }
     this.quietUntil = this.room.time.now + 2500;

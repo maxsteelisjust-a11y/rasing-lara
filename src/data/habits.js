@@ -1,4 +1,4 @@
-// Habits (docs/REFINE_PLAN.md §5): what Daddy did most with Lara in the last DAYS game days tints what she does by herself (`habit` in data/behaviours.js) and what she says about it. Rules: systems/habits.js.
+// Habits (docs/REFINE_PLAN.md §5): what Daddy did most with Lara in the last DAYS game days on which something was done tints what she does by herself (`habit` in data/behaviours.js) and what she says about it. Rules: systems/habits.js.
 // Nothing is lost or locked: it drifts back as the days go by. On the save: state.habits = { game day: { cuddle, train, dig, play, cook: points } }.
 // KINDS: on = [[bus event, points]]; label = the line on her Journal page. most = points one kind can get on one day, so one long evening does not turn her into somebody else;
 // sure = that many points in all before she has a habit; share = how big a part of them the top one needs.

@@ -1,17 +1,20 @@
 // Plays the game day by day with real taps in headless Chrome, the way Daddy does (care, meals, friends, quests, lessons, digs, jobs, cups, shops, battles, circus, visits, get-togethers, bed) and writes down everything odd:
 // errors, missing pictures, taps that do nothing, words cut off or outside the screen, a save that changes by closing the game, and whether the game grows heavier from day to day.
-//   node tools/play_weeks.mjs new 14            a new game        (--save file = go on from there and write each evening's save to it; --size 412x880; --date 2027-03-01 = outside Christmas; --shots dir = a picture of every place and every evening; --only cards,cup:park = just these)
+//   node tools/play_weeks.mjs new 14            a new game        (--save file = go on from there and write each evening's save to it; --size 412x880; --date 2027-03-01 = outside Christmas; --shots dir = a picture of every place and every evening; --only cards,cup:park = just these;
+//                                              --sleep = a long sleep until tomorrow whenever What next? is empty)
 //   node tools/play_weeks.mjs late 2            everything open and met
 //   node tools/play_weeks.mjs old 2 save.json   an old save that upgrades
-// Between two things the clock runs much faster (clock.fast, and more steps of it), so a game day takes some five minutes. The pieces: game_page.mjs (the browser), play_bot.mjs (talks, minigames, battles, shifts), screen_look.mjs (what is wrong on a screen).
+// Between two things the clock runs much faster (clock.fast, and more steps of it), so a game day takes some five minutes. The pieces: game_page.mjs (the browser), play_bot.mjs (talks, minigames, battles, shifts), screen_look.mjs (what is wrong on a screen), play_watch.mjs (what a player notices over the days).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { openGame, finishedSave, closeGames } from './game_page.mjs';
 import { robot } from './play_bot.mjs';
 import { look } from './screen_look.mjs';
+import { watcher } from './play_watch.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(`--${name}`); return i < 0 ? null : args.splice(i, 2)[1]; };
 const date = opt('date'), keep = opt('save'), dir = opt('shots'), only = opt('only'), size = (opt('size') || '360x820').split('x').map(Number);
+const sleepy = args.includes('--sleep') && !!args.splice(args.indexOf('--sleep'), 1);
 const [kind = 'new', days = '3', file] = args;
 const from = file ? JSON.parse(readFileSync(file, 'utf8')) : keep && existsSync(keep) ? JSON.parse(readFileSync(keep, 'utf8')) : null;
 if (from) from.lastSaved = date ? +new Date(`${date}T10:00:00`) : Date.now();
@@ -24,15 +27,16 @@ const bad = new Map(), did = {};
 const wrong = (what) => { const k = what.replace(/\s+/g, ' ').slice(0, 260); bad.set(k, (bad.get(k) || 0) + 1); if (bad.get(k) === 1) console.log(`   !! ${k}`); };
 const count = (what) => { did[what] = (did[what] || 0) + 1; };
 
+const eyes = watcher(g, wrong);
 if (kind === 'late' && !from) { await finishedSave(g, { day: 13, minutes: 7 * 60 + 30 }); await page.reload(); await g.settled(null, 30000); }
 
 /** The rules the game itself uses, to know what can be done now (read only). */
 const arm = () => ev(async () => {
-  const sys = (f) => import(`/src/systems/${f}.js`), names = ['friends', 'meetings', 'places', 'skills', 'whereabouts', 'cups', 'battles', 'groupEvents', 'fridge', 'visits', 'cardCup', 'puppetShows', 'noodleBar', 'jobs', 'dig', 'acts', 'potty', 'morning', 'prizes', 'decor'];
+  const sys = (f) => import(`/src/systems/${f}.js`), names = ['friends', 'meetings', 'places', 'skills', 'whereabouts', 'cups', 'battles', 'groupEvents', 'fridge', 'visits', 'cardCup', 'puppetShows', 'noodleBar', 'jobs', 'dig', 'acts', 'potty', 'morning', 'prizes', 'decor', 'scents'];
   const S = window.S = {};
   await Promise.all(names.map(async (n) => { S[n] = (await sys(n))[n]; }));
   S.V = (await import('/src/data/visitors.js')).VISITORS; S.M = (await import('/src/data/meetings.js')).MEETINGS; S.R = (await import('/src/data/recipes.js')).RECIPES; S.G = (await import('/src/data/groupEvents.js')).GROUP_EVENTS;
-  S.next = (await sys('nextSteps')).nextSteps;
+  const steps = await sys('nextSteps'); S.next = steps.nextSteps; S.nothing = steps.doneForToday;
   const { bus } = await import('/src/core/bus.js'), emit = bus.emit.bind(bus), on = bus.on.bind(bus), off = bus.off.bind(bus);
   window.seen = {}; window.ears = 0; window.told = ''; window.empty = 0;
   // every frame the game draws: is there a picture at all? (A screenshot of this browser is now and then plain dark behind a sheet; the game itself never is.)
@@ -43,7 +47,7 @@ const arm = () => ev(async () => {
   bus.on = (e, f) => { window.ears++; on(e, f); return () => bus.off(e, f); };
   bus.off = (e, f) => { window.ears--; off(e, f); };
 });
-await arm();
+await arm(); await eyes.open();
 const seen = (e) => ev((n) => window.seen[n] || 0, e);
 const st = () => ev(() => { const { state: s, scenes } = window.__lara, r = scenes.room(); return { day: s.clock.day, min: Math.floor(s.clock.minutes), needs: { ...s.lara.needs }, coins: s.daddy.coins, act: s.lara.activity, place: s.place, friends: Object.keys(r?.visitors?.list || {}) }; });
 const clockText = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
@@ -85,7 +89,8 @@ async function door(to) {
   await sleep(700); await settle(); await screen(`room ${to}`); await marks();
 }
 const DOORS = { bakery: 'town', noodle_bar: 'town', circus_stage: 'circus_gate', circus_lantern_lane: 'circus_gate', circus_willow_bridge: 'park' };   // not on the Map, or only on some days: in through a door
-const go = async (place) => { await settle(); await closeSheets(); if (DOORS[place] && (await g.place()).room !== place) { await go(DOORS[place]); await door(place); return; } if ((await g.place()).room !== place) { await bot.go(place).catch(async (e) => { if (await bot.busy() === 'free') throw e; await settle(); await bot.go(place); }); await sleep(700); await settle(); await screen(`room ${place}`); await marks(); } };
+const go = async (place) => { const t = Date.now(), from = (await g.place()).room; await walk(place); if (from !== place) eyes.went(place, Date.now() - t); };
+const walk = async (place) => { await settle(); await closeSheets(); if (DOORS[place] && (await g.place()).room !== place) { await go(DOORS[place]); await door(place); return; } if ((await g.place()).room !== place) { await bot.go(place).catch(async (e) => { if (await bot.busy() === 'free') throw e; await settle(); await bot.go(place); }); await sleep(700); await settle(); await screen(`room ${place}`); await marks(); } };
 /** Is anything on the screen cut off, outside or covered? */
 async function screen(name) {
   for (const f of await ev(look, [12, 40])) wrong(`${name}: ${f}`);
@@ -205,6 +210,25 @@ const DO = {
     await until((k) => window.__lara.state.stats.digs > k, n, 7000); await sleep(1500); await settle();
     if ((await g.state()).stats.digs === n) wrong(`dig in ${place}: nothing comes up`); else count(`dig ${place}`);
   },
+  /** Today's paw prints, followed to their end. */
+  async scent() {
+    const now = await ev(() => { const S = window.S.scents; return S.today() && { zone: S.today().zone, n: window.__lara.state.scents.n }; });
+    if (!now) return false;
+    await go(now.zone); await sleep(600); await settle();
+    for (let i = 0; i < 3 && (await g.state()).scents.n === now.n; i++) await bot.follow();
+    if ((await g.state()).scents.n === now.n) wrong(`the paw prints in ${now.zone}: no end`); else count(`scent ${now.zone}`);
+  },
+  /** Nothing left in What next?: her bed is held and she sleeps until tomorrow. */
+  async longSleep() {
+    const list = await ev(() => window.S.next().map((n) => n.text)); if (!await ev(() => window.S.nothing())) { count(`awake, for: ${list[0]?.slice(0, 40)}`); return false; }
+    await go('bedroom'); const { day } = await st();
+    const p = await ev(() => { const r = window.__lara.scenes.room(); r.lara.setPosition(300, 1180); r.brain.setPlan([{ pose: 'idle', ms: 4000 }]); return r.screenPoint({ x: 474, y: 850 }); }), app = await page.locator('#app').boundingBox();
+    await sleep(400); await page.mouse.move(app.x + p.x, app.y + p.y); await page.mouse.down(); await sleep(1100); await page.mouse.up(); await sleep(400);
+    if (!await has('.ask-card [data-id="night"]')) { wrong(`held her bed at ${clockText((await st()).min)}: no card (“${await ev(() => window.told)}”)`); return false; }
+    await screen('long sleep'); await click('.ask-card [data-id="night"]');
+    if (!await until((d) => window.__lara.state.clock.day === d + 1 && !document.getElementById('nightfall') && window.__lara.state.lara.activity !== 'sleeping', day, 30000)) { wrong(`the long sleep: ${JSON.stringify(await st())}`); return false; }
+    count('long sleep'); return true;
+  },
   /** Everyone who is out: a talk with chat, quest, present, game, all in one. */
   async friends() {
     const out = await ev(() => Object.keys(window.S.V).filter((id) => window.S.friends.of(id).met).map((id) => [id, window.S.whereabouts.at(id)?.zone]).filter(([, z]) => z));
@@ -278,7 +302,7 @@ const DO = {
     await click('.sheet [data-tab="decks"]'); await screen('decks'); if (await has('.sheet [data-auto]')) await click('.sheet [data-auto]'); await closeSheets(); count('cards');
   },
   async journal() {
-    for (const p of ['profile', 'diary', 'skills', 'friends', 'collection', 'settings']) { await settle(); await ev(async (id) => (await import('/src/ui/journal.js')).openJournal(id), p); await sleep(350); await screen(`journal ${p}`); await closeSheets(); } count('journal');
+    for (const p of ['profile', 'diary', 'skills', 'friends', 'collection']) { await settle(); await ev(async (id) => (await import('/src/ui/journal.js')).openJournal(id), p); await sleep(350); await screen(`journal ${p}`); await closeSheets(); } await click('#settingsBtn'); await screen('settings'); await closeSheets(); count('journal');
   },
   async shop() {
     await go('town'); if (!await dock('Shops')) return false;
@@ -348,7 +372,7 @@ const DO = {
     await settle(); await ev(() => window.__lara.saveGame());
     const pickOut = (s) => ({ coins: s.daddy.coins, bag: s.bag, friends: s.friends, cards: s.cards.owned, place: s.place, home: s.home, skills: s.skills, cups: s.cups, bakery: s.bakery.shifts, day: s.clock.day, wear: s.lara.wear });
     const a = JSON.stringify(pickOut(await g.state()));
-    await page.reload(); await g.settled(null, 30000); await arm(); await sleep(900);
+    await eyes.collect(); await page.reload(); await g.settled(null, 30000); await arm(); await eyes.open(); await sleep(900);
     const b = JSON.stringify(pickOut(await g.state()));
     if (a !== b) { let i = 0; while (a[i] === b[i]) i++; wrong(`closing and opening changes the save: …${a.slice(Math.max(0, i - 60), i + 60)} → ${b.slice(Math.max(0, i - 10), i + 60)}`); }
     await settle(); count('closed and opened');
@@ -393,28 +417,30 @@ for (let i = 0; i < +days; i++) {
   if (start.min >= 20 * 60 || start.min < 6 * 60) { await act('bed'); }
   const plan = [
     ['care'], ['meet'], ['cards'], ['friends'], ['quests'], ['lesson'], 90,
-    ['care'], ['meet'], ['dig'], ['shift', 'bakery'], ['shop'], 60,
+    ['care'], ['meet'], ['dig'], ['scent'], ['shift', 'bakery'], ['shop'], 60,
     ['visitThing'], ['friends'], ['cup', 'park'], ['lesson'], ['reopen'], ['home'],
     ['care'], ['visitThing'], ['party'], ['cup', 'circus_stage'], ['cardCup'], ['dig'], 90,
     ['acts'], ['meet'], ['friends'], ['quests'], ['party'], ['battle'], ['shift', 'bakery'], 60,
     ['care'], ['pet'], [['dress', 'decorate', 'journal', 'walk'][start.day % 4]], ['party'], ['shift', 'noodle_bar'], ['toy'],
   ];
+  let slept = false;
   for (const p of only ? only.split(',').map((x) => (+x ? +x : x.split(':'))) : plan) {
     if ((await st()).min >= 21 * 60 + 30) break;
     if (typeof p === 'number') { if ((await st()).min < 19 * 60 + 30) await pass(p); } else if (p[0] === 'care') await care(); else await act(...p);
+    if (sleepy && ['home', 'friends', 'quests', 'shop', 'pet'].includes(p[0]) && (slept = await act('longSleep'))) break;
   }
-  if ((await st()).min < 20 * 60 + 35) await pass(20 * 60 + 40 - (await st()).min);
-  await care();
+  if (!slept) { if ((await st()).min < 20 * 60 + 35) await pass(20 * 60 + 40 - (await st()).min); await care(); }
   const w = await weight(); heavy.push(w);
   if (dir) await page.screenshot({ path: `${dir}/evening_${start.day}.png` });
-  await act('bed');
+  if (!slept) await act('bed');
   await ev(() => window.__lara.saveGame());
   if (keep) writeFileSync(keep, await ev(() => localStorage.getItem('raisingLara.save')));
   const s = await g.state(), next = await ev(() => window.S.next().map((n) => n.text));
   console.log(`day ${start.day} (${Math.round((Date.now() - d0) / 1000)}s) coins ${s.daddy.coins} · ${Object.keys(did).filter((k) => did[k] !== before[k]).map((k) => `${k}${did[k] - (before[k] || 0) > 1 ? ` ×${did[k] - (before[k] || 0)}` : ''}`).join(', ')}`);
-  console.log(`      next: ${next.join(' | ')}\n      ${JSON.stringify(w)}`);
+  console.log(`      next: ${next.join(' | ')}\n      ${JSON.stringify(w)}\n      ${await eyes.day()}`);
 }
 if (heavy.length > 3) { const a = heavy[1], b = heavy.at(-1); for (const k of ['heapMB', 'things', 'tweens', 'ears']) if (b[k] > a[k] * 1.6 + 20) wrong(`grows heavier: ${k} ${a[k]} → ${b[k]}`); }
+console.log(`\nslowest to get to: ${eyes.end()}`);
 await closeGames();
 console.log(`\n${kind}, ${days} days, ${Math.round((Date.now() - t0) / 60000)} minutes: ${bad.size ? `${bad.size} odd things` : 'nothing odd'}`);
 for (const [k, n] of bad) console.log(`  ${n}× ${k}`);

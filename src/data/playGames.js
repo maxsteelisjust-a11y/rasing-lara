@@ -62,9 +62,9 @@ export const PLAY_GAMES = {
       title: 'Lara Live', walkOff: true,
       stage: { lara: { pose: 'look', at: [0.69, 0.97], h: 0.5 }, back: 'ui/mg_bg_park', guest: { at: [0.2, 0.97], h: 0.52, rest: 'talk', bubble: [0.28, 0.1], hit: 'liked', miss: 'glitch' }, meter: { label: 'RATINGS', at: [0.76, 0.1] } },
       steps: [
-        { mechanic: 'ring', title: 'Cue: Sit!', tip: 'We’re on air! Tap when the ring closes', count: 3, ms: 1500, spot: 'seat', size: 0.09, onLara: true, pose: 'look' },
-        { mechanic: 'ring', title: 'Cue: Paw!', tip: 'Camera two! Tap when the ring meets her paw', count: 3, ms: 1400, spot: 'paw', size: 0.072, onLara: true, pose: 'paw' },
-        { mechanic: 'ring', title: 'Cue: Howl!', tip: 'The big finish! Tap when the ring closes', count: 3, ms: 1300, spot: 'song', size: 0.09, onLara: true, pose: 'howl' },
+        { mechanic: 'ring', title: 'Cue: Sit!', tip: 'We’re on air! Tap when the ring closes', count: 3, ms: 1500, spot: 'seat', size: 0.075, onLara: true, pose: 'look' },
+        { mechanic: 'ring', title: 'Cue: Paw!', tip: 'Camera two! Tap when the ring meets the biscuit', count: 3, ms: 1400, img: 'items/biscuit', imgSize: 0.08, at: [0.88, 0.6], act: 'hop', onLara: true, pose: 'paw', stand: [0.58, 0.97] },
+        { mechanic: 'ring', title: 'Cue: Howl!', tip: 'The big finish! Tap when the ring closes', count: 3, ms: 1300, spot: 'song', size: 0.07, onLara: true, pose: 'howl' },
       ],
     },
     lines: {

@@ -10,6 +10,7 @@
 // tin = batter in the cake tin, boil: true = the pot rattles and froths over when held too long, pours = [x, y] of the picture where the milk splashes.
 // Lara: she sniffs at the steam; comes: true = she runs nearer while Daddy calls; waits: true = she can hardly sit still.
 import { bus } from '../../core/bus.js';
+import { PACE } from '../../data/minigames.js';
 import { rate } from '../rating.js';
 import { LOOK } from '../look.js';
 import { popText } from '../feedback.js';
@@ -29,7 +30,7 @@ export class Hold {
     this.step = step;
     const sc = mg.scene, a = mg.area;
     this.count = step.count ?? 3;
-    this.fillMs = step.fillMs ?? 1600;
+    this.fillMs = (step.fillMs ?? 1600) * PACE.hold;
     this.zone = step.zone || [0.62, 0.84];
     this.n = 0;
     this.v = 0;
@@ -160,7 +161,7 @@ export class Hold {
     this.mg.hit(tier);
     if (this.step.washes) this.mg.unkeep(this.n >= this.count ? 1 : 1 / (this.count - this.n + 1));
     if (this.thing && tier !== 'almost') this.mg.scene.tweens.add({ targets: this.thing, scale: this.thing.scale * 1.1, duration: 140, yoyo: true });
-    if (this.n >= this.count) { this.over = true; this.timer = this.mg.scene.time.delayedCall(550, () => this.mg.done()); }
+    if (this.n >= this.count) { this.over = true; this.timer = this.mg.scene.time.delayedCall(this.mg.endMs, () => this.mg.done()); }
     else this.mg.scene.time.delayedCall(250, () => { if (!this.holding) { this.v = 0; this.draw(); } });
   }
 

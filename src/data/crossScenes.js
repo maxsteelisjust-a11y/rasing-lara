@@ -12,7 +12,7 @@ const look = (actor, name) => ({ sprite: { actor, name }, quick: true });
 const says = (who, ...lines) => ({ say: who, lines });
 const DOLL = 'visitors/gojo_sit', BISCUIT = 'items/biscuit';   // held small and the wrong way round he is the present
 
-export const CROSS = { day: 10, hearts: 4, calm: 5000 };
+export const CROSS = { day: 7, hearts: 4, calm: 5000 };
 
 export const CROSS_SCENES = {
   // Lara is asked to watch Mahito. He is flattered.

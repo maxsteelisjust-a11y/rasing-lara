@@ -23,5 +23,8 @@ export const help = {
     tips[id] = n + 1;
     return true;
   },
+  /** How often a line came up, and: it never has to come again. */
+  count: (id) => state.help.tips[id] || 0,
+  enough(id) { state.help.tips[id] = Math.max(state.help.tips[id] || 0, HELP.tips); },
   again() { for (const map of Object.values(state.help)) for (const k of Object.keys(map)) delete map[k]; },
 };

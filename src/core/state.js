@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 58;
+export const SAVE_VERSION = 59;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -30,7 +30,7 @@ export function freshState() {
       toyLove: {},                  // fondness each toy gained from play
       favToy: null,                 // favourite toy picked in the house toy sheet (null = the most loved one)
     },
-    daddy: { coins: ECONOMY.startCoins, level: 1, xp: 0, giftDay: 1 }, // giftDay = last game day the morning coins came
+    daddy: { coins: ECONOMY.startCoins, level: 1, xp: 0, giftDay: 1, busyDay: 0 }, // giftDay = last game day the morning coins came, busyDay = last one on which he did something with her (systems/wallet.js)
     // furniture and toys of a new game: the first set of everything. The rest is bought in town, won at cups or given by friends.
     bag: { accessories: [...STARTER_ACCESSORIES], furniture: liveIds(FURNITURE).filter((id) => FURNITURE[id].unlock.start),
       toys: liveIds(TOYS).filter((id) => !TOYS[id].stock && !TOYS[id].earn), finds: asMap(), recipes: [] }, // finds = seeds + forage (data/loot.js); recipes = learned from quests

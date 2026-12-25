@@ -11,7 +11,7 @@ and nothing ever gives, asks for or uses an item it was not meant for.
 - Saves: switching something on never removes or renames what the player owns. An id is never reused for something else.
 
 ## 2. Every item says what it is for
-- Each item lists its uses: `uses: ['feed', 'gift', 'cook', 'quest', 'plant', 'sell', 'craft', 'wear', 'place']` (only those that apply). A screen or mechanic offers an item only if its own use is on that list.
+- Each item lists its uses: `uses: ['feed', 'gift', 'cook', 'quest', 'plant', 'sell', 'craft', 'wear', 'play']` (only those that apply). A screen or mechanic offers an item only if its own use is on that list.
 - Example: flour is for cooking and gifts, so Lara can't be fed raw flour; seeds are for planting; a moonstone is not food, so no visitor can be "fed" one.
 - A mechanic that is not built yet (garden, shop, crafting) still gets its use listed now; the item just is not offered there until the mechanic exists.
 - Done for foods (`food.js`), finds (`loot.js`) and toys (`toys.js`); the screens that offer an item check `canUse(item, use)`: fridge Give/"for cooking", `give()`, visitor gifts, `friends.gift`. Vocabulary also has `play` (toys). `pending: 'why'` on a reward (3 plushes, Daddy's Warm Hug) = its source is not built yet; the checker lists it as waiting.

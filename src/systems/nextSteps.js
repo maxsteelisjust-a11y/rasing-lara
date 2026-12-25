@@ -10,6 +10,9 @@ import { todayIdeas } from './todayIdeas.js';
 
 const fill = { circus: () => circusStory.hint(), job: () => presentJob.who(), sit: () => skills.level('manners'), jump: () => skills.level('jump'), scent: () => scents.where(), stars: () => state.bakery.stars };   // {name} in a step's text
 
+/** Nothing left to do today? Only things that wait for another day are on the list. */
+export const doneForToday = () => nextSteps().every((s) => s.waits);
+
 /** The hints to show now, first things first: [{ id, icon, text }]. One place is kept for something she can do today, once the first days are over. */
 export function nextSteps() {
   const steps = NEXT.steps.filter((s) => holds(s.when) && !holds(s.done)).map((s) => ({ ...s, text: s.text.replace(/\{(\w+)\}/g, (_, k) => fill[k]()) }));

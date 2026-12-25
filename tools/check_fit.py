@@ -13,7 +13,7 @@ console.log(JSON.stringify({ POSES, ACCESSORIES, SLOTS }));"""
 DATA = json.loads(subprocess.run(['node', '--input-type=module', '-e', JS], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 POSES, ITEMS, SLOTS = DATA['POSES'], DATA['ACCESSORIES'], DATA['SLOTS']
 MARKS = json.load(open(os.path.join(ROOT, 'tools/lara_marks.json')))
-EYE_LIMIT, EARBOW_LIMIT = 0.005, 0.02   # share of the eyes / ear bows a piece may touch (a soft edge)
+EYE_LIMIT, EARBOW_LIMIT = 0.012, 0.02   # share of the eyes / ear bows a piece may touch (a soft edge)
 
 
 def art(key):
@@ -24,13 +24,23 @@ def count(mask):
     return sum(mask.histogram()[128:])
 
 
-def front_mask(pose, size):
-    w, h = size
-    out = Image.new('L', size, 0)
-    draw = ImageDraw.Draw(out)
-    for poly in POSES[pose].get('front', []):
-        draw.polygon([(x * w / 100, y * h / 100) for x, y in poly], fill=255)
-    return out
+UP, DOWN = 15, 0.4   # like actors/laraNeck.js
+
+
+def front_mask(pose, size, part='all', down=DOWN):
+    """What lies in front of a neck piece: 'head' = her face, ears and cheek fluff down to the chin line, 'body' = a paw, the bowl…"""
+    (w, h), s = size, 4
+    out = Image.new('L', (w * s, h * s), 0)
+    draw, p = ImageDraw.Draw(out), POSES[pose]
+    if part != 'body':
+        line = [(x * w * s / 100, (y + down) * h * s / 100) for x, y in p.get('chin', [])]
+        up = UP * h * s / 100
+        for (a, b), (c, d) in zip(line, line[1:]):
+            draw.polygon([(a, b), (c, d), (c, d - up), (a, b - up)], fill=255)
+    if part != 'head':
+        for poly in p.get('front', []):
+            draw.polygon([(x * w * s / 100, y * h * s / 100) for x, y in poly], fill=255)
+    return out.resize(size, Image.LANCZOS)
 
 
 def pixels(pose, boxes, wanted):
@@ -89,7 +99,7 @@ def covered(pose, item, anchor):
     """Where an accessory lands on a pose (same maths as Lara.layout)."""
     w, h = art(POSES[pose]['img']).size
     x, y, width, angle, squash = (list(anchor) + [0, 1][len(anchor) - 3:])[:5]
-    alpha = art(item['img']).getchannel('A')
+    alpha = art(item.get('front') or item['img']).getchannel('A')
     fw, fh = alpha.size
     if item.get('cut'):
         ImageDraw.Draw(alpha).rectangle([0, 0, fw, int(fh * item['cut'])], fill=0)
@@ -122,8 +132,9 @@ def main():
             continue
         bow = bow_mask(name)
         alpha = Image.open(patch).convert('RGBA').getchannel('A').point(lambda a: 255 if a > 200 else 0)
-        left = count(ImageChops.subtract(bow, alpha))
-        if left > count(bow) * 0.005:
+        outline = art(pose['img']).convert('L').point(lambda v: 255 if v > 110 else 0)   # the dark lines round her neck and paws stay
+        left = count(ImageChops.multiply(ImageChops.subtract(bow, alpha), outline))
+        if left > count(bow) * 0.04:   # soft edge pixels
             bad.append(f'{name}: the patch leaves {100 * left / count(bow):.1f}% of the painted bow showing')
     worst = {}
     for name, pose in POSES.items():

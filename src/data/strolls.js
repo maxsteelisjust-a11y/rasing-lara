@@ -108,7 +108,7 @@ export const CHATS = [
 // Things in a place a friend has an opinion about while they stand by them. at = [x0, y0, x1, y1], where they stand then; often = how often a word is about it; lines = one of theirs each time.
 export const OPINIONS = {
   park: {   // the training ring
-    at: [20, 940, 580, 1235], often: 0.55,
+    at: [40, 860, 500, 1120], often: 0.55,
     lines: {
       gojo: ['That hurdle? I clear it sitting down, kiddo.', 'Nice ring. Needs a statue of me.', 'I’d train here. If I had anything left to learn.'],
       mahito: ['In one end, out the other, same shape? What a waste.', 'The cones hum at night. Lonely little cones.', 'I live next door to a tunnel. We don’t speak.'],

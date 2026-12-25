@@ -1,4 +1,4 @@
-// The Journal (DESIGN §12): one scrapbook with a tab per page (7 tabs fit a phone). Quests live on the Friends page. The page builders live in ui/journalPages.js; Settings is a page too.
+// The Journal (DESIGN §12): one scrapbook with a tab per page (7 tabs would still fit a phone). Quests live on the Friends page. The page builders live in ui/journalPages.js; Settings has its own button in the top bar (ui/settings.js).
 export const JOURNAL = [
   { id: 'profile',    icon: '🐶', label: 'Lara' },
   { id: 'diary',      icon: '📝', label: 'Diary' },
@@ -6,5 +6,4 @@ export const JOURNAL = [
   { id: 'friends',    icon: '💌', label: 'Friends' },
   { id: 'cards',      icon: '🃏', label: 'Cards' },
   { id: 'collection', icon: '🎀', label: 'Collection' },
-  { id: 'settings',   icon: '⚙️', label: 'Settings' },
 ];

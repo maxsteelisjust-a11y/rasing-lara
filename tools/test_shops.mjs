@@ -19,7 +19,7 @@ const nextDay = () => { state.clock.day++; return bowShop.shelf(random); };
 // 1. A new game: the shop pieces are not hers, no room starts with one, the shops are shut.
 replaceState(freshState());
 const pool = bowShop.pool(), everything = [...pool.goods, ...pool.home];
-assert.equal(pool.home.length, 17, '11 old shop pieces, 2 new ones and 4 that a new game used to own');
+assert.equal(pool.home.length, 16, '10 old shop pieces, 2 new ones and 4 that a new game used to own');
 assert.ok(everything.every((id) => !bowShop.owns(id)), 'nothing sold in town is owned in a new game');
 for (const room of Object.values(ROOMS)) for (const slot of Object.values(room.slots || {})) assert.ok(!FURNITURE[slot.default]?.unlock.shop, `default ${slot.default} must not be sold`);
 assert.equal(bowShop.open(), false);

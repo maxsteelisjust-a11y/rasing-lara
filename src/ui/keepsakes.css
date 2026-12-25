@@ -1,4 +1,4 @@
-/* The keepsake shelf's sheet (ui/keepsakeSheet.js): one row each, with the friend's own word, and the paw print on the Map. */
+/* The keepsake shelf's sheet (ui/keepsakeSheet.js): one row each, with the friend's own word, and the paw print on the Map. Below: the shelf with her dolls (ui/collectionPage.js). */
 .keepsakes{display:grid;gap:8px}
 .keepsake{display:flex;gap:10px;align-items:center;background:#fffdf8;border:2px solid #f1c9da;border-radius:18px;padding:8px 10px}
 .keepsake>img,.keepsake>span{flex:none;width:74px;height:74px;object-fit:contain;border-radius:14px;background:radial-gradient(circle at 50% 40%,#fff,#fde3ee 75%)}
@@ -11,3 +11,11 @@
 .keepsake q img{flex:none;width:32px;height:32px;object-fit:contain}
 .keepsake q em{font-style:italic}
 .item.room .face.nose{display:grid;place-items:center;font-size:17px;font-style:normal}
+
+.dollshelf{display:grid;grid-template-columns:repeat(3,1fr);gap:0 0;background:linear-gradient(#fdeef5,#fbe1ec);border:3px solid #e9b9cf;border-radius:18px 18px 10px 10px;padding:8px 4px 0;box-shadow:0 0 0 3px #fff8f3 inset,0 4px 12px #b0507a26}
+.doll{display:flex;flex-direction:column;align-items:center;min-width:0;border:0;background:none;padding:6px 3px 10px}
+.doll img{width:min(84px,90%);height:80px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 3px 2px #8a4a6a44)}
+.doll b{width:calc(100% + 6px);margin:0 0 5px;padding:4px 2px;background:linear-gradient(#f7cfe0,#eeb3cc);border-bottom:4px solid #cf8bab;font-size:13px;line-height:1.15;color:#5a2c4a}   /* the board she stands on carries her name */
+.doll small{font-size:12px;line-height:1.25;color:#8a5a74;padding:0 3px;text-wrap:balance}
+.doll.missing img{filter:brightness(0);opacity:.16}
+.doll:active img{transform:translateY(-4px)}

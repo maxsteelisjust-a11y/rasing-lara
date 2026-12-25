@@ -243,62 +243,62 @@ test('every card says how to get it, and what is over is not promised any more',
   for (const id of all) if (CARDS[id].rarity !== 'legendary') assert.ok(waysTo(id).some((w) => w.again), `${id}: another copy must stay possible`);
 });
 // ---- The Card Cup ----
-const cupReady = (day = 6, friends = ['gojo', 'mahito', 'vox']) => {
+const cupReady = (day = 4, friends = ['gojo', 'mahito', 'vox']) => {
   fresh(); state.clock.day = day; state.duels.lesson = true;
   state.unlocked.rooms.push('circus_gate', 'circus_stage');
   for (const id of friends) state.friends[id] = { points: 500, met: true, quest: 0 };
 };
 const tryAll = (rank) => { cardCup.start(rank); return [1, 2, 3].map(() => cardCup.finish(true)).at(-1); };
-test('the Card Cup is open on the last two days of every seven', () => {
-  assert.deepEqual(Array.from({ length: 21 }, (_, i) => i + 1).filter((d) => cardCup.isOpen(d)), [6, 7, 13, 14, 20, 21]);
-  fresh(); state.clock.day = 7; assert.equal(cardCup.nextDay(), 13);
+test('the Card Cup is open on the last two days of every five', () => {
+  assert.deepEqual(Array.from({ length: 21 }, (_, i) => i + 1).filter((d) => cardCup.isOpen(d)), [4, 5, 9, 10, 14, 15, 19, 20]);
+  fresh(); state.clock.day = 5; assert.equal(cardCup.nextDay(), 9);
 });
 test('the Card Cup needs the lesson, the circus and three friends to battle; Pierrot judges, the Grinch stays home', () => {
   cupReady(); assert.ok(cardCup.ready() && cardCup.waiting());
-  cupReady(6, ['gojo', 'mahito', 'pierrot', 'grinch']); assert.deepEqual([cardCup.ready(), cardCup.players()], [false, ['gojo', 'mahito']]);
+  cupReady(4, ['gojo', 'mahito', 'pierrot', 'grinch']); assert.deepEqual([cardCup.ready(), cardCup.players()], [false, ['gojo', 'mahito']]);
   cupReady(); state.duels.lesson = false; assert.equal(cardCup.ready(), false);
   cupReady(); state.unlocked.rooms = ['bedroom']; assert.equal(cardCup.ready(), false);
-  cupReady(8); assert.deepEqual([cardCup.waiting(), cardCup.start(0)], [false, null]);
+  cupReady(6); assert.deepEqual([cardCup.waiting(), cardCup.start(0)], [false, null]);
 });
 test('a try: three different friends, saved between battles, also when the Cup has closed; one try a day; losing pays a little', () => {
-  cupReady(7);
+  cupReady(5);
   const run = cardCup.start(0);
   assert.equal(new Set(run.foes).size, 3);
   assert.deepEqual([cardCup.start(0), cardCup.finish(true).over, cardCup.run().n, state.daddy.coins], [null, false, 1, 0]);
   replaceState(JSON.parse(JSON.stringify(state)));
-  state.clock.day = 9;
+  state.clock.day = 7;
   assert.ok(cardCup.waiting() && cardCup.foe().id === run.foes[1]);
   const lost = cardCup.finish(false);
   assert.deepEqual([lost.over, lost.coins, state.daddy.coins, cardCup.run(), cardCup.waiting()], [true, 10, 10, null, false]);
-  state.clock.day = 13; assert.ok(cardCup.start(0)); cardCup.finish(false);
+  state.clock.day = 9; assert.ok(cardCup.start(0)); cardCup.finish(false);
   assert.equal(cardCup.waiting(), false, 'one try a day');
-  state.clock.day = 14; assert.ok(cardCup.waiting(), 'and one more the next day');
+  state.clock.day = 10; assert.ok(cardCup.waiting(), 'and one more the next day');
 });
 test('the ranks open one after another, play their own step, and pay their first prize once', () => {
-  cupReady(6, ['gojo', 'mahito', 'vox', 'pomni', 'jax', 'smg4']);
+  cupReady(4, ['gojo', 'mahito', 'vox', 'pomni', 'jax', 'smg4']);
   assert.deepEqual([cardCup.start(1), cardCup.ranks().map((r) => r.open)], [null, [true, false, false, false]]);
   const paper = tryAll(0);
   assert.ok(paper.champion && paper.first && paper.find.cards.length === 3 && !paper.pick);
-  state.clock.day = 7; cardCup.start(1);
+  state.clock.day = 5; cardCup.start(1);
   assert.deepEqual([cardCup.foe().level, cardCup.foe().rule], ['clever', null]);
   let r; for (let i = 0; i < 3; i++) r = cardCup.finish(true);
   assert.ok(r.pick.ids.length === 15 && r.pick.ids.every((id) => CARDS[id].rarity === 'rare'), 'any Rare');
-  state.clock.day = 13; r = tryAll(2); assert.deepEqual(r.pick.ids.map((id) => CARDS[id].rarity), Array(7).fill('epic'));
-  state.clock.day = 14; cardCup.start(3); assert.ok(cardCup.foe().rule); for (let i = 0; i < 3; i++) r = cardCup.finish(true);
+  state.clock.day = 9; r = tryAll(2); assert.deepEqual(r.pick.ids.map((id) => CARDS[id].rarity), Array(7).fill('epic'));
+  state.clock.day = 10; cardCup.start(3); assert.ok(cardCup.foe().rule); for (let i = 0; i < 3; i++) r = cardCup.finish(true);
   assert.deepEqual([r.pick.why, prizes.ready().includes(r.pick)], ['shiny', false], 'waits for a Legendary');
   cards.add('gojo');
   assert.deepEqual([prizes.idsOf(r.pick), prizes.take(r.pick, 'gojo').shiny, cards.isShiny('gojo'), cards.count('gojo'), prizes.idsOf({ why: 'shiny' })], [['gojo'], true, true, 1, []]);
-  state.clock.day = 20; const had = state.cards.picks.length; r = tryAll(1);
+  state.clock.day = 14; const had = state.cards.picks.length; r = tryAll(1);
   assert.deepEqual([r.champion, r.first, state.cards.picks.length, r.find.kind], [true, false, had, 'pack']);
   for (const id of stock) while (cards.wants(id)) cards.add(id);
-  state.clock.day = 21; const coins = state.daddy.coins; r = tryAll(0);
+  state.clock.day = 15; const coins = state.daddy.coins; r = tryAll(0);
   assert.deepEqual([r.find, r.coins, state.daddy.coins], [null, ECONOMY.cardCup.again, coins + ECONOMY.cardCup.again]);
 });
 test('Daddy hears once when it opens, and only when she may take part', () => {
-  cupReady(6); assert.deepEqual([cardCup.news(), cardCup.news()], [true, false]);
-  state.clock.day = 7; assert.equal(cardCup.news(), false);
-  state.clock.day = 13; assert.equal(cardCup.news(), true);
-  cupReady(6, ['gojo']); assert.equal(cardCup.news(), false);
+  cupReady(4); assert.deepEqual([cardCup.news(), cardCup.news()], [true, false]);
+  state.clock.day = 5; assert.equal(cardCup.news(), false);
+  state.clock.day = 9; assert.equal(cardCup.news(), true);
+  cupReady(4, ['gojo']); assert.equal(cardCup.news(), false);
 });
 test('how fast the shop empties: two to three weeks for a keen player', () => {
   const run = (o) => { const r = Array.from({ length: 300 }, () => binder(o)); return [middle(r.map((x) => x.kinds || 999)), middle(r.map((x) => x.sold || 999))]; };

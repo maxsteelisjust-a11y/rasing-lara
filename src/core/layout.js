@@ -12,7 +12,7 @@ import { WORLD, ZOOM, FOLLOW } from '../data/camera.js';
 import { EXITS, VISITORS as FIT, SAFE, NOTE } from '../data/roomFit.js';
 
 const DIG = { size: 0.62, flat: 0.72, originY: 0.7 };   // scenes/digSpots.js
-const DOOR_PAD = 36;                                    // scenes/roomExits.js
+const DOOR_PAD = EXITS.area.door;
 const FIND = { tap: 76, tall: 1 };                         // scenes/questItems.js (tall = used when the picture's size is unknown)
 const GAME_W = 720;                                     // the canvas is always 720 wide; its height follows the phone's shape
 

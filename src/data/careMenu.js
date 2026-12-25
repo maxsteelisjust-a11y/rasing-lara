@@ -8,4 +8,4 @@ export const CARE_MENU = {
   bed:    { icon: '🌙', label: 'To bed',          need: 'energy' },
 };
 export const PLAY = { icon: '🧸', label: 'Toys' };   // fun: her toys, on the needs card only
-export const BED = { rested: 60, day: 'Lara isn’t sleepy yet. Tap the lamp if she should sleep anyway 💤' };   // by day a tap on her bed only tucks her in with less energy than this
+export const BED = { rested: 60, day: 'Lara isn’t sleepy yet. Hold her bed for a nap or a long sleep 🌙' };   // by day a tap on her bed only tucks her in with less energy than this

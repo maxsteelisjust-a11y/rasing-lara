@@ -4,5 +4,5 @@ export const isOn = (item) => !!item && !item.off;
 export const liveIds = (table) => Object.keys(table).filter((id) => isOn(table[id]));
 export const liveEntries = (table) => Object.entries(table).filter(([, item]) => isOn(item));
 export const liveValues = (table) => Object.values(table).filter(isOn);
-/** Is this item switched on AND listed for this use? (uses: 'feed' | 'gift' | 'cook' | 'quest' | 'plant' | 'sell' | 'craft' | 'wear' | 'place' | 'play') */
+/** Is this item switched on AND listed for this use? (uses: 'feed' | 'gift' | 'cook' | 'quest' | 'plant' | 'sell' | 'craft' | 'wear' | 'play') */
 export const canUse = (item, use) => isOn(item) && !!item.uses?.includes(use);

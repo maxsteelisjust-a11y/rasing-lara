@@ -7,12 +7,13 @@
 // NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
 // story: the circus's own story has something to go to (true / false); {circus} = where and what (the hint of that part, data/circusStory.js).
 // due: meeting id (data/meetings.js) whose day, digs and lesson have come. scent (a trail of paw prints is waiting: true / false; {scent} = where), trails (scents followed: data/scents.js). hiring (the bakery), show (she may enter a Puppy Cup), acts (a circus act is open), curio (that shop is open).
+// waits: true = nothing to do about it today: with only such steps on the page the day is done (the tip about the long sleep, ui/longSleep.js).
 // Text: {sit} {jump} {stars} = where she is now. From day NEXT.ideasFrom on one of the places goes to something for today.
 // IDEAS.list = the things for today (systems/todayIdeas.js works out if one is true, and its words): { id, icon, text(words) }, in turn a different one first each day.
 export const NEXT = {
   show: 3, ideasFrom: 3,
   title: 'What next?',
-  calm: 'Nothing to hurry for. Cook, play, dig and visit her friends 🌸',
+  calm: 'Nothing left for today. Cook, play, dig, or hold her bed: a nap until evening, or a long sleep until tomorrow 🌙',
   welcome: {
     toasts: ['Hello, Daddy! This is Lara. She is yours now 🐾', 'Stroke her with your finger, or tap her 💗', 'Not sure what to do? The Journal at the top says what’s next 📔'],
     note: ['🐾', 'Lara moved in today! Her page in this Journal says what to do next.'],
@@ -20,8 +21,8 @@ export const NEXT = {
   steps: [
     { id: 'job_hire', icon: '🎁', text: 'Somebody in a bad Santa coat is lurking in the park. Look for the “!”.', when: { job: 'hire' }, done: { job: 'over' } },
     { id: 'job_take', icon: '🎁', text: 'The Present Job: {job}. Tap the 🎁.', when: { job: 'take' }, done: { job: 'over' } },
-    { id: 'job_more', icon: '🎁', text: 'Three presents a day is the limit. The Present Job goes on tomorrow.', when: { job: 'tomorrow' }, done: { job: 'over' } },
-    { id: 'job_wait', icon: '🎁', text: 'The sack is full. The Grinch counts the presents in the park from 24 December.', when: { job: 'wait' }, done: { job: 'over' } },
+    { id: 'job_more', icon: '🎁', text: 'Three presents a day is the limit. The Present Job goes on tomorrow.', waits: true, when: { job: 'tomorrow' }, done: { job: 'over' } },
+    { id: 'job_wait', icon: '🎁', text: 'The sack is full. The Grinch counts the presents in the park from 24 December.', waits: true, when: { job: 'wait' }, done: { job: 'over' } },
     { id: 'job_turn', icon: '🎁', text: 'The Grinch is counting the presents in the park. Look for the “!”.', when: { job: 'turn' }, done: { job: 'over' } },
     { id: 'job_home', icon: '🎁', text: 'The presents are going home. Take Lara to the lounge.', when: { job: 'home' }, done: { job: 'over' } },
     { id: 'circus', icon: '🎪', text: '{circus}', when: { story: true }, done: { story: false } },
@@ -32,10 +33,10 @@ export const NEXT = {
     { id: 'lesson', icon: '🃏', text: 'Gojo can teach her card battles now. Talk to him in the park.', when: { day: 2, met: 'gojo' }, done: { lesson: true } },
     { id: 'picks', icon: '🎁', text: 'A card is waiting to be chosen. Open the Journal: Cards.', when: { picks: true }, done: { picks: false } },
     { id: 'card_cup', icon: '🃏', text: 'A battle of the Card Cup is waiting on the circus stage. Tap the cards that hang there.', when: { cardCup: true }, done: { cardCup: false } },
-    { id: 'wait_town', icon: '🏘️', text: 'The town opens on day 3. Until then: cook, play and train.', when: { before: 3, skill: { skill: 'manners', level: 1 } }, done: { day: 3 } },
+    { id: 'wait_town', icon: '🏘️', text: 'The town opens tomorrow. Until then: cook, play and train.', waits: true, when: { before: 2, skill: { skill: 'manners', level: 1 } }, done: { day: 2 } },
     { id: 'town', icon: '🏘️', text: 'The town is open! Take the path on the left of the park.', when: { open: 'town' }, done: { met: 'pierrot' } },
     { id: 'job', icon: '🥐', text: 'The bakery is hiring. Tap Jobs in town.', when: { open: 'bakery' }, done: { shifts: 1 } },
-    { id: 'track', icon: '👃', text: 'Teach her Track on the training mat. Then her nose finds paw prints to follow.', when: { day: 3, met: 'gojo' }, done: { skill: { skill: 'track', level: 1 } } },
+    { id: 'track', icon: '👃', text: 'Teach her Track on the training mat. Then her nose finds paw prints to follow.', when: { day: 2, met: 'gojo' }, done: { skill: { skill: 'track', level: 1 } } },
     { id: 'scent', icon: '👃', text: 'Little paw prints to follow! {scent}. Tap them one by one and she sniffs along.', when: { scent: true }, done: { trails: 1 } },
     { id: 'flyers', icon: '📄', text: 'Pierrot lost his circus flyers in town. Find all four: he can’t open without them.', when: { asked: 'pierrot_flyers' }, done: { quest: ['pierrot', 1] } },
     { id: 'tent', icon: '🎪', text: 'A striped tent stands over Willow Bridge, past the park’s back arch. Go and sniff.', when: { open: 'circus_gate' }, done: { met: 'pomni' } },
@@ -49,7 +50,7 @@ export const NEXT = {
     { id: 'sit3', icon: '🐾', text: 'Train Sit to level 3 (now {sit}). The bakery and the cups both ask for it.', when: { shifts: 1 }, done: { skill: { skill: 'manners', level: 3 } } },
     { id: 'stars', icon: '⭐', text: 'Four bakery stars open an evening job; she has {stars}. Tap Stars in the bakery to see what is missing.', when: { shifts: 1 }, done: { stars: 4 } },
     { id: 'noodle', icon: '🍜', text: 'The Noodle Bar is hiring. Tap its lantern in town, 18:00 to 21:00, and one of the day’s three shifts is kept for it.', when: { stars: 4 }, done: { noodle: 1 } },
-    { id: 'exit', icon: '🎪', text: 'Pomni has something to ask. Visit the circus in the evening.', when: { day: 8, quest: ['pomni', 2] }, done: { quest: ['pomni', 3] } },
+    { id: 'exit', icon: '🎪', text: 'Pomni has something to ask. Visit the circus in the evening.', when: { day: 6, quest: ['pomni', 2] }, done: { quest: ['pomni', 3] } },
     { id: 'puppets', icon: '🎭', text: 'Pierrot has puppet stories now: a new one each day on the circus stage.', when: { quest: ['pierrot', 4] }, done: { puppets: 1 } },
     { id: 'close', icon: '💗', text: 'A close friend has something to ask. Look for the “!” over their head.', when: { close: true }, done: { close: false } },
     { id: 'big', icon: '💗', text: 'A friend has something to tell her today. Look for the 💗 in the park, at the circus or at their own place (Map).', when: { big: true }, done: { big: false } },

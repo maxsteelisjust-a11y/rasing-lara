@@ -7,7 +7,7 @@ let bad = 0;
 const games = [];
 const test = async (name, fn) => { try { await fn(); console.log(`ok  ${name}`); } catch (e) { bad++; console.log(`FAIL ${name}\n     ${e.message.split('\n').slice(0, 8).join('\n     ')}`); } };
 const start = async (size = {}, day = 23) => { const g = await openGame(size); games.push(g); g.page.setDefaultTimeout(60000); await finishedSave(g, { day }); return g; };
-const page = async (g) => { await g.ev(async () => { const s = await import('/src/ui/sheet.js'); s.closeSheet(); (await import('/src/ui/journal.js')).openJournal('settings'); }); await g.page.waitForSelector('.sheet.open [data-group="screen"]'); await g.sleep(350); };
+const page = async (g) => { await g.ev(async () => { const s = await import('/src/ui/sheet.js'); s.closeSheet(); (await import('/src/ui/settings.js')).openSettings(); }); await g.page.waitForSelector('.sheet.open [data-group="screen"]'); await g.sleep(350); };
 const tap = (g, sel) => g.page.locator(sel).first().click();
 const setting = async (g, key) => (await g.state()).settings[key];
 const slide = (g, key, to) => g.ev(([k, t]) => { const i = document.querySelector(`input[data-key="${k}"]`); i.value = i[t]; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }, [key, to]);

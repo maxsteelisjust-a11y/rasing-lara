@@ -1,6 +1,6 @@
 # Pictures the game doesn't use (yet)
 
-Checked on 25 Dec 2026 (Claude): no code, no name put together in code, no old save and no open plan on the board uses these 163 pictures, so they are not in the download any more. **Nothing is lost:** to use one, move it back to `assets/<folder>/`, run `python3 tools/make_manifest.py`, and it is there again.
+Checked on 25 Dec 2026 (Claude): no code, no name put together in code, no old save and no open plan on the board uses these 165 pictures, so they are not in the download any more. **Nothing is lost:** to use one, move it back to `assets/<folder>/`, run `python3 tools/make_manifest.py`, and it is there again.
 
 **For the owner: which of these may go for good?** Say the numbers.
 
@@ -16,3 +16,4 @@ Checked on 25 Dec 2026 (Claude): no code, no name put together in code, no old s
 10. **`visitors/`:** pictures of two friends together (the Grinch and Max, and old pixel ones). Nice for a scene one day.
 11. **`lara/awakened`:** Lara all grown up (growing up is parked).
 12. **`cards/`:** an old card pack and a sparkle.
+13. **`furniture/plush_shelf`, `plush_shelf_lilac`:** the doll stand from the lounge (you had it taken out on 25 Dec 2026; whoever paid for the lilac one got the coins back).

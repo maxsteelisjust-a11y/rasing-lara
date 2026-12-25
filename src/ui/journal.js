@@ -1,5 +1,5 @@
 // The Journal (DESIGN §12): one scrapbook sheet with a tab per page (data/journal.js): Lara's profile, Diary,
-// Skills, Friends, Collection, Quests and Settings, on cream paper under the lilac moon-and-rose cover (ui/journal_*;
+// Skills, Friends, Cards and Collection, on cream paper under the lilac moon-and-rose cover (ui/journal_*;
 // the card binder in the lounge is a different book). Opens from the book in the top bar (a "!" there = diary news),
 // or straight on a page (the lounge dock's Collection and Cards buttons, the card binder).
 import { url } from '../core/assets.js';

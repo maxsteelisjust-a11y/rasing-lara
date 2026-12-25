@@ -88,13 +88,13 @@ for (const [id, e] of Object.entries(GROUP_EVENTS)) {
     assert.ok(steps.filter((s) => s.say).length >= 3);
     if (e.screen) assert.ok(!steps.some((s) => s.actor === e.screen), `${e.screen} is on the TV, not in a seat`);
   }
-  // 6. The first time: hearts for everyone there and coins. Then every 7 game days, for hearts only. Missing it for weeks changes nothing.
+  // 6. The first time: hearts for everyone there and coins. Then every four game days, for hearts only. Missing it for weeks changes nothing.
   delete state.events[id]; const day = state.clock.day, coins = state.daddy.coins, points = () => groupEvents.cast().map((w) => state.friends[w].points);
   const before = points(), r = groupEvents.finish(id);
   assert.deepEqual([r.coins, state.daddy.coins - coins], [E.coins, E.coins]); assert.deepEqual(points(), before.map((p) => p + E.points));
   assert.ok(!nextSteps().some((s) => s.id === id));
-  for (let d = day; d < day + 7; d++) { at(id, d); assert.deepEqual(groupEvents.here(e.place), [], `not on day ${d}`); }
-  at(id, day + 7); assert.deepEqual(groupEvents.here(e.place), [id], 'again after 7 days');
+  for (let d = day; d < day + E.every; d++) { at(id, d); assert.deepEqual(groupEvents.here(e.place), [], `not on day ${d}`); }
+  at(id, day + E.every); assert.deepEqual(groupEvents.here(e.place), [id], 'and then again');
   const then = points(), r2 = groupEvents.finish(id);
   assert.deepEqual([r2.coins, state.daddy.coins - coins], [0, E.coins], 'no coins the second time'); assert.deepEqual(points(), then.map((p) => p + E.pointsAgain));
   at(id, day + 60); assert.deepEqual(groupEvents.here(e.place), [id]);

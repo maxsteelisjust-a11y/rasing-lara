@@ -33,8 +33,11 @@ export const BEDTIME = { from: 22 * 60, to: 7 * 60 };
 // after `played`: then he has had an evening, so whoever plays a little every day sees every part of the day), and at night it is the next `morning`. Never more than one day goes by, and no need of hers is lower than `floor` because of it.
 export const AWAY = { long: 240, morning: 450, dayEnds: 1050, played: 1140, late: 1260, floor: 30 };
 
-// "Sleep until morning" (systems/morning.js): offered while she sleeps after dark; she wakes at `wakeAt`, with every need at least `floor` and this much energy.
-export const TILL_MORNING = { wakeAt: 425, floor: 35, energy: 90 };
+// Letting the time go by while she sleeps (systems/morning.js): `wakeAt` = the next morning ("Sleep until morning" after dark, "Long sleep until tomorrow" at any hour); a nap wakes her at
+// `nap.wakeAt` and is offered by day until `nap.until`. She wakes rested, with every need at least `floor`.
+export const LONG_SLEEP = { wakeAt: 425, nap: { until: 960, wakeAt: 1020 }, floor: 35 };
+// Any other sleep makes the time fly: this many times quicker, until she is rested or Daddy wakes her (core/clock.js).
+export const SLEEP_PACE = 20;
 
 // Time speed choices in Settings: game minutes per real minute.
 export const SPEEDS = [

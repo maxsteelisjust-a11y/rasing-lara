@@ -48,7 +48,15 @@ for (const [what, p] of [['the mat', ring.mat], ['the tunnel', ring.stand], ['th
   ...park.favourites.map((f) => ['a favourite', [f.x, f.y]]), ['home', [park.home.x, park.home.y]], ...park.digs.map((d) => ['a crack', d]), ...park.finds.duck.map((d) => ['a duck', d])]) assert.ok(!blocked(blocks, P(p)), `${what} at ${p} is free`);
 // 3. The middle and the front stay open: a wide way from the arch down to the front, and nothing at all in front of the ring.
 for (let y = floor.top; y <= floor.bottom; y += 5) { const open = [...Array(68)].map((_, i) => 30 + i * 10).filter((x) => !blocked(blocks, { x, y })); assert.ok(open.length >= 6, `a way through at y ${y}`); }
-assert.ok(blocks.every((b) => b[3] <= 1112), 'the whole front is lawn');
+assert.ok(blocks.every((b) => b[3] <= 1000), 'the whole front is lawn');
+// …and from every way out to every other one she goes nearly straight (round the hill to the arch is the longest detour).
+const outs = Object.entries(park.exits);
+for (const [a, A] of outs) for (const [b, B] of outs) {
+  if (a === b) continue;
+  let at = P(A.spot), way = 0; const to = P(B.spot), straight = Math.hypot(to.x - at.x, to.y - at.y);
+  for (let i = 0; i < 40 && Math.hypot(to.x - at.x, to.y - at.y) > 0.5; i++) { const w = waypoint(park, at, to); way += Math.hypot(w.x - at.x, w.y - at.y); at = w; }
+  assert.ok(way < straight * 1.05 || [a, b].includes('burrow') && way < straight * 1.17, `${a} to ${b}: ${Math.round(way)} for ${Math.round(straight)}`);
+}
 for (const it of placeItems(manifest, 'park').filter((i) => i.kind === 'exit' && i.id !== 'burrow')) for (const p of [ring, burrow]) assert.ok(!overlap(it.shown, { x0: p.box[0], y0: p.box[1], x1: p.box[2], y1: p.box[3] }), `the sign ${it.label} is free`);
 
 // 4. Every scene in the park: nobody stands or walks in a piece (Lara may go onto the mat).

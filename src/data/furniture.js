@@ -21,7 +21,6 @@ export const SLOT_TYPES = {
   food_bowl:  { label: 'Food bowl',  icon: '🍖', fills: 'hunger' },
   water_bowl: { label: 'Water bowl', icon: '💧', fills: 'thirst' },
   toy_basket: { label: 'Toy basket', icon: '🧺' },
-  plush_shelf: { label: 'Plush display', icon: '🎀' },
   lamp:       { label: 'Lamp',       icon: '💡' },
   mat:        { label: 'Floor mat',  icon: '🌼', flat: true },
   tree:       { label: 'Christmas tree', icon: '🎄' },
@@ -58,15 +57,6 @@ export const FURNITURE = {
   basket_rose:  { name: 'Rose basket',  slot: 'toy_basket', img: 'furniture/basket_rose',  size: 0.95, unlock: { start: true } },
   basket_cream: { name: 'Cream basket', slot: 'toy_basket', img: 'furniture/basket_cream', size: 0.95, unlock: { shop: 80 } },
   basket_lilac: { name: 'Moon basket',  slot: 'toy_basket', img: 'furniture/basket_lilac', size: 0.95, unlock: { cup: true } },
-
-  // Plush display (lounge, the collection area): pads = where each plush sits, as [x, y] shares of the picture
-  // (from its top-left). Plush n (toys.js `spot`) sits on pad n; the shelf is drawn behind them.
-  plush_shelf_rose:  { name: 'Rose plush shelf', slot: 'plush_shelf', img: 'furniture/plush_shelf', size: 0.95, unlock: { start: true },
-    pads: [[0.284, 0.46], [0.546, 0.467], [0.808, 0.47], [0.33, 0.715], [0.707, 0.706]] },
-  // Tall pink-lilac rose bookcase: one plush per board, two on the bottom one.
-  plush_shelf_lilac: { name: 'Rose bookcase', slot: 'plush_shelf', img: 'furniture/plush_shelf_lilac', size: 1.7, unlock: { shop: 150 },
-    pads: [[0.5, 0.35], [0.5, 0.53], [0.5, 0.715], [0.36, 0.9], [0.64, 0.9]] },
-
 
   // Bedside lamps: lit at night by themselves, tap to switch. glow = where the light sits ([x, y] of the picture).
   lamp_rose:  { name: 'Rose petal lamp', slot: 'lamp', img: 'furniture/lamp_rose_off',  states: { on: 'furniture/lamp_rose_on' },  size: 0.95, glow: [0.5, 0.28], unlock: { start: true } },

@@ -116,8 +116,10 @@ await test('taps: a button taps, a screen that opens is only heard opening, a pa
   await g.ev(async () => { const s = await import('/src/ui/sheet.js'); s.closeSheet(); }); await g.sleep(500); await heard(g);
   await g.page.locator('#journalBtn').click(); await g.page.waitForSelector('.journal .tabs'); await g.sleep(400);
   assert.deepEqual(await heard(g), ['open']);
-  await g.page.locator('.journal .tabs [data-page="settings"]').click(); await g.sleep(300);
+  await g.page.locator('.journal .tabs [data-page="skills"]').click(); await g.sleep(300);
   assert.deepEqual(await heard(g), ['open'], 'a page');
+  await g.ev(async () => { const s = await import('/src/ui/sheet.js'); s.closeSheet(); }); await g.sleep(500); await heard(g);
+  await g.page.locator('#settingsBtn').click(); await g.sleep(400); await heard(g);
   await g.page.locator('[data-row="bigText"]').click(); await g.sleep(300);
   assert.deepEqual(await heard(g), ['tap'], 'a switch: once');
   await g.page.locator('[data-row="bigText"]').click(); await g.sleep(200); await heard(g);

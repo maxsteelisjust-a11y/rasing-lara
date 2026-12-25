@@ -35,12 +35,12 @@ function world({ day = 5, quest = FLYERS, hearts = 2 } = {}) {
   Object.assign(friends.of('pierrot'), { met: true, from: 0, points: hearts * FRIENDSHIP.perHeart, quest });
 }
 
-// 1. How the circus opens: his two hearts, day 4 and his flyers; the way there says which one is missing.
+// 1. How the circus opens: his two hearts, day 3 and his flyers; the way there says which one is missing.
 world({ quest: 0 });
 assert.equal(places.open('circus_gate'), false, 'no flyers, no tent');
 assert.match(places.lockText('circus_gate'), /flyers/, 'the way in says so');
-world({ day: 3 });
-assert.equal(places.open('circus_gate'), false, 'not before day 4');
+world({ day: 2 });
+assert.equal(places.open('circus_gate'), false, 'not before day 3');
 world({ hearts: 1 });
 assert.equal(places.open('circus_gate'), false, 'not before two hearts');
 assert.match(places.lockText('circus_gate'), /2 💗/);

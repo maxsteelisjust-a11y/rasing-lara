@@ -1,13 +1,13 @@
-// The button "Sleep until morning" above the dock while Lara sleeps after dark (rules: systems/morning.js). Tapping it dims the screen for a moment, the night goes by, and she wakes in the morning.
+// The button "Sleep until morning" above the dock while Lara sleeps after dark (rules: systems/morning.js), and nightFalls(): the screen goes dark for a moment while the time goes by.
 import { bus } from '../core/bus.js';
 import { scenes } from '../core/scenes.js';
 import { morning } from '../systems/morning.js';
 
 const CHECK_MS = 500, AFTER_MS = 2600;   // she has slept this long before the button comes
-const DARK_MS = 900, NIGHT_MS = 1500;    // fading to dark, and how long the night shows
+const DARK_MS = 500, NIGHT_MS = 1100;    // fading to dark, and how long the night shows
 let button = null, night = null, since = 0;
 
-const calm = () => { const r = scenes.room(); return !!r?.brain?.sleeping && !scenes.moving && !document.querySelector('.sheet, .dialogue, .cutscene, .duel, .reveal, .shift, .journal'); };
+const calm = () => { const r = scenes.room(); return !!r?.brain?.sleeping && !scenes.moving && !document.querySelector('.sheet, .dialogue, .cutscene, .duel, .reveal, .shift, .journal, .ask-card'); };
 
 export function initMorningOffer() {
   setInterval(() => {
@@ -22,19 +22,20 @@ function show() {
   button = document.createElement('button');
   button.id = 'tillMorning';
   button.innerHTML = '🌙 Sleep until morning';
-  button.onclick = pass;
+  button.onclick = () => nightFalls('Good night, Lara', () => morning.skip());
   document.getElementById('app').append(button);
 }
 
-function pass() {
+/** The night comes down over the room with these words, `then` happens behind it, and it lifts again. */
+export function nightFalls(words, then) {
   if (night) return;
   button?.remove();
   button = null;
   night = document.createElement('div');
   night.id = 'nightfall';
-  night.innerHTML = '<i>🌙</i><p>Good night, Lara</p>';
+  night.innerHTML = `<i>🌙</i><p>${words}</p>`;
   document.getElementById('app').append(night);
   requestAnimationFrame(() => night.classList.add('in'));
-  setTimeout(() => { morning.skip(); bus.emit('night:passed'); }, DARK_MS + NIGHT_MS / 2);
+  setTimeout(() => { then(); bus.emit('night:passed'); }, DARK_MS + NIGHT_MS / 2);
   setTimeout(() => { night.classList.remove('in'); setTimeout(() => { night.remove(); night = null; }, DARK_MS); }, DARK_MS + NIGHT_MS);
 }

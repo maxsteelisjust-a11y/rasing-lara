@@ -32,7 +32,7 @@ export const friends = {
   },
 
   of(id) {
-    return (state.friends[id] ||= { points: 0, met: false, from: 0, quest: 0, questOn: false, questDay: 0, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {}, questFound: [] });
+    return (state.friends[id] ||= { points: 0, met: false, from: 0, quest: 0, questOn: false, questDay: 0, questN: 0, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0, scenes: [], given: {}, questFound: [] });
   },
   hearts(id) { return heartsOf(this.of(id).points); },
   /** Share of the way to the next heart (0..1). */
@@ -53,6 +53,7 @@ export const friends = {
   addPoints(id, n) {
     const f = this.of(id), before = this.hearts(id);
     f.points = Math.min(F.max * F.perHeart, f.points + n);
+    bus.emit('friend:points', id);
     const after = this.hearts(id);
     if (after > before) bus.emit('friend:heart', { id, hearts: after });
     const out = [];
@@ -101,7 +102,7 @@ export const friends = {
   },
   /** What a quest still waits for before it is offered, in words (null = nothing). */
   held(id, q = this.next(id)) {
-    if (q && this.of(id).questDay === state.clock.day) return 'Something new to ask tomorrow';   // one quest a day from each friend
+    if (q && this.of(id).questDay === state.clock.day && this.of(id).questN >= F.quests) return 'Something new to ask tomorrow';
     const g = q?.gate;
     if (!g) return null;
     if (g.day && state.clock.day < g.day) return `Next quest on day ${g.day}`;
@@ -197,6 +198,7 @@ export const friends = {
     if (coins) { wallet.earn(coins); parts.push(`+${coins} 🪙`); }
     f.quest++;
     f.questOn = false;
+    f.questN = f.questDay === state.clock.day ? (f.questN || 0) + 1 : 1;   // finished with this friend today
     f.questDay = state.clock.day;
     bus.emit('quest:done', { id, quest: q.id });
     const lines = this.voice(id, q.done);

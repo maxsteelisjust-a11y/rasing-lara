@@ -1,4 +1,4 @@
-// The Settings page (ui/settings.js draws it, core/settings.js puts it to work): every row in its group, with its words. kind: 'switch' = on or off, 'slider' (range = its lowest, highest and step),
+// The Settings sheet (ui/settings.js draws it, core/settings.js puts it to work): every row in its group, with its words. kind: 'switch' = on or off, 'slider' (range = its lowest, highest and step),
 // 'volume' = a slider with a speaker beside it that switches it off and on (`on` = the name of that switch), 'choice' = pick one, 'button' = does something (`act` in ui/settings.js). key = the name in state.settings; NORMAL = what a new game has and "Back to normal settings" brings back.
 // Adding a setting: a line in NORMAL, a row here, and whatever reads it. `extra: true` groups sit folded under "Extras" at the bottom: things only for testing.
 import { ZOOM } from './camera.js';

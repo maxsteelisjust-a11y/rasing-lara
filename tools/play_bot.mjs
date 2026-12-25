@@ -37,6 +37,8 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     const box = game.canvas.getBoundingClientRect(), k = box.width / sc.scale.width;
     const px = (p) => [box.x + p.x * k, box.y + p.y * k], m = sc.mech, a = sc.area;
     if (sc.tip) return { do: 'tap', at: px(a) };
+    const card = document.querySelector('.ask-card.lesson [data-id="no"]'), at = card?.getBoundingClientRect();     // the small card at the end of a lesson
+    if (card) return { do: window.keepLesson ? 'wait' : 'tap', at: [at.x + at.width / 2, at.y + at.height / 2] };
     if (!m) { const done = sc.outcome && sc.fb.doneButton; return { do: done?.active ? 'tap' : 'wait', at: done?.active ? px(done) : px(a) }; }
     const move = sc.def.steps[sc.index].mechanic, out = { do: move, at: px(a), k };
     if (move === 'ring') return { ...out, left: m.state === 'closing' ? m.ms - m.t : null };

@@ -31,7 +31,8 @@ reset();
 // 1. Painted in: the old sprites, their slots and their picks are gone; the rest of the room is still there.
 for (const id of ['sofa_lilac', 'tv_rose', 'binder_moon']) assert.ok(!FURNITURE[id], id);
 for (const s of ['sofa', 'tv', 'card_binder']) assert.ok(!R.slots[s] && !SLOT_TYPES[s] && (P[s] || s === 'card_binder'), s);
-for (const s of ['carpet', 'plush_shelf', 'tree', 'friend_left', 'friend_right']) assert.ok(R.slots[s], s);
+for (const s of ['carpet', 'tree', 'friend_left', 'friend_right']) assert.ok(R.slots[s], s);
+assert.ok(!R.slots.plush_shelf && !Object.keys(FURNITURE).some((id) => id.startsWith('plush_shelf')) && R.toys, 'the doll stand is gone; toys come out from under the sofa');
 assert.deepEqual([P.binder.tap, P.trophies.tap, P.photos.tap, P.tv.tap], ['cards', 'trophies', 'photos', 'tv']);
 for (const key of Object.values(P.tv.states)) assert.ok(pic(key), key);
 for (const [id, p] of Object.entries(P)) {

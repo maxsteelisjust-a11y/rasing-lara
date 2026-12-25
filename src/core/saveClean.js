@@ -41,7 +41,7 @@ import { STORY } from '../data/circusStory.js';
 import { MOMENTS } from '../data/circusMoments.js';
 import { NOTES } from '../data/residentLines.js';
 
-const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDay: 0, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0 };
+const FRIEND_DEFAULTS = { points: 0, met: false, from: 0, quest: 0, questOn: false, questDay: 0, questN: 0, questDigs: 0, count: 0, talkDay: 0, giftDay: 0, playDay: 0 };
 
 export const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 

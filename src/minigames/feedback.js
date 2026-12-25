@@ -144,10 +144,11 @@ export class Feedback {
     sc.tweens.add({ targets: line, alpha: 0, y: y - 16, delay: 720, duration: 150, onComplete: () => { line.destroy(); done?.(); } });
   }
 
-  /** A step's name for a moment, in the same place. onGo runs almost at once: the play does not wait for it. */
-  stepName(y, name, onGo, done) {
+  /** A step's name for a moment, in the same place. onGo runs almost at once (now: at once): the play does not wait for it. */
+  stepName(y, name, onGo, done, now = false) {
     const sc = this.scene, t = popText(sc, 0, 0, name, 36, TIER_COLOUR.good), line = this.strip(y, t.width, 66, [t]);
-    sc.tweens.add({ targets: t, scale: { from: 0.8, to: 1 }, delay: 140, duration: 140, ease: 'Back.easeOut', onComplete: () => onGo?.() });
+    sc.tweens.add({ targets: t, scale: { from: 0.8, to: 1 }, delay: now ? 0 : 140, duration: 140, ease: 'Back.easeOut', onComplete: () => { if (!now) onGo?.(); } });
+    if (now) onGo?.();
     sc.tweens.add({ targets: line, alpha: 0, y: y - 16, delay: 1000, duration: 180, onComplete: () => { line.destroy(); done?.(); } });
   }
 
