@@ -49,6 +49,10 @@ const order = [];
 for (const done of [() => { state.stats.pets = 1; }, () => { state.guide.fed = true; }, () => { state.skills.manners.level = 1; }, () => { state.skills.dig.level = 1; }, () => { state.stats.digs = 1; }]) { const h = guide.first(); order.push(h.id); assert.equal(nextSteps()[0].id, h.id); assert.ok(ready(h.way)); done(); }
 assert.deepEqual([order, guide.first(), state.guide.first], [NEXT.first, null, false]);
 assert.ok(!nextSteps().some((h) => NEXT.first.includes(h.id)));
+// too sleepy for lessons, cups and shifts: the nap first, and none of those before what she can still do
+replaceState(freshState()); state.clock.day = 4; state.guide.first = false; state.lara.needs.energy = 20; state.skills.manners.level = 3; state.stats.digs = 2;
+assert.deepEqual([nextSteps()[0].id, nextSteps()[0].way.at], ['sleepy', 'bed']);
+assert.ok(!nextSteps().slice(0, 2).some((h) => h.trains || h.go?.cup || h.go?.shift), JSON.stringify(nextSteps().map((h) => h.id)));
 // a quest leads to what it asks for, then back to whoever asked
 replaceState(freshState()); state.clock.day = 6; state.guide.first = false;
 Object.assign(friends.of('gojo'), { met: true, points: 5, questOn: true });

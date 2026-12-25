@@ -23,7 +23,7 @@ export function openJournal(start = null) {
       body.classList.add('journal');
       body.parentElement.classList.add('journal-book');
       body.parentElement.style.setProperty('--paper', `url("${new URL(url('ui/journal_paper'), document.baseURI).href}")`);  // absolute: CSS reads it from the stylesheet's folder
-      body.innerHTML = `<nav class="tabs">${JOURNAL.map((p) => `<button data-page="${p.id}">${p.icon}<span class="lbl"> ${p.label}</span>${BADGES[p.id]?.() ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>
+      body.innerHTML = `<nav class="tabs">${JOURNAL.map((p) => `<button data-page="${p.id}"><span>${p.icon}</span><small>${p.label}</small>${BADGES[p.id]?.() ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>
         <div class="page"></div>`;
       const show = () => {
         cleanup?.();

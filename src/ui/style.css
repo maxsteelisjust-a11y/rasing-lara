@@ -106,6 +106,9 @@ small{font-size:max(12px,.83em)}   /* never smaller than anybody can read, where
 #ring button:active{transform:scale(.92)}
 @keyframes ringIn{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
 
+/* every button gives a little under the finger (its own `scale`, so a button that already moves keeps its place) */
+button{transition:scale .12s}button:active:not(:disabled){scale:.95}
+
 /* ---- sheets ---- */
 .sheet-back{position:absolute;inset:0;background:#5a2a4a2a;opacity:0;transition:opacity .25s;z-index:20}
 .sheet-back.open{opacity:1}
@@ -154,7 +157,7 @@ small{font-size:max(12px,.83em)}   /* never smaller than anybody can read, where
 form.talk{display:flex;gap:8px;margin-bottom:6px}
 form.talk input{flex:1;min-width:0;border:2px solid var(--pink);border-radius:16px;padding:11px 14px;font-size:16px;background:#fffafd;color:inherit}
 form.talk .go{border:0;border-radius:16px;padding:0 18px;font-weight:700;background:var(--rose);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:7px}.chips .chip{border:0;border-radius:14px;padding:9px 12px;min-height:42px;font-size:13.5px;background:#fde3ee;color:inherit;box-shadow:var(--shadow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips+.hint{margin-top:12px}.chips .chip{border:0;border-radius:14px;padding:9px 12px;min-height:42px;font-size:13.5px;background:#fde3ee;color:inherit;box-shadow:var(--shadow)}
 /* While a minigame runs the top bar and dock step aside. */
 body.minigame #hud,body.minigame #dock{opacity:0;pointer-events:none;transition:opacity .25s}
 /* Map sheet room cards. */
@@ -162,6 +165,7 @@ body.minigame #hud,body.minigame #dock{opacity:0;pointer-events:none;transition:
 .item.room{padding:10px 4px;font:inherit;color:inherit}
 .item.room .big{font-size:30px}.item.room i{font-style:normal;font-size:12px;opacity:.75}
 .item.room.soon{opacity:.6}
+.lessons .item{justify-content:flex-start;gap:4px;min-height:96px}.lessons .item i{opacity:1;font-weight:700;color:#8a5a7d}.lessons .bar{align-self:stretch;height:8px;margin:2px 8px 0;border-radius:5px;background:#f6e3ec;overflow:hidden}.lessons .bar u{display:block;height:100%;border-radius:5px;background:#d9a5e8}
 
 /* Coins: the pill pops and the change floats up. */
 .coins.pop{animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
@@ -196,8 +200,8 @@ button.go:disabled{background:#eddbe5;color:#9c7d8f}
 .journal-book h2{display:flex;align-items:center;gap:8px}
 .journal-book h2 .cover{height:34px;filter:drop-shadow(0 2px 3px #9a3e6a33);transform:rotate(-4deg)}
 .journal .tabs{gap:3px}
-.journal .tabs button{flex:1 1 auto;padding:4px 5px;font-size:12px;white-space:nowrap}
-.journal .tabs button:not(.on) .lbl{display:none}   /* they fit a phone: only the open page shows its name */
+.journal .tabs button{position:relative;flex:1 1 auto;min-height:48px;padding:3px 1px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:17px;line-height:1.15;white-space:nowrap}
+.journal .tabs button small{font-size:12px;font-weight:700;letter-spacing:-.4px}   /* picture and word: all six fit a phone */
 .journal .tabs{position:sticky;top:0;z-index:5;background:var(--paper) 0 0/256px repeat,var(--cream);margin:0 -2px;padding:2px 2px 8px}
 .journal .grid{grid-template-columns:repeat(4,1fr)}
 .journal .item{min-height:78px}

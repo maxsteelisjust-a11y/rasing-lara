@@ -21,6 +21,13 @@ const THINGS = {
   item: (room) => of(Object.values(room.questItems.items)[0]),
 };
 
+/** Does Lara or a friend stand in front of the middle of it, where a finger would land? */
+export function hidden(room, box) {
+  if (!box) return false;
+  const x = (box.x0 + box.x1) / 2, y = (box.y0 + box.y1) / 2, on = (b) => b && x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1;
+  return on(THINGS.lara(room)) || Object.values(room.visitors?.list || {}).some((v) => on(of(v.img)));
+}
+
 export function thingBox(room, at) {
   if (!at) return null;
   const [kind, id] = at.split(/:(.*)/);

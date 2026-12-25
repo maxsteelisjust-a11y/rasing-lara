@@ -58,7 +58,7 @@ export function initGuide() {
   el.querySelector('.fab').addEventListener('click', () => { if (openTill) close(); else open(GUIDE.tapMs); });
   el.querySelector('.line').addEventListener('click', (e) => { if (e.target.closest('.way')) close(); });
   document.addEventListener('pointerdown', (e) => { touched = now(); idle = false; if (openTill && !el.contains(e.target)) close(); }, true);
-  new MutationObserver(() => el.classList.toggle('away', aside())).observe(document.getElementById('app'), { childList: true });   // a page opens: gone at once
+  new MutationObserver(() => el.classList.toggle('away', aside() || !!document.querySelector('.sheet'))).observe(document.getElementById('app'), { childList: true });   // a page opens: gone at once
   const anew = () => { thought = 0; };
   for (const e of ['quest:accepted', 'quest:done', 'meeting:done', 'clock:newDay', 'friend:heart', 'train:done', 'shift:paid', 'lara:eat', 'lara:petted']) bus.on(e, anew);
   bus.on('place:changed', () => { since = now(); thought = 0; if (openTill) close(); });

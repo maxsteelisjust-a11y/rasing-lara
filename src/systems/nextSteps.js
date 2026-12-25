@@ -7,6 +7,7 @@ import { NEXT } from '../data/nextSteps.js';
 import { VISITORS } from '../data/visitors.js';
 import { holds } from './when.js';
 import { circusStory } from './circusStory.js';
+import { cups } from './cups.js';
 import { friends } from './friends.js';
 import { jobHours } from './jobHours.js';
 import { presentJob } from './presentJob.js';
@@ -29,7 +30,9 @@ function quests() {
 
 /** Everything that could be said, each with its way (systems/wayTo.js) and, when it is no use going now, `when`: "in 2 hours". */
 const hints = (list) => list.map((s) => { const way = wayTo(s.go); return { id: s.id, icon: s.icon, short: words(s.short), text: words(s.text), go: s.go, now: s.now, waits: s.waits, trains: s.trains || s.go?.train, way, when: way?.from ? jobHours.wait(way.from) : '' }; });
-const rank = (h) => (h.waits ? 5 : !ready(h.way) && h.go && !h.way?.open ? 4 : (h.now ? 0 : 2) + (h.way?.open || h.way?.to === state.place ? 0 : 1));
+/** What a sleepy Lara can't do: a lesson, a cup, a shift. */
+const weary = (h) => cups.tired() && !!(h.trains || h.go?.cup || h.go?.shift);
+const rank = (h) => (h.waits ? 5 : weary(h) ? 4 : !ready(h.way) && h.go && !h.way?.open ? 4 : (h.now ? 0 : 2) + (h.way?.open || h.way?.to === state.place ? 0 : 1));
 
 /** What a hint is called in state.guide.lead (some things for today have the name of a step). */
 const key = (h) => (h.today ? `today:${h.id}` : h.id);
@@ -65,11 +68,11 @@ function steps() {
   const start = early() ? list.filter((h) => NEXT.first.includes(h.id)) : [], rest = list.filter((h) => !start.includes(h));
   return [...start, ...rest.sort((a, b) => rank(a) - rank(b))].filter((h, i, l) => !h.trains || l.findIndex((x) => x.trains === h.trains) === i);
 }
-/** Something for today, once the first days are over. */
-const ideas = () => (state.clock.day >= NEXT.ideasFrom ? hints(todayIdeas()).map((h) => ({ ...h, today: true })) : []);
+/** Something for today, once the first days are over, or as soon as everything else has to wait. */
+const ideas = () => (state.clock.day >= NEXT.ideasFrom || steps().every((s) => s.waits) ? hints(todayIdeas()).map((h) => ({ ...h, today: true })) : []);
 
 /** Nothing left to do today? Only things that wait for another day are on the list. */
-export const doneForToday = () => nextSteps().every((s) => s.waits);
+export const doneForToday = () => (state.clock.day >= NEXT.ideasFrom ? nextSteps() : steps()).every((s) => s.waits);
 
 /** The hints to show now, first things first: [{ id, icon, short, text, go, way, when }]. One place is kept for something she can do today; what has to wait for an hour stands behind it. */
 export function nextSteps() {

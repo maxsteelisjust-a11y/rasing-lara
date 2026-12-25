@@ -7,6 +7,7 @@
 .act .mid b{font-size:15.5px;color:#7c1f43}.act small{font-size:12px;font-weight:700;opacity:.8}.act .st{opacity:1;color:#a3630c}
 .act .lv{display:flex;gap:7px;margin-top:7px}
 .act .lv button{flex:1;min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;border-radius:14px;background:#a52c4f;color:#fff3d6;box-shadow:0 3px 0 #6e1830;padding:5px 2px}
+.act .lv [data-puppets]{min-height:46px}
 .act .lv b{font-size:13px}.act .lv .s{font-size:15px;line-height:1.1;color:#ffd45e}.act .lv u{text-decoration:none;opacity:.3;color:#fff}.act .lv small{font-size:12px;opacity:.95}
 .act .lv .shut{background:#b9a3ae;box-shadow:0 3px 0 #8f7a86;color:#fff}
 .act.away .lv{opacity:.45}

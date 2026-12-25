@@ -3,7 +3,7 @@
 // It only lies over the picture (HTML, never takes a tap), under every page and message, and works only while something glows. Where a thing is: scenes/guideThings.js. Styles: guide.css.
 import { scenes } from '../core/scenes.js';
 import { nextExit } from '../systems/wayTo.js';
-import { thingBox } from '../scenes/guideThings.js';
+import { hidden, thingBox } from '../scenes/guideThings.js';
 import { GUIDE } from '../data/guide.js';
 import { screenBusy } from './toast.js';
 
@@ -16,8 +16,8 @@ const app = () => document.getElementById('app');
 const now = () => performance.now();
 const rect = (node) => { const b = node.getBoundingClientRect(), a = app().getBoundingClientRect(); return b.width ? { x0: b.left - a.left, x1: b.right - a.left, y0: b.top - a.top, y1: b.bottom - a.top } : null; };
 
-/** The button inside an open page or in the ring round Lara, or null. */
-const button = (pick) => (pick ? [...document.querySelectorAll(`:is(.sheet.open, #ring) ${pick}`)].find((b) => !b.disabled && b.getClientRects().length) || null : null);
+/** The button inside an open page or in the ring round Lara, or null. With several in `pick` (a tab, then a button on it) the first that is there. */
+const button = (pick) => [pick || []].flat().reduce((hit, one) => hit || [...document.querySelectorAll(`:is(.sheet.open, #ring) ${one}`)].find((b) => !b.disabled && b.getClientRects().length), null) || null;
 
 /** The thing on the screen right now, as a box in px, or null. */
 function spot({ way, stay }) {
@@ -29,6 +29,7 @@ function spot({ way, stay }) {
     const door = nextExit(room.place, way.to);
     at = door ? `exit:${door}` : 'dock:map';
   }
+  if (room.place === way.to && way.alt && hidden(room, thingBox(room, at))) at = way.alt;
   if (at?.startsWith('dock:')) { const b = document.querySelector(`#dock [data-act="${at.slice(5)}"]`); return b && rect(b); }
   const box = thingBox(room, at);
   if (!box) return null;
@@ -67,7 +68,7 @@ const run = () => { frame ||= requestAnimationFrame(draw); };
 
 /** A tap on the thing: the light goes out, and goes on in the page it opens. */
 function tapped(e) {
-  if (goal && lit?.contains(e.target)) { goal = null; return; }
+  if (goal && lit?.contains(e.target)) { const { pick } = goal.way; goal = Array.isArray(pick) && !lit.matches(pick.at(-1)) ? { ...goal, inside: true, till: now() + GUIDE.pickMs } : null; return; }
   if (!goal || !where || e.target.closest?.('button') && !e.target.closest('#dock')) return;
   const a = app().getBoundingClientRect(), x = e.clientX - a.left, y = e.clientY - a.top;
   if (x < where.x0 - NEAR || x > where.x1 + NEAR || y < where.y0 - NEAR || y > where.y1 + NEAR) return;

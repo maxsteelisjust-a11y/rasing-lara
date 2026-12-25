@@ -53,7 +53,7 @@ if (wanted('ways')) {
   });
   await bot.settle(); await bot.go('lounge'); await bot.settle();
   const friends = await g.ev(async () => Object.keys((await import('/src/data/visitors.js')).VISITORS));
-  const list = [['jump', { train: 'jump' }], ['pet', { care: 'pet' }], ['food', { care: 'food' }], ['drink', { care: 'drink' }], ['bath', { care: 'clean' }], ['toys', { care: 'play' }], ['bed', { bed: true }], ['bakery', { shift: 'bakery' }], ['noodles', { shift: 'noodle_bar' }],
+  const list = [['jump', { train: 'jump' }], ['pet', { care: 'pet' }], ['food', { care: 'food' }], ['drink', { care: 'drink' }], ['bath', { care: 'clean' }], ['toys', { care: 'play' }], ['bed', { nap: true }], ['bakery', { shift: 'bakery' }], ['noodles', { shift: 'noodle_bar' }],
     ['bow', { shop: 'bow' }], ['curio', { shop: 'curio' }], ['cup', { cup: 'manners' }], ['circus cup', { cup: 'circus' }], ['ticket', { ticket: true }], ['crack', { crack: true }], ['scent', { scent: true }], ['cookie', { buy: 'biscuit' }], ['puppets', { puppets: true }], ['cards', { cardCup: true }],
     ['reel', { to: 'glitch_studio', at: 'dock:reel' }], ['battle', { open: 'battle' }], ['binder', { open: 'cards' }], ['movie', { party: 'movie' }], ...friends.map((id) => [id, { friend: id }])];
   const how = {};

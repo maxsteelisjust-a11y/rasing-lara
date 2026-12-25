@@ -1,7 +1,7 @@
 // Where a hint leads (the `go` of data/nextSteps.js, of a quest, of a locked thing): wayTo(go) works out the place, the thing to tap there and what still stands in the way. ui/goThere.js takes Lara
 // there, ui/guidePaw.js makes the thing glow. Data and state only, so plain Node can test it (tools/test_guide.mjs).
 //   go = one of the keys of WAYS below with its value ({ train: 'manners' }, { friend: 'gojo' }, { meet: 'vox' }…), or { to: place, at: thing }.
-//   way = { to, at, pick, open, from, who, shut, key }: at = the thing (scenes/guideThings.js), pick = what to tap in the sheet it opens (a CSS selector), open = a page to open at once,
+//   way = { to, at, pick, open, from, who, shut, key }: at = the thing (scenes/guideThings.js), alt = the same thing on the dock, for when somebody sits in front of it, pick = what to tap in the sheet it opens (a CSS selector, or several, one after another), open = a page to open at once,
 //   from = minutes from today's midnight until which it is no use going (who = whom she would miss), shut = why the way in is closed, key = the `go` that opens it.
 import { state } from '../core/state.js';
 import { DAY } from '../core/clock.js';
@@ -33,12 +33,13 @@ const FAR = 3;   // so many doors are a walk, more are a job for the Map
 const JOBS = { bakery, noodle_bar: noodleBar };
 const now = () => state.clock.minutes;
 /** Not before this hour today; if today's time is over, tomorrow's ([from, to] in minutes). */
+const NEXT_CUP = '.cuprow:not(.locked):not(.won)';   // the cup to enter, on the Cups page
 const inHours = ([from, to]) => (now() < from ? from : now() < to ? 0 : from + DAY);
 const askedBy = (quest) => Object.keys(VISITORS).find((who) => VISITORS[who].quests?.some((q) => q.id === quest));
 
 const WAYS = {
   /** A lesson: the ring in the park, then the lesson in the list. */
-  train: (skill) => ({ to: 'park', at: 'ring', pick: `[data-skill="${skill}"]` }),
+  train: (skill) => ({ to: 'park', at: 'ring', alt: 'dock:train', pick: `[data-skill="${skill}"]` }),
   /** A friend, wherever they are; `in` = only there (their quest ends in a scene in that place). */
   friend(who, { in: place }) {
     const v = VISITORS[who];
@@ -73,6 +74,8 @@ const WAYS = {
     const why = job.blocked(), [from] = job.def.hours;
     return { to: place, at: 'dock:shift', from: !why || why === 'tired' || why === 'asleep' ? 0 : why === 'shut' ? inHours(job.def.hours) : from + DAY };
   },
+  /** This recipe on the stove. */
+  cook: (id) => ({ to: 'kitchen', at: 'stove', pick: `[data-cook="${id}"]` }),
   /** Something for a friend from the kitchen's Market. */
   buy: (food) => ({ to: 'kitchen', at: 'dock:market', pick: `[data-buy="${food}"]` }),
   crack() {
@@ -96,7 +99,7 @@ const WAYS = {
   /** The friend whose 6-heart quest is there to be asked for. */
   close() { const who = bigScenes.asker(); return who ? this.friend(who, {}) : null; },
   party: (id) => ({ to: GROUP_EVENTS[id].place, at: `mark:${id}`, from: inHours(GROUP_EVENTS[id].hours) }),
-  puppets() { const back = whereabouts.next(PUPPET_SHOWS.who, PUPPET_SHOWS.place); return { to: PUPPET_SHOWS.place, at: 'mark:puppets', from: puppetShows.away() ? back?.from : 0, who: VISITORS[PUPPET_SHOWS.who].name }; },
+  puppets: () => ({ to: PUPPET_SHOWS.place, at: 'mark:puppets', from: puppetShows.from(), who: VISITORS[PUPPET_SHOWS.who].name }),
   /** The Present Job at Christmas. */
   job() {
     const stage = presentJob.stage();
@@ -110,14 +113,16 @@ const WAYS = {
   },
   cardCup: () => (cardCup.waiting() ? { to: 'circus_stage', at: 'cards' } : null),
   /** The cups of a skill, or the circus cups. */
-  cup: (skill) => (skill === 'circus' ? { to: 'circus_stage', at: 'dock:circusCups' } : { to: 'park', at: 'dock:cups', pick: `.cuptabs [data-skill="${skill}"]` }),
+  cup: (skill) => (skill === 'circus' ? { to: 'circus_stage', at: 'dock:circusCups', pick: NEXT_CUP } : { to: 'park', at: 'dock:cups', pick: [`.cuptabs [data-skill="${skill}"]:not(.on)`, NEXT_CUP] }),
   shop(id) { return id === 'bow' && !bowShop.open() ? this.shift('bakery') : id === 'curio' && !curio.open() ? this.crack() : { to: 'town', at: `shop:${id}` }; },
   ticket: () => ({ to: 'circus_gate', at: 'resident:ticket_master' }),
   /** One of the good care day's jobs (data/careDays.js), or simply something to eat. */
   care: (job) => ({ food: { to: 'kitchen', at: 'stove', pick: '[data-cook]' }, drink: { to: 'kitchen', at: 'fridge', pick: '[data-give="water"]' }, clean: { to: 'bathroom', at: 'tub' },
     play: { to: HOME_ROOM, at: 'toy_basket' }, pet: { to: HOUSE.includes(state.place) ? state.place : HOME_ROOM, at: 'lara', pick: '[data-act="pet"]' } }[job]),
-  /** Her bed: a long sleep, for whatever comes tomorrow. */
-  bed: () => ({ to: HOME_ROOM, at: 'bed' }),
+  /** A long sleep, for whatever comes tomorrow. */
+  bed: () => ({ open: 'sleep' }),
+  /** Her bed, when she is sleepy. */
+  nap: () => ({ to: HOME_ROOM, at: 'bed' }),
   /** Her Journal, or something in it: 'picks' | 'battle' | 'cards'. */
   open: (page) => ({ open: page }),
 };

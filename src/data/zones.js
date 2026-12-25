@@ -107,7 +107,7 @@ export const ZONES = {
     stroll: true,
     finds: { flyer: [[130, 830], [468, 905], [285, 1235], [505, 1050]] },
     exits: {
-      bakery: { to: 'bakery', door: { x: 105, y: 617, w: 66, h: 200 }, spot: [130, 775], sign: [118, 700], label: '🥐 Bakery' },
+      bakery: { to: 'bakery', door: { x: 105, y: 617, w: 66, h: 200 }, spot: [130, 775], sign: [124, 700], label: '🥐 Bakery' },
       right: { to: 'park', door: { x: 668, y: 515, w: 84, h: 130 }, spot: [690, 790], sign: [650, 680], label: 'Park' },   // tap the moon arch or the sign
     },
   },

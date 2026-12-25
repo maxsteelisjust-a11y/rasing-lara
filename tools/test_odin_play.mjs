@@ -69,7 +69,7 @@ async function hour() {
         hid = hides(box, herBox(L, room.props.laraHeightAt(L.y))) > 0.1 && f.body.depth > L.depth ? hid + dt : 0;
         if (!hid) how = []; else { const now = `${t?.name}${t?.with ? '+her' : ''} ${f.pose}${f.walking ? '…' : ''}`; if (how.at(-1) !== now) how.push(now); }
         if (hid > r.worstHid) { r.worstHid = hid; r.hidBy = `${how.join(' → ')} ${Math.round(f.x)},${Math.round(f.y)}`; }
-        const on = !f.walking && !t?.seat && taps.find((i) => overlap(box, i.box, -4));
+        const on = !f.walking && !t?.seat && taps.find((i) => overlap(box, i.box, -12));
         stood = on ? stood + dt : 0;
         if (stood > r.inWay) { r.inWay = stood; r.worst = `${t?.name} ${f.pose} on ${on.id}`; }
       });

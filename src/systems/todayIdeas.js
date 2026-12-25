@@ -1,6 +1,7 @@
 // Something for today, for the What next? list (words: IDEAS in data/nextSteps.js): worked out from the save, so each one is true and can be done now. A different one leads every day.
 // Data and state only (tools/test_days.mjs).
 import { state } from '../core/state.js';
+import { DAY } from '../core/clock.js';
 import { liveIds } from '../core/content.js';
 import { IDEAS } from '../data/nextSteps.js';
 import { RECIPES } from '../data/recipes.js';
@@ -17,6 +18,7 @@ import { bloopers } from './bloopers.js';
 import { bowShop } from './bowShop.js';
 import { cardPages } from './cardPages.js';
 import { cups } from './cups.js';
+import { fridge } from './fridge.js';
 import { friends } from './friends.js';
 import { groupEvents } from './groupEvents.js';
 import { places } from './places.js';
@@ -29,14 +31,17 @@ import { whereabouts } from './whereabouts.js';
 
 const least = (list, by) => list.reduce((best, x) => (best === null || by(x) < by(best) ? x : best), null);
 
+/** What Daddy can cook: he knows it, and it is in the fridge or he can pay for it. */
+const cookable = () => liveIds(RECIPES).filter((r) => knows(r) && fridge.cost(fridge.missing(RECIPES[r].needs)) <= state.daddy.coins);
+
 /** One per IDEAS entry: the words its text needs, or null while there is nothing to say. */
 const about = {
   care() {
     const todo = CARE_DAYS.jobs.filter((j) => !careDays.today().includes(j.id)), [first] = todo;
     return careDays.over() || !first ? null : { n: careDays.good() + 1, of: CARE_DAYS.need, left: todo.map((j) => j.label.toLowerCase()).join(', '), job: first.id, short: `Good care day: ${first.label.toLowerCase()}` };
   },
-  recipe() { const id = liveIds(RECIPES).find((r) => knows(r) && !state.cooked[r]); return id ? { name: RECIPES[id].name } : null; },
-  stars() { const id = liveIds(RECIPES).find((r) => knows(r) && state.cooked[r] < 3); return id ? { name: RECIPES[id].name, n: state.cooked[id] } : null; },
+  recipe() { const id = cookable().find((r) => !state.cooked[r]); return id ? { id, name: RECIPES[id].name } : null; },
+  stars() { const id = cookable().find((r) => state.cooked[r] < 3); return id ? { id, name: RECIPES[id].name, n: state.cooked[id] } : null; },
   heart() {
     const near = Object.keys(state.friends).filter((id) => whereabouts.about(id) && friends.hearts(id) < 10 && friends.toNext(id) >= 0.5 && friends.of(id).talkDay !== state.clock.day);
     const id = least(near, (x) => -friends.toNext(x));
@@ -62,7 +67,7 @@ const about = {
     return it ? { name: it.name, price: it.price, more: state.daddy.coins >= it.price ? '' : IDEAS.short(it.price - state.daddy.coins) } : null;
   },
   party() { const id = liveIds(GROUP_EVENTS).find((x) => groupEvents.of(x).count && groupEvents.ready(x)); return id ? { id, name: GROUP_EVENTS[id].name, icon: GROUP_EVENTS[id].icon } : null; },
-  puppet() { return puppetShows.today() ? { when: puppetShows.away() || '' } : null; },
+  puppet() { return puppetShows.today() && puppetShows.from() < DAY ? { when: puppetShows.away() || '' } : null; },
   trick() {
     const id = tricks.offers().find((x) => whereabouts.about(x));
     return id ? { id, name: VISITORS[id].name, where: whereabouts.brief(id) } : null;

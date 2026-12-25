@@ -36,7 +36,7 @@ export const sleepAway = (words, pass) => new Promise((done) => scenes.goThen(HO
   const up = setInterval(() => { if (state.lara.activity !== 'awake' || document.getElementById('nightfall')) return; clearInterval(up); done(); }, WAKE_MS);
 })));
 
-async function ask() {
+export async function askSleep() {
   const no = notNow();
   if (no) { toast(no, 2400); return; }
   const napping = morning.canNap();
@@ -61,6 +61,6 @@ function tip() {
 }
 
 export function initLongSleep() {
-  bus.on('bed:hold', ask);
+  bus.on('bed:hold', askSleep);
   setInterval(tip, CHECK_MS);
 }

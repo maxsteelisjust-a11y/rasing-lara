@@ -158,7 +158,7 @@ async function talkRun() {
   await g.page.locator('.dialogue:not(.out) .bubble').click({ timeout: 1500 }).catch(() => {});
   // an act: his word, then the show; walking off leaves without a last word
   await until(g, 'it is over', () => !document.querySelector('.dialogue'));
-  await at(g, 22, 17 * 60); await g.sleep(800); await g.ev(async () => (await import('/src/ui/acts.js')).openActs()); await g.page.locator('[data-act]').first().click({ timeout: 4000 });
+  await at(g, 22, 19 * 60 + 30); await g.sleep(800); await g.ev(async () => (await import('/src/ui/acts.js')).openActs()); await g.page.locator('.sheet.open .act [data-act]').first().click({ timeout: 4000 });
   await until(g, 'the act begins', () => document.body.classList.contains('minigame')); await shot(g, 'act');
   return [g.errors, 'talks, ticket and an act'];
 }

@@ -21,7 +21,7 @@ const GLOW = [130, 250];  // a doorway's soft glow is never bigger than this, so
 const STEP_IN = 110;      // how far she walks into a room after coming in
 const HURRY_MS = 900;     // a tapped way out never takes longer than this: she is still trotting there when the next place comes
 
-const PILL = { h: 34, r: 17, line: 2, fine: 3 };   // fine: drawn this much bigger, so it stays sharp when the camera is close
+const PILL = { h: 40, r: 20, line: 2, fine: 3 }, LETTERS = 23;   // fine: drawn this much bigger, so it stays sharp when the camera is close
 /** One rounded label picture for all signs: only its middle stretches (a sign drawn anew every frame costs a slow phone a lot). */
 function pillPicture(sc) {
   if (sc.textures.exists('sign-pill')) return;
@@ -37,7 +37,7 @@ function pillPicture(sc) {
 /** The little rounded label of a sign, centred on 0,0 (also the stepping stones' sign, scenes/creek.js). `fit` resizes it for new words. */
 export function signPill(sc, label) {
   pillPicture(sc);
-  const t = sc.add.text(0, 0, label, { fontFamily: FONT, fontSize: '19px', fontStyle: 'bold', color: '#7a3b66' }).setOrigin(0.5), { r, h, line, fine } = PILL, side = (r + line) * fine;
+  const t = sc.add.text(0, 0, label, { fontFamily: FONT, fontSize: `${LETTERS}px`, fontStyle: 'bold', color: '#7a3b66' }).setOrigin(0.5), { r, h, line, fine } = PILL, side = (r + line) * fine;
   const bg = sc.add.nineslice(0, 0, 'sign-pill', undefined, side * 2 + 2, undefined, side, side).setScale(1 / fine);
   const fit = (words = label) => { t.setText(words); bg.setSize((t.width + 24 + line * 2) * fine, (h + line * 2) * fine); };
   fit();
@@ -106,7 +106,7 @@ export class RoomExits {
       sc.tweens.add({ targets: arrow, x: arrow.x + side * 9, alpha: { from: 1, to: 0.35 }, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       parts.push(arrow);
     }
-    const sign = sc.add.container(at.x, at.y, parts).setDepth(2600).setAlpha(0.9).setSize(t.width + 24, 34);
+    const sign = sc.add.container(at.x, at.y, parts).setDepth(2600).setAlpha(0.9).setSize(t.width + 24, PILL.h);
     sign.setData('glow', glow);
     const go = () => this.walkOut(name);
     sign.setSize(Math.max(t.width + 24, EXITS.tap[0]), EXITS.tap[1]).setInteractive().setData('tap', go).setData('exit', true);
@@ -183,8 +183,8 @@ export class RoomExits {
   /** Every frame: signs bob a little, edge labels stay inside the visible edge and low ones above the dock (never cut off, also while Lara is far away), glow brighter when Lara is near, step aside for her speech bubble and for whoever plays a scene behind one. */
   decorate() {
     const sc = this.room, L = sc.lara, cam = sc.cam, half = cam.half(), bob = SAFE.bob * (0.5 - 0.5 * Math.cos(sc.time.now / 445));
-    const lowest = cam.cy + cam.halfH() - (SAFE.bottomPx * cam.k()) / cam.zoom - 21;
-    const cast = Object.values(sc.meetings?.actors || {}).filter((a) => a.active && a.displayHeight);
+    const lowest = cam.cy + cam.halfH() - (SAFE.bottomPx * cam.k()) / cam.zoom - PILL.h / 2 - 4;
+    const cast = [...Object.values(sc.meetings?.actors || {}), ...Object.values(sc.visitors?.list || {}).map((v) => v.img)].filter((a) => a?.active && a.displayHeight);
     for (const s of this.signs) {
       const sign = s.sign;
       if (!sign.visible) continue;

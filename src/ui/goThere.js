@@ -15,13 +15,13 @@ import { card } from './ask.js';
 import { openPicks } from './cardPick.js';
 import { showTab } from './cardsPage.js';
 import { openJournal } from './journal.js';
-import { notNow, sleepAway } from './longSleep.js';
+import { askSleep, notNow, sleepAway } from './longSleep.js';
 import { initPaw, paw } from './guidePaw.js';
 import { closeSheet } from './sheet.js';
 import { toast } from './toast.js';
 
 const cards = (tab) => () => { showTab(tab); openJournal('cards'); };
-const PAGES = { picks: openPicks, battle: cards('battle'), cards: cards('binder') };
+const PAGES = { picks: openPicks, battle: cards('battle'), cards: cards('binder'), sleep: askSleep };
 const SHUT_MS = 3200;
 const named = (id) => `${ROOMS[id].icon || '🏠'} ${ROOMS[id].name}`;
 

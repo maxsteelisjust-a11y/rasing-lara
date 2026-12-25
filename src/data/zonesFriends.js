@@ -97,7 +97,7 @@ export const FRIEND_ZONES = {
     ],
     entries: { park: { start: [96, 868], to: [230, 980] } },
     note: { at: [412, 392], small: true },   // on the wall over the chair
-    exits: { out: { to: 'park', door: { x: 62, y: 640, w: 100, h: 250 }, spot: [84, 862], sign: [100, 590], label: '⌂ Park' } },
+    exits: { out: { to: 'park', door: { x: 62, y: 640, w: 100, h: 250 }, spot: [84, 862], sign: [106, 590], label: '⌂ Park' } },
   },
 
   // ---- The Grinch's mountain (docs/REFINE_PLAN.md step 1b): a snowy ledge and his den behind the round door. Reached from the Map (data/meetings.js HOMES) once "One guest" is asked for.

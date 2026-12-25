@@ -10,9 +10,11 @@ export const skills = {
   level(id) { return this.of(id).level; },
   /** The top level she can reach now: the tier top, lifted by each Cup won (systems/cups.js), or by scents followed (systems/scents.js). */
   cap(id) { return SKILLS[id]?.trails ? trailCap(id, state.scents.n) : skillCap(state.cups[id]); },
+  /** Is that the very top? */
+  top(id) { return this.cap(id) >= TIERS.at(-1); },
   /** At the cap: what lifts it. */
   capText(id) {
-    if (this.cap(id) >= TIERS.at(-1)) return 'the very top ⭐';
+    if (this.top(id)) return 'the very top ⭐';
     if (!SKILLS[id].trails) return 'win the Cup 🏆';
     const left = SKILLS[id].trails.find((t) => t > state.scents.n) - state.scents.n;
     return `follow ${left} more scent${left === 1 ? '' : 's'} 👃`;

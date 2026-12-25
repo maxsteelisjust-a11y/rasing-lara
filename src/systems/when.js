@@ -20,6 +20,7 @@ import { scents } from './scents.js';
 
 const is = {
   day: (d) => state.clock.day >= d,
+  sleepy: (yes) => cups.tired() === yes,
   before: (d) => state.clock.day < d,
   skill: (gate) => skills.meets(gate),
   due: (id) => { const t = MEETINGS[id].trigger; return state.clock.day >= (t.day || 0) && (state.stats.digs || 0) >= (t.digs || 0) && (!t.trained || skills.trained()) && (!t.season || seasons.active(t.season)) && !(t.offSeason && seasons.active(t.offSeason)); },

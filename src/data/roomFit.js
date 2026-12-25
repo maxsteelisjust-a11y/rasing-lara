@@ -16,9 +16,9 @@ export const EXITS = { near: 170, inset: 6, tap: [118, 112], pulse: [0.9, 1.25],
 // (tap areas included), and stay clear of the top bar and the dock when Lara stands beside it.
 //   inset = room units kept free at each screen edge. gap = least room units between two tappable things.
 //   topPx / bottomPx = CSS px at the top / bottom of the phone that the bar / dock cover (bar ends at 62, dock starts 72 px above the bottom, plus a margin).
-//   phones = the two test sizes (CSS px). signChar = about how wide one sign letter is (room units; real text width is only known in the browser).
+//   phones = the two test sizes (CSS px). signChar = about how wide one sign letter is (room units; real text width is only known in the browser), signHalf = half a sign's height.
 //   bob = how far a sign floats up and down. padTop = room units of free air above a prop's top that Lara's head may need (not used for signs).
-export const SAFE = { inset: 8, gap: 4, topPx: 70, bottomPx: 84, phones: [[360, 820], [412, 880]], signChar: 11.5, bob: 6 };
+export const SAFE = { inset: 8, gap: 4, topPx: 70, bottomPx: 84, phones: [[360, 820], [412, 880]], signChar: 13.5, signHalf: 20, bob: 6 };
 
 // NOTE: the paper on the door while everybody who lives there is out (scenes/doorNote.js), room units; small = only when they are back, a tap says the rest.
 export const NOTE = { w: 196, h: 104, small: { w: 168, h: 44 } };

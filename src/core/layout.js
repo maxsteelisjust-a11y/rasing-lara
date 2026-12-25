@@ -93,14 +93,14 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
     const w = label.length * SAFE.signChar + 24, tw = Math.max(w, EXITS.tap[0]);
     const at = ex.sign ? { x: ex.sign[0], y: ex.sign[1] } : ex.door ? { x: ex.door.x, y: ex.door.y + ex.door.h * 0.18 } : { x: side < 0 ? f.left + 34 : f.right - 34, y: f.top + (f.bottom - f.top) * 0.42 };
     out.push({ kind: 'exit', id: name, side, at, w, box: { x0: at.x - tw / 2, x1: at.x + tw / 2, y0: at.y - EXITS.tap[1] / 2 - SAFE.bob, y1: at.y + EXITS.tap[1] / 2 }, tap: true, label,
-      shown: { x0: at.x - (w + (side ? 56 : 0)) / 2, x1: at.x + (w + (side ? 56 : 0)) / 2, y0: at.y - 17 - SAFE.bob, y1: at.y + 17 } });
+      shown: { x0: at.x - (w + (side ? 56 : 0)) / 2, x1: at.x + (w + (side ? 56 : 0)) / 2, y0: at.y - SAFE.signHalf - SAFE.bob, y1: at.y + SAFE.signHalf } });
     if (ex.door) { const d = ex.door; out.push({ kind: 'door', id: name, box: { x0: d.x - d.w / 2 - DOOR_PAD, x1: d.x + d.w / 2 + DOOR_PAD, y0: d.y - d.h / 2 - DOOR_PAD / 2, y1: d.y + d.h / 2 + DOOR_PAD / 2 }, tap: true }); }
   }
   for (const [id, s] of Object.entries(room.shops || {})) out.push({ kind: 'shop', id, box: { x0: s.x - s.w / 2, x1: s.x + s.w / 2, y0: s.y - s.h / 2, y1: s.y + s.h / 2 }, tap: true });
   if (room.lantern) { const l = room.lantern; out.push({ kind: 'shop', id: 'noodle lantern', box: { x0: l.x - l.w / 2, x1: l.x + l.w / 2, y0: l.y - l.h / 2, y1: l.y + l.h / 2 }, tap: true }); }
   if (room.creek?.stones) {   // stepping stones and their sign: one thing to tap (scenes/creek.js)
     const { tap: t, sign } = room.creek.stones, w = SAFE.signChar * 9 + 24;
-    out.push({ kind: 'shop', id: 'stepping stones', tap: true, box: { x0: Math.min(t.x - t.w / 2, sign[0] - w / 2), x1: Math.max(t.x + t.w / 2, sign[0] + w / 2), y0: t.y - t.h / 2, y1: Math.max(t.y + t.h / 2, sign[1] + 17) } });
+    out.push({ kind: 'shop', id: 'stepping stones', tap: true, box: { x0: Math.min(t.x - t.w / 2, sign[0] - w / 2), x1: Math.max(t.x + t.w / 2, sign[0] + w / 2), y0: t.y - t.h / 2, y1: Math.max(t.y + t.h / 2, sign[1] + SAFE.signHalf) } });
   }
   const crack = dims(manifest, 'items/dig_crack');
   (room.digs || []).forEach(([x, y], i) => {

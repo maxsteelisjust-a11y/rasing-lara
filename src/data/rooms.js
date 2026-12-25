@@ -156,7 +156,7 @@ const HOUSE_ROOMS = {
     ],
     exits: {
       left:  { to: 'lounge', sign: [70, 1200], label: 'Lounge', ask: [90, 1150] },
-      right: { to: 'bathroom', sign: [650, 1200], label: 'Bathroom' },
+      right: { to: 'bathroom', sign: [650, 1200], label: 'Bath' },
     },
   },
 

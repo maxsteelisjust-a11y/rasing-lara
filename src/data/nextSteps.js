@@ -8,9 +8,9 @@
 // party: get-together id (data/groupEvents.js: enough friends are close), partied (it has been held). job: how far the Present Job is (systems/presentJob.js stage); a text may say {job} = who is still to be visited.
 // NEXT.welcome = the first hello of a new game: toasts one after another, and note = the diary line that stays.
 // story: the circus's own story has something to go to (true / false); {circus} = where and what (the hint of that part, data/circusStory.js).
-// due: meeting id (data/meetings.js) whose day, digs and lesson have come. scent (a trail of paw prints is waiting: true / false; {scent} = where), trails (scents followed: data/scents.js). hiring (the bakery), show (she may enter a Puppy Cup), acts (a circus act is open), curio (that shop is open).
+// sleepy: she has too little energy for a cup or a lesson (true / false). due: meeting id (data/meetings.js) whose day, digs and lesson have come. scent (a trail of paw prints is waiting: true / false; {scent} = where), trails (scents followed: data/scents.js). hiring (the bakery), show (she may enter a Puppy Cup), acts (a circus act is open), curio (that shop is open).
 // waits: true = nothing to do about it today: with only such steps on the page the day is done (the tip about the long sleep, ui/longSleep.js).
-// Text: {sit} {jump} {stars} = where she is now. From day NEXT.ideasFrom on one of the places goes to something for today.
+// Text: {sit} {jump} {stars} = where she is now. From day NEXT.ideasFrom on (before: once everything else has to wait) one of the places goes to something for today.
 // NEXT.quest = the words for a friend's quest. IDEAS.list = the things for today (systems/todayIdeas.js works out if one is true, and its words): { id, icon, short(words), go(words), text(words) }, in turn a different one first each day.
 import { span } from '../core/hours.js';
 import { OPEN as NOODLE_HOURS } from './noodleBar.js';
@@ -35,6 +35,7 @@ export const NEXT = {
     { id: 'job_turn', icon: '🎁', short: 'The Grinch is counting presents', go: { job: true }, now: true, text: 'The Grinch is counting the presents in the park. Look for the “!”.', when: { job: 'turn' }, done: { job: 'over' } },
     { id: 'job_home', icon: '🎁', short: 'The presents are going home', go: { job: true }, now: true, text: 'The presents are going home. Take Lara to the lounge.', when: { job: 'home' }, done: { job: 'over' } },
     { id: 'circus', icon: '🎪', short: 'Something is on at the circus', go: { story: true }, now: true, text: '{circus}', when: { story: true }, done: { story: false } },
+    { id: 'sleepy', icon: '💤', short: 'She is sleepy: time for a nap', go: { nap: true }, now: true, text: 'She is too sleepy for lessons, cups and shifts. Tap her bed: a nap helps.', when: { sleepy: true }, done: { sleepy: false } },
     { id: 'pet', icon: '💗', short: 'Stroke Lara', text: 'Stroke Lara with your finger. She loves that.', go: { care: 'pet' }, done: { pets: 1 } },
     { id: 'eat', icon: '🍳', short: 'Cook something for Lara', text: 'Lara would love something to eat. Tap the stove in the kitchen.', go: { care: 'food' }, done: { fed: true } },
     { id: 'sit', icon: '🐾', short: 'Teach her Sit', text: 'Teach her Sit: tap the training ring in the park.', go: { train: 'manners' }, done: { skill: { skill: 'manners', level: 1 } } },
@@ -79,7 +80,7 @@ export const IDEAS = {
     { id: 'heart', icon: '💞', short: (w) => `Say hello to ${w.name}`, go: (w) => ({ friend: w.id }), text: (w) => `${w.name} is close to ${w.n} hearts. Say hello: ${w.where}.` },
     { id: 'show', icon: '🏆', short: (w) => `Ready for the ${w.cup}`, go: (w) => ({ cup: w.id }), text: (w) => `She is ready for the ${w.cup} (${w.skill}). Tap Cups in the park.` },
     { id: 'battle', icon: '⚔️', short: (w) => `Battle ${w.name}`, go: () => ({ open: 'battle' }), text: (w) => `Next card battle: ${w.name}, ${w.step}. Journal, Cards, Battle.` },
-    { id: 'recipe', icon: '🍳', short: (w) => `Cook ${w.name}`, go: () => ({ care: 'food' }), text: (w) => `She hasn’t tasted ${w.name} yet. The kitchen stove is waiting.` },
+    { id: 'recipe', icon: '🍳', short: (w) => `Cook ${w.name}`, go: (w) => ({ cook: w.id }), text: (w) => `She hasn’t tasted ${w.name} yet. The kitchen stove is waiting.` },
     { id: 'party', icon: '🍿', short: (w) => `${w.name} again?`, go: (w) => ({ party: w.id }), text: (w) => `${w.name} can be held again. Her friends would love that.` },
     { id: 'shop', icon: '🎀', short: (w) => `Bow Shop: ${w.name}`, go: () => ({ shop: 'bow' }), text: (w) => `In the Bow Shop today: ${w.name}, ${w.price} 🪙.${w.more}` },
     { id: 'scent', icon: '👃', short: () => 'Paw prints to follow!', go: () => ({ scent: true }), text: (w) => `Paw prints to follow today: ${w.where}. Something is at the end of them.` },
@@ -89,6 +90,6 @@ export const IDEAS = {
     { id: 'reel', icon: '🎞️', short: () => 'A blooper to print', go: () => ({ to: 'glitch_studio', at: 'dock:reel' }), text: () => 'SMG4 has a new blooper to print in the Edit Bay.' },
     { id: 'page', icon: '🃏', short: (w) => `Fill the page “${w.name}”`, go: () => ({ open: 'cards' }), text: (w) => `${w.n} card${w.n === 1 ? '' : 's'} to go and the page “${w.name}” in the binder is full.` },
     { id: 'ticket', icon: '🎫', short: () => 'Lara’s ticket wants a punch', go: () => ({ ticket: true }), text: (w) => `Lara’s circus ticket: ${w.n} of ${w.of}. The Ticket Master punches it at the Tent Gate, once a day.` },
-    { id: 'stars', icon: '🌟', short: (w) => `Cook ${w.name} again?`, go: () => ({ care: 'food' }), text: (w) => `${w.name}: ${w.n} of 3 stars so far. Cook it again?` },
+    { id: 'stars', icon: '🌟', short: (w) => `Cook ${w.name} again?`, go: (w) => ({ cook: w.id }), text: (w) => `${w.name}: ${w.n} of 3 stars so far. Cook it again?` },
   ],
 };

@@ -2,6 +2,7 @@
 // Data and state only, so plain Node can test it (tools/test_puppets.mjs). Saved in state.puppets ({ day: the last show's game day, count: shows seen }).
 import { state } from '../core/state.js';
 import { isOn } from '../core/content.js';
+import { DAY } from '../core/clock.js';
 import { PUPPET_SHOWS as P } from '../data/puppetShows.js';
 import { VISITORS } from '../data/visitors.js';
 import { ECONOMY } from '../data/economy.js';
@@ -18,7 +19,9 @@ export const puppetShows = {
   /** The quest that opens it, for the lock text. */
   quest: () => VISITORS[P.who].quests.find((q) => q.id === P.after),
   /** Nobody is in two places: he plays while he is on the Stage. Returns the hour he is back there, or null. */
-  away() { const back = whereabouts.next(P.who, P.place); return !back || back.from > state.clock.minutes ? whereabouts.time(back?.from ?? 0) : null; },
+  away() { const from = this.from(); return from ? whereabouts.time(from) : null; },
+  /** The same in minutes from today's midnight (over 1440 = tomorrow), 0 = he is there now. */
+  from() { const back = whereabouts.next(P.who, P.place); return !back ? DAY : back.from > state.clock.minutes ? back.from : 0; },
   seen: () => state.puppets.day === state.clock.day,
   /** Today's story (null once it has been played, or while there is none). */
   today() { const list = live(); return this.open() && !this.seen() && list.length ? list[state.puppets.count % list.length] : null; },

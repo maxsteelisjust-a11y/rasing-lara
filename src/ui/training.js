@@ -23,11 +23,13 @@ export function initTraining() {
   bus.on('skill:up', ({ id, level }) => { if (!lesson) news(`🎉 Lara reached ${SKILLS[id].short} ${level}!`); });
 }
 
+/** How far she is to the next level, 0 to 100 (100 = something else has to come first, e.g. a cup). */
+const filled = (id) => { const need = skills.need(id); return need ? Math.round((skills.of(id).xp / need) * 100) : 100; };
+
 /** Level + XP bar for every skill (bar-row style). */
 export function skillRows() {
   return `<div class="bars">${Object.entries(SKILLS).map(([id, d]) => {
-    const lv = skills.level(id), need = skills.need(id), xp = skills.of(id).xp;
-    const fill = need ? Math.round((xp / need) * 100) : 100;
+    const lv = skills.level(id), fill = filled(id);
     const note = lv ? `Lv ${lv}` : 'new';
     return `<div class="bar-row"><span>${d.icon}</span><b>${d.short}</b><i><u style="width:${fill}%;background:#d9a5e8"></u></i><small>${note}</small></div>`;
   }).join('')}</div>`;
@@ -38,12 +40,12 @@ export function openTraining() {
   openSheet({
     id: 'training', title: '🏅 Training', compact: true,
     build(body, close) {
-      body.innerHTML = `${help.first('training') ? '<p class="hint">Pick a lesson. Stars give bonus XP. A lesson stops at the top of its tier until Lara wins that skill’s Cup 🏆 (Track: until she has followed scents 👃)</p>' : ''}
-        <div class="grid rooms">${Object.entries(SKILLS).map(([id, d]) => {
-          const lv = skills.level(id);
-          const sub = skills.atCap(id) ? `Lv ${lv} · ${skills.capText(id)}` : lv ? `Lv ${lv} · ${skills.of(id).xp}/${skills.need(id)} XP` : 'New lesson';
-          return `<button class="item room" data-skill="${id}"><span class="big">${d.icon}</span><small>${d.name}</small><i>${sub}</i></button>`;
-        }).join('')}</div>`;
+      const waits = Object.keys(SKILLS).filter((id) => skills.atCap(id) && !skills.top(id)), sign = (id) => (SKILLS[id].trails ? '👃' : '🏆');
+      body.innerHTML = `${waits.length ? `<p class="hint">To go on: ${[...new Set(waits.map((id) => skills.capText(id)))].join(' · ')}</p>` : ''}<div class="grid rooms lessons">${Object.entries(SKILLS).map(([id, d]) => {
+        const lv = skills.level(id);
+        return `<button class="item room" data-skill="${id}"><span class="big">${d.icon}</span><small>${d.name}</small>
+          <span class="bar"><u style="width:${filled(id)}%"></u></span><i>${lv ? `Level ${lv}` : 'New!'}${waits.includes(id) ? ` ${sign(id)}` : ''}</i></button>`;
+      }).join('')}</div>`;
       body.querySelector('.grid').addEventListener('click', (e) => {
         const b = e.target.closest('button[data-skill]'); if (!b) return;
         close();
