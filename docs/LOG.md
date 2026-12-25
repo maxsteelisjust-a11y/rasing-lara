@@ -48,6 +48,11 @@ Decided: more hearts were not needed (they were full by day 18; what was missing
 Found: test_duel failed now and then because a tricky opponent slips one time in ten since P3; the test plays without the slip.
 Open (the rest of P5, in this order): 3 needs a third slower and never in scenes, one sweet ask · 4 variety in cooking, bath, brushing · 5 list of rewards, big and small · 6 done, checked up to day 40 · then tests at both sizes, old saves on day 12 and 25, three first days by taps, then C0b.
 
+## 2026-12-26 · Claude (director chat) · One new pose for Lara, staged
+Did: Lara holding back from a biscuit (made with Gemini, approved by the owner) waits in `assets/incoming/lara_hold_back/`, only for Vox's biscuit scene; step P6 on the board. The game itself is unchanged.
+Tested: cut out and compared with `idle` and `look` at game size.
+Art needed: none
+
 ## 2026-12-25 · Claude · P4: quests and heart scenes with something to do
 Did (docs/QUEST_TWISTS.md): **ten quests have their own little scene.** Gojo points at the wrong mound (twice) and Lara’s nose knows better · the staring match with Mahito’s pumpkin · Vox’s thirty seconds without looking at the biscuit · SMG4’s X, his two Garys and the parking space · breathing in and out with Pomni, and the way out that ends at the same tree · Jax and the bone on a string · the Grinch’s bell, fetched on tiptoe while he snores · his shiny thing, and Max sitting on it. **Fifteen heart scenes have one small thing for the fingers** (hold her close, run after Gojo, give Mahito her paw, put out the lights, don’t tap while Pierrot is searching for words, hat or bowl, pull up the quilt…); Vox’s duet had its howling already. All words went in exactly as written, no line had to stay out.
 **None of it can be lost:** whoever does it wrong hears something nice, after eight seconds without a touch the line nods, and it goes on. **▶ Again** on the friend’s page plays a finished one of these ten once more, for fun only.
