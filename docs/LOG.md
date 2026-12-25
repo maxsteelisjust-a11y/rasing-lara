@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) + Astra · Closer to the originals
+Did: Astra read all friends' lines (docs/LINE_REVIEW_ASTRA.md). Checked against the game and decided in PLAYTEST_1 5c. VOICES.md: "Closer to the originals", and seven of the ten talks written again. No game code changed.
+
 ## 2026-12-25 · Claude (director chat) · The blurred line and talks
 Did: the cause of the blurred line is found (the fur patch under her collars and the collars' straight cut), PLAYTEST_1 1a is rewritten, with the owner's screenshot in `docs/playtest/`. New standard for lines: quick ones stay short, **talks** have substance; ten finished talks in VOICES.md, PLAYTEST_1 section 5. The 12 word limit of the content checker counts for quick lines only from now on. No game code changed.
 

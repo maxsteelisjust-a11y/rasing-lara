@@ -43,14 +43,33 @@ A talk is a small, real conversation. Afterwards Daddy knows something about thi
 - They don't get soft for good. The last bubble is often them putting the mask back on.
 - The hard lines above count here too. Sad is allowed, hopeless is not. No names of friends she may not have met.
 
+**Closer to the originals (owner, 25 Dec 2026).** They keep the tone of their own show or game, also when that is uncomfortable, and stay sharp for longer: real warmth from about 6 hearts, and then in their own way.
+- **Everybody likes Lara for a different, often selfish reason.** Gojo: she has talent, and he found it. Mahito: she is fascinating. Vox: she is good for ratings, then he needs her to be watching. Jax: she is fun, and she doesn't ask. Pierrot: she is everything. Pomni: she is the one thing here that is simply true. SMG4: she is the best thing that never follows the script. The Grinch: she is quiet and doesn't sing. The Jester: she listens like a full house. The Ticket Master: she is worth a rule of her own.
+- **One defence each.** "Does something kind, gets embarrassed, denies it, tell nobody" belongs to **Jax** alone. The Grinch complains. Gojo turns it into a lecture about himself. Vox turns it into business, or glitches. Mahito asks a worse question. SMG4 looks at the disaster instead. Pomni says it straight and is startled. The Jester changes the subject by taking charge. The Ticket Master finds a rule for it.
+- **Mahito** is not evil and not empty: delighted, curious like a child, without any idea why that was not nice. He never tries to be good, never thinks things are broken. He wants to see what happens.
+- **Vox** is a boss, not a presenter: contracts, shares, control, 1950s charm. Anything with *radio* and the picture breaks up.
+- **Pomni** is not helpless: dry, observant, sometimes cross, funny about how bad it is. She still wants OUT. No "nobody ever stays with me", that is Pierrot's.
+- **Jax** never reassures. No "soft ones", no "not a monster". You find out what he did, and draw your own conclusion.
+- **SMG4** lives in internet logic: the disaster is always bigger and stranger than Mario eating something.
+- **Gojo** hides loneliness completely until his 8 heart scene. He is cleverer than he looks and enjoys that you forget it.
+- **The Grinch** really hates noise, cheer and joining in. It is not all a sad story. Max is never embarrassed about being happy.
+- **Test:** take away the picture, the name and the pet name. Is it still clear who is talking?
+
 **Written and ready to use** (H = from how many hearts; [mood] as always; Pierrot: *mime* and his few words)
 
-**Gojo, H1: What the blindfold is for**
-- "Everyone thinks the blindfold's for style. It is. But I also see everything, kiddo. Every leaf, every ant, the crumb on your nose. All day long."
-- "Imagine a room where everybody talks at once and nobody ever goes home. With this on it's only a lot. Not too much."
-- Lara: "Is it quiet now?"
-- "With you? Yeah. You're one small, warm, very simple dot. Best thing I've looked at all week."
-- "That was a compliment. The simple part too."
+**Gojo, H4: What the blindfold is for**
+- "Everybody asks about the blindfold. Style, obviously. But try this, kiddo. Shut your eyes. Hear the ducks? The guy chewing gum three streets away? No? I can see his filling."
+- "I see all of it. Every leaf, every crumb, all day, like a room where everyone talks at once. This turns it down from way too much to just a lot."
+- Lara: "Is it fun?"
+- "It's hilarious. I know what everyone's getting for their birthday."
+- "Lesson's over. What was behind you the whole time? …A goose. See, that's why you train."
+
+**Mahito, H4: Leaning**
+- "Do you love your Daddy, little one, or does your soul just lean that way, like a plant at a window? I'm not being mean. I'd ask a human, but they cry, and then everything's wet."
+- "I tried it myself. I leaned on a wall for a whole day. Nothing grew. Then I leaned on a man at the bus stop. He grew very loud."
+- Lara: "I just like him."
+- "Just. What a word. Say it again. Slower. I want to see where it comes out."
+- "…There! It wiggled. Oh, this is the best day. Can we do 'hungry' next?"
 
 **Vox, H4: The old set**
 - "You should have seen me when I started, darling. A wooden box, two knobs, a picture like soup. People hit me on the side to make me work."
@@ -59,45 +78,38 @@ A talk is a small, real conversation. Afterwards Daddy knows something about thi
 - "[shy] You'd keep a stick. You have kept a stick. I've seen your collection."
 - "…Put me next to the stick, then. Somewhere with decent light."
 
-**Mahito, H4: What he is made of**
-- "Do you know what I'm made of, little one? Every nasty thing people think about each other and never say out loud. It piled up. One day it had hands."
-- "So I'm curious by nature. I look at people and I look for the seam, where the outside stops and the real one starts. Everybody has one."
-- "You don't. I've checked. You're the same all the way through."
-- Lara: "Is that bad?"
-- "It's maddening. Come back tomorrow. I want to look again."
+**SMG4, H4: One normal video**
+- "The plan was one nice, normal video. Me, a chair, a cup of tea. 'Hi, I'm SMG4.' That was the whole script. I laminated it."
+- "Nine minutes in, the set's on fire. Mario's wearing the fire. Somebody delivers a train. I didn't order a train. I signed for it, though. You can't send back a train."
+- Lara: "Was the tea nice?"
+- "…You know what? Nobody asked me that. No. Mario married it."
+- "Best numbers of the year. I hate this damn job. We shoot again at six."
 
-**SMG4, H4: The perfect one**
-- "Can I tell you something dumb? I once spent a month on one video. One. Every frame perfect. I stopped sleeping. I stopped answering the door."
-- "It was fine. Nobody remembers it. You know what they remember? The one where Mario fell in a bin. I didn't even mean to film that."
-- "So now, when it all goes wrong, I leave the camera on. That's the whole secret. Don't tell the film schools."
-- Lara: "I like the bin one."
-- "Everybody likes the damn bin one."
+**Pomni, H1: Footprints**
+- "Hi! I'm fine. I only walked in a circle for an hour. There were already footprints in it, and they were mine, so that's something I'm not going to think about."
+- "When I got here they asked my name and I didn't have one. I just stood there going 'uh'. So somebody picked one. I still say it out loud sometimes, to check if I turn round."
+- Lara: "Pomni!"
+- "…Okay, when you say it, it works. When Jax says it, it sounds like a sneeze."
+- "I'm still getting out, by the way. I've got a map. It's mostly question marks. But it's a map."
 
-**Pomni, H1: One shoe**
-- "When I first got to the circus I didn't unpack. I thought, if I unpack, it means I live here. So I slept with my shoes on. For, um. A while."
-- "Then one night my feet were so hot that I took off a shoe. Just one. It was a really big night."
-- Lara: "And now?"
-- "Both! Both shoes. And I have a drawer now. There's a spoon in it. I don't know why that makes me so happy."
+**Jax, H7: The reserved chair**
+- "There used to be one more of us at the table. Don't do the face. I put a whoopee cushion on that chair every week, so it's getting used."
+- *Lara climbs onto the chair. It goes off, for a very long time*
+- "…Ha. Okay. Hahaha! Okay, that's the best one yet. They would have LOST it."
+- "Who? Nobody. Get down, it's reserved. Also, there are bees in your bed. Have fun."
 
-**Jax, H7: The empty chair**
-- "There used to be one more of us at the table. Don't do the face. Nobody talks about it, so I'm not talking about it either."
-- "I put a whoopee cushion on that chair every week. Somebody's got to use it for something."
-- *Lara sits down on his foot*
-- "What are you doing? That's not comforting, that's just heavy. You weigh about nine pillows."
-- "…Fine. Five minutes. If you tell anyone I was nice about it, I'm putting bees in your bed. Soft ones."
+**The Grinch, H4: The schedule**
+- "The jingling, the hugging, the casseroles. It gets in my fur, pup. One of them once sang at my DOOR. With a tambourine. I still hear it when I chew."
+- "So I keep a schedule. Loathing till noon. Lunch. Then loathing with a view. It's a full life. I'm very busy."
+- Lara: "And after that?"
+- "Four o'clock used to be yelling into the valley. They'd yell back 'good evening'. Every single day. Monsters."
+- "It's free now, four o'clock. You don't sing and you don't yell back. Bring your own damn cushion."
 
-**The Grinch, H4: Never the singing**
-- "Everybody thinks it was the singing, pup. It was never the singing. It was hearing it from up there, with the window shut, and nobody having asked me down."
-- "So I told them I hated it. I told them so often that I got good at it. Fifty years. I'm excellent at it now."
-- Lara: "You can come to ours."
-- "I know I can. That's what's so damn annoying. What am I supposed to do with a perfectly good grudge now?"
-- "Max wants it for a blanket. …He can have it."
-
-**Pierrot, H4: The ticket without a hole**
-- *shows you a small box of old tickets, each with a hole in it* 🎫 — "Every one is somebody who came once. I remember their shoes."
-- *counts them, stops, hides the box behind his back* — "Nobody comes twice to see a sad clown. That is alright. Being sad is my job. I am very good at it."
-- *takes out one that has no hole* 🎫 ⭐ — "This is yours, from the first day. I never punched it. As long as I don't, you have not finished coming."
-- *bows until his hat touches the ground* — "…Please don't finish."
+**Pierrot, H4: The ticket without a hole** (his own, not the one from the gate)
+- *shows you one ticket. No date on it, no number, no hole* 🎫 — "Not for the gate. This one is mine. Of you."
+- *mimes a ticket being punched, a door closing, somebody walking away* 🚪
+- *holds it against the lamp and looks for holes. Counts: none. Counts again* 💡
+- *puts it under his hat, then sits down on the hat* 🎩 — "No hole… so you have not left yet."
 
 **The Jester, after his first scene: Just before the laugh**
 - "When a full house laughs, that's nice. That's wages. But there's a second just before it, when they all breathe in together. Five hundred people, one breath."
@@ -106,9 +118,10 @@ A talk is a small, real conversation. Afterwards Daddy knows something about thi
 - "You breathe in before I've even said anything. That's why you get the front row."
 
 **The Ticket Master, after the first scene: Rule one**
-- "There are forty-one rules. I wrote forty of them. The first was already painted on the booth when I came: LET THEM IN. No signature."
+- "The wall says ninety rules, miss. I wrote eighty-nine. The first was already painted on the booth when I came: LET THEM IN. No signature. I looked."
 - "I have been adding to it for years. Who may not. When not. With what under their coat. One gets carried away."
-- "You arrived without a ticket, without shoes, eating a leaf. I looked for the rule against you. I kept landing on the first one."
+- "Then you came, with a flyer that had been inside a goose, and licked my ink. There was a rule about dogs. I had the pen in my hand."
+- "But rule one was there first, miss. One has to respect the paint."
 
 ## Pomni: anxious, sweet, apologises a lot, brightens when someone is gentle
 Calls Lara "Lara". [owner]
