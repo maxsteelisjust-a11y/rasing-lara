@@ -31,7 +31,7 @@ Open: nothing.
 Art needed: his bowl, empty and full, as its own picture (the one now is cut out of his "carrying the bowl" pose). Nice one day: a slipper and a cooking spoon for him to carry.
 
 ## 2026-12-25 · Claude (director chat) · Character sheets rewritten
-Did: CHARACTERS.md, all eleven sheets new and in one shape; the friendship in six steps from curious to friends, with a possessive (yandere) streak as comedy, never romance. VOICES.md: old rules and lines that said otherwise taken out. PLAYTEST_1 5c: line pools by hearts. No game code changed.
+Did: CHARACTERS.md, all eleven sheets new and in one shape; the friendship in six steps from strangers to real friends (a possessive streak for everybody was tried and dropped the same day: only Pierrot is like that). VOICES.md: old rules and lines that said otherwise taken out. PLAYTEST_1 5c: line pools by hearts. No game code changed.
 
 ## 2026-12-25 · Claude (director chat) · Everybody has a part
 Did: CHARACTERS.md "Their part in the story": one thread, a part for each of the eleven, five questions for every line, swearing by original character. PLAYTEST_1 5c: each friend read through as one story. No game code changed.

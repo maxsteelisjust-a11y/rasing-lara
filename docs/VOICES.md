@@ -10,7 +10,7 @@ One rule: **each visitor must sound like themselves, in as many words as the mom
   - *One to three sentences* is the normal size: chat, quests, visits, what they notice. Room for a reason, a detail or a turn.
   - *Several bubbles* when the player would miss the context otherwise, or a story is worth telling. See "Talks" below.
   - Mix them: never three lines of the same length and rhythm in a row in one pool. Don't stretch a good short line, don't squeeze a good long one. The only fixed limit is the screen: a bubble holds about 35 words; more than that is two bubbles.
-- **In character first:** core, possessive side, hearts and swearing are in CHARACTERS.md ("How much she is theirs", "Their part in the story", the sheets). They tease, mock and are rude, and the player can always tell that they enjoy having her there. Friendship never means romance. Hard lines: golden rule 5 there.
+- **In character first:** core, how they show it, hearts and swearing are in CHARACTERS.md ("How the friendship grows", "Their part in the story", the sheets). They tease, mock and are rude, and the player can always tell that they enjoy having her there. Friendship never means romance. Hard lines: golden rule 5 there.
 - **Lara is the audience.** Lines talk to her, name her, use a pet name, and mention what is around (the room, her
   toy, the weather, whether she looks hungry or sleepy).
 - **Pools per visitor (data):** greeting, idle (5+), gift liked, gift disliked, asks for help (quest), thanks (quest

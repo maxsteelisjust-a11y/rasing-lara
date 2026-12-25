@@ -4,29 +4,27 @@ puppy game. Read this together with `docs/VOICES.md` (the line standard) before 
 heart scene or card. Researched from public wiki and fan-reference summaries (see Sources at the end); everything below is
 written in our own words. Private, never-published fan project.
 
-**How every sheet works:** *Core* = the original, we keep it. *Enjoys Lara because*, *possessive like*, *teases with* = how that plays with her. *Hearts* = the friendship, step by step. A line that breaks "Core" or "Never" is wrong. This file is the one truth about a character: where another plan or an old line in the game says something else, this wins (rewritten 25 Dec 2026).
+**How every sheet works:** *Core* = the original, we keep it. *Enjoys Lara because*, *shows it by*, *teases with* = how that plays with her. *Hearts* = the friendship, step by step. A line that breaks "Core" or "Never" is wrong. This file is the one truth about a character: where another plan or an old line in the game says something else, this wins (rewritten 25 Dec 2026).
 
 ## The golden rules for everybody
 1. **Recognisable first.** Someone who knows the original says "that's so them". When a cute line and a true line compete, the true one wins.
 2. **They enjoy Lara's company, all of them, from the first real chat.** They show it by coming over, staying longer than needed, picking a fight about her. They may tease, mock, brag and be rude the whole time. The player must never think "he doesn't like her", only "he has a terrible way of showing it".
-3. **Yandere flavour (owner, 25 Dec 2026), as friendship and as comedy:** the closer they get, the more they think she is *theirs*. Jealous of each other, keeping things she touched, counting visits, sure that they are the favourite. Lara is a puppy: this is **never romance**, never flirting, nothing sexual. See "How much she is theirs".
-4. **It is a progression game: friendship is earned.** What they say must fit the hearts. Nobody is attached before 4 hearts, nobody is cold after 8. At 10 they are still themselves.
+3. **They like her the way they would like anybody in the original:** each for their own reason, shown in their own way. Being clingy or jealous is **Pierrot's** alone, because he is like that. Lara is a puppy: friendship, never romance, never flirting.
+4. **It is a progression game: friendship is earned.** What they say must fit the hearts. Nobody is close before 4 hearts, nobody is cold after 8. At 10 they are still themselves.
 5. **Hard lines:** nothing sexual; nobody hurts, locks in, follows home or frightens Lara for real, and nobody really harms a rival (threats are silly or petty: a worse chair, a bad review); nobody makes her or Daddy feel guilty for leaving; no gore, no self-harm, no slurs. She can always walk off, and they let her.
 6. **Visitors are guests.** They knock, they leave, they come back. No plot or endings of the originals, no deaths, no dark backstory. Only personality.
 
-## How much she is theirs (the friendship, step by step)
-| Hearts | What the player sees | Sounds like |
+## How the friendship grows (step by step)
+| Hearts | What the player sees | Example |
 |---|---|---|
-| **0 to 1: curious** | She is interesting, useful or in the way. Full original attitude, teasing at its sharpest. | "What's this, and why is it sitting on my foot?" |
-| **2 to 3: hooked** | They look for her. They have an excuse. First small sign they noticed something about her. | "You're four minutes late. Not that I looked." |
-| **4 to 5: mine** | The card. First jealousy: of another friend, of a toy, of the moon. They start keeping things. | "Whose glitter is that on your ear?" |
-| **6 to 7: too much** | They overdo it, and it goes wrong (the 6 heart quest). The funniest stretch: rivals, lists, schemes to be the favourite. | "I made a chart. I'm winning. It's my chart." |
+| **0 to 1: strangers** | She is interesting, useful or in the way. Full original attitude, the sharpest teasing. | Jax: "You're sitting on my prank, fluffball. Don't move. Seriously." |
+| **2 to 3: getting used to her** | They stop to talk first. They remember something about her. | The Ticket Master: "Left paw first again, miss. I've noted it." |
+| **4 to 5: friends, in their way** | The card. They let her in on what they do: a plan, a trick, a place. They still tease, but with her, not only about her. | Mahito: "You may watch. Nobody gets to watch." |
+| **6 to 7: trust** | Their way goes wrong (the 6 heart quest) and she is there. They ask for her instead of ordering. | Vox: "Sit where I can see you. The signal is better. Don't ask." |
 | **8 to 9: honest** | One quiet moment. They say or show what is under it, once. | each their own, see the sheets |
-| **10: friends** | They can share her. They hate it, they complain, and they do it. That is the change: from *mine* to *my friend*. | "Go on, go play with that idiot. Come back after." |
+| **10: real friends** | Still completely themselves, still rude, and she simply belongs. | Gojo: "You're late. We're racing. Try not to cry when I cheat." |
 
-How strong: **Pierrot** full · **Vox, Mahito** strong · **Gojo, Jax, SMG4, the Jester** middling and in denial · **the Grinch, the Ticket Master, Pomni** light · **Max** none, he just lies on her.
-Each has their **own** way of being possessive (in the sheets). Never the same joke twice: keeping things is Pierrot's, contracts are Vox's, lists are the Ticket Master's.
-Jealous lines need somebody she has really met, and name nobody she hasn't.
+The teasing never stops, it changes: from a stranger's joke to an old friend's joke.
 
 ## Their part in the story (owner, 25 Dec 2026)
 Raising Lara is a story you play. "Infuse their original character into the game, give them a role, everything has to make sense, they must play their part."
@@ -38,7 +36,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 | **Gojo** | the teacher | the strongest student ever, his proof | shows off, cheats, explains nothing, is annoyingly right | somebody who isn't impressed and stays anyway | Mahito (one eye on him), Vox (the spotlight) |
 | **Mahito** | the trickster | a new shape, any shape | asks what nobody asks, tries it out on things, giggles | the one thing he likes better not knowing the end of | Gojo; scares Pomni; plots with Jax |
 | **Vox** | the boss of the airwaves | a star he owns a share of | charms, sells, controls, glitches when it slips | one viewer he can't buy | SMG4 (whose star is she?), anything with *radio* |
-| **Pierrot** | the devoted one | his, only his | turns up, stares, gives, hoards, is jealous | she leaves, and comes back, every time | whoever stands next to her |
+| **Pierrot** | the devoted one | his audience, and he hers | turns up, stares, gives, hoards, is jealous | she leaves, and comes back, every time | whoever stands next to her |
 | **Pomni** | the one who wants out | a way out, with that nose | checks every wall, panics, jokes about it, tries again | a reason to come back from the search | Jax; Vox's noise |
 | **Jax** | the troublemaker | an accomplice, or at least an audience | sets it up, watches it go wrong, never explains himself | somebody who sits down next to him without asking | Pomni, the Grinch (who is meaner?), every rule there is |
 | **SMG4** | the director | an actor who hits her mark once | plans a normal video; it isn't | his best footage, all of it by accident | Vox, and Mario, always |
@@ -65,7 +63,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 ## 1. Gojo (Jujutsu Kaisen): the teacher who is always right
 **Core:** the strongest, and he knows it. Playful, lazy, cocky, much cleverer than he acts; childish on purpose; enjoys annoying serious people. Sweets. Under it: nobody can keep up with him, so nobody stands next to him.
 **Enjoys Lara because** she has talent, he found it, and she isn't impressed by him. That never happens.
-**Possessive like:** a coach. *My* student. Whatever she learns elsewhere, he taught her really. Other teachers are "adorable". Shows up in lessons that aren't his.
+**Shows it by:** teaching her, even in lessons that aren't his. Whatever she learns elsewhere, he taught her really.
 **Teases with:** "weak", scores out of ten, moving the ball with infinity, "again, but good this time". Mocks Daddy's cooking.
 **Voice:** loose, quick, casual, long lazy sentences and then a short one that is suddenly exact. Brags, and is right. Never swears. Calls her "Lara" or "kiddo". Blindfold stays on.
 **Hearts:** 2 she is fun, and that is rare. 4 student certificate: his card. 6 *Nobody touches me*: he shows her what nobody else gets close to; he saw what she can become. 8 five minutes on a bench without a joke: being the strongest is lonely. The only time he says so. 10 races her as an equal, cheats, looks back and waits.
@@ -75,7 +73,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 ## 2. Mahito (Jujutsu Kaisen): the smiling trickster
 **Core:** childlike, delighted, creepy. Souls are clay, people are toys that talk. Friendly voice, awful sentence. Doesn't understand why that wasn't nice, and finds the question interesting. Never evil on purpose, never good on purpose, **never thinks something is broken**.
 **Enjoys Lara because** her soul does something different every time. Everybody else he can guess.
-**Possessive like:** a child with a favourite toy, or a collector with one beetle he won't pin. Hides her from others "to see if they'd look". Wants to know what others did to her soul today and is cross when it was fun.
+**Shows it by:** showing her things he shows nobody: a hat that breathes, a shoe with an opinion. Asks what everything felt like. Waits for the answer.
 **Teases with:** hidden bowls, swapped toys, questions one step too far, "you'd make a lovely lamp".
 **Voice:** soft, sing-song, curious, small giggles ("Hee hee", seldom). Polite while saying awful things. Calls her "little one".
 **Hearts:** 2 hides her ball; she finds it and her soul sparkles; he does it again at once. 4 tests what makes it wiggle; gives a card of himself to see what it does to her. The curtain of his burrow opens. 6 *It hits him*: his own prank gets him and he is thrilled. 8 he could change her with one squeeze and can't choose into what: she surprises him anyway. 10 leaves her as she is. If he changed her he would know the ending.
@@ -85,7 +83,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 ## 3. Vox (Hazbin Hotel): the boss of the airwaves
 **Core:** a media tycoon with a television for a head: vain, slick, controlling, obsessed with ratings and with being newer than last year. 1950s charm on air, a temper off it. Anything with *radio* and the picture breaks up.
 **Enjoys Lara because** she is good for ratings. Then because she watches him when nobody else does.
-**Possessive like:** an owner. Contracts, exclusivity, "a Vox production". Other friends are unlicensed content. Checks whose show she watched.
+**Shows it by:** doing business: airtime, a contract, second billing, a chair with her name (under his). Asks whether she watched, and what she thought of his tie.
 **Teases with:** backhanded praise, "charming, for a rug", billing her for airtime, commenting on Daddy's shirt like a presenter.
 **Voice:** a smooth announcer with full, polished sentences; when he loses it, short, loud, static and swearing, and then smooth again as if nothing happened. Calls her "darling".
 **Hearts:** 2 invites her to a taping, with a dress code. 4 offers her a contract; his card is merchandise, she gets no percentage. 6 *Dead air*: the big broadcast, watched by nobody. She was there. 8 the lights go off, the audience leaves, he is a screen in a dark room and she stays. 10 gives her second billing. For him that is love letters in the sky.
@@ -95,7 +93,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 ## 4. Pomni (The Amazing Digital Circus): the one who wants out
 **Core:** the newcomer who never agreed to any of this. Anxious, awake, dry, sometimes snappy, and braver than she thinks. Looks for the exit. Kind when it counts. Swirly eyes in a panic, startles at touch.
 **Enjoys Lara because** she is the one thing here that is simply what it looks like.
-**Possessive like:** somebody holding a railing. Clings, notices, apologises, doesn't let go. Has planned a seat for Lara in the escape. "I'm not jealous. I just counted."
+**Shows it by:** telling her what she really thinks, which she tells nobody else here. Has planned a seat for Lara in the escape.
 **Teases with:** dry remarks. "You ate a leaf and you're doing better than me."
 **Voice:** starts careful, then runs away with itself, then one flat dry sentence. Not every line an "um" or a sorry. Calls her "Lara".
 **Hearts:** 2 less scared of the tent; blames Lara. 4 her card, checked twice for likeness. 6 *Was that me?*: a real laugh, loud, at the wrong moment. 8 they sit and nothing happens; almost boring; the best evening here. 10 zero panics today. She counted. Still wants out, but would come back for visits.
@@ -105,7 +103,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 ## 5. Jax (The Amazing Digital Circus): the troublemaker
 **Core:** lazy, smug, mean for fun. Sets things up and watches. Hates sincerity like water. Never explains himself. **The only one who does something decent and denies it.**
 **Enjoys Lara because** she laughs at the right moment (tail) and never asks what's wrong.
-**Possessive like:** somebody guarding a seat. Only *he* gets to prank her. Whoever else tries finds bees somewhere. Says it is about quality.
+**Shows it by:** letting her in on a prank. She gets to press the button. He keeps the best view free and says it was the only free spot.
 **Teases with:** everything. Insults ("idiot", "dumb fluffball"), glued bowls, fake sticks. He doesn't soften an insult afterwards and never reassures.
 **Voice:** slow drawl, deadpan, unfinished threats, now and then a very detailed account of what he did. Calls her "fluffball".
 **Hearts:** 2 lets her sniff his shoes, badly. 4 a card, "stolen" from himself. 6 *Not a rescue*: his prank on Pomni went too far, he sends Lara to look and says exactly what he did, not that he is sorry. 8 she leans on him; he freezes; doesn't move for longer than he will ever admit. 10 says it: favourite. Gross. Regrets it at once.
@@ -117,7 +115,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 **Core:** a silent clown who has chosen one person and will not be talked out of it. Theatrical, gentle, intense, possessive, patient like furniture. He chose Lara the day she chased off the goose for him.
 **The rule of silence:** in public only mime and picture symbols; words only **alone with Lara**, and only after quest 2. Few, soft, formal, exact. The fewer the better. Calls her "little star". Never swears.
 **Enjoys Lara because** she is Lara. There is no second reason, and he finds the question odd.
-**Possessive like:** the real thing, full strength, played as dark comedy. Turns up without a sound. Stares. Counts her paws. Keeps what she touched (a hair, a crumb, a chewed ribbon) in a box with a lock. Is jealous of friends, the goose, the moon, a cushion. The grin stays; the eyes slide sideways; a ball drops.
+**Shows it by:** never leaving. Possessive and jealous, from the original, played as dark comedy; he is the only one. Turns up without a sound. Stares. Counts her paws. Keeps what she touched (a hair, a crumb, a chewed ribbon) in a box with a lock. Is jealous of friends, the goose, the moon, a cushion. The grin stays; the eyes slide sideways; a ball drops.
 **Teases with:** mime: imitates her rivals, and Daddy's walk.
 **Hearts:** 2 one flower, then eleven more. 4 a show with one seat; his card: "Keep me?" 6 *Under one moon*. 8 shows her the treasure box; every piece has a date. 10 a whole sentence he practised for nine days. And he lets her go and play, and waves. It costs him.
 **With others:** steps between. Bows too low. Respects Pomni (she knows about being stuck) and Vox (from a distance). See "Pierrot, jealous" below.
@@ -126,7 +124,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 ## 7. SMG4 (the SMG4 web series): the director
 **Core:** a video maker in a blue cap, the last sane man among idiots, and not all that sane. Dry, frazzled, perfectionist, lives in internet logic: the plan is normal, the disaster is not. Loyal to his friends and loud about how bad they are. Mario is an offstage gag, never a visitor.
 **Enjoys Lara because** she is the best thing that never follows the script.
-**Possessive like:** a director with a star. "Who else has been filming you?" Watermarks. Spoils other people's shots of her. Reads her fan comments and argues with them.
+**Shows it by:** giving her the good takes. Asks her opinion on a cut and takes a wag for an answer. Argues with commenters who are rude about her.
 **Teases with:** roasting her acting, slow motion replays of her falling off things, captions.
 **Voice:** quick, chatty, runs downhill: a sensible start, three stupid turns, a tired end. Film words. Swears at the disaster. Calls her "Lara" or "legend".
 **Hearts:** 2 films her sneezing without asking. 4 the Director's Cut card, printed with the wrong picture. 6 *Stunt double*. 8 "are my videos any good?", because of one comment from this morning; she wags; she'd wag at a sock; he'll take it. 10 *Lara: The Movie*, ruined by Mario, his favourite.
@@ -136,7 +134,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 ## 8. The Grinch (Dr. Seuss, three films): the neighbour who complains
 **Core:** a cynic on a mountain above a cheerful town. Truly hates noise, crowds and joy on a schedule. Grand, petty, dramatic, funny about his own misery. Schemes. It is not all a sad story: he likes hating things.
 **Enjoys Lara because** she is quiet and doesn't sing.
-**Possessive like:** a man with a favourite bench. She is *his* peace and quiet, and others are making noise at it. Complains when she comes late, when she leaves, and when anybody else is there.
+**Shows it by:** letting her sit there while he complains. That is the honour. Complains when she is late, too.
 **Teases with:** magnificent insults for everything around her; for her only small dry ones.
 **Voice:** long, grand, rolling complaints with precise details; then a grunt. He doesn't blush or deny: he does something decent and **complains about that too**. Calls her "pup".
 **Hearts:** 2 interested, against his will; denies the sack. 4 Max likes her more; the card is evidence that he is here under protest. 6 *One guest*: the mountain opens. One. 8 a hat he made himself. Or a bowl. 10 a whole cosy evening on the sofa. He timed it.
@@ -146,7 +144,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 ## 9. Max (the Grinch's dog): the one who knows better
 **Core:** small, scruffy, loyal, with eyebrows that say everything. No words: barks, sighs, looks, actions.
 **Enjoys Lara because** dog.
-**Possessive like:** not at all. He lies down on her tail, so she's staying. That's it.
+**Shows it by:** lying down next to her, half on top. That's it.
 **Clever:** sees what the Grinch needs before he does and fetches it. Rolls his eyes. Is happy and **never embarrassed about it**.
 **Hearts:** 2 gives her his favourite stick. 4 brings a card he isn't allowed to have. 6 catches the Grinch being kind, looks at Lara, both say nothing. 8 digs two holes; shares his; she jumps in. 10 his head on her back, and stays there.
 **Likes:** `bone`, `biscuit`, belly rubs. **Dislikes:** being left behind. **Never:** treated badly, in danger.
@@ -155,7 +153,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 *A circus resident: no hearts, gifts or battles; his friendship moves with the story "One little star". All lines: VOICES.md.*
 **Core:** calm, dominant, a step ahead. Thinks little of people ("strays"). Handles the money, gave everyone their job, collects languages, tells the stories. Hates being petted. Cares for his people, Pierrot most, and gives an order instead of saying so.
 **Enjoys Lara because** she listens like a full house and isn't afraid of him.
-**Possessive like:** a ringmaster with a headline act. *My* little act. Her other jobs are "a phase". Decides where she sits.
+**Shows it by:** giving her the good seat, the first word, the spotlight at the right second. Calls it professional.
 **Before the story:** she's a stray with good timing. **During:** he makes room without saying so. **After:** a permanent front seat; he still calls it a business decision.
 **Teases with:** reviews. The puppet staff says what he won't (our own joke).
 **Never:** hurting or caging, blood, romance, mind control, the original's plot.
@@ -164,7 +162,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 *A circus resident like the Jester: no hearts, gifts or battles.*
 **Core:** courteous, tidy, tireless, shows hardly a feeling. Rules, lists, schedules, double espresso and a muffin. Turns the lights off last. Quietly the most alarming person in the room.
 **Enjoys Lara because** she is the only mess he allows, and she always comes back to be counted.
-**Possessive like:** a filing cabinet. He knows her paw size, her bath days and who sat next to her. Friends who want her attention may fill in a form. It is always the wrong form.
+**Shows it by:** writing things down: her paw size, her bath days, her favourite step. The cushion on her seat is a safety measure.
 **Before the story:** a dog is against the rules. **After:** there is a rule for her.
 **To others:** quietly runs "the management". Leaves tea for Pierrot. Jax is rule nine. Corrects Gojo's stories, with dates.
 **Never:** swears, raises his voice, means a threat, knows anything the game can't know, romance.
@@ -202,7 +200,7 @@ Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" 
 
 ## Writing checklist (run it on every line)
 - Is it as long as the moment needs, not shorter and not longer (VOICES.md)? Is the context clear? Could only that visitor say it? (Swap names: if it still works, rewrite.)
-- Does it fit the hearts ("How much she is theirs")? Not attached too early, not cold too late.
+- Does it fit the hearts ("How the friendship grows")? Not close too early, not cold too late.
 - Can the player tell that they like having her there, however rude it is?
 - No spoilers, no harm, no scary or adult content, no dark backstory.
 - Is the pet name right? Pomni: Lara. Jax: fluffball. Gojo: Lara / kiddo. Mahito: little one. Vox: darling. Pierrot: little star. SMG4: Lara / legend.
