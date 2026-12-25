@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · The last reading of all lines
+Did: every line of all eleven friends read in a row, old and new together, then the group scenes, the town customers, the two jobs, the cards, the TV, the bloopers, Odin and Lara herself. 495 changed lines and 207 new ones now wait in `docs/voices/ready/`. Changed in this reading: endings that came back too often ("Twice.", "I checked.", "Hee hee."), texts that stood in two places, Mahito sharper again, Jax without explaining himself, and ten of Lara's own petting, ball and potty lines, which could be read the wrong way (`lara.md`, `SWAP` lines, new in `voice_script.mjs`).
+Tested: all of `ready/` in the data together: nothing but words changed; every plain Node test passes except the ones that still hold the old rules (12 words, one swear), which step P2 takes out. The game itself is unchanged (`src` put back).
+Open: the 207 NEW lines and the talks only exist as text until P2.
+Art needed: none
+
 ## 2026-12-25 · Claude (director chat) · The Grinch stays as he was
 Did: the owner likes him the way he is. 29 of his old lines are back, six small changes stay (one joke told three times, two lines Astra had flagged, a repeat, an apostrophe); his new chats, two talks and a walk are written like the old ones. Rules in CHARACTERS, VOICES and the voices README follow. Max is a mix of his old, cuddly lines and the clever new ones. No game code changed.
 

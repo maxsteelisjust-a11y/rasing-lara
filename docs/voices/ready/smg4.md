@@ -4,6 +4,8 @@
 6 hearts — He misses her perfect jump. For once he doesn’t call for another take.
 8 to 10 hearts — One wag beats a rotten comment. His favourite film is the one she derailed.
 
+SMG086: It’s yours now. Stars get chairs. Directors get a bucket.
+SMG085: Director’s chair. Slightly repaired. Mario sat on it. From the roof.
 SMG006: Mario was supposed to walk through the park. He dragged the progress bar back so he could pass himself. Now I’ve got a traffic jam made entirely of that fucker.
 SMG007: Park, afternoons. Bring that bark. I’m not restarting the whole damn sun for one shot.
 SMG012: Hey, Lara. Mario directed yesterday. He yelled “cut” and the whole park split down the middle.

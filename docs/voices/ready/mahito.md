@@ -4,6 +4,16 @@
 6 hearts — His duck trick catches him. Now he wants a turn on her end of the string.
 8 to 10 hearts — He can’t pick a shape for Lara. Then he realises picking would give away the ending.
 
+MAH231: I’ll keep rearranging your friends. Mine too. Fair’s fair.
+MAH205: Folded! Like a napkin.
+MAH193: It wriggled all the way down. It’s still deciding.
+MAH191: Long, soft and no bones. I’ve met people like that.
+MAH186: You didn’t flinch once. Neither did the bun. It should have.
+MAH131: Sock on Monday. Duck on Friday. It got stuck on Wednesday.
+MAH114: Those three bows are still friends. I listened at night.
+MAH053: A little me. It blinks once. I won’t say when.
+MAH031: Pull that one, little one. Gently. Somebody’s having lunch on the other end.
+MAH028: Dull shape. Did your Daddy pick it? It feels like him.
 MAH004: I’m Mahito. Now, if I borrowed your shape, little one, what would you like to be instead?
 MAH005: Oh, take your time. I’ll ask you again next time we play.
 MAH010: If you weren’t that shape, what would you be? A lamp, maybe. You’d make a lovely lamp. Do you think you’d still be afraid of the dark?
@@ -75,7 +85,7 @@ NEW hello 4-7: Quick, come and feel this hat breathe. It stops when there’s a 
 NEW hello 4-7: Hello, little one. I’ve got something to show you. Would you mind looking surprised even if it’s escaped?
 NEW chat 4-7: Put your ear to this shoe. …Well? It’s got an opinion about everyone who’s been inside it.
 NEW chat 4-7: Shall we play fetch the other way round? You throw it. I’ll make it fetch you.
-NEW chat 4-7: Here, you can have the other end. When I say “please don’t”, pull as hard as you like.
+NEW chat 4-7: Here, you can have the other end of my string. When I say “please don’t”, pull as hard as you like.
 NEW chat 4-7: I made a man’s hat a little tighter every time he lied. He took it off to tell his wife how much he liked it.
 NEW chat 4-7: Will you sit with me a minute? There’s a little dent in the grass where you were. I want to see if you still fit.
 NEW goodbye 4-7: I’ll go first. Tell me afterwards what the back of my head was doing.

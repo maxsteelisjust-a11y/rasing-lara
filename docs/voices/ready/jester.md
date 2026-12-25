@@ -4,6 +4,7 @@ Scene 3: his staff is gone. He knows who has it long before anybody says so.
 Scene 4: he turns his back for one minute, and his clown speaks.
 After: she has a place. Somebody was sitting in it. Was.
 
+JES113: [annoyed] I had the sign repainted. He cried on it. It’s water-based.
 JES013: I tell the stories here. A man once told me how mine should end. He sells programmes now. Outside.
 JES042: [staff] He wrote about the dog! Four pages!
 JES043: [annoyed] It’s a contract.

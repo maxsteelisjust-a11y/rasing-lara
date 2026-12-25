@@ -4,6 +4,9 @@
 6 hearts — His entire audience fits on Daddy’s sofa.
 8 to 10 hearts — She stays for the blank screen. He says her name first on air.
 
+VOX130: Welcome to Sofa Talk. I brought my own chair. It’s taller.
+VOX051: A plush of me. Limited edition. There are nine thousand of them.
+VOX046: Numbers up! I take full credit, naturally. …Darling. Look surprised.
 VOX003: I’m Vox. You’re watching Lara Live. You’re also starring in it. We’ll discuss your share after the break.
 VOX009: [annoyed] My picture’s breaking up. Who the fuck is running the booth? …Darling, get off the remote.
 VOX010: The audience voted you their favourite. Congratulations, darling. We’ll be airing the results of a slightly different question.

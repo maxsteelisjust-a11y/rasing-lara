@@ -4,6 +4,7 @@ Scene 2 and 3: he sees everything, says nothing and writes it down.
 Scene 4: admit one little star. And her clown.
 After: two seats in the front row, permanently, in the good ink.
 
+TIC017: Stripes must line up. I measured the tent. It has apologised.
 TIC009: There is a spreadsheet, sir. You’re in it. Column G. You’ve gone up twice, and down once, for the whistling.
 TIC013: Rule one is very short, miss. “Let them in.” I’ve spent eighty-nine rules recovering from it.
 TIC027: [happy] Paw prints. A perfect row. Rule nineteen: evidence is not to be mopped.

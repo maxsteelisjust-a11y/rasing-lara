@@ -4,6 +4,8 @@
 6 hearts — She laughs right in Jax’s face and asks Lara for an encore.
 8 to 10 hearts — One boring evening earns a return visit. She still wants out today.
 
+POM089: You kept my bowl! And nothing’s rolled out. Yet. I said yet.
+POM087: I walked round the cones. All the cones. Nobody clapped. That’s fine.
 POM002: [annoyed] I’m Pomni. I’m hiding behind a bush because I wanted five minutes without somebody jumping out at me.
 POM004: [happy] Oh my god. He mimed “puppy” and it’s actually a puppy. I was expecting a man in a dog suit who’d make me solve a riddle.
 POM010: Come by the stage this evening, Lara. I could use that nose. I’m looking for a way out and I’m down to sniffing walls.

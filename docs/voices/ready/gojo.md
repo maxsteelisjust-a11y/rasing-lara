@@ -4,6 +4,8 @@
 6 hearts — He sees her read his next move and shows her exactly how he let her through Infinity.
 8 to 10 hearts — He gets five minutes of company on the bench. In the race he cheats, looks back and waits.
 
+GOJ106: A cup? My student won a cup? I’ve already told everyone it was a bigger one.
+GOJ060: Every extra. Flawless. Did you see the guy behind me? He had to sit down.
 GOJ004: [happy] Want lessons? Daytime, here in the park. I’m free twenty minutes after whatever time we agree on.
 GOJ009: There you are. I’m only thirty minutes late. What are you doing here so early?
 GOJ012: That ball’s still coming towards you. Yep. Still coming. Want to do something about it or are we spending the whole afternoon learning fractions?

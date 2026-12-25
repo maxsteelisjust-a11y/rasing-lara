@@ -4,6 +4,10 @@
 6 hearts: Even the moon is looking at her. He allows it. Once.
 8 to 10 hearts: He shows her the box. Then he says a whole sentence, and lets her go and play.
 
+PIE124: *bows so low he finds a crumb. Keeps it*
+PIE074w: We still match. …People will talk. Good.
+PIE015w: *shows it to the lamp, the bench and the moon, very smug* …Mine. ♥
+PIE010w: *steps between you and the rest of the world* …Only me? 💢
 PIE040w: It did not fear the chicken. …Then it looked at my face.
 PIE050: *a juggling show with one seat: yours. He hid the other chairs* 🎈 ✨
 PIE052w: Yours. All of it. Each one has its date. …The crumb was a Tuesday.

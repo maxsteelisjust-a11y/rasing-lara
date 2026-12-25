@@ -4,6 +4,7 @@
 6 hearts — He sends her after Pomni and turns up with the missing bell.
 8 to 10 hearts — One minute lasts all afternoon. He says “favourite” once and immediately disputes it.
 
+JAX105: Don’t see your name on it. See mine? I just wrote it.
 JAX006: I’d trade you for a sandwich, fluffball. Tell Daddy to cut it in triangles.
 JAX011: If anybody asks, you’ve been with me since breakfast. If Daddy asks, you’ve been with him. Try to keep up.
 JAX018: I’ll take two. Oh, you only brought one? Huh. I guess we’re both disappointed.
