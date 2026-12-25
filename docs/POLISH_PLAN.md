@@ -8,13 +8,14 @@ Five parts, **in this order, each tested and pushed before the next.** What the 
 - Old saves: every seed in the bag becomes 6 coins, told once.
 - More cards come in now: look at `test_cards`, `test_days` and the coins from spares, and say in the LOG how many days the collection takes before and after. Nothing else about cards changes.
 
-## 1b. The bakery is open from noon to midnight (owner, 25 Dec 2026, 18:02)
-- **Open from 12:00 to 24:00** (was 8:00 to 21:00, `hours` in data/bakery.js). The plaque, lights, job page, Map and every text follow.
-- **Friends who want to be served there come for longer:** at least five hours each for the bakery quests (today Pierrot 8 to 12, SMG4 9 to 11, Mahito 10 to 12, Jax 12 to 16, Gojo 19 to 21). **The morning ones move to after noon,** spread over the day, in their timetables too. Friends in town in the morning for other reasons may stay. Widen their time in town if the timetables allow it (one place at a time, at most three together); else the door lets them in for the quest anyway, the way it now does for Gojo. The hours in the hints follow.
-- **Vox** wants to be served after nine without anybody watching, and that hangs on the closing time (`afterHours`). It becomes "from 21:00 on" by the clock, also while the bakery is open, and until it shuts nobody else comes in during that one order. His words stay as they are.
-- **In the morning** the shut door says "Open from 12:00", and What next? doesn’t send anybody there before noon. Customers, twists and lines that speak of the morning are checked.
-- The Noodle Bar stays 18:00 to 21:00. Three shifts a day in all stay, so the money doesn't change. A shift begun before closing may be finished.
-- `test_bakery`, `test_noodle`, `test_quests`, `test_guests`, `test_whereabouts`, an old save with each of these quests running.
+## 1b. The bakery is open from 8:00 to midnight, and the player always knows it (owner, 25 Dec 2026, 18:03; final)
+- **Open from 8:00 to 24:00** (was 8:00 to 21:00, `hours` in data/bakery.js). Plaque, lights and every text follow.
+- **The hours are easy to see.** On the bakery's door in town: "Open 8:00 to 24:00", when shut "Closed · opens at 8:00". On the Jobs page at the top: the time now, the hours, and shifts left today. On the Map under the bakery: open or shut, and until when. One hour before closing the Jobs page says "Closes at 24:00". The same three places for the Noodle Bar (18:00 to 21:00). Hours come from the data, never typed into a text.
+- **Friends with a bakery quest:** the running quest says when they come and how that fits the time now ("Mahito comes 10:00 to 15:00 · here now" / "in 2 hours" / "tomorrow from 10:00"), on the quest and on the Jobs page.
+- **They come for longer:** at least five hours each (today SMG4 9 to 11, Mahito 10 to 12, Pierrot 8 to 12, Jax 12 to 16, Gojo 19 to 21). Widen their time in town if the timetables allow it (one place at a time, at most three together); else the door lets them in for the quest anyway, the way it now does for Gojo. The hours in the hints follow.
+- **Vox** wants to be served after nine without anybody watching, and that hangs on the closing time (`afterHours`). It becomes "from 21:00 on" by the clock, also while the bakery is open, and nobody else comes in during that one order. His words stay as they are.
+- The Noodle Bar keeps its hours. Three shifts a day in all stay. A shift begun before closing may be finished.
+- `test_bakery`, `test_noodle`, `test_quests`, `test_guests`, `test_whereabouts`, `test_screens`, an old save with each of these quests running.
 
 ## 2. Battles: fair for a normal person
 **Measured today** with Auto-fill decks. The test's "decent player" thinks as well as a Clever opponent. An **ordinary player** (`{ deep: 3, wide: 1, slip: 0.4 }`: sees the obvious, makes mistakes) gets:
