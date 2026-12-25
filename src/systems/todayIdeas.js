@@ -3,7 +3,7 @@
 import { state } from '../core/state.js';
 import { DAY } from '../core/clock.js';
 import { liveIds } from '../core/content.js';
-import { IDEAS } from '../data/nextSteps.js';
+import { IDEAS, NEXT } from '../data/nextSteps.js';
 import { RECIPES } from '../data/recipes.js';
 import { VISITORS } from '../data/visitors.js';
 import { SKILLS } from '../data/skills.js';
@@ -57,6 +57,7 @@ const about = {
     return ready ? { id: ready.skill, cup: CUPS[ready.cup].name, skill: SKILLS[ready.skill].short } : null;
   },
   train() {
+    if (state.guide.drill[0] === state.clock.day && state.guide.drill[1] >= NEXT.drills) return null;
     const next = cups.skills().map((skill) => ({ skill, cup: Object.keys(CUPS).find((c) => !cups.won(skill, c)) })).filter((x) => x.cup && !skills.atCap(x.skill) && cups.lock(x.skill, x.cup));
     const x = least(next, (y) => CUPS[y.cup].need - skills.level(y.skill));
     return x ? { trains: x.skill, skill: SKILLS[x.skill].short, now: skills.level(x.skill), need: CUPS[x.cup].need, cup: CUPS[x.cup].name } : null;

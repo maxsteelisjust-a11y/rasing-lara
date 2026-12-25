@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 25 Dec 2026 · Claude · P5: what the checks found
+A newcomer who only follows What next? was told "Train Sit" fourteen times on day 1. Now **no idea asks for another lesson after three on one day** (`NEXT.drills`), so cooking, digging, a cup or "The town opens tomorrow" (hold her bed) come forward. The button in the park works as before.
+Odin's shadow joke could end with him sitting before Lara at the side of the bathroom: now he only sits level with her or behind, or drops the joke. An egg tapped in the very moment it was gone made an error: mended. The friends' own scenes test did not know that the day's main thing goes first: it does now.
+
 ## 25 Dec 2026 · Claude · P5 part 5: big moments and small ones
 Did: every reward of the game is on a list now (`docs/REWARDS.md`: what it did before, what it does now) and goes one of two ways.
 **Big** (`ui/bigMoment.js`, numbers and words in `data/bigMoments.js`): the hearts 4, 6, 8 and 10, a cup (dog show, circus, Card Cup), a bakery star, a new place (town, bakery, circus, Noodle Bar and the secret ones). Light, the picture large, her pose, its sound, 2.8 seconds, a tap ends it. They queue: never over a talk, a page, a scene, a card or each other. Cards from new to Legendary, keepsakes, presents and packs keep their own screens, which now queue too (two lots at once used to lie on top of each other).

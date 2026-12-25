@@ -82,7 +82,7 @@ export function freshState() {
     place: 'bedroom',
     unlocked: { rooms: ['bedroom'] },
     help: { cards: asMap(), poor: asMap(), tips: asMap() }, // how often help was shown (systems/help.js): per minigame move, bad goes in a row per move, per how-to line
-    guide: { first: true, fed: false, lead: asMap() }, // the little guide (systems/nextSteps.js): the first ten minutes are still on, she has eaten, and on how many game days each hint was the first one { sit3: [days, the last one] }
+    guide: { first: true, fed: false, drill: [0, 0], lead: asMap() }, // the little guide (systems/nextSteps.js): the first ten minutes are still on, she has eaten, today's lessons [day, how many], and on how many game days each hint was the first one { sit3: [days, the last one] }
     skillHint: false,                   // the stepping stones have explained skill gates once (scenes/creek.js)
     chapter: { day: 0, key: null, done: null, line: null, card: 1, told: 0, since: asMap(), led: asMap(), been: [] }, // the main thing of the day (systems/chapter.js)
     told: [],                           // things that have opened and were told once (data/openings.js)

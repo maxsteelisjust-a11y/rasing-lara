@@ -255,7 +255,7 @@ function cleanGuide() {
   const byKey = (v) => Object.fromEntries(Object.entries(isObj(v) ? v : {}).filter(([k, n]) => key(k) && Number.isInteger(n) && n > 0));
   state.chapter = { day: whole(ch.day), key: key(ch.key), done: key(ch.done), line: typeof ch.line === 'string' ? ch.line : null, card: whole(ch.card), told: whole(ch.told), since: byKey(ch.since), led: byKey(ch.led), been: Array.isArray(ch.been) ? ch.been.filter((z) => ROOMS[z]) : null };
   const g = isObj(state.guide) ? state.guide : {}, day = (n) => Number.isInteger(n) && n > 0;
-  state.guide = { first: g.first === true, fed: g.fed === true, lead: Object.fromEntries(Object.entries(isObj(g.lead) ? g.lead : {}).filter(([, v]) => Array.isArray(v) && v.length === 2 && v.every(day) && v[1] <= state.clock.day)) };
+  state.guide = { first: g.first === true, fed: g.fed === true, drill: Array.isArray(g.drill) && g.drill.length === 2 && g.drill.every(day) && g.drill[0] <= state.clock.day ? g.drill : [0, 0], lead: Object.fromEntries(Object.entries(isObj(g.lead) ? g.lead : {}).filter(([, v]) => Array.isArray(v) && v.length === 2 && v.every(day) && v[1] <= state.clock.day)) };
 }
 
 /** The Card Cup: a running try needs a real rank, three real friends and a sensible count, or it is dropped. */

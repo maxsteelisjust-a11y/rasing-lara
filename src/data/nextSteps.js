@@ -19,6 +19,7 @@ export const NEXT = {
   show: 3, ideasFrom: 3,
   first: ['pet', 'eat', 'sit', 'dig1', 'dig'],
   firstDays: 2,   // after so many days they are over, whatever is still open
+  drills: 3,  // after so many lessons on a day no idea asks for one more: she has done enough, and other things get their turn
   stale: 2,   // game days a hint may be the first one, then it steps back one place
   quest: { icon: '📜', short: (name, title) => `${name}: ${title}`, ready: (name, title) => `“${title}” is done. ${name} would love to hear about it.` },
   title: 'What next?',

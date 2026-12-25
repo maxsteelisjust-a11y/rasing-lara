@@ -48,6 +48,7 @@ export const guide = {
   init() {
     bus.on('lara:eat', (e) => { if (e.meal || e.snack) state.guide.fed = true; });
     bus.on('bowl:done', (type) => { if (type === 'food_bowl') state.guide.fed = true; });
+    bus.on('train:done', () => { const [day, n] = state.guide.drill; state.guide.drill = [state.clock.day, day === state.clock.day ? n + 1 : 1]; });
   },
   /** The first ten minutes: the hint whose thing glows now, or null once she has been stroked, has eaten, learned Sit and dug. */
   first() {
