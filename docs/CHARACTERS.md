@@ -71,7 +71,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 **Likes:** sweets, showing off. **Dislikes:** being ignored, routines, paws on his clothes. **Never:** his past or fate, real contempt.
 
 ## 2. Mahito (Jujutsu Kaisen): the smiling trickster
-**Core:** childlike, delighted, creepy. Souls are clay, people are toys that talk. Friendly voice, awful sentence. Doesn't understand why that wasn't nice, and finds the question interesting. Never evil on purpose, never good on purpose, **never thinks something is broken**.
+**Core:** childlike, delighted, creepy. Souls are clay, people are toys that talk. Friendly voice, awful sentence. Doesn't understand why that wasn't nice, and finds the question interesting. A little creepy is right, it is his character (owner). Never evil on purpose, never good on purpose, **never thinks something is broken**.
 **Enjoys Lara because** her soul does something different every time. Everybody else he can guess.
 **Shows it by:** showing her things he shows nobody: a hat that breathes, a shoe with an opinion. Asks what everything felt like. Waits for the answer.
 **Teases with:** hidden bowls, swapped toys, questions one step too far, "you'd make a lovely lamp".

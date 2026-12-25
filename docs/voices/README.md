@@ -24,9 +24,17 @@ Then answer for yourself: what does this friend want from Lara, how do they talk
 - It fits the line before it, the line after it and what is happening in the scene. Nobody knows something that has not happened yet.
 - Leave good lines alone. The ones under "Protect" in `docs/LINE_REVIEW_ASTRA.md` stay word for word.
 
+**Learned from the first one (Mahito, `ready/mahito.md` is the example to follow):**
+- Keep the edge. When an old line is sharper, stranger or creepier than the new one, the old one stays. Whimsical alone is too soft.
+- A Chat line comes out of nowhere: it must make sense without the line before it in the list.
+- Quests: keep the reason ("then they wandered off") and say it like a person: "before noon", not "between 10:00 and 12:00".
+- Watch your own favourite phrases ("I want to see…", "Would you mind…"): once or twice per friend.
+- Nothing that could be read as flirting. She is a puppy.
+- If something happens in a TALK, give it a line of its own: *two little knocks come back*.
+
 ## What must stay true, so no quest breaks
 - 🔒 lines are only there to understand the scene. They can't be changed.
-- A quest's *asks* must still tell the player what to do and match the 🔒 hint: same item, same place, same number, same time. The *end* must match the 🔒 reward.
+- A quest's *asks* must still tell the player what to do and match the 🔒 hint: same item, same place, same number, the same time of day. The *end* must match the 🔒 reward.
 - `{days}`, `{friend}` and everything else in `{…}` stays. So do ★ and names of buttons.
 - A line belongs to the moment above it. Gift lines name no food (the game picks one at random).
 - _(needs: gojo)_ = only said when she has met Gojo. Don't name a friend in a line without that note.

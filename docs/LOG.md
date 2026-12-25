@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Astra + Claude (director chat) · Mahito's new voice is ready
+Did: Astra wrote his lines (docs/voices/new/mahito.md), checked in their scenes, small corrections, tried in the game and taken out again: docs/voices/ready/mahito.md. No game code changed.
+
 ## 2026-12-25 · Claude (director chat) · The voices are their own job now
 Did: `tools/voice_script.mjs` writes every friend's lines as a script (docs/voices/script/, 2,417 codes) and puts new words back without touching anything else; tried with good and bad lines, quests stay whole. docs/voices/README.md = the guide for Astra. The board: P1 without lines, V = the voices, P2 = they go in. No game code changed.
 
