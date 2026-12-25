@@ -44,13 +44,27 @@ At the end of your file write `SOFTER: ` and the codes of lines that did get mil
 - It fits the line before it, the line after it and what is happening in the scene. Nobody knows something that has not happened yet.
 - Leave good lines alone. The ones under "Protect" in `docs/LINE_REVIEW_ASTRA.md` stay word for word.
 
-**Learned from the first one (Mahito, `ready/mahito.md` is the example to follow):**
+**Learned so far (`ready/mahito.md` and `ready/pomni.md` are the examples to follow; Pomni needed almost nothing):**
 - Keep the edge. When an old line is sharper, stranger or creepier than the new one, the old one stays. Whimsical alone is too soft.
 - A Chat line comes out of nowhere: it must make sense without the line before it in the list.
 - Quests: keep the reason ("then they wandered off") and say it like a person: "before noon", not "between 10:00 and 12:00".
 - Watch your own favourite phrases ("I want to see…", "Would you mind…"): once or twice per friend.
-- Nothing that could be read as flirting. She is a puppy.
+- Nothing that could be read as flirting or worse. She is a puppy.
 - If something happens in a TALK, give it a line of its own: *two little knocks come back*.
+
+## Scenes with more than one of them
+Two friends are written as a pair, because they talk to each other. The pairs, in order: **Vox + SMG4**, **Jax + Gojo**, **Pierrot + the Grinch** (with Max), **the Jester + the Ticket Master**. Mahito and Pomni are ready: read their files in `ready/`, their new voices are what the others answer to. Last comes one pass over all of `12_together.md`.
+- **First each alone, then together.** Write both friends' own files, then read every scene they are in: `12_together.md`, `13_circus.md`, `14_present_job.md`, and their lines in somebody else's script (Jax speaks in Pomni's first meeting).
+- **They answer each other.** A group scene is not everybody saying one funny line in turn. Somebody wants something, somebody is in the way, somebody makes it worse, one of them wins, and Lara changes something.
+- **You may change the other one's line in a scene too, when the answer needs it.** Then it must be right for both. For friends who are ready, only when the scene is really better for it, with the reason behind it in the file.
+- **Everybody treats everybody differently.** Gojo and Mahito: smiling, and nobody blinks. Vox and SMG4: budget against talent. Jax and Pomni: he goes too far, she bites back. Mahito and Jax: partners, and Jax is a little scared. Pierrot steps in between, without a word. The Grinch counts the minutes. The table is in CHARACTERS.md, "Duo and group dynamics".
+- **Movie night and picnic:** a friend Lara hasn't met is not there and their lines are left out. Every line must work without the one before it, and names nobody, unless the scene says _(only (if: …))_.
+- **On a walk** two or three pass each other: two to four short bubbles. New ones are welcome, at most two for each pair of friends:
+```
+WALK vox + smg4
+- Vox: …
+- SMG4: …
+```
 
 ## What must stay true, so no quest breaks
 - 🔒 lines are only there to understand the scene. They can't be changed.
@@ -96,4 +110,4 @@ The codes belong to the script as it is now: don’t run `make` again before the
 `node tools/voice_script.mjs check docs/voices/new/<friend>.md`, then `compare`: every line beside its old one against "The edge" (this comes first, before anything else), read it as a story, fix, copy to `ready/`. Try all of `ready/` with `apply`, run `test_quests` and the browser scenes, put `src` back.
 
 ## For Claude Code, in step P2
-`node tools/voice_script.mjs apply docs/voices/ready/*.md` puts in every changed line. It compares all data before and after and undoes everything if anything else changed. A line that is not the same as in the script any more is left out and listed: put that one in by hand. STAGE, NEW and TALK are built with docs/PLAYTEST_1.md section 5. Write no lines of your own; a line that doesn't fit its bubble is noted in the LOG.
+`node tools/voice_script.mjs apply docs/voices/ready/*.md` puts in every changed line. It compares all data before and after and undoes everything if anything else changed. A line that is not the same as in the script any more is left out and listed: put that one in by hand. STAGE, NEW, TALK, WALK (at the end of their people's in CHATS, data/strolls.js) and every WISH marked “yes” are built with docs/PLAYTEST_1.md section 5. Write no lines of your own; a line that doesn't fit its bubble is noted in the LOG.

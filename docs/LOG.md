@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Astra + Claude (director chat) · Pomni's new voice is ready
+Did: docs/voices/ready/pomni.md, checked against her old lines and in every scene. From now on friends are written in pairs, with their scenes together (docs/voices/README.md). No game code changed.
+
 ## 2026-12-25 · Astra + Claude (director chat) · Mahito's new voice is ready
 Did: Astra wrote his lines (docs/voices/new/mahito.md), checked in their scenes, small corrections, tried in the game and taken out again: docs/voices/ready/mahito.md. No game code changed.
 
