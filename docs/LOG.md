@@ -12,6 +12,16 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · P1 saved: what is done, half done and missing
+Did: everything of P1 that is built is on `main` now and in the play build (the entry below says what it is).
+**Done:** docs/PLAYTEST_1.md sections 1 to 4: the mended things, the ways out, the long sleep, less waiting, quicker training, the gear, the Dolls page. All plain Node tests, the content check and the browser tests pass at 360 (ways out, long sleep and screens also at 412).
+**Half done:** section 6, two game weeks by taps. A new game got through its first three days, then the run stopped with the session. What it found: a paw print in the arch to the circus (mended), card finds opening on top of a card battle (still to look at). Place names that show when she walks in counted as "said too often": that is the watcher's mistake, not the game's.
+**Still missing from P1:** the new game from day 4 to 14 · the old save, two weeks · both again with a long sleep whenever What next? is empty.
+**P2 (the new lines) has begun and is NOT in the game yet:** nearly everything is written in (lines, lines by hearts, 34 talks, walks, asides, scene wishes, the checker without its 12 word rule); its tests, the small bubbles with long lines and the docs are open. It goes to `main` when it is tested.
+Three tests failed for reasons of their own and are mended: Gojo's stroll after her first lesson got in the way of the circus test, the Card Cup is closed on day 13 now, and the talk box was asked for too quickly on a busy computer.
+Next: P2 to its end, then the weeks by taps (they then have the new lines in them), then C0b.
+Art needed: none.
+
 ## 2026-12-25 · Claude · P1: what the owner found on the phone
 Did (docs/PLAYTEST_1.md sections 1 to 4, no new lines):
 **Mended.** Collars, scarf and ruffs lie behind her chin fluff in every pose. The training ring stands back left by the fountain, a little smaller, so the way from Town to Home is free. Every way out works at the first try: a tap anywhere near it, or a finger that rests there while she follows; passing by never takes her out. Rings in minigames start only as big as fits and never cover her face; the biscuit's ring sits beside her paw. A gear in the top bar opens Settings. The doll stand is gone: a Dolls page in the Collection shows all six (found or how to get it), and toys come out from under the sofa.
@@ -20,8 +30,8 @@ Did (docs/PLAYTEST_1.md sections 1 to 4, no new lines):
 **Quicker training.** Rings close 20% faster and the first one comes at once (the windows for Perfect, Great and Good are as wide as before), gauges and pauses 15% shorter. A lesson gives 15 XP plus 0 / 7 / 15, a scent 20. It starts about a second after the tap, runs through without stops, no tip card after two lessons, and ends in one small card under her: stars, the bar filling up, "Again" or "Done". Every tap is answered at once.
 Decided: holding the bed is for sleep now, so its Decorate page opens with the Decorate button only · time does not fly while a friend is visiting · morning coins only after a day on which something was done, habits count the last seven such days (else sleeping would pay) · the card lesson stays on day 2 · "Looking for the exit" opens on day 6, "The smallest show" on day 3 · energy per lesson stays 6: about a dozen lessons in a row, the cups still hold a skill at 3 and 6 · XP at the top of a tier shows "full" instead of a number that would be lost · the two stand pictures wait in `not_used_yet/`; who had bought the lilac one got the coins back.
 Found and mended on the way: a short stutter of the phone could turn a tap into a long press, and nothing happened. A tap is measured by the finger's own time now · with Odin switched off in Settings the kitchen still asked for the picture of his bowl · he steps aside at a run when she comes his way. · A paw print to follow could lie in the arch to the circus and take the tap that was meant for the way out: no print lies in a way out any more · whoever moved on twice while a picture was still loading (slow phone) could get an error, or things of the old place in the new one: everything that waits for a picture asks first whether it is still the same stay (`room.still()`) · after leading her out with a finger the buttons at the bottom stayed faint · the clock in the top bar was too small to tap while two needs were low.
-Tested: every way out of every place by taps, near taps and walks at 360 and 412 (96 each, at the first try), 900 walks past without leaving on paper; the long sleep, lessons, moving about, every screen at both sizes, Odin, tricks, trails, all minigames, battles, memory (still under 97 MB); three long sleeps in a row begun on each of the first 24 days, on paper: nothing gets lost, nothing gets stuck.
-Open: section 6, the two weeks by taps, is running; its finds come with the next entry. Section 5, the new lines, is step P2.
+Tested: every way out of every place by taps, near taps and walks at 360 and 412 (96 each, at the first try), 900 walks past without leaving on paper; the long sleep, lessons, moving about, Odin, tricks, trails, all minigames, battles, the circus story, closing in the middle, memory (still under 97 MB); three long sleeps in a row begun on each of the first 24 days, on paper: nothing gets lost, nothing gets stuck.
+Open: see the next entry. Section 5, the new lines, is step P2.
 Art needed: none.
 
 ## 2026-12-25 · Claude (director chat) · Odin, the softer sounds and the light version checked

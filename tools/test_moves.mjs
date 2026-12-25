@@ -41,6 +41,7 @@ const parts = {
   /** Every exit of every place, by its own sign; a tapped way out is never slower than about two seconds. */
   async exits(half, of) {
     const g = await open();
+    await g.ev(() => { window.__lara.state.circus.story.day = window.__lara.state.clock.day; });   // no scene of the circus story begins while she passes through
     const list = await g.ev(async () => { const { ROOMS } = await import('/src/data/rooms.js'); return Object.entries(ROOMS).flatMap(([id, r]) => Object.entries(r.exits || {}).map(([name, ex]) => [id, name, ex.to, !!ROOMS[ex.to]])); });
     const mine = list.filter(([, , , built], i) => built && i % of === half);
     for (const [from, name, to] of mine) {

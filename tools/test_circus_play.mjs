@@ -53,7 +53,8 @@ async function storyRun(from, to) {
   await g.ev(async () => {   // only Pierrot is a friend; the tent has just opened
     const { state } = window.__lara, { friends } = await import('/src/systems/friends.js');
     Object.assign(friends.of('pierrot'), { met: true, from: 0, points: 44, scenes: [2, 4], quest: 1 });
-    Object.assign(state, { place: 'park' }); state.meetings.done = ['pierrot']; state.skills.manners.level = 1; Object.assign(state.stats, { digs: 3 }); state.told = ['town', 'bakery', 'bow_shop', 'cups', 'acts', 'curio', 'puppets'];
+    Object.assign(state, { place: 'bedroom' });   // not in the park, where Gojo strolls over after her first lesson
+    state.meetings.done = ['pierrot']; state.skills.manners.level = 1; Object.assign(state.stats, { digs: 3 }); state.told = ['town', 'bakery', 'bow_shop', 'cups', 'acts', 'curio', 'puppets'];
   });
   let day = 6 + from, n = 0;
   if (from) await g.ev((k) => Object.assign(window.__lara.state.circus.story, { n: k, day: 6 + k }), from);

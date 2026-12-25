@@ -16,11 +16,13 @@ const idle = (g) => g.page.waitForFunction(() => !window.__lara.scenes.room().tr
 
 /** Ask with the talk box, as Daddy does. */
 async function ask(g, words) {
-  for (let k = 0; k < 8 && !(await g.page.locator('#ring button').count()); k++) {   // she may be on her way somewhere
-    await g.tapRoom(...(await g.ev(() => { const { lara } = window.__lara.scenes.room(), h = lara.headPoint(); return [h.x, h.y + (lara.y - h.y) * 0.4]; })));
+  const talk = g.page.locator('#ring button').filter({ hasText: 'Talk' });
+  for (let k = 0; k < 10; k++) {   // she may be on her way somewhere
+    if (!(await talk.count())) await g.tapRoom(...(await g.ev(() => { const { lara } = window.__lara.scenes.room(), h = lara.headPoint(); return [h.x, h.y + (lara.y - h.y) * 0.4]; })));
     await g.sleep(700);
+    if (await talk.count()) await talk.first().click({ timeout: 1500 }).catch(() => {});   // the ring closed again meanwhile: once more
+    if (await g.page.waitForSelector('.sheet.open .talk', { timeout: 1500 }).catch(() => null)) break;
   }
-  await g.tapText('Talk', '#ring button');
   await g.page.waitForSelector('.sheet.open .talk'); await g.sleep(350);
   if (words) { await g.page.fill('.talk input', words); await g.page.locator('.talk .go').click(); }
 }
