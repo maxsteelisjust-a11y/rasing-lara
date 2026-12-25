@@ -29,6 +29,12 @@ Quicker, less waiting, fun taps, clear minigames. Home is the heart. Personal, n
 
 Check afterwards: play all five lessons at 360x820, run `test_duel` and read each friend's number, use Go on five hints, one new game's first ten minutes.
 
+**Step 1b: P4, every day a small chapter** (docs/STORY_DAYS.md). When P3 is ticked and checked. The owner's direction: a story game with casual simulation, close to what it is now.
+
+**Send to Claude Code, new chat. Model: Opus, effort: High:**
+
+> Read CLAUDE.md and docs/TEAM.md, pull, read the newest entries in docs/LOG.md. Claim step P4 on docs/BOARD.md. The plan is docs/STORY_DAYS.md: do its parts in order, test and push each one before you start the next. Don't stop to ask: decide yourself, write each decision in the LOG and carry on. No new lines for the friends and no new art. No quest, scene, trigger or old save may break. Run all checks, test 360x820 first, then 412x880 (few screenshots, CLAUDE.md rule 8). Update Status, BOARD and LOG after every part. End with a short summary in plain words, the day table before and after, what was not tested, and Art needed.
+
 **Step 2: C0b, everything together.** Two game weeks by taps, a new game and an old save.
 
 **Send to Claude Code, new chat. Model: Opus, effort: High:**
