@@ -82,7 +82,7 @@ Every text that names a day or an hour is checked against the new table ("Come b
 - **The Jester:** stays in control. "He burned water" and "I don't have favourites… shut up" go or change. Keeping Pierrot silent is his rule because it works, he explains nothing kind about it. The shared poster is newer than Lara's first visit.
 - **The Ticket Master:** exactly ninety rules, rule one is LET THEM IN everywhere ("Rule one: enjoy yourself" → rule two). One punch a day is true, also in his chat. Paw prints stay because of a regulation he made up, not because of his heart. "She waited. I have the hours." goes: nobody makes Daddy feel guilty.
 - **The Grinch:** the Christmas meeting has a second opening for when she knows him already. The joke about Max's terrible taste once. Max is never ashamed of being happy.
-- **Max:** 4, 6 and 10 hearts: not three times lying down. He is clever: he notices what the Grinch needs before he does, fetches it, shares his hole with her and she jumps in.
+- **Max:** both at once (owner): sleepy and cuddly, and he notices everything. His lines are ready, `docs/voices/ready/max.md`.
 - **Not taken over:** the Jester counting eight words stays.
 
 A changed line must fit the scene, the quest and the line before and after it. Lines that work stay as they are.

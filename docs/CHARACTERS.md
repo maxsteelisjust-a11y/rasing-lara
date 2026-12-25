@@ -145,8 +145,8 @@ Raising Lara is a story you play. "Infuse their original character into the game
 **Core:** small, scruffy, loyal, with eyebrows that say everything. No words: barks, sighs, looks, actions.
 **Enjoys Lara because** dog.
 **Shows it by:** lying down next to her, half on top. That's it.
-**Clever:** sees what the Grinch needs before he does and fetches it. Rolls his eyes. Is happy and **never embarrassed about it**.
-**Hearts:** 2 gives her his favourite stick. 4 brings a card he isn't allowed to have. 6 catches the Grinch being kind, looks at Lara, both say nothing. 8 digs two holes; shares his; she jumps in. 10 his head on her back, and stays there.
+**Clever:** sleepy, cuddly and a bit clumsy, and all the same he sees what the Grinch needs before he does and fetches it. Rolls his eyes. Is happy and **never embarrassed about it**.
+**Hearts:** 2 gives her his favourite stick. 4 curls up beside her, with a card he isn't allowed to have. 6 falls asleep against her, opens one eye, sees the Grinch being kind and says nothing. 8 digs two holes and climbs into hers. 10 his head on her back, and stays there.
 **Likes:** `bone`, `biscuit`, belly rubs. **Dislikes:** being left behind. **Never:** treated badly, in danger.
 
 ## 10. The Jester (The Freak Circus): the ringmaster who owns the room
