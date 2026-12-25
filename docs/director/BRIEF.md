@@ -43,6 +43,12 @@ Check afterwards: play all ten by taps, read every new line in its scene, one co
 
 > Read CLAUDE.md and docs/TEAM.md, pull, read the newest entries in docs/LOG.md. Claim step P5 on docs/BOARD.md. The plan is docs/STORY_DAYS.md: do its parts in order, test and push each one before you start the next. Don't stop to ask: decide yourself, write each decision in the LOG and carry on. No new lines for the friends and no new art. No quest, scene, trigger or old save may break. Run all checks, test 360x820 first, then 412x880 (few screenshots, CLAUDE.md rule 8). Update Status, BOARD and LOG after every part. End with a short summary in plain words, the day table before and after, what was not tested, and Art needed.
 
+**Step 1d: P6, small art and pale words** (after P5): the new pose, 26 icons, the pale words in the Dig lesson. Everything is in the two READMEs under `assets/incoming/`. Gemini (free) is a good art helper: attach a picture of ours, bright green background, 3 x 3 icons at once; poses need two tries.
+
+**Send to Claude Code, new chat. Model: Sonnet, effort: High:**
+
+> Read CLAUDE.md and docs/TEAM.md, pull, read the newest entries in docs/LOG.md. Claim step P6 on docs/BOARD.md. The pictures and what to do with them are in assets/incoming/lara_hold_back/README.md and assets/incoming/icons_gemini/README.md. Also make the words Cold, Warm, Hot and the digs left in the Dig lesson easy to read. Nothing else changes. Run the checks that fit, test 360x820 first, then 412x880 (few screenshots, CLAUDE.md rule 8). Commit and push to main. Update Status, BOARD and LOG. End with a short summary in plain words, what was not tested, and Art needed.
+
 **Step 2: C0b, everything together.** Two game weeks by taps, a new game and an old save.
 
 **Send to Claude Code, new chat. Model: Opus, effort: High:**

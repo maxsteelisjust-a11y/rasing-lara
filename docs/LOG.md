@@ -48,6 +48,11 @@ Decided: more hearts were not needed (they were full by day 18; what was missing
 Found: test_duel failed now and then because a tricky opponent slips one time in ten since P3; the test plays without the slip.
 Open (the rest of P5, in this order): 3 needs a third slower and never in scenes, one sweet ask · 4 variety in cooking, bath, brushing · 5 list of rewards, big and small · 6 done, checked up to day 40 · then tests at both sizes, old saves on day 12 and 25, three first days by taps, then C0b.
 
+## 2026-12-26 · Claude (director chat) · 26 icons, staged
+Did: painted icons (made with Gemini) for every place on the Map, the five lessons, the guide, Potty, Shops and Acts wait in `assets/incoming/icons_gemini/`, for step P6. The game itself is unchanged.
+Tested: cut out and looked at in button and Map size.
+Art needed: none
+
 ## 2026-12-26 · Claude (director chat) · One new pose for Lara, staged
 Did: Lara holding back from a biscuit (made with Gemini, approved by the owner) waits in `assets/incoming/lara_hold_back/`, only for Vox's biscuit scene; step P6 on the board. The game itself is unchanged.
 Tested: cut out and compared with `idle` and `look` at game size.
