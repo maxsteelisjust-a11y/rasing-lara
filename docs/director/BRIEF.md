@@ -66,7 +66,6 @@ Quicker, less waiting, fun taps, clear minigames. Home is the heart. Personal, n
 
 ## Open, nothing waits for it
 - A second reader (Astra) for Pierrot, the Grinch, Max, the Jester and the Ticket Master, once there is ChatGPT credit again.
-- Softer versions of eight button and reward sounds wait in `docs/director/softer_sounds/`. They only go in if the owner says yes.
 - Twelve groups of unused pictures: the owner may say which can go for good (`docs/reference/art_sources/not_used_yet/README.md`).
 - Small art: Odin's bowl empty and full, bath foam, Lara on the toilet from the front, walking pictures for the 8 town customers.
 
