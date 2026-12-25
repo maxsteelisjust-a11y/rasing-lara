@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Astra + Claude (director chat) · Jax and Gojo are ready
+Did: docs/voices/ready/jax.md and gojo.md, alone and in their scenes together; Gojo no longer swears anywhere. Six of eleven done. Next: Pierrot, the Grinch and Max. No game code changed.
+
 ## 2026-12-25 · Astra + Claude (director chat) · Vox and SMG4 are ready
 Did: docs/voices/ready/vox.md and smg4.md, alone and in their scenes together. Four of eleven done. Next: Jax + Gojo. No game code changed.
 

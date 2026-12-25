@@ -52,11 +52,13 @@ At the end of your file write `SOFTER: ` and the codes of lines that did get mil
 - Nothing that could be read as flirting or worse. She is a puppy.
 - Swearing: where the joke is just as good without the word, leave it out. Then it hits when it comes.
 - Say "the training ring in the park", not "park mat". No real countries or real people.
+- **Pierrot:** the mime is a thing one can see, exact and a little too much (*counts your paws. Counts them again, slower*), never a feeling in stars (*is sad*). What he says instead when alone is not the same thing in words: few words that make the mime stranger, or closer. In "The missing staff" (13_circus.md) he must not speak in front of the Jester: "It was me" and "It gets cold" become mime, the plan is in PLAYTEST_1 5c.
+- **The Grinch:** his complaints have details nobody asked for. **Max:** what he does, not what he feels; he is funnier the calmer he is.
 - On a WALK nothing can happen, there are only bubbles.
 - If something happens in a TALK, give it a line of its own: *two little knocks come back*.
 
 ## Scenes with more than one of them
-Two friends are written as a pair, because they talk to each other. Vox and SMG4 are ready. The pairs that are left, in order: **Jax + Gojo**, **Pierrot + the Grinch** (with Max), **the Jester + the Ticket Master**. Mahito, Pomni, Vox and SMG4 are final: read their files in `ready/`, their new voices are what the others answer to. Last comes one pass over all of `12_together.md`.
+Two friends are written as a pair, because they talk to each other. Vox and SMG4, Jax and Gojo are ready. The pairs that are left, in order: **Pierrot + the Grinch** (with Max), **the Jester + the Ticket Master**. Mahito, Pomni, Vox, SMG4, Jax and Gojo are final: read their files in `ready/`, their new voices are what the others answer to. Last comes one pass over all of `12_together.md`.
 - **First each alone, then together.** Write both friends' own files, then read every scene they are in: `12_together.md`, `13_circus.md`, `14_present_job.md`, and their lines in somebody else's script (Jax speaks in Pomni's first meeting).
 - **They answer each other.** A group scene is not everybody saying one funny line in turn. Somebody wants something, somebody is in the way, somebody makes it worse, one of them wins, and Lara changes something.
 - **You may change the other one's line in a scene too, when the answer needs it.** Then it must be right for both. For friends who are ready, only when the scene is really better for it, with the reason behind it in the file.
