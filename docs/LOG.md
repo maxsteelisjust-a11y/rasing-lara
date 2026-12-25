@@ -12,6 +12,18 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude · B3: Odin lives here
+Did: Odin is in the house: bedroom, lounge, kitchen, bathroom, one room at a time, from the start and in every old save. He wanders, sits, naps (sometimes upside down), trots after Lara, waits by the door when she comes home, plays, begs when somebody cooks, eats or visits, and some nights sleeps beside her. A tap = a scratch, another one = a belly rub, asleep = one ear moves. He never talks: poses and a small sign over his head.
+Mischief: carries off one of her toys and sits on it, looks at the wall beside the cookie jar, lies on exactly the thing you wanted, walks in and out again, steals the sofa, copies her tricks badly, steals her bed. For looking after him he gets new ideas (one after every fifth time): the toy hidden behind him, fainting, her shadow, staring at nothing, boo, collecting toys.
+Care: his own bowl in the kitchen, once a day (or he brings the empty bowl and stares), a bath, brush, nails, ears, and now and then a day in his blanket. At most one thing a day, a few taps on him right there, never after a miss: next morning it has sorted itself out. He always gets well.
+His five sounds (two takes each) are in, softer than Lara's. Every friend who visits has lines about him, one a visit; SMG4, Gojo and Pomni give in when he begs. Settings: "Odin at home".
+Never in the way: he keeps clear of Lara, doors, bowls and everything that can be tapped, a tap always means the thing under him, he gets up when she comes, and he leaves for the potty, scenes and the bed.
+Decided: his bowl is lilac and made from his own picture. Seven jokes from the start, six to learn. First care after two days, poorly not before his ninth day. Slipper and cooking spoon are left out (no picture), the present is a towel. He lives by real time, so a quick day does not make him run.
+Fixed on the way: his bowl took taps only on its upper edge after a meal; if Lara stood in his place by the tub the bath was forgotten.
+Tested: `test_odin` (two game weeks, two game years of care on paper, every spot in every room), `test_odin_play` by taps (a whole hour at home in all rooms, every joke and game, all care, taps, every friend), every other test, 360x820 and 412x880. Not yet on the real phone.
+Open: nothing.
+Art needed: his bowl, empty and full, as its own picture (the one now is cut out of his "carrying the bowl" pose). Nice one day: a slipper and a cooking spoon for him to carry.
+
 ## 2026-12-25 · Claude (director chat) · Character sheets rewritten
 Did: CHARACTERS.md, all eleven sheets new and in one shape; the friendship in six steps from curious to friends, with a possessive (yandere) streak as comedy, never romance. VOICES.md: old rules and lines that said otherwise taken out. PLAYTEST_1 5c: line pools by hearts. No game code changed.
 

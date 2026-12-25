@@ -11,6 +11,8 @@ import { SKILLS, trailCap } from '../data/skills.js';
 import { SCENTS, KEEPSAKES } from '../data/scents.js';
 import { TRICKS, TIMES } from '../data/tricks.js';
 import { HABITS } from '../data/habits.js';
+import { CARE } from '../data/odin.js';
+import { HOUSE } from '../data/rooms.js';
 import { CUPS, skillCap } from '../data/cups.js';
 import { CIRCUS_ID, CIRCUS_CUPS } from '../data/circusCups.js';
 import { CARDS } from '../data/cards.js';
@@ -92,6 +94,7 @@ export function sanitize() {
   }
   cleanScents();
   cleanTricks();
+  cleanOdin();
   for (const [id, s] of Object.entries(state.skills)) {
     if (!SKILLS[id] || !isObj(s)) { delete state.skills[id]; continue; }
     s.level = Number.isFinite(s.level) ? Math.min(SKILLS[id].trails ? trailCap(id, state.scents.n) : skillCap(state.cups[id]), Math.max(0, Math.floor(s.level))) : 0;
@@ -211,6 +214,19 @@ function cleanTricks() {
   state.tricks = Object.fromEntries(Object.entries(isObj(state.tricks) ? state.tricks : {}).filter(([id, v]) => TRICKS[id]?.who && n(v) > 0).map(([id, v]) => [id, Math.min(TIMES.at(-1), n(v))]));
   state.habits = Object.fromEntries(Object.entries(isObj(state.habits) ? state.habits : {}).filter(([d, v]) => +d >= 0 && +d <= state.clock.day && isObj(v))
     .map(([d, v]) => [d, Object.fromEntries(Object.keys(HABITS.kinds).filter((k) => n(v[k]) > 0).map((k) => [k, Math.min(HABITS.most, n(v[k]))]))]));
+}
+
+/** Odin: a room of the house, whole numbers, needs that exist and none planned further off than its rhythm. */
+function cleanOdin() {
+  const fresh = freshState().odin, o = state.odin = { ...fresh, ...(isObj(state.odin) ? state.odin : {}) }, day = state.clock.day;
+  if (!HOUSE.includes(o.room)) o.room = fresh.room;
+  for (const k of ['day', 'well', 'fed', 'bite', 'stared', 'sweet', 'thanked', 'told', 'cares']) o[k] = Number.isFinite(o[k]) ? Math.max(0, Math.floor(o[k])) : 0;
+  for (const k of ['day', 'well', 'fed', 'bite', 'stared', 'sweet', 'thanked', 'told']) o[k] = Math.min(o[k], day);
+  if (!isObj(o.next)) o.next = {};
+  if (o.day) for (const [id, c] of Object.entries(CARE)) o.next[id] = Number.isFinite(o.next[id]) ? Math.min(o.next[id], day + Math.max(c.every, c.first)) : day + c.first;
+  if (!isObj(o.need) || !CARE[o.need.id] || !Number.isFinite(o.need.from)) o.need = null;
+  o.last = (Array.isArray(o.last) ? o.last : []).filter((id) => typeof id === 'string').slice(0, 2);
+  if (!isObj(o.heard)) o.heard = {};
 }
 
 /** The scents: known keepsakes once each, today's trail only if it leads somewhere (else a new one is laid). */

@@ -393,4 +393,10 @@ export const MIGRATIONS = {
     d.version = 57;
     return d;
   },
+  // v57 -> v58: Odin lives in the house. He was always there, so nobody meets him: his first needs come a few days from now.
+  57: (d) => {
+    d.odin = { room: 'lounge', day: 0, next: {}, need: null, ill: null, well: 0, fed: 0, bite: 0, stared: 0, sweet: 0, thanked: 0, told: 0, cares: 0, met: false, last: [], heard: {} };
+    d.version = 58;
+    return d;
+  },
 };

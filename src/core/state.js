@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 57;
+export const SAVE_VERSION = 58;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -60,6 +60,7 @@ export function freshState() {
     digs: asMap(),
     tricks: asMap(),                       // tricks friends taught her (systems/tricks.js): { untouchable: times done }
     habits: asMap(),                       // what Daddy did with her lately (systems/habits.js): { game day: { dig: points } }
+    odin: { room: 'lounge', day: 0, next: asMap(), need: null, ill: null, well: 0, fed: 0, bite: 0, stared: 0, sweet: 0, thanked: 0, told: 0, cares: 0, met: false, last: [], heard: asMap() }, // the small dog who lives here (systems/odin.js)
     scents: { n: 0, last: 0, now: null, zone: null, found: [], rug: false }, // trails of paw prints (systems/scents.js): how many followed, game day of the last, today's { thing, zone, day }, keepsakes found, the prize is out
     friends: asMap(),                      // per visitor: points, met, quest step… (systems/friends.js)
     presents: { got: [], tell: [] },       // the friends' house pieces and costumes (systems/presents.js): handed over; ones an old save got whose words are still to be said

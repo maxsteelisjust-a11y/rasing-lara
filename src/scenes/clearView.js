@@ -13,10 +13,10 @@ export class ClearView {
     room.events.once('shutdown', () => { room.events.off('preupdate', back); this.glass.clear(); });
   }
 
-  /** Everybody who can stand in front of her: friends, the people of a scene, folk in town, a customer. */
+  /** Everybody who can stand in front of her: friends, the people of a scene, folk in town, a customer, Odin. */
   people() {
-    const { visitors, residents, meetings, strollers, shop } = this.room;
-    return [...[visitors, residents].flatMap((f) => Object.values(f.list)).map((it) => it.img), ...Object.values(meetings.actors).filter((a) => a.getData('kind')), ...strollers.list.map((s) => s.img), shop.who?.img].filter((o) => o?.active);
+    const { visitors, residents, meetings, strollers, shop, odin } = this.room;
+    return [...[visitors, residents].flatMap((f) => Object.values(f.list)).map((it) => it.img), ...Object.values(meetings.actors).filter((a) => a.getData('kind')), ...strollers.list.map((s) => s.img), shop.who?.img, odin?.fig?.glass].filter((o) => o?.active);
   }
 
   her() { const L = this.room.lara; return herBox(L, L.dh * L.scaleY); }

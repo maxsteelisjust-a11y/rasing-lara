@@ -1,4 +1,4 @@
-// What is heard when: listens to everything that happens in the game and plays the sound that data/sounds.js gives it, never too often, never two of Lara's own at a time, and hushed while she
+// What is heard when: listens to everything that happens in the game and plays the sound that data/sounds.js gives it, never too often, never two of Lara's own (or of Odin's) at a time, and hushed while she
 // sleeps; and the background music, which follows the light. core/sound.js is the player, the sliders are settings (core/settings.js).
 import { bus } from '../core/bus.js';
 import { state } from '../core/state.js';
@@ -16,9 +16,9 @@ const asleep = () => state.lara.activity === 'sleeping';
 
 const free = {};           // sound → when it may be heard again
 const lastTake = {};       // sound → the version heard last
-let laraUntil = -Infinity, laraAt = -Infinity, chimeAt = -Infinity, uiAt = -Infinity;
+let odinUntil = -Infinity, laraUntil = -Infinity, laraAt = -Infinity, chimeAt = -Infinity, uiAt = -Infinity;
 /** As if it had been quiet for a long time (the tests). */
-export function forget() { for (const k of Object.keys(free)) delete free[k]; laraUntil = laraAt = chimeAt = uiAt = -Infinity; }
+export function forget() { for (const k of Object.keys(free)) delete free[k]; odinUntil = laraUntil = laraAt = chimeAt = uiAt = -Infinity; }
 
 /** One of its versions, never the same one twice in a row. */
 export function takeOf(name) {
@@ -36,6 +36,8 @@ export function play(name, { rest = 0, vol = 1 } = {}) {
   let wait = 0;
   if (s.by === 'lara') {
     if (asleep() !== (name === 'sleep') || t < laraUntil || t - laraAt < rest) return false;
+  } else if (s.by === 'odin') {
+    if (t < odinUntil) return false;
   } else if (s.by === 'chime') {
     wait = Math.max(0, chimeAt + CHIME.gap - t);
     if (wait > CHIME.wait) return false;
@@ -43,6 +45,7 @@ export function play(name, { rest = 0, vol = 1 } = {}) {
   if (!sound.play(takeOf(name), s.vol * vol * (asleep() && name !== 'sleep' ? ASLEEP.effects : 1), wait)) return false;
   free[name] = t + between(s.every);
   if (s.by === 'lara') { laraAt = t; laraUntil = t + LARA_MS; }
+  if (s.by === 'odin') odinUntil = t + s.len;
   if (s.by === 'chime') chimeAt = t + wait;
   if (s.ui) uiAt = t;
   return true;

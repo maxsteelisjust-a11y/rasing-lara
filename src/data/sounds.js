@@ -3,7 +3,7 @@
 
 // SOUNDS. vol = loudness, 1 = the file as it is, never above 1 (what is heard = vol x the slider). every = this one is not heard again within so many ms ([from, to] = a new wait each time).
 // takes = its versions: one by luck, never the same one twice in a row. by: 'lara' = her own sounds, never two together, and all but `sleep` rest while she is asleep;
-// 'chime' = little tunes that wait their turn (CHIME) instead of ringing through each other. ui = a screen's own sound: the soft tap of the button that opened it is left out.
+// 'odin' = the small dog's, softer than hers, never two together and `len` ms long; 'chime' = little tunes that wait their turn (CHIME) instead of ringing through each other. ui = a screen's own sound: the soft tap of the button that opened it is left out.
 export const SOUNDS = {
   tap:     { vol: 0.7, every: 70 },
   open:    { vol: 0.8, every: 400, ui: true },
@@ -23,6 +23,11 @@ export const SOUNDS = {
   happy:   { vol: 0.9, every: 5000, by: 'lara', takes: ['happy', 'happy_2', 'happy_3'] },
   want:    { vol: 0.8, every: 30000, by: 'lara', takes: ['want', 'want_2', 'want_3'] },
   sleep:   { vol: 0.6, every: [30000, 60000], by: 'lara', takes: ['sleep', 'sleep_2', 'sleep_3'] },
+  odin_boof:    { vol: 0.55, every: 20000, by: 'odin', len: 500, takes: ['odin_boof_A', 'odin_boof_B'] },
+  odin_sneeze:  { vol: 0.5, every: 8000, by: 'odin', len: 900, takes: ['odin_sneeze_A', 'odin_sneeze_B'] },
+  odin_snore:   { vol: 0.45, every: [45000, 90000], by: 'odin', len: 2200, takes: ['odin_snore_A', 'odin_snore_B'] },
+  odin_begging: { vol: 0.36, every: 15000, by: 'odin', len: 800, takes: ['odin_begging_A', 'odin_begging_B'] },
+  odin_caught:  { vol: 0.55, every: 6000, by: 'odin', len: 800, takes: ['odin_caught_A', 'odin_caught_B'] },
 };
 
 // Little tunes one after the other: the next starts `gap` ms after the last, and one that would have to wait longer than `wait` is left out.
@@ -100,6 +105,8 @@ export const WHEN = [
   { on: 'needs:low', play: 'want', rest: 8000, room: true },
   { on: 'fx', is: 'sleep_zs', play: 'sleep', room: true },            // the little z's: only now and then one is heard (SOUNDS.sleep)
   { on: 'lara:cuddled', play: 'sleep' },
+  // ---- Odin (scenes/odinActs.js `says`)
+  ...['boof', 'sneeze', 'snore', 'begging', 'caught'].map((is) => ({ on: 'odin:says', is, play: `odin_${is}`, room: true })),
 ];
 
 // The two tunes. dark = from this much night on (data/sky.js: the sunset, soon after 20:00, and the sunrise) and wherever it is always evening (the circus, the Noodle Bar) the night tune plays;

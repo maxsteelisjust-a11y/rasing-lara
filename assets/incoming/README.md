@@ -1,6 +1,6 @@
 # Art inbox (from the owner, Dec 2026)
 
-**Waiting for Claude right now:** `final_set/` (the 8 keepsakes for board step B1, the app icon for C3) and `odin/` (B3), owner-approved, README included.
+**Waiting for Claude right now:** `final_set/` (the app icon for board step C3; its 8 keepsakes are in the game), owner-approved, README included.
 
 **Processed 24 Dec 2026 (Claude):** from `final_set/`: `mahito_burrow_*` → `rooms/mahito_burrow_day|night`; `burrow_outside` → `scenery/burrow_door_*` and, with the curtain drawn, `scenery/burrow_shut_*`; `training_ring` → `scenery/training_ring_*` + `training_cones_*` (what stands in front of her); the night ones tinted to match the lawn; `trophy_card_*` → `items/trophy_card_*`. Made from the burrow's picture: `scenery/burrow_chair_*` (its front), `burrow_lamp_*` (bent), `burrow_bunny_*` (one shelf up). Those sources and `preview_park` removed, the README stays.
 

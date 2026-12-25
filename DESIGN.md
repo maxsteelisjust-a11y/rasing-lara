@@ -391,6 +391,8 @@ art list). Decisions (design session, 20 Dec 2026):
 Decorate mode (like My Tamagotchi Forever): pick a room slot (wall, floor, bed, sofa, lamp, bowl…),
 swipe through owned/buyable variants, live preview, buy & place. Later: free placement of small décor.
 
+**Odin** ✔ built (25 Dec 2026, docs/REFINE_PLAN.md §11): the owner's own dog lives in the house. Company, mischief and a little care; no hearts, quests or coins, and nothing else depends on him.
+
 ### 10.1 Rooms are a shell + slots (owner decision, Dec 2026)
 Every room = one **empty room shell** (walls, floor, window, lanterns; day + night) plus **furniture slots**
 filled from data. Each slot holds one sprite the player can swap in Decorate mode. Nothing important is

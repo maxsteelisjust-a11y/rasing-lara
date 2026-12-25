@@ -6,6 +6,7 @@
 // During a tug game every swipe anywhere is a pull; while she waits to fetch, holding the floor aims the
 // throw (dotted arch) and letting go throws (toyPlay.js).
 // During a potty trip, the walk included, every tap is for her and cheers her on (roomPotty.js); only the ways out still work.
+// Odin (roomOdin.js) comes after everything else under the finger: a tap or a stroke on him; moving on off him steers her as always.
 // There is no drag-to-look: the camera always follows Lara (roomCamera.js).
 import { STEER } from '../data/behaviours.js';
 import { help } from '../systems/help.js';
@@ -16,12 +17,13 @@ import { SLEEP_CUDDLE } from '../data/petting.js';
 const TAP_TRAVEL = 22;   // finger travel (canvas px) still counted as a tap
 const TAP_MS = 320;      // a press shorter than this is a tap
 const STROKE_STEP = 70;  // finger travel on Lara per petting "stroke"
+const ODIN_STEP = 45, ODIN_FAR = 150;   // finger travel on Odin per stroke; so far from him (room units) the finger is after something else
 const TUG_STEP = 50;     // finger travel in one direction that counts as a tug pull (back and forth = 2)
 
 export class RoomInput {
   constructor(room) {
     this.room = room;
-    this.mode = null;      // 'lara' | 'cuddle' | 'floor' | 'prop' | 'follow' | 'tug' | 'aim' | 'potty'
+    this.mode = null;      // 'lara' | 'cuddle' | 'floor' | 'prop' | 'follow' | 'tug' | 'aim' | 'potty' | 'odin'
     this.pointer = null;
     this.hushAt = 0;
     const inp = room.input;
@@ -44,10 +46,17 @@ export class RoomInput {
     if (play.capturing()) { this.mode = 'tug'; this.tugDir = 0; return; }
     if (play.aiming()) { this.mode = 'aim'; play.aimDown(this.world(p)); return; }
     if (potty.holding && !over.some((o) => o.getData?.('exit'))) { this.mode = 'potty'; return; }
+    if (over[0]?.getData?.('odin')) over = this.beneath(p);
     if (over.includes(lara.img)) { this.mode = 'lara'; this.zone = this.room.petting.zoneAt(this.world(p)); return; }
     this.prop = over.find((o) => o.getData?.('tap')) || null;
     this.slot = over.find((o) => o.getData?.('slot'))?.getData('slot') || null;   // furniture under the finger
-    this.mode = this.prop ? 'prop' : 'floor';
+    this.mode = this.prop?.getData('odin') ? 'odin' : this.prop ? 'prop' : 'floor';
+  }
+
+  /** Odin is on top: everything under the finger, him last, so he never takes a tap that was meant for something else. */
+  beneath(p) {
+    const { input } = this.room, all = input.sortGameObjects(input.hitTestPointer(p), p);
+    return [...all.filter((o) => !o.getData?.('odin')), ...all.filter((o) => o.getData?.('odin'))];
   }
 
   move(p) {
@@ -59,6 +68,10 @@ export class RoomInput {
     else if (this.mode === 'aim') this.room.play.aimMove(this.world(p));
     else if (this.mode === 'lara') {
       if (this.travelled > STROKE_STEP) { this.travelled = 0; this.stroked = true; this.room.petting.stroke(this.zone, p.worldX, p.worldY); }
+    } else if (this.mode === 'odin') {
+      const f = this.room.odin.fig, at = this.world(p);
+      if (!f || Math.hypot(at.x - f.x, at.y - (f.y - 50)) > ODIN_FAR) this.startFollow();
+      else if (this.travelled > ODIN_STEP) { this.travelled = 0; this.stroked = true; this.room.odin.stroke(); }
     } else if (this.mode !== 'follow' && this.mode !== 'cuddle' && this.mode !== 'potty' && this.travelled > TAP_TRAVEL) this.startFollow();
   }
 
@@ -71,6 +84,7 @@ export class RoomInput {
     else if (mode === 'follow') { brain.endFollow(); bus.emit('steer', false); }
     else if (mode === 'cuddle') this.room.petting.holdEnd();
     else if (mode === 'lara' && quick && !this.stroked) { this.room.exits.letGo(); if (this.room.tricks.dodged()) return; if (this.zone === 'tail') this.room.petting.tail(); else { bus.emit('tap'); bus.emit('lara:tapped'); } }
+    else if (mode === 'odin') { if (quick && !this.stroked) this.room.odin.tap(); }
     else if (mode === 'prop' && quick) this.room.tapProp(this.prop, this.world(p));
     else if (mode === 'floor' && quick) {
       this.room.exits.aim(this.world(p));

@@ -1,5 +1,6 @@
 // Lara does a trick (data/tricks.js): turns its steps into her plan, wobbly, neat or showing off as well as she can it (systems/tricks.js), a sweet wrong try when she can't. Daddy asks for one in the talk box
 // (actors/listen.js), a friend shows her one (ui/visitorTalk.js), and now and then she practises by herself. "Untouchable" waits for a tap and jumps away from it. A friend who is there may say something.
+import { bus } from '../core/bus.js';
 import { needs } from '../systems/needs.js';
 import { tricks } from '../systems/tricks.js';
 import { minigameOpen } from '../minigames/engine.js';
@@ -51,7 +52,7 @@ export class LaraTricks {
     ];
     return new Promise((over) => {
       let end = null;
-      const done = (ok) => { if (!end) { end = true; clearInterval(this.watch); if (ok && stage !== 'wrong') { tricks.done(id); if (!alone && !talk) this.comment(id); } over(ok); } };
+      const done = (ok) => { if (!end) { end = true; clearInterval(this.watch); if (ok && stage !== 'wrong') { tricks.done(id); if (!alone && !talk) { this.comment(id); bus.emit('trick:done', id); } } over(ok); } };
       clearInterval(this.watch);
       brain.setPlan([...list.map((s) => this.stepOf(s)), { pose: 'idle', ms: 400, call: () => done(true) }], this.owner);
       this.watch = setInterval(() => { if (!room.sys.isActive() || !brain.busyWith(this.owner)) done(false); }, 250);   // Daddy called her away, or she fell asleep

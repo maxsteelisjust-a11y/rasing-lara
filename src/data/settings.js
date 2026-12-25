@@ -6,7 +6,7 @@ import { SIZE } from './lara.js';
 import { VISITORS as GUEST } from './roomFit.js';
 import { SPEEDS } from './sky.js';
 
-export const NORMAL = { fullscreen: true, zoom: ZOOM.default, bigText: false, lessEffects: false, speed: 10, laraSize: null, visitorSize: null,
+export const NORMAL = { fullscreen: true, zoom: ZOOM.default, bigText: false, lessEffects: false, speed: 10, odin: true, laraSize: null, visitorSize: null,
   sfx: 0.7, sfxOn: true, music: 0.5, musicOn: true };   // a size of null = the game's own size, also when that changes later
 
 export const RANGES = { zoom: ZOOM, laraSize: { ...SIZE, own: SIZE.base }, visitorSize: { ...GUEST.size, own: GUEST.size.base }, sfx: { min: 0, max: 1, step: 0.05 }, music: { min: 0, max: 1, step: 0.05 } };
@@ -29,6 +29,7 @@ export const GROUPS = [
   ] },
   { id: 'lara', title: 'Lara', rows: [
     { kind: 'choice', key: 'speed', text: 'How fast her day goes by', options: SPEEDS },
+    { kind: 'switch', key: 'odin', text: 'Odin at home', note: 'Off: he sleeps somewhere else, and nothing happens to him' },
   ] },
   { id: 'help', title: 'Help', rows: [
     { kind: 'button', act: 'help', text: 'Explain the games and tips again', button: '💡 Show help again' },

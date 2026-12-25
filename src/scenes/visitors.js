@@ -49,6 +49,7 @@ export class Visitors extends Figures {
   /** A scene plays: everyone else steps out of the picture until it is over. */
   hush(on) {
     this.room.visit?.hush(on);
+    this.room.odin?.hush(on);
     this.strolls?.hush(on);
     this.fade(on);
   }

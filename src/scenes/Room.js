@@ -2,7 +2,7 @@
 // (roomProps.js), the big pieces painted into the picture (roomPainted.js) and what Lara does at them (cosySpots.js), perspective, Lara (rig + brain) steered by touch (roomInput.js), and the camera.
 // Lara and every standing piece sort by how far forward they stand, so she can walk behind the bed.
 // Toy games run in actors/toyPlay.js; eating, kitchen props and after-care moments in roomCare.js; bowls in
-// roomBowls.js; dig spots outside in digSpots.js, a trail of paw prints in scentTrail.js; visitors in visitors.js, the two who run the circus in residents.js, a friend's visit to the house in roomVisit.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
+// roomBowls.js; dig spots outside in digSpots.js, a trail of paw prints in scentTrail.js; visitors in visitors.js, the two who run the circus in residents.js, a friend's visit to the house in roomVisit.js, Odin in roomOdin.js; meeting events in meetingScene.js; a quest's lost things in questItems.js; a shop's counter and customers in shopFloor.js; the town's signs in townSigns.js and noodleLantern.js; ways out to the next room in roomExits.js; Daddy's petting in actors/petting.js; lamp bedtime in roomBedtime.js + dreamBubble.js; the low-need bubble by her head in needBubble.js. The class runs as two scenes ('Room', 'RoomB') so
 // the next room can slide in while this one slides away (core/scenes.js).
 import { ensure } from '../core/assets.js';
 import { clock } from '../core/clock.js';
@@ -24,6 +24,7 @@ import { Residents, residentImages } from './residents.js';
 import { DoorNote } from './doorNote.js';
 import { BurrowDoor } from './burrowDoor.js';
 import { RoomVisit } from './roomVisit.js';
+import { RoomOdin, odinImages } from './roomOdin.js';
 import { MeetingScenes } from './meetingScene.js';
 import { QuestItems, itemImages } from './questItems.js';
 import { ShopFloor, shopImages } from './shopFloor.js';
@@ -63,7 +64,7 @@ const multiply = (a, b) => Phaser.Display.Color.GetColor(...[16, 8, 0].map((s) =
 /** Every picture a place needs before it can show (core/scenes.js loads them while the last room is still up). */
 export function roomImages(place) {
   const room = ROOMS[place], toys = state.bag.toys.map((id) => (isOn(TOYS[id]) ? TOYS[id].img : null));
-  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...(SCENTS.zones.includes(place) ? TRAIL_IMAGES : []), ...visitorImages(place), ...residentImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room), ...cupSignImages(room),
+  return [room.day, room.night, ...propImages(place, room), ...toys, 'fx/magic_twinkle', ...(room.digs ? DIG_IMAGES : []), ...(SCENTS.zones.includes(place) ? TRAIL_IMAGES : []), ...visitorImages(place), ...residentImages(place), ...odinImages(place), ...itemImages(room), ...shopImages(place), ...signImages(place), ...lanternImages(room), ...cupSignImages(room),
     ...wallsOn(room).map((w) => w.img), ...paintedImages(room)];
 }
 
@@ -125,6 +126,7 @@ export class RoomScene extends Phaser.Scene {
     this.bowls = new RoomBowls(this);
     this.needBubble = new NeedBubble(this);
     this.visit = new RoomVisit(this);
+    this.odin = new RoomOdin(this);
     this.scent = new ScentTrail(this);
     this.scent.sync();
     if (way) this.brain.setPlan([{ walk: way.to }, { pose: 'idle', ms: STEER.resumeMs }]);
@@ -236,7 +238,7 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /** A prop with a tap action was tapped (roomProps sets the handler), at this room point. */
-  tapProp(obj, at) { bus.emit('tap'); if (!obj.getData('exit')) this.exits.letGo(); obj.getData('tap')?.(at); }
+  tapProp(obj, at) { bus.emit('tap'); this.odin.lastProp = obj; if (!obj.getData('exit')) this.exits.letGo(); obj.getData('tap')?.(at); }
 
   /** Home button while already home: the camera glides to the home spot while Lara trots over to Daddy. */
   comeHome() {
@@ -301,6 +303,7 @@ export class RoomScene extends Phaser.Scene {
     const den = this.denPoint();
     const inDen = den && Math.abs(L.x - den.x) < 40 && Math.abs(L.y - den.y) < 30;
     L.setDepth(inDen ? den.depth : Math.max(FLOOR_DEPTH + L.y + 0.5, (!this.brain.hopping && this.cosy.seat?.depth) || 0));
+    this.odin.update(dt);
     this.clearView.update(dt);
     this.cam.update(dt);
   }

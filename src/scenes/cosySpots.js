@@ -143,6 +143,7 @@ export class CosySpots {
   hopDown() {
     const { brain } = this.room, [x, y] = this.seat.stand, g = brain.goal && { ...brain.goal };
     this.seat = null;
+    if (this.last === 'sofa') bus.emit('sofa:left');
     brain.hopAcross([{ x, y }], HOP_MS * 0.8, () => { if (g) brain.walkTo(g, g.run); });
   }
 

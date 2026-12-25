@@ -6,7 +6,6 @@ Only one Claude Code chat works at a time.
 **Part A: people and stories** is finished (24 Dec 2026): docs/BOARD_HISTORY.md.
 
 **Part B: Lara and the world**
-- [ ] [ ] **B3. Odin,** the owner's own dog, lives in the house: wandering, mischief, begging and a little care (all 15 poses ready: `assets/incoming/odin/`) — docs/REFINE_PLAN.md §11 The 10 owner-approved sound effects are also ready in `assets/incoming/odin/sounds/` (25 Dec 2026).
 - [ ] [ ] **B4. Lara's softer voice** (small): ten sounds swapped, sniffing and eating go — `assets/incoming/sounds_soft/README.md`
 
 **Part C: finish**

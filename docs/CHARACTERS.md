@@ -224,7 +224,7 @@ only after the quest writing exists.
 1. Research the character (public wiki, TV Tropes, the source) and say how confident we are. 2. Write the sheet here: canon core, in Lara's world,
 voice, likes (food ids), relationships, edge allowed, never, 5-step heart ladder, 3 quests, confidence. 3. Line pools in `docs/VOICES.md`.
 4. How they are met (DESIGN 7.1) and their home zone. 5. A Legendary card in `docs/CARDS.md` (budget 2 x cost + 1 + 3). 6. Art list in `docs/ART_WISHLIST.md`:
-portrait, the standard poses ("Visitor pose kit"), 5 head icons, card art, effects, plush. 7. The trick they teach at 4 hearts and what they say to the others' (`data/tricks.js`).
+portrait, the standard poses ("Visitor pose kit"), 5 head icons, card art, effects, plush. 7. The trick they teach at 4 hearts and what they say to the others' (`data/tricks.js`). 8. If they come to the house: two or three lines about Odin and what they do when he begs (`data/odinLines.js`).
 8. Owner approves, Astra makes the art, Code processes it and
 adds the data (`visitors.js`, `meetings.js`, `HOMES`, `cards.js`, `toys.js`). Never add the data before the art exists.
 

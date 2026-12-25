@@ -182,7 +182,7 @@ export class RoomVisit {
   async idle() {
     const { version, now } = this.on, first = version.cast[0].who, way = now.way && version.way;
     this.rest();
-    const seen = notices.line(first);
+    const seen = this.room.odin.line(first) || notices.line(first);
     if (seen) await this.play([{ say: first, line: seen, heard: true }]);
     else if (version.tour && !way) {
       const stop = version.tour[this.stop = ((this.stop ?? -1) + 1) % version.tour.length];

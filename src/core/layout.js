@@ -7,6 +7,7 @@ import { VISITORS } from '../data/visitors.js';
 import { DAYS, STANDS, personOf } from '../data/residents.js';
 import { QUEST_ITEMS } from '../data/questItems.js';
 import { POSES, SIZE } from '../data/lara.js';
+import { ODIN, SPOTS } from '../data/odin.js';
 import { WORLD, ZOOM, FOLLOW } from '../data/camera.js';
 import { EXITS, VISITORS as FIT, SAFE, NOTE } from '../data/roomFit.js';
 
@@ -82,6 +83,8 @@ export function placeItems(manifest, placeId, pick = {}, envelope = false) {
     if (b) out.push({ kind: SLOT_TYPES[def.slot]?.flat ? 'flat' : 'prop', id: `${sid}:${pick[sid] || slot.default}`, box: b, tap: !!slot.tap });
   }
   for (const [id, p] of Object.entries(room.painted || {})) { const [x0, y0, x1, y1] = p.box; out.push({ kind: 'painted', id, box: { x0, y0, x1, y1 }, tap: true, over: p.over, back: p.back }); }
+  const bowl = placeId in SPOTS && SPOTS[placeId].dish, bm = bowl && dims(manifest, 'odin/dish_full');
+  if (bm) { const k = (ODIN.size * laraH(room, bowl[1])) / dims(manifest, 'odin/sit').h, w = (bm.w * k) / 2 + 3, h = Math.max(bm.h * k, 38 + (bm.h * k) / 2); out.push({ kind: 'prop', id: 'odin’s bowl', box: { x0: bowl[0] - w, x1: bowl[0] + w, y0: bowl[1] - h, y1: bowl[1] }, tap: true }); }
   const f = room.floor;
   for (const [name, ex] of Object.entries(room.exits || {})) {
     const side = name === 'left' ? -1 : name === 'right' ? 1 : 0;
@@ -203,16 +206,22 @@ export function standing(manifest, placeId, pick = {}, size = FIT.size.max) {
   return { room, still, boxOf, alone };
 }
 
-/** Where a paw print of a scent may lie in a place (systems/trailPlan.js): lying(...)([x, y]) = is it on the screen, clear of the bars, of everything to tap, of whoever has a fixed place there, and of the
- *  ground a big piece stands on? Cracks and lost things come and go: the scene looks at the ones that are there (scenes/scentTrail.js). */
-export function lying(manifest, placeId, pick = {}) {
-  const room = ROOMS[placeId], v0 = viewOf(room, ...SAFE.phones[0]), r = FIND.tap / 2;
-  const things = placeItems(manifest, placeId, pick).filter((it) => (it.tap || it.kind === 'prop') && it.kind !== 'dig' && it.kind !== 'find').map((it) => (it.kind === 'exit' ? signSweep(it, v0, room) : it.box));
+/** Is a small thing or animal of this box out of the way in a place: on the screen, clear of the bars, of everything to tap, of whoever has a fixed place there, and of the ground a big piece stands on?
+ *  clearFloor(...)(box). What is flat on the floor (carpets, the bathroom rug) does not count. Cracks and lost things come and go: the scenes look at the ones that are there. */
+export function clearFloor(manifest, placeId, pick = {}) {
+  const room = ROOMS[placeId], v0 = viewOf(room, ...SAFE.phones[0]);
+  const things = placeItems(manifest, placeId, pick).filter((it) => (it.tap || it.kind === 'prop') && !['dig', 'find', 'flat'].includes(it.kind) && !room.painted?.[it.id]?.anywhere).map((it) => (it.kind === 'exit' ? signSweep(it, v0, room) : it.box));
   for (const [id, days] of Object.entries(DAYS)) for (const key of new Set(Object.values(days).flat().map(([, k]) => k))) if (STANDS[key].zone === placeId) for (const spot of STANDS[key].spots) things.push(visitorBox(manifest, room, id, spot, STANDS[key].sprite));
-  return ([x, y]) => {
-    const it = { kind: 'find', id: 'print', box: { x0: x - r, x1: x + r, y0: y - r, y1: y + r }, tap: true };
-    return !(room.blocks || []).some(([x0, y0, x1, y1]) => overlap(it.box, { x0, y0, x1, y1 }, -r / 2)) && !things.some((b) => overlap(it.box, b, SAFE.gap)) && !cutOff(it, room, v0) && !underBars(it, room).length;
+  return (box, sink = 0) => {
+    const it = { kind: 'find', id: 'small', box, tap: true };
+    return !(room.blocks || []).some(([x0, y0, x1, y1]) => overlap(box, { x0, y0, x1, y1 }, -sink)) && !things.some((b) => overlap(box, b, SAFE.gap)) && !cutOff(it, room, v0) && !underBars(it, room).length;
   };
+}
+
+/** Where a paw print of a scent may lie in a place (systems/trailPlan.js): lying(...)([x, y]) (scenes/scentTrail.js). */
+export function lying(manifest, placeId, pick = {}) {
+  const clear = clearFloor(manifest, placeId, pick), r = FIND.tap / 2;
+  return ([x, y]) => clear({ x0: x - r, x1: x + r, y0: y - r, y1: y + r }, r / 2);
 }
 
 /** The two who run the circus, wherever they stand (data/residents.js): on the screen, and not over a sign, a door, a thing to tap or a friend's own place (a tenth of them may touch it, as they are

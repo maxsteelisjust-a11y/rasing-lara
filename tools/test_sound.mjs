@@ -102,6 +102,13 @@ await test('Lara: strokes and taps by the dozen give a sound now and then, never
   assert.ok(h.length >= 1 && h.length <= 4, `${h.length} in 5 seconds: ${h.map((x) => x.name)}`);
   h.forEach((x, i) => assert.ok(!i || x.at - h[i - 1].at >= 1000, 'one at a time'));
 });
+await test('Odin: softer than Lara, one at a time, never the same version twice running', async () => {
+  for (const n of ['boof', 'sneeze', 'snore', 'begging', 'caught']) { assert.ok(SOUNDS[`odin_${n}`].vol < 0.6, n); assert.equal(SOUNDS[`odin_${n}`].takes.length, 2); }
+  await g.ev(async () => { const { hear, forget } = await import('/src/systems/sounds.js'); forget(); window.__heard.splice(0); for (const n of ['boof', 'caught', 'begging', 'boof']) hear('odin:says', n); });
+  await g.sleep(700); await g.ev(async () => { const { hear } = await import('/src/systems/sounds.js'); hear('odin:says', 'boof'); hear('odin:says', 'caught'); }); await g.sleep(100);
+  const h = (await g.ev(() => window.__heard.splice(0))).map((x) => x.name).filter((n) => n.startsWith('odin'));
+  assert.equal(h.length, 2); assert.match(h[0], /boof/); assert.match(h[1], /caught/);
+});
 await test('taps: a button taps, a screen that opens is only heard opening, a page of the book turns', async () => {
   await g.sleep(500); await heard(g);
   await g.page.locator('#dock button').last().click(); await g.sleep(500);

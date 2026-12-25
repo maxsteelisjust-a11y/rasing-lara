@@ -3,7 +3,7 @@
 # Run from the repo root: python3 tools/make_manifest.py   (needs Pillow: pip install pillow)
 # Keeps `frames`/`frameW` for animated sheets: taken from the old manifest if present, otherwise
 # guessed for sheets that are 96 px tall and a multiple of 96 wide (fx sheets are 8 frames of 96x96).
-# `ink` = [x0, y0, x1, y1] of the visible (non-transparent) pixels, for furniture / visitors / items / scenery: core/layout.js uses it so the
+# `ink` = [x0, y0, x1, y1] of the visible (non-transparent) pixels, for furniture / visitors / items / scenery / odin: core/layout.js uses it so the
 # safe-zone check measures the real picture, not its empty margin.
 import json, os, re, sys
 from PIL import Image
@@ -12,7 +12,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ASSETS = os.path.join(ROOT, 'assets')
 OUT = os.path.join(ASSETS, 'manifest.js')
 HEADER = '// Generated list of every image: group -> name -> {file,w,h,frames?,ink?}, and every sound: sounds -> name -> {file}. Do not edit by hand.\n'
-INK_GROUPS = ('furniture', 'visitors', 'items', 'scenery')
+INK_GROUPS = ('furniture', 'visitors', 'items', 'scenery', 'odin')
 
 old = {}
 if os.path.exists(OUT):

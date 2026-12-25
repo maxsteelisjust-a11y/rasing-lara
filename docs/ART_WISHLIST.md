@@ -253,4 +253,6 @@ Made by Astra, PROCESSED and in the game (Claude, 22 Dec 2026).
 - [x] 3 dock icons in the same pink style as the others: orb, TV set, film strip. **OWNER APPROVED + SOURCE STAGED** (Astra, 23 Dec 2026): `assets/incoming/friend_rewards/icon_orb.webp`, `icon_tv.webp`, `icon_film_strip.webp` — PROCESSED (Claude, 23 Dec 2026)
 
 ## Odin's care (24 Dec 2026; step B3, optional: without them use his ten poses)
-- [x] **OWNER APPROVED + SOURCE STAGED:** 5 more Odin poses, same dog, size and light as `assets/incoming/odin/`: poorly in a blanket, muddy, in bath foam, carrying his empty bowl, fainted on his side.
+- [x] **OWNER APPROVED + SOURCE STAGED:** 5 more Odin poses, same dog, size and light as the others (now `assets/odin/`): poorly in a blanket, muddy, in bath foam, carrying his empty bowl, fainted on his side. — PROCESSED (Claude, 25 Dec 2026)
+- [ ] Odin's own bowl, empty and full (small, lilac, transparent, seen from the front a little from above like Lara's bowls, 256 px). The one in the game is cut out of his "carrying the bowl" picture (`assets/odin/dish_empty.webp`, `dish_full.webp`).
+- [ ] For his jokes, one day: a slipper and a cooking spoon (each about as long as his head, transparent, 256 px).

@@ -234,8 +234,8 @@ Voice: CHARACTERS.md section 2. Creepy and funny, nothing about bodies.
 
 **The Card Cup trophies** are swapped for the new ones. **Keepsakes** wait for tracking (section 6): one per friend, eight in all, each with one short funny line about where it came from.
 
-## 11. Odin (owner, 24 Dec 2026)
-Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears, grey muzzle, a white patch on his chest. In the game he lives with Lara. Art: `assets/incoming/odin/`. Built together with section 5, because he uses the same kind of behaviour.
+## 11. Odin (owner, 24 Dec 2026) · DONE 25 Dec 2026: `data/odin.js`, `data/odinLines.js`
+Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears, grey muzzle, a white patch on his chest. In the game he lives with Lara. Art: `assets/odin/`. Built together with section 5, because he uses the same kind of behaviour.
 
 **What he is:** company, with a little care of his own (below). No hearts, quests, coins or battles, and nothing else in the game depends on him. He can be poorly for a day, but he always gets well, whatever Daddy does. He never dies, runs away, gets lost or is in danger, and nobody is mean to him. He is a real dog: he never talks, not even in thoughts. What he does is told by his pose and now and then a small sign (💤, ❓, ❤️).
 **Who he is (from the owner):** he loves to wander about, he is mischievous, and he begs for food. Small, serious, very loyal, and funny: he does the silliest things with a completely straight face.
@@ -281,7 +281,7 @@ Odin is the owner's real dog: a small French bulldog mix, dark brindle, bat ears
 - He keeps out of minigames, potty trips, big scenes, movie night seats and visits that need the room.
 - One thing at a time, with quiet stretches in between: mostly he wanders, sits or sleeps, and a joke is a surprise. Use props the game already has; if a picture for a joke is missing, leave that joke out.
 - Light on the Wave 10: one small figure, his pictures loaded once.
-- Sound: his own five, two takes each, approved by the owner (`assets/incoming/odin/sounds/`, see its README): never the same take twice in a row, now and then, quieter than Lara. `begging` is measured louder than the others: turn it down by about a third in the table.
+- Sound: his own five, two takes each, approved by the owner (`assets/sounds/odin_*`): never the same take twice in a row, now and then, quieter than Lara. `begging` is measured louder than the others: turn it down by about a third in the table.
 - Settings: "Odin at home", on by default.
 
 **Check when it's built:** an hour of play at home at 360x820 with him in every room: he is seen often enough to be loved, never blocks a tap, never hides Lara, never stands in furniture. Lara's own spots, wishes, visits and bedtime work as before. An old save opens with him in it. Play two game weeks: his care comes at the rhythm above, never piles up, and a player who ignores all of it loses nothing.
