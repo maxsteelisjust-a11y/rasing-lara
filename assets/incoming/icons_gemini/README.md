@@ -5,3 +5,6 @@
 - A picture where there is one, the emoji stays only as the stand-in and inside running text (messages, hints).
 - Small files (WebP, at most 192 px), asked for with `ensure()`, memory as before. Faces and the nose on the Map cards must not cover the picture.
 - Check `place_bedroom` (between the bars), `place_lane` and `place_noodle` (steam) for green at the edges.
+
+**The Care menu too (owner, 26 Dec 2026)**, everywhere `data/careMenu.js` shows an icon (Care sheet, the buttons on the needs card). All pictures are there:
+Cook a meal = `place_kitchen` (the pot) · Snacks & drinks = `ui/icon_pantry` · Bath = `ui/icon_bath` · Brush her fur = `ui/icon_brush` · Potty = `icon_potty` · To bed = `place_bedroom` (her cosy cage) · Toys = `ui/icon_play`.
