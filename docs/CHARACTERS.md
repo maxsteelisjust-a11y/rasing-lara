@@ -13,8 +13,8 @@ friendship hearts (DESIGN §7). A line or scene that breaks the "Canon core" is 
 2. **Original edge (owner decision, 20 Dec 2026): keep them rude, smug, sarcastic and a bit twisted, as they normally are.**
    The humour may be sharp: insults, boasting, sarcasm, put-downs, dark-comic jokes, jealousy, creepy-cute stares. They can call
    Lara weak, call each other idiots, mock Daddy's cooking, and be selfish or unsettling. The warmth is *underneath* and grows
-   with hearts. **Overall tone stays nice (owner, 20 Dec):** the game is cosy, so in every line pool at least a third of the lines are
-   plainly kind, rude lines are funny not bitter, and they all end up loving Lara. **Hard lines that stay (the only dial we do not turn):** nothing sexual;
+   with hearts. **Overall tone stays nice (owner, 20 Dec):** the game is cosy, so in every line pool at least a third of the lines
+   show they enjoy her company, in their own way (sweet is not needed before about 6 hearts), rude lines are funny not bitter, and they all end up loving Lara. **Hard lines that stay (the only dial we do not turn):** nothing sexual;
    nobody really hurts, abandons or is cruel to Lara or any animal (the mean words are playful, she always ends up safe and
    wanted); no gore, torture or graphic violence; no self-harm or suicide; swearing is **allowed where it fits the character** ("damn", "hell", "shit", "ass", "pain in the ass";
    an occasional stronger word from Jax, Gojo, SMG4, Vox or the Grinch is fine) but **never every line, never at Lara cruelly, and no slurs**; Pierrot never speaks swearing, Pomni only in panic, Mahito rarely; nothing taken from the explicit parts of an 18+ original. If a line is rude, it should still
@@ -158,7 +158,7 @@ is the first actor who actually **hits her mark** (she sits when told, unlike hi
 **glitch sparkle**: a blue **buffering ring** that freezes the park for a second, a duck that "replays" its waddle, a camera flash.
 Nothing he does hurts or deletes anyone. Mario is a **running gag, never a visitor** ("Mario's busy. Spaghetti. Don't ask.").
 **Voice:** dry, quick, a little frazzled, jokes at his own expense; film-set words ("rolling", "take two", "that's a wrap",
-"cut"). Calls her "Lara" or "legend". Quick lines about 12 words, talks longer (VOICES.md). Sighs in text ("Okay, okay.") but is never mean.
+"cut"). Calls her "Lara" or "legend". Length follows the moment (VOICES.md). Sighs in text ("Okay, okay.") but is never mean.
 **Likes:** bone biscuits, berries, treat jars (snacks between takes), a perfect shot, being told his video was good (a gift of
 any snack counts as "craft services"). **Dislikes:** carrots, flour mess near the camera (my guesses; nothing canon), shaky footage,
 people walking into his shot. *(Food likes are mine; the sources do not say.)*
@@ -273,7 +273,7 @@ Jax: found at the circus after Pierrot's second heart. SMG4: the park "buffers" 
 | **SMG4 + Pomni / Jax** | Pomni and he swap worry stories; Jax is "my friends, but worse". They star in circus "bloopers". |
 
 ## Writing checklist (run it on every line)
-- A quick line: does it fit in 12 words? A talk: does it say something real (VOICES.md, "Talks")? Could only that visitor say it? (Swap names: if it still works, rewrite.)
+- Is it as long as the moment needs, not shorter and not longer (VOICES.md)? Is the context clear? Could only that visitor say it? (Swap names: if it still works, rewrite.)
 - Is there a hint of the flaw and a hint of warmth?
 - Is it kind to Lara, even if it teases?
 - No spoilers, no harm, no scary or adult content, no dark backstory.

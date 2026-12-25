@@ -1,6 +1,6 @@
 # Bakery lines (Town T2)
 The Noodle Bar's lines (T5) follow the same rules and live in `src/data/noodleLines.js`.
-Speech bubbles. Follows docs/VOICES.md house rules: 12 words or fewer, in character first, talk to Lara, swears rare and used as punchlines, at least a third kind.
+Speech bubbles. Follows docs/VOICES.md house rules: short because she is working, but no fixed count (VOICES.md), in character first, talk to Lara, swears rare and used as punchlines, at least a third kind.
 Original lines, nothing quoted from the shows. *Stars* mark actions. Lara only barks.
 Moments: hello (2 to rotate), order (with the picture bubble), happy (2 or 3 stars), oops (1 star), gag (rare).
 No line names a visitor, so the guest rule is safe.

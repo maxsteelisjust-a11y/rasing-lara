@@ -8,7 +8,7 @@ The world grew faster than Lara and her home. This plan links what exists; it do
 - Nothing here nags, punishes or needs doing daily. No new button on the main dock.
 - Old saves keep everything. Use the existing systems (meetings, quests, zones, acts, furniture). Data first.
 - Jokes come from who they are. Original lines only: never quote or retell their shows, books or films. At most one swear a scene.
-- Lines stay under about 12 words. If a scene does not work in the game, make it simpler and say so in the LOG.
+- Lines are as long as the moment needs (VOICES.md). If a scene does not work in the game, make it simpler and say so in the LOG.
 
 **Who is below standard?** The seven are done to 10 hearts. The Grinch stops at 4, has no battle deck, activity, or home; Max has no part of his own. Mahito's home is only a hole (later). So: the Grinch and Max first.
 
@@ -166,7 +166,7 @@ Goose → flyers → 2 hearts and the tent → *scene 1* at the gate → (the ta
 - **Amount:** each of them at least 45 lines in the end, none repeated until its pool has been heard, and new lines after the story.
 
 **The story: "One little star"**
-Four scenes, one a game day at most, in order, never missed. The lines below are the scenes; keep them, trim to fit the bubbles (about 12 words). *Stage directions* are acted with the poses we have.
+Four scenes, one a game day at most, in order, never missed. The lines below are the scenes; keep them, give a line more room where that makes it clearer or better (VOICES.md). *Stage directions* are acted with the poses we have.
 
 **1. "Ticket, please."** (Tent Gate, the first visit. The tent is open; this only plays, it never locks her out.)
 - Ticket Master: "Ticket, please." *Lara holds up Pierrot's flyer, the one from town.*

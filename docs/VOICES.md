@@ -1,17 +1,21 @@
 # Visitor voices: the standard for every line of dialogue (owner, 20 Dec 2026)
 Personality, likes, never-lists and heart ladders for each visitor live in `docs/CHARACTERS.md`. Read it first.
-One rule: **each visitor must sound like themselves in 1-2 short sentences.** Used by Claude when writing line pools in
+One rule: **each visitor must sound like themselves, in as many words as the moment needs.** Used by Claude when writing line pools in
 `src/data/visitors.js` (DESIGN §7), and by Astra when making portrait art. Owner supplied the Pomni and Jax samples
 (the reference image); the other four are my drafts for the owner to tweak. Lines marked [owner] are final.
 
 ## House rules
-- **Two kinds of lines (owner, 25 Dec 2026).** *Quick lines* (hello, on a walk, battles, minigames, customers): at most about 12 words. *Talks* and the heart of a scene: up to 35 words a bubble, three to six bubbles. Short and snappy is fine, but not everything may be a one-liner. See "Talks" below.
+- **Length follows the moment (owner, 25 Dec 2026).** No fixed number of words, and most lines land somewhere in between. For every line ask: what does the player need here?
+  - *Short and punchy* when the joke is the punch, or when she is busy: battles, a hit in a minigame, a customer, passing by on a walk.
+  - *One to three sentences* is the normal size: chat, quests, visits, what they notice. Room for a reason, a detail or a turn.
+  - *Several bubbles* when the player would miss the context otherwise, or a story is worth telling. See "Talks" below.
+  - Mix them: never three lines of the same length and rhythm in a row in one pool. Don't stretch a good short line, don't squeeze a good long one. The only fixed limit is the screen: a bubble holds about 35 words; more than that is two bubbles.
 - **In character first.** Owner decision (20 Dec 2026): they stay rude, smug and sharp like their originals. Jax insults, Gojo calls
   Lara weak, Vox looks down on everyone, Mahito pokes and pranks, SMG4 snarks, Pierrot clings. The warmth sits underneath and grows with
   hearts. **Owner confirmed (22 Dec 2026): swearing, crude humour and jealousy are approved.** The game is light, crude and funny with a mature but cute theme: a swear is a punchline, used where it lands, not every line.
   **Hard lines:** nothing sexual, nobody really hurts or abandons Lara, no gore, no self-harm, swearing is fine where it fits the
   character (damn, hell, shit, ass; Jax, Gojo, SMG4, Vox and the Grinch most, Pomni only when panicking, Pierrot never), never every line and never
-  cruelly at Lara; no slurs. **Tone stays nice overall:** at least a third of any pool is plainly kind. Full rule in CHARACTERS.md golden rule 2.
+  cruelly at Lara; no slurs. **Tone stays nice overall:** at least a third of any pool shows they enjoy her company, in their own way (rude is fine, sweet is not needed before about 6 hearts). Full rule in CHARACTERS.md golden rule 2.
 - **Don't soften them (owner 22 Dec 2026).** Villains and rivals keep their bite; kindness is earned over hearts. In battle banter
   there is no minimum share of kind lines. The hard lines above still hold.
 - **Lara is the audience.** Lines talk to her, name her, use a pet name, and mention what is around (the room, her
@@ -29,7 +33,6 @@ Voices, nicknames and swearing levels in `src/data/visitors.js` fit. **Rule: a g
 **Lines to fix: DONE 22 Dec 2026 (board task "Visitor line fixes"); `tools/check_content.mjs` now fails on these three kinds of slip. What was fixed:**
 - Gojo disliked (carrot, chicken): two lines say "Vegetables?". Vox disliked (flour, egg): two say "Flour?". SMG4 disliked (carrot, flour): one says "A carrot?". Make them food-neutral, keep the joke and the swear.
 - Jax liked (bone, treats): "A bone biscuit. Not bad" must be food-neutral. **Jax's quest asks for "a bone biscuit" but only accepts the Chew bone** (`bone`; Bone biscuit is a different item): line and hint must say "chew bone".
-- Over 12 words: Pomni 8 lines, Jax 3, Pierrot 2, SMG4 1. Trim them.
 **Still to write later:** only Gojo has a 6-heart scene, nobody has 8 or 10. Mahito, Vox and Pierrot have no quests; Pomni and Jax have one each. The visitor gift lines now name the character cards (CARDS.md section 5).
 
 ## Talks: lines with something in them (owner, 25 Dec 2026)
@@ -185,7 +188,7 @@ Calls her "Lara" or "legend". Sighs a lot ("Okay, okay."), jokes about himself, 
 - quests: ask "Can you sit on cue? Your mark is right there." / done "Look at that! Cleanest take I've ever filmed."
 
 ## The Grinch: grand grumbler, secretly soft (in the game since 23 Dec 2026; see CHARACTERS.md section 8)
-Calls Lara "pup". Bubble tint: soft mint. Swearing allowed in his grumbles, sparingly. At least a third of the pool is plainly kind.
+Calls Lara "pup". Bubble tint: soft mint. Swearing allowed in his grumbles, sparingly. At least a third of the pool shows he likes having her there, his way.
 - "Oh. It's you. The sniffing one."
 - "I'm not smiling. My face is just tired."
 - "Too bright. Too jingly. Why is everything so cheerful?"

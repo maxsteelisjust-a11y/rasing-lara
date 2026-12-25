@@ -12,6 +12,9 @@ Art needed: (or "none")
 
 ---
 
+## 2026-12-25 · Claude (director chat) · Line length
+Did: the owner left line length to us. No more 12 word rule and no fixed numbers: length follows the moment (VOICES.md, CHARACTERS.md, PLAYTEST_1 5a). Code takes the rule out of the checker in P1. No game code changed.
+
 ## 2026-12-25 · Claude (director chat) + Astra · Closer to the originals
 Did: Astra read all friends' lines (docs/LINE_REVIEW_ASTRA.md). Checked against the game and decided in PLAYTEST_1 5c. VOICES.md: "Closer to the originals", and seven of the ten talks written again. No game code changed.
 

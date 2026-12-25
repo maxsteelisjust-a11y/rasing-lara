@@ -13,7 +13,7 @@ What is already good stays as it is: meetings, bakery twists, town quests, Pierr
 - **Rude first, fond underneath.** Nobody becomes nice; they get caught caring and cover it badly. A joke comes before and after every soft line.
 - **Swearing is a punchline:** at most one in a scene, never at Lara. Pierrot never swears. Pomni only in a panic.
 - Humour comes from who they are, never from copied lines or plots. If a joke needs explaining, cut it.
-- No line longer than about 12 words. No new item, card or costume here: rewards are coins and friendship until the art exists.
+- Lines are as long as the moment needs (VOICES.md). No new item, card or costume here: rewards are coins and friendship until the art exists.
 - 6 hearts = a quest. 8 = a short quiet scene (3 or 4 bubbles). 10 = the finale (up to 6 bubbles and a few steps).
 - **One big scene a game day.** A save that already has 8 or 10 hearts gets them one by one on different days, in order, and never misses one. The 8 and 10 scenes wait until the 6-heart quest is done.
 - Scenes use the step player that exists (`data/meetings.js` QUEST_SCENES). No new scene engine.
