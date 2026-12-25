@@ -17,6 +17,26 @@ Read in this order, before you write anything:
 
 Then answer for yourself: what does this friend want from Lara, how do they talk, what changes from 0 to 10 hearts?
 
+## The edge: what may never get lost
+The biggest mistake so far: lines became cleverer and **nicer**, and the character disappeared. Mahito was suddenly polite. That is worse than leaving the old line. Friendship grows, the character doesn't get milder.
+
+| Who | Must be felt all the time, from the original | Too soft when … |
+|---|---|---|
+| **Mahito** | creepy, delighted, no idea of limits | he is only whimsical, polite, asks nicely |
+| **Pomni** | cynical, panicking, dread she jokes about, snaps back, and kind anyway | she is only sweet and shy, thanks everybody, feels better at the end of the line |
+| **Vox** | manipulative, vain, hungry for power, smooth until the rage breaks through | he is only a jolly show host |
+| **SMG4** | fed up, sarcastic, a control freak in total chaos, swears | he is only tired and grateful |
+| **Jax** | mean for fun, selfish, would swap you for a snack and tell you so, never sorry | the insult is followed by something nice, or he explains his feelings |
+| **Gojo** | unbearably sure of himself, childish, late, annoying on purpose, for one second frighteningly serious | he is a kind teacher who praises her |
+| **Pierrot** | obsessive, silent, too close, jealous behind a smile that never moves | he is only a sad, gentle clown |
+| **The Grinch** | real loathing of cheer and noise, spite, grand schemes | he is a lonely old man who needs a hug |
+| **Max** | sees through everybody | he is only cute |
+| **The Jester** | cold, in charge, looks down on people, dangerous when quiet | he is flustered, or explains that he cares |
+| **The Ticket Master** | polite and quietly alarming, he knows too much | he is only a nice man with rules |
+
+**The edge check, for every single line you change:** put the old one and the new one next to each other. Is the new one at least as sharp, rude, creepy or bitter as this character should be there? If not, the old one stays, even if yours is cleverer. From 0 to 3 hearts lines may only get sharper, never softer. At 8 and 10 hearts there is one honest moment, and the edge is back in the next line.
+At the end of your file write `SOFTER: ` and the codes of lines that did get milder, each with the reason. No reason, no change.
+
 ## What a good line does
 - It sounds like the original character. Cover the name: is it still clear who is talking?
 - They enjoy Lara's company and still tease, mock and brag. Strangers at 0 hearts, real friends at 10, and it is a road, not a jump. Only Pierrot is clingy and jealous. Never romance: she is a puppy.
@@ -73,7 +93,7 @@ Before you hand in: read the friend once more from top to bottom with your new l
 
 ## For the Claude chat
 The codes belong to the script as it is now: don’t run `make` again before the new lines are in the game.
-`node tools/voice_script.mjs check docs/voices/new/<friend>.md`, read it as a story, fix, copy to `ready/`. Try all of `ready/` with `apply`, run `test_quests` and the browser scenes, put `src` back.
+`node tools/voice_script.mjs check docs/voices/new/<friend>.md`, then `compare`: every line beside its old one against "The edge" (this comes first, before anything else), read it as a story, fix, copy to `ready/`. Try all of `ready/` with `apply`, run `test_quests` and the browser scenes, put `src` back.
 
 ## For Claude Code, in step P2
 `node tools/voice_script.mjs apply docs/voices/ready/*.md` puts in every changed line. It compares all data before and after and undoes everything if anything else changed. A line that is not the same as in the script any more is left out and listed: put that one in by hand. STAGE, NEW and TALK are built with docs/PLAYTEST_1.md section 5. Write no lines of your own; a line that doesn't fit its bubble is noted in the LOG.

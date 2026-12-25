@@ -1,6 +1,7 @@
 // The game's spoken lines as a script to read (docs/voices/script/), and new words put back safely: words only, never a quest, a condition, a price or a step.
 //   node tools/voice_script.mjs make                 writes docs/voices/script/*.md and index.json (every line has a code, like MAH012)
 //   node tools/voice_script.mjs check <file.md …>    reads new lines ("MAH012: …") and says what is wrong with them; changes nothing
+//   node tools/voice_script.mjs compare <file.md …>  every new line under its old one: did it get softer?
 //   node tools/voice_script.mjs apply <file.md …>    the same, then puts them into src/data, compares all data before and after, and undoes everything if anything but those words changed
 // How the lines are written and handed in: docs/voices/README.md.
 import fs from 'node:fs';
@@ -253,5 +254,6 @@ function apply() {
 
 if (cmd === 'make') await make();
 else if (cmd === 'check' && files.length) process.exit(read().wrong.length ? 1 : 0);
+else if (cmd === 'compare' && files.length) for (const [c, x] of read().todo) console.log(`${c} ${WHO[x.who] || x.who}\n   old  ${x.text}\n   new  ${x.to}`);
 else if (cmd === 'apply' && files.length) apply();
-else console.log('make | check <files> | apply <files>  (see the top of this file)');
+else console.log('make | check <files> | compare <files> | apply <files>  (see the top of this file)');

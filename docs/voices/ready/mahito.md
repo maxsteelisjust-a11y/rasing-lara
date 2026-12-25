@@ -8,7 +8,6 @@ MAH004: I’m Mahito. Now, if I borrowed your shape, little one, what would you 
 MAH005: Oh, take your time. I’ll ask you again next time we play.
 MAH010: If you weren’t that shape, what would you be? A lamp, maybe. You’d make a lovely lamp. Do you think you’d still be afraid of the dark?
 MAH011: I stepped on your shadow. You shivered. Hee hee. I’ve been doing it to people all day.
-MAH017: I’m so damn bored. Would you mind pretending I’ve thrown something?
 MAH030: Only one a day? What if I come back as somebody else?
 MAH035: Bye bye. If anything tugs back, let go first this time.
 MAH036: Come back soon. I can make the dolls say anything I like. You can imagine how dull that gets.
@@ -19,7 +18,7 @@ MAH043: Come to my bench in the Curio Shop before noon. Reshape two finds for me
 MAH044: I liked the first one. I think the second one liked you.
 MAH045: Here, your coins. I left them round so you can spend them.
 MAH047: Serve me the right shape at the bakery before noon. You might have to hold it still.
-MAH049: Here are your coins. Did you feel it trying to get away?
+MAH049: Here are your coins. Did you feel it trying to get away? Good puppet.
 MAH050: Bring me a Pumpkin from the fridge Market. I want to see if I can make it smile without carving it.
 MAH055: Then they wandered off. Would you find all three in the park for me, little one?
 MAH056: They all think they’re the original. I told them separately.
@@ -39,16 +38,11 @@ MAH073: [surprised] …Oh. Is that what you’ve been doing? Pulling mine?
 MAH074: Mahito left Lara just as she was. He likes finding out what happens next.
 MAH078: [happy] Hold still, little one. …There. Two of them want to see how you look. The third one’s scared of mirrors.
 MAH082: No peeking. If you see how I do it, I’ll have to think of something worse.
-MAH084: No callers today. Would you mind telling the next one? I’ve given the door the day off.
-MAH085: I’m rearranging the furniture’s feelings. Would you come back when the chair’s stopped shouting?
-MAH087: Oh, it’s you! Quick, say something through the curtain. I want to see if it learns your voice.
 MAH090: I was counting your dreams. Now I’ve lost my place.
 MAH093: I’d let you in, but I’m using the inside of the door for something.
-MAH094: Soon, little one. I haven’t decided what I want to show you first.
 MAH097: Come in. Like it? I copied it while you slept. You may watch me finish. Nobody gets to watch.
 MAH104: If I made you a wheel, would Daddy still take you for walks?
 MAH107: There you are. Your shadow’s been here for ages.
-MAH117: How funny. Your soul did the trick a little before you did.
 MAH118: May I see the cup? I want to know where they put the winning.
 MAH139: [surprised] It’s tied to ME? …Pull it again. Which bit of me moved?
 MAH150: I asked it for noon once. It hugged me twelve times.
@@ -56,14 +50,11 @@ MAH152: It leans towards the warmest thing in the room. You just beat a light bu
 MAH167: Round again, just as you asked. …Oh, look! You’re happier to see it now than you were before I took it.
 MAH173: I only taught it to run. Where did it learn to run away?
 MAH177: Oh, it picked you. How did you do that? I was holding the strings.
-MAH178: I took the legs back. Shall we see if it still dreams about running?
 MAH180: I’ve made that face before. It’s very hard to keep it up when somebody squeaks a toy.
 MAH181: His soul is a perfect cube. Which way up do you suppose he is?
 MAH190: *squishes a bun* Listen. It’s trying to say “again”.
 MAH194: Ooh, I’m all warm inside. Is that why everybody keeps eating?
 MAH209: Ooh! Do that again. I blinked.
-MAH210: Hee hee. My soul ducked.
-MAH214: You took my toy apart. May I see how?
 MAH227: Oh, make that face again. I’ll put it on the next one.
 TOG014: [surprised] Both eyes? Would you like a couple more?
 TOG027: I’m leaving her alone. She’s about to do something and I haven’t the faintest idea what.

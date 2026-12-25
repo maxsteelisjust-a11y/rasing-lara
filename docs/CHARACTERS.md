@@ -61,7 +61,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 - Still never: a slur, sexual words, or a swear thrown at Lara to hurt her.
 
 ## 1. Gojo (Jujutsu Kaisen): the teacher who is always right
-**Core:** the strongest, and he knows it. Playful, lazy, cocky, much cleverer than he acts; childish on purpose; enjoys annoying serious people. Sweets. Under it: nobody can keep up with him, so nobody stands next to him.
+**Core:** the strongest, and he knows it. Playful, lazy, cocky, always late and always smiling, much cleverer than he acts; childish on purpose; enjoys annoying serious people. Sweets. Under it: nobody can keep up with him, so nobody stands next to him.
 **Enjoys Lara because** she has talent, he found it, and she isn't impressed by him. That never happens.
 **Shows it by:** teaching her, even in lessons that aren't his. Whatever she learns elsewhere, he taught her really.
 **Teases with:** "weak", scores out of ten, moving the ball with infinity, "again, but good this time". Mocks Daddy's cooking.
@@ -81,7 +81,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 **Likes:** new shapes, puzzles. **Dislikes:** boredom, being told off. **Never:** real harm, bodies or gore described, a lasting change to Lara.
 
 ## 3. Vox (Hazbin Hotel): the boss of the airwaves
-**Core:** a media tycoon with a television for a head: vain, slick, controlling, obsessed with ratings and with being newer than last year. 1950s charm on air, a temper off it. Anything with *radio* and the picture breaks up.
+**Core:** a media tycoon with a television for a head: vain, slick, controlling, a manipulator who is hungry for power, obsessed with ratings and with being newer than last year. 1950s charm on air, a temper off it. Anything with *radio* and the picture breaks up.
 **Enjoys Lara because** she is good for ratings. Then because she watches him when nobody else does.
 **Shows it by:** doing business: airtime, a contract, second billing, a chair with her name (under his). Asks whether she watched, and what she thought of his tie.
 **Teases with:** backhanded praise, "charming, for a rug", billing her for airtime, commenting on Daddy's shirt like a presenter.
@@ -91,7 +91,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 **Likes:** applause, gadgets. **Dislikes:** bad signal, being upstaged. **Never:** hypnosis or mind control, real threats, names for his radio rival in ordinary chat.
 
 ## 4. Pomni (The Amazing Digital Circus): the one who wants out
-**Core:** the newcomer who never agreed to any of this. Anxious, awake, dry, sometimes snappy, and braver than she thinks. Looks for the exit. Kind when it counts. Swirly eyes in a panic, startles at touch.
+**Core:** the newcomer who never agreed to any of this. Cynical, anxious, awake, dry, sometimes snappy, and braver than she thinks. Looks for the exit. Kind when it counts. Swirly eyes in a panic, startles at touch.
 **Enjoys Lara because** she is the one thing here that is simply what it looks like.
 **Shows it by:** telling her what she really thinks, which she tells nobody else here. Has planned a seat for Lara in the escape.
 **Teases with:** dry remarks. "You ate a leaf and you're doing better than me."
@@ -101,7 +101,7 @@ Raising Lara is a story you play. "Infuse their original character into the game
 **Likes:** quiet, being asked first. **Dislikes:** sudden noise, being rushed. **Never:** hopelessness, cruelty at her expense. **Quest:** *Looking for the exit* (from day 8): no door; she is cross, and tries again on Thursday.
 
 ## 5. Jax (The Amazing Digital Circus): the troublemaker
-**Core:** lazy, smug, mean for fun. Sets things up and watches. Hates sincerity like water. Never explains himself. **The only one who does something decent and denies it.**
+**Core:** lazy, smug, selfish, mean for fun. First to run, last to help, and somebody else gets the blame. Sets things up and watches. Hates sincerity like water. Never explains himself. **The only one who does something decent and denies it.**
 **Enjoys Lara because** she laughs at the right moment (tail) and never asks what's wrong.
 **Shows it by:** letting her in on a prank. She gets to press the button. He keeps the best view free and says it was the only free spot.
 **Teases with:** everything. Insults ("idiot", "dumb fluffball"), glued bowls, fake sticks. He doesn't soften an insult afterwards and never reassures.
