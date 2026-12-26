@@ -7,6 +7,7 @@ The owner, 26 Dec 2026: "I want to do a launch, so I'm looking to bug test. I do
 All 32 tests that need no browser and the content check pass. Cake, pizza, stew and Pierrot's first scene played by taps and looked at, 360x820: good.
 
 ## What Code does
+**Done, 26 Dec 2026:** what came out is in docs/LOG.md, "C0b: the short launch test".
 1. **Every browser test once** at 360x820 (31 of them, `tools/test_*.mjs` that use game_page), `test_screens` and `test_cooking` also at 412x880. One that fails is run alone once more before anything is changed: is it the game or the test?
 2. **Eight game days by the robot,** three games side by side: a new game, days 1 to 3 · an old save, three days with `--sleep` (never played before) · everything open (`late`), two days, at 412x880.
 3. **The three open things** of the first round (docs/LOG.md, "C0b, first round"): tapping Lara in the bathroom in the evening gave no ring; the mark of Pierrot's puppet story did nothing; a talk and a card screen at the same time. Try each on purpose about ten times. Not seen again = write that down and go on. Also `test_busy_taps` "friend", which failed once.
