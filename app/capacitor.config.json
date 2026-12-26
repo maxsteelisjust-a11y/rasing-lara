@@ -5,6 +5,6 @@
   "backgroundColor": "#fbe4ef",
   "server": { "androidScheme": "https", "hostname": "localhost" },
   "plugins": {
-    "SystemBars": { "hidden": true, "initialViewportFitValueHint": "cover" }
+    "SystemBars": { "hidden": true, "insetsHandling": "disable" }
   }
 }

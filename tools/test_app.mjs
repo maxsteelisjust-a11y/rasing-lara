@@ -162,6 +162,7 @@ try {
     await tap('.ask-card [data-id="text"]'); await until('copied', async () => /^Copied/.test(await words()), 10000);
     await tap('.ask-card [data-id="no"]'); await ev('__lara.state.daddy.coins = 5'); await tap('[data-act="load"]');
     await tap('.ask-card textarea'); await sleep(1500); sh('input keyevent 279'); await sleep(1500); shot('6-pasted');
+    assert.ok(await ev(`innerHeight * devicePixelRatio < ${+sh('wm size').match(/x(\d+)$/)[1]} * 0.8 && document.querySelector('.ask-card [data-id="file"]').getBoundingClientRect().bottom < innerHeight`), 'the keyboard hides a button');
     assert.equal(JSON.parse(await ev(`document.querySelector('.ask-card textarea').value`)).save.daddy.coins, 1234);
     await tap('.ask-card [data-id="text"]'); await until('the question', () => ev(`/1234 coins/.test(document.querySelector('.ask-card')?.textContent)`), 10000);
     await tap('.ask-card [data-id="yes"]'); await sleep(3000); await connect(); await ready();
@@ -192,19 +193,19 @@ try {
     console.log(`    number ${old} → ${number()}`);
   });
 
-  await step('a camera hole in the screen covers no button', async () => {
+  await step('with a camera hole in the screen the room fills everything and the buttons stand just below it', async () => {
     sh('cmd overlay enable com.android.internal.display.cutout.emulation.tall'); await sleep(4000); await connect(); await ready(); await sleep(1500); shot('9-camera-hole');
-    const gap = await ev(`(document.getElementById('settingsBtn').getBoundingClientRect().top) * devicePixelRatio`);
     const hole = +(sh('dumpsys display | grep -m1 -oE "DisplayCutout\\{insets=Rect\\([0-9]+, [0-9]+"').match(/, (\d+)$/)?.[1] || 0);
     assert.ok(hole > 0, 'the emulator shows no hole');
-    const [w, h] = sh('wm size').match(/(\d+)x(\d+)$/).slice(1).map(Number), covered = h - await ev('innerHeight * devicePixelRatio');   // older web views get the page below the hole, newer ones move their bars down
-    assert.ok(gap + covered >= hole - 2, `the buttons start at ${gap + covered}, the hole ends at ${hole} (${w}x${h})`);
+    const dpr = await ev('devicePixelRatio'), top = await ev(`document.getElementById('settingsBtn').getBoundingClientRect().top`) * dpr, page = await ev('innerHeight') * dpr;
+    assert.ok(Math.abs(page - +sh('wm size').match(/x(\d+)$/)[1]) < 4, `the room must go up to the edge: the page is ${page} high`);
+    assert.ok(top >= hole - 2 && top < hole + 24 * dpr, `the buttons start at ${top}, the hole ends at ${hole}`);
     sh('cmd overlay disable com.android.internal.display.cutout.emulation.tall'); await sleep(2000);
   });
 
   sh('input keyevent 3'); await sleep(1500); sh('input swipe 300 1300 300 300 200'); await sleep(2500); shot('10-icon');
   assert.deepEqual(errors, [], 'errors in the game');
-  console.log(`All right. Android ${sh('getprop ro.build.version.release')}, web view ${sh('dumpsys webviewupdate | grep -m1 "Current WebView"')}`);
+  console.log(`All right. Android ${sh('getprop ro.build.version.release')}, web view ${sh('dumpsys webviewupdate | grep -m1 "Current WebView package"').match(/[\d.]{5,}/)}`);
 } finally {
   if (errors.length) console.log('Errors in the game:', errors);
   writeFileSync(resolve(shots, 'logcat.txt'), sh('logcat -d -t 3000'));

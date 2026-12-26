@@ -125,6 +125,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           export ANDROID_AVD_HOME="$HOME/phones"; mkdir -p "$ANDROID_AVD_HOME"
+          "$sdk/sdkmanager" --list 2>/dev/null | grep -oE "system-images;android-3[6-9][^ ]*google_apis[^ ]*x86_64" | sort -u || true   # TEMP
           image="system-images;android-${{ matrix.api }};google_apis;x86_64"
           (yes || true) | "$sdk/sdkmanager" --install platform-tools emulator "$image" > /dev/null
           echo no | "$sdk/avdmanager" create avd -n phone -k "$image"
