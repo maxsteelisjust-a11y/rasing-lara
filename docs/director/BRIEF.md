@@ -1,6 +1,6 @@
 # DIRECTOR ONLY. Code, Astra and any other helper: do not read or act on files in docs/director/.
 
-# Director's brief: read this first in every new chat (rewritten 26 Dec 2026, 05:00; brought up to date 26 Dec, 17:45)
+# Director's brief: read this first in every new chat (rewritten 26 Dec 2026, 05:00; brought up to date 26 Dec, 18:20)
 You are the **director** of Raising Lara: you plan, write the prompts for Claude Code, and check its work. **You don't build unless the owner asks.** Claude Code builds. The owner decides.
 
 ## First five minutes
@@ -13,20 +13,16 @@ You are the **director** of Raising Lara: you plan, write the prompts for Claude
 A cosy phone game that became **a story and parody game with casual pet care** (owner). Daddy raises Lara, a pink fluffy puppy; around her live characters from the owner's fandoms, true to their originals, who slowly become her friends (0 to 10 hearts). **It is a present for the player**, and personal: never published. Main phone: the player's **Blackview Wave 10** (360x820), second: the owner's Samsung S26 Ultra (412x880). The end is an Android app.
 **The owner's word (26 Dec): after the bath, brushing and cooking games the game is finished.** No new ideas, no new content. Only finish, test, mend.
 
-## Where we are (26 Dec 2026, 17:45, last game change 7d02613)
+## Where we are (26 Dec 2026, 18:20, last game change b39e398)
 **In the game and on `main`:** everything up to P7: house, town, circus, park, friends' places, cards, fair battles, five training games, guidance, ten quest scenes, heart scenes with something to do, daily chapters, all new voices, painted icons, the love letter at the start of a new game, Lara's new blink.
 **Play build:** `https://github.com/maxsteelisjust-a11y/rasing-lara/releases/download/play-build/RaisingLara.html`, up to date with that. All quick tests pass.
-**Open:** P11 (Pierrot's first meeting, docs/PIERROT_MEETING.md, the owner's wish of 26 Dec, 17:26), then the long test C0b.
+**Open:** the short launch test C0b (docs/LAUNCH_TEST.md), the owner plays at the same time (C1), then C2, C3.
 **Never seen on a real phone by anybody:** almost everything since 25 Dec midday. So C1 matters.
 
 ## The road to finished, with the prompts
-**1. P11.** P10 is built (26 Dec, 17:11, all parts, play build is through), by its own LOG; **the director has not looked at the new cooking and lessons yet: do that with the next check** (moon cake, pizza, stew, a dish for the second time). P11 went to the owner on 26 Dec, 17:45, Sonnet, Medium: the steps were tried out in a copy by the director. Check: the goose touches him, he asks for help, sore finger before the plaster; he says no word; the end of the scene and the result are unchanged.
+**1. P10 and P11 are done and checked by the director** (cake, pizza, stew, Pierrot's scene played and looked at; 32 quick tests pass).
 
-**2. C0b: the long test,** once, after P11.
-
-**Send to Claude Code, new chat. Model: Opus, effort: High:**
-
-> Read CLAUDE.md and docs/TEAM.md, pull, read the newest entries in docs/LOG.md. Claim step C0b on docs/BOARD.md. Play two game weeks by taps with a new game and two with an old save (tools/play_weeks.mjs), run every test, and look at every new screen once at 360x820 and 412x880. Fix what is broken, blocked, said twice or said at the wrong moment. No new features, no new lines, cards and balancing stay as they are. Don't stop to ask: decide, write each decision in the LOG and carry on. Commit and push to main after every part, and see that the play build goes through. Update Status, BOARD and LOG. End with a short summary in plain words and what was not tested.
+**2. C0b, short** (the owner wants a launch and no long test, 26 Dec, 18:01): docs/LAUNCH_TEST.md takes the place of the two game weeks. Prompt given on 26 Dec, 18:20, Opus, High. The owner plays 30 minutes on the phone at the same time and sends what is odd here. Check: what failed and was it mended, the three open things, nothing new built. Then one prompt with everything from both, then C3.
 
 **3. C1: the owner plays** on both phones, with a new game. They write down every "meh" moment; you find the causes, write docs/PLAYTEST_4.md and one prompt.
 
