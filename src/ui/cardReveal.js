@@ -2,7 +2,7 @@
 // tap to go on:
 // a card waits face down in the light of its rarity, then turns over and sparkles: the rarer, the bigger the show (data/reveals.js). Coins and finds pop up, the very
 // first dig opens the buried chest with the Starter Deck, and a pack is torn open first and ends with its cards side by side. Styles in ui/reveal.css.
-// Small finds (data/bigMoments.js) get no screen: they fly to the top bar. One lot at a time, never over a big moment. Emits 'finds:done' when the last screen is gone.
+// Small finds (data/bigMoments.js) get no screen: they fly to the top bar. One lot at a time, never over a big moment, a talk or a scene. Emits 'finds:done' when the last screen is gone.
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
 import { cards } from '../systems/cards.js';
@@ -29,10 +29,10 @@ export function initCardReveal() {
   bus.on('finds:show', (finds) => { waiting.push(finds); setTimeout(next, 300); });
 }
 
-/** The next lot, once the last one and any big moment are gone. */
+/** The next lot, once the last one, any big moment, talk and scene are gone. */
 function next() {
   if (!waiting.length) return;
-  if (document.querySelector('.reveal:not(.pick), .bigmoment')) { setTimeout(next, 200); return; }
+  if (document.querySelector('.reveal:not(.pick), .bigmoment, .dialogue:not(.out), .cutscene')) { setTimeout(next, 200); return; }
   const finds = waiting.shift(), small = finds.filter(isSmall), done = async () => { bus.emit('save:now'); if (small.length) await tell(small); bus.emit('finds:done'); };
   if (small.length < finds.length) show(finds.filter((f) => !isSmall(f)), done); else done();
 }
