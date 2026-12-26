@@ -8,9 +8,9 @@ The game itself is the same as in `RaisingLara.html`. The folder `app/` is only 
 4. **The rising number:** minutes since 1 January 2026, made by `build.gradle` at every build. Nothing to do by hand.
 
 ## The key
-- Two repository secrets: `LARA_KEY` (the key file as one long text, base64) and `LARA_KEY_PASSWORD`.
-- **This repository is public:** never write the key or its password into a file, a log, a release or a commit. `app/signing_key.sha256` is only the key's fingerprint and may be seen by everyone.
-- `tools/sign_app.sh` is the only thing that reads them, in a job of its own. It refuses any other key than the one with that fingerprint, so a wrong paste can't publish an app that doesn't fit.
+- Two repository secrets: `LARA_KEY` (the locked private key as text, base64) and `LARA_KEY_PASSWORD`.
+- **This repository is public:** never write the key or its password into a file, a log, a release or a commit. `app/signing_cert.pem` is only the public half and may be seen by everyone.
+- `tools/sign_app.sh` is the only thing that reads them, in a job of its own. It refuses any other key than the one that belongs to it, so a wrong paste can't publish an app that doesn't fit.
 - Secrets missing: the app is built and tested with a key made on the spot and **not** published; the run says so in yellow.
 - Never add a `pull_request` trigger to the workflow.
 

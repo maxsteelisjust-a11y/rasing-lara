@@ -141,10 +141,10 @@ try {
     await back(); assert.ok(inFront(), 'still in the game'); await until('Settings closed', () => ev(`!document.querySelector('.sheet.open')`), 8000);
     await clear(); await sleep(600);
     await back(); assert.ok(inFront(), 'the first press only asks');
-    assert.match(await ev(`document.getElementById('toast').textContent`), /once more to leave/);
+    await until('the question', () => ev(`/once more to leave/.test(document.getElementById('toast').textContent)`), 5000);
     await back(); await until('it left', () => !inFront(), 8000);
     await ev('window.stillHere = 1');
-    start(); await sleep(2000); assert.equal(await ev('window.stillHere'), 1, 'the same game goes on');
+    start(); await until('the same game', async () => inFront() && await ev('window.stillHere === 1 && !document.hidden'), 15000);
   });
 
   const inDownloads = () => sh('ls /sdcard/Download').split('\n').filter((f) => f.startsWith('RaisingLara-day'));
@@ -156,7 +156,8 @@ try {
     assert.ok((await words()).endsWith(name), `${await words()} / ${name}`);
     assert.equal(JSON.parse(sh(`cat "/sdcard/Download/${name}"`)).save.daddy.coins, 1234);
     await tap('.ask-card [data-id="file"]'); await until('a second file', () => inDownloads().length === 2, 10000);
-    assert.ok(inDownloads().some((n) => /\(1\)/.test(n)) && /\(1\)/.test(await words()), `${inDownloads()} / ${await words()}`);
+    assert.ok(inDownloads().some((n) => /\(1\)/.test(n)), `${inDownloads()}`);
+    await until('its own name for the second one', async () => /\(1\)/.test(await words()), 10000);
   });
 
   await step('"Copy as text", and pasting it back, works too', async () => {
@@ -173,7 +174,7 @@ try {
   await step('"Load a copy": back out of the file list changes nothing, then the copy from the HTML version loads', async () => {
     await settings('load'); await tap('.ask-card [data-id="file"]'); await until('the file list', () => !inFront(), 15000);
     await sleep(2000); await back(); await until('the game again', inFront, 15000); await sleep(1500);
-    assert.ok(await ev(`!!document.querySelector('.ask-card [data-id="file"]')`), 'the card is still there');
+    await until('the card, still there', () => ev(`!!document.querySelector('.ask-card [data-id="file"]')`), 10000);
     await tap('.ask-card [data-id="file"]'); await sleep(3000); shot('7-file-list');
     await phoneTap(HERE.replace('.txt', ''));
     await until('the question', () => ev(`/7777 coins/.test(document.querySelector('.ask-card')?.textContent)`), 20000); shot('8-load-this');
