@@ -45,9 +45,9 @@ Check afterwards: play all ten by taps, read every new line in its scene, one co
 
 **Step 1d: P6, small art and pale words** (after P5): the new pose, 26 icons, the pale words in the Dig lesson. Everything is in the two READMEs under `assets/incoming/`. Gemini (free) is a good art helper: attach a picture of ours, bright green background, 3 x 3 icons at once; poses need two tries.
 
-**Send to Claude Code, new chat. Model: Sonnet, effort: High:**
+**Send to Claude Code, new chat. Model: Opus, effort: High:**
 
-> Read CLAUDE.md and docs/TEAM.md, pull, read the newest entries in docs/LOG.md. Claim step P6 on docs/BOARD.md. The pictures and what to do with them are in assets/incoming/lara_hold_back/README.md and assets/incoming/icons_gemini/README.md. Also make the words Cold, Warm, Hot and the digs left in the Dig lesson easy to read. Nothing else changes. Run the checks that fit, test 360x820 first, then 412x880 (few screenshots, CLAUDE.md rule 8). Commit and push to main. Update Status, BOARD and LOG. End with a short summary in plain words, what was not tested, and Art needed.
+> Read CLAUDE.md and docs/TEAM.md, pull, read the newest entries in docs/LOG.md. Claim step P6 on docs/BOARD.md. First build the welcome note, docs/WELCOME_NOTE.md, with its words exactly as written. The pictures and what to do with them are in assets/incoming/lara_hold_back/README.md and assets/incoming/icons_gemini/README.md. Also make the words Cold, Warm, Hot and the digs left in the Dig lesson easy to read. Nothing else changes. Run the checks that fit, test 360x820 first, then 412x880 (few screenshots, CLAUDE.md rule 8). Commit and push to main. Update Status, BOARD and LOG. End with a short summary in plain words, what was not tested, and Art needed.
 
 **Step 2: C0b, everything together.** Two game weeks by taps, a new game and an old save.
 
