@@ -9,7 +9,8 @@ Her open eyes in `lara/idle`, lashes included (shares of the picture): left x 0.
 The other seated or standing poses with open eyes that stay on screen for long (`look`, `tilt`, `settle` …) get the same if it is easy; a pose without a good blink does not blink.
 **Check** at 4 x size: open, half, shut, for each pose, flipped too, by day and at night, with something on her head.
 
-## 3. Three weak special cards (owner asked for a look at the cards, 26 Dec 2026)
+## 3. NOT TO BE BUILT: three weak special cards (looked at 26 Dec 2026)
+**The owner decided: the balancing is fine, everything stays as it is.** Kept only as a note, in case it is wanted one day.
 Measured with 158,000 battles of random decks, plus `test_duel`. Nothing is broken and nothing is far too strong (best: Moon Sprite, Jax, Gojo, all Legendary). But three of the most special cards were among the very weakest. **Only these three change; no friend plays them, so the fair battles stay nearly as they are.** The words on the card are part of the change:
 | Card | Now | New |
 |---|---|---|

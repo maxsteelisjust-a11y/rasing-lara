@@ -10,7 +10,6 @@ Only one Claude Code chat works at a time.
 **Part C: finish**
 - [x] [Claude] **P1. Playtest 1:** what the owner found on the phone: ways out, the training ring in the way, long sleep, less waiting, quicker training, Settings button, doll stand — docs/PLAYTEST_1.md sections 1 to 4 and 6, no new lines. **Built and on `main` (25 Dec 2026).** The two weeks by taps (section 6) move to C0b
 - [x] [Astra + Claude chat] **V. The voices:** all eleven friends written, checked and in the game (25 Dec 2026). A second reader for the last five when Astra is back; nothing waits for that
-- [ ] [ ] **P8. Three weak special cards** (owner, 26 Dec 2026): Daddy’s Got You, Goose Attack, Wishing Star — docs/PLAYTEST_2.md section 3
 - [ ] [Claude] **C0b. Everything together** (owner, 25 Dec 2026): after P5, once: two game weeks by taps with a new game and an old save, both also with a long sleep whenever What next? is empty (docs/PLAYTEST_1.md section 6), every test, the new screens at both sizes
 - [ ] [ ] **C1. The owner plays it on the real phones;** what they find is fixed first
 - [ ] [ ] **C2. Last check:** everything played once more, speed on the Blackview Wave 10, old saves, leftovers and unused files out — docs/NIGHT_PLAN.md part 13 is the recipe
