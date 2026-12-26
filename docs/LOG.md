@@ -79,7 +79,8 @@ Open (the rest of P5, in this order): 3 needs a third slower and never in scenes
 ## 2026-12-26 · Claude (director chat) · The road to finished
 Did: P9 (docs/CARE_GAMES.md) is planned and its pictures of Lara are staged; it is the last thing that gets better. Then C0b, the owner plays, the last check, the Android app: nothing new any more. The order on the board follows that; C0b is free again. The cards were measured (nothing is broken) and stay as they are.
 Tested: all quick tests and the content check on `main`, the play build holds the newest game with the love letter; the new blink looked at in slow motion.
-Art needed: the bathtub (the owner makes it).
+The bathtub came too, with a front wall of its own so that Lara sits in it: P9 can start.
+Art needed: none.
 
 ## 2026-12-26 · Claude (director chat) · The play build is made again
 Did: the build check (`tools/test_play_build.mjs`) wanted silence after Play was tapped; Play on the love letter is the first tap, so it now listens before it. The download had stayed on the version before the letter. Game code unchanged. **After a change to how the game starts, look whether the play build on GitHub went through.**

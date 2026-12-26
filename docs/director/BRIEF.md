@@ -20,7 +20,7 @@ A cosy phone game that became **a story and parody game with casual pet care** (
 **Never seen on a real phone by anybody:** almost everything since 25 Dec midday. So C1 matters.
 
 ## The road to finished, with the prompts
-**1. P9: bath, brushing, cooking** (docs/CARE_GAMES.md, pictures in `assets/incoming/care_games/`). The four pictures of Lara are there; the bathtub comes from the owner (cut it out, stage it, tell the README). The kitchen needs no picture.
+**1. P9: bath, brushing, cooking** (docs/CARE_GAMES.md, pictures in `assets/incoming/care_games/`). All pictures are there, the kitchen needs none: **the prompt below can go out.**
 
 **Send to Claude Code, new chat. Model: Opus, effort: High:**
 

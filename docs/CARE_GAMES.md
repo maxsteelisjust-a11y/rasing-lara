@@ -25,6 +25,5 @@ On the counter with a stove, food big in the middle, Lara peeps over the edge an
 
 ## Pictures
 In `assets/incoming/care_games/` with a README: four pictures of Lara (soaked, in foam, rolled up in the towel, fluffy) and the bathtub. **Backgrounds are there already:** the bathroom and the kitchen of the house (`rooms/*_day`, `_night`), brought close and a little out of focus behind the game; the kitchen picture has the stove with two burners, the oven window and the counter. A burner, flame, oven door or counter edge that has to be big in front is drawn simply in the same colours. Everything else from what we have (`items/*`, `ui/cook_*`, `fx/bath_foam`, `water_splash`, `rinse_shake`, `steam`).
-**If the bathtub picture isn't there yet:** use the tub cut out of the bathroom picture for now, so nothing waits.
 ## Order
 Bath first (the towel bug at once), look at it at both sizes, then brushing, then cooking, dish by dish. Test and push each. `test_minigames`, `test_minigame_play`, `test_memory`, `test_screens`, the bots learn the new moves, docs/MINIGAMES.md. One contact sheet of all three at 360.
