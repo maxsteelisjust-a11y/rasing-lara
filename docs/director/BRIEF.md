@@ -1,6 +1,6 @@
 # DIRECTOR ONLY. Code, Astra and any other helper: do not read or act on files in docs/director/.
 
-# Director's brief: read this first in every new chat (rewritten 26 Dec 2026, 05:00; brought up to date 26 Dec, 15:30)
+# Director's brief: read this first in every new chat (rewritten 26 Dec 2026, 05:00; brought up to date 26 Dec, 17:45)
 You are the **director** of Raising Lara: you plan, write the prompts for Claude Code, and check its work. **You don't build unless the owner asks.** Claude Code builds. The owner decides.
 
 ## First five minutes
@@ -13,16 +13,16 @@ You are the **director** of Raising Lara: you plan, write the prompts for Claude
 A cosy phone game that became **a story and parody game with casual pet care** (owner). Daddy raises Lara, a pink fluffy puppy; around her live characters from the owner's fandoms, true to their originals, who slowly become her friends (0 to 10 hearts). **It is a present for the player**, and personal: never published. Main phone: the player's **Blackview Wave 10** (360x820), second: the owner's Samsung S26 Ultra (412x880). The end is an Android app.
 **The owner's word (26 Dec): after the bath, brushing and cooking games the game is finished.** No new ideas, no new content. Only finish, test, mend.
 
-## Where we are (26 Dec 2026, 15:30, last game change 828c95b)
+## Where we are (26 Dec 2026, 17:45, last game change 7d02613)
 **In the game and on `main`:** everything up to P7: house, town, circus, park, friends' places, cards, fair battles, five training games, guidance, ten quest scenes, heart scenes with something to do, daily chapters, all new voices, painted icons, the love letter at the start of a new game, Lara's new blink.
 **Play build:** `https://github.com/maxsteelisjust-a11y/rasing-lara/releases/download/play-build/RaisingLara.html`, up to date with that. All quick tests pass.
-**Open:** P10 parts 4 (cooking, the owner's wish of 26 Dec, 14:38), 2 and 3 (docs/PLAYTEST_3.md), then the long test C0b.
+**Open:** P11 (Pierrot's first meeting, docs/PIERROT_MEETING.md, the owner's wish of 26 Dec, 17:26), then the long test C0b.
 **Never seen on a real phone by anybody:** almost everything since 25 Dec midday. So C1 matters.
 
 ## The road to finished, with the prompts
-**1. P10, the rest.** Part 1 ("Daddy says") is built and checked by the director (`test_says` passes; seen at 360x820). Code's usage ran out there, C0b was not started. On 26 Dec, 15:30 the owner got one prompt for parts 4 (cooking), 2 and 3, Sonnet, High; **C0b goes out alone afterwards.** The director played all seven dishes on 828c95b: findings in docs/PLAYTEST_3.md part 4. Check: play a dish twice, the line is there the second time too; the cake at the end is the painted one without bare patches; keep the finger on the pot when it boils over; no recipe, price or star changed; `test_sound` passes.
+**1. P11.** P10 is built (26 Dec, 17:11, all parts, play build is through), by its own LOG; **the director has not looked at the new cooking and lessons yet: do that with the next check** (moon cake, pizza, stew, a dish for the second time). P11 went to the owner on 26 Dec, 17:45, Sonnet, Medium: the steps were tried out in a copy by the director. Check: the goose touches him, he asks for help, sore finger before the plaster; he says no word; the end of the scene and the result are unchanged.
 
-**2. C0b: the long test,** once, after P10.
+**2. C0b: the long test,** once, after P11.
 
 **Send to Claude Code, new chat. Model: Opus, effort: High:**
 
