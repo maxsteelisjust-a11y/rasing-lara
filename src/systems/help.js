@@ -4,16 +4,16 @@ import { state } from '../core/state.js';
 import { HELP } from '../data/help.js';
 
 export const help = {
-  /** Should this move (a minigame mechanic) still be explained? */
-  wants: (move) => (state.help.cards[move] || 0) < HELP.cards,
+  /** Should this move (a minigame mechanic) still be explained? care = in a game with a stage of its own (bath, brushing, cooking): only the first time. */
+  wants: (move, care = false) => (state.help.cards[move] || 0) < (care ? HELP.care : HELP.cards),
   shown(move) { state.help.cards[move] = (state.help.cards[move] || 0) + 1; },
   /** A go at this move is over. True when it was bad often enough in a row that its card comes back once. */
-  played(move, well) {
+  played(move, well, care = false) {
     const { poor, cards } = state.help;
     poor[move] = well ? 0 : (poor[move] || 0) + 1;
     if (poor[move] < HELP.poor) return false;
     poor[move] = 0;
-    cards[move] = Math.min(cards[move] || 0, HELP.cards - 1);
+    cards[move] = Math.min(cards[move] || 0, (care ? HELP.care : HELP.cards) - 1);
     return true;
   },
   /** True the first few times a how-to line comes up (and counts it). */

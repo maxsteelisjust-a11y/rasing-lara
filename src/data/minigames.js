@@ -49,8 +49,8 @@ export const RATING = {
 
 // How quick everything goes, one number each (the steps' own numbers below stay as they were tuned): ring = share of a ring's closing time and of the pause between two; ringFirst = ms before the
 // first ring of a step; ringLeast = no ring closes quicker than this; hold = share of a gauge's filling time; between = ms between two steps, flow = the same in a lesson (`flow: true`), where one step
-// runs into the next; end = ms after a step's last hit, endFlow = in a lesson. The windows for Perfect, Great and Good (RATING) are real time and stay.
-export const PACE = { ring: 0.8, ringFirst: 350, ringLeast: 850, hold: 0.85, between: 800, flow: 300, end: 470, endFlow: 300 };
+// runs into the next, care = in bath, brushing and cooking; end = ms after a step's last hit, endFlow = in a lesson. The windows for Perfect, Great and Good (RATING) are real time and stay.
+export const PACE = { ring: 0.8, ringFirst: 350, ringLeast: 850, hold: 0.85, between: 800, flow: 300, care: 350, end: 470, endFlow: 300 };
 
 // How much a care game changes from one time to the next (minigames/vary.js): the ring's place [across, down] and the pink zone, each at most this far either way (shares of the area, of the gauge).
 export const VARY = { ring: [0.06, 0.03], zone: 0.05 };
@@ -156,16 +156,12 @@ export const MINIGAMES = {
 
   // Care (bathroom tub, Care button; data/care.js).
   bath: {
-    title: 'Bath time', icon: '🛁', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_bathroom' }, fun: 'bath', swap: [2, 3],
+    title: 'Bath time', icon: '🛁', level: 1, set: 'tub', tall: true, fun: 'bath',
     steps: [
-      { mechanic: 'rub', title: 'Scrub', tip: 'Rub Lara all over to make bubbles', mode: 'add', look: 'foam', on: 'lara', goal: 0.85, secs: 18,
-        keep: true, tool: 'items/bath_sponge' },
-      { mechanic: 'hold', title: 'Rinse', tip: 'Hold to spray, let go in the pink zone', count: 3, fillMs: 1500, zone: [0.6, 0.84],
-        spray: 'water', from: [0.76, 0.42], tool: 'items/shower_nozzle', washes: true, onLara: true, gauge: 0.1 },
-      { mechanic: 'rub', title: 'Towel dry', tip: 'Rub the drops away with the towel', mode: 'clear', look: 'drops', on: 'lara', goal: 0.85, secs: 16,
-        tool: 'items/towel_rose' },
-      { mechanic: 'ring', title: 'Shake!', tip: 'Tap when the ring closes and she shakes', count: 2, ms: 1400, spot: 'back', size: 0.075,
-        onLara: true, pose: 'shake', fx: 'rinse_shake' },
+      { mechanic: 'scrub', title: 'Scrub', tip: 'Rub her all over with the sponge', goal: 0.86, secs: 18, tickle: 0.5 },
+      { mechanic: 'rinse', title: 'Rinse', tip: 'Hold the shower over her and move it', goal: 0.95, secs: 17 },
+      { mechanic: 'shake', title: 'Here it comes!', tip: 'She holds still… swipe up with the towel!', waits: [1900, 1500] },
+      { mechanic: 'towel', title: 'Towel dry', tip: 'Rub her gently till she is fluffy', goal: 0.88, secs: 18 },
     ],
   },
   brush: {

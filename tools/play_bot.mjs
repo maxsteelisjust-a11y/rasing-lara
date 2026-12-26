@@ -77,7 +77,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
       if (sc.mech !== m || !m || performance.now() - t0 > 900) { sc.events.off('update', look); clearTimeout(timer); done(); return; }
       const want = m && how(m, mem.m ||= {}, sc), box = c.getBoundingClientRect(), k = box.width / sc.scale.width;
       if (want === null) return;
-      if (want) mem.at = [box.x + want[0] * k, box.y + want[1] * k];
+      if (want) { mem.at = [box.x + want[0] * k, box.y + want[1] * k]; if (mem.down) send('mousemove'); }
       if (!!want !== mem.down) { mem.down = !!want; send(want ? 'mousedown' : 'mouseup'); }
     };
     const timer = setTimeout(() => { sc.events.off('update', look); done(); }, 1500);
@@ -135,6 +135,27 @@ export function robot(g, { patience = 90000, on = false } = {}) {
       return mem.up !== (mem.up = m.done.length + m.i * 10) || m.orders[m.done.length] === 'wait' ? of(m.orders[m.done.length]) : false;
     },
   };
+  // Bath, brushing and cooking (src/minigames/care/): the finger goes to what is still to do, about as quickly as a person's.
+  const rubTo = (m, mem, spots, speed = 0.9) => {      // px a ms
+    const now = performance.now(), step = Math.min(150, Math.max(6, (now - (mem.was || now)) * speed)); mem.was = now;
+    const p = m.pet, near = spots.filter((s) => mem.at && Math.hypot(s.x - mem.at[0], s.y - mem.at[1]) < 1e4).sort((a, b) => Math.hypot(a.x - mem.at[0], a.y - mem.at[1]) - Math.hypot(b.x - mem.at[0], b.y - mem.at[1]))[0] || spots[0];
+    if (!near) return false;
+    mem.at ||= [near.x, near.y]; mem.w = !mem.w;
+    const dx = near.x - mem.at[0], dy = near.y - mem.at[1], d = Math.hypot(dx, dy);
+    if (d > step) { mem.at[0] += (dx / d) * step; mem.at[1] += (dy / d) * step; } else mem.at = [near.x + (mem.w ? step / 2 : -step / 2), near.y + (mem.w ? 8 : -8)];
+    return [p.x + mem.at[0], p.y + mem.at[1]];
+  };
+  const CARE = {
+    scrub: (m, mem) => (m.over ? false : rubTo(m, mem, m.foam.spots.filter((s) => s.n < 1))),
+    towel: (m, mem) => (m.over || !m.coat ? false : rubTo(m, mem, m.coat.spots.filter((s) => s.n < 1))),
+    rinse: (m, mem) => (m.over ? false : rubTo(m, mem, [...m.foam.hat, ...m.foam.spots].filter((s) => s.n > 0), 0.5)),
+    shake: (m, mem) => {
+      if (mem.up) { mem.up -= 60; if (mem.up < 700) { mem.up = 0; return false; } return [360, mem.up]; }
+      if (m.over || m.state !== 'wait' || m.raised || m.best - m.s > 190) return false;
+      mem.up = 1100;
+      return [360, 1100];
+    },
+  };
   const PLAY = {
     wait: () => sleep(80),
     tap: async ({ at }) => { await mouse.click(...at); await sleep(150); },
@@ -162,6 +183,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     dash: ({ at }) => finger(at, LESSON.dash),
     search: ({ at }) => finger(at, LESSON.search),
     trail: ({ at }) => finger(at, LESSON.trail),
+    ...Object.fromEntries(Object.keys(CARE).map((id) => [id, ({ at }) => finger(at, `(m, mem) => { const rubTo = ${rubTo}; return (${CARE[id]})(m, mem); }`)])),
     async hats({ spots }) { if (!spots) return sleep(120); await mouse.click(...spots[Math.floor(Math.random() * 3)]); await sleep(200); },
   };
 

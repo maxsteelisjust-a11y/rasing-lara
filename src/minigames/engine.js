@@ -4,6 +4,7 @@
 // A `quick: true` game (one touch at the bakery) has a shorter tip card and no results banner: whoever started it says how it went.
 // A `flow: true` game (a lesson) starts at once and ends quickly. With opts.result it ends in the caller's own small card instead of the banner, and may start over at once.
 // A `tall: true` game (a lesson's world, src/minigames/lessons/) has a tall window, small Retry and Skip buttons in the top corners and the thumb area below it; opts.seed plays the same game again.
+// A game with a `set` (bath, brushing, cooking: src/minigames/care/) is tall too: its stage stays from the first step to the last and one move runs into the next. Its help is a hand and one line in the running game, only the first time.
 // A `walkOff: true` game (a circus act, a friend's own game) ends at once when Daddy taps Skip, with no result. A stage may have a picture behind it and a friend on it (stageGuest.js).
 // startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }), guest + lines (the friend on the stage and what they say), known: true = no tip cards,
 //   result(outcome) → a promise of { level, known } to play it again, or null }). fetchMinigame(ids) = have their pictures ready before one of them is chosen.
@@ -15,7 +16,7 @@ import { vary } from './vary.js';
 import { MINIGAMES, PACE } from '../data/minigames.js';
 import { Feedback, FEEDBACK_IMAGES, text } from './feedback.js';
 import { windows, scoreOf, mean, starsFor, tierFor } from './rating.js';
-import { makeMinigameTextures, ghostHand } from './stage.js';
+import { makeMinigameTextures, ghostHand, guideHand } from './stage.js';
 import { StageGuest, stagePicture } from './stageGuest.js';
 import { StageLara } from './stageLara.js';
 import { StageMeter } from './stageMeter.js';
@@ -23,6 +24,7 @@ import { StageSurprise } from './surprise.js';
 import { StageWindow } from './stageWindow.js';
 import { MECHANICS } from './mechanics/index.js';
 import { worldImages } from './lessons/world.js';
+import { SETS } from './care/sets.js';
 import { help } from '../systems/help.js';
 
 const TIP_MS = 3500, QUICK_TIP_MS = 1900;
@@ -46,7 +48,7 @@ export const fetchMinigame = (ids) => { if (!minigameOpen()) ensure([...FEEDBACK
 
 /** Every picture a minigame uses (its steps, props and stage). */
 function imagesOf(def, guest) {
-  const out = [...(def.images || []), ...(def.dish ? [def.dish] : []), ...StageSurprise.images(def.fun), ...[def.stage?.picture, def.stage?.back].filter(Boolean), ...(def.tall ? worldImages(def.stage) : []), ...StageGuest.images(guest)];
+  const out = [...(def.images || []), ...(def.dish ? [def.dish] : []), ...StageSurprise.images(def.fun), ...[def.stage?.picture, def.stage?.back].filter(Boolean), ...(def.set ? SETS[def.set].images(def) : def.tall ? worldImages(def.stage) : []), ...StageGuest.images(guest)];
   for (const s of def.steps) {
     out.push(...(MECHANICS[s.mechanic]?.images || []));
     out.push(...(s.odd || []));
@@ -56,9 +58,9 @@ function imagesOf(def, guest) {
   return out;
 }
 
-/** Where a minigame plays: a square with its buttons under it; a tall game (a lesson) takes most of the phone and leaves room for the thumb below. */
+/** Where a minigame plays: a square with its buttons under it; a tall game (a lesson) takes most of the phone and leaves room for the thumb below; with a `set` the finger plays in the picture itself, so it takes even more. */
 const squareArea = (W, H) => { const s = Math.min(640, W - 60, H - 470); return { x: W / 2, y: Math.max(s / 2 + 250, H * 0.48), s }; };
-const tallArea = (W, H) => { const top = 166, h = Math.max(560, H - top - 434); return { x: W / 2, y: top + h / 2, s: W - 72, h: h - 32 }; };
+const tallArea = (W, H, below = 434) => { const top = 166, h = Math.max(560, H - top - below); return { x: W / 2, y: top + h / 2, s: W - 72, h: h - 32 }; };
 
 /** A step's numbers at this level: grow = { field: change per level above 1 } (count rounds: 0.5 = one more every 2 levels). */
 function grown(step, level) {
@@ -67,6 +69,8 @@ function grown(step, level) {
   for (const [k, d] of Object.entries(step.grow)) s[k] = k === 'count' ? Math.round((s[k] ?? 3) + d * (level - 1)) : s[k] + d * (level - 1);
   return s;
 }
+
+const SET_BELOW = 120;   // px under the window of a game with a set
 
 const DOT = { done: { perfect: 0xf6c75a, great: 0xd9789f, good: 0xb79be8, almost: 0xc9b8d8 }, todo: 0xeadcf2, now: 0xffffff };
 
@@ -88,7 +92,7 @@ export class MinigameScene extends Phaser.Scene {
     if (this.room?.input) this.room.input.enabled = false;
     makeMinigameTextures(this);
 
-    this.area = this.def.tall ? tallArea(W, H) : squareArea(W, H);
+    this.area = this.def.tall ? tallArea(W, H, this.def.set ? SET_BELOW : undefined) : squareArea(W, H);
     const a = this.area, { s } = a, top = a.y - (a.h || s) / 2;
     this.add.rectangle(W / 2, H / 2, W, H, 0xfbe4ef, 0.8);
     this.window = new StageWindow(this, a, this.def.stage);
@@ -115,8 +119,11 @@ export class MinigameScene extends Phaser.Scene {
   begin() {
     this.luck = seeded(this.opts.seed ?? Math.random() * 2 ** 32);
     this.surprise?.destroy();
-    this.surprise = new StageSurprise(this, this.def.fun, this.def.steps, this.opts.surprise);
     this.api = this.makeApi();
+    this.set?.destroy();
+    this.set = this.def.set ? new SETS[this.def.set](this.api) : null;
+    if (this.set) Object.assign(this.api, { set: this.set, her: this.her = this.set.pet });
+    this.surprise = new StageSurprise(this, this.def.fun, this.def.steps, this.opts.surprise);
     this.outcome = null;
     this.results = [];
     this.index = -1;
@@ -174,10 +181,11 @@ export class MinigameScene extends Phaser.Scene {
     this.index++;
     this.dots.forEach((d, i) => i === this.index && d.setFillStyle(DOT.now));
     if (this.index >= this.def.steps.length) { this.finish(); return; }
-    const step = this.def.steps[this.index], move = step.mechanic, card = !this.opts.known && help.wants(move) && !this.taught.has(move);
-    if (card) { this.taught.add(move); help.shown(move); }
+    const step = this.def.steps[this.index], move = step.mechanic, fresh = !this.opts.known && help.wants(move, !!this.set) && !this.taught.has(move), card = fresh && !this.set;
+    if (fresh) { this.taught.add(move); help.shown(move); }
+    this.showHand = fresh && !card;
     if (card) this.clearOld();
-    this.her?.place(step);
+    if (!this.set) this.her?.place(step);
     this.tipText.setText(this.taught.has(move) ? step.tip || '' : '');
     if (card) this.showTip(step);
     else this.announce((go, done) => this.fb.stepName(this.title.y - 6, step.title || this.def.title, go, done, this.def.flow));
@@ -225,7 +233,9 @@ export class MinigameScene extends Phaser.Scene {
     this.clearOld();
     this.surprise.begin(this.index);
     this.buttons.forEach((b) => b.setVisible(true));
+    if (this.showHand) { this.showHand = false; this.guide = guideHand(this, this.mech.hint()); }
   }
+  handAway() { this.guide?.destroy(); this.guide = null; }
 
   /** Bit by bit, by hand: the moves stop and start tweens on their own pieces. */
   comeIn(dt) {
@@ -247,6 +257,7 @@ export class MinigameScene extends Phaser.Scene {
   }
 
   stopMech() {
+    this.handAway();
     this.coming = null;
     this.mech?.destroy();
     this.mech = null;
@@ -257,6 +268,7 @@ export class MinigameScene extends Phaser.Scene {
     if (this.tip) { bus.emit('tap'); this.closeTip(); return; }
     if (!this.mech || over.some((o) => this.buttons.includes(o))) return;
     this.touch = { x: p.x, y: p.y };
+    this.handAway();
     if (this.surprise.down(p)) return;
     this.fb.ripple(p);
     const hits = this.hits.length;
@@ -295,7 +307,8 @@ export class MinigameScene extends Phaser.Scene {
   stepDone(score) {
     if (!this.mech) return;
     const s = score ?? mean(this.hits) ?? scoreOf('good');
-    this.results.push(s);
+    this.handAway();
+    this.results.push(this.def.steps[this.index].free ? null : s);      // free: a move only for fun, nothing to rate
     this.clearOld();
     const old = this.old = this.mech, spot = old.focus?.();
     this.mech = null;
@@ -306,8 +319,8 @@ export class MinigameScene extends Phaser.Scene {
     const busy = this.surprise.end(this.index, spot && { x: spot.x, y: spot.y });
     this.dots[this.index].setFillStyle(DOT.done[tierFor(s)]);
     const move = this.def.steps[this.index].mechanic;
-    if (help.played(move, tierFor(s) !== 'almost')) this.taught.delete(move);   // it went badly twice: its card comes back once
-    this.time.delayedCall(this.def.flow && !busy ? PACE.flow : PACE.between, () => this.next());
+    if (help.played(move, tierFor(s) !== 'almost', !!this.set)) this.taught.delete(move);   // it went badly twice: its card comes back once
+    this.time.delayedCall(busy ? PACE.between : this.def.flow ? PACE.flow : this.set ? PACE.care : PACE.between, () => this.next());
   }
 
   /** The finished dish, warm from the stove, in the place of what it was made of. */
@@ -320,7 +333,7 @@ export class MinigameScene extends Phaser.Scene {
 
   skip() {
     if (this.def.walkOff) { this.stopMech(); this.close(); return; }
-    this.results.push(this.def.tall ? scoreOf('almost') : null); this.stopMech(); this.dots[this.index].setFillStyle(DOT.todo); this.next();
+    this.results.push(this.def.flow ? scoreOf('almost') : null); this.stopMech(); this.dots[this.index].setFillStyle(DOT.todo); this.next();
   }
   retry() { this.stopMech(); this.startStep(); }
 
@@ -353,6 +366,8 @@ export class MinigameScene extends Phaser.Scene {
     this.stopMech();
     this.clearOld(0);
     this.surprise.destroy();
+    this.set?.destroy();
+    this.set = this.her = null;
     if (this.room?.input) this.room.input.enabled = true;
     document.body.classList.remove('minigame');
     bus.emit('minigame:closed', this.outcome);
@@ -372,6 +387,6 @@ export class MinigameScene extends Phaser.Scene {
     });
   }
 
-  update(_t, dt) { this.comeIn(dt); this.mech?.update?.(dt); this.her?.update(dt); this.surprise?.update(dt); }
+  update(_t, dt) { this.comeIn(dt); this.mech?.update?.(dt); (this.set || this.her)?.update(dt); this.surprise?.update(dt); }
 }
 

@@ -11,5 +11,10 @@ import { Says } from './says.js';
 import { Dash } from './dash.js';
 import { Search } from './search.js';
 import { Trail } from './trail.js';
+import { Scrub } from './scrub.js';
+import { Rinse } from './rinse.js';
+import { Shake } from './shake.js';
+import { Towel } from './towel.js';
 
-export const MECHANICS = { ring: Ring, stir: Stir, rub: Rub, hold: Hold, trace: Trace, juggle: Juggle, hats: Hats, course: Course, says: Says, dash: Dash, search: Search, trail: Trail };
+export const MECHANICS = { ring: Ring, stir: Stir, rub: Rub, hold: Hold, trace: Trace, juggle: Juggle, hats: Hats, course: Course, says: Says, dash: Dash, search: Search, trail: Trail,
+  scrub: Scrub, rinse: Rinse, shake: Shake, towel: Towel };

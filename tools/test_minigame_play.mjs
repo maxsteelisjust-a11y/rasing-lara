@@ -1,5 +1,5 @@
 // Every cooking, care and training game played from start to finish by the robot in headless Chrome, each with one of its small surprises, and Skip, Retry and leaving in the middle: `node tools/test_minigame_play.mjs`
-// (names = only those; 1/2 and 2/2 = one half of them each, to run side by side). Looks for errors, missing pictures, a result at the end, and nothing left behind in the scene (it is used again for the next game). Run it after touching src/minigames/.
+// (names = only those, fiddle with them = also Retry, Skip and leaving; 1/2 and 2/2 = one half of them each, to run side by side). Looks for errors, missing pictures, a result at the end, and nothing left behind in the scene (it is used again for the next game). Run it after touching src/minigames/.
 import { openGame, finishedSave, closeGames } from './game_page.mjs';
 import { robot } from './play_bot.mjs';
 import { MINIGAMES } from '../src/data/minigames.js';
@@ -7,7 +7,7 @@ import { FUN } from '../src/data/surprises.js';
 
 const args = process.argv.slice(2), part = args.find((a) => /^\d\/\d$/.test(a))?.split('/').map(Number), only = args.filter((a) => !a.includes('/')), PAGES = 2, PATIENCE = 60000;
 const jobs = Object.keys(MINIGAMES).filter((id) => !only.length || only.includes(id)).map((id, i) => ({ id, surprise: FUN[MINIGAMES[id].fun]?.[i % FUN[MINIGAMES[id].fun].length] || null }));
-if (!only.length) jobs.push(...['cook_pizza', 'cook_spaghetti', 'cook_pancakes', 'train_come'].map((id) => ({ id, fiddle: true })));
+if (!only.length || only.includes('fiddle')) jobs.push(...['cook_pizza', 'cook_spaghetti', 'cook_pancakes', 'bath', 'train_come'].filter((id) => !only.length || only.includes(id)).map((id) => ({ id, fiddle: true })));
 if (!only.length) for (const [id, kinds] of Object.entries({ bath: FUN.bath, brush: FUN.brush })) for (const surprise of kinds) if (!jobs.some((j) => j.id === id && j.surprise === surprise)) jobs.push({ id, surprise });
 if (part) jobs.splice(0, jobs.length, ...jobs.filter((_, i) => i % part[1] === part[0] - 1));
 const bad = [];

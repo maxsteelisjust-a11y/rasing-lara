@@ -12,6 +12,10 @@ Art needed: (or "none")
 
 ---
 
+## 26 Dec 2026 · Claude · P9: bath, brushing and cooking as good as the training games
+**Bath:** she sits in the tub. Scrub (foam piles up, a hat of it grows, one ticklish spot: her paw kicks), rinse (the finger moves the shower, eyes shut under water, then soaked and offended), shake (swipe up with the towel; too late: Daddy is wet), towel (soaked to fluffy patch by patch, **the blue blob is gone, nothing covers her any more**), rolled up, pop.
+Decided: no card "Tap to start" in these games; the first time a hand and one line show the move in the running game until the first touch · the window is taller than in the lessons, because the finger plays in the picture · she hops out of the tub for drying, so she can be big · the foam picture comes for a moment when scrubbing is done, the foam on the way is drawn · a towel lifted much too early just sinks again.
+
 ## 26 Dec 2026 · Claude · C0b, first round: 29 game days by taps, stopped partway
 Did: `tools/play_weeks.mjs` played three games at 360x820: a new game (days 1 to 10), a new game with a long sleep whenever What next? is empty (days 1 to 10), an old save (save version 55, days 9 to 17). The owner stopped it there; P9 is built in another chat, so nothing of this chat is running any more.
 Found: no crash, no error in the page, nothing that got stuck for good.

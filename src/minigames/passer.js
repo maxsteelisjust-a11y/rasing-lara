@@ -25,7 +25,7 @@ export class Passer {
   /** surprise = the StageSurprise it belongs to (its words). */
   constructor(surprise, kind) {
     const sc = surprise.scene, a = sc.area;
-    Object.assign(this, { surprise, sc, kind, s: SURPRISES[kind], floor: a.y + a.s / 2, right: a.x + a.s / 2, left: a.x - a.s / 2, parts: [], t: 0 });
+    Object.assign(this, { surprise, sc, kind, s: SURPRISES[kind], floor: a.y + (a.h || a.s) / 2, right: a.x + a.s / 2, left: a.x - a.s / 2, parts: [], t: 0 });
     const who = kind === 'friend' && pick(guests()), o = this.img = sc.add.image(this.right + a.s * 0.2, this.floor, who ? face(who) : this.s.img).setDepth(kind === 'odin' ? 2.5 : 8);
     this.k = (SIZE[kind] * a.s) / Math.max(o.width, o.height);
     o.setScale(this.k);
@@ -63,7 +63,7 @@ export class Passer {
   }
 
   duck() {
-    const { sc, img } = this, y = this.floor - img.displayHeight * 0.42;
+    const { sc, img } = this, y = (sc.set?.waterline ?? this.floor) - img.displayHeight * 0.42;
     img.setY(y);
     sc.tweens.add({ targets: img, x: this.left - img.displayWidth, duration: FLOAT_MS, onComplete: () => this.destroy() });
     sc.tweens.add({ targets: img, y: y - 12, angle: { from: -7, to: 7 }, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });

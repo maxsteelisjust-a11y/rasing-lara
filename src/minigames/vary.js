@@ -27,6 +27,9 @@ const HOW = {
     if (paths.length > 1 && s.onLara) return { ...s, paths: shuffled(paths, luck) };
     return { ...s, paths: back ? paths.map((p) => [...p].reverse()).reverse() : paths };
   },
+  // The bath: another ticklish spot, another wait before she shakes.
+  scrub(s, luck) { return { ...s, tickle: luck() }; },
+  shake(s, luck) { return { ...s, waits: s.waits.map((ms) => Math.round(ms * (0.65 + luck() * 0.7))) }; },
 };
 
 /** The game as it is played this time. A game without `fun` (lessons, acts, the bakery's one touch) stays as it is. */

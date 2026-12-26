@@ -79,3 +79,15 @@ export function ghostHand(scene, mechanic, at) {
   }
   return out;
 }
+
+/** The hand in a running care game: it goes along `path` (points on the screen) again and again until the first touch; hold = it presses there, taps = it taps. */
+export function guideHand(scene, path) {
+  const list = Array.isArray(path) ? path : path.path, hand = scene.add.image(list[0].x, list[0].y, 'ui/hand62').setOrigin(1, 0.35).setDepth(30), s = 150 / hand.width, o = { t: 0 };
+  hand.setScale(s);
+  if (path.hold || path.taps) scene.tweens.add({ targets: hand, y: list[0].y + 12, scale: s * 0.88, duration: 170, yoyo: true, hold: path.hold ? 900 : 60, repeatDelay: path.hold ? 300 : 260, repeat: -1, ease: 'Quad.easeOut' });
+  else scene.tweens.add({ targets: o, t: list.length - 1, duration: 520 * (list.length - 1), yoyo: !!path.back, repeatDelay: 280, repeat: -1, ease: 'Sine.easeInOut', onUpdate: () => {
+    const i = Math.min(list.length - 2, Math.floor(o.t)), k = o.t - i;
+    if (hand.active) hand.setPosition(list[i].x + (list[i + 1].x - list[i].x) * k, list[i].y + (list[i + 1].y - list[i].y) * k);
+  } });
+  return { destroy: () => { scene.tweens.killTweensOf([o, hand]); hand.destroy(); } };
+}
