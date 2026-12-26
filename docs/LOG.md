@@ -12,6 +12,23 @@ Art needed: (or "none")
 
 ---
 
+## 26 Dec 2026 · Claude · C0b, first round: 29 game days by taps, stopped partway
+Did: `tools/play_weeks.mjs` played three games at 360x820: a new game (days 1 to 10), a new game with a long sleep whenever What next? is empty (days 1 to 10), an old save (save version 55, days 9 to 17). The owner stopped it there; P9 is built in another chat, so nothing of this chat is running any more.
+Found: no crash, no error in the page, nothing that got stuck for good.
+Mended:
+- Day 2: Pierrot was said to be on the Circus Stage while the Tent Gate was still shut (`opens` of `circus_stage` in data/zones.js).
+- The ring round Lara stayed open under a card pack: it closes now when a pack, a big moment, a talk, a scene or a question comes up (`OVER` in ui/ring.js). Checked only that the ring still opens as before; the overlap itself was not played again.
+Not explained yet, look at these in the last round:
+- **Lara in the bathroom, evening, after her care:** four taps on her head and no ring, once in the old save (day 11) and once in the long-sleep game (day 6). Both came after the ring change above had been copied to the robot's game, so look at `OVER` first. Not seen again in three short tries (potty, brushing and bath, each followed by a tap; taps all over the bathroom).
+- **Pierrot's puppet story:** a tap on its mark on the stage started nothing within 14 seconds, once in the old save and once in the long-sleep game. Not looked into. The computer was very busy, so it may only have been slow.
+- **A talk and a card screen at the same time** for more than half a second, once (long-sleep game). Not looked into.
+False alarms: "button 41x34: Go" is the day card while it pops up; "ring + toast" is a message passing while the ring is open; "browser has been closed" is the robot being stopped.
+The robot now writes down what lies under the finger when a tap on Lara or on a mark does nothing (`onTop` in play_weeks.mjs). Its games were restarted with it after day 7 (old save: day 14), and neither tap problem came up again since.
+Tested since the last run of the whole suite (that was during P5): only the tests named in the P6 and P7 entries. **The whole suite has not been run on P6, P7 or the ring change.**
+Open, after P9: the last round of C0b from the start: a new game and an old save for two weeks each, both also with `--sleep` (the old save with `--sleep` has not been played at all), every test, the content check, new screens at 360 and 412. A game day takes about 20 minutes with three games side by side. The evening saves of this round were only in this chat's own folder and are not kept.
+Not seen on the real phone yet: P5, P6 and P7.
+Art needed: none.
+
 ## 26 Dec 2026 · Claude · P7: nothing on in a new game, and a real blink
 Did: **a new game starts with nothing on**, only her painted bow; the starter pieces wait in the wardrobe. Old saves keep what she wears (the step for very old saves without a wardrobe still gives them their collar).
 **The blink** is made of pictures now, half shut and shut (`assets/blink`, 6 small files, 21 KB), painted by `tools/make_blink.py`: the whole eye with its lashes goes under fur in the colours round it, then one plum line in the colour of her lashes, curved down, a small flick at the outer corner, tilted with her head. Brows, cheeks and nose stay. 40 + 70 + 40 ms, now and then twice. It works in `idle`, `look` and `tilt` (list `BLINKS` in data/lara.js); the other seated poses have their eyes shut or are only up for a moment, so they don't blink.
