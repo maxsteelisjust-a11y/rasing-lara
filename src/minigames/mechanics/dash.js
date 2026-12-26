@@ -1,10 +1,12 @@
 // Come, "Run to Daddy": she runs towards us down three lanes over the lawn and gets bigger and bigger. Tap left or right (or swipe) to change the lane: treats and hearts, not puddles, balls and geese. A squeaky toy
-// beside the way draws her off: quick taps call her back. At the end she jumps into his arms. What lies where: lessons/plans.js; numbers: LESSONS.dash in data/lessons.js.
+// beside the way draws her off: quick taps call her back. At the end she jumps into his arms. The very first treat, thing in her way and toy wait for him with a hand and a line (lessons/once.js).
+// What lies where: lessons/plans.js; numbers and words: LESSONS.dash in data/lessons.js.
 import { LESSONS } from '../../data/lessons.js';
 import { popText } from '../feedback.js';
 import { World } from '../lessons/world.js';
 import { Pup } from '../lessons/pup.js';
 import { Pads } from '../lessons/pads.js';
+import { Once } from '../lessons/once.js';
 import { Extra } from '../lessons/extras.js';
 import { dashPlan } from '../lessons/plans.js';
 
@@ -13,7 +15,7 @@ const LINE = 0.27, FEET = [0.52, 0.66], TALL = [185, 262];        // shares of t
 const WIDE = [118, 214];                                        // px between two lanes at the far edge and at the window's lower edge
 const SIZE = { treat: 88, heart: 74, puddle: 150, 'items/tennis': 88, 'items/toy_chewed_sock': 118, 'items/yarn_ball': 104, ball: 96, goose: 160, toy: 130 };
 const TOYS = ['items/toy_duck', 'items/toy_honking_goose', 'items/toy_bunny'];
-const SWIPE = 36;
+const SWIPE = 36, WORDS_Y = 96;                                 // px of a swipe; where the words of the first time stand (from the window's top)
 
 export class Dash {
   static images = ['items/biscuit', ...D.bads.filter((k) => k.includes('/')), ...TOYS, 'items/toy_ball', 'visitors/goose_waddle', 'visitors/goose_honk', ...Pup.images];
@@ -26,6 +28,7 @@ export class Dash {
     this.goods = plan.things.filter((t) => t.kind === 'treat' || t.kind === 'heart' || t.kind === 'toy').length;
     this.things = plan.things.map((t) => this.lay(t));
     this.pads = new Pads(mg, [{ id: 'left', sign: '◀', colour: 0xb99bee }, { id: 'right', sign: '▶', colour: 0xf78ab9 }]);
+    this.once = new Once(mg, w);
     this.extra = new Extra(w, this.pup, mg.luck, { spot: { x: 84, y: this.line + 190, h: 190, z: 1, side: -1 }, want: mg.surprise, not: 'goose' });
   }
 
@@ -93,10 +96,26 @@ export class Dash {
   back(good) {
     const t = this.toy;
     this.toy = null; t.done = true; t.say.setVisible(false);
+    if (this.once.id === 'toy') this.once.learnt('toy');
     this.pup.turn = 0;
     this.pup.flip = t.lane > 1;
     this.count();
     this.hit(good ? (t.secs > D.toy.secs * 0.45 ? 'perfect' : 'great') : 'almost');
+  }
+
+  /** The very first treat he has to change the lane for, and the first thing in her way: all stands still till he has done it. */
+  teach() {
+    const { once, lane } = this, near = (t) => !t.done && !t.gone && t.at - this.d < D.teach && t.at - this.d > D.reach;
+    if (this.toy) { if (!once.id && once.wants('toy')) once.show('toy', { words: D.words.toy, y: WORDS_Y, hand: this.focus() }); return false; }
+    const good = once.wants('catch') && this.things.find((t) => near(t) && (t.kind === 'treat' || t.kind === 'heart') && t.lane !== lane), bad = !good && once.wants('dodge') && this.things.find((t) => near(t) && t.kind === 'bad' && t.lane === lane);
+    if (!good && !bad) { if (once.id) once.learnt(once.id); return false; }
+    const free = (l) => l >= 0 && l < 3 && !this.things.some((t) => near(t) && t.kind === 'bad' && t.lane === l), id = good ? 'catch' : 'dodge', side = good ? Math.sign(good.lane - lane) : free(lane - 1) ? -1 : free(lane + 1) ? 1 : lane ? -1 : 1, key = id + side;
+    if (once.id !== id || this.taught !== key) {
+      const p = this.pads.of(side < 0 ? 'left' : 'right');
+      this.taught = key;
+      once.show(id, { words: D.words[id](side < 0 ? '◀' : '▶'), y: WORDS_Y, size: 46, hand: { x: p.x + 24, y: p.y } });
+    }
+    return true;
   }
 
   // ---- running ----------------------------------------------------------------------------
@@ -113,16 +132,16 @@ export class Dash {
     const { pup, plan, world: w } = this;
     if (this.over) { this.cuddle(dt); return; }
     if (this.slow > 0) this.slow -= dt;
-    const p = Math.min(1, this.d / plan.end), pace = this.toy ? D.toy.pull : this.slow > 0 ? 0.5 : 1;
+    const p = Math.min(1, this.d / plan.end), waits = this.teach(), pace = waits ? 0 : this.toy ? D.toy.pull : this.slow > 0 ? 0.5 : 1;
     this.d += (plan.speed * pace * dt) / 1000;
     const want = this.toy ? this.lane + (this.toy.lane - this.lane) * 0.22 : this.lane, far = want - this.at, most = dt / D.lane;
     this.at += Math.max(-most, Math.min(most, far));
     pup.y = w.H * (FEET[0] + (FEET[1] - FEET[0]) * p); pup.h = TALL[0] + (TALL[1] - TALL[0]) * p;
     pup.x = this.x(this.at, pup.y);
     pup.img.layer = pup.y; pup.shade.layer = 1.5;
-    if (this.toy) { this.toy.secs -= dt / 1000; pup.flip = this.toy.lane < 1; pup.pose('tilt'); pup.turn = Math.sin(pup.clock / 60) * 4; if (this.toy.secs <= 0) this.back(false); } else if (this.slow > 0) { pup.pose('startled'); pup.turn = Math.sin(this.slow / 40) * 6; } else { pup.turn = Math.abs(far) > 0.1 ? Math.sign(far) * 7 : 0; pup.gallop(dt); }
+    if (this.toy) { if (this.once.id !== 'toy') this.toy.secs -= dt / 1000; pup.flip = this.toy.lane < 1; pup.pose('tilt'); pup.turn = Math.sin(pup.clock / 60) * 4; if (this.toy.secs <= 0) this.back(false); } else if (this.slow > 0) { pup.pose('startled'); pup.turn = Math.sin(this.slow / 40) * 6; } else { pup.turn = Math.abs(far) > 0.1 ? Math.sign(far) * 7 : 0; pup.gallop(dt); }
     pup.up = this.toy || this.slow > 0 ? 0 : Math.abs(Math.sin(pup.step / 74)) * 13;
-    for (const t of this.things) if (!t.gone) this.meet(t, dt);
+    for (const t of this.things) if (!t.gone) this.meet(t, waits ? 0 : dt);
     if (this.d >= plan.end) { this.over = 1; this.pads.destroy(); this.pads = null; this.mg.progress(1); }
   }
 
@@ -194,6 +213,6 @@ export class Dash {
     if (t > 2000 && !this.told) { this.told = true; this.mg.done(); }
   }
 
-  rest() { this.pads?.destroy(); this.pads = null; }
+  rest() { this.once.hide(); this.pads?.destroy(); this.pads = null; }
   destroy() { this.rest(); this.world.destroy(); }
 }

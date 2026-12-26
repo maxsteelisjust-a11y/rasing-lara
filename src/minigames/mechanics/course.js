@@ -1,5 +1,5 @@
 // Jump, "The course": seen from the side she runs over the lawn by herself. Tap = hop, hold = a big jump, hands off for the tunnel. What stands in the way: lessons/plans.js; how she jumps: lessons/hop.js;
-// numbers: LESSONS.course in data/lessons.js. Rated is how near the middle of a jump was to the middle of the thing (RATING.timing); a bump makes her stumble, and on she runs.
+// numbers and words: LESSONS.course in data/lessons.js. The very first hop, big jump and treat wait for him where the jump begins (lessons/once.js). Rated is how near the middle of a jump was to the middle of the thing (RATING.timing); a bump makes her stumble, and on she runs.
 import { help } from '../../systems/help.js';
 import { LESSONS } from '../../data/lessons.js';
 import { LOOK } from '../look.js';
@@ -9,6 +9,7 @@ import { World } from '../lessons/world.js';
 import { Pup } from '../lessons/pup.js';
 import { Pads } from '../lessons/pads.js';
 import { Hop } from '../lessons/hop.js';
+import { Once } from '../lessons/once.js';
 import { Extra } from '../lessons/extras.js';
 import { coursePlan } from '../lessons/plans.js';
 
@@ -20,7 +21,7 @@ const LOOKS = {                                                         // width
   hurdle: { img: 'furniture/train_hurdle', w: 200, low: 16 }, cones: { img: 'furniture/train_cones', w: 236, low: 16 }, tunnel: { img: 'furniture/train_tunnel', w: 392, low: 34, z: 20 },
   treat: { img: 'items/biscuit', w: 92 }, goose: { img: 'visitors/goose_waddle', w: 150, low: 12 },
 };
-const SIGNS = { hurdle: 'Tap!', cones: 'Hold!', tunnel: 'Hands off!', treat: 'Catch!', goose: 'Hold!' };
+const SIGNS = { hurdle: 'Tap!', cones: 'Hold!', tunnel: 'Hands off!', treat: 'Tap!', goose: 'Hold!' };
 
 export class Course {
   static images = [...Object.values(LOOKS).map((l) => l.img), 'visitors/goose_honk', 'particles/px_paws_1', ...Pup.images];
@@ -31,7 +32,8 @@ export class Course {
     w.roll(w.H * LINE, [w.H * LANE[0], w.H * LANE[1]]);
     this.pup = new Pup(w, { x: w.W * HER, y: w.H * FEET, h: TALL, pose: 'run', z: 10 });
     this.things = plan.things.map((t) => this.stand(t));
-    this.pads = new Pads(mg, [{ id: 'hop', sign: 'particles/px_paws_1', word: 'Tap: hop   Hold: big jump' }]);
+    this.pads = new Pads(mg, [{ id: 'hop', sign: 'particles/px_paws_1', word: 'Tap: hop   Press and hold: big jump' }]);
+    this.once = new Once(mg, w);
     this.extra = new Extra(w, this.pup, mg.luck, { spot: { x: w.W * 0.8, y: w.H * LANE[0] - 6, h: 225, z: 2 }, want: mg.surprise, not: mg.level >= C.kinds.goose.from ? 'goose' : null });
     this.finish();
   }
@@ -64,7 +66,7 @@ export class Course {
     if (this.hop.press()) this.jumped();
   }
   up() { this.finger = false; this.hop.release(); this.pads?.press('hop', false); }
-  jumped() { this.judged = []; this.top = null; this.pup.dust(1); }
+  jumped() { this.once.hide(); this.judged = []; this.top = null; this.pup.dust(1); }
 
   update(dt) {
     for (let left = dt; left > 0; left -= SLICE) this.run(Math.min(SLICE, left));      // a slow phone skips pictures, never a hurdle
@@ -77,11 +79,11 @@ export class Course {
   run(dt) {
     const { pup, plan } = this;
     if (this.slow > 0) this.slow -= dt;
-    const pace = this.over ? Math.max(0, 1 - this.over / 900) : this.slow > 0 ? 0.45 : 1, was = this.hop.air, d0 = this.d;
+    const waits = this.teach(), pace = waits ? 0 : this.over ? Math.max(0, 1 - this.over / 900) : this.slow > 0 ? 0.45 : 1, was = this.hop.air, d0 = this.d;
     this.d += (plan.speed * pace * dt) / 1000;
     this.hop.step(dt, { onTop: (left) => { this.top = this.d - (plan.speed * pace * left) / 1000; }, onLand: () => this.landed() });
     if (was && this.hop.air && this.hop.t < dt) this.jumped();                  // the tap that came a little early
-    for (const t of this.things) if (!t.gone) this.meet(t, d0, dt);
+    for (const t of this.things) if (!t.gone) this.meet(t, d0, waits ? 0 : dt);
     this.goal.x = pup.x + plan.end - this.d;
     pup.up = this.hop.up;
     if (this.over) this.ending(dt);
@@ -89,6 +91,17 @@ export class Course {
     else { pup.turn = 0; pup.gallop(dt, 1 + (plan.speed - 430) / 900); }
     pup.big = this.inside ? 0.72 : 1;
     if (!this.over && this.d >= plan.end - BRAKE) { this.over = 1; this.hop.release(); this.pads.destroy(); this.pads = null; this.mg.progress(1); }
+  }
+
+  /** The first of each kind of jump: just where it has to begin everything stands still, till he jumps. A bump, and the next one waits again. */
+  teach() {
+    const { once, hop, plan } = this;
+    if (this.over || hop.air || this.inside || this.slow > 0) return false;
+    const t = this.things.find((x) => !x.done && !x.gone), id = t && (t.kind === 'treat' ? 'catch' : { tap: 'hop', hold: 'leap' }[t.jump]), left = t && (t.at - this.d) / plan.speed;
+    if (!id || !once.wants(id) || left > C.teach[id] || left < C.teach[id] - 0.12) return false;
+    if (once.id !== id) { const p = this.pads.of('hop'); once.show(id, { words: C.words[id], y: 130, size: 52, hand: { x: p.x + 24, y: p.y }, how: id === 'leap' ? { hold: true } : { taps: true } }); t.sign?.setVisible(false); }
+    this.teaches = { id, t };
+    return true;
   }
 
   /** One thing comes nearer: it moves, she is over it, in it or against it. */
@@ -127,6 +140,7 @@ export class Course {
 
   judge(t, tier) {
     this.count();
+    if (this.teaches?.t === t) { this.once.learnt(this.teaches.id); this.teaches = null; }
     t.sign?.setVisible(false);
     this.clean = tier === 'almost' ? 0 : this.clean + 1;
     this.pup.shine = this.clean >= C.sparkle;
@@ -166,6 +180,6 @@ export class Course {
     if (this.over > 1900 && !this.told) { this.told = true; this.mg.done(); }
   }
 
-  rest() { this.pads?.destroy(); this.pads = null; }
+  rest() { this.once.hide(); this.pads?.destroy(); this.pads = null; }
   destroy() { this.rest(); this.world.destroy(); }
 }

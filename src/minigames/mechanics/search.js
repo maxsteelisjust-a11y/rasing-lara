@@ -1,10 +1,12 @@
 // Dig, "Where is it?": three bones lie under a lawn of patches. Tap a patch and she trots there and digs (a few quick taps); every hole tells how near the next bone is, by her nose, a colour and a small sign.
-// Higher up there are a stone, a treasure chest, more patches, and a mole who carries a bone next door. What lies where, and the score: lessons/plans.js; numbers: LESSONS.search in data/lessons.js.
+// Higher up there are a stone, a treasure chest, more patches, and a mole who carries a bone next door. In his first lesson a hand taps the first hole and a line says what her nose means (lessons/once.js).
+// What lies where, and the score: lessons/plans.js; numbers and words: LESSONS.search in data/lessons.js.
 import { LESSONS } from '../../data/lessons.js';
 import { LOOK } from '../look.js';
 import { popText } from '../feedback.js';
 import { World } from '../lessons/world.js';
 import { Pup } from '../lessons/pup.js';
+import { Once } from '../lessons/once.js';
 import { Extra } from '../lessons/extras.js';
 import { searchPlan, searchScore, nose, steps, oneOf } from '../lessons/plans.js';
 
@@ -32,6 +34,9 @@ export class Search {
     this.pup = new Pup(w, { x: W * 0.5, y: top - 14, h: Math.min(190, ch * 1.12), pose: 'happy', z: 500 });
     this.dirt = w.add(w.sc.make.particles({ x: 0, y: 0, key: 'mg-dirt', add: false, config: { speedX: { min: -260, max: 260 }, speedY: { min: -420, max: -160 }, gravityY: 1100, lifespan: 620, scale: { start: 1, end: 0.5 }, rotate: { min: 0, max: 360 }, alpha: { start: 1, end: 0.2 }, emitting: false } }), 900);
     this.panel();
+    this.once = new Once(mg, w);
+    this.wordsY = H - 26 - ch - GAP / 2;                              // where a line of the first time stands: between the last two rows
+    if (this.once.wants('dig')) { const p = this.patches[plan.cols + 1]; this.once.show('dig', { words: S.words.dig, y: this.wordsY, size: 46, hand: w.out(p.x + 20, p.y) }); }
     this.extra = new Extra(w, this.pup, mg.luck, { spot: { x: 96, y: top - 8, h: 165, z: 0.5, side: -1 }, want: mg.surprise });
   }
 
@@ -70,6 +75,7 @@ export class Search {
     if (!hit) return;
     if (hit !== this.at) { if (this.at && !this.at.open) this.draw(this.at); this.at = hit; this.queue = 0; this.draw(hit, LOOK.pink); }
     this.queue++;
+    this.once.handAway();
   }
 
   update(dt) {
@@ -159,11 +165,13 @@ export class Search {
 
   after(p) {
     this.busy = false;
+    if (this.once.id === 'dig' || (this.once.id && this.holes > 2)) this.once.learnt(this.once.id);      // what her nose means stays for two holes
     if (this.found >= S.bones || this.left <= 0) { this.finish(); return; }
     const { pup } = this;
     if (!this.moved && this.holes >= S.mole.after && this.mole()) return;
     pup.pose(NOSE[this.heat].pose);
     this.world.word(HEAT[this.heat].word, pup.x, pup.y - pup.tall - 34, 40, ['#8fcfff', '#ffe27a', '#ff9d8a'][['cold', 'warm', 'hot'].indexOf(this.heat)]);
+    if (this.once.wants('nose') && !this.once.id) this.once.show('nose', { words: S.words.nose, y: this.wordsY, size: 40 });
   }
 
   /** A mole comes up, takes a bone under his arm and is off next door with it: one sees where. */
@@ -191,6 +199,7 @@ export class Search {
   }
 
   finish() {
+    this.once.hide();
     const { pup, world: w } = this, all = this.found >= S.bones;
     this.over = true; this.heat = null; this.show();
     // what was not found shows itself
@@ -202,6 +211,6 @@ export class Search {
     this.timer = w.sc.time.delayedCall(1100, () => this.mg.done(searchScore(this.found, this.used, this.plan.par)));
   }
 
-  rest() { for (const o of this.bits || []) o.destroy(); this.bits = null; }
+  rest() { this.once.hide(); for (const o of this.bits || []) o.destroy(); this.bits = null; }
   destroy() { this.timer?.remove(); this.rest(); this.world.sc.tweens.killTweensOf(this.pup); this.world.destroy(); }
 }

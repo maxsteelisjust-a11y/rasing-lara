@@ -16,6 +16,9 @@ export const LESSONS = {
       goose:  { from: 8, weight: 2, need: 118, half: 26, jump: 'hold', walks: 70 },
     },
     hop: { up: 900, fall: 2900, hold: 500, from: 130, to: 380, early: 150 },   // px/s and px/s²: a tap flies 0.6 s and 140 px high; held from `from` to `to` ms she falls slower: 0.9 s, 235 px. early = a tap so long before she lands still counts
+    // The very first of each kind of jump waits for him, just where the jump has to begin (lessons/once.js): so many seconds before the middle of the thing, and what stands there.
+    teach: { hop: 0.31, leap: 0.45, catch: 0.42 },
+    words: { hop: 'Now! Tap to jump', leap: 'Now! Press and hold', catch: 'Now! Tap to catch it' },
     trip: 520, sparkle: 3,                // how long she is out of step after a bump; so many clean jumps in a row make her sparkle
   },
   // Come, "Run to Daddy": she runs towards us down three lanes. Tap or swipe to change the lane.
@@ -33,6 +36,8 @@ export const LESSONS = {
     goose: { from: 4, walks: 150 },       // the goose crosses all lanes (px a second)
     balls: { from: 6, rolls: 190 },       // balls that roll from side to side
     bend: { from: 8, n: 6, apart: 0.3 },  // a row of treats that bends through the lanes: how many, seconds between two
+    teach: 330,                           // px before her: there the very first treat and the first thing in her way wait for him (lessons/once.js), with these words
+    words: { catch: (way) => `Tap ${way} to catch it!`, dodge: (way) => `Look out! Tap ${way}`, toy: 'She wants the toy!\nTap, tap, tap to call her' },
     bads: ['puddle', 'items/tennis', 'items/toy_chewed_sock', 'items/yarn_ball'],
   },
   // Dig, "Where is it?": bones under a lawn of patches; every hole tells how near the next bone is.
@@ -44,6 +49,8 @@ export const LESSONS = {
     chest: { from: 4, gives: 1 },         // a treasure chest: one more dig
     mole: { from: 8, after: 3 },          // moves a bone next door, once, after so many holes
     near: { hot: 1, warm: 2 },            // steps to the next bone (not across corners); further is cold
+    // What stands there in his first lesson (lessons/once.js): a hole takes more than one tap, and what her nose means.
+    words: { dig: 'Tap a patch 3 times to dig', nose: 'Hot = a bone is next to this hole\nWarm = near   Cold = far' },
     par: 4, bigPar: 4, step: 0.055,        // all bones with so many digs = full marks, and what every further one takes off
     some: [0.35, 0.48, 0.66],             // the score with none, one or two of them
   },
@@ -54,6 +61,8 @@ export const LESSONS = {
     near: { perfect: 62, great: 104, good: 150 },       // px beside a print that still count (forgiving: a fingertip is about 60 wide)
     wait: 4200,                                        // so long without a tap and the next print shows itself
     duck: { from: 2 }, cross: { from: 4 }, cover: { from: 6, taps: 3 }, two: { from: 8, more: 2 },
+    // The line under the window. duck = the first time wrong prints lie there too.
+    words: { look: 'Watch the prints…', duck: 'Not the orange duck feet!', tap: 'Tap the prints, one by one', more: 'And on it goes…', leaves: 'Tap the leaves away', trot: 'There she goes!', found: 'Look who it was!' },
     apart: [118, 176],                                 // px from one print to the next
     toys: ['items/toy_bunny', 'items/toy_bear', 'items/toy_honking_goose', 'items/toy_duck'],
   },
@@ -74,7 +83,6 @@ export const LESSONS = {
     free: { perfect: 620, great: 1100, last: 1900 },     // letting go: rated by how long he took; after `last` she is free anyway
     pause: 420, act: 620, tell: 1250,     // before the next round; how long she shows what she did; how long it says what was right after a mistake
     tempt: ['items/biscuit', 'items/toy_ball', 'items/toy_honking_goose', 'items/toy_duck', 'items/toy_pizza_frisbee', 'visitors/goose_waddle'],
-    line: 'Do what Daddy’s bubble says',
     // What stands there the first time something new comes (lessons/once.js), and what he is told on the way.
     words: { hold: 'Press Wait and keep holding', stay: 'Keep holding till it has gone past', row: 'Tap them in the same order', goose: 'Only listen\nto Daddy!', watch: 'Watch…', turn: 'Your turn!', go: 'Let go!', more: 'Hold it!', early: 'Too early!', was: (word) => `It was ${word}!` },
   },

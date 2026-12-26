@@ -1,5 +1,6 @@
 // Track, "Who was here?": prints show one after the other over the lawn and fade; tap along the way they went. Then she trots along it with her nose down, and at its end sits whoever left them.
-// Higher up there are duck feet that lead nowhere, a way that crosses itself, prints under leaves, and long ways in two pieces. Which way: lessons/plans.js; numbers: LESSONS.trail in data/lessons.js.
+// Higher up there are duck feet that lead nowhere, a way that crosses itself, prints under leaves, and long ways in two pieces. The first time a hand taps
+// the first prints and the first leaves (lessons/once.js). Which way: lessons/plans.js; numbers and words: LESSONS.trail in data/lessons.js.
 import { state } from '../../core/state.js';
 import { VISITORS } from '../../data/visitors.js';
 import { LESSONS, atLevel } from '../../data/lessons.js';
@@ -7,6 +8,7 @@ import { LOOK } from '../look.js';
 import { popText } from '../feedback.js';
 import { World } from '../lessons/world.js';
 import { Pup } from '../lessons/pup.js';
+import { Once } from '../lessons/once.js';
 import { Extra } from '../lessons/extras.js';
 import { trailPlan, oneOf } from '../lessons/plans.js';
 
@@ -14,7 +16,7 @@ const T = LESSONS.trail;
 const TOP = 0.2, LOW = 26;                       // the lawn the prints lie on: from this share of the window down to so many px above its edge
 const TROT = 0.76;                               // px a ms along the way
 const WEBBED = /goose|duck/;                     // toys with webbed feet
-const LINES = { look: 'Watch the prints…', tap: 'Tap where they went', more: 'And on it goes…', leaves: 'Tap the leaves away', trot: 'There she goes!', found: 'Look who it was!' };
+const LINES = T.words;
 
 export class Trail {
   static images = [...T.toys, 'visitors/goose_waddle', 'visitors/goose_honk', ...Pup.images];
@@ -27,6 +29,7 @@ export class Trail {
     this.pup = new Pup(w, { x: W * 0.5, y: top - 16, h: 185, pose: 'idle', z: 500 });
     this.friends = Object.keys(VISITORS).filter((id) => state.friends[id]?.met && VISITORS[id].sprites?.idle);
     this.panel();
+    this.once = new Once(mg, w);
     this.extra = new Extra(w, this.pup, mg.luck, { spot: { x: 96, y: top - 8, h: 165, z: 0.5, side: -1 }, want: mg.surprise, not: 'goose' });
   }
 
@@ -97,14 +100,21 @@ export class Trail {
   show() {
     const x = this.now, before = x.pieces.slice(0, ++this.piece).flat().length, mine = this.prints.slice(before, before + x.pieces[this.piece].length), gap = Math.max(T.showLeast, atLevel(T.show, this.mg.level));
     this.state = 'show'; this.end = before + mine.length;
-    this.say(this.piece ? 'more' : 'look');
+    this.wrong = !this.piece && this.ducks.length && this.once.wants('duck');
+    this.say(this.piece ? 'more' : this.wrong ? 'duck' : 'look');
     this.pup.pose(this.piece ? 'sniff' : 'tilt');
     const flash = (p, i) => { if (!p.leaves) this.world.sc.tweens.add({ targets: p.g, alpha: { from: 0, to: 1 }, duration: 140, delay: i * gap, hold: T.stays, yoyo: true, ease: 'Quad.easeOut' }); };
     mine.forEach(flash);
     if (!this.piece) this.ducks.forEach((p, i) => flash(p, i + 0.5));
     this.t = Math.max(mine.length, this.piece ? 0 : this.ducks.length + 0.5) * gap + T.stays * 0.75;
   }
-  ask() { this.state = 'tap'; this.idle = 0; this.say('tap'); if (this.prints[this.n]?.leaves) this.say('leaves'); this.hint(this.n === 0 || this.piece > 0); }
+  ask() { this.state = 'tap'; this.idle = 0; this.say('tap'); if (this.prints[this.n]?.leaves) this.say('leaves'); this.hint(this.n === 0 || this.piece > 0 || this.once.wants('print')); this.point(); if (this.wrong) this.once.learnt('duck'); }
+  /** What is new to him comes with a hand: the first two prints, the first leaves. The line under the window says the words. */
+  point() {
+    const { once, n } = this, p = this.prints[n], id = p.leaves ? 'leaves' : 'print';
+    once.hide();
+    if (once.wants(id)) once.show(id, { words: '', y: 0, hand: this.world.out(p.x + 12, p.y) });
+  }
   /** Where the way begins (and goes on) is shown: a soft ring. */
   hint(on) {
     this.ring?.destroy(); this.ring = null;
@@ -138,6 +148,8 @@ export class Trail {
   }
   /** This print is found (or shows itself after a miss), on to the next. */
   mark(p, tier) {
+    if (this.once.id === 'leaves' ? tier !== 'almost' : this.once.id && this.n > 0) this.once.learnt(this.once.id);
+    this.once.hide();
     this.last = p;
     p.hit = tier !== 'almost';
     if (p.leaves) { p.leaves.destroy(); p.leaves = null; }
@@ -215,6 +227,6 @@ export class Trail {
     this.timer = w.sc.time.delayedCall(900, () => this.mg.done());
   }
 
-  rest() { for (const o of this.bits || []) o.destroy(); this.bits = this.line = this.paws = null; }
+  rest() { this.once.hide(); for (const o of this.bits || []) o.destroy(); this.bits = this.line = this.paws = null; }
   destroy() { this.timer?.remove(); this.rest(); this.world.sc.tweens.killTweensOf(this.pup); this.world.destroy(); }
 }
