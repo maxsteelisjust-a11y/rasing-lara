@@ -11,6 +11,7 @@ const shot = (g, name) => (process.env.SHOTS ? g.page.screenshot({ path: `${proc
 /** A save in the middle of things: everybody met, no quest left, two friends with a big scene to tell. */
 const start = async (minutes) => {
   const g = await openGame({ width, height, date: '2027-03-01' }), bot = robot(g);
+  await g.ev(() => { window.__lara.state.chapter.card = 8; });   // before the day changes: the card would come up at once
   await finishedSave(g, { day: 8, minutes });
   await g.ev(async () => {
     const { state } = window.__lara, { BIG_SCENES } = await import('/src/data/bigScenes.js'), { STORY } = await import('/src/data/circusStory.js'), { CROSS_SCENES } = await import('/src/data/crossScenes.js');
