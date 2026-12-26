@@ -6,16 +6,19 @@ _Made by `node tools/voice_script.mjs make`. Don’t edit this file: new lines g
 - _(Pierrot shows 🎪 🌙 ❓)_
 - _(Lara: look, “…?”)_
 - _(goose appears: charge)_
+- _(Pierrot: surprised)_
 - _(goose: honk)_
 - _(“HONK.” [extremely rude])_
 - _(Pierrot: shy)_
-- _(Pierrot shows 👀 🐶)_
-- _(🔒 what Daddy must do: Tap to bark! Shoo the grumpy goose 🐶)_
+- _(goose: charge)_
+- _(goose: honk)_
+- _(Pierrot shows 🪿 💢 🥺)_
+- _(Pierrot shows 🐶 ❓)_
+- _(🔒 what Daddy must do: The goose is hurting him! Tap to bark 🐶)_
 - _(goose: waddle)_
 - _(goose leaves)_
-- _(Pierrot: sulk)_
-- _(Pierrot shows ☝️ 💫)_
-- _(🔒 what Daddy must do: Give him a plaster 🩹)_
+- _(Pierrot shows ☝️ 🤕)_
+- _(🔒 what Daddy must do: Put a plaster on his sore finger 🩹)_
 - _(Pierrot: plaster)_
 - _(Pierrot shows 🩹 …)_
 - _(Pierrot shows 🩹 ♥)_

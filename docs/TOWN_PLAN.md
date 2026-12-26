@@ -30,10 +30,10 @@ Text: "HELP WANTED. Must like bread. Must not be the goose. —B."
 
 **Scene (`pierrot` in `data/meetings.js`, trigger zone `town`):**
 1. Pierrot holds out a flyer, bows, waits. Nobody takes one.
-2. The goose charges. Flyers everywhere. `HONK.` with the subtitle `[extremely rude]`.
-3. He hides behind his own hat and looks only at Lara.
-4. Bark minigame, 4 taps. The goose leaves, taking one flyer out of spite.
-5. **One tap: give him a plaster** for his pecked finger. (No blood, just a red finger and stars.)
+2. The goose runs right into him: *peck!* He throws his hands up and the flyers fly. `HONK.` with the subtitle `[extremely rude]`.
+3. It comes back twice more. He shrinks away towards Lara, holds his sore hand and looks to her for help.
+4. Bark minigame, 4 taps: she barks the goose off him. It leaves, taking one flyer out of spite.
+5. He shows his pecked finger. **One tap: put a plaster on it.** (No blood, just a red finger and stars.)
 6. He looks at the plaster far too long, bows very low, and gives her the last flyer.
 7. He leaves backwards, still waving, into a lamp post.
 
