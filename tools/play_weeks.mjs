@@ -103,10 +103,17 @@ async function marks() {
     const id = await ev(() => { const m = window.__lara.scenes.room().meetings; m.sync(); return Object.keys(m.marks)[0] || null; });
     if (!id) return;
     await bot.tapAt((room, k) => { const t = room.meetings.marks[k]; return t && { x: t.x, y: t.y - t.height / 2 }; }, id);
-    if (!await until((k) => !!window.__lara.scenes.room()?.meetings.running || !window.__lara.scenes.room()?.meetings.marks[k], id, 14000)) { wrong(`the mark ${id} in ${(await g.place()).room} does nothing`); return; }
+    if (!await until((k) => !!window.__lara.scenes.room()?.meetings.running || !window.__lara.scenes.room()?.meetings.marks[k], id, 14000)) { wrong(`the mark ${id} in ${(await g.place()).room} does nothing (on top there: ${await onTop((r, k) => { const t = r.meetings.marks[k]; return t && { x: t.x, y: t.y - t.height / 2 }; }, id)})`); return; }
     await sleep(500); await settle(['yes']); count(`mark ${id}`); await sleep(900); await settle();
   }
 }
+/** What lies under the finger at a point of the room: the piece of the page, and what Phaser finds there (for the notes on a tap that did nothing). */
+const onTop = (find, arg) => ev(([f, a]) => {
+  const r = window.__lara.scenes.room(), at = new Function('room', 'arg', `return (${f})(room, arg)`)(r, a), q = at && r.screenPoint(at), app = document.querySelector('#app').getBoundingClientRect();
+  if (!q) return 'gone';
+  const el = document.elementFromPoint(app.x + q.x, app.y + q.y), top = el?.closest('#app > *'), hits = r.input.hitTestPointer({ ...r.input.activePointer, camera: r.cameras.main, x: r.input.activePointer.x, y: r.input.activePointer.y }).map((o) => o.texture?.key);
+  return `${top?.id || top?.className} ${el?.tagName}, screen ${Math.round(q.x)},${Math.round(q.y)}, input ${r.input.enabled ? 'on' : 'OFF'}, last tap hit ${hits.join('/')}, asked ${JSON.stringify(r.touch.asked || null)}, way ${r.brain.onWay?.() || null}`;
+}, [find.toString(), arg]);
 /** Time goes by while nothing happens (minutes of the game). */
 async function pass(minutes, calm = 0) {
   const to = await ev((m) => { const L = window.__lara; L.clock.fast = true; return L.state.clock.day * 1440 + L.state.clock.minutes + m; }, minutes);
@@ -178,7 +185,7 @@ const DO = {
       await bot.tapAt((room, hi) => { const p = room.lara.headPoint(); return { x: p.x, y: p.y + hi }; }, 20 + i * 12);
       up = await until(() => !!document.querySelector('#ring button'), null, 2000);
     }
-    if (!up) { wrong(`tapped her four times, no ring (${JSON.stringify(await ev(() => { const r = window.__lara.scenes.room(), b = r.brain; return { mode: r.touch.mode, zone: r.touch.zone, pose: r.lara.pose, sleeps: b.sleeping, plan: b.planOwner, potty: r.potty.on, play: r.play.mode, place: r.place }; }))})`); return false; }
+    if (!up) { wrong(`tapped her four times, no ring (${JSON.stringify(await ev(() => { const r = window.__lara.scenes.room(), b = r.brain; return { mode: r.touch.mode, zone: r.touch.zone, pose: r.lara.pose, sleeps: b.sleeping, plan: b.planOwner, potty: r.potty.on, play: r.play.mode, place: r.place }; }))}, on top there: ${await onTop((r) => { const p = r.lara.headPoint(); return { x: p.x, y: p.y + 32 }; })})`); return false; }
     await sleep(500); await screen('ring');
     await bot.tap(`#ring button:nth-child(${(did.pet || 0) % 2 + 1})`); count('pet'); await sleep(3500); await settle();
   },

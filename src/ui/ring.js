@@ -18,6 +18,7 @@ import { iconHtml } from './icon.js';
 
 const RADIUS = 108;                      // CSS px from the middle of the arc
 const ARC = [-180, 0];                   // degrees the buttons spread over, 0 = right, -90 = straight up
+const OVER = '.reveal:not(.out), .bigmoment, .dialogue:not(.out), .cutscene, .ask-card, #nightfall';   // something bigger comes up while it is open (a pack, a scene…): it steps aside
 const EDGE = 34;                         // keep buttons this far inside the screen
 
 let el = null, timer = null, raf = null;
@@ -58,6 +59,7 @@ function open() {
 function place() {
   const room = scenes.room();
   if (!el || !room?.lara) return;
+  if (document.querySelector(OVER)) { close(); return; }
   const L = room.lara, head = room.screenPoint(L.headPoint());
   const w = el.parentElement.clientWidth, h = el.parentElement.clientHeight;
   const side = Math.min(w / 2, RADIUS + EDGE);                     // the whole arc stays on screen, so buttons never pile up
