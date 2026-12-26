@@ -149,6 +149,18 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     scrub: (m, mem) => (m.over ? false : rubTo(m, mem, m.foam.spots.filter((s) => s.n < 1))),
     towel: (m, mem) => (m.over || !m.coat ? false : rubTo(m, mem, m.coat.spots.filter((s) => s.n < 1))),
     rinse: (m, mem) => (m.over ? false : rubTo(m, mem, [...m.foam.hat, ...m.foam.spots].filter((s) => s.n > 0), 0.5)),
+    // Down (or as the fur lies) over what is still dull; short strokes on a tangle first when it is near.
+    groom: (m, mem) => {
+      if (m.over) return false;
+      const p = m.pet, now = performance.now(), step = Math.min(110, Math.max(6, (now - (mem.was || now)) * 0.8)); mem.was = now;
+      const knot = m.tangles.find((x) => !x.out);
+      if (knot) { mem.a = (mem.a || 0) + step / 30; return [p.x + knot.x + Math.sin(mem.a) * 26, p.y + knot.y + Math.cos(mem.a) * 26]; }
+      if (!mem.s || mem.s.n >= 1 || mem.gone > 240) { const left = m.coat.spots.filter((s) => s.n < 1); if (!left.length) return false; mem.s = left.sort((a, b) => a.n - b.n)[0]; mem.gone = -80; mem.lift = 1; return false; }
+      const [u, v] = [mem.s.u, mem.s.v], [fx, fy] = u < 0.27 && v > 0.62 ? [-0.35, -0.94] : v < 0.34 && u > 0.2 ? [(u - 0.54) * 2, 0.8] : [0, 1];
+      mem.gone += step;
+      return [p.x + mem.s.x + fx * mem.gone, p.y + mem.s.y + fy * mem.gone];
+    },
+    fluff: (m, mem) => { if (m.done || m.t < 400) return false; mem.d = !mem.d; return mem.d && [360, 900]; },
     shake: (m, mem) => {
       if (mem.up) { mem.up -= 60; if (mem.up < 700) { mem.up = 0; return false; } return [360, mem.up]; }
       if (m.over || m.state !== 'wait' || m.raised || m.best - m.s > 190) return false;

@@ -17,11 +17,11 @@ export class StageSurprise {
     Object.assign(this, { scene, fun, kind: null });
     if (!scene.her || !FUN[fun] || (!want && Math.random() >= SURPRISE_CHANCE)) return;
     const kind = want || pick(FUN[fun].filter((k) => k !== last && mayCome(k))), s = SURPRISES[kind];
-    const fits = steps.map((step, i) => i).filter((i) => (s.after || s.on).includes(steps[i].mechanic) && !(s.never && steps[i][s.never]) && !(s.only && !steps[i][s.only]));
+    const fits = steps.map((step, i) => i).filter((i) => (s.after || s.on).includes(steps[i].mechanic) && !(s.never && steps[i][s.never]));
     if (!fits.length) return;
     last = kind;
     Object.assign(this, { kind, s, at: pick(fits) });
-    if (kind === 'stubborn') Object.assign(steps[this.at], { twice: Math.floor(Math.random() * steps[this.at].spots.length), stubborn: pick(s.words) });
+    if (kind === 'stubborn') Object.assign(steps[this.at], { twice: Math.floor(Math.random() * steps[this.at].tangles.length), stubborn: pick(s.words) });
   }
 
   word(x, y, list = this.s.words) {

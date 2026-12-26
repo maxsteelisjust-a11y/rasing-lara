@@ -1,6 +1,7 @@
 // The same game, but not the same twice: cooking, bath and brushing change a little every time (docs/STORY_DAYS.md §4). The moves, their speed and the stars stay; what varies is how many, where,
 // and which of the steps that may change places comes first (`swap` in data/minigames.js). Pure: `luck` is a row of numbers from 0 to 1, so tools/test_minigames.mjs can look at hundreds of them.
 import { VARY } from '../data/minigames.js';
+import { BRUSH } from '../data/careGames.js';
 
 const around = (n, by, luck) => n + (luck() * 2 - 1) * by;
 const whole = (n, least, luck) => Math.max(least, n - 1 + Math.floor(luck() * 3));
@@ -29,6 +30,8 @@ const HOW = {
   },
   // The bath: another ticklish spot, another wait before she shakes.
   scrub(s, luck) { return { ...s, tickle: luck() }; },
+  /** Two or three tangles, somewhere else. */
+  groom(s, luck) { return { ...s, tangles: shuffled(Object.keys(BRUSH.places), luck).slice(0, luck() < 0.5 ? 2 : 3) }; },
   shake(s, luck) { return { ...s, waits: s.waits.map((ms) => Math.round(ms * (0.65 + luck() * 0.7))) }; },
 };
 

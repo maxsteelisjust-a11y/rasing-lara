@@ -5,7 +5,7 @@ import { ON_HER } from '../../data/careGames.js';
 const CORE = 0.74, EDGE = 1.22;      // a patch is full this far from its middle and gone from there on (in half-widths of the grid)
 
 export class Coat {
-  /** look = the new one (data/careGames.js) and tint = its colour; across = patches side by side; paint(context, w, h) = something painted over the new picture first. */
+  /** look = the new one (data/careGames.js); across = patches side by side; paint(context, w, h) = something painted over the new picture first. */
   constructor(pet, { look, across, paint = null }) {
     const sc = this.sc = pet.scene, src = pet.scene.textures.get(pet.constructor.picture(look)).getSourceImage();
     Object.assign(this, { pet, look, name: `care-coat-${look}` });
@@ -40,11 +40,11 @@ export class Coat {
   }
 
   share() { return this.spots.reduce((n, s) => n + s.n, 0) / this.spots.length; }
-  /** Rubbed `far` of a spot's need at p. each(spot) = when one is done. Returns how much came on. */
-  rub(p, reach, more, each) {
+  /** Rubbed `far` of a spot's need at p. each(spot) = when one is done, open(spot) = may it change yet. Returns how much came on. */
+  rub(p, reach, more, each, open) {
     let got = 0;
     for (const s of this.spots) {
-      if (s.n >= 1 || (s.x - p.x) ** 2 + (s.y - p.y) ** 2 > reach * reach) continue;
+      if (s.n >= 1 || (s.x - p.x) ** 2 + (s.y - p.y) ** 2 > reach * reach || (open && !open(s))) continue;
       const n = Math.min(1, s.n + more); got += n - s.n; s.n = n; s.o.setAlpha(n * n);
       if (n >= 1) each?.(s);
     }

@@ -165,14 +165,10 @@ export const MINIGAMES = {
     ],
   },
   brush: {
-    title: 'Brushing', icon: '🪮', level: 1, stage: { lara: { pose: 'idle', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_brushing' }, fun: 'brush', swap: [0, 1],
+    title: 'Brushing', icon: '🪮', level: 1, set: 'salon', tall: true, fun: 'brush',
     steps: [
-      { mechanic: 'trace', title: 'Brush her fur', tip: 'Brush down along each dotted line', onLara: true, tool: 'items/brush_rose', glint: 'brush_glint',
-        paths: [[[0.315, 0.55], [0.275, 0.7]], [[0.725, 0.54], [0.755, 0.71]], [[0.33, 0.75], [0.25, 0.9]], [[0.5, 0.78], [0.52, 0.93]]] },
-      { mechanic: 'ring', title: 'Tangles', tip: 'Tap the tangle when the ring closes', count: 3, ms: 1300, spots: ['hip', 'tail', 'flank'], img: 'ui/mg_tangle', imgDone: 'ui/mg_tangle_smooth', imgSize: 0.1,
-        onLara: true, stand: [0.5, 0.92], fx: 'brush_glint' },
-      { mechanic: 'trace', title: 'Shiny finish', tip: 'One long stroke with the comb', onLara: true, tool: 'items/comb_cream', glint: 'brush_glint',
-        paths: [[[0.37, 0.47], [0.44, 0.41], [0.54, 0.41], [0.65, 0.47]]] },
+      { mechanic: 'groom', title: 'Brush her fur', tip: 'Long slow strokes, short ones on a tangle', goal: 0.9, secs: 32, tangles: ['tail', 'left_ear', 'hip'] },
+      { mechanic: 'fluff', title: 'The big fluff!', tip: 'One tap…', free: true },
     ],
   },
 

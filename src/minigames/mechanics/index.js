@@ -15,6 +15,8 @@ import { Scrub } from './scrub.js';
 import { Rinse } from './rinse.js';
 import { Shake } from './shake.js';
 import { Towel } from './towel.js';
+import { Groom } from './groom.js';
+import { Fluff } from './fluff.js';
 
 export const MECHANICS = { ring: Ring, stir: Stir, rub: Rub, hold: Hold, trace: Trace, juggle: Juggle, hats: Hats, course: Course, says: Says, dash: Dash, search: Search, trail: Trail,
-  scrub: Scrub, rinse: Rinse, shake: Shake, towel: Towel };
+  scrub: Scrub, rinse: Rinse, shake: Shake, towel: Towel, groom: Groom, fluff: Fluff };
