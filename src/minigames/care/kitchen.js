@@ -2,8 +2,7 @@
 // The moves (mechanics/crack, pour, whisk, chop, pan, pot, oven, top, twirl) hang their things on it with cook.js. Numbers: KITCHEN in data/careGames.js.
 import { KITCHEN } from '../../data/careGames.js';
 import { SURPRISES } from '../../data/surprises.js';
-import { clock } from '../../core/clock.js';
-import { CareRoom, roomPicture } from './room.js';
+import { CareRoom, roomPicture, isDark } from './room.js';
 import { Pet } from './pet.js';
 import { Bowl } from './bowl.js';
 import { Dish, DISH, dishImages } from './dish.js';
@@ -16,7 +15,7 @@ export class Kitchen {
   static images(def) { return [roomPicture(KITCHEN.room), 'blink/idle_shut', 'lara/idle', 'lara/happy', 'lara/tilt', 'lara/yawn', 'lara/startled', 'fx/steam', 'ui/cook_bowl', ...(def.plate ? [def.plate] : []), ...def.steps.flatMap((s) => [...(s.things || []), ...(s.drops || []), ...(s.lumps || []).filter((l) => typeof l === 'string'), ...dishImages(s.dish)])]; }
 
   constructor(mg) {
-    const room = this.room = new CareRoom(mg, KITCHEN.room), { W, H, sc } = room, h = W * KITCHEN.lara.tall, night = clock.sky().night > 0.5;
+    const room = this.room = new CareRoom(mg, KITCHEN.room), { W, H, sc } = room, h = W * KITCHEN.lara.tall, night = isDark();
     Object.assign(this, { mg, sc, def: sc.def, night, edge: Math.round(H * KITCHEN.edge), clock: 0, sniffAt: 2600, places: {}, now: null });
     this.mid = { x: W / 2, y: this.edge + (H - KITCHEN.front - this.edge) * KITCHEN.mid };
     this.pet = new Pet(room, { x: W / 2 - h * 0.03, y: this.edge + h * KITCHEN.lara.under, h });

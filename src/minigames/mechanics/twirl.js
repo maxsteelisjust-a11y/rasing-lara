@@ -25,7 +25,7 @@ export class Twirl extends Stirring {
   turn(da, share) { this.angle += da; this.share = share; this.wind(); }
   /** The noodles round the fork. */
   wind() {
-    const g = this.ball.clear(), w = 40 + 78 * this.share, h = 30 + 84 * this.share;
+    const g = this.ball.clear(), w = 36 + 60 * this.share, h = 40 + 128 * this.share;
     g.fillStyle(0x5a1f12, 0.35).fillEllipse(4, 4, w * 2 + 26, h * 0.5 + 16).fillStyle(0x7a3b22, 1).fillEllipse(0, -h * 0.45, w * 2 + 16, h + 18).fillStyle(0xf0b248, 1).fillEllipse(0, -h * 0.45, w * 2, h + 2);
     for (let i = 0; i < 6; i++) { const y = -h * 0.92 + (i / 5) * h * 0.94, r = w * Math.sqrt(Math.max(0.05, 1 - ((y + h * 0.45) / (h * 0.56)) ** 2)), k = Math.sin(this.angle * 2 + i) * 5; g.lineStyle(9, TWIST[i % 3], 1).strokePoints(Array.from({ length: 9 }, (_, n) => ({ x: r * (n / 4 - 1), y: y + Math.sin((n / 8) * Math.PI) * 11 + k }))); }
     for (let i = 0; i < 4; i++) { const a = this.angle + i * 1.6; if (Math.sin(a) > -0.2) g.fillStyle(0xd9452f, 0.95).fillEllipse(Math.cos(a) * w * 0.7, -h * 0.45 + Math.sin(i * 2.1) * h * 0.25, 22, 14); }

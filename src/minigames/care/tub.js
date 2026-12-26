@@ -7,7 +7,7 @@ import { Foam } from './foam.js';
 const PAW = { fur: 0xf6e6f6, shade: 0xd9bfe6, edge: 0x4b2b63 };
 
 export class Tub {
-  static images() { return [roomPicture(BATH.room), 'care/bathtub', 'care/bathtub_front', ...Object.values(CARE_LOOKS).map((l) => l.img), 'blink/idle_shut', 'items/bath_sponge', 'items/shower_nozzle', 'items/towel_rose', 'fx/water_splash', 'fx/landing_poof', 'fx/magic_twinkle']; }
+  static images() { return [roomPicture(BATH.room), 'care/bathtub', 'care/bathtub_front', ...Object.values(CARE_LOOKS).map((l) => l.img), 'blink/idle_shut', 'items/bath_sponge', 'items/shower_nozzle', 'fx/water_splash', 'fx/landing_poof', 'fx/magic_twinkle']; }
 
   constructor(mg) {
     const room = this.room = new CareRoom(mg, BATH.room), { W, H, sc } = room, T = BATH.tub, w = W * T.wide, k = w / 794, h = 472 * k;
@@ -54,7 +54,7 @@ export class Tub {
     Object.assign(pet, { big: 1, squash: 1, tremble: 0 });
     sc.tweens.add({ targets: [...this.tub, this.water], y: `+=${room.H * 0.5}`, duration: 380, ease: 'Quad.easeIn', onComplete: () => { for (const o of [...this.tub, this.water]) o.setVisible(false); } });
     pet.h = h; pet.wear('wet');
-    pet.body.setPosition(room.W / 2, y);
+    pet.body.setPosition(room.W / 2 + BATH.lara.right, y);
     sc.tweens.add({ targets: pet.body, y: { from: y - 130, to: y }, duration: 380, ease: 'Bounce.easeOut' });
   }
   /** Nothing moves on from a step that was left in the middle. */

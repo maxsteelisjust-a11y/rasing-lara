@@ -16,9 +16,6 @@ export function makeMinigameTextures(scene) {
     .fillStyle(0xe8f7ff, 1).fillCircle(10, 24, 4).generateTexture('mg-drop', 28, 38).clear();
   for (const [grow, c] of [[2.5, 0x4a2a22], [0, 0x9a6844]]) g.fillStyle(c, 1).fillCircle(21, 22, 13 + grow).fillCircle(32, 17, 8 + grow).fillCircle(13, 13, 6 + grow).fillCircle(30, 29, 7 + grow);
   g.fillStyle(0xc08a5e, 1).fillCircle(18, 17, 5).generateTexture('mg-dirt', 46, 42).clear();
-  g.fillStyle(0xe7c08f, 1).fillCircle(8, 8, 6).fillStyle(0xd2a46c, 1).fillCircle(20, 12, 5).fillCircle(11, 19, 4)
-    .generateTexture('mg-crumb', 28, 26).clear();
-  g.lineStyle(7, LOOK.edge, 0.5).strokeCircle(24, 24, 18).lineStyle(3.5, 0xffffff, 1).strokeCircle(24, 24, 18).generateTexture('mg-empty', 48, 48).clear();
   const heart = (c, k) => g.fillStyle(c, 1).fillCircle(20 - 7 * k, 16, 8 * k).fillCircle(20 + 7 * k, 16, 8 * k).fillTriangle(20 - 14.4 * k, 19, 20 + 14.4 * k, 19, 20, 19 + 17 * k);
   heart(LOOK.edge, 1.2); heart(LOOK.pink, 0.88);
   g.fillStyle(0xffffff, 0.8).fillCircle(13, 13, 2.6).generateTexture('mg-heart', 40, 42).clear();
@@ -56,7 +53,7 @@ export function ghostHand(scene, mechanic, at) {
     const t = { a: 0 };
     scene.tweens.add({ targets: t, a: Math.PI * 2, duration: 1300, repeat: -1, onUpdate: () => hand.setPosition(at.x + Math.cos(t.a) * 70, at.y + Math.sin(t.a) * 45) });
     out.push(scene.add.ellipse(at.x, at.y, 150, 100).setStrokeStyle(16, LOOK.edge), scene.add.ellipse(at.x, at.y, 150, 100).setStrokeStyle(8, LOOK.pink));
-  } else if (mechanic === 'rub' || mechanic === 'dash') {
+  } else if (mechanic === 'dash') {
     hand.x = at.x - 70;
     loop({ x: at.x + 70, y: { from: at.y - 20, to: at.y + 20 }, duration: 380, yoyo: true, ease: 'Sine.easeInOut' });
   } else if (mechanic === 'hold') {

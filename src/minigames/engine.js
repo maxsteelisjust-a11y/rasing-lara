@@ -48,12 +48,12 @@ export const fetchMinigame = (ids) => { if (!minigameOpen()) ensure([...FEEDBACK
 
 /** Every picture a minigame uses (its steps, props and stage). */
 function imagesOf(def, guest) {
-  const out = [...(def.images || []), ...(def.dish ? [def.dish] : []), ...StageSurprise.images(def.fun), ...[def.stage?.picture, def.stage?.back].filter(Boolean), ...(def.set ? SETS[def.set].images(def) : def.tall ? worldImages(def.stage) : []), ...StageGuest.images(guest)];
+  const out = [...(def.images || []), ...StageSurprise.images(def.fun), ...[def.stage?.picture, def.stage?.back].filter(Boolean), ...(def.set ? SETS[def.set].images(def) : def.tall ? worldImages(def.stage) : []), ...StageGuest.images(guest)];
   for (const s of def.steps) {
     out.push(...(MECHANICS[s.mechanic]?.images || []));
     out.push(...(s.odd || []));
-    for (const k of [s.img, s.imgDone, s.icon, s.on, s.tool, s.onto?.img, s.onto?.done, ...(s.mix?.lumps || [])]) if (typeof k === 'string' && k.includes('/')) out.push(k);
-    if (s.steam || s.act === 'serve' || def.dish) out.push('fx/steam');
+    for (const k of [s.img, s.icon, s.on]) if (typeof k === 'string' && k.includes('/')) out.push(k);
+    if (s.steam) out.push('fx/steam');
   }
   return out;
 }
@@ -73,6 +73,8 @@ function grown(step, level) {
 const SET_BELOW = 120;   // px under the window of a game with a set
 
 const DOT = { done: { perfect: 0xf6c75a, great: 0xd9789f, good: 0xb79be8, almost: 0xc9b8d8 }, todo: 0xeadcf2, now: 0xffffff };
+
+const inside = (b, p) => p.x > b.x + 12 && p.x < b.x + b.w - 12 && p.y > b.y + 12 && p.y < b.y + b.h - 12;     // sparkles stay off the window's frame
 
 export class MinigameScene extends Phaser.Scene {
   constructor() { super('Minigame'); }
@@ -102,13 +104,12 @@ export class MinigameScene extends Phaser.Scene {
     this.dots = this.def.steps.map((_, i) => this.add.circle(W / 2 + (i - (this.def.steps.length - 1) / 2) * 34, top - 106, 11, DOT.todo)
       .setStrokeStyle(3, 0xd9b8e8).setVisible(!this.def.tall));
     this.her = this.def.stage?.lara ? new StageLara(this, this.def.stage.lara) : null;
-    this.kept = [];
     this.guest = this.opts.guest ? new StageGuest(this, this.opts.guest, this.def.stage.guest, this.opts.lines) : null;
     this.meter = this.def.stage?.meter ? new StageMeter(this, this.def.stage.meter) : null;
     if (this.def.tall) this.makeButtons([54, W - 54], top - 86, 88); else this.makeButtons([W / 2 - 110, W / 2 + 110], a.y + s / 2 + 106, 150);
     this.fb = new Feedback(this);
     this.input.on('pointerdown', (p, over) => this.down(p, over));
-    this.input.on('pointermove', (p) => { if (p.isDown && this.mech) { this.touch = { x: p.x, y: p.y }; this.fb.trail(p); this.mech.move?.(p); } });
+    this.input.on('pointermove', (p) => { if (p.isDown && this.mech) { this.touch = { x: p.x, y: p.y }; if (!this.set || inside(this.window.rect, p)) this.fb.trail(p); this.mech.move?.(p); } });
     this.input.on('pointerup', (p) => { if (this.mech) this.touch = { x: p.x, y: p.y }; this.mech?.up?.(p); });
     this.events.once('shutdown', () => this.cleanup());
     this.cameras.main.fadeIn(220, 251, 228, 239);
@@ -164,16 +165,6 @@ export class MinigameScene extends Phaser.Scene {
       progress: (p) => this.window.progress(p),
       done: (score) => this.stepDone(score),
       endMs: this.def.flow ? PACE.endFlow : PACE.end,
-      // Things a step leaves on the stage for the next one (foam from scrubbing that rinsing washes off).
-      keep: (objs) => this.kept.push(...objs),
-      kept: () => this.kept.filter((o) => o.active),
-      unkeep: (share) => {
-        const left = this.kept.filter((o) => o.active && !o.getData('going'));
-        left.slice(0, Math.ceil(left.length * share)).forEach((o) => {
-          o.setData('going', true);
-          this.tweens.add({ targets: o, alpha: 0, y: o.y + 30, duration: 420, onComplete: () => o.destroy() });
-        });
-      },
     };
   }
 
@@ -253,8 +244,7 @@ export class MinigameScene extends Phaser.Scene {
     if (!old) return;
     this.old = null;
     if (!ms) { old.destroy(); return; }
-    const parts = [...old.parts.filter((o) => o.active), ...(old.dish ? [old.dish] : [])];
-    this.tweens.add({ targets: parts, alpha: 0, duration: ms, onComplete: () => { old.destroy(); old.dish?.destroy(); } });
+    this.tweens.add({ targets: old.parts.filter((o) => o.active), alpha: 0, duration: ms, onComplete: () => old.destroy() });
   }
 
   stopMech() {
@@ -315,21 +305,12 @@ export class MinigameScene extends Phaser.Scene {
     this.mech = null;
     this.buttons.forEach((b) => b.setVisible(false));
     old.rest?.();                              // the gauge and the rings go, what he made stays
-    if (this.index === this.def.steps.length - 1 && this.def.dish) this.serve(old);
     this.her?.watch(null);
     const busy = this.surprise.end(this.index, spot && { x: spot.x, y: spot.y });
     this.dots[this.index].setFillStyle(DOT.done[tierFor(s)]);
     const move = this.def.steps[this.index].mechanic;
     if (help.played(move, tierFor(s) !== 'almost', !!this.set)) this.taught.delete(move);   // it went badly twice: its card comes back once
     this.time.delayedCall(busy ? PACE.between : this.def.flow ? PACE.flow : this.set ? PACE.care : PACE.between, () => this.next());
-  }
-
-  /** The finished dish, warm from the stove, in the place of what it was made of. */
-  serve(old) {
-    const a = this.area, d = old.dish = this.add.image(a.x, a.y - a.s * 0.04, this.def.dish).setDepth(5.8), k = (a.s * 0.5) / Math.max(d.width, d.height);
-    this.tweens.add({ targets: old.parts.filter((o) => o.active), alpha: 0, duration: FADE_MS });
-    this.tweens.add({ targets: d.setScale(k * 0.4), scale: k, duration: 300, ease: 'Back.easeOut' });
-    this.fxAt('steam', { x: d.x, y: d.y - d.height * k * 0.3 }, 2.4, 1);
   }
 
   skip() {
@@ -347,7 +328,6 @@ export class MinigameScene extends Phaser.Scene {
     this.fb.combo(0);
     this.window.progress(1);
     if (this.set?.taste && !this.tasted) { this.tasted = true; this.set.taste(tier, () => { if (this.sys.isActive()) this.finish(); }); return; }      // first she tries what he cooked
-    this.kept.forEach((o) => o.destroy());
     if (this.def.quick) { this.close(); return; }
     bus.emit('minigame:result', stars);
     if (this.opts.result) {

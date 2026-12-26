@@ -1,7 +1,6 @@
 // Every minigame mechanic by name (the `mechanic` of a step in data/minigames.js). One file per mechanic.
 import { Ring } from './ring.js';
 import { Stir } from './stir.js';
-import { Rub } from './rub.js';
 import { Hold } from './hold.js';
 import { Trace } from './trace.js';
 import { Juggle } from './juggle.js';
@@ -27,6 +26,6 @@ import { Pot } from './pot.js';
 import { Oven } from './oven.js';
 import { Top } from './top.js';
 
-export const MECHANICS = { ring: Ring, stir: Stir, rub: Rub, hold: Hold, trace: Trace, juggle: Juggle, hats: Hats, course: Course, says: Says, dash: Dash, search: Search, trail: Trail,
+export const MECHANICS = { ring: Ring, stir: Stir, hold: Hold, trace: Trace, juggle: Juggle, hats: Hats, course: Course, says: Says, dash: Dash, search: Search, trail: Trail,
   scrub: Scrub, rinse: Rinse, shake: Shake, towel: Towel, groom: Groom, fluff: Fluff,
   crack: Crack, pour: Pour, whisk: Whisk, twirl: Twirl, chop: Chop, pan: Pan, pot: Pot, oven: Oven, top: Top };

@@ -60,7 +60,7 @@ async function slow() {
   await g.ev(() => window.__lara.startMinigame('brush'));
   for (const p of ['bedroom', 'bathroom', 'bedroom']) await go(g, p);
   await g.page.waitForFunction(() => window.__lara.game.scene.isActive('Minigame'), null, { timeout: 60000 }); await g.sleep(3000);
-  assert.ok(await g.ev(() => ['ui/fb_star_burst', 'ui/fb_tap_ripple', 'items/comb_cream'].every((k) => window.__lara.game.textures.exists(k))), 'the minigame keeps its pictures');
+  assert.ok(await g.ev(() => ['ui/fb_star_burst', 'ui/fb_tap_ripple', 'items/brush_rose'].every((k) => window.__lara.game.textures.exists(k))), 'the minigame keeps its pictures');
   return [g, 'an open minigame keeps its pictures, wherever she goes'];
 }
 

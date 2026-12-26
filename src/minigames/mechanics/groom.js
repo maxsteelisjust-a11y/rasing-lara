@@ -8,7 +8,7 @@ import { Move } from '../care/move.js';
 
 const S = BRUSH.strokes, T = BRUSH.tangles, CALM_MS = 420, TIERS = ['perfect', 'great', 'good'];
 
-/** Which way her fur lies at a place of her picture: [across, down]. */
+/** Which way her fur lies at a place of her picture: [across, down, 'both' = the other way is just as good]. */
 export function furAt(x, y) {
   const u = Math.max(0, Math.min(1, x)), v = Math.max(0, Math.min(1, y));
   const [, , , , way] = BRUSH.fur.find(([a, b, c, d]) => u >= a && u <= b && v >= c && v <= d);
@@ -47,7 +47,7 @@ export class Groom extends Move {
     this.last = at; this.when = now; this.moved = this.t;
     const tangle = this.tangles.find((x) => !x.out && Math.hypot(x.x - at.x, x.y - at.y) < T.reach * pet.h);
     if (tangle) { this.untangle(tangle, far); return; }
-    const [u, v] = pet.share(at), [fx, fy] = furAt(u, v), along = (dx * fx + dy * fy) / far;
+    const [u, v] = pet.share(at), [fx, fy, both] = furAt(u, v), way = (dx * fx + dy * fy) / far, along = both ? Math.abs(way) : way;
     if (along < S.along) { this.wrong = (this.wrong || 0) + far; if (this.wrong > 110) this.point(a, [fx, fy]); return; }
     this.wrong = 0;
     const much = this.speed > S.fast ? S.hasty : 1, open = (s) => !this.tangles.some((x) => !x.out && Math.hypot(x.x - s.x, x.y - s.y) < T.reach * pet.h * 0.7);

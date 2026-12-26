@@ -12,7 +12,7 @@ export class Salon {
   constructor(mg) {
     const room = this.room = new CareRoom(mg, BRUSH.room), { W, H, sc } = room;
     this.sc = sc;
-    this.pet = new Pet(room, { x: W / 2, y: H - BRUSH.lara.low, h: W * BRUSH.lara.tall });
+    this.pet = new Pet(room, { x: W / 2 + BRUSH.lara.right, y: H - BRUSH.lara.low, h: W * BRUSH.lara.tall });
     this.glints = room.add(sc.make.particles({ x: 0, y: 0, key: 'glow', add: false, config: { speed: { min: 10, max: 60 }, lifespan: 620, scale: { start: 1.3, end: 0 }, alpha: { start: 1, end: 0 }, tint: [0xfff3c4, 0xffffff, 0xffd3ea], blendMode: 'ADD', emitting: false } }), 24);
   }
 

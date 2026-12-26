@@ -2,10 +2,12 @@
 import { clock } from '../../core/clock.js';
 import { World } from '../lessons/world.js';
 
-const SOFT = 2.6, SMALL = 0.5;      // how much out of focus (px of the small canvas), and how small that canvas is
+const SOFT = 2.6, SMALL = 0.5, DUSK = 0.25;      // how much out of focus (px of the small canvas), how small that canvas is, and from how much night on it is dark
 
+/** Dark here as soon as the room at home looks dark (its night picture fades in from half past seven). */
+export const isDark = () => clock.sky().night > DUSK;
 /** The picture of a room as it is now, by day or by night. */
-export const roomPicture = (room) => (clock.sky().night > 0.5 ? room.night : room.day);
+export const roomPicture = (room) => (isDark() ? room.night : room.day);
 
 export class CareRoom extends World {
   /** room = { day, night: pictures, from: [x, y], wide } = the piece of it that fills the window. */

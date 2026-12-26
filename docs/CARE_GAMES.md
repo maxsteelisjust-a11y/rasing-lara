@@ -24,7 +24,7 @@ On the counter with a stove, food big in the middle, Lara peeps over the edge an
 - Ends with Lara tasting it: her face by the stars.
 
 ## Pictures
-In `assets/incoming/care_games/` with a README: four pictures of Lara (soaked, in foam, rolled up in the towel, fluffy) and the bathtub. **Backgrounds are there already:** the bathroom and the kitchen of the house (`rooms/*_day`, `_night`), brought close and a little out of focus behind the game; the kitchen picture has the stove with two burners, the oven window and the counter. A burner, flame, oven door or counter edge that has to be big in front is drawn simply in the same colours. Everything else from what we have (`items/*`, `ui/cook_*`, `fx/bath_foam`, `water_splash`, `rinse_shake`, `steam`).
+In `assets/care/` (used since 26 Dec 2026): four pictures of Lara (soaked, in foam, rolled up in the towel, fluffy) and the bathtub. **Backgrounds are there already:** the bathroom and the kitchen of the house (`rooms/*_day`, `_night`), brought close and a little out of focus behind the game; the kitchen picture has the stove with two burners, the oven window and the counter. A burner, flame, oven door or counter edge that has to be big in front is drawn simply in the same colours. Everything else from what we have (`items/*`, `ui/cook_*`, `fx/bath_foam`, `water_splash`, `rinse_shake`, `steam`).
 ## Order
 Bath first (the towel bug at once), look at it at both sizes, then brushing, then cooking, dish by dish. Test and push each. `test_minigames`, `test_minigame_play`, `test_memory`, `test_screens`, the bots learn the new moves, docs/MINIGAMES.md. One contact sheet of all three at 360.
 
@@ -36,3 +36,4 @@ Played by taps at 360x820 on 13e49fa and fbb4e70. Both are lovely: she is in vie
 4. **Brushing, left edge:** her tail touches the window's edge. The robot's brush went half out of the window there, a white square showed on the frame beside it, and the bar stood still at 65 to 70% for several seconds. Every spot that counts must be easy to reach, and nothing may be drawn outside the window.
 5. **"Well done!" in the rinse** came up tiny under the shower for a moment; look whether it is only growing.
 Not seen: the fluff and the mirror at the end of brushing, 412x880, a slow phone, a real phone.
+**Mended (Claude, 26 Dec 2026):** 1 to 4, how is in docs/LOG.md. 5 was the word growing, nothing to mend.

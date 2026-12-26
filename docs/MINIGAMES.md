@@ -26,10 +26,9 @@ happiness, rarer rewards), not whether basic care works.
 ## Call-out placement (owner feedback: "Go" and "Good puppy" were poorly placed) — built in Session C
 "Ready? Go!" = one slim line on a soft strip in the title row (upper third), quick (about 0.8 s), never over the play
 area: "Ready?" shows, "Go!" pops in beside it and play starts that moment. The title hides while it shows.
-Praise words pop **just above the finger** (or **above Lara's head** when the step is done on her: rub, rinse,
-brushing), smaller, and are gone in about 0.8 s. They never cover what is still to come: each mechanic has an
+Praise words pop **just above the finger** (or **above Lara's head** when the step is done on her), smaller, and are gone in about 0.8 s. They never cover what is still to come: each mechanic has an
 `avoid()` that lists the boxes of its targets (ring + picture, stirring circle + speed meter, gauge + thing, the
-next line of dots, the thing being rubbed) and the praise moves above them, or below when there is no room.
+next line of dots) and the praise moves above them, or below when there is no room.
 The combo number sits on the stage frame's top-right corner, outside the play field. Result card appears centred
 only at the end.
 
@@ -38,22 +37,21 @@ Rules, for old and new minigames:
 - **What Daddy must watch is drawn in code** (`look.js`): a fat bright line with a dark plum edge, so it reads on any background. No ornate frames round a target.
 - **Gold = now / good, and gold is always thicker too** (plus a word where it fits), so colour is never the only clue. Pink = the thing to aim for. Blue = too slow or a miss. Orange = too fast.
 - **Never cover Lara's face or the object.** Rings go round the thing, nothing fills their middle, everything stays inside the window.
-- **On the right spot:** a step on Lara names a spot (`spot: 'paw'`, `spots: [...]`) from `SPOTS` in `data/lara.js`; her face comes from the brow line or `FACES`.
+- **On the right spot:** a step on Lara names a spot (`spot: 'paw'`) from `SPOTS` in `data/lara.js`; her face comes from the brow line or `FACES`.
 - **Looks never change timing:** windows, scoring and rewards live in `RATING` and the step data. `tools/test_minigames.mjs` guards all of this; run it after any change here.
 
 | Mechanic | What Daddy sees |
 |---|---|
-| ring | white hollow target round the thing, pink ring closing on it, exactly the same size at the perfect moment (`ringPlan.js`); both gold and thicker in the good window. The closing ring leaves out the bit that would cross her face or the window's edge. `imgDone` = what the thing turns into (tangle → smooth) |
+| ring | white hollow target round the thing, pink ring closing on it, exactly the same size at the perfect moment (`ringPlan.js`); both gold and thicker in the good window. The closing ring leaves out the bit that would cross her face or the window's edge. |
 | trace | round arrow button = start, star = end, big dots, a small arrow running along until the finger is down, gold line filling behind the finger |
-| hold | dark gauge, violet fill, fat white needle, pink zone; in the zone it turns gold, the gauge glows and "Let go!" shows. The gauge moves right while Lara watches from the corner |
+| hold | dark gauge, violet fill, fat white needle, pink zone; in the zone it turns gold, the gauge glows and "Let go!" shows. |
 | stir | empty bowl (`ui/cook_bowl`), one spoon that follows the finger, an arc round the bowl: blue slow, pink good (gold while in it), orange fast, a marker and a word. It shows the average speed of the last 0.45 s, like the rating |
-| rub | every spot left shows (empty bubbles to fill, drops or clods to wipe); after 60% or a pause they pulse and a ring marks the biggest patch |
 | juggle | the hollow ring sits just off her nose, gold and thicker while a tap counts |
 | hats | gold rings under the hats when it is time to pick |
 
 Every hit: a gold ring with rays where it happened, the frame flashes gold, hearts and a happy Lara (a wiggle when foam or a line lies on her). Every miss: a blue puff with a
 cross, a blue frame, a tiny shake, a head tilt. A mechanic says where with `focus()`, and `mg.oops()` shows a try that does not count. Progress = the thick bar with a heart under the
-window. `stage.back` = the painted background (`ui/mg_bg_kitchen|bathroom|brushing|park`).
+window. `stage.back` = the painted background (`ui/mg_bg_kitchen|brushing|park`).
 
 ## Mechanics (building blocks)
 | Mechanic | Feels like | Used for |
@@ -63,7 +61,6 @@ window. `stage.back` = the painted background (`ui/mg_bg_kitchen|bathroom|brushi
 | **Trace / swipe** | drag along a dotted line or swipe a direction | chop lines, brush along the fur, agility swipes, till rows |
 | **Circle stir** | circle around a bowl at a steady speed; too fast = spill | stir, mix, knead |
 | **Hold & release** | hold to fill a gauge, release inside the zone | pour, water plants, swim strokes, throw power |
-| **Rub to reveal** | scrub an area until bubbles/sparkles cover it | bath, towel dry, petting favourite spot |
 | **Keep in the zone** | slide a control so a moving needle stays in the green | heat control, tracking a scent trail, wait/stay |
 | **Remember & repeat** | a short sequence of icons/poses, then repeat it | performance, plating a dish, recipe order |
 | **Drag & drop** | drag items to targets | serving food, plating, tidying, packing a picnic |
@@ -74,19 +71,12 @@ window. `stage.back` = the painted background (`ui/mg_bg_kitchen|bathroom|brushi
 
 ## The minigames (v1 list; each is 20–60 s, much shorter per step)
 **Care (house)**
-- **Bath:** rub to reveal (foam on every spot) → hold & release sprayer to rinse → rub to towel dry →
-  tap "shake!" at the right moment (splash fx). 3-star = no missed spots.
-- **Brushing:** trace along fur direction, tap tangles as they sparkle, combo for glossy fur.
+- **Bath, brushing and cooking:** built, see "The care games" below.
 - **Potty:** simple and quick: lead her to the spot, praise at the right moment (tap on ring). Keeps it cute, not a chore.
 - **Petting:** hot & cold to find the favourite spot; hearts grow near it.
 - **Fetch:** flick the ball (hold & release for power, swipe angle); she runs; tap when she leaps to "catch in the air"
   (Agility helps). **Tug:** pull on the beat, release when she lets go.
 - **Feeding:** drag food to bowl or table; bowls are filler (50%).
-
-**Cooking (kitchen, stove).** A recipe = 3–5 of these steps in order; harder recipes = more steps, tighter windows:
-chop (rhythm lanes or trace) · crack egg (ring) · stir (circle) · pour/measure (hold & release) · knead (alternate taps)
-· heat control (zone) · flip (ring with heat gauge, per `docs/reference/minigame_cooking_style.jpg`) · plate (drag or remember).
-Result: 1–3 stars → bonus (happiness, coins, rare recipe unlock). Always fully feeds her.
 
 **Training (park):** the five lessons, see "The lessons" below.
 
@@ -106,6 +96,19 @@ Five little games, one a skill, 20 to 30 seconds each, one more thing to look ou
 | Track | **Who was here?** prints show one by one and fade; tap along the way, she trots after it and finds who it was | duck feet lead the wrong way · the way crosses itself · leaves lie over prints · a second piece of trail |
 `tall: true` on a game = the tall window with a **world** in it (`lessons/world.js`: the park as it is now, day or night, or the circus stage), Lara as `lessons/pup.js`, big buttons under the thumbs (`pads.js`), a mechanic a game (`mechanics/says, dash, course, search, trail`). Things in a world are ordered by `layer` (`world.put(key, x, y, layer)`), never by Phaser's `z`: a moved picture forgets that. In about one lesson of three a friend she knows cheers, a butterfly sits down on her or the goose walks past (`extras.js`).
 **How hard:** `node tools/test_lessons.mjs` prints the seconds and the stars somebody gets who plays all right (110 ms off, one in twelve wrong): three stars in about 80 of 100 games at level 1, about 40 at level 10, a rosette (2 stars) nearly always. Circus cups play the same games on the stage, up to level 12.
+
+## The care games (P9, owner, 26 Dec 2026: "as good as the training games")
+Bath and brushing take 25 to 35 seconds, a dish 30 to 45. `tall: true` = the tall window; `set: 'tub' | 'salon' | 'kitchen'` = a stage that stays from the first step to the last (`care/sets.js`), so one game flows on without a card between the steps. Numbers: `src/data/careGames.js`.
+**The first time** a hand shows the move with one line in the running game, until the first touch; afterwards only the step's name for a moment. **Look at the thing, not at a gauge:** foam, colour, steam and her face say how far it is. Nobody can fail.
+| Game | Moves (one file each in `mechanics/`) |
+|---|---|
+| Bath | **scrub** (foam piles up, her face stays free, one ticklish spot) · **rinse** (the finger moves the shower, eyes shut under water) · **shake** (she trembles more and more: swipe the towel up in time) · **towel** (soaked to fluffy patch by patch, nothing covers her), rolled up, pop |
+| Brushing | **groom** (long slow strokes the way her fur lies make it shine, tangles want short slow ones) · **fluff** (one tap, poof; not rated) |
+| Cooking | **crack** (two taps, pull apart) · **pour** (hold to the golden line in the bowl) · **whisk** · **chop** (quick taps) · **pan** (swipe up, catch) · **pot** (let go when the lid dances) · **oven** (tap when golden) · **top** (lay it on wherever you like) · **twirl** (the fork) |
+Every dish has a move of its own: pancakes the pan, porridge the pot and the berries, stew the pot three times, cake the oven and the icing, pizza the topping, spaghetti the fork, ramen laying the bowl. Lara peeps over the counter's far edge, sniffs, drools, steals a piece after 7 seconds without a touch, and tastes before the stars come.
+**Files** (`src/minigames/care/`): `room.js` (the room behind, the masked world, `layer`), `pet.js` (Lara in it: looks, eyes, lean, signs), `coat.js` (dull to shiny, wet to dry on her picture), `foam.js`, `move.js` (what all moves share; kitchen: `cook.js`), `tub.js`, `salon.js`, `kitchen.js`, `bowl.js`, `dish.js`.
+**The dish he laid** (`dish.js`) is one picture, `care-dish`; `scenes/roomCare.js` puts it before Lara's bowl while she eats. It is not saved; without it the usual picture shows.
+**A new dish:** an entry in data/minigames.js with `set: 'kitchen', tall: true`, two to four of these moves, and `plate` (its finished picture) unless its last step is `top`.
 
 ## Feedback kit (owner-approved lavender artwork staged; code draws text with the game font where possible)
 For implementation use `assets/incoming/minigame_feedback/` (five replacement lavender atlases and the exact `good_girl_hero.png` preferred popup); the old pink atlases are archived and superseded. See inbox README for layout.
@@ -132,12 +135,12 @@ Retry, results; `startMinigame(idOrDef, { level, rewards, onDone })`), `rating.j
 results banner),
 `look.js` (colours, bold lines and bars), `stageWindow.js` (frame, background, progress bar, flash), `stageLara.js` (Lara on the stage: spots, face, reactions), `ringPlan.js` (ring sizes, pure),
 `stage.js` (code-made pictures: bubbles, drops, clods, arrows, star, hit and miss marks; ghost hand), `mechanics/*.js` (one file per mechanic: ring,
-stir, rub, hold, trace, juggle, hats so far; register new ones in `mechanics/index.js`). Data: `src/data/minigames.js` (RATING +
+stir, hold, trace, juggle, hats, the five of the lessons, the fifteen of the care games; register new ones in `mechanics/index.js`). Data: `src/data/minigames.js` (RATING +
 every minigame's steps; the fields each mechanic reads are listed at its top), `src/data/praise.js`, recipes in
 `src/data/recipes.js`, bath/brushing in `src/data/care.js`, star rewards in `src/data/economy.js` (`starBonus`).
-Built so far: practice, 4 cooking games (pancakes, porridge, stew, cake), bath, brushing. Care games start through
+Care games start through
 `src/systems/rewards.js` `play()` (pays the stars, and a game that closes without a result still counts: no game
-over). Any step can set the stage Lara's `pose`; rub can show a `tool` under the finger; hold's `gauge` can move.
+over). Any step can set the stage Lara's `pose`; hold's `gauge` can move.
 **Help** (`systems/help.js`, numbers `data/help.js`): a move gets its tip card + ghost hand in the first two games it appears in, once per game; the first step then starts with "Ready? Go!". After that only the step's name shows for a moment while it starts. Two bad goes in a row at a move bring its card back once. Other how-to lines in the game use `help.first(id)` (three times). Settings has "Show help again".
 **Lessons** (`flow: true`, `ui/training.js`): no tip card after two lessons in a skill, and `opts.result` ends them in one small card (`ui/lessonEnd.js`) with "Again", which starts over at once. Every tap answers, also one that comes too early (a sound, a small bounce).
 A game with `quick: true` (the bakery's one touch, `TOUCHES` in data/bakery.js) has one step, a shorter tip card and no results banner.
@@ -147,11 +150,9 @@ The bakery's **tray** (tap the pieces of an order) is not an engine mechanic: it
 A mechanic reports a judged action with `mg.hit(tier)` (no position: the engine places the praise) and lists its
 targets in `avoid()`.
 **Lively looks** (Dec 2026, night plan part 12): none of it touches time, windows, counts or stars.
-`food.js` = what the food does while he plays: `Raw` (pale skin that cooks away, dark when it burns), `Mix` (lumps and colour of the batter), `Tin`, `Pancake`, `Slices`, `Topping`. A step asks for it with
-`raw`, `tin`, `mix`, `act: 'toss'`, `cuts`, `chips`, `ink`, `onto`, `boil`, `pours`; a whole game with `dish` (the finished dish at the end). Only pictures we have plus code-made shapes.
-`stageLara.js`: she watches the finger (`watch`), sniffs at steam (`feel`), trembles while she waits (`tremble`), goes somewhere and back (`visit`).
+`stageLara.js`: she watches the finger (`watch`), sniffs at steam (`feel`), trembles while she waits (`tremble`).
 Between two steps the old things stay on the table for the usual pause (`rest()` of a mechanic hides its gauge and rings) and melt into the next ones (`engine.clearOld`, `comeIn`).
-**Not the same twice** (P5): `vary.js` changes a game with `fun` a little each time (one ring, circle or slice more or less, the ring's place, the pink zone, the order of the tangles and of the steps in `swap`); speed, windows and stars stay. `passer.js` = what comes along at the window's edge (Odin begs, a visitor's own `hungry` line, a rolling egg, the rubber duck; the last two can be tapped), and one tangle in a while takes two taps. A dish done with three stars twice (`ECONOMY.quickFrom`) can be cooked in its one finishing step (`quick`), same stars and rewards.
+**Not the same twice** (P5): `vary.js` changes a game with `fun` a little each time (one circle, slice, pancake or tangle more or less, where the line or the good moment lies, where the ticklish spot is, the order of the steps in `swap`); speed, windows and stars stay. `passer.js` = what comes along at the window's edge (Odin begs, a visitor's own `hungry` line, a rolling egg, the rubber duck; the last two can be tapped). A dish done with three stars twice (`ECONOMY.quickFrom`) can be cooked in its one finishing step (`quick`), same stars and rewards.
 
 `surprise.js` + `data/surprises.js`: at most one small surprise a game (chance `SURPRISE_CHANCE`), in the pause or on a quiet moment, never over a ring or a gauge. `fun: 'cook' | 'bath' | 'brush'` on a game says which list it uses; the bakery's touches, circus acts and friends' games have none, the lessons have their own (`EXTRAS`).
 Tests: `node tools/test_minigames.mjs` (data) and `node tools/test_minigame_play.mjs` (every game played to the end in headless Chrome).

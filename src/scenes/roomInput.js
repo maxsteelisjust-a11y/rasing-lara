@@ -19,6 +19,7 @@ const TAP_MS = 320;      // a press shorter than this is a tap (by the finger's 
 const STROKE_STEP = 70;  // finger travel on Lara per petting "stroke"
 const ODIN_STEP = 45, ODIN_FAR = 150;   // finger travel on Odin per stroke; so far from him (room units) the finger is after something else
 const HOLD_RING = { from: 120, r: 46, up: 64, width: 9, track: 0xfff7fb, fill: 0x9b7be0 };   // the ring over the finger on her bed: it shows after this many ms
+const BESIDE = { round: 30, above: 90 };     // room units: a tap so near round her is hers; so far above her head while she steps out of the tub
 const AGAIN = 60;       // room units: so near the last tap on a thing a new one is the same finger, impatient
 const TUG_STEP = 50;     // finger travel in one direction that counts as a tug pull (back and forth = 2)
 
@@ -53,6 +54,7 @@ export class RoomInput {
     if (over[0]?.getData?.('odin')) over = this.beneath(p);
     if (over.includes(lara.img)) { this.mode = 'lara'; this.zone = this.room.petting.zoneAt(this.world(p)); return; }
     this.prop = over.find((o) => o.getData?.('tap')) || null;
+    if (this.meantHer(this.world(p))) { this.prop = null; this.mode = 'lara'; this.zone = this.room.petting.zoneAt(this.world(p)); return; }
     this.slot = over.find((o) => o.getData?.('slot'))?.getData('slot') || null;   // furniture under the finger
     this.mode = this.prop?.getData('odin') ? 'odin' : this.prop ? 'prop' : 'floor';
   }
@@ -61,6 +63,14 @@ export class RoomInput {
   again(p) {
     const { brain } = this.room, at = this.asked && brain.onWay() && this.world(p);
     return !!at && Math.hypot(at.x - this.asked.x, at.y - this.asked.y) < AGAIN;
+  }
+
+  /** A tap that just misses her and falls on something painted behind her (the tub right after her bath) was for her, unless it is nearer to the middle of that thing. */
+  meantHer({ x, y }) {
+    const { lara, brain, painted } = this.room, d = this.prop && painted.defs[this.prop.getData('painted')];
+    if (!d) return false;
+    const b = lara.img.getBounds(), up = brain.busyWith('care') ? BESIDE.above : BESIDE.round, off = Math.hypot(Math.max(b.left - x, 0, x - b.right), y < b.top ? ((b.top - y) * BESIDE.round) / up : Math.max(0, y - b.bottom));
+    return off < BESIDE.round && (up > BESIDE.round || off < Math.hypot(x - (d.box[0] + d.box[2]) / 2, y - (d.box[1] + d.box[3]) / 2));
   }
 
   /** Odin is on top: everything under the finger, him last, so he never takes a tap that was meant for something else. */

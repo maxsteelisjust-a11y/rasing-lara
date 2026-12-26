@@ -48,7 +48,6 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     if (move === 'juggle') { const b = m.balls.find((x) => x.state === 'air'); return { ...out, left: b ? b.at - m.t : null }; }
     if (move === 'hold') return { ...out, over: !!m.over };
     if (move === 'stir') return { ...out, at: px(m.c), R: m.R * k };
-    if (move === 'rub') { const b = m.target.getBounds(); return { ...out, box: [...px(b), b.width * k, b.height * k], over: !!m.over }; }
     if (move === 'trace') return { ...out, pts: m.pts && !m.over ? m.pts.map(px) : null };
     if (move === 'hats') return { ...out, spots: m.picking ? [0, 1, 2].map((s) => px({ x: m.spot(s).x, y: m.spot(s).y - 60 })) : null };
     return out;
@@ -217,10 +216,6 @@ export function robot(g, { patience = 90000, on = false } = {}) {
       await mouse.up(); await sleep(350);
     },
     stir: ({ at: [x, y], R }) => stroke(Array.from({ length: 160 }, (_, i) => { const a = (i / 80) * Math.PI * 2; return [x + Math.cos(a) * R, y + Math.sin(a) * R]; }), 2300),
-    async rub({ box: [x, y, w, h], over }) {
-      if (over) return sleep(100);
-      await stroke(Array.from({ length: 13 * 12 }, (_, i) => { const r = Math.floor(i / 12), k = (i % 12) / 11; return [x + w * (r % 2 ? 1 - k : k), y + (h * r) / 12]; }), 900);
-    },
     async trace({ pts }) {
       if (!pts) return sleep(100);
       await stroke(pts, 700);

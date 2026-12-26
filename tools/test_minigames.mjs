@@ -104,10 +104,8 @@ for (const [id, def] of [...Object.entries(games), ...versions]) {
       }
     }
     if (step.mechanic === 'hold') { const [a, b] = step.zone; ok(a > 0 && a < b && b < 1, `${name}: the zone is on the gauge`); }
-    for (const k of [step.img, step.imgDone, step.tool, step.onto?.img, step.onto?.done, ...(step.mix?.lumps || [])]) if (typeof k === 'string' && k.includes('/')) size(k);
-    ok(!step.act || ['spin', 'hop', 'serve', 'toss', 'leap'].includes(step.act), `${name}: a known act`);
-    ok(!step.raw || step.raw[0] >= step.raw[1], `${name}: food cooks, it never gets raw again`);
-    if (step.onto) { const c = at(...step.at), R = ringAround((step.imgSize * area.s) / 2), d = at(...step.onto.at); ok(d.y - (step.onto.size * area.s) / 2 > c.y + R - 40 && d.y + (step.onto.size * area.s) / 2 < win.y + win.h + 1, `${name}: the dish stands under the ring, in the window`); }
+    for (const k of [step.img]) if (typeof k === 'string' && k.includes('/')) size(k);
+    ok(!step.act || ['spin', 'hop', 'leap'].includes(step.act), `${name}: a known act`);
   });
 }
 // The circus: the ring the balls fly into is in front of her nose, whole and off her head.

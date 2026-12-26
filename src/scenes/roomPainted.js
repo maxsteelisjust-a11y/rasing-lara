@@ -32,7 +32,7 @@ export class RoomPainted {
     this.tintColor = 0xffffff;
     for (const [id, d] of Object.entries(this.defs)) {
       const [x0, y0, x1, y1] = d.box;
-      room.add.zone((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0).setDepth(TAP_DEPTH + (d.over ? 0.1 : 0)).setInteractive().setData('tap', (at) => this.tap(id, at));
+      room.add.zone((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0).setDepth(TAP_DEPTH + (d.over ? 0.1 : 0)).setInteractive().setData('painted', id).setData('tap', (at) => this.tap(id, at));
       if (d.front) this.lay(d.front, FLOOR_DEPTH + d.front.y);
       for (const p of d.pieces || []) this.lay(p, p.y ? FLOOR_DEPTH + p.y : PIECE_DEPTH);
       this.looks[id] = Object.fromEntries(Object.entries(d.looks || {}).map(([name, l]) => [name, this.lay(l, WALL_DEPTH).map((o) => o.setVisible(false))]));

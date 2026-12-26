@@ -3,23 +3,16 @@
 // Positions are shares of the square play area: [0, 0] top-left, [1, 1] bottom-right.
 //
 // Step fields every mechanic understands: mechanic, title, tip (one short line), icon (picture on the tip card).
-// ring:  count rings, ms = how long a ring takes to close, img = thing inside the ring, imgSize = its size (share of the area; the ring always fits round
-//        it), imgDone = what it turns into after a good tap, at = its place, or on the stage Lara: spot = a name in SPOTS (data/lara.js), spots = a list,
-//        one ring on each in turn; size = ring size when there is no img.
+// ring:  count rings, ms = how long a ring takes to close, img = thing inside the ring, imgSize = its size (share of the area; the ring always fits round it), at = its place, or on the stage Lara: spot = a name in SPOTS (data/lara.js);
+//        size = ring size when there is no img.
 // stir:  turns = full circles to stir, speed = [slow, fast] good speed in turns per second, img = the bowl (ui/cook_bowl).
-// rub:   mode 'add' (rubbing paints `look` on) or 'clear' (it starts covered, rubbing wipes it off); tool = picture
-//        under the finger (sponge, towel);
-//        look = 'foam' | 'drops' | 'dirt' | 'crumbs'; on = 'lara' (her picture) or an img; goal = share to cover;
-//        secs = time before it ends by itself (it never fails, the cover decides the rating); brush = finger size.
-// hold:  count tries, fillMs = time for the gauge to fill, zone = [from, to] share of the gauge to let go in, gauge = the
-//        gauge's height in the area (0 top .. 1 bottom); washes = each try rinses kept foam away;
-//        img = thing being filled or sprayed; spray = 'water' | 'milk' | 'batter' shows a stream while holding, from = where it
-//        starts, tool = what it comes out of (shower nozzle); steam: true = steam rises from img while holding.
-// trace: paths = lines to follow, each a list of [x, y] points; along = 'lara' draws them over her (brushing);
-//        img = thing under the lines (a carrot to chop).
+// hold:  count tries, fillMs = time for the gauge to fill, zone = [from, to] share of the gauge to let go in, gauge = the gauge's height in the area (0 top .. 1 bottom); img = thing being filled or sprayed;
+//        spray = 'water' shows a stream while holding, from = where it starts; steam: true = steam rises from img while holding.
+// trace: paths = lines to follow, each a list of [x, y] points; img = thing under the lines.
+// The moves of bath, brushing and cooking explain their fields at the top of their files (mechanics/scrub … twirl); their numbers are in data/careGames.js.
 // stage: what stands in the play area: lara = { pose, at: [x, y], h: share of the area's height }, back = painted
 //        background (ui/mg_bg_*), or bg = a plain colour.
-// What the food does meanwhile (looks only, src/minigames/food.js): ring act 'hop' | 'serve' | 'toss', again, onto · stir mix · hold raw, tin, boil, pours · trace cuts, chips, ink, raw ; each is explained at the top of its mechanic. dish (a whole game) = the finished dish that appears at the end.
+// set = the stage of a care game (minigames/care/sets.js: tub, salon, kitchen): it stays from the first step to the last. plate = the picture of the finished dish; without it she eats the one Daddy laid himself (step `top`); bakes: true = that one comes out of the oven.
 // flow: true = a lesson: it starts at once and ends quickly. tall: true = it plays in a world of its own in the tall window (src/minigames/lessons/); its one step only names the mechanic, all numbers are in data/lessons.js.
 // fun = which small surprises may happen now and then (data/surprises.js); such a game also varies a little every time (minigames/vary.js): swap = the steps that may change places.
 // quick = the one step of the short way (a dish he can cook in his sleep, systems/cooking.js); without it the last one.
@@ -66,7 +59,6 @@ export const MINIGAMES = {
     steps: [
       { mechanic: 'ring', title: 'Tap on the ring', tip: 'Tap when the closing ring meets the middle', count: 4, ms: 1500, img: 'items/biscuit', imgSize: 0.26, at: [0.5, 0.44] },
       { mechanic: 'stir', title: 'Stir', tip: 'Draw circles round the bowl, not too fast', turns: 4, speed: [0.45, 1.5], img: 'ui/cook_bowl' },
-      { mechanic: 'rub', title: 'Bubbles', tip: 'Rub Lara all over to make foam', mode: 'add', look: 'foam', on: 'lara', goal: 0.85, secs: 18 },
       { mechanic: 'hold', title: 'Hold and let go', tip: 'Hold to fill, let go in the pink zone', count: 3, fillMs: 1600, zone: [0.62, 0.84], img: 'furniture/water_bowl_rose', spray: 'water', from: [0.75, 0.15] },
       { mechanic: 'trace', title: 'Follow the dots', tip: 'Drag from the arrow to the star', paths: [[[0.15, 0.3], [0.85, 0.3]], [[0.15, 0.55], [0.5, 0.42], [0.85, 0.55]]] },
     ],

@@ -1,6 +1,6 @@
 # Pictures the game doesn't use (yet)
 
-Checked on 25 Dec 2026 (Claude): no code, no name put together in code, no old save and no open plan on the board uses these 167 pictures, so they are not in the download any more. **Nothing is lost:** to use one, move it back to `assets/<folder>/`, run `python3 tools/make_manifest.py`, and it is there again.
+Checked on 25 Dec 2026 (Claude): no code, no name put together in code, no old save and no open plan on the board uses these pictures (167 then, 172 since 26 Dec 2026), so they are not in the download any more. **Nothing is lost:** to use one, move it back to `assets/<folder>/`, run `python3 tools/make_manifest.py`, and it is there again.
 
 **For the owner: which of these may go for good?** Say the numbers.
 
@@ -17,3 +17,4 @@ Checked on 25 Dec 2026 (Claude): no code, no name put together in code, no old s
 11. **`lara/awakened`:** Lara all grown up (growing up is parked).
 12. **`cards/`:** an old card pack and a sparkle.
 13. **`furniture/plush_shelf`, `plush_shelf_lilac`:** the doll stand from the lounge (you had it taken out on 25 Dec 2026; whoever paid for the lilac one got the coins back).
+14. **`ui/mg_bg_bathroom`, `ui/cook_crack_egg`, `cook_flip`, `cook_pour`, `cook_chop`:** the old bathroom background and the old cooking step pictures (26 Dec 2026: bath and cooking are played in new places now).

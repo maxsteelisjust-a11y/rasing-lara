@@ -126,19 +126,6 @@ export class StageLara {
     this.back = this.scene.time.delayedCall(ms, () => this.pose(this.now));
   }
 
-  /** Over to a spot with her mouth on it, a moment there, and back. */
-  visit(name, spot, ms, stay) {
-    const p = POSES[name], sc = this.scene, k = 1.5, t = sc.textures.get(p.img).getSourceImage(), h = (this.h * k * p.h) / this.base.h, w = (h * t.width) / t.height, home = { x: this.x, y: this.y, scale: this.scaleFor(this.now) };
-    this.calm();
-    this.pose(p);
-    this.img.setDepth(12);
-    sc.tweens.chain({ targets: this.img, tweens: [
-      { x: spot.x - (p.mouth[0] - 0.5) * w, y: spot.y + (1 - p.mouth[1]) * h, scale: h / t.height, duration: ms, ease: 'Quad.easeOut' },
-      { angle: 5, duration: stay / 6, yoyo: true, repeat: 2 },
-      { ...home, duration: ms, ease: 'Quad.easeIn', onComplete: () => { this.img.setDepth(2); this.pose(this.now); } },
-    ] });
-  }
-
   /** Her answer to a hit: hearts and a happy hop, or a head tilt for a miss. still = she may not change her pose (foam or a line lies on her): a happy
    *  wiggle; 'nose' = not even that. ms = how long the happy face stays. */
   react(tier, still = false, ms = REACT_MS) {
