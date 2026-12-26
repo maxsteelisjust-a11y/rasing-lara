@@ -44,12 +44,15 @@ const heard = async (g, clear = true) => { const h = await g.ev((c) => { const x
 /** Some news, as the sound hears it (nobody else does). lucky = every chance comes true. */
 const say = (g, on, e, lucky = false) => g.ev(async ([o, d, l]) => { const { hear } = await import('/src/systems/sounds.js'), luck = Math.random; if (l) Math.random = () => 0; try { hear(o, d); } finally { Math.random = luck; } }, [on, e, lucky]);
 const look = (g) => g.ev(() => { const { ctx, buses, ready, ...l } = window.__lara.sound.look(); return l; });
-const open = async (more = {}) => { const g = await openGame(more); g.page.setDefaultTimeout(15000); await finishedSave(g); await g.ev(spy); return g; };
+/** A finished game, opened again and not touched yet: getting there takes taps (Play on the love letter), and the sound wakes on the first one. */
+const open = async (more = {}) => { const g = await openGame(more); g.page.setDefaultTimeout(15000); await finishedSave(g); await g.page.reload(); await g.settled(null, 30000); await g.ev(spy); return g; };
 /** A tap that does nothing (the coins in the top bar). */
 const touch = (g) => g.page.locator('#coinPill').click();
 const wake = async (g) => { await touch(g); await g.page.waitForFunction(() => window.__lara.sound.look().loaded.length >= 24, null, { timeout: 15000 }); await g.sleep(1200); };
 /** She does nothing by herself for the test, and no friend knocks: only what is told is heard. */
 const still = (g) => g.ev(() => { const r = window.__lara.scenes.room(), s = window.__lara.state; r.brain.update = () => {}; r.brain.setPlan([]); s.visits.day = s.clock.day + 1; });
+/** What happens in the game by itself (a look of hers, Odin, a coin) is not heard for a while: only what is told with say(). */
+const quiet = (g, on) => g.ev(async ([q, all]) => { const { bus } = await import('/src/core/bus.js'); window.__emit ||= bus.emit; bus.emit = q ? (e, d) => (all.includes(e) ? undefined : window.__emit(e, d)) : window.__emit; }, [on, [...new Set(WHEN.map((r) => r.on))]]);
 const setting = (g, k, v) => g.ev(async ([a, b]) => (await import('/src/core/settings.js')).settings.set(a, b), [k, v]);
 
 const g = await open();
@@ -72,6 +75,7 @@ await test('the tunes keep their exact length and loop without a gap', async () 
   for (const t of Object.values(l)) assert.ok(t.seam <= t.step * 1.05, `the seam is no bigger than any other step in the tune: ${JSON.stringify(t)}`);
 });
 await test('the whole table: every line is heard when its news comes', async () => {
+  await quiet(g, true); await g.sleep(1500); await heard(g);
   const news = { 'coins:changed': { change: 5 }, 'duel:over': { won: true }, fx: null };
   for (const r of WHEN.filter((x) => !['click', 'screen'].includes(x.on) && x.play !== 'sleep')) {
     await g.ev(async () => { const S = await import('/src/systems/sounds.js'); S.forget(); });
@@ -81,6 +85,7 @@ await test('the whole table: every line is heard when its news comes', async () 
     const h = (await heard(g)).filter((x) => !x.endsWith('~'));
     assert.ok(h.length === 1 && (SOUNDS[r.play].takes || [r.play]).includes(h[0]), `${JSON.stringify(r)}: heard ${h.join() || 'nothing'}`);
   }
+  await quiet(g, false);
 });
 await test('never the same version twice in a row', async () => {
   const runs = await g.ev(async () => { const { takeOf } = await import('/src/systems/sounds.js'); return ['happy', 'want', 'sleep'].map((n) => Array.from({ length: 200 }, () => takeOf(n))); });
