@@ -19,8 +19,7 @@ else
   printf %s "$LARA_KEY" | tr -d '[:space:]' | base64 -d > "$work/key" 2>/dev/null || { echo "::error::LARA_KEY is not complete. Paste it again, the whole long text."; exit 1; }
 fi
 export LARA_KEY_PASSWORD
-"$tools/zipalign" -f -P 16 4 "$in" "$work/aligned.apk"
-"$tools/apksigner" sign --ks "$work/key" --ks-type PKCS12 --ks-key-alias lara --ks-pass env:LARA_KEY_PASSWORD --out "$out" "$work/aligned.apk" 2>/dev/null \
+"$tools/apksigner" sign --ks "$work/key" --ks-type PKCS12 --ks-key-alias lara --ks-pass env:LARA_KEY_PASSWORD --out "$out" "$in" 2>/dev/null \
   || { echo "::error::The key and its password don't fit together. Paste both secrets again."; exit 1; }
 rm -f "$out.idsig"
 chmod 644 "$out"

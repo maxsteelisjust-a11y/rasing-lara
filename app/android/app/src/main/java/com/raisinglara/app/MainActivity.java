@@ -24,12 +24,14 @@ public class MainActivity extends BridgeActivity {
         web.getSettings().setTextZoom(100);   // the game has its own "Bigger text"; the phone's would push the buttons out of their places
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
-        // Back is a step back in the page's history, just as in a browser: src/ui/back.js closes what is open, or asks once. With no step left the app goes to the background, as it is.
+        // Back is a step back in the page's history, just as in a browser: src/ui/back.js closes what is open, or asks once. The page takes the step itself: a web view's own goBack() jumps over
+        // steps that were not made by a tap, and would leave without asking. With no step left the app goes to the background, as it is.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (web.canGoBack()) web.goBack();
-                else moveTaskToBack(true);
+                web.evaluateJavascript("history.state?.lara ? (history.back(), true) : false", (stepped) -> {
+                    if (!"true".equals(stepped)) moveTaskToBack(true);
+                });
             }
         });
     }

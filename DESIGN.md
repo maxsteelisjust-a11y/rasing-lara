@@ -485,10 +485,10 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 - Assets loaded **per scene** from the manifest (fast start, low memory).
 - Data tables: `items, foods, accessories, furniture, visitors, quests, skills, rooms, recipes, crops, cards`.
 - Save versioning + migrations; autosave every 10 s and on hide.
-- APK: Capacitor, haptics plugin, local notifications ("Lara is hungry!").
+- APK: Capacitor, `app/`, docs/ANDROID_APP.md ✔ built. Not in it: notifications ("Lara is hungry!").
 - **Play builds (owner plays from phone files):** a GitHub Action builds `RaisingLara.html`, one
   self-contained file (code + images inlined, generated, never hand-edited) and attaches it to the
-  repo's **latest Release**. Download on phone → open from Files. Later the same Release carries the APK.
+  repo's **latest Release**. Download on phone → open from Files. The same Release carries the APK, `RaisingLara.apk`.
 
 ---
 
@@ -505,7 +505,7 @@ Principle: the world is the screen; chrome is small and fades away. Lara and obj
 | **6 Garden & cooking** | crops, tools, recipes; house upgrades (attic, library nook, balcony garden, DESIGN 18.1) | planned |
 | **7 Town** | docs/TOWN_PLAN.md §13: T1 street, opening rules, Pierrot's scene + quest 1, guest rule ✔ built (22 Dec 2026); T2 bakery job, stars, money ✔ built (22 Dec 2026); T3 Bow + Curio shops ✔ built (22 Dec 2026); T4 regulars + quests ✔ built (22 Dec 2026); T5 Noodle Bar ✔ built (23 Dec 2026) | T1 to T5 ✔ done |
 | **8 Trails** | exploring, forage, deeper zones, more visitors by data | planned |
-| **9 Polish & APK** | sound, haptics, notifications, Capacitor build | APK installs on Samsung |
+| **9 Polish & APK** | sound ✔, vibration ✔, Capacitor build ✔ (docs/ANDROID_APP.md); notifications not planned yet | the owner installs it |
 **Rule for any change of plan:** update this table in the same commit.
 
 ---
