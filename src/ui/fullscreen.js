@@ -2,6 +2,7 @@
 // (if the setting is on) on Daddy's first tap. Falls back quietly where the browser refuses.
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
+import { inApp } from '../core/phoneApp.js';
 import { toast } from './toast.js';
 
 const doc = document;
@@ -9,7 +10,7 @@ const el = doc.documentElement;
 const request = el.requestFullscreen || el.webkitRequestFullscreen;
 
 export const fullscreen = {
-  supported: () => !!request && doc.fullscreenEnabled !== false,
+  supported: () => !inApp && !!request && doc.fullscreenEnabled !== false,   // the app is always full screen
   active: () => !!(doc.fullscreenElement || doc.webkitFullscreenElement),
 
   async enter({ quiet = false } = {}) {

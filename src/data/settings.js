@@ -61,7 +61,7 @@ export const ASK = {
   safety: (g) => `The game from before is kept: ${ASK.about(g)}`,
   saved: (ago) => `Last saved ${ago}`,
   copy: { title: 'Save a copy', text: (g) => `A copy of Lara as she is now: ${ASK.about(g)}. A file is easiest. If your phone won’t keep it, copy it as text and paste that into a note or a mail to yourself.`,
-    file: '📄 Save the file', words: '📋 Copy as text', fileDone: 'Saved. Look in your Downloads for:', wordsDone: 'Copied. Paste it into a note and keep all of it.', wordsBy: 'Hold the text, choose “Select all”, then “Copy”.' },
+    file: '📄 Save the file', words: '📋 Copy as text', fileDone: 'Saved. Look in your Downloads for:', fileNot: 'Your phone wouldn’t keep the file. Copy it as text instead.', wordsDone: 'Copied. Paste it into a note and keep all of it.', wordsBy: 'Hold the text, choose “Select all”, then “Copy”.' },
   load: { title: 'Load a copy', text: 'Choose the file you kept, or paste the text here.', file: '📂 Choose the file', paste: 'Paste the text here', go: 'Use this text' },
   bad: { empty: 'There is nothing here yet.', broken: 'This isn’t a copy of Raising Lara, or a part of it is missing. Nothing was changed.', newer: 'This copy comes from a newer version of the game. Get the newest game first. Nothing was changed.' },
   use: { title: 'Load this copy?', text: (g, now) => `It is from ${g.when}: ${ASK.about(g)}. Your game of now (${ASK.about(now)}) is kept, and Settings can put it back.`, yes: 'Load it', no: 'Keep playing' },

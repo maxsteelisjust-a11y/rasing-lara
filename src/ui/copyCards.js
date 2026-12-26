@@ -2,17 +2,21 @@
 import { state } from '../core/state.js';
 import { swapGame } from '../core/save.js';
 import { makeCopy, readCopy, about } from '../core/copies.js';
+import { inApp, toDownloads } from '../core/phoneApp.js';
 import { ASK } from '../data/settings.js';
 import { ask, card } from './ask.js';
 import { toast } from './toast.js';
 
 const LATER_MS = 60000;   // the phone may still be reading the file: tidy up after a minute
 
-function download({ name, text }) {
+/** Resolves with the file's name in Downloads, or null when the phone wouldn't keep it. */
+async function download({ name, text }) {
+  if (inApp) return toDownloads({ name, text }).catch(() => null);
   const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' })), a = Object.assign(document.createElement('a'), { href: url, download: name });
   document.body.append(a);
   a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), LATER_MS);
+  return name;
 }
 
 /** Put the text on the clipboard. False = the phone doesn't allow it. */
@@ -30,7 +34,7 @@ export function saveCopy() {
     async onTap(id, el) {
       if (id === 'no') return false;
       const say = el.querySelector('.done'), box = el.querySelector('textarea');
-      if (id === 'file') { download(copy); say.innerHTML = `${C.fileDone} <b>${copy.name}</b>`; } else {
+      if (id === 'file') { const name = await download(copy); say.innerHTML = name ? `${C.fileDone} <b>${name}</b>` : C.fileNot; } else {
         box.value = copy.text; box.hidden = false;
         say.textContent = await toClipboard(box) ? C.wordsDone : C.wordsBy;
       }

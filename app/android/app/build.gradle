@@ -1,0 +1,28 @@
+// The app itself. Its number (versionCode) counts the minutes since 1 January 2026, so every build is newer than the one before, whoever builds it. It is signed afterwards, never here (tools/sign_app.sh).
+apply plugin: 'com.android.application'
+
+def now = java.time.ZonedDateTime.now(java.time.ZoneOffset.UTC)
+def minutes = java.time.Duration.between(java.time.ZonedDateTime.of(2026, 1, 1, 0, 0, 0, 0, java.time.ZoneOffset.UTC), now).toMinutes() as int
+
+android {
+    namespace = "com.raisinglara.app"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.raisinglara.app"   // never change this: another name is another app, with an empty save
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode minutes
+        versionName now.format(java.time.format.DateTimeFormatter.ofPattern('yyyy.MM.dd.HHmm'))
+    }
+    buildTypes {
+        release { minifyEnabled = false }
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:${rootProject.ext.androidxAppCompatVersion}"
+    implementation "androidx.core:core-splashscreen:${rootProject.ext.coreSplashScreenVersion}"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

@@ -1,0 +1,12 @@
+{
+  "name": "raising-lara-app",
+  "private": true,
+  "description": "The Android app around the game. How it is built: docs/ANDROID_APP.md",
+  "devDependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/cli": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1"
+  }
+}

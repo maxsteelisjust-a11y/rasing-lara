@@ -1,0 +1,10 @@
+{
+  "appId": "com.raisinglara.app",
+  "appName": "Raising Lara",
+  "webDir": "www",
+  "backgroundColor": "#fbe4ef",
+  "server": { "androidScheme": "https", "hostname": "localhost" },
+  "plugins": {
+    "SystemBars": { "hidden": true, "insetsHandling": "css", "initialViewportFitValueHint": "cover" }
+  }
+}
