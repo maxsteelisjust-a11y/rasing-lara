@@ -23,7 +23,7 @@ It should feel like a polished phone app: every tap answers with motion and spar
 
 Full detail: `DESIGN.md` (numbered sections, e.g. "§4.2 bath").
 
-## 2. Where the game is today (25 Dec 2026, save v58)
+## 2. Where the game is today (26 Dec 2026)
 Playable from start to a long way in:
 - **Home:** bedroom, lounge, kitchen, bathroom. Eating, cooking, bath, brushing, potty, sleep and dreams, toys, dress-up, Decorate.
 - **Outside:** park (training, dog-show cups, digging), town (bakery, Noodle Bar, two shops), the Moonlit Circus, friends' places, the Grinch's mountain.

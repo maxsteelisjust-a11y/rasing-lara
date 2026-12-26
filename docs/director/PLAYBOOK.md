@@ -6,6 +6,7 @@ State, next steps and prompts: `BRIEF.md`. How to answer and hand over prompts: 
 ## The helpers
 - **Claude Code** builds and tests. One step per chat, only one chat at a time, always straight to `main`.
 - **Astra (ChatGPT)** makes art and sounds, approved by the owner, staged in `assets/incoming/`. Never game code. Out of credits since 25 Dec 2026. She can push by herself.
+- **Gemini (free)**, used by the owner: icons, objects and Lara poses since 26 Dec 2026. How: BRIEF.md.
 - **The director chat** plans, checks, keeps these notes and the board current, and wrote the last five voices.
 
 ## The loop
@@ -51,6 +52,8 @@ Opus for everything with rules, stories or many files at once; Sonnet for small,
 - **25 Dec, playtest:** quicker, less waiting, a long sleep, faster training; Settings gets its own button; the doll stand goes; Lara's breathing stays.
 - **25 Dec, voices:** each friend sounds like the original and has a part in the story; the friendship grows step by step, they may mock and tease all the way. Swearing wherever it fits the original; **Gojo, Pierrot, Max and the Ticket Master never swear.** Mahito is a little creepy, that is his character. The Grinch stays grand and strong. Max is cuddly and clever. Jokes when they make sense. Length follows the moment.
 - **25 Dec, sounds:** soft and cute, close to the originals, no flutes; no sniffing and no eating sounds; sliders for music and effects.
+- **25 Dec, evening:** the story leads, caring is the cosy part; no seeds; the bakery is open 8:00 to 24:00; every quest and heart scene has something to do.
+- **26 Dec:** the love letter at the start of a new game, only then; a new game starts with nothing on; painted icons instead of weak emoji; cards, battles, Odin and Potty stay as they are; bath, brushing and cooking are the last thing that gets better, then the game is finished.
 
 ## A fresh director chat
 "Raising Lara. You are my director. Attach the repo maxsteelisjust-a11y/rasing-lara, pull, and read docs/director/BRIEF.md first. It tells you what else to read."

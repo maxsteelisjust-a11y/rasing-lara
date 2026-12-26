@@ -76,6 +76,11 @@ Decided: more hearts were not needed (they were full by day 18; what was missing
 Found: test_duel failed now and then because a tricky opponent slips one time in ten since P3; the test plays without the slip.
 Open (the rest of P5, in this order): 3 needs a third slower and never in scenes, one sweet ask · 4 variety in cooking, bath, brushing · 5 list of rewards, big and small · 6 done, checked up to day 40 · then tests at both sizes, old saves on day 12 and 25, three first days by taps, then C0b.
 
+## 2026-12-26 · Claude (director chat) · The road to finished
+Did: P9 (docs/CARE_GAMES.md) is planned and its pictures of Lara are staged; it is the last thing that gets better. Then C0b, the owner plays, the last check, the Android app: nothing new any more. The order on the board follows that; C0b is free again. The cards were measured (nothing is broken) and stay as they are.
+Tested: all quick tests and the content check on `main`, the play build holds the newest game with the love letter; the new blink looked at in slow motion.
+Art needed: the bathtub (the owner makes it).
+
 ## 2026-12-26 · Claude (director chat) · The play build is made again
 Did: the build check (`tools/test_play_build.mjs`) wanted silence after Play was tapped; Play on the love letter is the first tap, so it now listens before it. The download had stayed on the version before the letter. Game code unchanged. **After a change to how the game starts, look whether the play build on GitHub went through.**
 Tested: built and checked here offline: letter, room, sounds, save, reopening.
