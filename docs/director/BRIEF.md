@@ -13,20 +13,14 @@ You are the **director** of Raising Lara: you plan, write the prompts for Claude
 A cosy phone game that became **a story and parody game with casual pet care** (owner). Daddy raises Lara, a pink fluffy puppy; around her live characters from the owner's fandoms, true to their originals, who slowly become her friends (0 to 10 hearts). **It is a present for the player**, and personal: never published. Main phone: the player's **Blackview Wave 10** (360x820), second: the owner's Samsung S26 Ultra (412x880). The end is an Android app.
 **The owner's word (26 Dec): after the bath, brushing and cooking games the game is finished.** No new ideas, no new content. Only finish, test, mend.
 
-## Where we are (26 Dec 2026, 05:00, last game change 6ec172d)
+## Where we are (26 Dec 2026, 05:00, last game change dc58bd0)
 **In the game and on `main`:** everything up to P7: house, town, circus, park, friends' places, cards, fair battles, five training games, guidance, ten quest scenes, heart scenes with something to do, daily chapters, all new voices, painted icons, the love letter at the start of a new game, Lara's new blink.
 **Play build:** `https://github.com/maxsteelisjust-a11y/rasing-lara/releases/download/play-build/RaisingLara.html`, up to date with that. All quick tests pass.
-**Open:** P9 (three care games) and the long test C0b. A Code chat claimed C0b on 26 Dec, nothing of it is on git: treat it as not done.
+**Open:** P10 (docs/PLAYTEST_3.md) and the long test C0b.
 **Never seen on a real phone by anybody:** almost everything since 25 Dec midday. So C1 matters.
 
 ## The road to finished, with the prompts
-**1. P9: bath, brushing, cooking** (docs/CARE_GAMES.md, pictures in `assets/incoming/care_games/`). All pictures are there, the kitchen needs none: **the prompt below can go out.**
-
-**Send to Claude Code, new chat. Model: Opus, effort: High:**
-
-> Read CLAUDE.md and docs/TEAM.md, pull, read the newest entries in docs/LOG.md. Claim step P9 on docs/BOARD.md. The plan is docs/CARE_GAMES.md, the pictures and what they are for are in assets/incoming/care_games/README.md. Bath first (mend the blue blob in Towel dry at once), then brushing, then cooking; test and push each one before the next. Don't stop to ask: decide yourself, write each decision in the LOG and carry on. Odin, the lessons, the circus and the jobs stay as they are. No new lines for the friends. No old save may break. Run the checks that fit, test 360x820 first, then 412x880 (few screenshots, CLAUDE.md rule 8). Update Status, BOARD and LOG. End with a short summary in plain words, one picture of all three games, what was not tested, and Art needed.
-
-Check: play all three and one dish of each kind at 360, see Lara the whole time, look at times and stars, `test_memory`, the play build.
+**1. P9 is done** (26 Dec, 06:13; bath, brushing and pancakes seen by the director, the other dishes not). **P10** (docs/PLAYTEST_3.md: the Sit lesson was not clear to the owner) goes out together with C0b in one prompt, given to the owner on 26 Dec, 06:25. Check: a quick tap on Wait is no mistake, the hold is shown, `test_sound` passes.
 
 **2. C0b: the long test,** once, after P9.
 
@@ -34,7 +28,7 @@ Check: play all three and one dish of each kind at 360, see Lara the whole time,
 
 > Read CLAUDE.md and docs/TEAM.md, pull, read the newest entries in docs/LOG.md. Claim step C0b on docs/BOARD.md. Play two game weeks by taps with a new game and two with an old save (tools/play_weeks.mjs), run every test, and look at every new screen once at 360x820 and 412x880. Fix what is broken, blocked, said twice or said at the wrong moment. No new features, no new lines, cards and balancing stay as they are. Don't stop to ask: decide, write each decision in the LOG and carry on. Commit and push to main after every part, and see that the play build goes through. Update Status, BOARD and LOG. End with a short summary in plain words and what was not tested.
 
-**3. C1: the owner plays** on both phones, with a new game. They write down every "meh" moment; you find the causes, write docs/PLAYTEST_3.md and one prompt.
+**3. C1: the owner plays** on both phones, with a new game. They write down every "meh" moment; you find the causes, write docs/PLAYTEST_4.md and one prompt.
 
 **4. C2: last check.** Prompt from what C1 brought, plus:
 
