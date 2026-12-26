@@ -67,19 +67,19 @@ const KIND = {
   own: { ids: () => (bigScenes.spent() ? [] : [...questers('ready'), ...questers('active').filter(near)].filter(isClose).map(named)), go: (id) => ({ quest: quest(id).who }) },   // a 6-heart quest: its scene is the day's big one
   party: { ids: () => liveIds(GROUP_EVENTS).filter((id) => !groupEvents.of(id).count && groupEvents.ready(id)), go: (id) => ({ party: id }), of: (id) => ({ title: GROUP_EVENTS[id].name, icon: GROUP_EVENTS[id].icon }) },
   keep: { ids: () => (scents.today()?.thing ? [scents.today().thing] : []), go: () => ({ scent: true }), of: () => ({}) },
-  close: { ids: () => questers('new').filter(isClose).map(named), go: (id) => ({ friend: quest(id).who }) },
+  close: { ids: () => questers('new').filter(isClose).map(named), go: (id) => ({ friend: quest(id).who, ask: 'quest' }) },
   done: { ids: () => questers('ready').filter((id) => !isClose(id)).map(named), go: (id) => ({ quest: quest(id).who }) },
   quest: { ids: () => questers('active').filter((id) => !isClose(id) && near(id)).map(named), go: (id) => ({ quest: quest(id).who }) },
   again: { ids: () => liveIds(GROUP_EVENTS).filter((id) => groupEvents.of(id).count && groupEvents.ready(id)), go: (id) => ({ party: id }), of: (id) => ({ title: GROUP_EVENTS[id].name, icon: GROUP_EVENTS[id].icon }) },
-  ask: { ids: () => questers('new').filter((id) => !isClose(id)).map(named), go: (id) => ({ friend: quest(id).who }) },
-  talk: { ids: () => known().filter((who) => friends.of(who).talkDay !== state.clock.day && talks.next(who)).map((who) => `${who}/${talks.next(who)}`), go: (id) => ({ friend: id.split('/')[0] }), of: (id) => ({ who: VISITORS[id.split('/')[0]].name, place: whereabouts.brief(id.split('/')[0]) }) },
+  ask: { ids: () => questers('new').filter((id) => !isClose(id)).map(named), go: (id) => ({ friend: quest(id).who, ask: 'quest' }) },
+  talk: { ids: () => known().filter((who) => friends.of(who).talkDay !== state.clock.day && talks.next(who)).map((who) => `${who}/${talks.next(who)}`), go: (id) => ({ friend: id.split('/')[0], ask: 'chat' }), of: (id) => ({ who: VISITORS[id.split('/')[0]].name, place: whereabouts.brief(id.split('/')[0]) }) },
   puppet: { ids: () => (puppetShows.today() && puppetShows.from() < 1440 ? ['today'] : []), go: () => ({ puppets: true }), of: () => ({}) },
   newcup: { ids: () => (cardCup.waiting() && !state.cardCup.day ? ['first'] : []), go: () => ({ cardCup: true }), of: () => ({}) },
   cardcup: { ids: () => (cardCup.waiting() && state.cardCup.day && !cardCup.tried() ? ['today'] : []), go: () => ({ cardCup: true }), of: () => ({}) },
   act: { ids: () => acts.ids().filter((id) => !acts.lock(id) && !acts.away(id) && acts.of(id).day !== state.clock.day), go: () => ({ to: 'circus_stage', at: 'dock:acts' }), of: (id) => ({ who: VISITORS[ACTS[id].who].name, title: ACTS[id].name }) },
   cup: { ids: () => cups.skills().flatMap((s) => { const c = Object.keys(CUPS).find((x) => !cups.won(s, x)); return c && skills.level(s) > 0 && !cups.lock(s, c) ? [`${s}/${c}`] : []; }), go: (id) => ({ cup: id.split('/')[0] }), of: (id) => ({ title: CUPS[id.split('/')[1]].name, place: SKILLS[id.split('/')[0]].short }) },
   battle: { ids: () => battles.ids().filter((x) => !battles.blocked(x) && battles.of(x).winDay !== state.clock.day && battles.steps(x).some((s) => !s.beaten)), go: () => ({ open: 'battle' }), of: (id) => ({ who: VISITORS[id].name }) },
-  walk: { ids: () => known().filter((who) => friends.of(who).talkDay !== state.clock.day && whereabouts.talk(who)), go: (who) => ({ friend: who }), of: (who) => ({ who: VISITORS[who].name, place: whereabouts.brief(who) }) },
+  walk: { ids: () => known().filter((who) => friends.of(who).talkDay !== state.clock.day && whereabouts.talk(who)), go: (who) => ({ friend: who, ask: 'chat' }), of: (who) => ({ who: VISITORS[who].name, place: whereabouts.brief(who) }) },
 };
 const wordsOf = (kind, id) => (KIND[kind].of ? KIND[kind].of(id) : (({ who, q }) => ({ who: VISITORS[who].name, title: q.title, hint: q.hint }))(quest(id)));
 const ASKED = ['own', 'close', 'done', 'quest', 'ask'];   // of these the friend goes first whose last finished quest is the longest ago

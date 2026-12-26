@@ -18,6 +18,7 @@ import { friendsPage } from './friendsPage.js';
 import { CARE_DAYS } from '../data/careDays.js';
 import { careDays } from '../systems/careDays.js';
 import { openPicks, pickNotice } from './cardPick.js';
+import { pic } from './icon.js';
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -50,7 +51,7 @@ function profilePage(el) {
       <p>${asleep ? 'Sleeping 💤' : info.label} · mood ${Math.round(needs.mood())}%</p>
       <p class="chips">${needs.conditions().map((c) => `<em>${c.icon} ${c.label}</em>`).join('')}</p>${habitLine()}</div></div>
     ${pickNotice()}
-    <h3>🧭 ${NEXT.title}</h3>
+    <h3>${pic({ icon: '🧭', pic: 'ui/icon_guide' }, 'ic')} ${NEXT.title}</h3>
     <ul class="notes next">${nextSteps().map((s) => `<li><span>${s.icon}</span><p>${s.text}${s.when ? `<small>🕐 ${s.when}</small>` : ''}</p>${goButton(s.go)}</li>`).join('') || `<li><span>🌸</span><p>${NEXT.calm}</p></li>`}</ul>
     ${careHtml()}
     <h3>How she feels</h3>

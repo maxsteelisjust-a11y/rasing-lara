@@ -38,10 +38,10 @@ export const ZONE_DOCKS = {
   circus: [
     { img: 'ui/icon_cups', label: 'Cups',     act: 'circusCups' },
     { img: 'ui/icon_visitors', label: 'Friends', act: 'visitors' },
-    { icon: '🤹', label: 'Acts',  act: 'acts' },
+    { img: 'ui/icon_acts', label: 'Acts',  act: 'acts' },
   ],
   town: [
-    { icon: '🛍️', label: 'Shops', act: 'shops' },
+    { img: 'ui/icon_shops', label: 'Shops', act: 'shops' },
     { img: 'items/bake_bun', label: 'Jobs', act: 'jobs' },
     { img: 'ui/icon_visitors', label: 'Friends', act: 'visitors' },
   ],

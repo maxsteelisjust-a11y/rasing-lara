@@ -4,6 +4,7 @@
 import { state } from '../core/state.js';
 import { bus } from '../core/bus.js';
 import { url } from '../core/assets.js';
+import { pic } from './icon.js';
 import { scenes } from '../core/scenes.js';
 import { ROOMS, HOUSE, OUTSIDE } from '../data/rooms.js';
 import { meetings } from '../systems/meetings.js';
@@ -54,20 +55,20 @@ export function openMap() {
     id: 'map', title: '🗺️ Where to?', compact: true,
     build(body, close) {
       const card = (id) => { const r = ROOMS[id]; const here = id === state.place, later = !here && !places.open(id);
-        return `<button class="item room${here ? ' on' : ''}${later ? ' soon' : ''}" data-go="${id}">${later ? '' : faces(id)}<span class="big">${r.icon || '🏠'}</span><small>${r.name}</small><i>${here ? '📍 You are here' : later ? 'Later' : 'Go'}</i></button>`; };
+        return `<button class="item room${here ? ' on' : ''}${later ? ' soon' : ''}" data-go="${id}">${later ? '' : faces(id)}${pic(r)}<small>${r.name}</small><i>${here ? '📍 You are here' : later ? 'Later' : 'Go'}</i></button>`; };
       const jobs = Object.keys(jobHours.all()).map((id) => { const r = ROOMS[id], here = id === state.place, shut = !here && !places.open(id);   // her work in town, with the hours
-        return `<button class="item room${here ? ' on' : ''}${shut ? ' soon' : ''}" data-go="${id}"><span class="big">${r.icon}</span><small>${r.name}</small><i>${here ? '📍 You are here' : jobHours.brief(id)}</i></button>`; });
+        return `<button class="item room${here ? ' on' : ''}${shut ? ' soon' : ''}" data-go="${id}">${pic(r)}<small>${r.name}</small><i>${here ? '📍 You are here' : jobHours.brief(id)}</i></button>`; });
       const homes = meetings.homes();
       const shut = (h) => !h.zone || !places.open(h.zone);   // not built yet, or not earned yet (data/zones.js `opens`)
       const pin = (h) => {   // who is in, or when somebody is back
         const zones = [h.zone, ...(h.also || [])], who = shut(h) ? '' : faces(...zones), back = !who && !shut(h) && zones.map((z) => whereabouts.note(z)?.back).filter(Boolean)[0];
-        return `<button class="item room${shut(h) ? ' soon' : ''}" data-home="${h.id}">${who}<span class="big">${h.icon}</span><small>${h.name}</small><i>${shut(h) ? 'Later' : back || 'Go'}</i></button>`;
+        return `<button class="item room${shut(h) ? ' soon' : ''}" data-home="${h.id}">${who}${pic(h)}<small>${h.name}</small><i>${shut(h) ? 'Later' : back || 'Go'}</i></button>`;
       };
       body.innerHTML = `${help.first('map') ? '<p class="hint">Walk Lara to a door or the edge of a room, or jump straight there.</p>' : ''}
-        <div class="grid rooms">${HOUSE.map(card).join('')}
+        <div class="grid rooms places">${HOUSE.map(card).join('')}
         ${OUTSIDE.map(card).join('')}</div>
-        ${jobs.length ? `<h3>Lara’s jobs</h3><div class="grid rooms">${jobs.join('')}</div>` : ''}
-        ${homes.length ? `<h3>Friends’ places</h3><div class="grid rooms">${homes.map(pin).join('')}</div>` : ''}`;
+        ${jobs.length ? `<h3>Lara’s jobs</h3><div class="grid rooms places">${jobs.join('')}</div>` : ''}
+        ${homes.length ? `<h3>Friends’ places</h3><div class="grid rooms places">${homes.map(pin).join('')}</div>` : ''}`;
       body.addEventListener('click', (e) => {
         const b = e.target.closest('button.item'); if (!b) return;
         if (b.dataset.home) {

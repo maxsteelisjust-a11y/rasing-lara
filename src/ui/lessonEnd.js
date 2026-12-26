@@ -4,6 +4,7 @@ import { NEEDS } from '../data/needs.js';
 import { bus } from '../core/bus.js';
 import { skills } from '../systems/skills.js';
 import { card } from './ask.js';
+import { pic } from './icon.js';
 
 const FILL_MS = 520;      // one way of the bar
 const gains = Object.entries(TRAIN.gain).filter(([, v]) => v > 0).map(([k, v]) => `+${v} ${NEEDS[k].label}`).join(' · ');
@@ -15,7 +16,7 @@ export async function lessonEnd(id, stars, was) {
   const share = (level, xp) => (skills.atCap(id) && level === now.level ? 1 : xp / XP.need[level]);
   const note = skills.atCap(id) ? `Top of this tier: ${skills.capText(id)}` : `${now.xp} of ${skills.need(id)} XP to ${def.short} ${now.level + 1}`;
   const pick = await card({
-    look: 'lesson', title: `${def.icon} ${def.name}`,
+    look: 'lesson', icon: pic(def, 'ic'), title: def.name,
     html: `<div class="stars">${[1, 2, 3].map((n) => `<i class="${n <= stars ? 'on' : ''}" style="animation-delay:${n * 110}ms">★</i>`).join('')}</div>
       <div class="xp"><b>${def.short} ${was.level}</b><i><u style="width:${share(was.level, was.xp) * 100}%"></u></i><small>${top ? 'full' : `+${XP.base + XP.stars[stars]} XP`}</small></div>
       <p class="up" ${ups ? '' : 'hidden'}>🎉 ${def.short} ${now.level}!</p>

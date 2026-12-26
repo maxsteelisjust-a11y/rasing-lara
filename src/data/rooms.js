@@ -36,7 +36,7 @@ export const HOUSE = ['bedroom', 'lounge', 'kitchen', 'bathroom'];
 
 const HOUSE_ROOMS = {
   bedroom: {
-    name: 'Bedroom', icon: '🛏️',
+    name: 'Bedroom', icon: '🛏️', pic: 'ui/place_bedroom',
     day: 'rooms/bedroom_day',
     night: 'rooms/bedroom_night',
     light: 0xfff0f5,
@@ -80,7 +80,7 @@ const HOUSE_ROOMS = {
   // picture (`painted`); the tree, rug and Friends' corners are separate. No toy basket here: what she plays with comes out from under the sofa (`toys`). The floor starts in front of the hearth and the sofa; whoever sits up on the sofa keeps the
   // size of someone right in front of it (`depth.top`). Open archways at both sides: left to the bedroom, right to the kitchen.
   lounge: {
-    name: 'Lounge', icon: '🛋️',
+    name: 'Lounge', icon: '🛋️', pic: 'ui/place_lounge',
     day: 'rooms/lounge_day',
     night: 'rooms/lounge_night',
     wider: 0.15,   // like the other rooms: the whole width is on screen, so a friend's present in a corner is never cut off when Lara walks to one side
@@ -125,7 +125,7 @@ const HOUSE_ROOMS = {
   // Kitchen: one fitted wall. The fridge, sink, stove, table and cushion are part of the picture (`painted`); the mat, her bowls and the Friends' corner are separate. The whole width is on
   // screen (`wider`), because the fridge and the stove reach the picture's edges. The exit signs hang over the open floor, below the painted pieces.
   kitchen: {
-    name: 'Kitchen', icon: '🍳',
+    name: 'Kitchen', icon: '🍳', pic: 'ui/place_kitchen',
     day: 'rooms/kitchen_day',
     night: 'rooms/kitchen_night',
     light: 0xfff6ea,
@@ -162,7 +162,7 @@ const HOUSE_ROOMS = {
 
   // Bathroom: the tub and the toilet are part of the picture (`painted`). The floor starts in front of both and ends before the painted towels and basket in the front corners.
   bathroom: {
-    name: 'Bathroom', icon: '🛁',
+    name: 'Bathroom', icon: '🛁', pic: 'ui/place_bathroom',
     day: 'rooms/bathroom_day',
     night: 'rooms/bathroom_night',
     light: 0xf6f2ff,

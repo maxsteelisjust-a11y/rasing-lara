@@ -3,6 +3,7 @@
 #guide.away{opacity:0;visibility:hidden;pointer-events:none}
 #guide.low{top:calc(106px + env(safe-area-inset-top))}
 #guide .fab{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;font-size:23px;line-height:40px}
+#guide .fab .ic{display:block;width:34px;height:34px;margin:3px auto}
 #guide .fab:active{transform:scale(.9)}
 #guide .line{display:none;align-items:center;gap:7px;min-width:0;padding-left:11px}
 #guide.open .line{display:flex;animation:pop .3s cubic-bezier(.3,1.6,.5,1)}

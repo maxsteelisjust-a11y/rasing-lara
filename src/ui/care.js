@@ -15,6 +15,7 @@ import { help } from '../systems/help.js';
 import { openSheet } from './sheet.js';
 import { toast } from './toast.js';
 import { toKitchen } from './bowls.js';
+import { pic } from './icon.js';
 
 /** What every line of the Care menu does (data/careMenu.js); the needs card uses the same. */
 const GO = {
@@ -54,7 +55,7 @@ export function openCare() {
     build(body, close) {
       body.innerHTML = `${help.first('care') ? '<p class="hint">Bowls fill her halfway · meals, drinks and baths fill her right up.</p>' : ''}
         <div class="grid rooms">${Object.entries(CARE_MENU).map(([id, it]) => `<button class="item room" data-care="${id}">
-          <span class="big">${it.icon}</span><small>${it.label}</small>
+          ${pic(it)}<small>${it.label}</small>
           <i>${NEEDS[it.need].icon} ${Math.round(state.lara.needs[it.need])}%</i></button>`).join('')}</div>`;
       body.querySelector('.grid').addEventListener('click', (e) => {
         const b = e.target.closest('button[data-care]'); if (!b) return;

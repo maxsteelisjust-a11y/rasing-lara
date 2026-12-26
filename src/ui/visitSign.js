@@ -16,6 +16,7 @@ import { ECONOMY } from '../data/economy.js';
 import { taken } from '../scenes/roomVisit.js';
 import { addNote } from './notes.js';
 import { news } from './toast.js';
+import { pic } from './icon.js';
 
 const CHECK_MS = 3000;
 const SETTLE_MS = 6000;       // a room has to be up this long: never while moving between rooms
@@ -92,7 +93,7 @@ function showSign() {
   const who = VISITORS[v.who], room = ROOMS[v.room];
   sign = document.createElement('button');
   sign.id = 'visitSign';
-  sign.innerHTML = `<img src="${url(who.head ? `${who.head}_happy` : who.portrait)}" alt=""><span>${room.icon} ${T.sign(who.name, room.name)}</span>`;
+  sign.innerHTML = `<img src="${url(who.head ? `${who.head}_happy` : who.portrait)}" alt=""><span>${pic(room, 'ic')} ${T.sign(who.name, room.name)}</span>`;
   sign.onclick = () => { if (visitNow()) scenes.go(visitNow().room); };
   document.getElementById('app').append(sign);
 }

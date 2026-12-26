@@ -11,6 +11,7 @@ import { potty } from '../systems/potty.js';
 import { goButton } from './goButton.js';
 import { paw } from './guidePaw.js';
 import { screenBusy } from './toast.js';
+import { pic } from './icon.js';
 
 const told = new Set();       // hints that have opened it since the game started
 let el = null, top = null, openTill = 0, touched = 0, idle = false, thought = 0, since = 0;
@@ -53,7 +54,7 @@ export function initGuide() {
   el = document.createElement('div');
   el.id = 'guide';
   el.className = 'away';
-  el.innerHTML = `<div class="line"></div><button class="fab" aria-label="${T.open}">🧭</button>`;
+  el.innerHTML = `<div class="line"></div><button class="fab" aria-label="${T.open}">${pic({ icon: '🧭', pic: 'ui/icon_guide' }, 'ic')}</button>`;
   document.getElementById('app').append(el);
   el.querySelector('.fab').addEventListener('click', () => { if (openTill) close(); else open(GUIDE.tapMs); });
   el.querySelector('.line').addEventListener('click', (e) => { if (e.target.closest('.way')) close(); });

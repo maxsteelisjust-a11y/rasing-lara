@@ -47,7 +47,7 @@ if (wanted('ways')) {
   const { g, bot } = await start();
   await finishedSave(g, { day: 21, minutes: 12 * 60 });
   await g.ev(async () => {   // a trail, a cup of cards, a quest of every kind of need
-    const { state } = window.__lara; state.duels.lesson = true; state.stats.digs = 3; state.guide = { first: false, fed: true, lead: {} }; state.cross.day = 21; state.settings.guide = false; state.circus.story.n = 4;
+    const { state } = window.__lara; state.duels.lesson = true; state.stats.digs = 3; state.guide = { first: false, fed: true, lead: {} }; state.cross.day = state.stories.day = 21; state.settings.guide = false; state.circus.story.n = 4;
     for (const f of Object.values(state.friends)) f.scenes = [2, 4, 6, 8, 10];
     for (const p of ['stories', 'big']) if (state.bigScenes?.[p]) state.bigScenes[p] = {};
   });
@@ -55,7 +55,7 @@ if (wanted('ways')) {
   const friends = await g.ev(async () => Object.keys((await import('/src/data/visitors.js')).VISITORS));
   const list = [['jump', { train: 'jump' }], ['pet', { care: 'pet' }], ['food', { care: 'food' }], ['drink', { care: 'drink' }], ['bath', { care: 'clean' }], ['toys', { care: 'play' }], ['bed', { nap: true }], ['bakery', { shift: 'bakery' }], ['noodles', { shift: 'noodle_bar' }],
     ['bow', { shop: 'bow' }], ['curio', { shop: 'curio' }], ['cup', { cup: 'manners' }], ['circus cup', { cup: 'circus' }], ['ticket', { ticket: true }], ['crack', { crack: true }], ['scent', { scent: true }], ['cookie', { buy: 'biscuit' }], ['puppets', { puppets: true }], ['cards', { cardCup: true }],
-    ['reel', { to: 'glitch_studio', at: 'dock:reel' }], ['battle', { open: 'battle' }], ['binder', { open: 'cards' }], ['movie', { party: 'movie' }], ...friends.map((id) => [id, { friend: id }])];
+    ['reel', { to: 'glitch_studio', at: 'dock:reel' }], ['battle', { open: 'battle' }], ['binder', { open: 'cards' }], ['movie', { party: 'movie' }], ['chat', { friend: 'gojo', ask: 'chat' }], ...friends.map((id) => [id, { friend: id }])];
   const how = {};
   for (const [name, way] of list) {
     const to = await g.ev(async (w) => (await import('/src/systems/wayTo.js')).wayTo(w), way);
@@ -73,6 +73,7 @@ if (wanted('ways')) {
         const t = (await now(g)).glow;
         if (t) {
           await g.page.mouse.click(...t);
+          if (way.friend) for (let i = 0; i < 60 && !await g.ev(() => !!document.querySelector('.choices button')); i++) { await bot.tap('.dialogue:not(.out) .bubble'); await g.sleep(150); }   // hello first
           const in2 = await until(g, (x) => x.pick, 12000);
           assert.ok(in2.pick, `${name}: nothing lit in the page (${JSON.stringify(in2)})`);
           assert.ok(in2.pick[1] < height && in2.pick[0] > 0, name);

@@ -16,8 +16,8 @@ const app = () => document.getElementById('app');
 const now = () => performance.now();
 const rect = (node) => { const b = node.getBoundingClientRect(), a = app().getBoundingClientRect(); return b.width ? { x0: b.left - a.left, x1: b.right - a.left, y0: b.top - a.top, y1: b.bottom - a.top } : null; };
 
-/** The button inside an open page or in the ring round Lara, or null. With several in `pick` (a tab, then a button on it) the first that is there. */
-const button = (pick) => [pick || []].flat().reduce((hit, one) => hit || [...document.querySelectorAll(`:is(.sheet.open, #ring) ${one}`)].find((b) => !b.disabled && b.getClientRects().length), null) || null;
+/** The button inside an open page, a talk or the ring round Lara, or null. With several in `pick` (a tab, then a button on it) the first that is there. */
+const button = (pick) => [pick || []].flat().reduce((hit, one) => hit || [...document.querySelectorAll(`:is(.sheet.open, #ring, .dialogue:not(.out)) ${one}`)].find((b) => !b.disabled && !b.classList.contains('off') && b.getClientRects().length), null) || null;
 
 /** The thing on the screen right now, as a box in px, or null. */
 function spot({ way, stay }) {

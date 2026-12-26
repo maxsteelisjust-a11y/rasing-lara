@@ -57,12 +57,12 @@ import { CLOSE_SCENES } from './closeScenes.js';
 import { SCENES } from './questTwists.js';
 
 export const HOMES = {
-  gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', zone: 'gojo_academy', spot: [390, 1130] },
-  prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', zone: 'mahito_burrow', spot: [380, 1080] },   // its door is in the park; opens at 4 hearts (data/zonesFriends.js)
-  lara_live:      { name: 'Lara Live studio', icon: '📺', zone: 'lara_live', spot: [420, 1130] },
-  glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', zone: 'glitch_studio', spot: [330, 1130] },
-  grinch_cave:    { name: 'Grinch’s mountain', icon: '🏔️', zone: 'grinch_ledge', also: ['grinch_den'], spot: [360, 1050] },   // opens when "One guest" is asked for (data/zones.js)
-  moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', zone: 'circus_gate', also: ['circus_stage'], spot: [360, 900] },   // opens with Pierrot's 2nd heart (data/zones.js `opens`)
+  gojo_academy:   { name: 'Gojo’s academy', icon: '🏯', pic: 'ui/place_academy', zone: 'gojo_academy', spot: [390, 1130] },
+  prank_burrow:   { name: 'Prank Burrow',   icon: '🕳️', pic: 'ui/place_burrow', zone: 'mahito_burrow', spot: [380, 1080] },   // its door is in the park; opens at 4 hearts (data/zonesFriends.js)
+  lara_live:      { name: 'Lara Live studio', icon: '📺', pic: 'ui/place_studio', zone: 'lara_live', spot: [420, 1130] },
+  glitch_studio:  { name: 'SMG4’s Edit Bay', icon: '🎬', pic: 'ui/place_editbay', zone: 'glitch_studio', spot: [330, 1130] },
+  grinch_cave:    { name: 'Grinch’s mountain', icon: '🏔️', pic: 'ui/place_mountain', zone: 'grinch_ledge', also: ['grinch_den'], spot: [360, 1050] },   // opens when "One guest" is asked for (data/zones.js)
+  moonlit_circus: { name: 'Moonlit Circus', icon: '🎪', pic: 'ui/place_circus', zone: 'circus_gate', also: ['circus_stage'], spot: [360, 900] },   // opens with Pierrot's 2nd heart (data/zones.js `opens`)
 };
 
 export const ACTORS = {

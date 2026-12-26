@@ -5,12 +5,12 @@ import { bus } from '../core/bus.js';
 let open = null;
 
 /** Show a card. buttons: [{ id, label, hot, danger, wide: a row of its own }]; onTap(id, el) may return true to keep it open; look = a class of its own (a tap beside such a card does nothing), shown(el) = it is up. Resolves with the last button's id (null = closed). */
-export function card({ title, text = '', html = '', buttons, onTap = null, look = '', shown = null }) {
+export function card({ icon = '', title, text = '', html = '', buttons, onTap = null, look = '', shown = null }) {
   open?.(null);
   return new Promise((done) => {
     const el = document.createElement('div');
     el.className = `ask-card ${look}`;
-    el.innerHTML = `<section role="dialog" aria-label="${title}"><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}${html}<div class="btns">${buttons.map((b) => `<button data-id="${b.id}"${b.id === 'no' ? ' data-back' : ''} class="${b.danger ? 'danger' : b.hot ? 'hot' : ''}${b.wide ? ' wide' : ''}">${b.label}</button>`).join('')}</div></section>`;
+    el.innerHTML = `<section role="dialog" aria-label="${title}"><h2>${icon}${title}</h2>${text ? `<p>${text}</p>` : ''}${html}<div class="btns">${buttons.map((b) => `<button data-id="${b.id}"${b.id === 'no' ? ' data-back' : ''} class="${b.danger ? 'danger' : b.hot ? 'hot' : ''}${b.wide ? ' wide' : ''}">${b.label}</button>`).join('')}</div></section>`;
     const close = (id) => {
       if (open !== close) return;
       open = null;

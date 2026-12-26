@@ -22,8 +22,8 @@ export const HOLD_WITH = {
         if (a) { a.x = ax - push * 34; a.setAngle(-push * 7); }
         if (!down) { L.x = x0; return; }
         L.x = x0 + (k > 0.4 ? Math.sin(t * 1.7) * 1.6 * k : 0);
-        const peek = k > 0.55 && Math.sin(t / 9) > 0.55;
-        if (peek !== (L.pose === 'look')) { L.face(x - L.x); ms.plan([{ pose: peek ? 'look' : 'idle', ms: 1e9 }]); }
+        const want = k > 0.62 || (k > 0.3 && Math.sin(t / 9) > 0.2) ? 'hold_back' : 'idle';   // a glance now and then, and in the end she can't look away
+        if (want !== L.pose) { L.face(x - L.x); ms.plan([{ pose: want, ms: 1e9 }]); }
       },
       off() { L.x = x0; if (a) { a.x = ax; a.setAngle(0); } },
     };

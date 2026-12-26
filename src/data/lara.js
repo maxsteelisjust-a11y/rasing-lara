@@ -16,6 +16,7 @@ import { CHIN } from './laraChin.js';
 
 export const POSES = {
   idle:        { img: 'lara/idle', h: 270, faces: 'front', bib: [0.609, 0.657, 0.33, 0, 1], hat: [0.585, 0.315, 0.46, -6], mouth: [0.50, 0.43] },
+  hold_back:   { img: 'lara/hold_back', h: 270, faces: 'front', bib: [0.615, 0.627, 0.31, -4, 1], hat: [0.615, 0.24, 0.46, -11] },   // only for Vox's biscuit (data/questTwists.js): it lies on the right of the picture
   happy:       { img: 'lara/happy', h: 262, faces: 'front', bib: [0.564, 0.633, 0.308, 0, 1], hat: [0.53, 0.335, 0.46, -8], mouth: [0.52, 0.45] },
   celebrate:   { img: 'lara/celebrate', h: 300, faces: 'front', bib: [0.617, 0.536, 0.323, -12, 0.944], hat: [0.52, 0.205, 0.46, -18],
                  front: [[[20,44],[24,37],[32,36],[39,42],[47,51],[48.5,58],[44,62],[36,58],[28,53],[22,50]],[[77,43],[80,30],[88,27],[99,31],[99,40],[90,50],[84,52]]] },

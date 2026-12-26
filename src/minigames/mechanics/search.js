@@ -10,7 +10,8 @@ import { searchPlan, searchScore, nose, steps, oneOf } from '../lessons/plans.js
 
 const S = LESSONS.search;
 const TOP = 0.19, SIDE = 20, GAP = 12;                                // the lawn: from this share of the window down; px at its edges and between two patches
-const HEAT = { cold: { sign: '❄️', colour: 0x6cb8f5, word: 'Cold' }, warm: { sign: '☀️', colour: 0xffd24a, word: 'Warm' }, hot: { sign: '🔥', colour: 0xff6f5a, word: 'Hot!' } };
+const HEAT = { cold: { sign: '❄️', colour: 0x6cb8f5, word: 'Cold', ink: '#1f62ad' }, warm: { sign: '☀️', colour: 0xffd24a, word: 'Warm', ink: '#8f5200' }, hot: { sign: '🔥', colour: 0xff6f5a, word: 'Hot!', ink: '#c0261a' } };
+const INK = '#4b1d43', plain = (t) => t.setStroke('#ffffff', 0).setShadow(0, 0, '#ffffff', 0);      // dark words on the light panel
 const NOSE = { cold: { pose: 'tilt', ms: 0 }, warm: { pose: 'sniff', ms: 170 }, hot: { pose: 'bow', ms: 75 } };     // how she stands over a hole and how quickly she sniffs
 const TROT = 0.95, DIG = 150;                                     // px a ms; ms for one scratch
 
@@ -48,18 +49,18 @@ export class Search {
     const sc = this.mg.scene, r = this.mg.window, top = r.y + r.h + 64, W = sc.scale.width, parts = this.bits = [], put = (o, d = 21) => { parts.push(o.setDepth(d)); return o; };
     const box = put(sc.add.graphics(), 20.9), h = Math.min(250, sc.scale.height - top - 24);
     box.fillStyle(0xfff7fb, 0.95).fillRoundedRect(24, top, W - 48, h, 40).lineStyle(5, 0xe6c8ff, 1).strokeRoundedRect(24, top, W - 48, h, 40);
-    this.lamps = Object.entries(HEAT).map(([id, d], i) => ({ id, d, x: 130 + i * 112, y: top + h * 0.36, g: put(sc.add.graphics()), t: put(popText(sc, 130 + i * 112, top + h * 0.36, d.sign, 46, '#ffffff').setStroke('#ffffff', 0), 21.1), word: put(popText(sc, 130 + i * 112, top + h * 0.76, d.word, 26, '#ffffff'), 21.1) }));
+    this.lamps = Object.entries(HEAT).map(([id, d], i) => ({ id, d, x: 130 + i * 112, y: top + h * 0.36, g: put(sc.add.graphics()), t: put(popText(sc, 130 + i * 112, top + h * 0.36, d.sign, 46, '#ffffff').setStroke('#ffffff', 0), 21.1), word: put(plain(popText(sc, 130 + i * 112, top + h * 0.77, d.word, 32, INK)), 21.1) }));
     this.slots = Array.from({ length: S.bones }, (_, i) => put(sc.add.image(W - 226 + i * 78, top + h * 0.34, 'items/bone')).setScale(74 / 198).setTint(0xcbb7d6).setAlpha(0.45));
-    this.digsText = put(popText(sc, W - 148, top + h * 0.76, '', 34, '#ffe9a3'));
+    this.digsText = put(plain(popText(sc, W - 148, top + h * 0.77, '', 36, INK)));
     this.show();
   }
   show() {
     for (const l of this.lamps) {
       const on = this.heat === l.id;
       l.g.clear().fillStyle(on ? l.d.colour : 0xf0e6f6, 1).fillCircle(l.x, l.y, on ? 46 : 38).lineStyle(on ? 7 : 4, on ? LOOK.edge : 0xd9b8e8, 1).strokeCircle(l.x, l.y, on ? 46 : 38);
-      l.t.setAlpha(on ? 1 : 0.4).setScale(on ? 1.12 : 0.85); l.word.setAlpha(on ? 1 : 0.35);
+      l.t.setAlpha(on ? 1 : 0.4).setScale(on ? 1.12 : 0.85); l.word.setColor(on ? l.d.ink : INK).setScale(on ? 1.15 : 1);
     }
-    this.digsText.setText(this.left === 1 ? '1 dig left' : `${Math.max(0, this.left)} digs left`).setColor(this.left <= 2 ? '#ff9d8a' : '#ffe9a3');
+    this.digsText.setText(this.left === 1 ? '1 dig left' : `${Math.max(0, this.left)} digs left`).setColor(this.left <= 2 ? '#c0261a' : INK);
   }
 
   // ---- his finger -------------------------------------------------------------------------

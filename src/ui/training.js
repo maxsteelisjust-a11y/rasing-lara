@@ -10,6 +10,7 @@ import { help } from '../systems/help.js';
 import { startMinigame, fetchMinigame } from '../minigames/engine.js';
 import { lessonEnd } from './lessonEnd.js';
 import { openSheet } from './sheet.js';
+import { pic } from './icon.js';
 import { toast, news } from './toast.js';
 
 const PARK = 'park';
@@ -31,7 +32,7 @@ export function skillRows() {
   return `<div class="bars">${Object.entries(SKILLS).map(([id, d]) => {
     const lv = skills.level(id), fill = filled(id);
     const note = lv ? `Lv ${lv}` : 'new';
-    return `<div class="bar-row"><span>${d.icon}</span><b>${d.short}</b><i><u style="width:${fill}%;background:#d9a5e8"></u></i><small>${note}</small></div>`;
+    return `<div class="bar-row">${pic(d, 'ic')}<b>${d.short}</b><i><u style="width:${fill}%;background:#d9a5e8"></u></i><small>${note}</small></div>`;
   }).join('')}</div>`;
 }
 
@@ -43,7 +44,7 @@ export function openTraining() {
       const waits = Object.keys(SKILLS).filter((id) => skills.atCap(id) && !skills.top(id)), sign = (id) => (SKILLS[id].trails ? '👃' : '🏆');
       body.innerHTML = `${waits.length ? `<p class="hint">To go on: ${[...new Set(waits.map((id) => skills.capText(id)))].join(' · ')}</p>` : ''}<div class="grid rooms lessons">${Object.entries(SKILLS).map(([id, d]) => {
         const lv = skills.level(id);
-        return `<button class="item room" data-skill="${id}"><span class="big">${d.icon}</span><small>${d.name}</small>
+        return `<button class="item room" data-skill="${id}">${pic(d)}<small>${d.name}</small>
           <span class="bar"><u style="width:${filled(id)}%"></u></span><i>${lv ? `Level ${lv}` : 'New!'}${waits.includes(id) ? ` ${sign(id)}` : ''}</i></button>`;
       }).join('')}</div>`;
       body.querySelector('.grid').addEventListener('click', (e) => {

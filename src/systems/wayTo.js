@@ -42,22 +42,23 @@ const askedBy = (quest) => Object.keys(VISITORS).find((who) => VISITORS[who].que
 const WAYS = {
   /** A lesson: the ring in the park, then the lesson in the list. */
   train: (skill) => ({ to: 'park', at: 'ring', alt: 'dock:train', pick: `[data-skill="${skill}"]` }),
-  /** A friend, wherever they are; `in` = only there (their quest ends in a scene in that place). */
-  friend(who, { in: place }) {
+  /** A friend, wherever they are; `in` = only there (their quest ends in a scene in that place), `ask` = the answer that lights up in the talk: 'chat' | 'quest' | 'trick' | 'battle'. */
+  friend(who, { in: place, ask }) {
     const v = VISITORS[who];
     if (!state.friends[who]?.met) { const id = Object.keys(MEETINGS).find((m) => MEETINGS[m].who === who || MEETINGS[m].also === who); return id ? this.meet(id) : null; }
     const at = whereabouts.at(who);
-    if (at?.visit && !place) return { to: at.zone, at: `friend:${who}` };
+    const pick = ask ? { pick: `.choices [data-id="${ask}"]` } : {};
+    if (at?.visit && !place) return { to: at.zone, at: `friend:${who}`, ...pick };
     const next = place ? whereabouts.next(who, place) : whereabouts.talk(who);
-    return next && { to: next.zone || place, at: `friend:${who}`, from: next.from, who: v.name };
+    return next && { to: next.zone || place, at: `friend:${who}`, from: next.from, who: v.name, ...pick };
   },
   /** A first meeting: its "!", or the TV it waits in. */
   meet(id) { const t = MEETINGS[id].trigger; return { to: t.zone, at: t.prop || `mark:${id}` }; },
   /** Whatever this friend's quest asks for next. */
   quest(who) {
     const q = friends.quest(who), st = friends.questState(who), n = q?.need;
-    if (!q || st === 'new' || friends.done(who)) return this.friend(who, {});
-    if (st === 'ready') return !q.found ? this.friend(who, {}) : this.ending(who) || { to: friends.sceneAt(who) };
+    if (!q || st === 'new' || friends.done(who)) return this.friend(who, q ? { ask: 'quest' } : {});
+    if (st === 'ready') return !q.found ? this.friend(who, { ask: 'quest' }) : this.ending(who) || { to: friends.sceneAt(who) };
     if (n.skill) return this.train(n.skill);
     if (n.give) return this.buy(n.give);
     if (n.dig) return this.crack();

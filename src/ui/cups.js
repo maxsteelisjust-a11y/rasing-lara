@@ -15,6 +15,7 @@ import { help } from '../systems/help.js';
 import { openSheet } from './sheet.js';
 import { openCupShow } from './cupShow.js';
 import { toast } from './toast.js';
+import { pic } from './icon.js';
 
 const stageOf = (ladder) => (ladder === CIRCUS_ID ? 'circus_stage' : 'park');   // where each ladder's show is held
 let skill = 'manners';
@@ -57,7 +58,7 @@ function cupRow(id, c) {
   const note = lock ? `🔒 ${lock}` : won ? 'Won! A replay pays a little' : rec.runs ? 'Not won yet, try again' : 'Ready to enter';
   return `<button class="cuprow${lock ? ' locked' : ''}${won ? ' won' : ''}" data-cup="${id}">
     <img class="tr" src="${url(c.trophy || TROPHY[skill])}" alt=""><div class="mid"><b>${c.name}</b><small>${note}</small>
-    ${skill === CIRCUS_ID ? `<small>${c.acts.map((a) => `${SKILLS[a.skill].icon} ${a.name}`).join(' · ')}</small>` : ''}
+    ${skill === CIRCUS_ID ? `<small>${c.acts.map((a) => `${pic(SKILLS[a.skill], 'ic')} ${a.name}`).join(' · ')}</small>` : ''}
     <small class="pz">🪙 ${ECONOMY.cups.coins[id]}${prize && !rec.prize ? ` · ${prize}` : ''}${c.card && !won ? ` · 🃏` : ''}</small></div>
     <div class="ros">${rosettes}</div></button>`;
 }

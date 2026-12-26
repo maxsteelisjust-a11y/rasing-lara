@@ -169,12 +169,12 @@ export function robot(g, { patience = 90000, on = false } = {}) {
   async function talk(answers) {
     const s = await g.ev(() => {
       const el = [...document.querySelectorAll('.dialogue:not(.out)')].at(-1); if (!el) return null;
-      return { name: el.querySelector('.head b').textContent, text: el.querySelector('.bubble p').textContent, choices: [...el.querySelectorAll('.choices button')].map((b) => ({ id: b.dataset.id, off: b.classList.contains('off'), hot: b.classList.contains('hot') })) };
+      return { name: el.querySelector('.head b').textContent, text: el.querySelector('.bubble p').textContent, choices: [...el.querySelectorAll('.choices button')].map((b) => ({ id: b.dataset.id, off: b.classList.contains('off'), hot: b.classList.contains('hot') })), lit: el.querySelector('.choices .guide-on:not(.off)')?.dataset.id };
     });
     if (!s) return;
     if (!s.choices.length) { if (said.at(-1) !== `${s.name}: ${s.text}`) said.push(`${s.name}: ${s.text}`); await sleep(170); await tap('.dialogue:not(.out) .bubble'); await sleep(60); return; }
     const i = answers.findIndex((a) => s.choices.some((c) => c.id === a)), can = s.choices.filter((c) => !c.off && !SKIP.includes(c.id));
-    const pick = i >= 0 ? answers.splice(i, 1)[0] : s.choices.find((c) => c.id === 'bye')?.id ?? (can.find((c) => c.hot) || can[0] || s.choices[0]).id;
+    const pick = s.lit ? s.lit : i >= 0 ? answers.splice(i, 1)[0] : s.choices.find((c) => c.id === 'bye')?.id ?? (can.find((c) => c.hot) || can[0] || s.choices[0]).id;
     await tap(`.dialogue:not(.out) .choices button[data-id="${pick}"]`);
     await sleep(120);
   }

@@ -2,6 +2,7 @@
 // for needs that are low (hidden otherwise), the sun/moon with the time, coins, the Journal book, which shows a
 // "!" when the diary has news (it replaces the old bell), and the small ⚙️ that opens Settings (full screen too).
 import { state } from '../core/state.js';
+import { pic } from './icon.js';
 import { bus } from '../core/bus.js';
 import { clock } from '../core/clock.js';
 import { url } from '../core/assets.js';
@@ -86,7 +87,7 @@ function explain(key) {
   $('needSay').textContent = `${def.icon} ${def.label} ${Math.round(state.lara.needs[key])}% · ${def.comes}`;
   const help = def.help === 'toys' ? PLAY : CARE_MENU[def.help];
   $('needGo').hidden = !help;
-  if (help) { $('needGo').textContent = `${help.icon} ${help.label}`; $('needGo').dataset.go = def.help; }
+  if (help) { $('needGo').innerHTML = `${pic(help, 'ic')} ${help.label}`; $('needGo').dataset.go = def.help; }
   for (const b of document.querySelectorAll('#needsCard .need')) b.classList.toggle('on', b.dataset.need === key);
   clearTimeout(cardTimer);
   cardTimer = setTimeout(() => toggleCard(null, false), CARD_MS);

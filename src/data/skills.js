@@ -17,15 +17,15 @@ export const XP = {
 export const TRAIN = { gain: { fun: 6, affection: 5, energy: -6 }, energyMin: 15 };
 
 export const SKILLS = {
-  manners: { name: 'Sit / Wait / Paw', short: 'Sit', icon: '🐾', game: 'train_manners',
+  manners: { name: 'Sit / Wait / Paw', short: 'Sit', icon: '🐾', pic: 'ui/icon_sit', game: 'train_manners',
     what: 'Do what Daddy’s bubble says, and remember it' },
-  come:    { name: 'Come', short: 'Come', icon: '📣', game: 'train_come',
+  come:    { name: 'Come', short: 'Come', icon: '📣', pic: 'ui/icon_come', game: 'train_come',
     what: 'Down the lawn to Daddy, past everything in the way' },
-  jump:    { name: 'Jump', short: 'Jump', icon: '🌟', game: 'train_jump',
+  jump:    { name: 'Jump', short: 'Jump', icon: '🌟', pic: 'ui/icon_jump', game: 'train_jump',
     what: 'A course of hurdles, cones and more: hop or big jump' },
-  dig:     { name: 'Dig', short: 'Dig', icon: '⛏️', game: 'train_dig',
+  dig:     { name: 'Dig', short: 'Dig', icon: '⛏️', pic: 'ui/icon_dig', game: 'train_dig',
     what: 'Her nose tells how near the bones are' },
-  track:   { name: 'Track', short: 'Track', icon: '👃', game: 'train_track', trails: [3, 8],
+  track:   { name: 'Track', short: 'Track', icon: '👃', pic: 'ui/icon_track', game: 'train_track', trails: [3, 8],
     what: 'Follow the prints: who was here?' },
 };
 

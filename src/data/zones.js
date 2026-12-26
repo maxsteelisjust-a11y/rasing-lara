@@ -33,7 +33,7 @@ import { FRIEND_ZONES } from './zonesFriends.js';   // the friends' own places a
 
 export const ZONES = {
   park: {
-    name: 'Park', icon: '🌳',
+    name: 'Park', icon: '🌳', pic: 'ui/place_park',
     day: 'rooms/park_day',
     night: 'rooms/park_night',
     light: 0xfffaf2,
@@ -73,7 +73,7 @@ export const ZONES = {
   // The town street (docs/TOWN_PLAN.md). The bakery is open for work (its signs = `signs`, scenes/townSigns.js); the two shops are only
   // painted until T3 (the third one stays shut until the first dig find).
   town: {
-    name: 'Town', icon: '🏘️',
+    name: 'Town', icon: '🏘️', pic: 'ui/place_town',
     day: 'rooms/town_day',
     night: 'rooms/town_night',
     light: 0xfff4f0,
@@ -115,7 +115,7 @@ export const ZONES = {
   // Lara's Bakery (docs/TOWN_PLAN.md §5), seen from behind the counter: she waits on the shop floor, customers come in by the street door and stand at
   // the counter, whose front is drawn over them (`counter`, scenes/shopFloor.js). The way in shows once Pierrot's scene in town has played.
   bakery: {
-    name: 'The Bakery', icon: '🥐', map: false,
+    name: 'The Bakery', icon: '🥐', pic: 'ui/place_bakery', map: false,
     day: 'rooms/bakery_day', night: 'rooms/bakery_night',
     light: 0xfff2e6,
     opens: { meeting: 'pierrot', secret: true, text: 'The bakery is shut. Something is honking outside.' },
@@ -143,7 +143,7 @@ export const ZONES = {
   // The Noodle Bar (docs/TOWN_PLAN.md §8): Lara's evening job, laid out like the bakery, so the same shop floor plays it. One evening picture, always the
   // same warm light. The way in is the lantern in town; it opens with the bakery's fourth star, evenings only.
   noodle_bar: {
-    name: 'The Noodle Bar', icon: '🍜', map: false,
+    name: 'The Noodle Bar', icon: '🍜', pic: 'ui/place_noodle', map: false,
     day: 'rooms/noodle_bar_evening', night: 'rooms/noodle_bar_evening',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xfbe2d4,
@@ -172,7 +172,7 @@ export const ZONES = {
   // Moonlit Circus (DESIGN §7.2), a chain from the park: Willow Bridge, Lantern Lane, the Tent Gate, the Stage. Always warm evening (`sky` is fixed).
   // The whole chain opens when the Tent Gate does (`opens: { place }`). Art: one evening picture each.
   circus_willow_bridge: {
-    name: 'Willow Bridge', icon: '🌉', map: false,
+    name: 'Willow Bridge', icon: '🌉', pic: 'ui/place_bridge', map: false,
     day: 'rooms/circus_willow_bridge_evening', night: 'rooms/circus_willow_bridge_evening',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf4dccf,
@@ -220,7 +220,7 @@ export const ZONES = {
   },
   // Lantern Lane: scenery only (the cart and the lantern are painted; nothing to tap but the ways on and back).
   circus_lantern_lane: {
-    name: 'Lantern Lane', icon: '🏮', map: false,
+    name: 'Lantern Lane', icon: '🏮', pic: 'ui/place_lane', map: false,
     day: 'rooms/circus_lantern_lane_evening', night: 'rooms/circus_lantern_lane_evening',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf4dccf,
@@ -252,7 +252,7 @@ export const ZONES = {
   // The Tent Gate and the Stage. Both day and night pictures exist, but the clock does not switch them until the director decides.
   // Pierrot's friendship opens the circus; Pomni + Jax are met here (data/meetings.js) and visit in the evening.
   circus_gate: {
-    name: 'Moonlit Circus', icon: '🎪', map: false,
+    name: 'Moonlit Circus', icon: '🎪', pic: 'ui/place_circus', map: false,
     day: 'rooms/circus_gate_day', night: 'rooms/circus_gate_night',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf4dccf,
@@ -291,7 +291,7 @@ export const ZONES = {
     },
   },
   circus_stage: {
-    name: 'Circus Stage', icon: '🎭', map: false,
+    name: 'Circus Stage', icon: '🎭', pic: 'ui/place_stage', map: false,
     day: 'rooms/circus_stage_day', night: 'rooms/circus_stage_night',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf2d6c8,

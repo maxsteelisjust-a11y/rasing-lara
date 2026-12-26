@@ -10,4 +10,5 @@
 #knock .yes{flex:1.4;background:#fde3ee;border-color:var(--rose)}
 @keyframes knockin{0%{opacity:0;transform:translateY(24px)}55%{transform:translateX(-5px)}70%{transform:translateX(5px)}85%{transform:translateX(-3px)}100%{opacity:1;transform:none}}
 #visitSign{position:absolute;left:10px;top:calc(66px + env(safe-area-inset-top));z-index:4;display:flex;align-items:center;gap:5px;height:32px;padding:0 11px 0 3px;border:2px solid var(--pink);border-radius:17px;background:#fff7fbe8;box-shadow:var(--shadow);font-weight:700;font-size:13px}
-#visitSign img{width:26px;height:26px;object-fit:contain;border-radius:50%;background:#fde3ee}
+#visitSign .ic{width:22px;height:22px;border-radius:0;background:none;vertical-align:middle}
+#visitSign>img{width:26px;height:26px;object-fit:contain;border-radius:50%;background:#fde3ee}

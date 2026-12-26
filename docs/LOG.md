@@ -12,6 +12,14 @@ Art needed: (or "none")
 
 ---
 
+## 26 Dec 2026 · Claude · P6: small art and pale words
+Did: 25 of the 26 painted icons are in (192 px, 250 KB together; the potty picture is not used): the Map (rooms, jobs and friends' places), the training cards, the skill bars in the Journal, a lesson's end card, the acts of a circus cup, the Care menu and the button on the needs card (Potty keeps its sign, in the dock too: owner), the docks Shops and Acts, the visit sign and the 🧭 button. A thing with a picture has `pic` next to its `icon`; `pic()` in `ui/icon.js` shows the picture, else the emoji; running text keeps the emoji. The faces on the Map stand above the pictures now.
+Lara's new pose `lara/hold_back` (a slightly thicker outline, chin line, collars and hats fit on it): only in Vox's biscuit scene, a glance now and then as the biscuit comes closer, and in the end she can't look away.
+Dig lesson: Cold, Warm, Hot and the digs left are dark and bigger; the one that counts has its own strong colour.
+**What next? inside a talk:** when it sends you to a friend, the button it means lights up there too (Learn card battles, Learn a trick, the quest, Chat). A newcomer went to Gojo six times without finding "Learn card battles".
+Tested: at 360 and 412, looked at once each; check_fit (50 wearables on 30 poses), test_guide_play, test_quest_twists (quests, well), test_guide, test_chapters, test_days, test_minigames, content check. The two folders in assets/incoming are cleared (all in the game).
+Art needed: none.
+
 ## 25 Dec 2026 · Claude · P5: what the checks found
 A newcomer who only follows What next? was told "Train Sit" fourteen times on day 1. Now **no idea asks for another lesson after three on one day** (`NEXT.drills`), so cooking, digging, a cup or "The town opens tomorrow" (hold her bed) come forward. The button in the park works as before.
 Odin's shadow joke could end with him sitting before Lara at the side of the bathroom: now he only sits level with her or behind, or drops the joke. An egg tapped in the very moment it was gone made an error: mended. The friends' own scenes test did not know that the day's main thing goes first: it does now.

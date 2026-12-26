@@ -113,7 +113,11 @@ async function quests() {
       const now = await count(g, who);
       assert.equal(now.quest, was.quest + 1, `${from}: handed in once`); assert.equal(now.coins, was.coins + (q.reward.coins || 0), `${from}: paid once`);
     }
-    await g.sleep(600); while (await g.ev(() => !!document.querySelector('.reveal'))) { await g.page.locator('.reveal').click({ timeout: 1500, position: { x: 20, y: 60 } }).catch(() => {}); await g.sleep(300); }   // the present's card
+    for (let quiet = 0; quiet < 6;) {   // the present's card and a big moment, one after another
+      const up = await g.ev(() => ['.reveal', '.bigmoment'].find((x) => document.querySelector(x)) || null);
+      if (up) { quiet = 0; await g.page.locator(up).first().click({ timeout: 1500, position: { x: 20, y: 60 } }).catch(() => {}); } else quiet++;
+      await g.sleep(300);
+    }
     await g.page.waitForFunction(() => !document.querySelector('.cutscene, .dialogue') && !window.__lara.scenes.room().meetings.running, null, { timeout: 8000 });
     clean(g, from); console.log(`  ${from} ✓`);
   }
