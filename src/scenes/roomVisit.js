@@ -24,8 +24,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const between = ([a, b]) => a + Math.random() * (b - a);
 
-/** Is Lara in the middle of something that is not hers to drop (a meal, a bath, a game, her bed, a talk)? Her own cosy spots and visits do not count. */
-export const taken = (brain) => brain.sleeping || !!brain.hopping || !!brain.following
+/** Is Lara in the middle of something that is not hers to drop (a meal, a bath, a game, her bed, a talk, on her way to what Daddy tapped)? Her own cosy spots and visits do not count. */
+export const taken = (brain) => brain.sleeping || !!brain.hopping || !!brain.following || brain.onWay()
   || (!!brain.planOwner && brain.planOwner !== OWNER && !String(brain.planOwner).startsWith('cosy:') && brain.busyWith(brain.planOwner));
 
 export class RoomVisit {

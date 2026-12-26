@@ -217,8 +217,7 @@ export class MeetingScenes {
     await this.room.residents.host('puppetBefore');
     if (this.running || !this.room.sys.isActive()) return;
     toast(T.starts(show.icon, show.title), 2200);
-    await this.room.residents.watch();
-    await this.stage(SHOW, { who, steps: show.steps, stay: ['jester'] }, async () => {
+    await this.stage(SHOW, { who, steps: show.steps, stay: ['jester'], first: () => this.room.residents.watch() }, async () => {
       this.room.residents.hush(true);   // the Jester goes to write his notes: the last word is for Lara alone
       const list = friends.addPoints(who, puppetShows.finish());
       addNote(show.icon, T.note(show.title));
@@ -281,7 +280,7 @@ export class MeetingScenes {
   /** Their lines in the open panel. */
   speak(who, lines, mood) { return say(VISITORS[who] ? friends.voice(who, lines) : lines, mood); }
 
-  /** Play a scene's steps with the room held still, then `after`. scene.stay = who of the circus stays to watch, scene.over = who is here for it, whatever their day says. Leaving the room in the middle drops it (it stays due). */
+  /** Play a scene's steps with the room held still, then `after`. scene.stay = who of the circus stays to watch, scene.over = who is here for it, whatever their day says. scene.first = what comes before the first step, already with the room held still. Leaving the room in the middle drops it (it stays due). */
   async stage(key, scene, after) {
     const sc = this.room, here = sc.still();
     this.running = key;
@@ -292,6 +291,8 @@ export class MeetingScenes {
     sc.brain.setPlan([{ pose: 'idle', ms: 1e9 }], HOLD);
     try {
       await ensure(this.imagesOf(scene));
+      if (!here()) return;
+      await scene.first?.();
       if (!here()) return;
       const first = scene.steps.find((s) => !s.lay);   // she sets off with them when the scene begins with her walk
       await Promise.all([sc.visitors?.toPlaces(scene.steps), sc.residents?.toPlaces(scene.steps), first.walk && this.walk({ x: first.walk[0], y: first.walk[1] }, first.run)]);
