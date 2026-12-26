@@ -83,7 +83,7 @@ export const IDEAS = {
     { id: 'battle', icon: '⚔️', short: (w) => `Battle ${w.name}`, go: () => ({ open: 'battle' }), text: (w) => `Next card battle: ${w.name}, ${w.step}. Journal, Cards, Battle.` },
     { id: 'recipe', icon: '🍳', short: (w) => `Cook ${w.name}`, go: (w) => ({ cook: w.id }), text: (w) => `She hasn’t tasted ${w.name} yet. The kitchen stove is waiting.` },
     { id: 'party', icon: '🍿', short: (w) => `${w.name} again?`, go: (w) => ({ party: w.id }), text: (w) => `${w.name} can be held again. Her friends would love that.` },
-    { id: 'shop', icon: '🎀', short: (w) => `Bow Shop: ${w.name}`, go: () => ({ shop: 'bow' }), text: (w) => `In the Bow Shop today: ${w.name}, ${w.price} 🪙.${w.more}` },
+    { id: 'shop', icon: '🎀', short: (w) => (w.more ? `Save up for the ${w.name}` : `Bow Shop: ${w.name}`), go: (w) => (w.more ? { shift: 'bakery' } : { shop: 'bow' }), text: (w) => `In the Bow Shop today: ${w.name}, ${w.price} 🪙.${w.more}` },
     { id: 'scent', icon: '👃', short: () => 'Paw prints to follow!', go: () => ({ scent: true }), text: (w) => `Paw prints to follow today: ${w.where}. Something is at the end of them.` },
     { id: 'trick', icon: '🎓', short: (w) => `${w.name} teaches a trick`, go: (w) => ({ friend: w.id, ask: 'trick' }), text: (w) => `${w.name} wants to teach her a trick. Talk to them: ${w.where}.` },
     { id: 'puppet', icon: '🎭', short: () => 'Pierrot has a puppet story', go: () => ({ puppets: true }), text: (w) => `Pierrot has a puppet story for today on the circus stage${w.when ? `, from ${w.when}` : ''}.` },

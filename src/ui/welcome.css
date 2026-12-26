@@ -1,0 +1,44 @@
+/* The love letter at the start of a new game (ui/welcomeNote.js). */
+#welcome{position:absolute;inset:0;z-index:900;overflow:hidden;container-type:size;user-select:none;
+  background:radial-gradient(circle at 14% 8%,#ffe9b8 0,#ffe9b800 42%),radial-gradient(circle at 88% 30%,#ffdfa6 0,#ffdfa600 38%),radial-gradient(circle at 50% 100%,#ffe3c0 0,#ffe3c000 46%),linear-gradient(#f3b3cf,#cfa6e2 55%,#f0aac6)}
+#welcome .letter{position:absolute;inset:4% 5% 7%;animation:wnOpen .8s cubic-bezier(.2,.9,.3,1.1) backwards}
+#welcome .paper{position:absolute;inset:0;background-size:220px;border-radius:14px;border:2px solid #ecd3a6;box-shadow:0 10px 30px #7a3b6655,0 0 46px #ffe7ae99,inset 0 0 40px #f6dcae88}
+#welcome .paper::before{content:'';position:absolute;inset:9px;border:2px solid #eda9c2;border-radius:9px;box-shadow:inset 0 0 0 3px #fff8ee,inset 0 0 0 4px #e9c77f}
+#welcome .band{position:absolute;left:0;right:0;top:3.2cqh;height:13px;background:linear-gradient(#ffc3d8,#f088ae 55%,#df6f9a);box-shadow:0 2px 4px #7a3b6640}
+#welcome .bow{position:absolute;left:50%;top:-1.2cqh;width:24cqw;transform:translateX(-50%);filter:drop-shadow(0 3px 4px #7a3b6655)}
+#welcome .seal{position:absolute;left:50%;top:9.2cqh;width:11.5cqw;aspect-ratio:1;margin-left:-5.75cqw;border-radius:47% 53% 50% 50%/52% 48% 54% 46%;display:grid;place-items:center;
+  background:radial-gradient(circle at 36% 30%,#ff9dbb,#dc4f80 58%,#b83465);box-shadow:0 3px 7px #7a1f4a66,inset 0 0 0 3px #c43c6e,inset 0 2px 5px #ffd0de}
+#welcome .seal img{width:62%;filter:saturate(1.2) drop-shadow(0 1px 0 #a02a58)}
+#welcome .words{position:absolute;left:11.5cqw;right:11.5cqw;top:15.5cqh;height:42cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.7cqh;text-align:center}
+#welcome h1{margin:0;font:700 min(13.4cqw,6.6cqh)/1.04 Georgia,serif;letter-spacing:-.01em}
+#welcome h1 span{display:block;padding:0 .06em .05em;background:linear-gradient(#ff8fb4,#e0457f 46%,#d9912c 82%,#f2c35a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 2px #b8386640)}
+#welcome p{margin:0;padding:0 1.6cqw;font:600 max(18px,min(5.3cqw,2.5cqh))/1.42 Georgia,serif;color:#6b2d58;text-wrap:balance}
+#welcome button{position:relative;z-index:2;flex:none;min-width:38cqw;height:52px;border:3px solid #fff6e6;border-radius:28px;background:linear-gradient(#ff9fc0,#e4598b);color:#fff;font:700 23px Georgia,serif;text-shadow:0 1px 2px #a02a58;box-shadow:0 4px 0 #b83465,0 8px 16px #7a3b6655;animation:wnGlow 2.4s 2s ease-in-out infinite}
+#welcome button:active{transform:translateY(3px);box-shadow:0 1px 0 #b83465}
+#welcome .face,#welcome .thing,#welcome .her{position:absolute;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+#welcome .face{width:15.5cqw;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#fff3f8;border:3px solid #fff;box-shadow:0 3px 8px #7a3b6666,0 0 0 1.5px #f0a8c4}
+#welcome .thing{filter:drop-shadow(0 2px 3px #7a3b6644)}#welcome .paw{opacity:.55}
+#welcome .her{filter:drop-shadow(0 5px 7px #7a3b6666);animation:wnRise .6s .55s cubic-bezier(.2,.9,.3,1.25) backwards}
+#welcome .face,#welcome .thing:not(.paw){animation:wnPop .42s cubic-bezier(.3,1.6,.5,1) calc(.7s + var(--i)*.075s) backwards,wnSway 5s calc(2.4s + var(--i)*.3s) ease-in-out infinite alternate}
+#welcome .drift{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#welcome .drift i{position:absolute;left:var(--x)}
+#welcome .petal{top:-3%;width:13px;height:9px;border-radius:70% 10% 70% 30%;background:#ffd3e2;animation:wnFall calc(11s + var(--i)*1.3s) calc(var(--i)*-2.1s) linear infinite}
+#welcome .drift .heart{bottom:-6%;opacity:0;animation:wnUp calc(9s + var(--i)*1.1s) calc(1s + var(--i)*1.2s) linear infinite}#welcome .heart img{display:block;width:16px}
+#welcome .burst{position:absolute;left:50%;bottom:26px;z-index:3}
+#welcome .burst .heart{position:absolute;animation:wnBurst .9s cubic-bezier(.15,.7,.4,1) forwards;transform:rotate(calc(var(--i)*22.5deg)) translateY(-10px)}#welcome .burst img{width:24px;margin:-12px;transform:rotate(calc(var(--i)*-22.5deg))}
+#welcome.bye{pointer-events:none;animation:wnGone .22s .95s forwards}
+#welcome.bye .letter{animation:wnFold .6s .35s cubic-bezier(.5,0,.8,.4) forwards}
+#welcome.bye .face,#welcome.bye .thing,#welcome.bye .her{animation:wnAway .35s .25s ease-in forwards}
+@keyframes wnOpen{0%{transform:perspective(900px) scale(.72) rotateX(74deg);opacity:0}45%{opacity:1}to{transform:none}}
+@keyframes wnPop{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(0)}}
+@keyframes wnSway{to{transform:translate(-50%,-54%) rotate(calc(var(--r) + 4deg))}}
+@keyframes wnRise{0%{transform:translate(-50%,40%);opacity:0}}
+@keyframes wnFall{to{transform:translate(38px,110cqh) rotate(420deg)}}
+@keyframes wnUp{8%,70%{opacity:.34}to{transform:translate(14px,-84cqh);opacity:0}}
+@keyframes wnGlow{50%{box-shadow:0 4px 0 #b83465,0 8px 16px #7a3b6655,0 0 20px 5px #ffd38a}}
+@keyframes wnBurst{70%{opacity:1}to{transform:rotate(calc(var(--i)*22.5deg)) translateY(-34cqw) scale(.5);opacity:0}}
+@keyframes wnFold{to{transform:perspective(900px) translateY(-24cqh) scale(.5) rotateX(80deg);opacity:0}}
+@keyframes wnAway{to{transform:translate(-50%,-50%) scale(0);opacity:0}}
+@keyframes wnGone{to{opacity:0}}
+.bigtext #welcome p{font-size:max(21px,min(6cqw,2.9cqh));line-height:1.32}
+.lesseffects #welcome,.lesseffects #welcome *{animation:none!important}.lesseffects #welcome .drift{display:none}.lesseffects #welcome.bye{opacity:0;transition:opacity .2s}

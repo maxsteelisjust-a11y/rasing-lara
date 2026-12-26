@@ -80,6 +80,7 @@ async function goTo(place, minutes) {
 
 // ---- boot with a "finished" save so every place and page can be reached ------------------------------------
 await page.goto(URL_);
+await page.locator('#welcome.open button').click({ timeout: 60000 });   // the love letter of a new game
 await page.waitForFunction(() => window.__lara?.scenes.room(), null, { timeout: 20000 });
 await sleep(1500);
 await S('00_boot_bedroom_day', async () => {});

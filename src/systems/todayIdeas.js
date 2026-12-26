@@ -13,6 +13,7 @@ import { CARE_DAYS } from '../data/careDays.js';
 import { stepName } from '../data/duelFoes.js';
 import { knows } from './cooking.js';
 import { careDays } from './careDays.js';
+import { bakery } from './bakery.js';
 import { battles } from './battles.js';
 import { bloopers } from './bloopers.js';
 import { bowShop } from './bowShop.js';
@@ -66,6 +67,7 @@ const about = {
   shop() {
     if (!bowShop.open() || !places.open('town')) return null;
     const id = bowShop.holding() || least(bowShop.shelf(), (x) => -bowShop.item(x).price), it = id && !bowShop.owns(id) && bowShop.item(id);
+    if (it && state.daddy.coins < it.price && (!bakery.hired() || bakery.blocked())) return null;   // coins to save for: only while a shift can bring some
     return it ? { name: it.name, price: it.price, more: state.daddy.coins >= it.price ? '' : IDEAS.short(it.price - state.daddy.coins) } : null;
   },
   party() { const id = liveIds(GROUP_EVENTS).find((x) => groupEvents.of(x).count && groupEvents.ready(x)); return id ? { id, name: GROUP_EVENTS[id].name, icon: GROUP_EVENTS[id].icon } : null; },

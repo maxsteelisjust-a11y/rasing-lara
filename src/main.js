@@ -60,10 +60,12 @@ import { chapter } from './systems/chapter.js';
 import { needsPace } from './systems/needsPace.js';
 import { visitNow } from './systems/atHome.js';
 import { screenBusy } from './ui/toast.js';
+import { noteRead } from './ui/welcomeNote.js';
 import { careDays } from './systems/careDays.js';
 import { initSounds } from './systems/sounds.js';
 
 const away = loadGame();
+noteRead();
 initHud();
 initDock();
 initNotes(away);
@@ -135,7 +137,7 @@ const game = new Phaser.Game({
   callbacks: {
     postBoot: (g) => {
       // One simulation tick for the whole game, whichever scene is showing.
-      g.events.on('step', (t, dt) => needs.tick(clock.advance(Math.min(dt, 250)), { pace: needsPace(busy, t) }));
+      g.events.on('step', (t, dt) => state.welcomed && needs.tick(clock.advance(Math.min(dt, 250)), { pace: needsPace(busy, t) }));
     },
   },
 });

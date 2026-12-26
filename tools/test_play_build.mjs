@@ -43,7 +43,7 @@ try {
     await page.waitForFunction(() => !window.__lara.game.scene.getScene('Room').cameras.main.fadeEffect.isRunning);
   };
   await page.goto(url, { timeout: 60000 });
-  try { await ready(); } catch (error) {
+  try { await page.locator('#welcome.open button').click({ timeout: 60000 }); await ready(); } catch (error) {
     await page.screenshot({ path: screenshot });
     throw error;
   }

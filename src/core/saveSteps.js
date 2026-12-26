@@ -462,4 +462,10 @@ export const MIGRATIONS = {
     d.version = 66;
     return d;
   },
+  // v66 -> v67: a new game begins with a love letter; whoever plays already never sees it
+  66: (d) => {
+    d.welcomed = true;
+    d.version = 67;
+    return d;
+  },
 };

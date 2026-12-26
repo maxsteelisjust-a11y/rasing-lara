@@ -95,7 +95,7 @@ const copies = async () => {
   await test('start over asks twice, and even then the old game is kept', async () => {
     await page(g); await tap(g, '[data-act="reset"]'); await tap(g, '.ask-card [data-id="yes"]'); await tap(g, '.ask-card [data-id="no"]');
     assert.equal((await g.state()).clock.day, 24, 'stopped at the second question');
-    await tap(g, '[data-act="reset"]'); await tap(g, '.ask-card [data-id="yes"]'); await Promise.all([g.page.waitForEvent('load'), tap(g, '.ask-card [data-id="yes"]')]); await g.settled(null, 30000);
+    await tap(g, '[data-act="reset"]'); await tap(g, '.ask-card [data-id="yes"]'); await Promise.all([g.page.waitForEvent('load'), tap(g, '.ask-card [data-id="yes"]')]); await g.play(); await g.settled(null, 30000);
     assert.equal((await g.state()).clock.day, 1);
     await page(g); assert.match(await g.page.locator('[data-live="safety"]').textContent(), /day 24/);
   });

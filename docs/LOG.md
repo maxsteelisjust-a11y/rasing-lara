@@ -12,6 +12,16 @@ Art needed: (or "none")
 
 ---
 
+## 26 Dec 2026 · Claude · P6: the love letter at the start of a new game, and the last checks of P5
+Did: **the welcome note** as in docs/WELCOME_NOTE.md, words exactly as written (`data/welcome.js`, `ui/welcomeNote.js`, `ui/welcome.css`): cream letter paper with a pink band and bow, a wax seal with a paw, all eleven faces as round stickers round the letter, Lara large at the bottom with Odin beside her, treats, a bone, a biscuit, a bow, the ball, paw prints. The letter opens, the faces pop in one by one, hearts and a few petals drift; Play: hearts, Lara's happy sound, it folds away and the game begins. With "less effects" it simply stands there. All its pictures are loaded before it shows.
+No room opens, no time goes by and no message shows until Play is tapped, and Back does nothing. Closed before that, it is there again. Start over shows it; old saves and loaded copies never do (save version 67, `state.welcomed`).
+**What next?** An idea for a bow she has not enough coins for led to the Bow Shop, where there was nothing to do: now "Save up for the …" leads to a bakery shift, and it only shows while a shift can be worked.
+Tested: tools/test_welcome.mjs at 360 and 412 (new save, start over in test_settings, closed before Play, old save, loaded copy, bigger text, less effects, nothing covers the words or the button), looked at once at both sizes; SLOW_CPU=6: the letter after 4.8 s, 31 pictures a second. The test robots tap Play first. test_back, test_settings, test_save_migration, test_guide, test_days, test_guide_play first and ways.
+**P5, last checks:** the first three days by taps, only by What next?: 62 hints, 4 friends met, 3 quests, 3 shifts, no error; the only circle was the Bow Shop one above. Saves of day 12 and day 25, a calm and a keen player: all four open well, with the right main thing.
+Decided: in the letter Lara wears nothing (a new save has nothing to wear yet); the Ticket Master and the Jester are in with their happy faces.
+Open: not seen on the real phone yet.
+Art needed: none.
+
 ## 26 Dec 2026 · Claude · P6: small art and pale words
 Did: 25 of the 26 painted icons are in (192 px, 250 KB together; the potty picture is not used): the Map (rooms, jobs and friends' places), the training cards, the skill bars in the Journal, a lesson's end card, the acts of a circus cup, the Care menu and the button on the needs card (Potty keeps its sign, in the dock too: owner), the docks Shops and Acts, the visit sign and the 🧭 button. A thing with a picture has `pic` next to its `icon`; `pic()` in `ui/icon.js` shows the picture, else the emoji; running text keeps the emoji. The faces on the Map stand above the pictures now.
 Lara's new pose `lara/hold_back` (a slightly thicker outline, chin line, collars and hats fit on it): only in Vox's biscuit scene, a glance now and then as the biscuit comes closer, and in the end she can't look away.

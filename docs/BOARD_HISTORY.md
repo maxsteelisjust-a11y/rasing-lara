@@ -2,6 +2,8 @@
 Everything finished, moved out of `docs/BOARD.md` on 24 Dec 2026. For looking things up only: **nothing here is a task.**
 
 ## Finished, newest first
+- [x] [Claude] DONE 26 Dec 2026. **P6. The welcome note, small art and pale words:** the love letter at the start of a new save, 25 painted icons instead of emoji, Lara's new pose for Vox's biscuit scene, dark words in the Dig lesson, the meant answer lights up in a talk — docs/WELCOME_NOTE.md
+- [x] [Claude] DONE 26 Dec 2026. **P5. Every day a small chapter:** one main thing a day for everybody, her needs stand still in scenes, cooking, bath and brushing change a little every time, big moments for big rewards — docs/STORY_DAYS.md
 - [x] [Claude] DONE 25 Dec 2026. **P4. Quests and big scenes with something to do:** ten quests with their own little scene, fifteen heart scenes with one thing for the fingers, ▶ Again — docs/QUEST_TWISTS.md
 - [x] [Claude] DONE 25 Dec 2026. **P3. The owner’s wishes of 25 Dec 2026, afternoon** — docs/POLISH_PLAN.md: digging without seeds, bakery 8:00 to 24:00, fair battles, five real training games, guidance with Go and 🧭, brush-ups
 - [x] [Claude] DONE 25 Dec 2026. **P2. The new lines are in:** every line of eleven friends, hello, chat and goodbye by hearts, 34 small talks, longer bubbles that stay long enough — docs/PLAYTEST_1.md section 5, docs/voices/README.md

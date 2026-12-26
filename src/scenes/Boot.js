@@ -9,6 +9,7 @@ import { POSES } from '../data/lara.js';
 import { makeShadow } from '../actors/laraLook.js';
 import { warmUp } from '../actors/laraWarm.js';
 import { wornImages } from '../actors/Lara.js';
+import { noteRead } from '../ui/welcomeNote.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -34,7 +35,7 @@ export class BootScene extends Phaser.Scene {
     // Leave on the first frame: a scene can't stop itself inside create() (Phaser marks it running after).
     // A place with opening hours that is shut by now (the Noodle Bar) lets her out into the street.
     const shut = ROOMS[state.place]?.opens?.hours && !places.open(state.place);
-    this.events.once('update', () => scenes.go(shut ? 'town' : state.place));
+    this.events.once('update', () => noteRead().then(() => scenes.go(shut ? 'town' : state.place)));   // a new game: the love letter first
   }
 
   makeTextures() {

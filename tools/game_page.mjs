@@ -40,8 +40,8 @@ function watchPictures() {
   }, 20);
 }
 
-/** Open the game. save = the whole save, or a function that changes a finished one; slow = ms every picture takes to load; date = '2027-03-01' plays on that day (the seasons go by the phone's date). */
-export async function openGame({ save = null, width = 360, height = 820, slow = 0, scale = 1, date = null } = {}) {
+/** Open the game (the love letter of a new game is read at once: Play is tapped; note: true leaves it there). save = the whole save, or a function that changes a finished one; slow = ms every picture takes to load; date = '2027-03-01' plays on that day (the seasons go by the phone's date). */
+export async function openGame({ save = null, width = 360, height = 820, slow = 0, scale = 1, date = null, note = false } = {}) {
   const { port, browser } = await startGames();
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, hasTouch: true });
   const page = await context.newPage();
@@ -68,6 +68,11 @@ export async function openGame({ save = null, width = 360, height = 820, slow = 
   g.tapRoom = async (x, y) => { const p = await g.ev(([a, b]) => window.__lara.scenes.room().screenPoint({ x: a, y: b }), [x, y]); const app = await page.locator('#app').boundingBox(); await page.mouse.click(app.x + p.x, app.y + p.y, { delay: 40 }); };
   /** Tap the first button (or element) that shows this text. */
   g.tapText = async (text, sel = 'button') => { const b = page.locator(sel, { hasText: text }).first(); await b.click({ timeout: 4000 }); };
+  /** The love letter of a new game (ui/welcomeNote.js): waits for it and taps Play. */
+  g.play = async () => { const b = page.locator('#welcome.open button'); await b.waitFor({ timeout: 60000 }); await b.click(); };
+  await page.waitForFunction(() => document.querySelector('#welcome.open') || window.__lara?.scenes.room(), null, { timeout: 90000 });
+  if (note) return g;
+  if (await g.ev(() => !!document.querySelector('#welcome.open:not(.bye)'))) await g.play();
   await g.settled(null, 30000);
   return g;
 }

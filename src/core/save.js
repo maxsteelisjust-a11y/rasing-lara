@@ -38,6 +38,7 @@ function take(d) {
   const from = d.version;
   while (d.version < SAVE_VERSION && MIGRATIONS[d.version]) d = MIGRATIONS[d.version](d, from);
   replaceState(merge(freshState(), d));
+  state.welcomed = d.welcomed !== false;   // the love letter is for a new game only
   state.version = SAVE_VERSION;
   sanitize();
 }
@@ -53,7 +54,7 @@ export function playable(d) {
 /** Load the save (or keep a fresh game). Returns what happened while Daddy was away. */
 export function loadGame() {
   const d = read(KEY) || read(BACKUP);
-  if (!d) return { fresh: true, awayMin: 0 };
+  if (!d || d.welcomed === false) return { fresh: true, awayMin: 0 };
   take(d);
   needs.checkLow(true); // remember needs that were already low, so the bell doesn't repeat itself
   return catchUp((Date.now() - (d.lastSaved || Date.now())) / 60000);
@@ -111,7 +112,7 @@ export function swapGame(next) {
     const now = JSON.stringify({ ...state, lastSaved: Date.now() });
     ls.removeItem(BACKUP);   // makes room; the game of now stands under KEY until its copy is safe
     ls.setItem(SAFETY, now);
-    if (next) ls.setItem(KEY, JSON.stringify({ ...next, lastSaved: Date.now() })); else ls.removeItem(KEY);   // no time went by for her: she is just as she was in the copy
+    if (next) ls.setItem(KEY, JSON.stringify({ ...next, welcomed: true, lastSaved: Date.now() })); else ls.removeItem(KEY);   // no time went by for her: she is just as she was in the copy
   } catch (e) { console.warn('No room for a safety copy', e); saveGame(); return false; }
   resetting = true;
   location.reload();
@@ -126,6 +127,7 @@ export function startAutosave() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { hiddenAt = Date.now(); saveGame(); return; }
     // The game freezes while the tab is hidden, so catch up on the missed time.
+    if (!state.welcomed) return;   // the love letter is still open: her time has not begun
     const away = catchUp((Date.now() - hiddenAt) / 60000);
     if (!away.awayMin) return;
     bus.emit('needs:changed', state.lara.needs);

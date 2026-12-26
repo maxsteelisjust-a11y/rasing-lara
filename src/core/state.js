@@ -9,7 +9,7 @@ import { CARD_CUP } from '../data/cardCup.js';
 import { NORMAL } from '../data/settings.js';
 import { SKILLS } from '../data/skills.js';
 
-export const SAVE_VERSION = 66;
+export const SAVE_VERSION = 67;
 
 // Free-form maps (any keys, e.g. food ids) are kept exactly as saved; other objects get new fields filled in.
 const MAP = Symbol('map');
@@ -19,6 +19,7 @@ export const isMap = (o) => !!o?.[MAP];
 export function freshState() {
   return {
     version: SAVE_VERSION,
+    welcomed: false,                       // the love letter at the very start has been read, Play tapped (ui/welcomeNote.js)
     lara: {
       name: 'Lara',
       age: 'puppy',                 // egg | puppy | young | grown | awakened
