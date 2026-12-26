@@ -44,7 +44,7 @@ export class Passer {
 
   /** A head at the window's top corner and one line. */
   friend(who) {
-    const { sc, img } = this, a = sc.area, line = pick(VISITORS[who].lines.hungry), w = a.s * BUBBLE, y = a.y - a.s / 2 + img.displayHeight * 0.5, x = this.right - img.displayWidth * 0.55;
+    const { sc, img } = this, a = sc.area, line = pick(VISITORS[who].lines.hungry), w = a.s * BUBBLE, y = a.y - (a.h || a.s) / 2 + img.displayHeight * 0.5, x = this.right - img.displayWidth * 0.55;
     img.setY(y);
     const t = text(sc, 0, 0, line, 24, { fontFamily: '"Trebuchet MS", sans-serif', strokeThickness: 0, wordWrap: { width: w - 30 } }), h = t.height + 24, bx = x - img.displayWidth * 0.6 - w / 2;
     const bg = sc.add.graphics().fillStyle(Phaser.Display.Color.HexStringToColor(VISITORS[who].bubble).color, 0.97).lineStyle(4, 0xe8b8d2, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 24).strokeRoundedRect(-w / 2, -h / 2, w, h, 24)
@@ -57,8 +57,8 @@ export class Passer {
 
   /** It rolls along the counter towards Lara, who stops it with her nose. */
   egg() {
-    const { sc, img } = this, stop = this.left + sc.her.img.displayWidth * 1.02;
-    img.setY(this.floor - img.displayHeight * 0.45);
+    const { sc, img } = this, shelf = sc.set?.shelf, stop = shelf ? sc.her.nose().x + 92 : this.left + sc.her.img.displayWidth * 1.02;
+    img.setY(shelf ?? this.floor - img.displayHeight * 0.45);
     sc.tweens.add({ targets: img, x: stop, angle: -900, duration: ROLL_MS, ease: 'Sine.easeInOut', onComplete: () => { this.surprise.word(img.x, img.y - 60, ['*boop*']); sc.her.emote('!'); this.go(); } });
   }
 

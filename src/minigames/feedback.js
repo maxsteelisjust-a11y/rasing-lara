@@ -161,16 +161,18 @@ export class Feedback {
     return line;
   }
 
-  /** Results banner: ribbon, 1–3 stars, a result word, reward lines and a Done button. */
-  results({ stars, tier, title, ribbon = 'blank', lines = [], onDone }) {
+  /** Results banner: ribbon, 1–3 stars, a result word, reward lines and a Done button. face = Lara's picture that looks over the card (what she thinks of a dish). */
+  results({ stars, tier, title, ribbon = 'blank', lines = [], face = null, onDone }) {
     const sc = this.scene, W = sc.scale.width, H = sc.scale.height, d = this.depth + 20;
     const cy = H * 0.46, by = cy + Math.max(228, 134 + lines.length * 40), h = by - cy + 312;   // the button stands under the last line
     const veil = sc.add.rectangle(W / 2, H / 2, W, H, 0x7a3b66, 0.25).setDepth(d).setInteractive();
+    const her = face && sc.add.image(W / 2, cy - 250, face).setDepth(d).setOrigin(0.5, 0.58);
+    if (her) { her.setScale(270 / her.height); sc.tweens.add({ targets: her, y: { from: cy - 90, to: cy - 318 }, duration: 380, delay: 120, ease: 'Back.easeOut' }); }
     const card = sc.add.graphics().setDepth(d).fillStyle(0xfff7fb, 0.98).fillRoundedRect(70, cy - 250, W - 140, h, 42)
       .lineStyle(6, 0xe6c8ff, 1).strokeRoundedRect(70, cy - 250, W - 140, h, 42);
     const rib = sc.add.image(W / 2, cy - 250, `ui/award_ribbon_${ribbon}`).setDepth(d);
     rib.setScale(470 / rib.width);
-    const parts = [veil, card, rib];
+    const parts = [veil, ...(her ? [her] : []), card, rib];
     if (ribbon === 'blank') parts.push(text(sc, W / 2, cy - 256, title, 30, { strokeThickness: 0 }).setDepth(d));
     const st = sc.add.image(W / 2, cy - 66, `ui/award_stars_${stars}`).setDepth(d).setScale(0.2);
     sc.tweens.add({ targets: st, scale: 420 / st.width, duration: 420, delay: 150, ease: 'Back.easeOut' });

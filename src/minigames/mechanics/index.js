@@ -17,6 +17,16 @@ import { Shake } from './shake.js';
 import { Towel } from './towel.js';
 import { Groom } from './groom.js';
 import { Fluff } from './fluff.js';
+import { Crack } from './crack.js';
+import { Pour } from './pour.js';
+import { Whisk } from './whisk.js';
+import { Twirl } from './twirl.js';
+import { Chop } from './chop.js';
+import { Pan } from './pan.js';
+import { Pot } from './pot.js';
+import { Oven } from './oven.js';
+import { Top } from './top.js';
 
 export const MECHANICS = { ring: Ring, stir: Stir, rub: Rub, hold: Hold, trace: Trace, juggle: Juggle, hats: Hats, course: Course, says: Says, dash: Dash, search: Search, trail: Trail,
-  scrub: Scrub, rinse: Rinse, shake: Shake, towel: Towel, groom: Groom, fluff: Fluff };
+  scrub: Scrub, rinse: Rinse, shake: Shake, towel: Towel, groom: Groom, fluff: Fluff,
+  crack: Crack, pour: Pour, whisk: Whisk, twirl: Twirl, chop: Chop, pan: Pan, pot: Pot, oven: Oven, top: Top };

@@ -68,7 +68,8 @@ for (const [id, d] of care) {
 assert.deepEqual(vary(MINIGAMES.train_dig, Math.random), MINIGAMES.train_dig, 'a lesson stays as it is');
 for (const [id, def] of [...Object.entries(games), ...versions]) {
   if (def.stage?.back) size(def.stage.back);
-  if (def.dish) size(def.dish);
+  if (def.plate) size(def.plate);
+  if (def.set) for (const s of def.steps) for (const k of [...(s.things || []), ...(s.drops || []), ...(s.lumps || [])]) if (typeof k === 'string') size(k);
   if (def.fun) { ok(FUN[def.fun] && SNEEZE_BITS[def.fun], `${id}: its surprises exist`); for (const k of FUN[def.fun]) ok(def.steps.some((s) => (SURPRISES[k].after || SURPRISES[k].on).includes(s.mechanic)), `${id}: ${k} fits one of its steps`); }
   def.steps.forEach((step, i) => {
     const name = `${id} step ${i + 1}`, her = lara(def.stage?.lara, step), face = her?.face(), head = her?.head();

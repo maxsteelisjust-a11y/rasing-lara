@@ -161,6 +161,42 @@ export function robot(g, { patience = 90000, on = false } = {}) {
       return [p.x + mem.s.x + fx * mem.gone, p.y + mem.s.y + fy * mem.gone];
     },
     fluff: (m, mem) => { if (m.done || m.t < 400) return false; mem.d = !mem.d; return mem.d && [360, 900]; },
+    // The kitchen: p(x, y) = a point of the counter on the screen.
+    crack: (m, mem) => {
+      const now = performance.now(), p = (x, y) => { const q = m.out(x, y); return [q.x, q.y]; };
+      if (m.over || m.state === 'fall') { mem.x = 0; return false; }
+      if (m.state === 'pull') { if (!mem.x) { mem.x = 1; return false; } mem.x += 30; return p(Math.min(130, mem.x - 30), -262); }
+      if (now < (mem.next || 0)) return false;
+      mem.next = now + 160; mem.d = !mem.d;
+      return mem.d && p(0, -262);
+    },
+    pour: (m) => { const q = m.out(150, -200); return !m.over && m.level < m.step.line - 0.05 && [q.x, q.y]; },
+    whisk: (m, mem) => {
+      if (m.over) return false;
+      const now = performance.now(), c = m.middle, q = m.out(c.x, c.y); mem.a = (mem.a || 0) + Math.min(1.3, ((now - (mem.was || now)) / 1000) * 6.2); mem.was = now;
+      return [q.x + Math.cos(mem.a) * 130, q.y + Math.sin(mem.a) * 100];
+    },
+    chop: (m, mem) => { const now = performance.now(), q = m.out(0, 60); if (m.over || m.t < m.ready || (now < (mem.next || 0) && !mem.d)) return false; mem.d = !mem.d; if (mem.d) mem.next = now + 240; return mem.d && [q.x, q.y]; },
+    pan: (m, mem) => {
+      const q = m.out(0, 0);
+      if (m.over || m.state === 'wait' || m.state === 'done') return false;
+      if (m.state === 'fly') return mem.y ? [q.x + m.land - m.start + (mem.x || 0), q.y - 60] : false;
+      if (m.t - m.since < 800) { mem.y = 0; return false; }
+      if (!mem.y) { mem.y = 80; mem.x = m.x; } else mem.y -= 50;
+      return [q.x + mem.x, q.y + mem.y];
+    },
+    pot: (m) => { const q = m.out(0, 110); return !m.over && !m.judged && m.shut && (m.held ? m.heat < 0.77 : m.heat < 0.4) && [q.x, q.y]; },
+    oven: (m) => { const q = m.out(0, 60); return !m.over && m.b > 0.97 && [q.x, q.y]; },
+    top: (m, mem) => {
+      const now = performance.now(), dish = m.set.dish, k = 1, at = (x, y) => { const q = m.out((x - 300) * k, 10 + (y - 260) * k); return [q.x, q.y]; };
+      if (m.over) return false;
+      if (m.wet) { const left = dish.spots.filter((s) => !s.n), s = left[(mem.i = (mem.i || 0) + 7) % left.length]; return dish.share() < 0.86 && s ? at(s.x, s.y) : false; }
+      if (mem.d) { mem.d = false; mem.next = now + 260; return false; }
+      if (now < (mem.next || 0) || m.falls || m.n >= m.step.count) return false;
+      const [ax, ay, rx, ry] = dish.area, a = m.n * 2.4, r = 0.25 + 0.6 * ((m.n * 0.37) % 1);
+      mem.d = true;
+      return at(ax + Math.cos(a) * rx * r, ay + Math.sin(a) * ry * r + 14);
+    },
     shake: (m, mem) => {
       if (mem.up) { mem.up -= 60; if (mem.up < 700) { mem.up = 0; return false; } return [360, mem.up]; }
       if (m.over || m.state !== 'wait' || m.raised || m.best - m.s > 190) return false;
@@ -168,6 +204,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
       return [360, 1100];
     },
   };
+  CARE.twirl = CARE.whisk;
   const PLAY = {
     wait: () => sleep(80),
     tap: async ({ at }) => { await mouse.click(...at); await sleep(150); },

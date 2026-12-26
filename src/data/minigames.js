@@ -53,7 +53,7 @@ export const RATING = {
 export const PACE = { ring: 0.8, ringFirst: 350, ringLeast: 850, hold: 0.85, between: 800, flow: 300, care: 350, end: 470, endFlow: 300 };
 
 // How much a care game changes from one time to the next (minigames/vary.js): the ring's place [across, down] and the pink zone, each at most this far either way (shares of the area, of the gauge).
-export const VARY = { ring: [0.06, 0.03], zone: 0.05 };
+export const VARY = { line: 0.12, heat: 0.18 };
 
 // Cooking games and the bakery's one touch share one stage: Lara watches from the corner, begging with her paw.
 export const COOK_STAGE = { lara: { pose: 'paw', at: [0.5, 0.97], h: 0.62 }, back: 'ui/mg_bg_kitchen' };
@@ -74,83 +74,62 @@ export const MINIGAMES = {
 
   // Cooking (kitchen stove, data/recipes.js).
   cook_pancakes: {
-    title: 'Puppy pancakes', icon: '🥞', level: 1, stage: COOK_STAGE, fun: 'cook', swap: [0, 1], dish: 'items/dish_pancakes',
+    title: 'Puppy pancakes', icon: '🥞', level: 1, set: 'kitchen', tall: true, fun: 'cook', swap: [0, 1], plate: 'items/dish_pancakes',
     steps: [
-      { mechanic: 'ring', title: 'Crack the egg', tip: 'Tap when the ring meets the egg', count: 2, ms: 1500, img: 'items/food_egg', imgDone: 'ui/cook_crack_egg', again: true, imgSize: 0.42, at: [0.5, 0.46] },
-      { mechanic: 'hold', title: 'Pour the milk', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1600, zone: [0.6, 0.84], img: 'ui/cook_pour', size: 0.42, pours: [0.27, 0.58] },
-      { mechanic: 'stir', title: 'Mix the batter', tip: 'Stir round and round, not too fast', turns: 3, speed: [0.45, 1.5], img: 'ui/cook_bowl',
-        mix: { from: 0xfffaf0, to: 0xf3d08c, lumps: [0xffb52e, 0xffffff, 0xffc23d, 0xfff1d6, 0xffffff] } },
-      { mechanic: 'ring', title: 'Flip!', tip: 'Tap to flip when the ring closes', count: 3, ms: 1400, img: 'ui/cook_flip', imgSize: 0.42, at: [0.5, 0.46], act: 'toss' },
+      { mechanic: 'crack', title: 'Crack the eggs', tip: 'Tap twice, then pull it apart', count: 2 },
+      { mechanic: 'pour', title: 'Pour the milk', tip: 'Hold, let go at the golden line', img: 'items/food_milk', line: 0.62 },
+      { mechanic: 'whisk', title: 'Mix the batter', tip: 'Calm circles in the bowl', turns: 4, speed: [0.45, 1.5], colour: 0xfffaf0, to: 0xf3d08c, lumps: [0xfff1d6, 0xffffff, 0xf6e2b6, 0xffffff, 0xfff1d6] },
+      { mechanic: 'pan', title: 'Flip!', tip: 'Swipe up, then catch it with the pan', count: 3, drift: [0.5, -0.8, 0.9] },
     ],
   },
   cook_porridge: {
-    title: 'Berry milk porridge', icon: '🥣', level: 1, stage: COOK_STAGE, fun: 'cook',
+    title: 'Berry milk porridge', icon: '🥣', level: 1, set: 'kitchen', tall: true, fun: 'cook',
     steps: [
-      { mechanic: 'hold', title: 'Pour the milk', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1600, zone: [0.6, 0.84], img: 'ui/cook_pour', size: 0.42, pours: [0.27, 0.58] },
-      { mechanic: 'stir', title: 'Stir the rice', tip: 'Stir slowly so nothing splashes', turns: 4, speed: [0.45, 1.4], img: 'ui/cook_bowl',
-        mix: { from: 0xffffff, to: 0xf9e6e2, lumps: [0xf1e2c4, 0xffffff, 0xf1e2c4, 0xfaf0dc, 0xf1e2c4, 0xffffff] } },
-      { mechanic: 'ring', title: 'Berries on top', tip: 'Tap as each ring closes to drop a berry', count: 3, ms: 1400, img: 'items/food_berries', imgSize: 0.3, at: [0.5, 0.42],
-        onto: { img: 'ui/cook_bowl', done: 'items/dish_porridge', at: [0.66, 0.82], size: 0.32, lies: [0.5, 0.2, 0.3, 0.06] } },
+      { mechanic: 'pour', title: 'Pour the milk', tip: 'Hold, let go at the golden line', img: 'items/food_milk', line: 0.62 },
+      { mechanic: 'whisk', title: 'Stir the rice', tip: 'Calm circles in the bowl', turns: 5, speed: [0.45, 1.4], colour: 0xffffff, to: 0xf9e0dc, lumps: [0xf1e2c4, 0xffffff, 0xf1e2c4, 0xfaf0dc, 0xf1e2c4, 0xffffff] },
+      { mechanic: 'pot', title: 'Let it simmer', tip: 'Hold the flame, let go before it boils over', count: 2, drops: ['items/food_rice'], broth: 0xfbe9e2 },
+      { mechanic: 'top', title: 'Berries on top', tip: 'Put them wherever you like', dish: 'porridge', count: 8, size: 104, things: ['items/food_berries', 'items/bake_berry'] },
     ],
   },
   cook_stew: {
-    title: 'Chicken carrot stew', icon: '🍲', level: 2, stage: COOK_STAGE, fun: 'cook', swap: [1, 2],
+    title: 'Chicken carrot stew', icon: '🍲', level: 2, set: 'kitchen', tall: true, fun: 'cook', plate: 'items/dish_stew',
     steps: [
-      { mechanic: 'trace', title: 'Chop the carrots', tip: 'Slice along each dotted line', img: 'ui/cook_chop', size: 0.72, chips: [0xffa24a, 0xe8792b],
-        paths: [[[0.4, 0.46], [0.4, 0.74]], [[0.49, 0.46], [0.49, 0.74]], [[0.58, 0.46], [0.58, 0.74]]] },
-      { mechanic: 'stir', title: 'Stir the pot', tip: 'Keep a steady circle', turns: 4, speed: [0.5, 1.4], img: 'ui/cook_bowl',
-        mix: { from: 0xfbeed0, to: 0xe3a552, lumps: ['items/food_carrot', 'items/food_chicken', 'items/food_carrot'], stay: true } },
-      { mechanic: 'hold', title: 'Simmer', tip: 'Hold to heat, let go before it bubbles over', count: 2, fillMs: 1500, zone: [0.58, 0.78], img: 'items/cooking_pot', size: 0.36, steam: true, boil: true },
-      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1300, img: 'items/dish_stew', imgSize: 0.42, at: [0.5, 0.46], act: 'serve' },
+      { mechanic: 'chop', title: 'Chop chop!', tip: 'Quick taps, slice by slice', things: ['items/food_carrot', 'items/food_carrot', 'items/food_chicken'], cuts: 6 },
+      { mechanic: 'whisk', title: 'Stir it all up', tip: 'Calm circles in the bowl', turns: 4, speed: [0.5, 1.4], colour: 0xfbeed0, to: 0xe3a552, lumps: ['items/food_carrot', 'items/food_chicken', 'items/food_carrot'], stay: true },
+      { mechanic: 'pot', title: 'Let it simmer', tip: 'Hold the flame, let go before it boils over', count: 3, drops: ['items/food_carrot', 'items/food_chicken'], broth: 0xe3a552 },
     ],
   },
   cook_cake: {
-    title: 'Pumpkin moon cake', icon: '🎂', level: 3, stage: COOK_STAGE, fun: 'cook',
+    title: 'Pumpkin moon cake', icon: '🎂', level: 3, set: 'kitchen', tall: true, fun: 'cook',
     steps: [
-      { mechanic: 'ring', title: 'Crack the eggs', tip: 'Tap when the ring meets the egg', count: 3, ms: 1300, img: 'items/food_egg', imgDone: 'ui/cook_crack_egg', again: true, imgSize: 0.42, at: [0.5, 0.46] },
-      { mechanic: 'stir', title: 'Whisk the batter', tip: 'Fast but smooth, no splashes', turns: 5, speed: [0.55, 1.35], img: 'ui/cook_bowl',
-        mix: { from: 0xffe9b8, to: 0xf2a94f, lumps: [0xffb52e, 0xf08a2c, 0xffffff, 0xffb52e, 0xf08a2c] } },
-      { mechanic: 'hold', title: 'Fill the tin', tip: 'Hold to pour, let go in the pink zone', count: 2, fillMs: 1400, zone: [0.62, 0.8], img: 'items/cake_tin', size: 0.42, spray: 'batter', from: [0.62, 0.08], tin: { fill: [0, 0.92], colour: [0xf2a94f, 0xf2a94f] } },
-      { mechanic: 'hold', title: 'Bake', tip: 'Hold to bake, let go before it burns', count: 2, fillMs: 1400, zone: [0.6, 0.76], img: 'items/cake_tin', size: 0.42, steam: true, tin: { fill: [0.92, 1], puff: [0, 1], colour: [0xf2a94f, 0xd98430] } },
-      { mechanic: 'trace', title: 'Decorate', tip: 'Draw the icing along the dots', img: 'items/dish_cake', size: 0.62, ink: [0xffb6d3, 0xffffff],
-        paths: [[[0.2, 0.5], [0.35, 0.4], [0.5, 0.5], [0.65, 0.4], [0.8, 0.5]]] },
+      { mechanic: 'crack', title: 'Crack the eggs', tip: 'Tap twice, then pull it apart', count: 3 },
+      { mechanic: 'whisk', title: 'Whisk the batter', tip: 'Calm circles in the bowl', turns: 5, speed: [0.55, 1.35], colour: 0xffe9b8, to: 0xf2a94f, lumps: [0xf08a2c, 0xffffff, 0xf08a2c, 0xfff1d6] },
+      { mechanic: 'oven', title: 'Bake it', tip: 'Tap when it is golden', bakes: 'cake', ms: 6200 },
+      { mechanic: 'top', title: 'Icing and moons', tip: 'Rub the icing on, then decorate', dish: 'cake', sauce: 0xfff3e6, count: 7, size: 84, things: ['items/bake_berry', 'items/bake_mooncake', 'items/bake_sprinkles'] },
     ],
   },
-
-  // The quests' recipes (docs/TOWN_PLAN.md §8): her favourites.
   cook_pizza: {
-    title: 'Moon pizza', icon: '🍕', level: 2, stage: COOK_STAGE, fun: 'cook', quick: 2,
+    title: 'Moon pizza', icon: '🍕', level: 2, set: 'kitchen', tall: true, fun: 'cook', quick: 1, bakes: true,
     steps: [
-      { mechanic: 'stir', title: 'Knead the dough', tip: 'Round and round, nice and even', turns: 3, speed: [0.5, 1.4], img: 'ui/cook_bowl',
-        mix: { from: 0xffffff, to: 0xf3d9a4, lumps: [0xffffff, 0xefdcb4, 0xffffff, 0xefdcb4] } },
-      { mechanic: 'trace', title: 'Spread the sauce', tip: 'Follow the dots across the base', img: 'items/dish_pizza', size: 0.62, raw: [0.94, 0.8], ink: [0xd9452f, 0xf0745a],
-        paths: [[[0.25, 0.46], [0.5, 0.38], [0.75, 0.46]], [[0.25, 0.58], [0.5, 0.66], [0.75, 0.58]]] },
-      { mechanic: 'ring', title: 'Cheese!', tip: 'Tap as each ring closes to drop cheese', count: 3, ms: 1300, img: 'items/food_cheese', imgSize: 0.3, at: [0.5, 0.42],
-        onto: { img: 'items/dish_pizza', at: [0.66, 0.82], size: 0.36, lies: [0.5, 0.45, 0.3, 0.24], raw: [0.8, 0.5] } },
-      { mechanic: 'hold', title: 'Bake', tip: 'Hold to bake, let go before it burns', count: 2, fillMs: 1500, zone: [0.6, 0.78], img: 'items/dish_pizza', size: 0.42, steam: true, raw: [0.5, 0] },
+      { mechanic: 'whisk', title: 'Knead the dough', tip: 'Calm circles in the bowl', turns: 5, speed: [0.5, 1.4], colour: 0xffffff, to: 0xf3d9a4, lumps: [0xffffff, 0xefdcb4, 0xffffff, 0xefdcb4] },
+      { mechanic: 'top', title: 'Everything on it', tip: 'Rub the sauce on, then the toppings', dish: 'pizza', sauce: 0xd9452f, count: 9, size: 96, things: ['items/food_cheese', 'items/food_tomato', 'items/food_cheese', 'items/noodle_topping_basil', 'items/noodle_topping_mushrooms'] },
+      { mechanic: 'oven', title: 'Bake it', tip: 'Tap when it is golden', bakes: 'dish', ms: 5600 },
     ],
   },
   cook_spaghetti: {
-    title: 'Spaghetti', icon: '🍝', level: 2, stage: COOK_STAGE, fun: 'cook', swap: [0, 1],
+    title: 'Spaghetti', icon: '🍝', level: 2, set: 'kitchen', tall: true, fun: 'cook', swap: [0, 1], plate: 'items/dish_spaghetti',
     steps: [
-      { mechanic: 'hold', title: 'Boil the noodles', tip: 'Hold to heat, let go before it bubbles over', count: 2, fillMs: 1500, zone: [0.6, 0.8], img: 'items/cooking_pot', size: 0.36, steam: true, boil: true },
-      { mechanic: 'trace', title: 'Chop the tomatoes', tip: 'Slice along each dotted line', img: 'items/food_tomato', size: 0.62, cuts: true,
-        paths: [[[0.4, 0.44], [0.4, 0.72]], [[0.5, 0.44], [0.5, 0.72]], [[0.6, 0.44], [0.6, 0.72]]] },
-      { mechanic: 'stir', title: 'Toss it in sauce', tip: 'Keep a steady circle', turns: 4, speed: [0.5, 1.35], img: 'ui/cook_bowl',
-        mix: { from: 0xf7dd97, to: 0xe0623a, lumps: ['items/food_tomato', 0xd9452f, 0xd9452f, 0xd9452f] } },
-      { mechanic: 'ring', title: 'Twirl it up', tip: 'Tap when the ring meets the plate', count: 2, ms: 1300, img: 'items/dish_spaghetti', imgSize: 0.42, at: [0.5, 0.46], act: 'serve' },
+      { mechanic: 'pot', title: 'Boil the noodles', tip: 'Hold the flame, let go before it boils over', count: 3, drops: ['items/food_noodles'], broth: 0xf7e3a8 },
+      { mechanic: 'chop', title: 'Chop the tomatoes', tip: 'Quick taps, slice by slice', things: ['items/food_tomato', 'items/food_tomato', 'items/food_tomato'], cuts: 6 },
+      { mechanic: 'twirl', title: 'Twirl it up', tip: 'Turn the fork in calm circles', turns: 5, speed: [0.5, 1.4] },
     ],
   },
   cook_ramen: {
-    title: 'Cosy ramen', icon: '🍜', level: 3, stage: COOK_STAGE, fun: 'cook', swap: [1, 2, 3],
+    title: 'Cosy ramen', icon: '🍜', level: 3, set: 'kitchen', tall: true, fun: 'cook', swap: [0, 1],
     steps: [
-      { mechanic: 'stir', title: 'Simmer the broth', tip: 'Slow and smooth', turns: 4, speed: [0.5, 1.3], img: 'ui/cook_bowl',
-        mix: { from: 0xfdf0cf, to: 0xdf9738, lumps: [0xffd9a0, 0xffffff, 0xffd9a0] } },
-      { mechanic: 'hold', title: 'Noodles in', tip: 'Hold to boil, let go in the pink zone', count: 2, fillMs: 1400, zone: [0.62, 0.8], img: 'items/cooking_pot', size: 0.36, steam: true, boil: true },
-      { mechanic: 'ring', title: 'Crack the egg', tip: 'Tap when the ring meets the egg', count: 3, ms: 1300, img: 'items/food_egg', imgDone: 'ui/cook_crack_egg', again: true, imgSize: 0.42, at: [0.5, 0.46] },
-      { mechanic: 'trace', title: 'Slice the chicken', tip: 'Slice along each dotted line', img: 'items/food_chicken', size: 0.62, cuts: true,
-        paths: [[[0.42, 0.44], [0.36, 0.7]], [[0.53, 0.44], [0.47, 0.7]], [[0.64, 0.44], [0.58, 0.7]]] },
-      { mechanic: 'ring', title: 'Serve it up', tip: 'Tap when the ring meets the bowl', count: 2, ms: 1200, img: 'items/dish_ramen', imgSize: 0.42, at: [0.5, 0.46], act: 'serve' },
+      { mechanic: 'chop', title: 'Slice the chicken', tip: 'Quick taps, slice by slice', things: ['items/food_chicken', 'items/food_chicken'], cuts: 7 },
+      { mechanic: 'pot', title: 'Noodles in', tip: 'Hold the flame, let go before it boils over', count: 3, drops: ['items/food_noodles'], broth: 0xdf9738 },
+      { mechanic: 'top', title: 'Lay the bowl', tip: 'Put it all wherever you like', dish: 'ramen', count: 8, size: 112, things: ['items/noodle_topping_egg', 'items/noodle_topping_chicken', 'items/noodle_topping_mushrooms', 'items/noodle_topping_basil'] },
     ],
   },
 

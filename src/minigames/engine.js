@@ -126,6 +126,7 @@ export class MinigameScene extends Phaser.Scene {
     this.surprise = new StageSurprise(this, this.def.fun, this.def.steps, this.opts.surprise);
     this.outcome = null;
     this.results = [];
+    this.tasted = false;
     this.index = -1;
     this.taught = new Set();   // moves whose card was shown in this game: their line stays under the title
     this.dots.forEach((d) => d.setFillStyle(DOT.todo));
@@ -345,6 +346,7 @@ export class MinigameScene extends Phaser.Scene {
     this.tipText.setText('');
     this.fb.combo(0);
     this.window.progress(1);
+    if (this.set?.taste && !this.tasted) { this.tasted = true; this.set.taste(tier, () => { if (this.sys.isActive()) this.finish(); }); return; }      // first she tries what he cooked
     this.kept.forEach((o) => o.destroy());
     if (this.def.quick) { this.close(); return; }
     bus.emit('minigame:result', stars);
@@ -354,7 +356,7 @@ export class MinigameScene extends Phaser.Scene {
       return;
     }
     const lines = this.opts.rewards?.(stars, score) || [];
-    this.fb.results({ stars, tier, title: this.def.title, ribbon: this.def.ribbon, lines, onDone: () => this.close() });
+    this.fb.results({ stars, tier, title: this.def.title, ribbon: this.def.ribbon, lines, face: this.set?.face?.(tier), onDone: () => this.close() });
   }
 
   close() {

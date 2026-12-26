@@ -31,3 +31,19 @@ export const BRUSH = {
   places: { tail: [0.12, 0.8], hip: [0.8, 0.87], flank: [0.33, 0.87], left_ear: [0.23, 0.52], right_ear: [0.89, 0.46], chest: [0.56, 0.8], crown: [0.5, 0.15] },     // where a tangle can sit
   fluff: { waits: 4500, big: 1.12, mirror: 850, looks: 1500, last: 900 },    // it goes by itself after `waits`; how big she is; when the mirror comes, how long she looks, and how long she smiles at the end
 };
+
+// Cooking (the stage: care/kitchen.js; the moves: mechanics/crack … twirl). Lengths are px in the window (680 wide), places are measured from the middle of the counter, `off` = how far beside the best moment still counts as "good".
+export const KITCHEN = {
+  room: { day: 'rooms/kitchen_day', night: 'rooms/kitchen_night', from: [220, 395], wide: 640 },
+  edge: 0.4, mid: 0.55, front: 74,                                           // the counter's far edge and the middle of what stands on it (shares of the window's height), and its front board
+  lara: { tall: 0.66, under: 0.35 },                                         // how tall she is (share of the window's width), and how much of her is behind the counter
+  snatch: 7000, sniff: [3800, 7600], taste: 1900,                            // she steals a piece when nothing has happened for so long; how often she sniffs; how long she tastes the dish
+  crack: { taps: 2, pull: 84, wild: 2600, slow: [5000, 9000] },              // px to pull the shell apart; quicker than `wild` px a second it splashes; slower than this is only great, good
+  pour: { ms: 3000, line: 0.62, off: 0.17, calm: 550 },                      // ms from empty to the brim; where the line is; ms after letting go until it is judged
+  whisk: { near: 26, splash: 1.35, late: 350 },                              // the finger has to be so far from the middle; so much quicker than the good speed splashes
+  chop: { glide: 90, quick: [380, 620], praise: 3 },                         // ms a tap for perfect, great; how often a word comes per thing
+  pan: { cook: 750, fly: 1150, high: 560, drift: 165, reach: 120, swipe: 62 },   // a side cooks so long; the pancake's flight; how far beside it comes down at most; how far beside the pan it can still be caught; px of a swipe
+  pot: { heat: 3000, cool: 1500, best: 0.8, off: 0.17, low: 0.45 },          // ms until it boils over, and until it is calm again; the best heat to let go
+  oven: { off: 0.2, burnt: 1.34 },                                           // golden is 1
+  top: { apart: 62, sauce: 0.8 },                                           // two toppings closer than this lie on top of each other; how much of the dish wants sauce or icing
+};
