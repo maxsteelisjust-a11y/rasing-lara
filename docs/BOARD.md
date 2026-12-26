@@ -16,7 +16,7 @@ Only one Claude Code chat works at a time.
 - [x] [Claude] **C0b. The launch test, short** — docs/LAUNCH_TEST.md. **Done (26 Dec 2026):** two real bugs mended (the puppet story's mark, a card over a talk); what was seen and left alone: docs/LOG.md
 - [ ] [ ] **C1. The owner plays it on the real phones;** what they find is fixed first
 - [ ] [ ] **C2. Last check:** everything played once more, speed on the Blackview Wave 10, old saves, leftovers and unused files out — docs/NIGHT_PLAN.md part 13 is the recipe
-- [ ] [Claude] **C3. The Android app (APK)** with the new icon (`assets/incoming/final_set/app_icon_*`) — DESIGN §15
+- [ ] [Claude] **C3. The Android app (APK)** — docs/ANDROID_APP.md. **Built and tested on three emulators, on `main` (26 Dec 2026).** Waits for one thing: the owner pastes the two secrets `LARA_KEY` and `LARA_KEY_PASSWORD` on GitHub, then "Android app" runs once more and `RaisingLara.apk` is in the release. After that: on both phones, install, load the copy, sound, back button, close and open
 
 **Small art, whenever the owner feels like it (nothing waits for it):** Lara on the toilet from the front, walking pictures for the 8 town customers.
 

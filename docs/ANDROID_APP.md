@@ -15,13 +15,13 @@ The game itself is the same as in `RaisingLara.html`. The folder `app/` is only 
 - Never add a `pull_request` trigger to the workflow.
 
 ## How a build goes
-`build` (game into `app/www` by `tools/build_app.mjs`, then the app, unsigned) → `sign` → `test` (`tools/test_app.mjs` on two emulators: the Wave 10's screen with Android 15, the Samsung's shape with Android 16) → `publish` (only from `main`, only with the real key). When an app is already out, the test installs that one first and updates it, and the save must still be there.
+`build` (game into `app/www` by `tools/build_app.mjs`, then the app, unsigned) → `sign` → `test` (`tools/test_app.mjs` on three emulators: the Wave 10's screen with Android 15, the Samsung's shape with Android 16 and 17) → `publish` (only from `main`, only with the real key). When an app with the real key is already out, the test installs that one first and updates it, and the save must still be there.
 By hand: GitHub → Actions → "Android app" → Run workflow.
 
 ## What is different inside the app
 - `src/core/phoneApp.js` knows whether the game runs inside the app. Only two places ask: `ui/fullscreen.js` (always full screen, so those two rows are gone from Settings) and `ui/copyCards.js` ("Save the file" goes through `KeepFile.java` into Downloads).
 - "Load a copy" uses the phone's own file list. A copy is the same file in both versions, so it goes from the HTML version to the app and back.
-- `MainActivity.java`: no bars, back = a step back in the page's history (so `src/ui/back.js` decides), the phone's bigger letters don't touch the game (it has "Bigger text").
+- `MainActivity.java`: no bars; the room goes up to the edge and the buttons stand below the camera hole (it measures the hole itself, `tools/build_app.mjs` puts `--hole-top` in place of `env(safe-area-inset-top)`: some web views say it wrong); the keyboard pushes the page up; back = a step back in the page's history, taken by the page (so `src/ui/back.js` decides; a web view's own `goBack()` jumps over steps); the phone's bigger letters don't touch the game (it has "Bigger text").
 - No INTERNET permission: the app can't send anything anywhere. Only VIBRATE.
 - Needs Android 10 or newer.
 

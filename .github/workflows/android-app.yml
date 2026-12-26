@@ -5,7 +5,7 @@ name: Android app
 on:
   workflow_dispatch:
   push:
-    branches: [main, claude/jolly-brahmagupta-ugnpch]
+    branches: [main]
     paths:
       - index.html
       - src/**
@@ -137,19 +137,6 @@ jobs:
         run: |
           before=""; [ -f dist/before.apk ] && before=dist/before.apk
           node tools/test_app.mjs dist/RaisingLara.apk dist/RaisingLara.html dist/pictures $before
-      - name: TEMP sheet into the log
-        if: always()
-        run: |
-          pip install -q pillow 2>/dev/null || pip install -q --break-system-packages pillow
-          python3 -c "
-          from PIL import Image; import glob,base64,io
-          f=sorted(glob.glob('dist/pictures/*.png'),key=lambda p:(('failed' in p),int(p.split('/')[-1].split('-')[0]) if 'failed' not in p else 99))
-          ims=[Image.open(p).convert('RGB') for p in f]; ims=[i.resize((300,int(300*i.height/i.width))) for i in ims]
-          n=6; h=max(i.height for i in ims); s=Image.new('RGB',(306*n,(h+6)*((len(ims)+n-1)//n)))
-          for k,i in enumerate(ims): s.paste(i,(306*(k%n),(h+6)*(k//n)))
-          b=io.BytesIO(); s.save(b,'WEBP',quality=70); t=base64.b64encode(b.getvalue()).decode()
-          print('SHEET',f); [print('B64:'+t[a:a+4000]) for a in range(0,len(t),4000)]
-          "
       - uses: actions/upload-artifact@v4
         if: always()
         with:
