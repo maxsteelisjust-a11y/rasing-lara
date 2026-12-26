@@ -34,6 +34,7 @@ export class Chop extends CookMove {
     this.here.bringToTop(this.knife);
     this.run(this.strips, 170, { y: { from: -40, to: 92 } }, { ease: 'Quad.easeIn' });
     this.steals = key;
+    this.count('dot', things.length, this.i);
     this.n = 0; this.gap = null; this.ready = this.t + 180;
     this.hang(true);
   }
@@ -44,6 +45,7 @@ export class Chop extends CookMove {
     this.busy();
     if (this.over || this.t < this.ready || this.n >= this.step.cuts) return;
     this.at = p;
+    this.did();
     const { cuts, things } = this.step, s = this.strips[this.n], x = s.home + s.w / 2, now = performance.now();
     if (this.gap !== null) this.gaps.push(now - this.gap);
     this.gap = now;

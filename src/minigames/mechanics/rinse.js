@@ -42,6 +42,7 @@ export class Rinse extends Move {
     const share = this.gone / this.all / this.step.goal, wet = Phaser.Display.Color.ValueToColor, mix = Phaser.Display.Color.Interpolate.ColorWithColor(wet(WET[0]), wet(WET[1]), 100, Math.min(100, share * 100));
     const tint = Phaser.Display.Color.GetColor(mix.r, mix.g, mix.b);
     pet.img.setTint(tint); pet.lids.setTint(tint);
+    this.grows(share);
     this.mg.progress(share);
     this.quarters(share, this.step.secs);
     if (share >= 1) this.end();
@@ -58,5 +59,6 @@ export class Rinse extends Move {
       this.after(420, () => pet.emote('…'));
     } });
   }
+  hint() { return this.across(this.foam.spots.filter((s) => s.n > 0)); }
   destroy() { super.destroy(); this.pet.img.clearTint(); this.pet.lids.clearTint(); }
 }

@@ -3,6 +3,7 @@ import { BRUSH, CARE_LOOKS } from '../../data/careGames.js';
 import { CareRoom, roomPicture } from './room.js';
 import { Pet } from './pet.js';
 import { Coat } from './coat.js';
+import { Sign } from './sign.js';
 
 const GLASS = 220;      // the mirror's picture
 
@@ -13,6 +14,7 @@ export class Salon {
     const room = this.room = new CareRoom(mg, BRUSH.room), { W, H, sc } = room;
     this.sc = sc;
     this.pet = new Pet(room, { x: W / 2 + BRUSH.lara.right, y: H - BRUSH.lara.low, h: W * BRUSH.lara.tall });
+    this.sign = new Sign(room, H - BRUSH.lara.low - W * BRUSH.lara.tall - BRUSH.line);
     this.glints = room.add(sc.make.particles({ x: 0, y: 0, key: 'glow', add: false, config: { speed: { min: 10, max: 60 }, lifespan: 620, scale: { start: 1.3, end: 0 }, alpha: { start: 1, end: 0 }, tint: [0xfff3c4, 0xffffff, 0xffd3ea], blendMode: 'ADD', emitting: false } }), 24);
   }
 
@@ -55,8 +57,8 @@ export class Salon {
     return m;
   }
 
-  update(dt) { this.pet.update(dt); this.room.update(); }
-  destroy() { this.still(); this.pet.destroy(); this.room.destroy(); }
+  update(dt) { this.pet.update(dt); this.sign.update(dt); this.room.update(); }
+  destroy() { this.still(); this.sign.destroy(); this.pet.destroy(); this.room.destroy(); }
 }
 
 /** Shiny fur: brighter, with a few soft streaks of light. */

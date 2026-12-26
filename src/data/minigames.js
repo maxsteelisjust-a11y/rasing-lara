@@ -2,7 +2,7 @@
 // (src/minigames/mechanics/) and gives its numbers. New minigame = a new entry here, no code.
 // Positions are shares of the square play area: [0, 0] top-left, [1, 1] bottom-right.
 //
-// Step fields every mechanic understands: mechanic, title, tip (one short line), icon (picture on the tip card).
+// Step fields every mechanic understands: mechanic, title, tip (one short line; in bath, brushing and cooking the first line that says what to do, then = the one for the second half, the others: KITCHEN.says in data/careGames.js), icon (picture on the tip card).
 // ring:  count rings, ms = how long a ring takes to close, img = thing inside the ring, imgSize = its size (share of the area; the ring always fits round it), at = its place, or on the stage Lara: spot = a name in SPOTS (data/lara.js);
 //        size = ring size when there is no img.
 // stir:  turns = full circles to stir, speed = [slow, fast] good speed in turns per second, img = the bowl (ui/cook_bowl).
@@ -68,60 +68,60 @@ export const MINIGAMES = {
   cook_pancakes: {
     title: 'Puppy pancakes', icon: '🥞', level: 1, set: 'kitchen', tall: true, fun: 'cook', swap: [0, 1], plate: 'items/dish_pancakes',
     steps: [
-      { mechanic: 'crack', title: 'Crack the eggs', tip: 'Tap twice, then pull it apart', count: 2 },
-      { mechanic: 'pour', title: 'Pour the milk', tip: 'Hold, let go at the golden line', img: 'items/food_milk', line: 0.62 },
-      { mechanic: 'whisk', title: 'Mix the batter', tip: 'Calm circles in the bowl', turns: 4, speed: [0.45, 1.5], colour: 0xfffaf0, to: 0xf3d08c, lumps: [0xfff1d6, 0xffffff, 0xf6e2b6, 0xffffff, 0xfff1d6] },
-      { mechanic: 'pan', title: 'Flip!', tip: 'Swipe up, then catch it with the pan', count: 3, drift: [0.5, -0.8, 0.9] },
+      { mechanic: 'crack', title: 'Crack the eggs', tip: 'Tap the egg twice', count: 2 },
+      { mechanic: 'pour', title: 'Pour the milk', tip: 'Hold to pour, up to the line', img: 'items/food_milk', line: 0.62 },
+      { mechanic: 'whisk', title: 'Mix the batter', tip: 'Stir in slow circles', turns: 4, speed: [0.45, 1.5], colour: 0xfffaf0, to: 0xf3d08c, lumps: [0xfff1d6, 0xffffff, 0xf6e2b6, 0xffffff, 0xfff1d6] },
+      { mechanic: 'pan', title: 'Flip!', count: 3, drift: [0.5, -0.8, 0.9] },
     ],
   },
   cook_porridge: {
     title: 'Berry milk porridge', icon: '🥣', level: 1, set: 'kitchen', tall: true, fun: 'cook',
     steps: [
-      { mechanic: 'pour', title: 'Pour the milk', tip: 'Hold, let go at the golden line', img: 'items/food_milk', line: 0.62 },
-      { mechanic: 'whisk', title: 'Stir the rice', tip: 'Calm circles in the bowl', turns: 5, speed: [0.45, 1.4], colour: 0xffffff, to: 0xf9e0dc, lumps: [0xf1e2c4, 0xffffff, 0xf1e2c4, 0xfaf0dc, 0xf1e2c4, 0xffffff] },
-      { mechanic: 'pot', title: 'Let it simmer', tip: 'Hold the flame, let go before it boils over', count: 2, drops: ['items/food_rice'], broth: 0xfbe9e2 },
-      { mechanic: 'top', title: 'Berries on top', tip: 'Put them wherever you like', dish: 'porridge', count: 8, size: 104, things: ['items/food_berries', 'items/bake_berry'] },
+      { mechanic: 'pour', title: 'Pour the milk', tip: 'Hold to pour, up to the line', img: 'items/food_milk', line: 0.62 },
+      { mechanic: 'whisk', title: 'Stir the rice', tip: 'Stir in slow circles', turns: 5, speed: [0.45, 1.4], colour: 0xffffff, to: 0xf9e0dc, lumps: [0xf1e2c4, 0xffffff, 0xf1e2c4, 0xfaf0dc, 0xf1e2c4, 0xffffff] },
+      { mechanic: 'pot', title: 'Let it simmer', tip: 'Hold the pot to heat it', count: 2, drops: ['items/food_rice'], broth: 0xfbe9e2 },
+      { mechanic: 'top', title: 'Berries on top', tip: 'Tap to put the berries on', dish: 'porridge', count: 8, size: 92, things: ['items/food_berries', 'items/bake_berry'] },
     ],
   },
   cook_stew: {
     title: 'Chicken carrot stew', icon: '🍲', level: 2, set: 'kitchen', tall: true, fun: 'cook', plate: 'items/dish_stew',
     steps: [
-      { mechanic: 'chop', title: 'Chop chop!', tip: 'Quick taps, slice by slice', things: ['items/food_carrot', 'items/food_carrot', 'items/food_chicken'], cuts: 6 },
-      { mechanic: 'whisk', title: 'Stir it all up', tip: 'Calm circles in the bowl', turns: 4, speed: [0.5, 1.4], colour: 0xfbeed0, to: 0xe3a552, lumps: ['items/food_carrot', 'items/food_chicken', 'items/food_carrot'], stay: true },
-      { mechanic: 'pot', title: 'Let it simmer', tip: 'Hold the flame, let go before it boils over', count: 3, drops: ['items/food_carrot', 'items/food_chicken'], broth: 0xe3a552 },
+      { mechanic: 'chop', title: 'Chop chop!', tip: 'Tap, tap, tap to cut', things: ['items/food_carrot', 'items/food_carrot', 'items/food_chicken'], cuts: 6 },
+      { mechanic: 'whisk', title: 'Stir it all up', tip: 'Stir in slow circles', turns: 4, speed: [0.5, 1.4], colour: 0xfbeed0, to: 0xe3a552, lumps: ['care/bit_carrot', 'care/bit_chicken', 'care/bit_carrot'], stay: true },
+      { mechanic: 'pot', title: 'Let it simmer', tip: 'Hold the pot to heat it', count: 3, drops: ['care/bit_carrot', 'care/bit_chicken'], broth: 0xe3a552 },
     ],
   },
   cook_cake: {
     title: 'Pumpkin moon cake', icon: '🎂', level: 3, set: 'kitchen', tall: true, fun: 'cook',
     steps: [
-      { mechanic: 'crack', title: 'Crack the eggs', tip: 'Tap twice, then pull it apart', count: 3 },
-      { mechanic: 'whisk', title: 'Whisk the batter', tip: 'Calm circles in the bowl', turns: 5, speed: [0.55, 1.35], colour: 0xffe9b8, to: 0xf2a94f, lumps: [0xf08a2c, 0xffffff, 0xf08a2c, 0xfff1d6] },
-      { mechanic: 'oven', title: 'Bake it', tip: 'Tap when it is golden', bakes: 'cake', ms: 6200 },
-      { mechanic: 'top', title: 'Icing and moons', tip: 'Rub the icing on, then decorate', dish: 'cake', sauce: 0xfff3e6, count: 7, size: 84, things: ['items/bake_berry', 'items/bake_mooncake', 'items/bake_sprinkles'] },
+      { mechanic: 'crack', title: 'Crack the eggs', tip: 'Tap the egg twice', count: 3 },
+      { mechanic: 'whisk', title: 'Whisk the batter', tip: 'Stir in slow circles', turns: 5, speed: [0.55, 1.35], colour: 0xffe9b8, to: 0xf2a94f, lumps: [0xf08a2c, 0xffffff, 0xf08a2c, 0xfff1d6] },
+      { mechanic: 'oven', title: 'Bake it', tip: 'Wait till it is golden', bakes: 'cake', ms: 6200 },
+      { mechanic: 'top', title: 'Icing and berries', tip: 'Rub the icing all over', then: 'Tap to put berries on', dish: 'cake', sauce: 0xfff3e6, count: 7, size: 74, things: ['items/bake_berry', 'items/bake_sprinkles'] },
     ],
   },
   cook_pizza: {
     title: 'Moon pizza', icon: '🍕', level: 2, set: 'kitchen', tall: true, fun: 'cook', quick: 1, bakes: true,
     steps: [
-      { mechanic: 'whisk', title: 'Knead the dough', tip: 'Calm circles in the bowl', turns: 5, speed: [0.5, 1.4], colour: 0xffffff, to: 0xf3d9a4, lumps: [0xffffff, 0xefdcb4, 0xffffff, 0xefdcb4] },
-      { mechanic: 'top', title: 'Everything on it', tip: 'Rub the sauce on, then the toppings', dish: 'pizza', sauce: 0xd9452f, count: 9, size: 96, things: ['items/food_cheese', 'items/food_tomato', 'items/food_cheese', 'items/noodle_topping_basil', 'items/noodle_topping_mushrooms'] },
-      { mechanic: 'oven', title: 'Bake it', tip: 'Tap when it is golden', bakes: 'dish', ms: 5600 },
+      { mechanic: 'whisk', title: 'Knead the dough', tip: 'Stir in slow circles', turns: 5, speed: [0.5, 1.4], colour: 0xffffff, to: 0xf3d9a4, lumps: [0xffffff, 0xefdcb4, 0xffffff, 0xefdcb4] },
+      { mechanic: 'top', title: 'Everything on it', tip: 'Rub the sauce all over', then: 'Tap to put it all on', dish: 'pizza', sauce: 0xd9452f, count: 9, size: 104, things: ['items/food_cheese', 'care/bit_tomato', 'items/food_cheese', 'items/noodle_topping_basil', 'items/noodle_topping_mushrooms'] },
+      { mechanic: 'oven', title: 'Bake it', tip: 'Wait till it is golden', bakes: 'dish', ms: 5600 },
     ],
   },
   cook_spaghetti: {
     title: 'Spaghetti', icon: '🍝', level: 2, set: 'kitchen', tall: true, fun: 'cook', swap: [0, 1], plate: 'items/dish_spaghetti',
     steps: [
-      { mechanic: 'pot', title: 'Boil the noodles', tip: 'Hold the flame, let go before it boils over', count: 3, drops: ['items/food_noodles'], broth: 0xf7e3a8 },
-      { mechanic: 'chop', title: 'Chop the tomatoes', tip: 'Quick taps, slice by slice', things: ['items/food_tomato', 'items/food_tomato', 'items/food_tomato'], cuts: 6 },
-      { mechanic: 'twirl', title: 'Twirl it up', tip: 'Turn the fork in calm circles', turns: 5, speed: [0.5, 1.4] },
+      { mechanic: 'pot', title: 'Boil the noodles', tip: 'Hold the pot to heat it', count: 3, drops: ['items/food_noodles'], broth: 0xf7e3a8 },
+      { mechanic: 'chop', title: 'Chop the tomatoes', tip: 'Tap, tap, tap to cut', things: ['items/food_tomato', 'items/food_tomato', 'items/food_tomato'], cuts: 6 },
+      { mechanic: 'twirl', title: 'Twirl it up', tip: 'Turn the fork in circles', turns: 5, speed: [0.5, 1.4] },
     ],
   },
   cook_ramen: {
     title: 'Cosy ramen', icon: '🍜', level: 3, set: 'kitchen', tall: true, fun: 'cook', swap: [0, 1],
     steps: [
-      { mechanic: 'chop', title: 'Slice the chicken', tip: 'Quick taps, slice by slice', things: ['items/food_chicken', 'items/food_chicken'], cuts: 7 },
-      { mechanic: 'pot', title: 'Noodles in', tip: 'Hold the flame, let go before it boils over', count: 3, drops: ['items/food_noodles'], broth: 0xdf9738 },
-      { mechanic: 'top', title: 'Lay the bowl', tip: 'Put it all wherever you like', dish: 'ramen', count: 8, size: 112, things: ['items/noodle_topping_egg', 'items/noodle_topping_chicken', 'items/noodle_topping_mushrooms', 'items/noodle_topping_basil'] },
+      { mechanic: 'chop', title: 'Slice the chicken', tip: 'Tap, tap, tap to cut', things: ['items/food_chicken', 'items/food_chicken'], cuts: 7 },
+      { mechanic: 'pot', title: 'Noodles in', tip: 'Hold the pot to heat it', count: 3, drops: ['items/food_noodles'], broth: 0xdf9738 },
+      { mechanic: 'top', title: 'Lay the bowl', tip: 'Tap to put it all in', dish: 'ramen', count: 8, size: 112, things: ['items/noodle_topping_egg', 'items/noodle_topping_chicken', 'items/noodle_topping_mushrooms', 'items/noodle_topping_basil'] },
     ],
   },
 
@@ -130,16 +130,16 @@ export const MINIGAMES = {
     title: 'Bath time', icon: '🛁', level: 1, set: 'tub', tall: true, fun: 'bath',
     steps: [
       { mechanic: 'scrub', title: 'Scrub', tip: 'Rub her all over with the sponge', goal: 0.86, secs: 18, tickle: 0.5 },
-      { mechanic: 'rinse', title: 'Rinse', tip: 'Hold the shower over her and move it', goal: 0.95, secs: 17 },
-      { mechanic: 'shake', title: 'Here it comes!', tip: 'She holds still… swipe up with the towel!', waits: [1900, 1500] },
-      { mechanic: 'towel', title: 'Towel dry', tip: 'Rub her gently till she is fluffy', goal: 0.88, secs: 18 },
+      { mechanic: 'rinse', title: 'Rinse', tip: 'Hold and move the water over her', goal: 0.95, secs: 17 },
+      { mechanic: 'shake', title: 'Here it comes!', tip: 'Wait till she holds still…', waits: [1900, 1500] },
+      { mechanic: 'towel', title: 'Towel dry', tip: 'Rub her all over till she is fluffy', goal: 0.88, secs: 18 },
     ],
   },
   brush: {
     title: 'Brushing', icon: '🪮', level: 1, set: 'salon', tall: true, fun: 'brush',
     steps: [
-      { mechanic: 'groom', title: 'Brush her fur', tip: 'Long slow strokes, short ones on a tangle', goal: 0.9, secs: 32, tangles: ['tail', 'left_ear', 'hip'] },
-      { mechanic: 'fluff', title: 'The big fluff!', tip: 'One tap…', free: true },
+      { mechanic: 'groom', title: 'Brush her fur', tip: 'Brush slowly, the way her fur lies', goal: 0.9, secs: 32, tangles: ['tail', 'left_ear', 'hip'] },
+      { mechanic: 'fluff', title: 'The big fluff!', tip: 'Tap her!', free: true },
     ],
   },
 
@@ -150,18 +150,18 @@ export const MINIGAMES = {
   },
   train_come: {
     title: 'Run to Daddy', icon: '📣', tall: true, flow: true,
-    steps: [{ mechanic: 'dash', title: 'Run to Daddy', tip: 'Tap or swipe left and right' }],
+    steps: [{ mechanic: 'dash', title: 'Run to Daddy', tip: 'Tap ◀ ▶: catch treats, dodge the rest' }],
   },
   train_jump: {
     title: 'The course', icon: '🌟', tall: true, flow: true,
-    steps: [{ mechanic: 'course', title: 'The course', tip: 'Tap: hop · Hold: big jump' }],
+    steps: [{ mechanic: 'course', title: 'The course', tip: 'Tap: hop · Press and hold: big jump' }],
   },
   train_dig: {
     title: 'Where is it?', icon: '⛏️', tall: true, flow: true,
-    steps: [{ mechanic: 'search', title: 'Where is it?', tip: 'Tap a patch to dig, watch her nose' }],
+    steps: [{ mechanic: 'search', title: 'Where is it?', tip: 'Tap a patch 3 times to dig' }],
   },
   train_track: {
     title: 'Who was here?', icon: '👃', tall: true, flow: true,
-    steps: [{ mechanic: 'trail', title: 'Who was here?', tip: 'Watch the prints, then tap along' }],
+    steps: [{ mechanic: 'trail', title: 'Who was here?', tip: 'Watch the prints, then tap each one' }],
   },
 };

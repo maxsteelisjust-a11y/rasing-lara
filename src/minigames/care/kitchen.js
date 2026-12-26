@@ -6,8 +6,9 @@ import { CareRoom, roomPicture, isDark } from './room.js';
 import { Pet } from './pet.js';
 import { Bowl } from './bowl.js';
 import { Dish, DISH, dishImages } from './dish.js';
+import { Sign } from './sign.js';
 
-const PLUM = 0x7a3b66, FUR = 0xf6e6f6, EDGE = 0x4b2b63, NIGHT = 0xbcaede, SLIDE_MS = 260, BOWL_W = 430;
+const PLUM = 0x7a3b66, FUR = 0xf6e6f6, EDGE = 0x4b2b63, NIGHT = 0xbcaede, SLIDE_MS = 260, BOWL_W = 430, SERVED = { own: 580, painted: 500 };
 const FACES = { perfect: 'happy', great: 'happy', good: 'idle', almost: 'tilt' };
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
@@ -25,6 +26,7 @@ export class Kitchen {
     this.counter();
     this.drops = room.add(sc.make.particles({ x: 0, y: 0, key: 'glow', add: false, config: { speed: { min: 160, max: 520 }, angle: { min: 200, max: 340 }, gravityY: 1200, lifespan: 620, scale: { start: 1.5, end: 0.7 }, alpha: { start: 1, end: 0.3 }, emitting: false } }), 25);
     this.dish = new Dish(sc);
+    this.sign = new Sign(room, this.edge + KITCHEN.line, 13.5);      // under the edge, over the food; what flies up passes in front of it
   }
 
   /** The counter: its top from the far edge to the front board, and her two paws on it. */
@@ -44,8 +46,8 @@ export class Kitchen {
     if (this.night) { this.shadow = this.room.pen(26); this.shadow.setBlendMode('MULTIPLY').fillStyle(NIGHT, 1).fillRect(0, edge - 7, W, H); }
   }
 
-  /** Where the egg rolls along, on the screen: the far edge, to her nose. */
-  get shelf() { return this.room.box.y + this.edge + 34; }
+  /** Where the egg rolls along, on the screen: the far edge, to her nose, behind the line. */
+  get shelf() { return this.room.box.y + this.edge - 8; }
 
   // ---- the places on the counter -----------------------------------------------------------
   /** Slides this place in (the one before goes out to the left) and returns its box. A move that is begun again finds everything as it was. */
@@ -106,21 +108,24 @@ export class Kitchen {
   splash(colour, n = 12, at = { x: 0, y: -60 }) { this.drops.setParticleTint(colour); this.drops.emitParticleAt(this.mid.x + at.x, this.mid.y + at.y, n); }
   steam(at, size = 2) { this.sc.fxAt('steam', at, size, 1); }
 
-  /** The dish is done: it comes to her and she tastes it. then() when she has. */
+  /** The dish is done: it stands before her, big, to be looked at; then she tastes it. then() when she has. */
   taste(tier, then) {
-    const { sc, room, pet, mid } = this, wait = (ms, fn) => sc.time.delayedCall(ms, fn), own = !this.def.plate, key = own ? DISH : this.def.plate;
+    const { sc, room, pet, mid } = this, wait = (ms, fn) => sc.time.delayedCall(ms, fn), own = !this.def.plate, key = own ? DISH : this.def.plate, look = KITCHEN.seen;
     if (own && !this.dish.kind) { then(); return; }      // every step was skipped
-    if (own && this.def.bakes && !this.dish.baked) this.dish.bake(1);
-    this.dish.update();
-    if (this.now) sc.tweens.add({ targets: this.now, x: mid.x - room.W, duration: SLIDE_MS, ease: 'Quad.easeIn' });
+    if (own) this.dish.finish(this.def.bakes);
+    this.sign.hide();
+    const old = this.now;
+    if (old) sc.tweens.add({ targets: old, x: mid.x - room.W, duration: SLIDE_MS, ease: 'Quad.easeIn', onComplete: () => old.setVisible(false) });
     this.now = null;
     this.calm();
-    const o = room.put(key, mid.x + room.W, this.edge + 300, 24, own ? 500 : 420);
+    const o = this.served = room.put(key, mid.x + room.W, this.edge + 330, 24, own ? SERVED.own : SERVED.painted), glint = (dx, dy, size) => sc.fxAt('magic_twinkle', { x: room.box.x + mid.x + dx, y: room.box.y + o.y + dy }, size);
     sc.tweens.add({ targets: o, x: mid.x, duration: SLIDE_MS, ease: 'Back.easeOut' });
     this.steam({ x: room.box.x + mid.x, y: room.box.y + o.y - 60 }, 2.6);
-    wait(SLIDE_MS + 120, () => { pet.watch(null); pet.shut(true); sc.tweens.add({ targets: pet.body, y: this.home.y + 26, duration: 170, yoyo: true, repeat: 2, ease: 'Sine.easeInOut' }); pet.emote('*nom*'); });
-    wait(SLIDE_MS + 120 + 1020, () => { pet.wear(FACES[tier], true); if (tier !== 'almost') { pet.love(tier === 'perfect' ? 12 : 7); pet.hop(26); } else pet.emote('?'); });
-    wait(KITCHEN.taste, then);
+    pet.watch({ x: room.box.x + mid.x, y: room.box.y + o.y }); this.drool(true);
+    [[-190, -120, 2.8], [180, -40, 2.4], [-60, 90, 2.2], [120, -170, 2.6]].forEach(([dx, dy, size], i) => wait(SLIDE_MS + 90 + i * 230, () => glint(dx, dy, size)));
+    wait(SLIDE_MS + look, () => { this.drool(false); pet.watch(null); pet.shut(true); sc.tweens.add({ targets: pet.body, y: this.home.y + 26, duration: 170, yoyo: true, repeat: 2, ease: 'Sine.easeInOut' }); pet.emote('*nom*'); });
+    wait(SLIDE_MS + look + 1020, () => { pet.wear(FACES[tier], true); if (tier !== 'almost') { pet.love(tier === 'perfect' ? 12 : 7); pet.hop(26); } else pet.emote('?'); });
+    wait(look + KITCHEN.taste, then);
   }
 
   /** Her face at the results, by how well he cooked. */
@@ -131,8 +136,9 @@ export class Kitchen {
     if (this.clock > this.sniffAt && !this.wet) { const [a, b] = KITCHEN.sniff; this.sniffAt = this.clock + a + Math.random() * (b - a); this.pet.sign('*sniff*'); this.sc.tweens.add({ targets: this.pet, squash: 1.025, duration: 110, yoyo: true, repeat: 2 }); }
     if (this.drop) this.drop.setScale(0.2, 0.2 + 0.24 * (0.5 + 0.5 * Math.sin(this.clock / 420)));
     this.dish.update();
+    this.sign.update(dt);
     this.pet.update(dt);
     this.room.update();
   }
-  destroy() { this.sc.tweens.killTweensOf([this.pet, this.pet.body]); for (const b of Object.values(this.places)) this.sc.tweens.killTweensOf(b); this.pet.destroy(); this.room.destroy(); }
+  destroy() { this.sc.tweens.killTweensOf([this.pet, this.pet.body]); for (const b of Object.values(this.places)) this.sc.tweens.killTweensOf(b); this.sign.destroy(); this.pet.destroy(); this.room.destroy(); }
 }

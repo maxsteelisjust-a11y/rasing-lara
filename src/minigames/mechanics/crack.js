@@ -4,7 +4,7 @@ import { bus } from '../../core/bus.js';
 import { KITCHEN } from '../../data/careGames.js';
 import { CookMove } from '../care/cook.js';
 
-const C = KITCHEN.crack, KEY = 'items/food_egg', TIERS = ['perfect', 'great', 'good', 'almost'], EGG = { y: -262, w: 168 };
+const C = KITCHEN.crack, SAY = KITCHEN.says.crack, KEY = 'items/food_egg', TIERS = ['perfect', 'great', 'good', 'almost'], EGG = { y: -244, w: 168 };
 const JAG = [[0.5, 0], [0.44, 0.13], [0.56, 0.25], [0.43, 0.38], [0.57, 0.5], [0.44, 0.63], [0.55, 0.76], [0.45, 0.88], [0.5, 1]];      // the crack, from the top of the egg to its foot
 
 export class Crack extends CookMove {
@@ -32,8 +32,10 @@ export class Crack extends CookMove {
     if (this.n >= this.step.count) { this.finish(null, { ms: 350 }); return; }
     Object.assign(this, { taps: 0, extra: 0, wild: false, began: this.t, state: 'tap', from: null });
     this.lines.clear(); this.arrows.setVisible(false); this.yolk.setVisible(false);
+    this.count('egg', this.step.count, this.n);
+    if (this.n) this.ask(this.step.tip);
     for (const o of this.halves) o.setPosition(0, EGG.y).setAngle(0).setAlpha(1);
-    this.run(this.halves, 180, { y: { from: EGG.y - 120, to: EGG.y } }, { ease: 'Back.easeOut' });
+    this.run(this.halves, 180, { y: { from: EGG.y - 50, to: EGG.y } }, { ease: 'Back.easeOut' });
   }
 
   down(p) {
@@ -54,6 +56,7 @@ export class Crack extends CookMove {
   /** Cracked: small arrows show that it wants to be pulled apart. */
   ready() {
     this.state = 'pull';
+    if (this.n) this.ask(SAY.pull); else this.anew(SAY.pull);
     this.arrows.clear().setVisible(true);
     for (const s of [-1, 1]) for (const [col, w] of [[0x7a3b66, 20], [0xffffff, 10]]) this.arrows.lineStyle(w, col, 1).strokePoints([{ x: s * 122, y: -26 }, { x: s * 150, y: 0 }, { x: s * 122, y: 26 }]);
   }
@@ -71,7 +74,7 @@ export class Crack extends CookMove {
   }
   up() {
     if (this.state === 'pull' && this.from !== null && !this.over) {
-      if (!this.moved && this.taps++ >= C.taps) this.extra++;      // one tap too many: a bit of shell goes in
+      if (!this.moved && this.taps++ >= C.taps) { this.extra++; this.slip(SAY.shell); }      // one tap too many: a bit of shell goes in
       this.halves.forEach((o) => o.setPosition(0, EGG.y).setAngle(0));
       this.lines.setVisible(true);
     }
@@ -81,6 +84,8 @@ export class Crack extends CookMove {
   open() {
     const { set } = this, took = this.t - this.began, tier = TIERS[Math.min(3, Math.min(1, this.extra) + (this.wild ? 1 : 0) + (took > C.slow[1] ? 2 : took > C.slow[0] ? 1 : 0))], to = set.bowl.at(Math.max(0.15, set.bowl.state.level));
     this.state = 'fall';
+    this.did();
+    if (this.wild) this.slip(SAY.wild);
     this.lines.setVisible(true).clear(); this.arrows.setVisible(false);
     this.yolk.setVisible(true).setPosition(0, EGG.y + 20).setScale(0.8, 1.15);
     this.pet.watch(this.out(0, to.y));
@@ -99,5 +104,6 @@ export class Crack extends CookMove {
     for (const o of this.halves) this.run(o, 420, { x: o.side * 250, y: EGG.y - 60, angle: o.side * 120, alpha: 0 }, { ease: 'Quad.easeOut' });
   }
   focus() { return this.at || this.out(0, EGG.y); }
-  hint() { return { path: [this.out(0, EGG.y)], taps: true }; }
+  helps() { return this.state !== 'fall'; }
+  hint() { return this.state === 'pull' ? [this.out(0, EGG.y), this.out(150, EGG.y)] : { path: [this.out(0, EGG.y)], taps: true }; }
 }

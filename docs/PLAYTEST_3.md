@@ -2,7 +2,7 @@
 "Daddy says: I don't understand what you're supposed to do. I feel like I get errors. Is it just tap as quick as possible what the command is?"
 
 ## 1. "Daddy says" (Sit lesson) has to explain itself
-**Built, 26 Dec 2026** (choices in docs/LOG.md). Parts 2, 3 and 4 are still open.
+**Built, 26 Dec 2026** (choices in docs/LOG.md). The other parts: see below.
 **Checked in the game: he did nothing wrong.** The line on the screen says "Tap what the bubble says", but **Wait must be held**. Somebody who taps Wait quickly, like the other two, gets a mistake every time (`letGo()` in `mechanics/says.js` with `pass` near 0). Nothing on the screen says hold. Rows, and the goose, come without a word too.
 The game itself stays: three buttons, his bubble, the same levels and rows. It only gets clear:
 - **Wait says what to do.** Bubble: "Wait… hold!" The button: "Wait", under it small "hold". While he holds, a ring round the button fills until the thing has gone past; then big "Let go!"
@@ -15,13 +15,16 @@ The game itself stays: three buttons, his bubble, the same levels and rows. It o
 - Saves that know the lesson already see the new hints once too.
 
 ## 2. The same look at the other four lessons and the three care games
+**Built, 26 Dec 2026** (choices in docs/LOG.md).
 Play each like somebody who has never seen it and only reads what is on the screen. Wherever a move is hold, swipe or drag and the screen says tap or nothing: say it, and show it once. Nothing else changes there.
 
 ## 3. Sound test
+**Mended, 26 Dec 2026:** both were the test, the game was right (docs/LOG.md).
 `test_sound` fails in 9 to 11 parts since before P9. Find out whether the game or the test is wrong, and mend it.
 **Seen again by the director chat (26 Dec 2026, on 828c95b):** only 2 parts fail, the same two as in docs/LOG.md: "nothing before the first tap" (the helper taps Play on the love letter first: the test is wrong) and "the whole table" (`curious` came in before `coin`: one of Lara's own sounds, keep them quiet for that part).
 
 ## 4. Cooking: clear what to do, and the finished dish as pretty as its picture
+**Built, 26 Dec 2026** (choices in docs/LOG.md, how it works: docs/MINIGAMES.md "The care games").
 The owner, 26 Dec 2026: "the new cooking is a little unclear what to do, the cake one also seems to not use the full assets when it's completed. Just keep current recipes, I don't want to add more, just polish cooking."
 All seven dishes were played by taps at 360x820 by the director chat on 828c95b. No crash, all reach the end. **Recipes, moves, stars, prices and times stay. Nothing new is added.**
 

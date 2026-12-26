@@ -18,6 +18,7 @@ export class Fluff extends Move {
   poof() {
     if (this.done) return;
     this.done = true;
+    this.did(); this.ask('');
     const { pet, sc, set } = this;
     pet.tremble = 0;
     pet.wear('fluffy');

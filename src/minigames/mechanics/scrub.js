@@ -29,6 +29,7 @@ export class Scrub extends Move {
     }
     if (!this.giggled && Math.hypot(at.x - this.ticklish.x, at.y - this.ticklish.y) < reach * this.pet.h && (this.tickled += far) > tickle * this.pet.h) this.giggle();
     const p2 = this.foam.share() / this.step.goal;
+    this.grows(p2);
     this.mg.progress(p2);
     this.quarters(p2, this.step.secs);
     if (p2 >= 1) this.end();
@@ -44,6 +45,7 @@ export class Scrub extends Move {
   }
   update(dt) { if (this.over) return; this.t += dt; if (this.t > this.step.secs * 1000) this.end(); }
 
+  hint() { return this.across(this.foam.spots.filter((s) => s.n < 1)); }
   anchor() { const a = this.pet.above(); return { x: a.x, y: a.y - this.pet.h * 0.1 }; }
 
   /** All of her in foam: she beams. */

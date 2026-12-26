@@ -3,6 +3,7 @@ import { BATH, CARE_LOOKS } from '../../data/careGames.js';
 import { CareRoom, roomPicture } from './room.js';
 import { Pet } from './pet.js';
 import { Foam } from './foam.js';
+import { Sign } from './sign.js';
 
 const PAW = { fur: 0xf6e6f6, shade: 0xd9bfe6, edge: 0x4b2b63 };
 
@@ -19,6 +20,7 @@ export class Tub {
     const tall = W * BATH.lara.tub;
     this.seat = { x: W / 2, y: this.rim + tall * T.sits, h: tall };
     this.pet = new Pet(room, this.seat);
+    this.sign = new Sign(room, this.seat.y - tall - BATH.line);
     this.drops = room.add(sc.make.particles({ x: 0, y: 0, key: 'mg-drop', add: false, config: { speed: { min: 260, max: 760 }, angle: { min: 190, max: 350 }, gravityY: 1300, lifespan: 760, scale: { start: 0.9, end: 0.4 }, alpha: { start: 0.9, end: 0.2 }, emitting: false } }), 25);
     this.bubbles = room.add(sc.make.particles({ x: 0, y: 0, key: 'mg-bubble', add: false, config: { speedX: { min: -50, max: 50 }, speedY: { min: -120, max: -50 }, lifespan: 1700, scale: { start: 0.5, end: 0.2 }, alpha: { start: 0.9, end: 0 }, emitting: false } }), 24);
   }
@@ -82,6 +84,6 @@ export class Tub {
     }
   }
 
-  update(dt) { this.pet.update(dt); this.foam?.update(dt); this.room.update(); }
-  destroy() { this.still(); this.foam?.destroy(); this.coatOff(); this.pet.destroy(); this.room.destroy(); }
+  update(dt) { this.pet.update(dt); this.sign.update(dt); this.foam?.update(dt); this.room.update(); }
+  destroy() { this.still(); this.sign.destroy(); this.foam?.destroy(); this.coatOff(); this.pet.destroy(); this.room.destroy(); }
 }

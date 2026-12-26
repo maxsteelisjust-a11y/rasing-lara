@@ -42,11 +42,13 @@ export class Towel extends Move {
     coat.rub(at, D.reach * pet.h, far / (D.rub * pet.h), (s) => { if (s.r) this.drops.emitParticleAt(pet.body.x + s.x, pet.body.y + s.y, 1); });
     const share = coat.share();
     if (share > D.face * this.step.goal && coat.turnFace()) { pet.love(4); pet.sign('♪'); }
+    this.grows(share / this.step.goal);
     this.mg.progress(share / this.step.goal);
     this.quarters(share / this.step.goal, this.step.secs);
     if (share >= this.step.goal) this.end();
   }
   up() { this.hand.setVisible(false); this.last = null; this.pet.watch(null); }
+  hint() { return this.across(this.coat.spots.filter((s) => s.n < 1)); }
   update(dt) { if (this.over) return; this.t += dt; if (this.t > this.step.secs * 1000) this.end(); }
 
   end() {

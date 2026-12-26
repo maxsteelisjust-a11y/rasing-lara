@@ -5,7 +5,7 @@ import { rate } from '../rating.js';
 import { KITCHEN } from '../../data/careGames.js';
 import { CookMove } from '../care/cook.js';
 
-const P = KITCHEN.pour, TIERS = ['perfect', 'great', 'good', 'almost'], JUG = { x: 196, y: -292, w: 176, tip: -104 };
+const P = KITCHEN.pour, SAY = KITCHEN.says.pour, TIERS = ['perfect', 'great', 'good', 'almost'], JUG = { x: 196, y: -262, w: 176, tip: -104 };
 
 export class Pour extends CookMove {
   constructor(mg, step) {
@@ -21,7 +21,7 @@ export class Pour extends CookMove {
   }
   down(p) { if (this.over) return; this.at = p; this.held = true; this.holds++; this.busy(); }
   move() {}
-  up() { this.held = false; this.quiet = 0; }
+  up() { if (!this.held) return; this.held = false; this.quiet = 0; if (!this.over && this.level < this.step.line - P.off) this.ask(SAY.more); }
 
   tick(dt) {
     const { bowl } = this.set, { line } = this.step;
@@ -30,6 +30,8 @@ export class Pour extends CookMove {
     const flows = this.tip > 0.55, g = this.stream.clear();
     if (flows) {
       this.idle = 0;
+      this.did();
+      if (this.held) this.ask(this.level > line - P.tell ? SAY.now : SAY.on, this.level > line - P.tell);
       this.level += dt / P.ms;
       const e = bowl.at(this.level), wide = 26 * this.tip + Math.sin(this.t / 60) * 3, x = JUG.x - 40 - 96, y = JUG.y + 14;
       g.fillStyle(0xd9b9c9, 1).fillRoundedRect(x - wide / 2 - 3, y, wide + 6, e.y - y + 6, 12).fillStyle(this.colour, 1).fillRoundedRect(x - wide / 2, y, wide, e.y - y + 8, 12).fillStyle(0xffffff, 1).fillEllipse(x, e.y + 4, 74 + Math.sin(this.t / 70) * 8, 22);
@@ -43,10 +45,11 @@ export class Pour extends CookMove {
   }
   judge() {
     const off = rate((this.level - this.step.line) / P.off, this.mg.windows('share')), tier = TIERS[Math.min(3, TIERS.indexOf(off) + (this.holds > 3 ? 1 : 0))];
+    if (tier === 'almost') this.slip(this.level < this.step.line ? SAY.early : SAY.over);
     this.done(tier);
   }
   /** Over the rim: she laps it up. */
-  spill() { this.set.splash(this.colour, 22); this.set.steal(null, this.out(0, 0)); this.done('almost'); }
+  spill() { this.slip(SAY.over); this.set.splash(this.colour, 22); this.set.steal(null, this.out(0, 0)); this.done('almost'); }
   done(tier) {
     this.stream.clear();
     this.at = this.out(0, this.set.bowl.at().y);

@@ -1,118 +1,172 @@
-// The dish Daddy lays: one picture (`care-dish`) that everything put on it is painted into, so it can go into the oven and Lara eats exactly this one afterwards (scenes/roomCare.js). It stays until the next dish is laid.
-import { mixed } from './bowl.js';
+// The dish Daddy lays: one picture (`care-dish`) that everything put on it is painted into, and Lara eats exactly this one afterwards (scenes/roomCare.js). It stays until the next dish is laid.
+// Icing and sauce are there whole from the start, under a mask: rubbing brings them out, and `sweep` closes what is left. The pizza is painted once more as it comes out of the oven (`paint` with baked: true).
+import { seeded } from '../../core/random.js';
 
 export const DISH = 'care-dish';
 export const DISH_SIZE = [600, 520];
-const css = (c, a = 1) => `rgba(${(c >> 16) & 255},${(c >> 8) & 255},${c & 255},${a})`;
-// What it is laid on: draw(context, picture) and where things may lie: [x, y, half as wide, half as high] in its own pixels.
+const [W, H] = DISH_SIZE, CHEESE = 'items/food_cheese';
+// img = the picture it is laid on, over = what rubbing brings out (a picture of the same size, or drawn: sauce), area = where things may lie and rub = what wants to be rubbed: [x, y, half as wide, half as high] in pixels of the dish;
+// keep = places of the picture nothing is put on (moon, blossoms): it goes in front of them. crust = where the dough lies on the plate of the baked one.
 const BASES = {
-  pizza: { img: 'items/noodle_base_pizza', area: [300, 246, 226, 176] },
+  cake: { img: 'care/cake_bare', over: 'items/dish_cake', area: [302, 240, 176, 52], rub: [302, 209, 204, 88], keep: [[298, 104, 92, 100], [179, 138, 46, 50], [421, 150, 48, 52]] },
+  pizza: { img: 'items/noodle_base_pizza', baked: 'items/dish_pizza', sauce: [302, 196, 212, 160], area: [302, 196, 168, 122], rub: [302, 196, 200, 150], crust: [296, 215, 260, 210] },
+  porridge: { img: 'care/porridge_bowl', area: [299, 198, 194, 70] },
   ramen: { img: 'items/noodle_base_ramen', area: [300, 214, 212, 122] },
-  porridge: { img: 'items/noodle_base_ramen', area: [300, 214, 212, 122] },
-  cake: { area: [300, 196, 176, 82] },
 };
-export const dishImages = (kind) => (BASES[kind]?.img ? [BASES[kind].img] : []);
+export const dishImages = (kind) => { const b = BASES[kind]; return b ? [b.img, b.over, b.baked].filter(Boolean) : []; };
 
-/** An empty canvas of the dish's size, or a copy of one. */
-function blank(from) { const t = document.createElement('canvas'); [t.width, t.height] = DISH_SIZE; if (from) t.getContext('2d').drawImage(from, 0, 0); return t; }
+const blank = () => Object.assign(document.createElement('canvas'), { width: W, height: H });
+const oval = (c, [x, y, rx, ry], colour) => { c.fillStyle = colour; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill(); };
+const within = ([ax, ay, rx, ry], x, y, grow = 1) => ((x - ax) / (rx * grow)) ** 2 + ((y - ay) / (ry * grow)) ** 2 <= 1;
 
 export class Dish {
   constructor(sc) {
     this.sc = sc;
     const { textures } = sc;
-    this.tex = textures.exists(DISH) ? textures.get(DISH) : textures.createCanvas(DISH, ...DISH_SIZE);
+    this.tex = textures.exists(DISH) ? textures.get(DISH) : textures.createCanvas(DISH, W, H);
     this.c = this.tex.getContext();
     this.kind = null;
   }
-  get area() { return BASES[this.kind].area; }
+  get base() { return BASES[this.kind]; }
+  get area() { return this.base.area; }
+  picture(key) { return this.sc.textures.get(key).getSourceImage(); }
 
   /** A fresh one. */
   lay(kind) {
-    Object.assign(this, { kind, coat: null, under: null, wet: false, baked: false });
-    const { c } = this, [W, H] = DISH_SIZE, B = BASES[kind], [ax, ay, rx, ry] = B.area;
-    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
-    c.clearRect(0, 0, W, H);
-    if (B.img) { const p = this.sc.textures.get(B.img).getSourceImage(), k = Math.min((W - 20) / p.width, (H - 10) / p.height); c.imageSmoothingQuality = 'high'; c.drawImage(p, (W - p.width * k) / 2, 5, p.width * k, p.height * k); }
-    const oval = (x, y, a, b, colour) => { c.fillStyle = colour; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, Math.PI * 2); c.fill(); };
-    if (kind === 'pizza') { this.wash('#fff1d6', 'source-atop', 0.62); }
-    if (kind === 'porridge') {
-      oval(ax, ay + 3, rx + 44, ry + 32, '#d9b5a8'); oval(ax, ay + 7, rx + 42, ry + 26, '#fbe9e2');
-      for (let i = 0; i < 46; i++) { const a = i * 2.4, r = Math.sqrt(i / 46); c.save(); c.translate(ax + Math.cos(a) * rx * r, ay + Math.sin(a) * ry * r); c.rotate(a * 3); oval(0, 0, 13, 7, i % 3 ? '#fffaf4' : '#f3d5cc'); c.restore(); }
-    }
-    if (kind === 'cake') cake(c, oval, B.area);
-    this.spots = [];
-    for (let y = -1; y <= 1; y += 0.2) for (let x = -1; x <= 1; x += 0.125) if (x * x + y * y < 0.92) this.spots.push({ x: ax + x * rx, y: ay + y * ry, n: 0 });
-    this.laid = [];
+    const B = BASES[kind], rub = B.rub;
+    Object.assign(this, { kind, laid: [], spots: [], baked: false, dirty: true, wet: !!rub });
+    if (!rub) return;
+    this.over = blank(); this.mask = blank(); this.mix = blank();
+    if (B.over) this.whole(this.over.getContext('2d'), B.over); else sauce(this.over.getContext('2d'), B.sauce);
+    for (let y = -1; y <= 1; y += 0.2) for (let x = -1; x <= 1; x += 0.125) if (x * x + y * y < 0.94) this.spots.push({ x: rub[0] + x * rub[2], y: rub[1] + y * rub[3], n: 0 });
+  }
+
+  /** A picture as big as the dish. */
+  whole(c, key) { const p = this.picture(key), k = Math.min((W - 20) / p.width, (H - 10) / p.height); c.imageSmoothingQuality = 'high'; c.drawImage(p, (W - p.width * k) / 2, 5, p.width * k, p.height * k); }
+
+  // ---- icing and sauce -----------------------------------------------------------------------
+  /** Here he rubs. */
+  rub(x, y, r) {
+    const m = this.mask.getContext('2d'), g = m.createRadialGradient(x, y, r * 0.62, x, y, r * 1.12);
+    g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    m.fillStyle = g; m.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4);
+    for (const s of this.spots) if (!s.n && Math.hypot(s.x - x, s.y - y) < r) s.n = 1;
     this.dirty = true;
   }
-
-  on(x, y, grow = 1) { const [ax, ay, rx, ry] = this.area; return ((x - ax) / (rx * grow)) ** 2 + ((y - ay) / (ry * grow)) ** 2 <= 1; }
-
-  /** Sauce or icing where the finger goes. It is one smooth layer: `coat` holds its shape, the dish as it was lies under it. */
-  spread(x, y, colour, r) {
-    const flat = this.kind === 'cake' ? 0.62 : 0.86, d = this.layer(colour);
-    d.beginPath(); d.ellipse(x, y, r, r * flat, 0, 0, Math.PI * 2); d.fill();
-    for (const s of this.spots) if (!s.n && Math.hypot(s.x - x, (s.y - y) / flat) < r * 1.05) s.n = 1;
-  }
-  /** A drop of icing that runs down the side of the cake. */
-  drip(x, colour) {
-    const [ax, ay, rx, ry] = this.area, u = (x - ax) / (rx + 8), d = this.layer(colour);
-    if (Math.abs(u) > 0.97) return;
-    const y = ay + Math.sqrt(1 - u * u) * (ry + 8);
-    d.lineCap = 'round'; d.lineWidth = 28; d.beginPath(); d.moveTo(x, y - 20); d.lineTo(x, y + 34 + Math.random() * 46); d.stroke();
-  }
-  layer(colour) {
-    if (!this.coat) { this.coat = blank(); this.under = blank(this.tex.getSourceImage()); }
-    this.dirty = this.wet = true;
-    const d = this.coat.getContext('2d'); d.fillStyle = d.strokeStyle = this.colour = css(colour); this.rim = css(mixed(colour, 0x7a3b30, 0.32));
-    return d;
-  }
-  /** The dish, the layer's darker edge, the layer and a soft light on it. */
-  pour() {
-    const { c } = this, tinted = (colour) => { const t = blank(this.coat), d = t.getContext('2d'); d.globalCompositeOperation = 'source-in'; d.fillStyle = colour; d.fillRect(0, 0, t.width, t.height); return t; }, [x, y, rx, ry] = this.area;
-    c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, ...DISH_SIZE); c.drawImage(this.under, 0, 0);
-    const edge = tinted(this.rim), top = blank(this.coat), d = top.getContext('2d');
-    c.drawImage(edge, 0, 5); c.drawImage(edge, 0, -2);
-    d.globalCompositeOperation = 'source-atop'; const g = d.createRadialGradient(x - rx * 0.35, y - ry * 0.45, 10, x - rx * 0.35, y - ry * 0.45, rx * 0.9); g.addColorStop(0, 'rgba(255,255,255,.38)'); g.addColorStop(1, 'rgba(255,255,255,0)'); d.fillStyle = g; d.fillRect(0, 0, top.width, top.height);
-    c.drawImage(top, 0, 0);
-  }
   share() { return this.spots.filter((s) => s.n).length / this.spots.length; }
+  /** The rest closes by itself, from (x, y) outwards: p = 0 … 1. */
+  sweep(p, x, y) {
+    if (!this.wet) return;
+    const m = this.mask.getContext('2d'), r = 40 + p * 620, g = m.createRadialGradient(x, y, r * 0.7, x, y, r);
+    g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    m.fillStyle = p >= 1 ? '#000' : g; m.fillRect(0, 0, W, H);
+    this.dirty = true;
+    if (p >= 1) this.wet = false;
+  }
 
-  /** A picture lies on it. */
+  // ---- what lies on it -----------------------------------------------------------------------
+  on(x, y, grow = 1) { const B = this.base; return [B.rub || B.area, ...(B.keep || [])].some((e) => within(e, x, y, grow)); }
+  /** The nearest good place for something `r` big: inside the area, and in front of the moon and the blossoms, never on them. */
+  place(x, y, r) {
+    const [ax, ay, rx, ry] = this.area, far = Math.hypot((x - ax) / rx, (y - ay) / ry);
+    if (far > 1) { x = ax + (x - ax) / far; y = ay + (y - ay) / far; }
+    for (const [kx, ky, kr, kh] of this.base.keep || []) while (y < ay + ry && within([kx, ky, kr + r * 0.8, kh + r * 0.55], x, y)) y += 4;
+    return [x, y];
+  }
   put(key, x, y, wide, angle = 0) {
-    this.settle();
-    const { c } = this, p = this.sc.textures.get(key).getSourceImage(), k = wide / p.width;
+    this.update();
+    const one = { key, x, y, wide, angle, seed: 1 + this.laid.length * 977 + Math.round(x) };
+    this.laid.push(one);
+    this.piece(this.c, one);
+    this.fresh = true;
+  }
+  piece(c, { key, x, y, wide, angle, seed }) {
+    if (key === CHEESE) { flakes(c, x, y, wide, seeded(seed)); return; }
+    const p = this.picture(key), k = wide / p.width;
     c.save(); c.translate(x, y); c.rotate(angle);
     c.shadowColor = 'rgba(90,40,50,.45)'; c.shadowBlur = 6; c.shadowOffsetY = 5;
     c.drawImage(p, (-p.width * k) / 2, (-p.height * k) / 2, p.width * k, p.height * k);
     c.restore();
-    this.laid.push({ x, y });
-    this.dirty = true;
   }
 
-  /** A colour over all of it. */
-  wash(colour, how, alpha = 1) {
-    this.settle();
-    const { c } = this, [w, h] = DISH_SIZE, t = blank();
-    const d = t.getContext('2d'); d.drawImage(this.tex.getSourceImage(), 0, 0); d.globalCompositeOperation = 'source-in'; d.fillStyle = colour; d.fillRect(0, 0, w, h);
-    c.save(); c.globalCompositeOperation = how; c.globalAlpha = alpha; c.drawImage(t, 0, 0); c.restore();
-    this.dirty = true;
+  /** All of it. baked = as it comes out of the oven, plate = on its plate. */
+  paint(c, { baked = false, plate = true } = {}) {
+    const B = this.base;
+    c.clearRect(0, 0, W, H);
+    if (baked) {
+      c.save();
+      if (!plate) { c.beginPath(); c.ellipse(...B.crust, 0, 0, Math.PI * 2); c.clip(); }
+      this.whole(c, B.baked);
+      c.restore();
+      sauce(c, B.sauce, true);
+      melted(c, this.laid.filter((o) => o.key === CHEESE));
+      for (const o of this.laid) if (o.key !== CHEESE) this.piece(c, o);
+      return;
+    }
+    if (B.over && !this.wet) this.whole(c, B.over);
+    else if (B.crust) { const [x, y, rx, ry] = B.crust; c.imageSmoothingQuality = 'high'; c.drawImage(this.picture(B.img), x - rx, y - ry, rx * 2, ry * 2); } else this.whole(c, B.img);
+    if (this.over && !(B.over && !this.wet)) {
+      const m = this.mix.getContext('2d');
+      m.globalCompositeOperation = 'copy'; m.drawImage(this.over, 0, 0);
+      m.globalCompositeOperation = 'destination-in'; m.drawImage(this.mask, 0, 0);
+      c.drawImage(this.mix, 0, 0);
+    }
+    for (const o of this.laid) this.piece(c, o);
   }
-  /** Out of the oven: how = 0 still pale … 1 golden … 2 dark. */
-  bake(how) { this.wash(how > 1.15 ? '#c99a68' : '#ffd293', 'multiply', how > 1.15 ? 0.7 : 0.25 + Math.min(1, how) * 0.45); this.baked = true; }
 
-  settle() { if (this.wet) { this.wet = false; this.pour(); } }
-  update() { if (this.dirty) { this.dirty = false; this.settle(); this.tex.refresh(); } }
+  /** Out of the oven and onto its plate: how = 0 still pale … 1 golden … 2 dark. */
+  bake(how) {
+    if (!this.base.baked) return;
+    if (this.wet) this.sweep(1, W / 2, H / 2);
+    const raw = blank(), { c } = this, pale = Math.max(0, Math.min(0.75, 1 - (how - 0.3) / 0.7));
+    this.paint(raw.getContext('2d'));
+    this.paint(c, { baked: true });
+    if (pale > 0.05) { c.globalAlpha = pale; c.drawImage(raw, 0, 0); c.globalAlpha = 1; }
+    if (how > 1.15) { c.save(); c.globalCompositeOperation = 'multiply'; c.beginPath(); c.ellipse(...this.base.crust, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(176,122,74,.6)'; c.fill(); c.restore(); }
+    this.baked = this.fresh = true; this.dirty = false;
+  }
+  /** Whatever was left out (a step skipped in the middle): nothing half done is served. bakes = it comes out of the oven. */
+  finish(bakes) { if (this.wet) this.sweep(1, W / 2, H / 2); if (bakes && !this.baked) this.bake(1); this.update(); }
+
+  update() {
+    if (this.dirty) { this.dirty = false; this.fresh = true; this.paint(this.c); }
+    if (this.fresh) { this.fresh = false; this.tex.refresh(); }
+  }
 }
 
-/** A pumpkin cake on its plate, still without icing. */
-function cake(c, oval, [x, y, rx, ry]) {
-  oval(x, 398, 276, 104, '#7a3b66'); oval(x, 394, 270, 98, '#f6b3cb'); oval(x, 388, 240, 80, '#fde0ea'); oval(x, 392, 214, 66, '#eda0bd');
-  const side = (grow) => { c.beginPath(); c.moveTo(x - rx - grow, y); c.lineTo(x - rx + 10 - grow, 372); c.bezierCurveTo(x - 110, 446 + grow, x + 110, 446 + grow, x + rx - 10 + grow, 372); c.lineTo(x + rx + grow, y); c.closePath(); };
-  c.fillStyle = '#7a4420'; side(7); c.fill();
-  const g = c.createLinearGradient(x - rx, 0, x + rx, 0); for (const [at, col] of [[0, '#d97a26'], [0.3, '#f6a548'], [0.7, '#ee9336'], [1, '#c96a1e']]) g.addColorStop(at, col);
-  c.fillStyle = g; side(0); c.fill();
-  c.strokeStyle = 'rgba(150,72,20,.4)'; c.lineWidth = 6; c.lineCap = 'round';
-  for (let i = -3; i <= 3; i++) { const u = i / 3.6, px = x + u * rx, top = y + Math.sqrt(1 - u * u) * ry; c.beginPath(); c.moveTo(px, top + 14); c.lineTo(px * 0.96 + x * 0.04, 396 + (1 - Math.abs(u)) * 26); c.stroke(); }
-  oval(x, y, rx + 7, ry + 7, '#7a4420'); oval(x, y, rx, ry, '#f9b55c'); oval(x - 30, y - 16, rx * 0.72, ry * 0.6, '#fcc67a');
+/** Tomato sauce: an even round with a soft edge, a darker rim and a few shiny swirls. */
+function sauce(c, [x, y, rx, ry], baked = false) {
+  c.save();
+  c.filter = 'blur(5px)'; oval(c, [x, y, rx, ry], baked ? '#b92f1c' : '#bf3322');
+  c.filter = 'blur(7px)'; oval(c, [x, y - 1, rx - 13, ry - 11], baked ? '#d2402a' : '#dd4a34');
+  c.filter = 'blur(3px)'; c.strokeStyle = 'rgba(255,148,112,.5)'; c.lineCap = 'round';
+  for (const [r, a, b, w] of [[0.8, 3.5, 4.6, 9], [0.55, 3.2, 4.3, 8], [0.72, 0.3, 1.2, 8], [0.36, 0.2, 1.5, 7], [0.84, 5.2, 5.8, 7]]) { c.lineWidth = w; c.beginPath(); c.ellipse(x, y, rx * r, ry * r, 0, a, b); c.stroke(); }
+  c.filter = 'none';
+  const luck = seeded(5);
+  for (let i = 0; i < 60; i++) { const a = luck() * 6.3, r = 0.86 + luck() * 0.12, n = 5 + luck() * 6; oval(c, [x + Math.cos(a) * rx * r, y + Math.sin(a) * ry * r, n * 1.2, n * 0.8], i % 2 ? 'rgba(236,92,62,.6)' : 'rgba(176,34,22,.5)'); }
+  for (let i = 0; i < 46; i++) { const a = luck() * 6.3, r = Math.sqrt(luck()) * 0.9, s = 2 + luck() * 2.6; oval(c, [x + Math.cos(a) * rx * r, y + Math.sin(a) * ry * r, s * 1.3, s * 0.8], i % 4 ? 'rgba(150,26,16,.45)' : 'rgba(92,140,50,.85)'); }
+  c.restore();
+}
+
+/** A handful of grated cheese. */
+function flakes(c, x, y, wide, luck) {
+  c.save(); c.lineCap = 'round';
+  const all = Array.from({ length: 22 }, () => { const a = luck() * 6.3, r = Math.sqrt(luck()) * wide * 0.56; return [x + Math.cos(a) * r, y + Math.sin(a) * r * 0.76, luck() * 3.2, 10 + luck() * 11, (luck() - 0.5) * 9, luck()]; });
+  for (const [px, py, a, n, bend, tone] of all) for (const [dy, w, col] of [[3.5, 9.5, 'rgba(120,40,24,.4)'], [1, 9, '#d9962c'], [0, 6, tone > 0.5 ? '#ffe28a' : '#fbd268']]) {
+    const dx = Math.cos(a) * n, up = Math.sin(a) * n * 0.8;
+    c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(px - dx, py - up + dy); c.quadraticCurveTo(px + Math.sin(a) * bend, py - Math.cos(a) * bend + dy, px + dx, py + up + dy); c.stroke();
+  }
+  c.restore();
+}
+
+/** The same cheese out of the oven: it has run together and wide, with golden bubbles. */
+function melted(c, all) {
+  const drops = all.flatMap(({ x, y, wide, seed }) => { const luck = seeded(seed); return Array.from({ length: 24 }, (_, i) => { const a = i * 2.4 + luck(), r = Math.sqrt((i + luck()) / 24) * wide * 0.86; return [x + Math.cos(a) * r, y + Math.sin(a) * r * 0.76, wide * (0.13 + luck() * 0.1), luck()]; }); });
+  c.save();
+  for (const [grow, dy, col] of [[5, 4, 'rgba(120,26,14,.4)'], [2.5, 1, '#eaa448'], [0, 0, '#ffe2a0']]) for (const [x, y, r] of drops) oval(c, [x, y + dy, r + grow, r * 0.8 + grow], col);
+  c.filter = 'blur(4px)';
+  for (const [x, y, r, t] of drops) if (t > 0.5) oval(c, [x, y - 3, r * 0.7, r * 0.45], '#fff3cb'); else if (t < 0.3) oval(c, [x, y, r * 0.75, r * 0.5], '#f6b955');
+  c.filter = 'blur(1.2px)';
+  for (const [x, y, r, t] of drops) if (t < 0.24) { oval(c, [x, y, r * 0.42, r * 0.27], '#e08a30'); oval(c, [x - 1, y - 2, r * 0.26, r * 0.13], '#f4b258'); }
+  c.restore();
 }

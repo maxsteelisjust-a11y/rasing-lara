@@ -4,7 +4,7 @@
 // A `quick: true` game (one touch at the bakery) has a shorter tip card and no results banner: whoever started it says how it went.
 // A `flow: true` game (a lesson) starts at once and ends quickly. With opts.result it ends in the caller's own small card instead of the banner, and may start over at once.
 // A `tall: true` game (a lesson's world, src/minigames/lessons/) has a tall window, small Retry and Skip buttons in the top corners and the thumb area below it; opts.seed plays the same game again.
-// A game with a `set` (bath, brushing, cooking: src/minigames/care/) is tall too: its stage stays from the first step to the last and one move runs into the next. Its help is a hand and one line in the running game, only the first time.
+// A game with a `set` (bath, brushing, cooking: src/minigames/care/) is tall too: its stage stays from the first step to the last and one move runs into the next. The step's name is the title, one line by the thing says what to do all the time (care/sign.js), and a hand shows it the first times and whenever nothing right has happened for a while.
 // A `walkOff: true` game (a circus act, a friend's own game) ends at once when Daddy taps Skip, with no result. A stage may have a picture behind it and a friend on it (stageGuest.js).
 // startMinigame(idOrDef, { level, rewards(stars, score) → lines to show, onDone({ stars, score, tier }), guest + lines (the friend on the stage and what they say), known: true = no tip cards,
 //   result(outcome) → a promise of { level, known } to play it again, or null }). fetchMinigame(ids) = have their pictures ready before one of them is chosen.
@@ -26,6 +26,7 @@ import { MECHANICS } from './mechanics/index.js';
 import { worldImages } from './lessons/world.js';
 import { SETS } from './care/sets.js';
 import { help } from '../systems/help.js';
+import { HELP } from '../data/help.js';
 
 const TIP_MS = 3500, QUICK_TIP_MS = 1900;
 const FADE_MS = 220;   // how fast one step melts into the next (the pause between them, when what was made stays on the table: PACE)
@@ -163,7 +164,7 @@ export class MinigameScene extends Phaser.Scene {
       // A try that does not count (the line has to start again): shown like a miss, nothing is rated.
       oops: (at, str) => { bus.emit('minigame:hit', 'almost'); this.fb.mark('almost', at); this.window.flash(false); this.fb.note(str, { x: a.x, y: a.y - a.s * 0.3 }); },
       progress: (p) => this.window.progress(p),
-      line: (str) => this.tipText.setText(str),      // the small line under the title, for as long as the move runs
+      handAway: () => this.handAway(),
       done: (score) => this.stepDone(score),
       endMs: this.def.flow ? PACE.endFlow : PACE.end,
     };
@@ -176,10 +177,9 @@ export class MinigameScene extends Phaser.Scene {
     if (this.index >= this.def.steps.length) { this.finish(); return; }
     const step = this.def.steps[this.index], move = step.mechanic, fresh = !this.opts.known && help.wants(move, !!this.set) && !this.taught.has(move), card = fresh && !this.set;
     if (fresh) { this.taught.add(move); help.shown(move); }
-    this.showHand = fresh && !card;
+    this.fresh = fresh;
     if (card) this.clearOld();
-    if (!this.set) this.her?.place(step);
-    this.tipText.setText(this.taught.has(move) ? step.tip || '' : '');
+    if (this.set) this.title.setText(step.title); else { this.her?.place(step); this.tipText.setText(this.def.tall || this.taught.has(move) ? step.tip || '' : ''); }
     if (card) this.showTip(step);
     else this.announce((go, done) => this.fb.stepName(this.title.y - 6, step.title || this.def.title, go, done, this.def.flow));
   }
@@ -226,9 +226,15 @@ export class MinigameScene extends Phaser.Scene {
     this.clearOld();
     this.surprise.begin(this.index);
     this.buttons.forEach((b) => b.setVisible(true));
-    if (this.showHand) { this.showHand = false; this.guide = guideHand(this, this.mech.hint()); }
   }
   handAway() { this.guide?.destroy(); this.guide = null; }
+  /** The hand in a game with a set: at once while the move is new to him, else when nothing right has happened for a while (Move.did, .anew). */
+  helpHand(dt) {
+    const m = this.mech;
+    if (!this.set || !m || m.over || this.guide) return;
+    m.still += dt;
+    if (m.still >= (this.fresh && !m.knows ? 0 : HELP.wait) && m.helps()) this.guide = guideHand(this, m.hint());
+  }
 
   /** Bit by bit, by hand: the moves stop and start tweens on their own pieces. */
   comeIn(dt) {
@@ -260,7 +266,6 @@ export class MinigameScene extends Phaser.Scene {
     if (this.tip) { bus.emit('tap'); this.closeTip(); return; }
     if (!this.mech || over.some((o) => this.buttons.includes(o))) return;
     this.touch = { x: p.x, y: p.y };
-    this.handAway();
     if (this.surprise.down(p)) return;
     this.fb.ripple(p);
     const hits = this.hits.length;
@@ -325,7 +330,7 @@ export class MinigameScene extends Phaser.Scene {
     const score = mean(scores) ?? scoreOf('good');
     const stars = starsFor(score), tier = tierFor(score);
     this.outcome = { stars, score, tier };
-    this.tipText.setText('');
+    this.tipText.setText(''); this.title.setText(this.def.title);
     this.fb.combo(0);
     this.window.progress(1);
     if (this.set?.taste && !this.tasted) { this.tasted = true; this.set.taste(tier, () => { if (this.sys.isActive()) this.finish(); }); return; }      // first she tries what he cooked
@@ -337,7 +342,7 @@ export class MinigameScene extends Phaser.Scene {
       return;
     }
     const lines = this.opts.rewards?.(stars, score) || [];
-    this.fb.results({ stars, tier, title: this.def.title, ribbon: this.def.ribbon, lines, face: this.set?.face?.(tier), onDone: () => this.close() });
+    this.fb.results({ stars, tier, title: this.def.title, ribbon: this.def.ribbon, lines, face: this.set?.face?.(tier), dish: this.set?.served, onDone: () => this.close() });
   }
 
   close() {
@@ -370,6 +375,6 @@ export class MinigameScene extends Phaser.Scene {
     });
   }
 
-  update(_t, dt) { this.comeIn(dt); this.mech?.update?.(dt); (this.set || this.her)?.update(dt); this.surprise?.update(dt); }
+  update(_t, dt) { this.comeIn(dt); this.helpHand(dt); this.mech?.update?.(dt); (this.set || this.her)?.update(dt); this.surprise?.update(dt); }
 }
 

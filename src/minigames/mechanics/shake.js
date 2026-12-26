@@ -1,12 +1,14 @@
 // Bath, third move: she trembles, first a little, then more, holds still for a blink, and shakes. A swipe up lifts the towel, which catches the splash. Too late: Daddy is wet and she is delighted. Too early: it sinks again.
+// The very first time she holds still till he has done it (`teach`), so the line and the hand can be read.
 // Step: waits = ms of trembling before each shake. Numbers: BATH.shake in data/careGames.js, windows RATING.timing.
 import { bus } from '../../core/bus.js';
+import { help } from '../../systems/help.js';
 import { rate } from '../rating.js';
 import { popText } from '../feedback.js';
 import { BATH } from '../../data/careGames.js';
 import { Move } from '../care/move.js';
 
-const S = BATH.shake, CLOTH = { pink: 0xf9bfd3, light: 0xfde0ea, dark: 0xee9dbb, edge: 0x7a3b66 }, SHAKE_MS = 620;
+const S = BATH.shake, SAY = BATH.says.shake, NEW = 'new_shake', CLOTH = { pink: 0xf9bfd3, light: 0xfde0ea, dark: 0xee9dbb, edge: 0x7a3b66 }, SHAKE_MS = 620;
 
 export class Shake extends Move {
   constructor(mg, step) {
@@ -32,6 +34,8 @@ export class Shake extends Move {
     if (this.n >= this.step.waits.length) { this.finish(null); return; }
     this.pet.wear('wet'); this.pet.img.clearTint();
     Object.assign(this, { s: 0, liftedAt: null, best: 420 + this.step.waits[this.n], state: 'wait' });
+    this.teach = help.count(NEW) ? 0 : S.teach;
+    this.ask(this.step.tip);
     this.lower(0);
     this.arrow.setVisible(true);
     this.mg.progress(this.n / this.step.waits.length);
@@ -54,7 +58,7 @@ export class Shake extends Move {
     this.sc.tweens.add({ targets: this.cloth, y: this.high, duration: 130, ease: 'Back.easeOut' });
     this.arrow.setVisible(false);
     if (this.state === 'shake') this.judge();
-    else if (this.best - this.s > S.early) this.after(260, () => { if (this.state === 'wait') { this.lower(260); this.pet.emote('?'); this.arrow.setVisible(true); } });      // much too early: his arms sink, try again
+    else if (this.best - this.s > S.early) this.after(260, () => { if (this.state === 'wait') { this.lower(260); this.pet.emote('?'); this.slip(SAY.early); this.arrow.setVisible(true); } });      // much too early: his arms sink, try again
   }
   lower(ms) {
     this.raised = false; this.liftedAt = null;
@@ -67,12 +71,14 @@ export class Shake extends Move {
     this.t += dt;
     this.arrow.setY(this.low - 40 - Math.abs(Math.sin(this.t / 190)) * 16);
     if (this.state === 'done') return;
+    this.holds = this.state === 'wait' && this.hushed && !this.raised && this.teach > 0 && this.best - this.s <= S.lead + 17;
+    if (this.holds) { this.teach -= dt; return; }
     this.s += dt;
     const left = this.best - this.s, wait = this.step.waits[this.n];
     if (this.state === 'wait') {
       const grown = Math.max(0, 1 - Math.max(0, left - S.hush) / wait), hush = left < S.hush;
       this.pet.tremble = hush ? 0 : (0.4 + grown * 3.4) * (Math.sin(this.s / 170) > -0.35 ? 1 : 0.25);
-      if (hush && !this.hushed) { this.hushed = true; this.pet.emote('!'); this.sc.tweens.add({ targets: this.pet, squash: 0.92, duration: 160 }); this.arrow.setColor('#ffd45e').setScale(1.4); bus.emit('tap'); }
+      if (hush && !this.hushed) { this.hushed = true; this.pet.emote('!'); this.ask(SAY.now, true); this.sc.tweens.add({ targets: this.pet, squash: 0.92, duration: 160 }); this.arrow.setColor('#ffd45e').setScale(1.4); bus.emit('tap'); }
       if (left <= 0) this.go();
       return;
     }
@@ -96,6 +102,8 @@ export class Shake extends Move {
     this.judged = true;
     const off = this.liftedAt === null ? Infinity : this.liftedAt - (this.best - S.lead), tier = off < 0 && -off <= S.early && -off > this.windows.good ? 'good' : rate(off, this.windows);
     this.mg.hit(tier);
+    this.ask('');
+    if (tier === 'almost') this.slip(SAY.late); else { this.did(); help.enough(NEW); }
     if (tier === 'almost') this.after(this.liftedAt === null ? 0 : 60, () => { this.set.wetDaddy(S.wet); this.pet.tremble = 0; this.pet.wear('happy', true); this.pet.img.setTint(0xd3d6f4); this.pet.hop(34); this.pet.love(6); });
     this.state = 'done';
     this.n++;
@@ -103,6 +111,7 @@ export class Shake extends Move {
     this.after(tier === 'almost' ? S.wet + 200 : 900, () => { this.judged = false; this.lower(200); this.pet.tremble = 0; this.after(120, () => this.begin()); });
   }
   avoid() { return [{ ...this.pet.box(), h: this.pet.h * 0.7 }]; }
+  helps() { return !!this.holds; }
   hint() { const x = this.room.box.x + this.room.W / 2, y = this.room.box.y + this.low; return [{ x, y }, { x, y: y - 210 }]; }
   destroy() { super.destroy(); this.pet.img.clearTint(); }
 }

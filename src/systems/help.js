@@ -4,7 +4,7 @@ import { state } from '../core/state.js';
 import { HELP } from '../data/help.js';
 
 export const help = {
-  /** Should this move (a minigame mechanic) still be explained? care = in a game with a stage of its own (bath, brushing, cooking): only the first time. */
+  /** Should this move (a minigame mechanic) still be explained? care = in a game with a stage of its own (bath, brushing, cooking): there a hand shows it (HELP.care). */
   wants: (move, care = false) => (state.help.cards[move] || 0) < (care ? HELP.care : HELP.cards),
   shown(move) { state.help.cards[move] = (state.help.cards[move] || 0) + 1; },
   /** A go at this move is over. True when it was bad often enough in a row that its card comes back once. */

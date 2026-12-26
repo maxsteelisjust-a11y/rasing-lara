@@ -187,7 +187,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     pot: (m) => { const q = m.out(0, 110); return !m.over && !m.judged && m.shut && (m.held ? m.heat < 0.77 : m.heat < 0.4) && [q.x, q.y]; },
     oven: (m) => { const q = m.out(0, 60); return !m.over && m.b > 0.97 && [q.x, q.y]; },
     top: (m, mem) => {
-      const now = performance.now(), dish = m.set.dish, k = 1, at = (x, y) => { const q = m.out((x - 300) * k, 10 + (y - 260) * k); return [q.x, q.y]; };
+      const now = performance.now(), dish = m.set.dish, k = 1, at = (x, y) => { const q = m.out((x - 300) * k, 24 + (y - 260) * k); return [q.x, q.y]; };
       if (m.over) return false;
       if (m.wet) { const left = dish.spots.filter((s) => !s.n), s = left[(mem.i = (mem.i || 0) + 7) % left.length]; return dish.share() < 0.86 && s ? at(s.x, s.y) : false; }
       if (mem.d) { mem.d = false; mem.next = now + 260; return false; }

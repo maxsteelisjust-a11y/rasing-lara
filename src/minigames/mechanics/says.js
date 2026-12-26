@@ -32,7 +32,6 @@ export class Says {
     this.pads = new Pads(mg, PADS);
     this.once = new Once(mg, w);
     this.extra = new Extra(w, this.pup, mg.luck, { spot: { x: W * 0.14, y: H * 0.56, h: 230, z: 2, side: -1 }, want: mg.surprise, not: 'goose' });
-    mg.line(Y.line);
   }
 
   anchor() { return this.pup.above(); }

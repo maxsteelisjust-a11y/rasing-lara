@@ -7,7 +7,7 @@ import { KITCHEN } from '../../data/careGames.js';
 import { CookMove } from '../care/cook.js';
 import { mixed } from '../care/bowl.js';
 
-const W = KITCHEN.whisk, TAU = Math.PI * 2, TIERS = ['perfect', 'great', 'good', 'almost'], SPOON = { h: 330, dip: 0.17, lean: 24 };
+const W = KITCHEN.whisk, SAY = KITCHEN.says.whisk, TAU = Math.PI * 2, TIERS = ['perfect', 'great', 'good', 'almost'], SPOON = { h: 330, dip: 0.17, lean: 24 };
 
 export class Stirring extends CookMove {
   constructor(mg, step, where) { super(mg, step, where); Object.assign(this, { acc: 0, done: 0, pace: 0, splashed: false, last: null }); [this.slow, this.fast] = step.speed; }
@@ -28,6 +28,7 @@ export class Stirring extends CookMove {
     this.pace += (Math.abs(da) / TAU / (Math.max(16, now - this.last[1]) / 1000) - this.pace) * 0.25;
     this.last = [a, now];
     this.acc += Math.abs(da);
+    if (this.acc > TAU * 0.6) this.did();
     const share = Math.min(1, (this.done + Math.min(1, this.acc / TAU)) / this.step.turns);
     this.turn(da, share);
     this.mg.progress(share);
@@ -41,6 +42,7 @@ export class Stirring extends CookMove {
   round(now) {
     const speed = 1000 / Math.max(1, now - this.since), mid = (this.slow + this.fast) / 2, half = (this.fast - this.slow) / 2, off = speed < this.slow ? 1 + (this.slow - speed) / this.slow : speed > this.fast ? 1 + (speed - this.fast) / this.fast : Math.abs(speed - mid) / half, w = this.mg.windows('share');
     const tier = TIERS[Math.min(3, TIERS.indexOf(rate(off, { ...w, good: w.good * 1.25 })) + (this.splashed ? 1 : 0))];
+    if (this.splashed || speed > this.fast) this.slip(SAY.fast); else if (speed < this.slow && tier !== 'great') this.slip(SAY.slow);
     this.acc = Math.max(0, this.acc - TAU); this.since = now; this.splashed = false;
     this.done++;
     this.mg.hit(tier);
