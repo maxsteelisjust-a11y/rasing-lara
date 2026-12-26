@@ -8,3 +8,15 @@ Her open eyes in `lara/idle`, lashes included (shares of the picture): left x 0.
 **Wanted:** a real blink. The whole eye with its lashes disappears under a patch in her own fur colours (taken from around the eye, no pale disc, like `make_bare.py` does for the bow), and one thick soft plum line in the colour and thickness of her lashes, curved down, with a small flick at the outer corner, tilted with her head. Two steps: half shut, shut; about 150 ms in all. As small pictures made once, not drawn over with a gradient. Brows, cheeks and nose stay as they are.
 The other seated or standing poses with open eyes that stay on screen for long (`look`, `tilt`, `settle` …) get the same if it is easy; a pose without a good blink does not blink.
 **Check** at 4 x size: open, half, shut, for each pose, flipped too, by day and at night, with something on her head.
+
+## 3. Three weak special cards (owner asked for a look at the cards, 26 Dec 2026)
+Measured with 158,000 battles of random decks, plus `test_duel`. Nothing is broken and nothing is far too strong (best: Moon Sprite, Jax, Gojo, all Legendary). But three of the most special cards were among the very weakest. **Only these three change; no friend plays them, so the fair battles stay nearly as they are.** The words on the card are part of the change:
+| Card | Now | New |
+|---|---|---|
+| Daddy’s Got You | 5 ★, heal 4 to all | **4 ★**, "Heal 4 to Lara and every friend you have. Each friend gets +1 Power and +1 Heart." |
+| Goose Attack | 4 ★, stun all, draw 1 | **3 ★**, "HONK. Every enemy friend is Stunned and loses 1 Power. Draw 1." |
+| Wishing Star | 4 ★, draw 3 | **2 ★**, "Draw 2. The next friend you play costs 2 less." |
+
+All three use effects the engine has (`heal`, `boost` on allFriends, `sleepy`, `weaken`, `draw`, `ticket`), so saves and decks are safe. Auto-fill's `size()` reads cost: check that it still values them sensibly.
+Afterwards two numbers leave their goal in `test_duel`: the Grinch with Friend’s rules (69%, goal 55 to 60) and the Card Cup’s Lantern rank (46%, goal 35 to 40). Give those opponents a little more Heart until the test is green. **Don’t touch the ordinary cards:** changing Kinger, Vaggie, Charlie or Ragatha was tried and made friends unfair, because they play them too.
+Check: `test_duel`, `test_cards`, `test_battle_screen`, content check, the three texts on the card at 360, their moments (`cardMoments`) still fit, docs/CARDS.md.
