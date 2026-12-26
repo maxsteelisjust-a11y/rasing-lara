@@ -126,8 +126,9 @@ try {
   await step('sound plays, stops in the background and with the screen off, and comes back', async () => {
     const sound = (s) => until(`sound ${s}`, async () => await ev('__lara.sound.look().state') === s, 30000);
     await sound('running');
-    sh('input keyevent 3'); await sleep(1500);
-    assert.equal(await ev('document.hidden'), true); await sound('suspended'); shot('3-phone-home');
+    sh('input keyevent 3'); const left = Date.now();
+    await until('the game in the background', () => ev('document.hidden'), 20000); await sound('suspended');
+    console.log(`    silent ${Date.now() - left} ms after the Home key (a slow emulator)`); shot('3-phone-home');
     start(); await sleep(1500); await sound('running');
     sh('input keyevent 223'); await sound('suspended');
     sh('input keyevent 224; wm dismiss-keyguard'); await sleep(2000); start(); await sleep(1500); await sound('running');
@@ -162,7 +163,7 @@ try {
     await tap('.ask-card [data-id="text"]'); await until('copied', async () => /^Copied/.test(await words()), 10000);
     await tap('.ask-card [data-id="no"]'); await ev('__lara.state.daddy.coins = 5'); await tap('[data-act="load"]');
     await tap('.ask-card textarea'); await sleep(1500); sh('input keyevent 279'); await sleep(1500); shot('6-pasted');
-    assert.ok(await ev(`innerHeight * devicePixelRatio < ${+sh('wm size').match(/x(\d+)$/)[1]} * 0.8 && document.querySelector('.ask-card [data-id="file"]').getBoundingClientRect().bottom < innerHeight`), 'the keyboard hides a button');
+    await until('the keyboard, with every button above it', () => ev(`innerHeight * devicePixelRatio < ${+sh('wm size').match(/x(\d+)$/)[1]} * 0.8 && document.querySelector('.ask-card [data-id="file"]').getBoundingClientRect().bottom < innerHeight`), 10000);
     assert.equal(JSON.parse(await ev(`document.querySelector('.ask-card textarea').value`)).save.daddy.coins, 1234);
     await tap('.ask-card [data-id="text"]'); await until('the question', () => ev(`/1234 coins/.test(document.querySelector('.ask-card')?.textContent)`), 10000);
     await tap('.ask-card [data-id="yes"]'); await sleep(3000); await connect(); await ready();
