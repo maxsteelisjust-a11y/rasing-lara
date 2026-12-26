@@ -86,3 +86,6 @@ Nothing sexual, no real harm or cruelty to Lara or animals, no gore, no self-har
 
 ## Where things are
 To do: `docs/BOARD.md` · diary: `docs/LOG.md` · playtest: `docs/PLAYTEST_1.md` · people: `docs/CHARACTERS.md` (the one truth), `docs/VOICES.md`, `docs/voices/README.md` · design: `DESIGN.md` · cards: `docs/CARDS.md` · town: `docs/TOWN_PLAN.md` · day table: `docs/PLAYTHROUGH.md` · art: `docs/ART_WISHLIST.md`.
+
+## Battles (owner, 26 Dec 2026)
+The player is meant to win most of them. Never make an opponent stronger to hit a number; only easier when somebody falls under 55%.
