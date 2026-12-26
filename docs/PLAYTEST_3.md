@@ -2,6 +2,7 @@
 "Daddy says: I don't understand what you're supposed to do. I feel like I get errors. Is it just tap as quick as possible what the command is?"
 
 ## 1. "Daddy says" (Sit lesson) has to explain itself
+**Built, 26 Dec 2026** (choices in docs/LOG.md). Parts 2 and 3 are still open.
 **Checked in the game: he did nothing wrong.** The line on the screen says "Tap what the bubble says", but **Wait must be held**. Somebody who taps Wait quickly, like the other two, gets a mistake every time (`letGo()` in `mechanics/says.js` with `pass` near 0). Nothing on the screen says hold. Rows, and the goose, come without a word too.
 The game itself stays: three buttons, his bubble, the same levels and rows. It only gets clear:
 - **Wait says what to do.** Bubble: "Wait… hold!" The button: "Wait", under it small "hold". While he holds, a ring round the button fills until the thing has gone past; then big "Let go!"

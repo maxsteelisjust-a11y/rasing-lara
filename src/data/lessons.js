@@ -64,13 +64,19 @@ export const LESSONS = {
     row: [0.36, 0.03, 0.6],               // share of the orders that come in rows at level 2, more per level, at most
     waits: 0.26,                          // share of single orders that are a Wait
     goose: { from: 6, turns: 3 },         // the goose holds up a wrong bubble in so many rounds
-    show: [640, -22], showLeast: 420,     // how long each order of a row is shown
-    quick: { perfect: 1050, great: 1600, good: 2500 },   // ms from the bubble to the tap; each level above the first takes `faster` off, down to `least` of it
+    show: [640, -22], showLeast: 420, showNew: 1000,     // how long each order of a row is shown; showNew = in his very first row
+    time: [4000, -170], timeLeast: 2500, twice: 3,       // ms he has for an order; up to level `twice` she only tilts her head when they are over, and he has them once more
+    quick: { perfect: 1050, great: 1600 },               // ms from the bubble to the tap, slower is good; each level above the first takes `faster` off, down to `least` of it
     faster: 0.02, least: 0.78,
     pass: [2300, -60], passLeast: 1700,   // how long something tempting takes to go past her
-    free: { early: 160, perfect: 620, great: 1100, last: 1900 },   // letting go: this much too early is still fine; then rated by how long he took; after `last` she is free anyway
-    pause: 420, act: 620,                 // before the next round; how long she shows what she did
+    near: 230,                            // px: so near her it is a mistake to let go; before that she only looks up and the order goes on, after it he may
+    tap: 500,                             // ms: a touch on Wait as short as this is never a mistake
+    free: { perfect: 620, great: 1100, last: 1900 },     // letting go: rated by how long he took; after `last` she is free anyway
+    pause: 420, act: 620, tell: 1250,     // before the next round; how long she shows what she did; how long it says what was right after a mistake
     tempt: ['items/biscuit', 'items/toy_ball', 'items/toy_honking_goose', 'items/toy_duck', 'items/toy_pizza_frisbee', 'visitors/goose_waddle'],
+    line: 'Do what Daddy’s bubble says',
+    // What stands there the first time something new comes (lessons/once.js), and what he is told on the way.
+    words: { hold: 'Press Wait and keep holding', stay: 'Keep holding till it has gone past', row: 'Tap them in the same order', goose: 'Only listen\nto Daddy!', watch: 'Watch…', turn: 'Your turn!', go: 'Let go!', more: 'Hold it!', early: 'Too early!', was: (word) => `It was ${word}!` },
   },
 };
 

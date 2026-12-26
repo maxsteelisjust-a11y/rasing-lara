@@ -12,6 +12,17 @@ Art needed: (or "none")
 
 ---
 
+## 26 Dec 2026 · Claude · P10 part 1: "Daddy says" explains itself
+Did: the Sit lesson as in docs/PLAYTEST_3.md part 1. Wait says "hold" in the bubble and on the button, a ring round the button fills, then "Let go!". The first hold, the first row and the first goose come with a hand and one line and wait for him, once in every save, also an old one (`lessons/once.js`). Rows: "Watch…" with pale buttons, then "Your turn!". A mistake lights up the right button and says "It was Paw!"; in a row he does the same place again.
+Decided: while something is shown the first time, a wrong button costs nothing either · a mistake with Wait says "Too early!" and only counts while the thing is near her; past her he may let go · in a row only the first slip at a place counts, and there is no clock on the second go · up to level 3 the time runs twice before it counts (4 seconds, at level 10 and up 2.5) · the line at the top stays, not only in the first lessons · "Show help again" in Settings brings the hints back.
+Tested: test_says (new, by taps, 360 and 412), test_lessons, test_lesson, test_minigames, train_manners by the robot, content check; looked at once at 360x820.
+**Still open (the owner's usage ran out, so stopped here):**
+- **P10 part 2:** the other four lessons and the three care games have not been looked at. `lessons/once.js` can be used there.
+- **P10 part 3:** `test_sound` is not mended. On this computer, before this work, 2 parts failed, not 9 to 11: "nothing before the first tap" (the sound was running already: the test's own helper taps Play on the love letter first, so the test looks wrong there, not the game) and "the whole table" (one sound of Lara's own came in between; not looked into). The two parts "no sound at all" may need the same look.
+- **C0b has not been started:** no game weeks, not the whole suite, no look at the new screens. All as in the C0b entry below, with its three things to look at.
+Not tested: a real phone, the rest of the suite after this change.
+Art needed: none.
+
 ## 26 Dec 2026 · Claude · P9: bath, brushing and cooking as good as the training games
 **Bath:** she sits in the tub. Scrub (foam piles up, a hat of it grows, one ticklish spot: her paw kicks), rinse (the finger moves the shower, eyes shut under water, then soaked and offended), shake (swipe up with the towel; too late: Daddy is wet), towel (soaked to fluffy patch by patch, **the blue blob is gone, nothing covers her any more**), rolled up, pop.
 Decided: no card "Tap to start" in these games; the first time a hand and one line show the move in the running game until the first touch · the window is taller than in the lessons, because the finger plays in the picture · she hops out of the tub for drying, so she can be big · the foam picture comes for a moment when scrubbing is done, the foam on the way is drawn · a towel lifted much too early just sinks again.

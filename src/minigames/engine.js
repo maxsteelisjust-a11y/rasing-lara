@@ -163,6 +163,7 @@ export class MinigameScene extends Phaser.Scene {
       // A try that does not count (the line has to start again): shown like a miss, nothing is rated.
       oops: (at, str) => { bus.emit('minigame:hit', 'almost'); this.fb.mark('almost', at); this.window.flash(false); this.fb.note(str, { x: a.x, y: a.y - a.s * 0.3 }); },
       progress: (p) => this.window.progress(p),
+      line: (str) => this.tipText.setText(str),      // the small line under the title, for as long as the move runs
       done: (score) => this.stepDone(score),
       endMs: this.def.flow ? PACE.endFlow : PACE.end,
     };

@@ -31,11 +31,11 @@ export class World {
   add(o, z = 0) { o.layer = z; this.box.add(o); this.sorted = false; return o; }
   put(key, x, y, z = 0, w = null) { const o = this.add(this.sc.make.image({ x, y, key, add: false }), z); if (w) o.setScale(w / o.width); return o; }
   pen(z = 0) { return this.add(this.sc.make.graphics({ add: false }), z); }
-  word(str, x, y, size = 34, colour = '#fff1c9') {
+  word(str, x, y, size = 34, colour = '#fff1c9', stay = 620) {
     const t = this.add(popText(this.sc, x, y, str, size, colour), 90);
     t.x = Math.max(t.width / 2 + 12, Math.min(this.W - t.width / 2 - 12, x));
     this.sc.tweens.add({ targets: t.setScale(0.5), scale: 1, duration: 150, ease: 'Back.easeOut' });
-    this.sc.tweens.add({ targets: t, y: y - 30, alpha: 0, delay: 620, duration: 260, onComplete: () => t.destroy() });
+    this.sc.tweens.add({ targets: t, y: y - 30, alpha: 0, delay: stay, duration: 260, onComplete: () => t.destroy() });
     return t;
   }
   /** A point of it on the screen. */

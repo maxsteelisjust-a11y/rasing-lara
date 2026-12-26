@@ -49,6 +49,7 @@ each((level, luck) => {
   const show = Math.max(Y.showLeast, atLevel(Y.show, level)), pass = Math.max(Y.passLeast, atLevel(Y.pass, level));
   note('Sit', level, turns.reduce((n, t) => n + (t.orders.length > 1 ? show * t.orders.length : 0) + t.orders.reduce((m, o) => m + 900 + (o === 'wait' ? pass + 350 : 0), 0) + (t.orders.length - 1) * 260 + Y.act + Y.pause, 900) / 1000);
 });
+{ const time = LEVELS.map((l) => Math.max(Y.timeLeast, atLevel(Y.time, l))); assert.ok(time[0] >= 4000 && time.every((t, i) => t >= 2500 && (!i || t <= time[i - 1])), `about 4 seconds an order at first, never under 2.5: ${time}`); assert.ok(time.at(-1) > Y.quick.great, 'slower than great is still good'); }
 // ---- Come ----------------------------------------------------------------------------------------------------------------
 each((level, luck) => {
   const p = dashPlan(level, luck), kinds = new Set(p.things.map((t) => t.kind)), good = p.things.filter((t) => t.kind === 'treat' || t.kind === 'heart');

@@ -146,7 +146,7 @@ export const MINIGAMES = {
   // Training (training ring, data/skills.js). Never a game over; stars give bonus XP.
   train_manners: {
     title: 'Daddy says', icon: '🐾', tall: true, flow: true,
-    steps: [{ mechanic: 'says', title: 'Daddy says', tip: 'Tap what the bubble says' }],
+    steps: [{ mechanic: 'says', title: 'Daddy says', tip: 'Do what Daddy’s bubble says' }],
   },
   train_come: {
     title: 'Run to Daddy', icon: '📣', tall: true, flow: true,
