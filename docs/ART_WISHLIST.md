@@ -2,7 +2,7 @@
 Format: - [ ] what (count, notes) — needed for (roadmap step)
 
 ## Needed soon (care loop, house)
-- [x] Mahito's burrow inside and outside, training ring, 4 Card Cup trophies (24 Dec 2026, owner-approved). PROCESSED, in the game. Still in `assets/incoming/final_set/`: 8 keepsakes (one per friend, not three; board B1) and the app icon (C3).
+- [x] Mahito's burrow inside and outside, training ring, 4 Card Cup trophies (24 Dec 2026, owner-approved). PROCESSED, in the game. The app icon is in the Android app (26 Dec 2026, `tools/make_app_icon.py`).
 - [x] Bedroom and bathroom revamps, day/night (24 Dec 2026). PROCESSED, both in the game.
 - [ ] Optional, nothing waits for it: a small Gojo doll, sewn a bit wrong (1, transparent, about a third of Lara's height), the present Mahito gives him in "Eyes on you". Until then he holds up a small picture of Gojo the wrong way round.
 - [ ] After the bedroom and bathroom (24 Dec 2026, optional, nothing is waiting): (1) Lara sitting on the toilet, front view, about her normal sitting size; she uses her usual sitting picture for now (details further down). (2) Bath foam heap for the new painted tub, transparent, about 800 px wide; Code's own drawn foam stands in.

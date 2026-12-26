@@ -14,6 +14,11 @@ const common = { absWorkingDir: root, bundle: true, minify: true, target: 'chrom
 await build({ ...common, entryPoints: ['src/main.js'], format: 'iife', outfile: resolve(out, 'game.js') });
 await build({ ...common, entryPoints: ['src/ui/style.css'], outfile: resolve(out, 'game.css') });
 
+// The app itself measures the camera hole (MainActivity.java): not every web view knows it.
+const css = readFileSync(resolve(out, 'game.css'), 'utf8'), edge = /env\(safe-area-inset-(top|bottom)\)/g;
+if (!edge.test(css)) throw new Error('No safe-area-inset in the styles any more: look at tools/build_app.mjs');
+writeFileSync(resolve(out, 'game.css'), css.replace(edge, 'var(--hole-$1,0px)'));
+
 const keep = (file) => cpSync(resolve(root, file), resolve(out, file));
 const { default: manifest } = await import('../assets/manifest.js');
 const files = Object.values(manifest).flatMap((group) => Object.values(group).map((a) => a.file));

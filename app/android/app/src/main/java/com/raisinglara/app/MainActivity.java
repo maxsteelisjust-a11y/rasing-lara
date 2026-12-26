@@ -12,8 +12,12 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
+import java.util.Locale;
 
 public class MainActivity extends BridgeActivity {
+
+    private Insets hole = Insets.NONE;   // what the camera takes of the screen's edges
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,12 +30,21 @@ public class MainActivity extends BridgeActivity {
         web.getSettings().setTextZoom(100);   // the game has its own "Bigger text"; the phone's would push the buttons out of their places
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
-        // The page has the whole screen, also under the camera hole: its own styles keep the buttons clear of it (env(safe-area-inset-top)). Only the keyboard takes room away, so nothing hides behind it;
-        // the page isn't told about it, or a newer web view would make the room a second time.
+        // The page has the whole screen, also beside the camera hole; tellHole() keeps the buttons clear of it. Only the keyboard takes room away, so nothing hides behind it; the page isn't told about it,
+        // or a newer web view would make the room a second time.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         ViewCompat.setOnApplyWindowInsetsListener(getWindow().getDecorView(), (view, insets) -> {
+            hole = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
+            tellHole();
             view.setPadding(0, 0, 0, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom);
             return new WindowInsetsCompat.Builder(insets).setInsets(WindowInsetsCompat.Type.ime(), Insets.NONE).setVisible(WindowInsetsCompat.Type.ime(), false).build();
+        });
+
+        bridge.addWebViewListener(new WebViewListener() {
+            @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                tellHole();
+            }
         });
 
         // Back is a step back in the page's history, just as in a browser: src/ui/back.js closes what is open, or asks once. The page takes the step itself: a web view's own goBack() jumps over
@@ -44,6 +57,13 @@ public class MainActivity extends BridgeActivity {
                 });
             }
         });
+    }
+
+    /** Tell the page how far the camera hole reaches (tools/build_app.mjs puts --hole-top and --hole-bottom into the styles). Web views have their own word for it, but not every version says it right. */
+    private void tellHole() {
+        float dot = getResources().getDisplayMetrics().density;
+        bridge.getWebView().evaluateJavascript(String.format(Locale.US,
+            "document.documentElement?.style.setProperty('--hole-top', '%.1fpx'); document.documentElement?.style.setProperty('--hole-bottom', '%.1fpx')", hole.top / dot, hole.bottom / dot), null);
     }
 
     /** The bars stay away, also after the keyboard, the file list or a swipe from the edge. */
