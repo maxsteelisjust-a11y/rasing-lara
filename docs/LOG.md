@@ -67,6 +67,11 @@ Decided: more hearts were not needed (they were full by day 18; what was missing
 Found: test_duel failed now and then because a tricky opponent slips one time in ten since P3; the test plays without the slip.
 Open (the rest of P5, in this order): 3 needs a third slower and never in scenes, one sweet ask · 4 variety in cooking, bath, brushing · 5 list of rewards, big and small · 6 done, checked up to day 40 · then tests at both sizes, old saves on day 12 and 25, three first days by taps, then C0b.
 
+## 2026-12-26 · Claude (director chat) · The play build is made again
+Did: the build check (`tools/test_play_build.mjs`) wanted silence after Play was tapped; Play on the love letter is the first tap, so it now listens before it. The download had stayed on the version before the letter. Game code unchanged. **After a change to how the game starts, look whether the play build on GitHub went through.**
+Tested: built and checked here offline: letter, room, sounds, save, reopening.
+Art needed: none
+
 ## 2026-12-26 · Claude (director chat) · 26 icons, staged
 Did: painted icons (made with Gemini) for every place on the Map, the five lessons, the guide, Potty, Shops and Acts wait in `assets/incoming/icons_gemini/`, for step P6. The game itself is unchanged.
 Tested: cut out and looked at in button and Map size.

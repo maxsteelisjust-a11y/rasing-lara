@@ -43,7 +43,12 @@ try {
     await page.waitForFunction(() => !window.__lara.game.scene.getScene('Room').cameras.main.fadeEffect.isRunning);
   };
   await page.goto(url, { timeout: 60000 });
-  try { await page.locator('#welcome.open button').click({ timeout: 60000 }); await ready(); } catch (error) {
+  try {
+    const play = page.locator('#welcome.open button');
+    await play.waitFor({ timeout: 60000 });
+    assert.equal(await page.evaluate(() => window.__lara?.sound?.look().state ?? 'none'), 'none', 'No sound before the first tap');   // Play on the love letter is the first tap
+    await play.click(); await ready();
+  } catch (error) {
     await page.screenshot({ path: screenshot });
     throw error;
   }
@@ -51,8 +56,7 @@ try {
   assert.equal(await page.locator('#dock').isVisible(), true);
   await page.screenshot({ path: screenshot });
 
-  // The sounds are inside the file too: silent until the first tap, then every one of them unpacks and the tune plays.
-  assert.equal(await page.evaluate(() => window.__lara.sound.look().state), 'none', 'No sound before the first tap');
+  // The sounds are inside the file too: after the first tap every one of them unpacks and the tune plays.
   await page.touchscreen.tap(206, 14);
   await page.waitForFunction(() => { const s = window.__lara.sound.look(); return s.state === 'running' && s.loaded.length >= 25; }, null, { timeout: 30000 });
   assert.deepEqual(await page.evaluate(() => { const s = window.__lara.sound.look(), b = s.ready.get('music_day') || s.ready.get('music_night'); return [s.effects > 0, s.music > 0, b.duration > 17]; }), [true, true, true]);
