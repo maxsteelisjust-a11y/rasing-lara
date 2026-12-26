@@ -44,8 +44,9 @@ async function cup() {
   await g.settled(null, 15000);
   const shot = async (name) => process.env.SHOT && g.page.screenshot({ path: `${process.env.SHOT}/cup_${name}.png` });
   // the sign waits while the circus has a scene of its own: that one is played, then the sign is tapped again
-  for (let i = 0; i < 60 && !await g.ev(() => !!document.querySelector('.du-panel .cup')); i++) {
-    if (i % 12 === 0) { await bot.settle(); await g.ev(async () => { const { scenes } = await import('/src/core/scenes.js'); scenes.room().cupSign.go(); }); }
+  const open = () => g.ev(() => !!document.querySelector('.du-panel .cup'));
+  for (let i = 0; i < 60 && !await open(); i++) {
+    if (i % 12 === 0) { if (!['free', 'duel'].includes(await bot.busy())) await bot.settle({ until: open }); if (await open()) break; await g.ev(async () => { const { scenes } = await import('/src/core/scenes.js'); scenes.room().cupSign.go(); }); }
     await g.sleep(200);
   }
   await g.sleep(500); await shot('rank');

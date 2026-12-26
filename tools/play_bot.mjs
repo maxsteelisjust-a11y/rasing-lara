@@ -12,9 +12,9 @@ export function robot(g, { patience = 90000, on = false } = {}) {
   const fingers = {};   // what the scene's little games have it do (scene_hands.mjs)
   const busy = () => g.ev(() => {
     const L = window.__lara, app = document.getElementById('app'), has = (s) => !!app.querySelector(s), room = L.scenes.room();
-    if (L.game.scene.isActive('Minigame')) return 'mini';
     if (has('.bigmoment:not(.out)')) return 'moment';
     if (has('.reveal:not(.out)')) return 'reveal';
+    if (L.game.scene.isActive('Minigame')) return 'mini';
     if (has('.dialogue:not(.out)')) return 'talk';
     if (has('.duel')) return 'duel';
     if (has('.bk-end')) return 'shiftEnd';
@@ -101,6 +101,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
       if (now < (mem.next || 0)) return false;
       const tap = (id) => { mem.down = true; return of(id); };
       if (m.toy) return tap('left');
+      if (m.once.id) return tap(m.taught.endsWith('-1') ? 'left' : 'right');                 // the game waits for exactly this arrow
       const t = m.things.find((x) => !x.done && (x.kind === 'treat' || x.kind === 'heart') && x.at - m.d > -20);
       if (!t || t.at - m.d > m.plan.speed * 0.95 || t.lane === m.lane) return false;
       return tap(t.lane < m.lane ? 'left' : 'right');
@@ -131,7 +132,9 @@ export function robot(g, { patience = 90000, on = false } = {}) {
       if (!m.pads) return false;
       if (m.state === 'tempt') return m.gone > 60 ? false : of('wait');
       if (m.state !== 'ask' || m.waited < 260) return false;
-      return mem.up !== (mem.up = m.done.length + m.i * 10) || m.orders[m.done.length] === 'wait' ? of(m.orders[m.done.length]) : false;
+      const want = m.orders[m.done.length];
+      if (m.held && (m.held !== 'wait' || want !== 'wait')) return false;                    // still down from the last one: up first, a finger that only slides over presses nothing
+      return mem.up !== (mem.up = m.done.length + m.i * 10) || want === 'wait' ? of(want) : false;
     },
   };
   // Bath, brushing and cooking (src/minigames/care/): the finger goes to what is still to do, about as quickly as a person's.
@@ -290,6 +293,11 @@ export function robot(g, { patience = 90000, on = false } = {}) {
     moving: () => sleep(120),
   };
 
+  /** Where a minigame stands, for the note when it goes no further: its step, the plain values of the move and what lies over it. */
+  const inside = () => g.ev(() => {
+    const sc = window.__lara.game.scene.getScene('Minigame'), plain = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v === null || typeof v !== 'object' && typeof v !== 'function'));
+    return JSON.stringify({ step: sc.def?.steps[sc.index]?.mechanic, tip: !!sc.tip, outcome: !!sc.outcome, move: plain(sc.mech), once: sc.mech?.once?.id, finger: window.bot?.down, over: [...document.querySelectorAll('#app > *')].map((e) => e.id || e.className).join(' ') });
+  });
   /** Play on until nothing is on top of the room any more (and stays that way for a moment), or until `until()` is true. Throws when that takes too long. */
   async function settle({ answers = [], quiet = 700, until = null } = {}) {
     const t0 = Date.now(), left = [...answers];
@@ -301,7 +309,7 @@ export function robot(g, { patience = 90000, on = false } = {}) {
       if (now === 'free') { free ||= Date.now(); if (Date.now() - free >= quiet) return left; await sleep(100); continue; }
       free = 0;
       await STEP[now](left);
-      if (Date.now() - t0 > patience) throw new Error(`stuck in "${await busy()}" at ${JSON.stringify(await g.place())}; last words: ${said.slice(-2).join(' | ')}`);
+      if (Date.now() - t0 > patience) throw new Error(`stuck in "${await busy()}" at ${JSON.stringify(await g.place())}; last words: ${said.slice(-2).join(' | ')}${now === 'mini' ? `; the game: ${await inside().catch(() => '?')}` : ''}`);
     }
   }
 
