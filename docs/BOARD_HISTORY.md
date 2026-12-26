@@ -2,6 +2,7 @@
 Everything finished, moved out of `docs/BOARD.md` on 24 Dec 2026. For looking things up only: **nothing here is a task.**
 
 ## Finished, newest first
+- [x] [Claude] DONE 26 Dec 2026. **P7. Playtest 2:** a new game starts without an accessory on, Lara’s blink is a real one now — docs/PLAYTEST_2.md
 - [x] [Claude] DONE 26 Dec 2026. **P6. The welcome note, small art and pale words:** the love letter at the start of a new save, 25 painted icons instead of emoji, Lara's new pose for Vox's biscuit scene, dark words in the Dig lesson, the meant answer lights up in a talk — docs/WELCOME_NOTE.md
 - [x] [Claude] DONE 26 Dec 2026. **P5. Every day a small chapter:** one main thing a day for everybody, her needs stand still in scenes, cooking, bath and brushing change a little every time, big moments for big rewards — docs/STORY_DAYS.md
 - [x] [Claude] DONE 25 Dec 2026. **P4. Quests and big scenes with something to do:** ten quests with their own little scene, fifteen heart scenes with one thing for the fingers, ▶ Again — docs/QUEST_TWISTS.md

@@ -121,12 +121,13 @@ tools/test_house.mjs     bedroom + kitchen + bathroom (painted taps, open fridge
 tools/test_minigames.mjs  rings (meet exactly, inside the window, off her face), lines on her fur, tuned numbers unchanged, plain Node: `node tools/test_minigames.mjs`
 tools/check_fit.py      every wearable on every pose: painted bow hidden, eyes + ear bows clear (marks in tools/lara_marks.json)
 tools/make_bare.py      makes assets/bare/<pose>.webp, the fur patch over her painted neck bow (run after new pose art)
+tools/make_blink.py     makes assets/blink/<pose>_half and _shut.webp, her eyelids for the poses in BLINKS (data/lara.js; `--look out.png` = open, half, shut at 4 x size); run when one of these poses is drawn anew
 tools/test_duel.mjs     duel rules + match length + difficulty test, plain Node, about 10 seconds: `node tools/test_duel.mjs`, run after touching the duel engine or duel data
 tools/test_memory.mjs the game stays light: every place twice, by day and in the evening, and long in one place with every minigame: under 120 MB of pictures, nothing let go that is still needed (`node tools/test_memory.mjs [w] [day|evening|stay|slow]`, one to three minutes each), run after touching core/pictures.js, core/assets.js, ensure() or roomImages. In every browser test a picture that is asked for but not there is a mistake (game_page.mjs)
 tools/make_manifest.py  rebuilds assets/manifest.js after adding/removing images or sounds, and measures each place's light (python3 tools/make_manifest.py)
 tools/trace_assets.mjs  walks every screen in headless Chrome, records which images load (+ screenshots); --check = fail on a 404.
                       Findings: docs/CLEANUP_REPORT.md (+ picture sheets in docs/cleanup_shots/)
-assets/<group>/       webp images: lara, rooms, scenery (outdoor props), items, furniture, accessories, visitors, townsfolk, fx, particles, ui, cards, mats (duel tables), bare (bow patches, made by tools/make_bare.py), sounds (.ogg)
+assets/<group>/       webp images: lara, rooms, scenery (outdoor props), items, furniture, accessories, visitors, townsfolk, fx, particles, ui, cards, mats (duel tables), blink (her eyelids), bare (bow patches, made by tools/make_bare.py), sounds (.ogg)
 assets/manifest.js    generated list of every image (name → file, w, h, frames) and sound
 assets/incoming/      owner's new art waiting to be processed (see its README + ART_GUIDE.md)
 docs/reference/       reference images (pose sheets, minigame + dialogue style); not game art. `art_sources/not_used_yet/` = finished pictures nothing uses: look there before asking for new art (its README lists them)

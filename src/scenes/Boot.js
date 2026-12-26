@@ -9,6 +9,7 @@ import { POSES } from '../data/lara.js';
 import { makeShadow } from '../actors/laraLook.js';
 import { warmUp } from '../actors/laraWarm.js';
 import { wornImages } from '../actors/Lara.js';
+import { blinkImages } from '../actors/laraBlink.js';
 import { noteRead } from '../ui/welcomeNote.js';
 
 export class BootScene extends Phaser.Scene {
@@ -25,7 +26,7 @@ export class BootScene extends Phaser.Scene {
         .fillStyle(0xd9789f).fillRoundedRect(160, cy + 20, Math.max(22, 400 * v), 22, 11);
     });
     this.load.once('complete', () => label.setText('💗'));
-    queue(this, [...new Set(Object.values(POSES).map((p) => p.img)), ...wornImages(state.lara.wear, this.textures), 'fx/sleep_zs', 'fx/affection_heart', 'fx/belly_hearts']);
+    queue(this, [...new Set(Object.values(POSES).map((p) => p.img)), ...wornImages(state.lara.wear, this.textures), ...blinkImages(), 'fx/sleep_zs', 'fx/affection_heart', 'fx/belly_hearts']);
   }
 
   create() {

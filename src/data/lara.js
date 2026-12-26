@@ -71,9 +71,8 @@ export const SPOTS = {
 // Her face (eyes, nose, mouth) as [x, y, half width, half height], shares of the picture, where the brow line does not say it well enough (stageLara.js).
 export const FACES = { paw: [0.58, 0.34, 0.19, 0.11] };
 
-// Where her open eyes are (0..1 of the picture) and how wide a blink lid is (share of the picture width).
-// Poses without a row do not blink. See actors/laraBlink.js.
-export const EYES = { idle: { at: [[0.463, 0.425], [0.70, 0.425]], w: 0.15 } };
+// Poses that blink: each has its eyelids in assets/blink (made by tools/make_blink.py, shown by actors/laraBlink.js).
+export const BLINKS = ['idle', 'look', 'tilt'];
 
 // How tall her shadow is drawn under each pose (share of the image width). Default 0.62.
 export const SHADOW = { sleep: 0.8, sleep_smile: 0.8, startled: 0.55, settle: 0.8, belly: 0.75, walk: 0.7, run: 0.7, trot: 0.7, tug: 0.72, lap: 0.6 };

@@ -1,57 +1,34 @@
-// Lara's blink: two soft closed-eye lids drawn over her own picture (eye spots in EYES, data/lara.js) that
-// close and open quickly, with the odd double blink. Replaces the old swap to a different drawing.
-import { POSES, EYES } from '../data/lara.js';
+// Lara's blink: her eyelids half shut, shut, half shut, now and then twice. Two small pictures for every pose in BLINKS (data/lara.js), painted from her own fur by tools/make_blink.py and laid exactly
+// over her picture; a pose without them does not blink.
+import { BLINKS } from '../data/lara.js';
+import { ensure } from '../core/assets.js';
 
-const LID = 'lara-lid';
-
-/** One closed-eye lid picture: pale fur with a soft edge and a curved plum lash line. */
-function makeLid(scene) {
-  if (scene.textures.exists(LID)) return;
-  const S = 64, cv = document.createElement('canvas');
-  cv.width = cv.height = S;
-  const c = cv.getContext('2d');
-  const g = c.createRadialGradient(S / 2, S / 2, 4, S / 2, S / 2, S / 2);
-  g.addColorStop(0, 'rgba(243,222,235,1)'); g.addColorStop(0.72, 'rgba(243,222,235,1)'); g.addColorStop(1, 'rgba(243,222,235,0)');
-  c.fillStyle = g; c.fillRect(0, 0, S, S);
-  c.strokeStyle = '#7a4d72'; c.lineWidth = 4; c.lineCap = 'round';
-  c.beginPath(); c.moveTo(13, 28); c.quadraticCurveTo(32, 46, 51, 28); c.stroke();
-  c.lineWidth = 3;
-  c.beginPath(); c.moveTo(13, 28); c.lineTo(8, 23); c.moveTo(51, 28); c.lineTo(56, 23); c.stroke();
-  scene.textures.addCanvas(LID, cv);
-}
+const STEPS = [['half', 40], ['shut', 70], ['half', 40]];   // ms: 150 in all
+const lidKey = (pose, step) => `blink/${pose}_${step}`;
+export const blinkImages = () => BLINKS.flatMap((pose) => [lidKey(pose, 'half'), lidKey(pose, 'shut')]);
 
 export class Blinker {
   constructor(lara) {
     this.lara = lara;
-    makeLid(lara.scene);
-    this.lids = [0, 1].map(() => lara.scene.add.image(0, 0, LID).setVisible(false));
-    lara.flip.addAt(this.lids[0], 2);   // above her picture + rim light, below worn accessories
-    lara.flip.addAt(this.lids[1], 3);
+    this.lid = lara.scene.add.image(0, 0, '__DEFAULT').setVisible(false);
+    lara.flip.addAt(this.lid, lara.flip.getIndex(lara.front) + 1);   // above her face, also where it lies over a collar once more; below what she wears on her head
+    ensure(blinkImages());
     this.schedule();
   }
 
-  /** Size and place the lids for the pose on screen (hidden for poses with no eye spots). */
-  place() {
-    const L = this.lara, e = EYES[L.shown], foot = POSES[L.shown].foot ?? 1;
-    this.eyes = e || null;
-    this.lids.forEach((lid, i) => {
-      lid.setVisible(false);
-      if (!e) return;
-      lid.setPosition((e.at[i][0] - 0.5) * L.dw, (e.at[i][1] - foot) * L.dh);
-      lid.setScale((e.w * L.dw) / 64);
-    });
-  }
+  /** Another picture is on the screen: whatever lid was shut belonged to the last one. */
+  place() { this.lid.setVisible(false); this.run = null; }
 
-  blink(double) {
-    const L = this.lara;
-    if (!this.eyes || L.shown !== L.pose) return;
-    const full = this.lids[0].scaleX;
-    this.lids.forEach((lid) => {
-      lid.setTint(L.tintColor).setVisible(true).setScale(full, full * 0.12);
-      L.scene.tweens.add({ targets: lid, scaleY: full, duration: 55, hold: 60, yoyo: true, ease: 'Sine.easeInOut',
-        onComplete: () => lid.setVisible(false) });
-    });
-    if (double) L.scene.time.delayedCall(260, () => this.blink(false));
+  blink(twice) {
+    const L = this.lara, time = L.scene.time, pose = L.shown, run = this.run = {};
+    if (L.shown !== L.pose || !BLINKS.includes(pose) || !['half', 'shut'].every((s) => L.scene.textures.exists(lidKey(pose, s)))) return;
+    const step = (i) => {
+      if (this.run !== run) return;   // she has moved on
+      if (i === STEPS.length) { this.lid.setVisible(false); if (twice) time.delayedCall(110, () => this.run === run && this.blink(false)); return; }
+      this.lid.setTexture(lidKey(pose, STEPS[i][0])).setOrigin(L.img.originX, L.img.originY).setPosition(L.img.x, L.img.y).setScale(L.img.scaleX, L.img.scaleY).setTint(L.tintColor).setVisible(true);
+      time.delayedCall(STEPS[i][1], () => step(i + 1));
+    };
+    step(0);
   }
 
   schedule() {

@@ -292,6 +292,7 @@ export const ZONES = {
   },
   circus_stage: {
     name: 'Circus Stage', icon: '🎭', pic: 'ui/place_stage', map: false,
+    opens: { place: 'circus_gate', secret: true },   // behind the Tent Gate: shut as long as the gate is
     day: 'rooms/circus_stage_day', night: 'rooms/circus_stage_night',
     sky: { night: 0.6, tint: 0xffffff },
     light: 0xf2d6c8,

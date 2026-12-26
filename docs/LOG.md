@@ -12,6 +12,15 @@ Art needed: (or "none")
 
 ---
 
+## 26 Dec 2026 · Claude · P7: nothing on in a new game, and a real blink
+Did: **a new game starts with nothing on**, only her painted bow; the starter pieces wait in the wardrobe. Old saves keep what she wears (the step for very old saves without a wardrobe still gives them their collar).
+**The blink** is made of pictures now, half shut and shut (`assets/blink`, 6 small files, 21 KB), painted by `tools/make_blink.py`: the whole eye with its lashes goes under fur in the colours round it, then one plum line in the colour of her lashes, curved down, a small flick at the outer corner, tilted with her head. Brows, cheeks and nose stay. 40 + 70 + 40 ms, now and then twice. It works in `idle`, `look` and `tilt` (list `BLINKS` in data/lara.js); the other seated poses have their eyes shut or are only up for a moment, so they don't blink.
+The lids lie above her face also where it is drawn a second time over a collar (with a collar on, half a lid would have been covered), and below what she wears on her head.
+Tested: looked at open, half and shut at 4 x size for the three poses, in the game by day and at night, with a bow on her head and a collar. These three poses are never mirrored in the game; the lids sit in the same frame as her picture and would turn with it. test_welcome, test_busy_taps, test_save_migration, test_memory (at most 88 MB), content check.
+Also (found by the two weeks by taps): the Circus Stage counts as shut while the Tent Gate is; on day 2 the Friends page sent Lara to Pierrot on the stage, which she could not reach yet. Now he is in the park that morning.
+Open: C0b is running.
+Art needed: none.
+
 ## 26 Dec 2026 · Claude · P6: the love letter at the start of a new game, and the last checks of P5
 Did: **the welcome note** as in docs/WELCOME_NOTE.md, words exactly as written (`data/welcome.js`, `ui/welcomeNote.js`, `ui/welcome.css`): cream letter paper with a pink band and bow, a wax seal with a paw, all eleven faces as round stickers round the letter, Lara large at the bottom with Odin beside her, treats, a bone, a biscuit, a bow, the ball, paw prints. The letter opens, the faces pop in one by one, hearts and a few petals drift; Play: hearts, Lara's happy sound, it folds away and the game begins. With "less effects" it simply stands there. All its pictures are loaded before it shows.
 No room opens, no time goes by and no message shows until Play is tapped, and Back does nothing. Closed before that, it is there again. Start over shows it; old saves and loaded copies never do (save version 67, `state.welcomed`).
