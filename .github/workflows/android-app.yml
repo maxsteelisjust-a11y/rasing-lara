@@ -152,7 +152,8 @@ jobs:
     steps:
       - name: No key yet
         if: needs.sign.outputs.kind != 'official'
-        run: echo "::warning::The app was built and tested, but not published: the secrets LARA_KEY and LARA_KEY_PASSWORD are missing (docs/ANDROID_APP.md)."
+        run: |
+          echo "::warning::The app was built and tested, but not published. The secrets LARA_KEY and LARA_KEY_PASSWORD are missing (docs/ANDROID_APP.md)."
       - uses: actions/download-artifact@v4
         if: needs.sign.outputs.kind == 'official'
         with:
