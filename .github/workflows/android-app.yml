@@ -122,10 +122,11 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          export ANDROID_AVD_HOME="$HOME/phones"; mkdir -p "$ANDROID_AVD_HOME"
           image="system-images;android-${{ matrix.api }};google_apis;x86_64"
           (yes || true) | "$sdk/sdkmanager" --install platform-tools emulator "$image" > /dev/null
           echo no | "$sdk/avdmanager" create avd -n phone -k "$image"
-          printf 'hw.lcd.width=%s\nhw.lcd.height=%s\nhw.lcd.density=%s\nhw.ramSize=4096\nhw.keyboard=yes\nhw.mainKeys=no\ndisk.dataPartition.size=6G\n' "$(cut -dx -f1 <<< ${{ matrix.size }})" "$(cut -dx -f2 <<< ${{ matrix.size }})" ${{ matrix.density }} >> "$HOME/.android/avd/phone.avd/config.ini"
+          printf 'hw.lcd.width=%s\nhw.lcd.height=%s\nhw.lcd.density=%s\nhw.ramSize=4096\nhw.keyboard=yes\nhw.mainKeys=no\ndisk.dataPartition.size=6G\n' "$(cut -dx -f1 <<< ${{ matrix.size }})" "$(cut -dx -f2 <<< ${{ matrix.size }})" ${{ matrix.density }} >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > emulator.log 2>&1 &
           timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done; sleep 15; wm size'
