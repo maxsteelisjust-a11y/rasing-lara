@@ -52,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           tag=play-build
-          notes="Latest tested phone build from commit ${GITHUB_SHA}. RaisingLara.apk (once it is in the list) is the Android app. RaisingLara.html is the same game for the browser: download it and open it there."
+          notes="Latest tested phone build from commit ${GITHUB_SHA}. RaisingLara.apk is the Android app. RaisingLara.html is the same game for the browser: download it and open it there."
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$tag" dist/RaisingLara.html --clobber --repo "$GITHUB_REPOSITORY"
             gh release edit "$tag" --latest --notes "$notes" --repo "$GITHUB_REPOSITORY"

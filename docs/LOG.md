@@ -12,6 +12,12 @@ Art needed: (or "none")
 
 ---
 
+## 27 Dec 2026 · Claude · C3: the app is out
+Did: the owner pasted the two secrets, the app is built with the real key and lies as `RaisingLara.apk` beside `RaisingLara.html` in the `play-build` release. The board's C3 is done; trying it on the real phones belongs to C1. No game code changed.
+Tested: the file in the release carries the right key. A second build was made on purpose: on all three emulators the published app was installed first and then updated (number 518425 to 518433), her save was still there, and everything else of `tools/test_app.mjs` passed too.
+Not tested: a real phone, a long game inside the app.
+Art needed: none.
+
 ## 26 Dec 2026 · Claude · C3: the Android app
 Did: the game as an app for the phone (`app/`, Capacitor; handbook: docs/ANDROID_APP.md). GitHub builds it, signs it, plays it on three emulators and puts `RaisingLara.apk` beside `RaisingLara.html` in the `play-build` release. The HTML version and its build stay as they are (only the release's text names the app too). New icon, whole screen, upright, no internet permission at all.
 **Waits for the owner:** the key and its password as two GitHub secrets (`LARA_KEY`, `LARA_KEY_PASSWORD`); helpers can't set them from here. Until then every run builds and tests, says in yellow that the key is missing, and publishes no app: one with a throwaway key could never be updated.
